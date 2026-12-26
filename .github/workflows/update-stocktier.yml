@@ -1,0 +1,127 @@
+name: Update Stocktier Global (data + SEO)
+
+on:
+  schedule:
+    # KR: 평일(월~금) 18:10 KST 하루 1회
+    - cron: "10 9 * * 1-5"
+    # US: 화~토 07:30 KST 하루 1회 (UTC 기준 전날 월~금 22:30)
+    - cron: "30 22 * * 1-5"
+  workflow_dispatch:
+    inputs:
+      market:
+        description: "수동 실행할 시장 (kr, us, all)"
+        type: choice
+        default: all
+        options: [all, kr, us]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: stocktier-update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    defaults:
+      run:
+        working-directory: stocktier
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Pick market from schedule
+        id: pick
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            MARKET="${{ inputs.market }}"
+          elif [ "${{ github.event.schedule }}" = "10 9 * * 1-5" ]; then
+            MARKET="kr"
+          elif [ "${{ github.event.schedule }}" = "30 22 * * 1-5" ]; then
+            MARKET="us"
+          else
+            MARKET="all"
+          fi
+          echo "market=${MARKET}" >> "$GITHUB_OUTPUT"
+
+      - name: Remember previous base dates (holiday detection)
+        run: |
+          python3 - <<'PY'
+          import json, subprocess
+          old = {}
+          for mk in ("kr", "us"):
+              try:
+                  raw = subprocess.check_output([
+                      "git", "show", f"HEAD:stocktier/site/data/{mk}_latest.json"
+                  ], stderr=subprocess.DEVNULL)
+                  old[mk] = json.loads(raw)["meta"]["base_date"]
+              except Exception:
+                  old[mk] = None
+          with open("/tmp/stocktier_prev_base.json", "w", encoding="utf-8") as f:
+              json.dump(old, f, ensure_ascii=False)
+          PY
+
+      - name: "KR — fetch (18:10 KST) → score → --check → site/SEO build"
+        if: steps.pick.outputs.market == 'kr' || steps.pick.outputs.market == 'all'
+        run: |
+          python3 src/fetch_data.py --force
+          python3 run.py --market kr --check
+
+      - name: "US — fetch (Tue–Sat 07:30 KST) → score → --check → site/SEO build"
+        if: steps.pick.outputs.market == 'us' || steps.pick.outputs.market == 'all'
+        run: |
+          python3 src/fetch_us.py --refresh
+          python3 run.py --market us --check
+
+      - name: Detect new trading day
+        id: change
+        run: |
+          python3 - <<'PY'
+          import json, os
+          prev = json.load(open("/tmp/stocktier_prev_base.json", encoding="utf-8"))
+          target = "${{ steps.pick.outputs.market }}"
+          keys = ["kr", "us"] if target == "all" else [target]
+          new = {}
+          for mk in keys:
+              p = f"site/data/{mk}_latest.json"
+              new[mk] = json.load(open(p, encoding="utf-8"))["meta"]["base_date"] if os.path.exists(p) else None
+          changed = any(prev.get(k) != new.get(k) for k in keys)
+          with open("/tmp/stocktier_changed", "w") as f:
+              f.write("true" if changed else "false")
+          PY
+          echo "changed=$(cat /tmp/stocktier_changed)" >> "$GITHUB_OUTPUT"
+
+      - name: Holiday — keep previous close, discard timestamp-only changes
+        if: steps.change.outputs.changed != 'true'
+        run: |
+          cd "$GITHUB_WORKSPACE"
+          git checkout -- .
+          git clean -fd
+
+      - name: Commit & push updated data and pages
+        if: steps.change.outputs.changed == 'true'
+        env:
+          MARKET: ${{ steps.pick.outputs.market }}
+        run: |
+          cd "$GITHUB_WORKSPACE"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add stocktier/site stocktier/data/processed stocktier/data/raw stocktier/data/raw_us stocktier/config/universe/us_overrides.csv
+          if [ -d mini-apps/stocktier ]; then git add mini-apps/stocktier; fi
+          if git diff --cached --quiet; then
+            exit 0
+          fi
+          git commit -m "chore(stocktier): daily update $(TZ=Asia/Seoul date +%Y-%m-%d) [${MARKET}]"
+          git push
