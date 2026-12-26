@@ -1,0 +1,37 @@
+﻿rank,ticker,name,name_ko,group,kind,exchange,benchmark,note
+1,RY.TO,Royal Bank of Canada,RBC,finance,stock,TSX,^GSPTSE,캐나다 최대 은행
+2,TD.TO,TD Bank,TD은행,finance,stock,TSX,^GSPTSE,은행
+3,BNS.TO,Bank of Nova Scotia,스코샤은행,finance,stock,TSX,^GSPTSE,은행
+4,BMO.TO,Bank of Montreal,BMO,finance,stock,TSX,^GSPTSE,은행
+5,CM.TO,Canadian Imperial Bank of Commerce,CIBC,finance,stock,TSX,^GSPTSE,은행
+6,MFC.TO,Manulife Financial,매뉴라이프,finance,stock,TSX,^GSPTSE,생명보험
+7,SLF.TO,Sun Life Financial,선라이프,finance,stock,TSX,^GSPTSE,생명보험
+8,IFC.TO,Intact Financial,인택트파이낸셜,finance,stock,TSX,^GSPTSE,손해보험
+9,FFH.TO,Fairfax Financial,페어팩스,finance,stock,TSX,^GSPTSE,보험·투자
+10,POW.TO,Power Corporation of Canada,파워코프,finance,stock,TSX,^GSPTSE,보험·자산운용
+11,ENB.TO,Enbridge,엔브리지,energy,stock,TSX,^GSPTSE,원유·가스 파이프라인
+12,SU.TO,Suncor Energy,썬코어에너지,energy,stock,TSX,^GSPTSE,오일샌드·정유
+13,CNQ.TO,Canadian Natural Resources,캐나다내추럴리소스,energy,stock,TSX,^GSPTSE,석유·가스
+14,IMO.TO,Imperial Oil,임페리얼오일,energy,stock,TSX,^GSPTSE,정유·오일샌드
+15,CVE.TO,Cenovus Energy,세노버스에너지,energy,stock,TSX,^GSPTSE,석유·가스
+16,TRP.TO,TC Energy,TC에너지,energy,stock,TSX,^GSPTSE,가스 파이프라인
+17,TOU.TO,Tourmaline Oil,투어멀린오일,energy,stock,TSX,^GSPTSE,천연가스 E&P
+18,SHOP.TO,Shopify,쇼피파이,tech,stock,TSX,^GSPTSE,이커머스 플랫폼
+19,OTEX.TO,Open Text,오픈텍스트,tech,stock,TSX,^GSPTSE,기업 정보관리 소프트웨어
+20,CSU.TO,Constellation Software,컨스텔레이션소프트웨어,tech,stock,TSX,^GSPTSE,수직 시장 소프트웨어 M&A
+21,TRI.TO,Thomson Reuters,톰슨로이터,tech,stock,TSX,^GSPTSE,법·세무·정보 서비스
+22,CNR.TO,Canadian National Railway,CN철도,industry,stock,TSX,^GSPTSE,북미 철도
+23,CP.TO,Canadian Pacific Kansas City,CPKC,industry,stock,TSX,^GSPTSE,북미·멕시코 철도
+24,WCN.TO,Waste Connections,웨이스트커넥션스,industry,stock,TSX,^GSPTSE,폐기물 처리
+25,CCO.TO,Cameco,카메코,industry,stock,TSX,^GSPTSE,우라늄
+26,NTR.TO,Nutrien,뉴트리언,industry,stock,TSX,^GSPTSE,비료·농업
+27,ABX.TO,Barrick Gold,배릭골드,industry,stock,TSX,^GSPTSE,금광
+28,AEM.TO,Agnico Eagle Mines,아그니코이글,industry,stock,TSX,^GSPTSE,금광
+29,MGA.TO,Magna International,마그나인터내셔널,industry,stock,TSX,^GSPTSE,자동차 부품
+30,BCE.TO,BCE,BCE,consumer,stock,TSX,^GSPTSE,통신
+31,T.TO,Telus,텔러스,consumer,stock,TSX,^GSPTSE,통신
+32,RCI-B.TO,Rogers Communications,로저스커뮤니케이션,consumer,stock,TSX,^GSPTSE,통신·미디어
+33,L.TO,Loblaw,로블로,consumer,stock,TSX,^GSPTSE,식품 유통 1위
+34,DOL.TO,Dollarama,달러라마,consumer,stock,TSX,^GSPTSE,1달러 매장
+35,QSR.TO,Restaurant Brands International,레스토랑브랜즈,consumer,stock,TSX,^GSPTSE,버거킹·팀호튼
+36,ATD.TO,Alimentation Couche-Tard,쿠시타르,consumer,stock,TSX,^GSPTSE,편의점·주유소

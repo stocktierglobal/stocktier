@@ -17,13 +17,13 @@
 <!-- GA4:END -->
 <meta name="st-runtime" content="site">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%23FACC15'/%3E%3Crect x='4' y='13' width='4' height='7' rx='1' fill='%230B0C10'/%3E%3Crect x='10' y='8' width='4' height='12' rx='1' fill='%230B0C10'/%3E%3Crect x='16' y='4' width='4' height='16' rx='1' fill='%230B0C10'/%3E%3C/svg%3E">
-<meta name="description" content="Stocktier Global (stocktierglobal.com) — daily S·A·B·C quantitative tier board for US 181 stocks/ETFs, KR 80, JP 51 and HK/China 50. Support, resistance, exit levels and key points in KO · EN · JA · ZH.">
+<meta name="description" content="Stocktier Global (stocktierglobal.com) — daily S·A·B·C quantitative tier board for 618 stocks across 10 markets: US 181, KR 80, JP 51, HK/China 50, TW 50, IN 49, CA 36, AU 36, EU 50 and ID 35. Support, resistance, exit levels and key points in EN · KO · JA · ZH · ID.">
 <title>Stocktier Global — Daily Quant Stock Tiers</title>
 <link rel="canonical" href="https://stocktierglobal.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Stocktier Global">
 <meta property="og:title" content="Stocktier Global — Daily Quant Stock Tiers">
-<meta property="og:description" content="Daily S·A·B·C quantitative tier board for US · KR · JP · HK — 362 stocks scored every day with the same rules. Support, resistance and exit levels in English · 한국어 · 日本語 · 中文.">
+<meta property="og:description" content="Daily S·A·B·C quantitative tier board for US · KR · JP · HK · TW · IN · CA · AU · EU · ID — 618 stocks scored every day with the same rules. Support, resistance and exit levels in English · 한국어 · 日本語 · 中文 · Bahasa Indonesia.">
 <meta property="og:url" content="https://stocktierglobal.com/">
 <meta property="og:image" content="https://stocktierglobal.com/og-cover.png">
 <meta property="og:image:width" content="1200">
@@ -33,11 +33,12 @@
 <meta property="og:locale:alternate" content="ko_KR">
 <meta property="og:locale:alternate" content="ja_JP">
 <meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:locale:alternate" content="id_ID">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@Stocktierglobal">
 <meta name="twitter:creator" content="@Stocktierglobal">
 <meta name="twitter:title" content="Stocktier Global — Daily Quant Stock Tiers">
-<meta name="twitter:description" content="Daily S·A·B·C quantitative tier board for US · KR · JP · HK — 362 stocks scored every day. Support, resistance and exit levels in 4 languages.">
+<meta name="twitter:description" content="Daily S·A·B·C quantitative tier board for US · KR · JP · HK · TW · IN · CA · AU · EU · ID — 618 stocks scored every day. Support, resistance and exit levels in 5 languages.">
 <meta name="twitter:image" content="https://stocktierglobal.com/og-cover.png">
 <meta name="twitter:image:alt" content="Stocktier Global — daily S·A·B·C quantitative stock tier board">
 <style>
@@ -125,6 +126,31 @@
   .lang-switch button { min-width: 28px; padding: 0 4px; }
   .country-switch button[aria-pressed="true"], .lang-switch button[aria-pressed="true"] { background: var(--brand); color: var(--brand-ink); }
   .country-switch .flag { font-size: 11px; line-height: 1; }
+  /* ---------- More ▾ market dropdown (TW·IN·CA·AU·EU·ID) ---------- */
+  .more-wrap { position: relative; flex: 0 0 auto; }
+  .more-btn { height: 26px; padding: 0 8px; border-radius: 999px; font-size: 10.5px; font-weight: 800; letter-spacing: .01em; color: var(--quiet); background: var(--panel); border: 1px solid var(--line); display: inline-flex; align-items: center; gap: 3px; white-space: nowrap; }
+  .more-btn .flag { font-size: 11px; line-height: 1; }
+  .more-btn .mb-cur { display: none; }
+  .more-btn.active .mb-more { display: none; }
+  .more-btn.active .mb-cur { display: inline-flex; align-items: center; gap: 3px; }
+  .more-btn.active, .more-wrap.open .more-btn { background: var(--brand); border-color: var(--brand); color: var(--brand-ink); }
+  .more-menu { position: absolute; top: calc(100% + 6px); right: 0; z-index: 60; min-width: 196px; padding: 6px; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 18px 40px rgba(0,0,0,.5); display: grid; gap: 2px; }
+  .more-menu[hidden] { display: none; }
+  .more-menu button { display: flex; align-items: center; gap: 8px; width: 100%; height: 36px; padding: 0 10px; border-radius: 9px; font-size: 12.5px; font-weight: 800; color: var(--text); text-align: left; }
+  .more-menu button:hover, .more-menu button:focus-visible { background: rgba(255,255,255,.06); }
+  .more-menu button[aria-checked="true"] { background: var(--brand); color: var(--brand-ink); }
+  .more-menu .flag { font-size: 14px; line-height: 1; }
+  .more-menu .mm-tag { flex: 0 0 auto; min-width: 30px; }
+  .more-menu .mm-name { font-weight: 600; font-size: 11.5px; opacity: .78; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  @media (max-width: 479px) {
+    .top-row2 { gap: 4px; }
+    .country-switch button, .lang-switch button { padding: 0 4px; font-size: 10px; }
+    .country-switch .flag { font-size: 10px; }
+    .lang-switch button { min-width: 23px; padding: 0 2px; font-size: 9.5px; }
+    .more-btn { padding: 0 5px; font-size: 9.5px; }
+    .more-btn.active .mb-cur { display: none; }
+    .more-btn.active .mb-more { display: inline; }
+  }
 
   .index-bar { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; margin-top: 10px; }
   .index-bar.n1 { grid-template-columns: minmax(0, 1fr); }
@@ -549,7 +575,10 @@
     .brand .site { font-size: 11px; margin-top: 4px; }
     .country-switch button, .lang-switch button { height: 32px; padding: 0 10px; font-size: 12.5px; }
     .lang-switch button { min-width: 40px; padding: 0 9px; }
-    .country-switch .flag { font-size: 13px; }
+    .more-btn { height: 32px; padding: 0 10px; font-size: 12.5px; }
+    .country-switch .flag, .more-btn .flag { font-size: 13px; }
+    .more-menu { min-width: 232px; }
+    .more-menu button { height: 38px; font-size: 13px; }
     .top-row2 { margin-top: 10px; gap: 8px; }
     .top-chip { height: 30px; font-size: 12px; }
     .index-bar.n1 { grid-template-columns: repeat(1, minmax(0, 320px)); }
@@ -623,6 +652,7 @@
         <option value="ko">한국어</option>
         <option value="ja">日本語</option>
         <option value="zh">简体中文</option>
+        <option value="id">Bahasa Indonesia</option>
       </select>
       <button class="save-btn" id="saveBtn" type="button">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 19h16"/></svg>

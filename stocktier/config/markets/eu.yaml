@@ -1,0 +1,100 @@
+market: EU
+name: 유럽 주식
+name_en: Europe Stocks
+name_ja: 欧州株
+name_zh: 欧洲股票
+currency: MULTI
+currency_symbol: €/£/CHF/kr
+decimals: 2
+update_schedule:
+  kst: 화~토 08:20 KST · 하루 1회
+  cron_utc: ''
+  reason: 유럽 주요 거래소 정규장 마감(17:30 CET = 01:30 KST) 후 종가 정산 여유 반영
+  holiday_policy: 휴장일(새 거래일 없음)에는 기존 최신 종가일을 유지하고 불필요한 변경 커밋을 만들지 않음
+base_date: '2026-12-24'
+base_label: 2026-12-24 정규장 종가 기준
+base_label_en: As of 2026-12-24 regular session close
+base_label_ja: 2026-12-24 大引け基準
+base_label_zh: 截至 2026-12-24 收盘
+timezone: Europe/Berlin
+indices:
+- code: ^STOXX
+  key: STOXX600
+  name: STOXX Europe 600
+  name_ko: STOXX 유럽 600
+  name_en: STOXX Europe 600
+  name_ja: STOXX欧州600
+  name_zh: STOXX欧洲600
+- code: ^STOXX50E
+  key: STOXX50
+  name: Euro Stoxx 50
+  name_ko: 유로스톡스 50
+  name_en: Euro Stoxx 50
+  name_ja: ユーロ・ストックス50
+  name_zh: 欧洲斯托克50
+- code: ^FTSE
+  key: FTSE100
+  name: FTSE 100
+  name_ko: FTSE 100
+  name_en: FTSE 100
+  name_ja: FTSE 100
+  name_zh: 富时100
+benchmarks:
+  ^STOXX:
+    name: STOXX Europe 600
+    name_ko: STOXX 유럽 600
+    name_ja: STOXX欧州600
+    name_zh: STOXX欧洲600
+groups:
+- key: tech
+  name: 기술·산업재
+  name_en: Technology · Industrials
+  name_ja: テクノロジー・資本財
+  name_zh: 科技·工业
+  expect: 11
+  rule: 기술·산업재 11종목 — 반도체 장비·산업 자동화·항공우주·방산 대표주 · 5축 100점, 거래대금·자금유입 25점
+- key: luxury
+  name: 명품·소비재
+  name_en: Luxury · Consumer
+  name_ja: ラグジュアリー・消費財
+  name_zh: 奢侈品·消费
+  expect: 10
+  rule: 명품·소비재 10종목 — 명품·화장품·식음료·자동차 대표주 · 5축 100점, 거래대금·자금유입 25점
+- key: finance
+  name: 금융·보험
+  name_en: Finance · Insurance
+  name_ja: 金融・保険
+  name_zh: 金融·保险
+  expect: 10
+  rule: 금융·보험 10종목 — 보험·은행·거래소 대표주 · 5축 100점, 거래대금·자금유입 25점
+- key: health
+  name: 헬스케어·제약
+  name_en: Healthcare · Pharma
+  name_ja: ヘルスケア・医薬
+  name_zh: 医疗健康·医药
+  expect: 7
+  rule: 헬스케어·제약 7종목 — 제약·비만약·CDMO 대표주 · 5축 100점, 거래대금·자금유입 25점
+- key: energy
+  name: 에너지·소재·유틸리티
+  name_en: Energy · Materials · Utilities
+  name_ja: エネルギー・素材・公益
+  name_zh: 能源·材料·公用事业
+  expect: 8
+  rule: 에너지·소재·유틸리티 8종목 — 석유화학·산업가스·건축소재·발전 대표주 · 5축 100점, 거래대금·자금유입 25점
+- key: telecom
+  name: 통신·생활용품
+  name_en: Telecom · Consumer Staples
+  name_ja: 通信・生活必需品
+  name_zh: 通信·生活必需品
+  expect: 4
+  rule: 통신·생활용품 4종목 — 통신·생활용품·담배 대표주 · 5축 100점, 거래대금·자금유입 25점
+universe:
+- market: EU
+  file: config/universe/eu.csv
+  expect: 50
+  rule: Yahoo Finance 1년 일봉(최신 거래일이 시장 대표 지수와 일치·거래정지 없음) + 펀더멘털(시총·PBR·EPS) 조회 안정
+    종목만 편입(상장 120거래일 미만·ETF 제외)
+outputs:
+  processed: data/processed/eu_scored.json
+  site_json: site/data/eu_latest.json
+  mini_app_json: ../mini-apps/stocktier/eu_latest.json

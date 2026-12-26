@@ -17,13 +17,13 @@
 <!-- GA4:END -->
 <meta name="st-runtime" content="site">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%23FACC15'/%3E%3Crect x='4' y='13' width='4' height='7' rx='1' fill='%230B0C10'/%3E%3Crect x='10' y='8' width='4' height='12' rx='1' fill='%230B0C10'/%3E%3Crect x='16' y='4' width='4' height='16' rx='1' fill='%230B0C10'/%3E%3C/svg%3E">
-<meta name="description" content="Stocktier Global (stocktierglobal.com) — daily S·A·B·C quantitative tier board for US 181 stocks/ETFs, KR 80, JP 51 and HK/China 50. Support, resistance, exit levels and key points in KO · EN · JA · ZH.">
+<meta name="description" content="Stocktier Global (stocktierglobal.com) — daily S·A·B·C quantitative tier board for 618 stocks across 10 markets: US 181, KR 80, JP 51, HK/China 50, TW 50, IN 49, CA 36, AU 36, EU 50 and ID 35. Support, resistance, exit levels and key points in EN · KO · JA · ZH · ID.">
 <title>Stocktier Global — Daily Quant Stock Tiers</title>
 <link rel="canonical" href="https://stocktierglobal.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Stocktier Global">
 <meta property="og:title" content="Stocktier Global — Daily Quant Stock Tiers">
-<meta property="og:description" content="Daily S·A·B·C quantitative tier board for US · KR · JP · HK — 362 stocks scored every day with the same rules. Support, resistance and exit levels in English · 한국어 · 日本語 · 中文.">
+<meta property="og:description" content="Daily S·A·B·C quantitative tier board for US · KR · JP · HK · TW · IN · CA · AU · EU · ID — 618 stocks scored every day with the same rules. Support, resistance and exit levels in English · 한국어 · 日本語 · 中文 · Bahasa Indonesia.">
 <meta property="og:url" content="https://stocktierglobal.com/">
 <meta property="og:image" content="https://stocktierglobal.com/og-cover.png">
 <meta property="og:image:width" content="1200">
@@ -33,11 +33,12 @@
 <meta property="og:locale:alternate" content="ko_KR">
 <meta property="og:locale:alternate" content="ja_JP">
 <meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:locale:alternate" content="id_ID">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@Stocktierglobal">
 <meta name="twitter:creator" content="@Stocktierglobal">
 <meta name="twitter:title" content="Stocktier Global — Daily Quant Stock Tiers">
-<meta name="twitter:description" content="Daily S·A·B·C quantitative tier board for US · KR · JP · HK — 362 stocks scored every day. Support, resistance and exit levels in 4 languages.">
+<meta name="twitter:description" content="Daily S·A·B·C quantitative tier board for US · KR · JP · HK · TW · IN · CA · AU · EU · ID — 618 stocks scored every day. Support, resistance and exit levels in 5 languages.">
 <meta name="twitter:image" content="https://stocktierglobal.com/og-cover.png">
 <meta name="twitter:image:alt" content="Stocktier Global — daily S·A·B·C quantitative stock tier board">
 <style>
@@ -125,6 +126,31 @@
   .lang-switch button { min-width: 28px; padding: 0 4px; }
   .country-switch button[aria-pressed="true"], .lang-switch button[aria-pressed="true"] { background: var(--brand); color: var(--brand-ink); }
   .country-switch .flag { font-size: 11px; line-height: 1; }
+  /* ---------- More ▾ market dropdown (TW·IN·CA·AU·EU·ID) ---------- */
+  .more-wrap { position: relative; flex: 0 0 auto; }
+  .more-btn { height: 26px; padding: 0 8px; border-radius: 999px; font-size: 10.5px; font-weight: 800; letter-spacing: .01em; color: var(--quiet); background: var(--panel); border: 1px solid var(--line); display: inline-flex; align-items: center; gap: 3px; white-space: nowrap; }
+  .more-btn .flag { font-size: 11px; line-height: 1; }
+  .more-btn .mb-cur { display: none; }
+  .more-btn.active .mb-more { display: none; }
+  .more-btn.active .mb-cur { display: inline-flex; align-items: center; gap: 3px; }
+  .more-btn.active, .more-wrap.open .more-btn { background: var(--brand); border-color: var(--brand); color: var(--brand-ink); }
+  .more-menu { position: absolute; top: calc(100% + 6px); right: 0; z-index: 60; min-width: 196px; padding: 6px; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 18px 40px rgba(0,0,0,.5); display: grid; gap: 2px; }
+  .more-menu[hidden] { display: none; }
+  .more-menu button { display: flex; align-items: center; gap: 8px; width: 100%; height: 36px; padding: 0 10px; border-radius: 9px; font-size: 12.5px; font-weight: 800; color: var(--text); text-align: left; }
+  .more-menu button:hover, .more-menu button:focus-visible { background: rgba(255,255,255,.06); }
+  .more-menu button[aria-checked="true"] { background: var(--brand); color: var(--brand-ink); }
+  .more-menu .flag { font-size: 14px; line-height: 1; }
+  .more-menu .mm-tag { flex: 0 0 auto; min-width: 30px; }
+  .more-menu .mm-name { font-weight: 600; font-size: 11.5px; opacity: .78; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  @media (max-width: 479px) {
+    .top-row2 { gap: 4px; }
+    .country-switch button, .lang-switch button { padding: 0 4px; font-size: 10px; }
+    .country-switch .flag { font-size: 10px; }
+    .lang-switch button { min-width: 23px; padding: 0 2px; font-size: 9.5px; }
+    .more-btn { padding: 0 5px; font-size: 9.5px; }
+    .more-btn.active .mb-cur { display: none; }
+    .more-btn.active .mb-more { display: inline; }
+  }
 
   .index-bar { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; margin-top: 10px; }
   .index-bar.n1 { grid-template-columns: minmax(0, 1fr); }
@@ -549,7 +575,10 @@
     .brand .site { font-size: 11px; margin-top: 4px; }
     .country-switch button, .lang-switch button { height: 32px; padding: 0 10px; font-size: 12.5px; }
     .lang-switch button { min-width: 40px; padding: 0 9px; }
-    .country-switch .flag { font-size: 13px; }
+    .more-btn { height: 32px; padding: 0 10px; font-size: 12.5px; }
+    .country-switch .flag, .more-btn .flag { font-size: 13px; }
+    .more-menu { min-width: 232px; }
+    .more-menu button { height: 38px; font-size: 13px; }
     .top-row2 { margin-top: 10px; gap: 8px; }
     .top-chip { height: 30px; font-size: 12px; }
     .index-bar.n1 { grid-template-columns: repeat(1, minmax(0, 320px)); }
@@ -623,6 +652,7 @@
         <option value="ko">한국어</option>
         <option value="ja">日本語</option>
         <option value="zh">简体中文</option>
+        <option value="id">Bahasa Indonesia</option>
       </select>
       <button class="save-btn" id="saveBtn" type="button">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 19h16"/></svg>
@@ -1057,6 +1087,90 @@
       info_note: '将在新窗口打开网站的同一页面，当前应用画面保持不变。',
       close_word: '收盘', exch_time: '交易所时区：', boll_word: '布林带', verdict_word: '判定：', peer_word: '平均', vs_peer_word: '较', div_yield_word: '股息率', industry_word: '行业', rsi_ob: '超买警戒', rsi_os: '超卖', rsi_neutral: '中性区间', sessions_word: '个交易日', flow_both_days: '同步', flow_single_days: '单边', flow_foreign_streak: '外资连续净买入 ', png_prev_close: '前收盘 ', png_axes: 'AXIS SCORES', png_points: '核心看点',
       x_country: '国家·市场', x_lang: '语言', x_indices: '市场指数', x_group_filter: '市场·分组筛选', x_grade_filter: '等级筛选', x_rules: '计算规则', x_foot_nav: '网站指南', x_detail: '标的详情', x_back: '返回分级看板', x_card: '量化评分卡', x_basis: '计算依据', x_providers: '登录提供方', x_close: '关闭'
+    },
+    id: {
+      tagline: 'Papan tieri kuantitatif global',
+      tagline_note: 'Tieri ini mencerminkan kondisi tren dan arus volume hari ini, bukan nilai perusahaan — referensi kuantitatif.',
+      dist_label: 'Komposisi tieri hari ini',
+      all: 'Semua',
+      search_ph: 'Cari nama atau ticker',
+      search_clear: 'Hapus pencarian',
+      movers_title: 'Pergeseran Tieri', movers_sub: 'Perubahan peringkat vs penutupan sebelumnya (T-1)', movers_short: 'vs T-1', movers_empty: 'Tidak ada perubahan peringkat vs sesi sebelumnya.',
+      movers_up: 'Naik', movers_down: 'Turun',
+      result_all: 'Semua {n} instrumen', result_shown: 'Menampilkan {n}', sort: 'Urut skor tertinggi',
+      no_result: 'Tidak ada hasil. Periksa nama atau ticker.',
+      tier_S_desc: 'Kondisi teratas dengan tren, arus volume, dan kekuatan relatif sejajar',
+      tier_A_desc: 'Tren jangka menengah dan momentum baik (pullback terkonfirmasi)',
+      tier_B_desc: 'Netral — arah masih perlu konfirmasi',
+      tier_C_desc: 'Lemah dengan susunan bearish, kelemahan relatif, atau arus keluar',
+      tier_S_empty: 'Tidak ada saham tieri S hari ini. S memerlukan skor 88+, gerbang RS/tren, dan susunan naik. Lihat tieri di bawah.',
+      tier_empty: 'Tidak ada instrumen tieri {g} yang cocok dengan filter.',
+      cnt_names: 'saham', score_pts: 'poin',
+      rules_title: 'Cara perhitungan',
+      visitors_today: 'Pengunjung hari ini', visitors_total: 'Total pengunjung', visitors_local: 'dihitung di perangkat ini', visitors_live: 'hitungan langsung',
+      detail_back: 'Papan tieri', detail_save: 'Simpan PNG skor', save_hint: 'Unduh kartu skor sebagai gambar (1080×1350)',
+      detail_share: 'Bagikan di X', detail_copy: 'Salin tautan', range_sep: '–', share_text: '{name} ({ticker}) · tieri {grade}, {score} poin · Support {sup} · Resistance {res} · Exit {exit}', toast_copied: 'Tautan disalin', x_follow: 'Ikuti Stocktier Global di X',
+      lv_support: 'Zona support', lv_resistance: 'Garis resistance', lv_exit: 'Garis exit bawah',
+      lv_avg: 'Rata-rata {v}', lv_note: 'Jarak vs harga saat ini · vs rata-rata support {avg}: resistance {res}, exit {exit} · R/R {rr} ({basis})',
+      sec_axes5: 'SKOR 5 SUMBU', sec_axes4: 'SKOR 4 SUMBU', sec_points: 'POIN KUNCI',
+      card_prev: 'Sblm', card_new: 'IPO BARU · {n}H', card_lev: 'LEVERAGED 3X', card_inv: 'INVERSE 3X',
+      tier_word: 'TIER', as_of: 'Per',
+      verdict_title: 'Putusan 5 Sumbu', verdict_title4: 'Putusan 4 Sumbu',
+      basis_btn: 'Lihat putusan 5 sumbu & metrik perhitungan', basis_btn4: 'Lihat putusan 4 sumbu & metrik perhitungan',
+      basis_title: 'Putusan 5 Sumbu & Metrik Perhitungan', basis_title4: 'Putusan 4 Sumbu & Metrik Perhitungan',
+      basis_judge: 'Putusan per sumbu', basis_metrics: 'Metrik perhitungan', basis_notes: 'Gerbang & penyesuaian yang diterapkan', basis_notices: 'Pemberitahuan',
+      m_price: 'Harga', m_mcap: 'Kapitalisasi pasar', m_tval: 'Nilai transaksi (hari ini)', m_sector: 'Sektor', m_peer_per: 'PER rata-rata sebanding', m_peer_pbr: 'PBR rata-rata sebanding',
+      m_rsi: 'RSI(14)', m_atr: 'ATR(14)', m_vol: 'Rasio volume', m_vol_sub: 'vs rata-rata 20 hari', m_highvol: 'volatilitas tinggi (≥6%)', m_dailyvol: 'volatilitas harian',
+      m_ma5: 'MA 5 hari', m_ma20: 'MA 20 hari', m_ma60: 'MA 60 hari', m_ma120: 'MA 120 hari', m_na: 'Tidak tersedia (IPO baru)',
+      m_bb: 'Bollinger (20,2)', m_bb_mid: 'tengah', m_high60: 'Tertinggi 60 hari', m_high60_sub: '{v} vs puncak', m_low20: 'Terendah 20 hari', m_high20: 'Tertinggi 20 hari',
+      m_valuation: 'PER / PBR', m_div: 'Imbal hasil dividen', m_flow: 'Arus investor (5 sesi)', m_flow_us: 'Tren nilai transaksi', m_flow_vol: 'Rasio nilai transaksi',
+      m_rs: 'Imbal hasil lebih vs indeks', m_rs_20: '20 hari vs {b}', m_rr: 'Risk / reward', m_rr_sub: 'rata-rata support · resistance · exit',
+      m_res_basis: 'Basis resistance', m_sup_basis: 'Basis support', m_hist: 'Hari perdagangan sejak IPO', m_prev: 'Skor / tieri sebelumnya (T-1)',
+      m_dist: 'Jarak vs harga saat ini', m_dist_sub: 'vs rata-rata support · resistance {res} · exit {exit}', m_rr_close: 'dari penutupan {v}', lv_res_short: 'Resistance', lv_exit_short: 'Exit',
+      hist_new: 'IPO baru — sebagian indikator jangka panjang terbatas', hist_ok: 'Riwayat lengkap',
+      val_loss: 'Merugi / n/a',
+      community_title: 'Komunitas',
+      vote_q: 'Apakah Anda setuju dengan tieri {tier} ini?',
+      vote_agree: 'Setuju', vote_disagree: 'Tidak setuju', vote_total: '{n} suara', vote_mine: 'Suara Anda: {v}', vote_none: 'Belum ada suara',
+      vote_login_hint: 'Masuk untuk memberi suara dan komentar',
+      cmt_title: 'Komentar', cmt_ph: 'Bagikan pandangan Anda tentang saham ini (maks. 500 karakter)', cmt_submit: 'Kirim komentar',
+      cmt_empty: 'Belum ada komentar. Jadilah yang pertama.', cmt_login_btn: 'Masuk untuk ikut',
+      cmt_loading: 'Memuat…',
+      cmt_edit: 'Ubah', cmt_delete: 'Hapus', cmt_save: 'Simpan', cmt_cancel: 'Batal', cmt_confirm: 'Konfirmasi',
+      cmt_delete_q: 'Hapus komentar ini?', cmt_edited: '(diedit)', cmt_edit_ph: 'Ubah komentar (maks. 500 karakter)',
+      login_title: 'Masuk cepat', login_lead: 'Pilih X atau Google (atau Kakao · Naver), masukkan nama panggilan — selesai untuk bergabung.',
+      login_nick: 'Nama panggilan', login_nick_ph: 'Nama panggilan (1–20 karakter)',
+      prov_x: 'X', prov_google: 'Google', prov_kakao: 'Kakao', prov_naver: 'Naver',
+      cons_all: 'Saya berusia 14 tahun ke atas dan menyetujui <b>Kebijakan Privasi</b> serta <b>Syarat Layanan</b> <b>(wajib)</b>',
+      cons_privacy_detail: 'Data yang dikumpulkan: nama panggilan, penyedia masuk, aktivitas suara/komentar · Tujuan: voting dan komentar komunitas, pencegahan penyalahgunaan · Retensi: selama layanan beroperasi (dihapus atas permintaan) · Anda dapat menolak, tetapi voting dan komentar tidak tersedia.',
+      cons_terms_detail: 'Komunitas melarang rekomendasi transaksi, nasihat investasi, manipulasi pasar, pelecehan, dan spam. Komentar dapat disimpan untuk moderasi dan dihapus tanpa pemberitahuan bila melanggar. Suara dan komentar adalah opini pribadi, bukan nasihat investasi.',
+      login_submit: 'Setuju dan lanjutkan',
+      login_note: 'Masuk cepat membuat akun komunitas Stocktier Global: nama panggilan dan aktivitas Anda disimpan di server (Cloudflare D1) dan terlihat oleh semua pengunjung. Layanan ini tidak pernah meminta atau memakai kredensial X, Google, Kakao, atau Naver asli.',
+      login_err: 'Gagal masuk. Silakan coba lagi.',
+      login_err_nick: 'Masukkan nama panggilan 1–20 karakter.',
+      login_err_provider: 'Pilih penyedia masuk.',
+      login_err_consent: 'Centang semua persetujuan wajib.',
+      user_chip: 'Masuk sebagai {nick}',
+      err_network: 'Kesalahan jaringan. Silakan coba lagi.',
+      err_empty_comment: 'Masukkan komentar.',
+      err_long_comment: 'Komentar maksimal 500 karakter.',
+      toast_saved: 'Gambar kartu skor disimpan',
+      toast_voted: 'Suara Anda tercatat',
+      toast_commented: 'Komentar dikirim',
+      toast_edited: 'Komentar diperbarui', toast_deleted: 'Komentar dihapus',
+      err_cmt_forbidden: 'Anda hanya dapat mengubah atau menghapus komentar sendiri.',
+      err_cmt_missing: 'Komentar tidak ditemukan. Muat ulang lalu coba lagi.',
+      toast_login: 'Selamat datang, {nick}',
+      prov_label_kakao: 'Kakao', prov_label_naver: 'Naver', prov_label_google: 'Google', prov_label_x: 'X',
+      card_disclaimer: 'Referensi kuantitatif dari data pasar publik, bukan nasihat investasi atau rekomendasi. Keputusan akhir ada pada investor.',
+      foot_extra: 'Pergeseran Tieri membandingkan penutupan terbaru (T) dengan sesi sebelumnya (T-1) memakai mesin yang sama.',
+      foot_nav_title: 'PANDUAN STOCKTIER',
+      nav_methodology: 'Metodologi', nav_glossary: 'Glosarium', nav_about: 'Tentang', nav_privacy: 'Privasi', nav_terms: 'Ketentuan', nav_disclaimer: 'Penafian',
+      info_lead: 'Halaman {name} tersedia di situs Stocktier Global (stocktierglobal.com). Aplikasi papan tieri hanya menampilkan ringkasan.',
+      info_open: 'Buka {name} di situs web',
+      info_note: 'Membuka halaman yang sama di situs web pada jendela baru. Layar aplikasi Anda tetap seperti saat ini.',
+      close_word: 'tutup', exch_time: 'Waktu bursa: ', boll_word: 'Bollinger', verdict_word: 'Putusan: ', peer_word: 'sebanding', vs_peer_word: 'vs', div_yield_word: 'Imbal hasil dividen', industry_word: 'industri', rsi_ob: 'waspada overbought', rsi_os: 'oversold', rsi_neutral: 'zona netral', sessions_word: 'sesi', flow_both_days: 'gabungan', flow_single_days: 'tunggal', flow_foreign_streak: 'asing beli bersih ', png_prev_close: 'Penutupan sblm ', png_axes: 'SKOR SUMBU', png_points: 'POIN KUNCI',
+      x_country: 'Negara / Pasar', x_lang: 'Bahasa', x_indices: 'Indeks pasar', x_group_filter: 'Filter pasar & grup', x_grade_filter: 'Filter tieri', x_rules: 'Aturan penilaian', x_foot_nav: 'Panduan situs', x_detail: 'Detail saham', x_back: 'Kembali ke papan tieri', x_card: 'Kartu skor kuantitatif', x_basis: 'Dasar perhitungan', x_providers: 'Penyedia masuk', x_close: 'Tutup'
     }
   };
 
@@ -1065,8 +1179,8 @@
     if (s == null) s = I18N.ko[k] || k;
     return String(s).replace(/\{(\w+)\}/g, function (m, key) { return (vars && vars[key] != null) ? vars[key] : ''; });
   }
-  var LANGS = ['en', 'ko', 'ja', 'zh'];
-  var LANG_NAME = { ko: '한국어', en: 'English', ja: '日本語', zh: '简体中文' };
+  var LANGS = ['en', 'ko', 'ja', 'zh', 'id'];
+  var LANG_NAME = { ko: '한국어', en: 'English', ja: '日本語', zh: '简体中文', id: 'Bahasa Indonesia' };
   function L() { return state.lang === 'en'; }
   function langField(o, key) {
     if (!o) return '';
@@ -1116,32 +1230,48 @@
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]; }); }
   function group3(n) { var v = Math.round(Number(n)); return String(Math.abs(v)).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
   function dec(n, d) { var v = Number(n); if (!isFinite(v)) return '-'; return v.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d }); }
+  /* 통화별 표시 — 신규 6개국(TWD·INR·CAD·AUD·IDR) + 유럽 종목별 통화(EUR·GBP·CHF·DKK·SEK·NOK) */
+  var CUR = {
+    USD: { sym: '$', d: 2 }, HKD: { sym: 'HK$', d: 2 }, JPY: { sym: '¥', d: 0 },
+    TWD: { sym: 'NT$', d: 2 }, INR: { sym: '₹', d: 2 }, CAD: { sym: 'C$', d: 2 }, AUD: { sym: 'A$', d: 2 },
+    IDR: { sym: 'Rp', d: 0, sp: 1 }, EUR: { sym: '€', d: 2 }, GBP: { sym: '£', d: 2 },
+    CHF: { sym: 'CHF', d: 2, sp: 1 }, DKK: { sym: 'kr', d: 2, sp: 1 }, SEK: { sym: 'kr', d: 2, sp: 1 }, NOK: { sym: 'kr', d: 2, sp: 1 }
+  };
+  function symPre(cur) { var m = CUR[cur]; return m ? (m.sp ? m.sym + ' ' : m.sym) : '$'; }
   function price(v, cur, decs) {
     if (v == null) return '-';
-    if (cur === 'USD') return '$' + dec(v, 2);
-    if (cur === 'JPY') return '¥' + ((decs != null && decs > 0) ? dec(v, decs) : group3(v));
-    if (cur === 'HKD') return 'HK$' + dec(v, 2);
-    var d = (decs != null) ? decs : 0;
-    if (state.lang !== 'ko') return '₩' + (d ? dec(v, d) : group3(v));
-    return (d ? dec(v, d) : group3(v)) + '원';
+    if (cur === 'KRW' || !cur) {
+      var dk = (decs != null) ? decs : 0;
+      if (state.lang !== 'ko') return '₩' + (dk ? dec(v, dk) : group3(v));
+      return (dk ? dec(v, dk) : group3(v)) + '원';
+    }
+    var cm = CUR[cur];
+    if (!cm) return '$' + dec(v, 2);
+    var d = (decs != null) ? decs : cm.d;
+    return symPre(cur) + (d ? dec(v, d) : group3(v));
   }
   function signedMoney(v, cur) {
     if (v == null) return '-';
     var sgn = v > 0 ? '+' : (v < 0 ? '-' : '');
-    if (cur === 'USD') return sgn + '$' + dec(Math.abs(v), 2);
-    if (cur === 'JPY') return sgn + '¥' + group3(Math.abs(v));
-    if (cur === 'HKD') return sgn + 'HK$' + dec(Math.abs(v), 2);
-    return sgn + (state.lang !== 'ko' ? '₩' : '') + group3(Math.abs(v)) + (state.lang !== 'ko' ? '' : '원');
+    if (cur === 'KRW' || !cur) return sgn + (state.lang !== 'ko' ? '₩' : '') + group3(Math.abs(v)) + (state.lang !== 'ko' ? '' : '원');
+    var cm = CUR[cur];
+    if (!cm) return sgn + '$' + dec(Math.abs(v), 2);
+    return sgn + symPre(cur) + (cm.d ? dec(Math.abs(v), cm.d) : group3(Math.abs(v)));
   }
   function shortPrice(v, cur) {
     if (v == null) return '-';
     v = Number(v);
-    if (cur === 'USD') { return v >= 1000 ? '$' + group3(v) : '$' + dec(v, 2); }
+    if (cur !== 'KRW' && CUR[cur]) {
+      var cm = CUR[cur];
+      if (v >= 1e12) return symPre(cur) + (v / 1e12).toFixed(1).replace(/\.0$/, '') + 'T';
+      if (v >= 1e9) return symPre(cur) + (v / 1e9).toFixed(1).replace(/\.0$/, '') + 'B';
+      if (v >= 1e6) return symPre(cur) + (v / 1e6).toFixed(1).replace(/\.0$/, '') + 'M';
+      return price(v, cur);
+    }
     if (cur === 'JPY') {
       if (state.lang === 'en') return v >= 1e6 ? '¥' + (v / 1e6).toFixed(1).replace(/\.0$/, '') + 'M' : (v >= 1000 ? '¥' + (v / 1000).toFixed(1).replace(/\.0$/, '') + 'K' : '¥' + group3(v));
       return v >= 10000 ? '¥' + (v / 10000).toFixed(1).replace(/\.0$/, '') + '万' : '¥' + group3(v);
     }
-    if (cur === 'HKD') { return v >= 1000 ? 'HK$' + group3(v) : 'HK$' + dec(v, 2); }
     /* KRW — KO: 만원·억원 / EN: ₩170K·₩1.2B / JA·ZH: ₩+숫자 */
     if (state.lang === 'ko') {
       if (v >= 1e8) return (v / 1e8).toFixed(1).replace(/\.0$/, '') + '억원';
@@ -1171,12 +1301,12 @@
   function bigMoney(v, cur) {
     if (v == null) return '-';
     v = Number(v);
-    if (cur === 'USD' || cur === 'HKD' || cur === 'JPY') {
-      var pre = cur === 'USD' ? '$' : (cur === 'HKD' ? 'HK$' : '¥');
+    if (cur !== 'KRW' && CUR[cur]) {
+      var pre = symPre(cur), cd = CUR[cur].d;
       if (v >= 1e12) return pre + (v / 1e12).toFixed(2) + 'T';
       if (v >= 1e9) return pre + (v / 1e9).toFixed(1) + 'B';
       if (v >= 1e6) return pre + (v / 1e6).toFixed(1) + 'M';
-      return pre + group3(v);
+      return pre + (cd ? dec(v, cd) : group3(v));
     }
     var eok = v / 1e8;
     if (state.lang === 'en') {
@@ -1214,7 +1344,8 @@
     ko: { trend: '추세·위치', rs: '상대강도', flow_kr: '수급·거래량', flow_vol: '거래대금·자금유입', momentum: '모멘텀', value: '가치', s_trend: '추세', s_rs: '상대강도', s_flow: '수급', s_momentum: '모멘텀', s_value: '가치' },
     en: { trend: 'Trend & position', rs: 'Relative strength', flow_kr: 'Volume & Flow', flow_vol: 'Volume & Flow', momentum: 'Momentum', value: 'Valuation', s_trend: 'Trend', s_rs: 'RS', s_flow: 'Volume & Flow', s_momentum: 'Mom.', s_value: 'Valuation' },
     ja: { trend: 'トレンド・位置', rs: '相対強度', flow_kr: '需給・出来高', flow_vol: '売買代金・資金流入', momentum: 'モメンタム', value: 'バリュエーション', s_trend: 'トレンド', s_rs: '相対強度', s_flow: '需給', s_momentum: 'モメンタム', s_value: 'バリュエーション' },
-    zh: { trend: '趋势·位置', rs: '相对强度', flow_kr: '资金·成交量', flow_vol: '成交额·资金流向', momentum: '动量', value: '估值', s_trend: '趋势', s_rs: '相对强度', s_flow: '资金', s_momentum: '动量', s_value: '估值' }
+    zh: { trend: '趋势·位置', rs: '相对强度', flow_kr: '资金·成交量', flow_vol: '成交额·资金流向', momentum: '动量', value: '估值', s_trend: '趋势', s_rs: '相对强度', s_flow: '资金', s_momentum: '动量', s_value: '估值' },
+    id: { trend: 'Tren & posisi', rs: 'Kekuatan relatif', flow_kr: 'Arus & volume', flow_vol: 'Volume & Arus', momentum: 'Momentum', value: 'Valuasi', s_trend: 'Tren', s_rs: 'RS', s_flow: 'Arus', s_momentum: 'Mom.', s_value: 'Valuasi' }
   };
   function axisName(k, s) {
     var d = AXIS_L[state.lang] || AXIS_L.en;
@@ -1251,7 +1382,11 @@
     zh: { s: 'S级门槛上限', rs: '相对强度上限', bear: '空头排列上限', bb: '布林下轨上限', lev: '杠杆上限',
       capmax: '（最高 {g}）', capshort: '上限{g}', captitle: '防守门槛 — 最高{g}级',
       surge_short: '大涨', surge_detail: '⚠ 当日大涨', surge_title: '当日大涨+7%以上 — 支撑上沿保守收紧至5日均线',
-      rr_short: '盈亏比↓', rr_detail: '⚠ 盈亏比降档（{a}→{b}）', rr_title: '初次盈亏比低于1.5 — 降一档（{a}→{b}）' }
+      rr_short: '盈亏比↓', rr_detail: '⚠ 盈亏比降档（{a}→{b}）', rr_title: '初次盈亏比低于1.5 — 降一档（{a}→{b}）' },
+    id: { s: 'Batas Gerbang S', rs: 'Batas RS', bear: 'Batas Susunan Bearish', bb: 'Batas Pita Bawah', lev: 'Batas Leverage',
+      capmax: ' (maks {g})', capshort: 'Maks {g}', captitle: 'Gerbang pertahanan — peringkat dibatasi {g}',
+      surge_short: 'Lonjak', surge_detail: '⚠ Lonjakan harian', surge_title: 'Naik +7% atau lebih hari ini — zona support diperketat ke MA 5 hari',
+      rr_short: 'R/R↓', rr_detail: '⚠ Gerbang R/R ({a}→{b})', rr_title: 'Risk/reward awal di bawah 1.5 — diturunkan satu tingkat ({a}→{b})' }
   };
   function gateTxt(k, vars) {
     var d = GATE_L[state.lang] || GATE_L.en;
@@ -1316,13 +1451,29 @@
     if (!$('loginModal').hidden) { renderLoginTexts(); updateLoginBtn(); }
   }
   var COUNTRY_ORDER = ['US', 'KR', 'JP', 'HK'];
-  var FLAGS = { US: '🇺🇸', KR: '🇰🇷', JP: '🇯🇵', HK: '🇭🇰' };
-  var COUNTRY_TAG = { US: 'US', KR: 'KR', JP: 'JP', HK: 'CN/HK' };
+  /* 기본 4개 탭 옆 More ▾ 드롭다운으로 전환하는 신규 6개 시장 */
+  var MORE_KEYS = ['TW', 'IN', 'CA', 'AU', 'EU', 'ID'];
+  var FLAGS = { US: '🇺🇸', KR: '🇰🇷', JP: '🇯🇵', HK: '🇭🇰', TW: '🇹🇼', IN: '🇮🇳', CA: '🇨🇦', AU: '🇦🇺', EU: '🇪🇺', ID: '🇮🇩' };
+  var COUNTRY_TAG = { US: 'US', KR: 'KR', JP: 'JP', HK: 'CN/HK', TW: 'TW', IN: 'IN', CA: 'CA', AU: 'AU', EU: 'EU', ID: 'ID' };
+  function closeMoreMenu() {
+    var w = $('countryMoreWrap'); if (!w) return;
+    w.classList.remove('open');
+    var b = $('countryMoreBtn'); if (b) b.setAttribute('aria-expanded', 'false');
+    var m = $('countryMoreMenu'); if (m) m.hidden = true;
+  }
+  function selectCountry(k) {
+    closeMoreMenu();
+    if (state.country === k) return;
+    state.country = k; state.group = 'ALL'; state.q = '';
+    $('search').value = ''; $('searchClear').classList.remove('show');
+    store.set('stg_country', k);
+    renderAll();
+  }
   function renderHeader() {
     document.documentElement.lang = state.lang;
     var cs = $('countrySwitch'); cs.innerHTML = '';
     var order = COUNTRY_ORDER.filter(function (k) { return ORDER.indexOf(k) >= 0; });
-    ORDER.forEach(function (k) { if (order.indexOf(k) < 0) order.push(k); });
+    var extra = MORE_KEYS.filter(function (k) { return ORDER.indexOf(k) >= 0; });
     order.forEach(function (k) {
       var m = META.markets[k];
       var b = document.createElement('button'); b.type = 'button';
@@ -1330,15 +1481,41 @@
       b.setAttribute('aria-label', langField(m, 'name') || k);
       b.title = langField(m, 'name') || k;
       b.innerHTML = '<span class="flag" aria-hidden="true">' + (FLAGS[k] || '') + '</span>' + esc(COUNTRY_TAG[k] || k);
-      b.addEventListener('click', function () {
-        if (state.country === k) return;
-        state.country = k; state.group = 'ALL'; state.q = '';
-        $('search').value = ''; $('searchClear').classList.remove('show');
-        store.set('stg_country', k);
-        renderAll();
-      });
+      b.addEventListener('click', function () { selectCountry(k); });
       cs.appendChild(b);
     });
+    var oldWrap = $('countryMoreWrap');
+    if (oldWrap) oldWrap.parentNode.removeChild(oldWrap);
+    if (extra.length) {
+      var wrap = document.createElement('div'); wrap.className = 'more-wrap'; wrap.id = 'countryMoreWrap';
+      var curExtra = extra.indexOf(state.country) >= 0;
+      var mb = document.createElement('button'); mb.type = 'button'; mb.className = 'more-btn' + (curExtra ? ' active' : ''); mb.id = 'countryMoreBtn';
+      mb.setAttribute('aria-haspopup', 'true'); mb.setAttribute('aria-expanded', 'false');
+      mb.setAttribute('aria-label', t('x_country') + ' — More');
+      mb.innerHTML = '<span class="mb-more">More <span aria-hidden="true">▾</span></span>' +
+        '<span class="mb-cur"><span class="flag" aria-hidden="true">' + (FLAGS[state.country] || '') + '</span>' + esc(COUNTRY_TAG[state.country] || state.country) + ' ▾</span>';
+      var menu = document.createElement('div'); menu.className = 'more-menu'; menu.id = 'countryMoreMenu'; menu.setAttribute('role', 'menu'); menu.hidden = true;
+      extra.forEach(function (k) {
+        var m = META.markets[k];
+        var b = document.createElement('button'); b.type = 'button'; b.setAttribute('role', 'menuitemradio');
+        b.setAttribute('aria-checked', state.country === k ? 'true' : 'false');
+        b.setAttribute('aria-pressed', state.country === k ? 'true' : 'false');
+        b.setAttribute('data-more-market', k);
+        b.title = langField(m, 'name') || k;
+        b.innerHTML = '<span class="flag" aria-hidden="true">' + (FLAGS[k] || '') + '</span><span class="mm-tag">' + esc(COUNTRY_TAG[k] || k) + '</span><span class="mm-name">' + esc(langField(m, 'market_name') || langField(m, 'name') || k) + '</span>';
+        b.addEventListener('click', function (e) { e.stopPropagation(); selectCountry(k); });
+        menu.appendChild(b);
+      });
+      mb.addEventListener('click', function (e) {
+        e.stopPropagation();
+        var open = !wrap.classList.contains('open');
+        wrap.classList.toggle('open', open);
+        mb.setAttribute('aria-expanded', open ? 'true' : 'false');
+        menu.hidden = !open;
+      });
+      wrap.appendChild(mb); wrap.appendChild(menu);
+      if (cs.parentNode) cs.parentNode.insertBefore(wrap, cs.nextSibling);
+    }
     var ls = $('langSwitch'); ls.innerHTML = '';
     LANGS.forEach(function (lg) {
       var b = document.createElement('button'); b.type = 'button'; b.textContent = lg.toUpperCase();
@@ -1683,8 +1860,101 @@
       ]
     }
   };
+  var RULES_TEXT_ID = {
+    KR: [
+      ['<b>Universe</b> — 50 saham KOSPI dengan nilai transaksi terbesar dari kumpulan 200 kapitalisasi terbesar (saham preferen, SPAC, saham pengawasan/halt dikecualikan) + 30 saham KOSDAQ menurut nilai transaksi (tercatat ≥120 sesi). Total 80 saham.'],
+      ['<b>5 sumbu 100 poin</b> — Tren & posisi 25 + Kekuatan relatif vs indeks 25 + Arus & volume 25 + Momentum 15 + Valuasi 10.'],
+      ['<b>Peringkat</b> — S ≥88 (total 88+, RS 20+, tren 20+, susunan naik) / A 72–87 / B 55–71 / C &lt;55. RS ≤10 → maks A, RS 0 → maks B; susunan bearish MA 60/120 hari menurun → maks A; menyentuh pita bawah tanpa pembalikan bullish → maks B; risk/reward &lt;1.5 → turun satu tingkat.'],
+      ['<b>Level referensi</b> — 120 sesi OHLCV harian (MA 20/60/120 hari, Bollinger 20,2, RSI 14, ATR 14). Persentase diukur terhadap rata-rata zona support.'],
+      ['<b>Arus & valuasi</b> — Beli bersih asing & institusi pada 5 sesi KRX terakhir. PER·PBR dibanding rata-rata industri (15 saham kapitalisasi teratas, rata-rata harmonik tertimbang kapitalisasi); merugi/tidak tersedia → netral 5 poin.'],
+      ['<b>Pergeseran Tieri</b> — Penutupan terbaru (T) dan sesi sebelumnya (T-1) dinilai dengan mesin yang sama.'],
+    ],
+    US: [
+      ['<b>Universe</b> — v6 AS 181 saham/ETF: ETF indeks·dividen·sektor·obligasi·covered-call 23 + ETF leveraged·inverse 6 + AI·semikonduktor·memori·foundry·software 41 + Big Tech·platform·pertumbuhan volatil tinggi 61 + pemimpin sektor seimbang 50.'],
+      ['<b>5 sumbu 100 poin (saham)</b> — Tren 25 + Kekuatan relatif vs indeks 25 + Volume &amp; Arus 25 + Momentum 15 + Valuasi 10. Data arus per investor di AS terbatas, sehingga dipakai lonjakan nilai transaksi (15) + tren nilai transaksi 5 hari (10).'],
+      ['<b>ETF 4 sumbu 100 poin</b> — Tren·MA 30 + Kekuatan relatif vs indeks dasar 30 + Volume &amp; Arus 25 + momentum RSI/volatilitas 15 (ATR ≥6% membatasi momentum di 8).'],
+      ['<b>ETF leveraged/inverse</b> — maksimal peringkat B, batas jarak exit (tidak lebih dari −8% di bawah rata-rata support), peringatan peluruhan volatilitas harian.'],
+      ['<b>IPO baru</b> — kurang dari 120 sesi (ANT 25, SKHY 118): MA 60/120 hari tidak tersedia dan diganti ukuran jangka pendek yang tersedia atau netral (50%); kartu menampilkan pemberitahuan.'],
+      ['<b>Pergeseran Tieri</b> — Penutupan terbaru (T) dan sesi sebelumnya (T-1) dinilai mesin yang sama. Sesi tutup lebih awal volume dinormalisasi ke sesi 6,5 jam.'],
+      ['<b>Data</b> — Yahoo Finance chart (OHLCV harian) dan quoteSummary (PER, PBR, kapitalisasi, sektor). Rata-rata sektor: harmonik tertimbang kapitalisasi.'],
+    ],
+    JP: [
+      ['<b>Universe</b> — 51 saham besar Bursa Tokyo: semikonduktor·elektronik·IT·telekomunikasi 21 + otomotif·industri berat·material·energi 8 + keuangan·perdagangan umum·properti 10 + konsumen·kesehatan·hiburan 12. Hanya yang riwayat 1 tahun lengkap (sesi terbaru sama dengan Nikkei 225) dan fundamental stabil.'],
+      ['<b>5 sumbu 100 poin</b> — Tren & posisi 25 + Kekuatan relatif vs Nikkei 225 25 + Volume &amp; Arus 25 + Momentum 15 + Valuasi 10. Data arus per investor terbatas → lonjakan nilai transaksi (15) + tren nilai transaksi 5 hari (10).'],
+      ['<b>Peringkat</b> — S ≥88 / A 72–87 / B 55–71 / C &lt;55; RS ≤10 maks A, RS 0 maks B; susunan bearish MA 60/120 menurun maks A; sentuh pita bawah tanpa candle bullish maks B; risk/reward &lt;1.5 turun satu tingkat.'],
+      ['<b>Level referensi</b> — OHLCV harian (MA 20/60/120 hari, Bollinger 20,2, RSI 14, ATR 14). Harga dalam yen (¥) bilangan bulat; persentase terhadap rata-rata support.'],
+      ['<b>Valuasi</b> — PER·PBR dibanding rata-rata sektor (harmonik tertimbang kapitalisasi, ≥2 saham; sektor 1 saham memakai rata-rata Jepang). Merugi/tidak tersedia → netral 5 poin.'],
+      ['<b>Pergeseran Tieri</b> — T dan T-1 dinilai mesin yang sama; T-1 memakai seri hingga sesi sebelumnya.'],
+      ['<b>Data</b> — Yahoo Finance chart &amp; quoteSummary; sesi reguler Tokyo (09:00–15:30 JST) pada penutupan.'],
+    ],
+    HK: [
+      ['<b>Universe</b> — 50 saham besar Hong Kong/Tiongkok di HKEX: internet·platform·gim 11 + semikonduktor·perangkat keras·EV 11 + keuangan·asuransi 10 + telekomunikasi·energi·material·properti 8 + konsumen·kesehatan 10. Hanya yang riwayat 1 tahun lengkap (sesi terbaru sama dengan Hang Seng Index) dan fundamental stabil (≥120 sesi; ETF dikecualikan).'],
+      ['<b>5 sumbu 100 poin</b> — Tren & posisi 25 + Kekuatan relatif vs Hang Seng 25 + Volume &amp; Arus 25 + Momentum 15 + Valuasi 10. Arus diproksi dengan lonjakan nilai transaksi (15) + tren 5 hari (10).'],
+      ['<b>Peringkat</b> — S ≥88 / A 72–87 / B 55–71 / C &lt;55; gerbang RS, susunan bearish, pita bawah, dan risk/reward sama seperti di atas.'],
+      ['<b>Level referensi</b> — OHLCV harian (MA 20/60/120, Bollinger 20,2, RSI 14, ATR 14). Harga dalam dolar Hong Kong (HK$, 2 desimal). Volume sesi setengah hari dinormalisasi ke sesi penuh.'],
+      ['<b>Valuasi</b> — PER·PBR vs rata-rata sektor (harmonik tertimbang kapitalisasi, ≥2 saham; sektor 1 saham memakai rata-rata HK/Tiongkok). Merugi/tidak tersedia → netral 5 poin.'],
+      ['<b>Pergeseran Tieri</b> — T dan T-1 dinilai mesin yang sama.'],
+      ['<b>Data</b> — Yahoo Finance chart &amp; quoteSummary; sesi reguler Hong Kong (HKT) pada penutupan.'],
+    ],
+    TW: [
+      ['<b>Universe</b> — 50 saham besar Bursa Taiwan (TWSE): semikonduktor·elektronik·AI 20 + keuangan·asuransi 14 + industri·material·energi·konsumen 13 + telekomunikasi 3. Hanya yang riwayat 1 tahun lengkap (sesi terbaru sama dengan indeks Taiwan Weighted) dan fundamental stabil.'],
+      ['<b>5 sumbu 100 poin</b> — Tren & posisi 25 + Kekuatan relatif vs indeks Taiwan Weighted (TWII) 25 + Volume &amp; Arus 25 + Momentum 15 + Valuasi 10. Arus memakai nilai transaksi dan tren nilai transaksi 5 hari.'],
+      ['<b>Peringkat</b> — S ≥88 / A 72–87 / B 55–71 / C &lt;55; gerbang RS, susunan bearish, pita bawah, dan risk/reward sama seperti di atas.'],
+      ['<b>Level referensi</b> — OHLCV harian (MA 20/60/120, Bollinger 20,2, RSI 14, ATR 14). Harga dalam dolar Taiwan Baru (NT$, 2 desimal).'],
+      ['<b>Valuasi</b> — PER·PBR vs rata-rata sektor (harmonik tertimbang kapitalisasi, ≥2 saham; sektor 1 saham memakai rata-rata Taiwan). Merugi/tidak tersedia → netral 5 poin.'],
+      ['<b>Pergeseran Tieri</b> — T dan T-1 dinilai mesin yang sama.'],
+      ['<b>Data</b> — Yahoo Finance chart &amp; quoteSummary; sesi reguler TWSE (09:00–13:30 TST) pada penutupan.'],
+    ],
+    IN: [
+      ['<b>Universe</b> — 49 saham besar Bursa Nasional India (NSE): IT·software 6 + bank·NBFC·asuransi 12 + energi·material·industri 14 + konsumen·otomotif·telekomunikasi 13 + farmasi·kesehatan·infrastruktur 4. Hanya yang riwayat 1 tahun lengkap (sesi terbaru sama dengan Nifty 50) dan fundamental stabil.'],
+      ['<b>5 sumbu 100 poin</b> — Tren & posisi 25 + Kekuatan relatif vs Nifty 50 25 + Volume &amp; Arus 25 + Momentum 15 + Valuasi 10. Arus memakai nilai transaksi dan tren nilai transaksi 5 hari.'],
+      ['<b>Peringkat</b> — S ≥88 / A 72–87 / B 55–71 / C &lt;55; gerbang RS, susunan bearish, pita bawah, dan risk/reward sama seperti di atas.'],
+      ['<b>Level referensi</b> — OHLCV harian (MA 20/60/120, Bollinger 20,2, RSI 14, ATR 14). Harga dalam rupee India (₹, 2 desimal).'],
+      ['<b>Valuasi</b> — PER·PBR vs rata-rata sektor (harmonik tertimbang kapitalisasi, ≥2 saham; sektor 1 saham memakai rata-rata India). Merugi/tidak tersedia → netral 5 poin.'],
+      ['<b>Pergeseran Tieri</b> — T dan T-1 dinilai mesin yang sama.'],
+      ['<b>Data</b> — Yahoo Finance chart &amp; quoteSummary; sesi reguler NSE (09:15–15:30 IST) pada penutupan.'],
+    ],
+    CA: [
+      ['<b>Universe</b> — 36 saham besar Bursa Toronto (TSX): bank·asuransi·manajemen aset 10 + energi·pipeline 7 + software·layanan informasi 4 + perkeretaapian·pertambangan·industri 8 + telekomunikasi·ritel·konsumen 7. Hanya yang riwayat 1 tahun lengkap (sesi terbaru sama dengan S&amp;P/TSX Composite) dan fundamental stabil.'],
+      ['<b>5 sumbu 100 poin</b> — Tren & posisi 25 + Kekuatan relatif vs S&amp;P/TSX Composite 25 + Volume &amp; Arus 25 + Momentum 15 + Valuasi 10. Arus memakai nilai transaksi dan tren nilai transaksi 5 hari.'],
+      ['<b>Peringkat</b> — S ≥88 / A 72–87 / B 55–71 / C &lt;55; gerbang RS, susunan bearish, pita bawah, dan risk/reward sama seperti di atas.'],
+      ['<b>Level referensi</b> — OHLCV harian (MA 20/60/120, Bollinger 20,2, RSI 14, ATR 14). Harga dalam dolar Kanada (C$, 2 desimal).'],
+      ['<b>Valuasi</b> — PER·PBR vs rata-rata sektor (harmonik tertimbang kapitalisasi, ≥2 saham; sektor 1 saham memakai rata-rata Kanada). Merugi/tidak tersedia → netral 5 poin.'],
+      ['<b>Pergeseran Tieri</b> — T dan T-1 dinilai mesin yang sama.'],
+      ['<b>Data</b> — Yahoo Finance chart &amp; quoteSummary; sesi reguler TSX (ET) pada penutupan.'],
+    ],
+    AU: [
+      ['<b>Universe</b> — 36 saham besar Bursa Australia (ASX): pertambangan·energi 7 + bank·asuransi·bursa 8 + kesehatan 6 + telekomunikasi·software·media 8 + ritel·infrastruktur·industri 7. Hanya yang riwayat 1 tahun lengkap (sesi terbaru sama dengan S&amp;P/ASX 200) dan fundamental stabil.'],
+      ['<b>5 sumbu 100 poin</b> — Tren & posisi 25 + Kekuatan relatif vs S&amp;P/ASX 200 25 + Volume &amp; Arus 25 + Momentum 15 + Valuasi 10. Arus memakai nilai transaksi dan tren nilai transaksi 5 hari.'],
+      ['<b>Peringkat</b> — S ≥88 / A 72–87 / B 55–71 / C &lt;55; gerbang RS, susunan bearish, pita bawah, dan risk/reward sama seperti di atas.'],
+      ['<b>Level referensi</b> — OHLCV harian (MA 20/60/120, Bollinger 20,2, RSI 14, ATR 14). Harga dalam dolar Australia (A$, 2 desimal).'],
+      ['<b>Valuasi</b> — PER·PBR vs rata-rata sektor (harmonik tertimbang kapitalisasi, ≥2 saham; sektor 1 saham memakai rata-rata Australia). Merugi/tidak tersedia → netral 5 poin.'],
+      ['<b>Pergeseran Tieri</b> — T dan T-1 dinilai mesin yang sama.'],
+      ['<b>Data</b> — Yahoo Finance chart &amp; quoteSummary; sesi reguler ASX (AEST) pada penutupan.'],
+    ],
+    EU: [
+      ['<b>Universe</b> — 50 saham besar 6 bursa Eropa (Amsterdam·Paris·Frankfurt·London·Zurich·Kopenhagen): teknologi·industri 11 + barang mewah·konsumen 10 + keuangan·asuransi 10 + kesehatan·farmasi 7 + energi·material·utilitas 8 + telekomunikasi·barang konsumsi 4. Hanya yang riwayat 1 tahun lengkap dan fundamental stabil.'],
+      ['<b>5 sumbu 100 poin</b> — Tren & posisi 25 + Kekuatan relatif vs STOXX Europe 600 25 + Volume &amp; Arus 25 + Momentum 15 + Valuasi 10. Arus memakai nilai transaksi dan tren nilai transaksi 5 hari.'],
+      ['<b>Peringkat</b> — S ≥88 / A 72–87 / B 55–71 / C &lt;55; gerbang RS, susunan bearish, pita bawah, dan risk/reward sama seperti di atas.'],
+      ['<b>Level referensi</b> — OHLCV harian (MA 20/60/120, Bollinger 20,2, RSI 14, ATR 14). Harga dalam mata uang lokal masing-masing saham (€, £, CHF, kr); saham London dikonversi dari pence (GBp) ke pound (£).'],
+      ['<b>Kalender bursa</b> — Hari libur tiap bursa berbeda, jadi kartu saham memakai tanggal sesi terbaru bursanya masing-masing.'],
+      ['<b>Valuasi</b> — PER·PBR vs rata-rata sektor (harmonik tertimbang kapitalisasi, ≥2 saham; sektor 1 saham memakai rata-rata Eropa). Merugi/tidak tersedia → netral 5 poin.'],
+      ['<b>Pergeseran Tieri</b> — T dan T-1 dinilai mesin yang sama.'],
+      ['<b>Data</b> — Yahoo Finance chart &amp; quoteSummary.'],
+    ],
+    ID: [
+      ['<b>Universe</b> — 35 saham besar Bursa Efek Indonesia (IDX): bank·keuangan syariah 6 + telekomunikasi·digital 5 + energi·pertambangan·kimia 10 + konsumen·kesehatan 10 + industri·infrastruktur 4. Hanya yang riwayat 1 tahun lengkap (sesi terbaru sama dengan IDX Composite) dan fundamental stabil.'],
+      ['<b>5 sumbu 100 poin</b> — Tren & posisi 25 + Kekuatan relatif vs IDX Composite (JKSE) 25 + Volume &amp; Arus 25 + Momentum 15 + Valuasi 10. Arus memakai nilai transaksi dan tren nilai transaksi 5 hari.'],
+      ['<b>Peringkat</b> — S ≥88 / A 72–87 / B 55–71 / C &lt;55; gerbang RS, susunan bearish, pita bawah, dan risk/reward sama seperti di atas.'],
+      ['<b>Level referensi</b> — OHLCV harian (MA 20/60/120, Bollinger 20,2, RSI 14, ATR 14). Harga dalam rupiah (Rp) dengan pemisah ribuan, bilangan bulat.'],
+      ['<b>Valuasi</b> — PER·PBR vs rata-rata sektor (harmonik tertimbang kapitalisasi, ≥2 saham; sektor 1 saham memakai rata-rata Indonesia). Merugi/tidak tersedia → netral 5 poin.'],
+      ['<b>Pergeseran Tieri</b> — T dan T-1 dinilai mesin yang sama.'],
+      ['<b>Data</b> — Yahoo Finance chart &amp; quoteSummary; sesi reguler IDX (WIB) pada penutupan.'],
+    ],
+  };
   function rulesList() {
     var byMk = RULES_TEXT[state.country] || RULES_TEXT.US;
+    if (state.lang === 'id' && RULES_TEXT_ID[state.country]) return RULES_TEXT_ID[state.country];
     return byMk[state.lang] || byMk.en;
   }
   var FOOT_LINKS = [['methodology', 'nav_methodology'], ['glossary', 'nav_glossary'], ['about', 'nav_about'],
@@ -2060,7 +2330,7 @@
   }
   function lvAvgFs(txt) {
     var len = String(txt).length;
-    return len <= 9 ? 11.5 : (len <= 12 ? 11 : (len <= 15 ? 10.25 : 9.75));
+    return len <= 9 ? 11.5 : (len <= 12 ? 11 : (len <= 15 ? 10.25 : (len <= 19 ? 9.5 : 8.8)));
   }
   function cardHTML(s) {
     var lv = s.levels, cur = s.currency;
@@ -2137,6 +2407,7 @@
       if (lg === 'ko') return base + ' — 10일 ' + a + ' · 20일 ' + b + ' (' + bench + ' 대비; 종목 10일 ' + r10 + '%, 20일 ' + r20 + '%)';
       if (lg === 'ja') return base + ' — 10日 ' + a + ' · 20日 ' + b + '（' + bench + ' 比；銘柄 10日 ' + r10 + '%、20日 ' + r20 + '%）';
       if (lg === 'zh') return base + ' — 10日 ' + a + ' · 20日 ' + b + '（较' + bench + '；个股10日 ' + r10 + '%、20日 ' + r20 + '%）';
+      if (lg === 'id') return base + ' — 10 hari ' + a + ' · 20 hari ' + b + ' vs ' + bench + ' (saham 10 hari ' + r10 + '%, 20 hari ' + r20 + '%)';
       return base + ' — 10-day ' + a + ' · 20-day ' + b + ' vs ' + bench + ' (stock 10-day ' + r10 + '%, 20-day ' + r20 + '%)';
     }
     if (k === 'flow') {
@@ -2144,18 +2415,21 @@
         if (lg === 'ko') return '최근 5거래일 외인·기관 동반 순매수 ' + f.both_buy_days + '일·단독 ' + f.single_buy_days + '일 (외국인 연속 순매수 ' + f.foreign_consec_buy + '일) · 거래량 20일 평균 대비 ' + f.volume_ratio_pct + '% (' + st(f, 'volume_state') + ')';
         if (lg === 'ja') return '直近5営業日の外国人・機関純買い：同時 ' + f.both_buy_days + '日・単独 ' + f.single_buy_days + '日（外国人連続純買い ' + f.foreign_consec_buy + '日）· 出来高は20日平均比 ' + f.volume_ratio_pct + '%（' + st(f, 'volume_state') + '）';
         if (lg === 'zh') return '近5个交易日外资与机构净买入：同步 ' + f.both_buy_days + '日·单边 ' + f.single_buy_days + '日（外资连续净买入 ' + f.foreign_consec_buy + '日）· 成交量为20日平均的 ' + f.volume_ratio_pct + '%（' + st(f, 'volume_state') + '）';
+        if (lg === 'id') return 'Beli bersih asing & institusi 5 sesi terakhir: gabungan ' + f.both_buy_days + 'h · tunggal ' + f.single_buy_days + 'h (asing beruntun ' + f.foreign_consec_buy + 'h) · Volume ' + f.volume_ratio_pct + '% rata-rata 20 hari (' + st(f, 'volume_state') + ')';
         return 'Last 5 sessions foreign & institutional net buying: both ' + f.both_buy_days + 'd · single ' + f.single_buy_days + 'd (foreign streak ' + f.foreign_consec_buy + 'd) · Volume ' + f.volume_ratio_pct + '% of 20-day avg (' + st(f, 'volume_state') + ')';
       }
       var s1;
       if (lg === 'ko') s1 = '거래대금 20일 평균 대비 ' + f.volume_ratio_pct + '% (' + st(f, 'volume_state') + ')';
       else if (lg === 'ja') s1 = '売買代金は20日平均比 ' + f.volume_ratio_pct + '%（' + st(f, 'volume_state') + '）';
       else if (lg === 'zh') s1 = '成交额为20日平均的 ' + f.volume_ratio_pct + '%（' + st(f, 'volume_state') + '）';
+      else if (lg === 'id') s1 = 'Nilai transaksi ' + f.volume_ratio_pct + '% dari rata-rata 20 hari (' + st(f, 'volume_state') + ')';
       else s1 = 'Trading value ' + f.volume_ratio_pct + '% of 20-day avg (' + st(f, 'volume_state') + ')';
       var s2;
       if (f.tv_trend_ratio_pct != null) {
         if (lg === 'ko') s2 = ' · 5일 거래대금 추세 ' + f.tv_trend_ratio_pct + '% (' + tvShort(f) + ')';
         else if (lg === 'ja') s2 = ' · 5日売買代金トレンド ' + f.tv_trend_ratio_pct + '%（' + tvShort(f) + '）';
         else if (lg === 'zh') s2 = ' · 5日成交额趋势 ' + f.tv_trend_ratio_pct + '%（' + tvShort(f) + '）';
+        else if (lg === 'id') s2 = ' · tren arus 5 hari ' + f.tv_trend_ratio_pct + '% (' + tvShort(f) + ')';
         else s2 = ' · 5-day flow trend ' + f.tv_trend_ratio_pct + '% (' + tvShort(f) + ')';
       } else { s2 = ' · ' + tvShort(f); }
       return s1 + s2;
@@ -2175,6 +2449,7 @@
         if (lg === 'ko') perTxt += ' (업종 평균 ' + v.industry_per.toFixed(2) + '배 대비 ' + sv + (pctv > 0 ? ' 높음' : (pctv < 0 ? ' 낮음' : ' 동일')) + ')';
         else if (lg === 'ja') perTxt += '（平均 ' + v.industry_per.toFixed(2) + '倍より ' + Math.abs(pctv) + '%' + (pctv > 0 ? '高い' : (pctv < 0 ? '低い' : '同水準')) + '）';
         else if (lg === 'zh') perTxt += '（较平均 ' + v.industry_per.toFixed(2) + '倍 ' + (pctv > 0 ? '高 ' + pctv + '%' : (pctv < 0 ? '低 ' + Math.abs(pctv) + '%' : '持平')) + '）';
+        else if (lg === 'id') perTxt += ' (rata-rata ' + v.industry_per.toFixed(2) + 'x, ' + sv + ' vs rata-rata)';
         else perTxt += ' (peer ' + v.industry_per.toFixed(2) + 'x, ' + sv + ' vs peer)';
       }
       parts.push(perTxt);
@@ -2185,6 +2460,7 @@
         if (lg === 'ko') pbrTxt += ' (업종 평균 ' + v.industry_pbr.toFixed(2) + '배)';
         else if (lg === 'ja') pbrTxt += '（平均 ' + v.industry_pbr.toFixed(2) + '倍）';
         else if (lg === 'zh') pbrTxt += '（平均 ' + v.industry_pbr.toFixed(2) + '倍）';
+        else if (lg === 'id') pbrTxt += ' (rata-rata ' + v.industry_pbr.toFixed(2) + 'x)';
         else pbrTxt += ' (peer ' + v.industry_pbr.toFixed(2) + 'x)';
       }
       parts.push(pbrTxt);
@@ -2194,6 +2470,7 @@
       if (lg === 'ko') parts.push(v.peer_label + ' 기준');
       else if (lg === 'ja') parts.push(langField(v, 'peer_label') + '基準');
       else if (lg === 'zh') parts.push('较' + langField(v, 'peer_label'));
+      else if (lg === 'id') parts.push('vs ' + langField(v, 'peer_label'));
       else parts.push('vs ' + (v.peer_label_en || 'peer group'));
     }
     return parts.join(' · ');
@@ -2221,8 +2498,9 @@
     }).join('');
     var flowVal = lg === 'ko' ? ('동반 ' + f.both_buy_days + '일 · 단독 ' + f.single_buy_days + '일')
       : (lg === 'en' ? ('both ' + f.both_buy_days + 'd · single ' + f.single_buy_days + 'd')
-        : (lg === 'ja' ? ('同時 ' + f.both_buy_days + '日 · 単独 ' + f.single_buy_days + '日') : ('同步 ' + f.both_buy_days + '日 · 单边 ' + f.single_buy_days + '日')));
-    var streakVal = t('flow_foreign_streak') + ' ' + f.foreign_consec_buy + (lg === 'ko' || lg === 'ja' || lg === 'zh' ? (lg === 'ja' ? '日' : (lg === 'zh' ? '日' : '일')) : 'd');
+        : (lg === 'ja' ? ('同時 ' + f.both_buy_days + '日 · 単独 ' + f.single_buy_days + '日')
+          : (lg === 'id' ? ('gabungan ' + f.both_buy_days + 'h · tunggal ' + f.single_buy_days + 'h') : ('同步 ' + f.both_buy_days + '日 · 单边 ' + f.single_buy_days + ' 日'))));
+    var streakVal = t('flow_foreign_streak') + ' ' + f.foreign_consec_buy + (lg === 'ko' || lg === 'ja' || lg === 'zh' ? (lg === 'ja' ? '日' : (lg === 'zh' ? '日' : '일')) : (lg === 'id' ? 'h' : 'd'));
     var flowCell = f.model === 'kr_supply'
       ? cell(t('m_flow'), flowVal, streakVal)
       : cell(t('m_flow_us'), f.tv_trend_ratio_pct != null ? f.tv_trend_ratio_pct + '%' : '-', esc(tvShort(f)));
@@ -2305,7 +2583,7 @@
     renderCommunity();
   }
   function parseHash() {
-    var m = /stock=(KR|US|JP|HK):([0-9A-Za-z.\-]+)/.exec(location.hash || '');
+    var m = /stock=(KR|US|JP|HK|TW|IN|CA|AU|EU|ID):([0-9A-Za-z.\-]+)/.exec(location.hash || '');
     if (m && BY[m[1]] && BY[m[1]][m[2]]) return { mk: m[1], ticker: m[2] };
     return null;
   }
@@ -2325,8 +2603,8 @@
       var tkRaw = sp.get('stock') || '';
       var lg = String(sp.get('lang') || '').toLowerCase();
       res = {};
-      if (mk === 'KR' || mk === 'US' || mk === 'JP' || mk === 'HK') res.mk = mk;
-      if (lg === 'ko' || lg === 'en' || lg === 'ja' || lg === 'zh') res.lang = lg;
+      if (mk && ORDER.indexOf(mk) >= 0) res.mk = mk;
+      if (lg && LANGS.indexOf(lg) >= 0) res.lang = lg;
       if (res.mk && tkRaw) { var tk = resolveTicker(res.mk, tkRaw); if (tk) res.ticker = tk; }
       if (!res.mk && !res.lang && !res.ticker) res = null;
     } catch (e) { res = null; }
@@ -2805,6 +3083,7 @@
       $('basisModal').querySelector('.sheet').scrollTop = 0;
     });
     document.addEventListener('click', function (e) {
+      if (e.target && e.target.closest && !e.target.closest('#countryMoreWrap')) closeMoreMenu();
       var btn = e.target.closest ? e.target.closest('[data-close]') : null;
       if (btn) { hideModal(btn.getAttribute('data-close')); if (btn.getAttribute('data-close') === 'loginModal') comm.pending = null; return; }
       var mv = e.target.closest ? e.target.closest('.mchip, .mover, .tile') : null;
@@ -2851,6 +3130,7 @@
       else if (state.detail) closeDetail(true);
     });
     document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && $('countryMoreWrap') && $('countryMoreWrap').classList.contains('open')) { closeMoreMenu(); return; }
       if (e.key !== 'Escape') return;
       if (!$('infoModal').hidden) { hideModal('infoModal'); return; }
       if (!$('loginModal').hidden) { hideModal('loginModal'); comm.pending = null; return; }

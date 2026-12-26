@@ -1,0 +1,51 @@
+﻿rank,ticker,name,name_ko,group,kind,exchange,benchmark,note
+1,2330.TW,TSMC,대만반도체(TSMC),tech,stock,TWSE,^TWII,파운드리 세계 1위
+2,2317.TW,Hon Hai Precision Industry,혼하이정밀(폭스콘),tech,stock,TWSE,^TWII,아이폰 조립·AI 서버
+3,2454.TW,MediaTek,미디어텍,tech,stock,TWSE,^TWII,모바일 AP·AI 칩
+4,2308.TW,Delta Electronics,델타일렉트로닉스,tech,stock,TWSE,^TWII,전원공급·AI 데이터센터
+5,2382.TW,Quanta Computer,콴타컴퓨터,tech,stock,TWSE,^TWII,AI 서버 노트북 ODM
+6,2303.TW,United Microelectronics,UMC(연전),tech,stock,TWSE,^TWII,성숙공정 파운드리
+7,3711.TW,ASE Technology Holding,ASE테크놀로지,tech,stock,TWSE,^TWII,반도체 후공정 패키징
+8,2357.TW,ASUSTeK Computer,에이수스,tech,stock,TWSE,^TWII,노트북·그래픽카드·AI 서버
+9,2354.TW,Foxconn Technology,폭스콘테크놀로지,tech,stock,TWSE,^TWII,전자부품·케이스
+10,2395.TW,Advantech,어드밴텍,tech,stock,TWSE,^TWII,산업용 PC·AIoT
+11,3008.TW,Largan Precision,라간정밀,tech,stock,TWSE,^TWII,스마트폰 카메라 렌즈
+12,3034.TW,Novatek Microelectronics,노바텍,tech,stock,TWSE,^TWII,디스플레이 구동칩
+13,3231.TW,Wistron,위스트론,tech,stock,TWSE,^TWII,AI 서버·전자제품 ODM
+14,2379.TW,Realtek Semiconductor,리얼텍,tech,stock,TWSE,^TWII,통신·오디오 칩
+15,2377.TW,Micro-Star International,MSI,tech,stock,TWSE,^TWII,게이밍 노트북·마더보드
+16,6669.TW,Wiwynn,위윈,tech,stock,TWSE,^TWII,하이퍼스케일 AI 서버
+17,2345.TW,Accton Technology,액톤테크놀로지,tech,stock,TWSE,^TWII,네트워크 스위치
+18,2383.TW,Elite Material,일라이드머티리얼,tech,stock,TWSE,^TWII,AI 서버용 CCL 기판
+19,3661.TW,Alchip Technologies,알칩,tech,stock,TWSE,^TWII,ASIC 설계 서비스
+20,3443.TW,Global Unichip,글로벌유니칩,tech,stock,TWSE,^TWII,ASIC 설계 서비스
+21,2881.TW,Fubon Financial Holding,푸본금융,finance,stock,TWSE,^TWII,은행·보험·증권
+22,2882.TW,Cathay Financial Holding,차이양금융,finance,stock,TWSE,^TWII,생명보험 중심
+23,2891.TW,CTBC Financial Holding,차이나트러스트(CTBC),finance,stock,TWSE,^TWII,은행·보험
+24,2886.TW,Mega Financial Holding,메가금융,finance,stock,TWSE,^TWII,은행 중심
+25,2884.TW,E.Sun Financial Holding,옥산금융,finance,stock,TWSE,^TWII,은행
+26,2885.TW,Yuanta Financial Holding,위안타금융,finance,stock,TWSE,^TWII,증권·은행
+27,2880.TW,Hua Nan Financial Holdings,화남금융,finance,stock,TWSE,^TWII,은행
+28,2883.TW,KGI Financial Holding,KGI금융,finance,stock,TWSE,^TWII,은행·증권
+29,2892.TW,First Financial Holding,퍼스트금융,finance,stock,TWSE,^TWII,은행
+30,5871.TW,Chailease Holding,차일리즈홀딩스,finance,stock,TWSE,^TWII,중소기업 할부금융
+31,2887.TW,Taishin Financial Holding,타이신금융,finance,stock,TWSE,^TWII,은행
+32,2890.TW,SinoPac Financial Holdings,신오은행(SinoPac),finance,stock,TWSE,^TWII,은행·증권
+33,2801.TW,Chang Hwa Commercial Bank,장화상업은행,finance,stock,TWSE,^TWII,은행
+34,5880.TW,Taiwan Cooperative Financial,대만협동금융,finance,stock,TWSE,^TWII,은행
+35,2412.TW,Chunghwa Telecom,중화전신,telecom,stock,TWSE,^TWII,유선·5G·IDC
+36,3045.TW,Taiwan Mobile,대만대고대,telecom,stock,TWSE,^TWII,이동통신
+37,4904.TW,Far EasTone Telecommunications,위전통신,telecom,stock,TWSE,^TWII,이동통신
+38,1301.TW,Formosa Plastics,포모사플라스틱,industry,stock,TWSE,^TWII,석유화학
+39,1303.TW,Nan Ya Plastics,남아플라스틱,industry,stock,TWSE,^TWII,석유화학·전자재료
+40,1326.TW,Formosa Chemicals & Fibre,포모사케미컬,industry,stock,TWSE,^TWII,석유화학
+41,6505.TW,Formosa Petrochemical,포모사석유화학,industry,stock,TWSE,^TWII,정유
+42,2002.TW,China Steel,차이나스틸,industry,stock,TWSE,^TWII,철강
+43,1101.TW,Taiwan Cement,대만시멘트,industry,stock,TWSE,^TWII,시멘트·에너지
+44,2603.TW,Evergreen Marine,장영해운,industry,stock,TWSE,^TWII,컨테이너 해운
+45,2609.TW,Yang Ming Marine Transport,양명해운,industry,stock,TWSE,^TWII,컨테이너 해운
+46,2615.TW,Wan Hai Lines,만해통운,industry,stock,TWSE,^TWII,컨테이너 해운
+47,2618.TW,EVA Airways,에바항공,industry,stock,TWSE,^TWII,항공
+48,1216.TW,Uni-President Enterprises,통일기업,industry,stock,TWSE,^TWII,식품
+49,2912.TW,President Chain Store,파리인(통일초상),industry,stock,TWSE,^TWII,편의점 유통
+50,2207.TW,Hotai Motor,화태자동차,industry,stock,TWSE,^TWII,도요타 대만 판매

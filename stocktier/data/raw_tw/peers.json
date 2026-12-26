@@ -1,0 +1,130 @@
+{
+ "source": "Yahoo Finance quoteSummary (trailingPE, priceToBook, marketCap)",
+ "method": "시총 가중 조화평균 Σcap / Σ(cap/지표), 양수 값만",
+ "universe_per_avg": 20.0229,
+ "universe_pbr_avg": 3.8693,
+ "sectors": {
+  "Basic Materials": {
+   "name": "Basic Materials",
+   "name_ko": "소재",
+   "members": [
+    "1301.TW",
+    "1326.TW",
+    "2002.TW",
+    "1101.TW"
+   ],
+   "per_avg": 31.9234,
+   "pbr_avg": 0.6463,
+   "basis": "섹터 구성 종목 시총 가중 조화평균"
+  },
+  "Communication Services": {
+   "name": "Communication Services",
+   "name_ko": "커뮤니케이션 서비스",
+   "members": [
+    "2412.TW",
+    "4904.TW"
+   ],
+   "per_avg": 29.4398,
+   "pbr_avg": 3.5962,
+   "basis": "섹터 구성 종목 시총 가중 조화평균"
+  },
+  "Consumer Cyclical": {
+   "name": "Consumer Cyclical",
+   "name_ko": "경기소비재",
+   "members": [
+    "3045.TW",
+    "2207.TW"
+   ],
+   "per_avg": 17.7233,
+   "pbr_avg": 3.8384,
+   "basis": "섹터 구성 종목 시총 가중 조화평균"
+  },
+  "Consumer Defensive": {
+   "name": "Consumer Defensive",
+   "name_ko": "필수소비재",
+   "members": [
+    "1216.TW",
+    "2912.TW"
+   ],
+   "per_avg": 18.2639,
+   "pbr_avg": 3.4248,
+   "basis": "섹터 구성 종목 시총 가중 조화평균"
+  },
+  "Energy": {
+   "name": "Energy",
+   "name_ko": "에너지",
+   "members": [
+    "6505.TW"
+   ],
+   "per_avg": 20.0229,
+   "pbr_avg": 3.8693,
+   "basis": "구성 종목 2개 미만 → 대만 전체 종목 평균으로 대체"
+  },
+  "Financial Services": {
+   "name": "Financial Services",
+   "name_ko": "금융",
+   "members": [
+    "2881.TW",
+    "2882.TW",
+    "2891.TW",
+    "2886.TW",
+    "2884.TW",
+    "2885.TW",
+    "2880.TW",
+    "2883.TW",
+    "2892.TW",
+    "5871.TW",
+    "2887.TW",
+    "2890.TW",
+    "2801.TW",
+    "5880.TW"
+   ],
+   "per_avg": 13.2851,
+   "pbr_avg": 1.4082,
+   "basis": "섹터 구성 종목 시총 가중 조화평균"
+  },
+  "Industrials": {
+   "name": "Industrials",
+   "name_ko": "산업재",
+   "members": [
+    "2603.TW",
+    "2609.TW",
+    "2615.TW",
+    "2618.TW"
+   ],
+   "per_avg": 7.0413,
+   "pbr_avg": 0.9213,
+   "basis": "섹터 구성 종목 시총 가중 조화평균"
+  },
+  "Technology": {
+   "name": "Technology",
+   "name_ko": "기술",
+   "members": [
+    "2330.TW",
+    "2317.TW",
+    "2454.TW",
+    "2308.TW",
+    "2382.TW",
+    "2303.TW",
+    "3711.TW",
+    "2357.TW",
+    "2354.TW",
+    "2395.TW",
+    "3008.TW",
+    "3034.TW",
+    "3231.TW",
+    "2379.TW",
+    "2377.TW",
+    "6669.TW",
+    "2345.TW",
+    "2383.TW",
+    "3661.TW",
+    "3443.TW",
+    "1303.TW"
+   ],
+   "per_avg": 22.0455,
+   "pbr_avg": 6.0764,
+   "basis": "섹터 구성 종목 시총 가중 조화평균"
+  }
+ }
+}

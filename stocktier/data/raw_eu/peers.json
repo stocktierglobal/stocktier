@@ -1,0 +1,148 @@
+{
+ "source": "Yahoo Finance quoteSummary (trailingPE, priceToBook, marketCap)",
+ "method": "시총 가중 조화평균 Σcap / Σ(cap/지표), 양수 값만",
+ "universe_per_avg": 16.549,
+ "universe_pbr_avg": 3.099,
+ "sectors": {
+  "Basic Materials": {
+   "name": "Basic Materials",
+   "name_ko": "소재",
+   "members": [
+    "AI.PA",
+    "BAS.DE",
+    "HEI.DE"
+   ],
+   "per_avg": 25.581,
+   "pbr_avg": 2.3243,
+   "basis": "섹터 구성 종목 시총 가중 조화평균"
+  },
+  "Communication Services": {
+   "name": "Communication Services",
+   "name_ko": "커뮤니케이션 서비스",
+   "members": [
+    "DTE.DE",
+    "ORA.PA",
+    "SCMN.SW"
+   ],
+   "per_avg": 10.642,
+   "pbr_avg": 2.1007,
+   "basis": "섹터 구성 종목 시총 가중 조화평균"
+  },
+  "Consumer Cyclical": {
+   "name": "Consumer Cyclical",
+   "name_ko": "경기소비재",
+   "members": [
+    "MC.PA",
+    "RMS.PA",
+    "RNO.PA",
+    "STLAP.PA"
+   ],
+   "per_avg": 19.6512,
+   "pbr_avg": 1.996,
+   "basis": "섹터 구성 종목 시총 가중 조화평균"
+  },
+  "Consumer Defensive": {
+   "name": "Consumer Defensive",
+   "name_ko": "필수소비재",
+   "members": [
+    "OR.PA",
+    "BN.PA",
+    "HEIA.AS",
+    "AD.AS",
+    "ULVR.L"
+   ],
+   "per_avg": 22.9072,
+   "pbr_avg": 4.7909,
+   "basis": "섹터 구성 종목 시총 가중 조화평균"
+  },
+  "Energy": {
+   "name": "Energy",
+   "name_ko": "에너지",
+   "members": [
+    "TTE.PA",
+    "SHEL.L"
+   ],
+   "per_avg": 9.0268,
+   "pbr_avg": 1.4792,
+   "basis": "섹터 구성 종목 시총 가중 조화평균"
+  },
+  "Financial Services": {
+   "name": "Financial Services",
+   "name_ko": "금융",
+   "members": [
+    "ALV.DE",
+    "MUV2.DE",
+    "CS.PA",
+    "BNP.PA",
+    "DBK.DE",
+    "DB1.DE",
+    "INGA.AS",
+    "UBSG.SW",
+    "ZURN.SW",
+    "HSBA.L"
+   ],
+   "per_avg": 12.5745,
+   "pbr_avg": 1.7194,
+   "basis": "섹터 구성 종목 시총 가중 조화평균"
+  },
+  "Healthcare": {
+   "name": "Healthcare",
+   "name_ko": "헬스케어",
+   "members": [
+    "EL.PA",
+    "NOVO-B.CO",
+    "SAN.PA",
+    "NOVN.SW",
+    "BAYN.DE",
+    "LONN.SW",
+    "AZN.L",
+    "GSK.L"
+   ],
+   "per_avg": 14.1913,
+   "pbr_avg": 4.4951,
+   "basis": "섹터 구성 종목 시총 가중 조화평균"
+  },
+  "Industrials": {
+   "name": "Industrials",
+   "name_ko": "산업재",
+   "members": [
+    "SIE.DE",
+    "SU.PA",
+    "AIR.PA",
+    "SAF.PA",
+    "RHM.DE",
+    "ABBN.SW",
+    "ENR.DE",
+    "RR.L",
+    "DG.PA",
+    "SGO.PA"
+   ],
+   "per_avg": 26.8932,
+   "pbr_avg": 5.107,
+   "basis": "섹터 구성 종목 시총 가중 조화평균"
+  },
+  "Technology": {
+   "name": "Technology",
+   "name_ko": "기술",
+   "members": [
+    "ASML.AS",
+    "SAP.DE",
+    "IFX.DE"
+   ],
+   "per_avg": 33.7036,
+   "pbr_avg": 8.9605,
+   "basis": "섹터 구성 종목 시총 가중 조화평균"
+  },
+  "Utilities": {
+   "name": "Utilities",
+   "name_ko": "유틸리티",
+   "members": [
+    "RWE.DE",
+    "ENGI.PA"
+   ],
+   "per_avg": 23.513,
+   "pbr_avg": 1.5157,
+   "basis": "섹터 구성 종목 시총 가중 조화평균"
+  }
+ }
+}

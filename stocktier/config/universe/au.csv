@@ -1,0 +1,37 @@
+﻿rank,ticker,name,name_ko,group,kind,exchange,benchmark,note
+1,BHP.AX,BHP Group,BHP,materials,stock,ASX,^AXJO,세계 최대 광업
+2,RIO.AX,Rio Tinto,리오틴토,materials,stock,ASX,^AXJO,철광석·알루미늄·구리
+3,FMG.AX,Fortescue,포티스큐,materials,stock,ASX,^AXJO,철광석
+4,WDS.AX,Woodside Energy,우드사이드에너지,materials,stock,ASX,^AXJO,LNG·석유
+5,STO.AX,Santos,샌토스,materials,stock,ASX,^AXJO,천연가스
+6,MIN.AX,Mineral Resources,미네랄리소스,materials,stock,ASX,^AXJO,리튬·철광석
+7,PLS.AX,Pilbara Minerals,필바라미네랄스,materials,stock,ASX,^AXJO,리튬
+8,CBA.AX,Commonwealth Bank of Australia,커먼웰스은행,finance,stock,ASX,^AXJO,호주 최대 은행
+9,NAB.AX,National Australia Bank,NAB,finance,stock,ASX,^AXJO,은행
+10,WBC.AX,Westpac Banking,웨스트팩,finance,stock,ASX,^AXJO,은행
+11,ANZ.AX,ANZ Group,ANZ,finance,stock,ASX,^AXJO,은행
+12,MQG.AX,Macquarie Group,맥쿼리그룹,finance,stock,ASX,^AXJO,투자은행·인프라
+13,QBE.AX,QBE Insurance Group,QBE보험,finance,stock,ASX,^AXJO,손해보험
+14,SUN.AX,Suncorp Group,선코프,finance,stock,ASX,^AXJO,은행·보험
+15,ASX.AX,ASX,ASX,finance,stock,ASX,^AXJO,증권거래소
+16,CSL.AX,CSL,CSL,healthcare,stock,ASX,^AXJO,혈장·백신
+17,COH.AX,Cochlear,코클리어,healthcare,stock,ASX,^AXJO,인공와우
+18,RMD.AX,ResMed,레즈메드,healthcare,stock,ASX,^AXJO,수면무호흡 의료기기
+19,SHL.AX,Sonic Healthcare,소닉헬스케어,healthcare,stock,ASX,^AXJO,진단검사
+20,RHC.AX,Ramsay Health Care,램지헬스케어,healthcare,stock,ASX,^AXJO,민간병원
+21,FPH.AX,Fisher & Paykel Healthcare,피셔앤페이켈,healthcare,stock,ASX,^AXJO,호흡기 의료기기
+22,TLS.AX,Telstra Group,텔스트라,tech,stock,ASX,^AXJO,호주 최대 통신
+23,WTC.AX,WiseTech Global,와이즈테크,tech,stock,ASX,^AXJO,물류 소프트웨어
+24,XRO.AX,Xero,제로,tech,stock,ASX,^AXJO,중소기업 회계 소프트웨어
+25,REA.AX,REA Group,REA그룹,tech,stock,ASX,^AXJO,부동산 포털
+26,NXT.AX,NEXTDC,넥스트DC,tech,stock,ASX,^AXJO,데이터센터
+27,CPU.AX,Computershare,컴퓨터셰어,tech,stock,ASX,^AXJO,주식 등록·금융 서비스
+28,ALL.AX,Aristocrat Leisure,아리스토크랫,tech,stock,ASX,^AXJO,게임·슬롯머신
+29,CAR.AX,CAR Group,카그룹,tech,stock,ASX,^AXJO,자동차 포털
+30,WES.AX,Wesfarmers,웨스파머스,industry,stock,ASX,^AXJO,Bunnings·Kmart·화학
+31,WOW.AX,Woolworths Group,울워스,industry,stock,ASX,^AXJO,식품 유통
+32,COL.AX,Coles Group,콜스,industry,stock,ASX,^AXJO,식품 유통
+33,TCL.AX,Transurban Group,트랜스어반,industry,stock,ASX,^AXJO,유료도로
+34,ORG.AX,Origin Energy,오리진에너지,industry,stock,ASX,^AXJO,발전·가스
+35,GMG.AX,Goodman Group,굿맨그룹,industry,stock,ASX,^AXJO,산업용 물류 REIT
+36,QAN.AX,Qantas Airways,콴타스항공,industry,stock,ASX,^AXJO,항공

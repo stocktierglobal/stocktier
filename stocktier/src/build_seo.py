@@ -86,6 +86,24 @@ def fmt_price(v, currency):
         return f"¥{f:,.0f}"
     if currency == "HKD":
         return f"HK${f:,.2f}"
+    if currency == "TWD":
+        return f"NT${f:,.2f}"
+    if currency == "INR":
+        return f"₹{f:,.2f}"
+    if currency == "CAD":
+        return f"C${f:,.2f}"
+    if currency == "AUD":
+        return f"A${f:,.2f}"
+    if currency == "IDR":
+        return f"Rp {f:,.0f}"
+    if currency == "EUR":
+        return f"€{f:,.2f}"
+    if currency == "GBP":
+        return f"£{f:,.2f}"
+    if currency == "CHF":
+        return f"CHF {f:,.2f}"
+    if currency in ("DKK", "SEK", "NOK"):
+        return f"kr {f:,.2f}"
     return f"${f:,.2f}"
 
 
@@ -100,6 +118,24 @@ def fmt_price_plain(v, currency):
         return f"¥{f:,.0f}"
     if currency == "HKD":
         return f"HK${f:,.2f}"
+    if currency == "TWD":
+        return f"NT${f:,.2f}"
+    if currency == "INR":
+        return f"₹{f:,.2f}"
+    if currency == "CAD":
+        return f"C${f:,.2f}"
+    if currency == "AUD":
+        return f"A${f:,.2f}"
+    if currency == "IDR":
+        return f"Rp {f:,.0f}"
+    if currency == "EUR":
+        return f"€{f:,.2f}"
+    if currency == "GBP":
+        return f"£{f:,.2f}"
+    if currency == "CHF":
+        return f"CHF {f:,.2f}"
+    if currency in ("DKK", "SEK", "NOK"):
+        return f"kr {f:,.2f}"
     return f"{f:,.2f}"
 
 
@@ -114,6 +150,24 @@ def fmt_price_en(v, currency):
         return f"¥{f:,.0f} JPY"
     if currency == "HKD":
         return f"HK${f:,.2f} HKD"
+    if currency == "TWD":
+        return f"NT${f:,.2f} TWD"
+    if currency == "INR":
+        return f"₹{f:,.2f} INR"
+    if currency == "CAD":
+        return f"C${f:,.2f} CAD"
+    if currency == "AUD":
+        return f"A${f:,.2f} AUD"
+    if currency == "IDR":
+        return f"Rp {f:,.0f} IDR"
+    if currency == "EUR":
+        return f"€{f:,.2f} EUR"
+    if currency == "GBP":
+        return f"£{f:,.2f} GBP"
+    if currency == "CHF":
+        return f"CHF {f:,.2f}"
+    if currency in ("DKK", "SEK", "NOK"):
+        return f"kr {f:,.2f} {currency}"
     return f"${f:,.2f}"
 
 
@@ -130,6 +184,24 @@ def signed_change(v, currency):
         return f"{sgn}¥{a:,.0f}"
     if currency == "HKD":
         return f"{sgn}HK${a:,.2f}"
+    if currency == "TWD":
+        return f"{sgn}NT${a:,.2f}"
+    if currency == "INR":
+        return f"{sgn}₹{a:,.2f}"
+    if currency == "CAD":
+        return f"{sgn}C${a:,.2f}"
+    if currency == "AUD":
+        return f"{sgn}A${a:,.2f}"
+    if currency == "IDR":
+        return f"{sgn}Rp {a:,.0f}"
+    if currency == "EUR":
+        return f"{sgn}€{a:,.2f}"
+    if currency == "GBP":
+        return f"{sgn}£{a:,.2f}"
+    if currency == "CHF":
+        return f"{sgn}CHF {a:,.2f}"
+    if currency in ("DKK", "SEK", "NOK"):
+        return f"{sgn}kr {a:,.2f}"
     return f"{sgn}${a:,.2f}"
 
 
@@ -166,7 +238,14 @@ MARKET_LABEL = {
     "US": ("미국", "United States", "米国", "美国"),
     "JP": ("일본", "Japan", "日本", "日本"),
     "HK": ("홍콩/중국", "Hong Kong / China", "香港・中国", "香港/中国"),
+    "TW": ("대만", "Taiwan", "台湾", "台湾"),
+    "IN": ("인도", "India", "インド", "印度"),
+    "CA": ("캐나다", "Canada", "カナダ", "加拿大"),
+    "AU": ("호주", "Australia", "オーストラリア", "澳大利亚"),
+    "EU": ("유럽", "Europe", "欧州", "欧洲"),
+    "ID": ("인도네시아", "Indonesia", "インドネシア", "印度尼西亚"),
 }
+ALL_MARKETS = ("KR", "US", "JP", "HK", "TW", "IN", "CA", "AU", "EU", "ID")
 
 
 def names_of(s, mk):
@@ -200,6 +279,7 @@ def header_html(prefix, active=None):
       <button type="button" data-set-lang="ko" aria-pressed="false">KO</button>
       <button type="button" data-set-lang="ja" aria-pressed="false">JA</button>
       <button type="button" data-set-lang="zh" aria-pressed="false">ZH</button>
+      <button type="button" data-set-lang="id" aria-pressed="false">ID</button>
     </div>
   </div>
 </header>'''
@@ -644,12 +724,12 @@ def build(global_json_path=None):
         data = json.load(f)
     markets = data.get("markets") or {}
     meta_all = (data.get("meta") or {}).get("markets") or {}
-    order = (data.get("meta") or {}).get("market_order") or [k for k in ("KR", "US", "JP", "HK") if k in markets]
+    order = (data.get("meta") or {}).get("market_order") or [k for k in ALL_MARKETS if k in markets]
 
     pages = []
     counts = {}
     for mk in order:
-        if mk not in ("KR", "US", "JP", "HK"):
+        if mk not in ALL_MARKETS:
             continue
         stocks = (markets.get(mk) or {}).get("stocks") or []
         meta = dict(meta_all.get(mk) or {})
@@ -674,7 +754,7 @@ def build(global_json_path=None):
     with open(os.path.join(SITE, "robots.txt"), "w", encoding="utf-8") as f:
         f.write(robots)
 
-    print(f"  SEO: 종목 페이지 {len(pages)}개 (KR {counts.get('KR', 0)} · US {counts.get('US', 0)} · JP {counts.get('JP', 0)} · HK {counts.get('HK', 0)}) · sitemap {len(sitemap_urls)} URL · robots.txt")
+    print(f"  SEO: 종목 페이지 {len(pages)}개 (" + " · ".join(f"{mk} {counts.get(mk, 0)}" for mk in order if mk in counts) + f") · sitemap {len(sitemap_urls)} URL · robots.txt")
     ok, checks = validate_site(data, pages, sitemap_urls)
     print("\n=== SEO 정적 페이지 검증 ===")
     for name, passed, detail in checks:
@@ -776,9 +856,9 @@ def validate_site(data, pages, sitemap_urls):
         checks.append((name, ok, detail))
         ok_all &= ok
 
-    expected_total = sum(len((data.get("markets") or {}).get(k, {}).get("stocks") or []) for k in ("KR", "US", "JP", "HK"))
-    add("종목 페이지 수 (4개국)", expected_total > 0 and len(pages) == expected_total,
-        f"{len(pages)}/{expected_total} (" + " · ".join(f"{mk} {sum(1 for p in pages if '/' + mk.lower() + '/' in p['url'])}" for mk in ("KR", "US", "JP", "HK")) + ")")
+    expected_total = sum(len((data.get("markets") or {}).get(k, {}).get("stocks") or []) for k in ALL_MARKETS)
+    add("종목 페이지 수 (10개 시장)", expected_total > 0 and len(pages) == expected_total,
+        f"{len(pages)}/{expected_total} (" + " · ".join(f"{mk} {sum(1 for p in pages if '/' + mk.lower() + '/' in p['url'])}" for mk in ALL_MARKETS) + ")")
 
     # 1) 종목 페이지 필수 요소
     bad_canon, bad_meta, bad_og, bad_body, bad_cta, bad_ga, titles, descs = [], [], [], [], [], [], {}, {}
@@ -837,7 +917,7 @@ def validate_site(data, pages, sitemap_urls):
         if not has_single_ga4(txt):
             bad_ga_guides.append(slug)
         metas = {m.get("name"): (m.get("content") or "") for m in c.metas if m.get("name")}
-        lang4 = all(f'data-set-lang="{lg}"' in txt for lg in ("ko", "en", "ja", "zh"))
+        lang4 = all(f'data-set-lang="{lg}"' in txt for lg in ("ko", "en", "ja", "zh", "id"))
         if not (c.titles and metas.get("description") and c.has_ko and c.has_en and lang4 and f"https://stocktierglobal.com/{slug}/" in txt):
             missing_guides.append(slug)
     add("가이드·정책 페이지 6개", not missing_guides,

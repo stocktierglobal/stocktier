@@ -48,7 +48,8 @@ def build(global_json_path=None):
     with open(MINI_HTML, "w", encoding="utf-8") as f:
         f.write(mini_html)
     copied = []
-    for name in ("global_latest.json", "kr_latest.json", "us_latest.json", "jp_latest.json", "hk_latest.json"):
+    for name in ("global_latest.json", "kr_latest.json", "us_latest.json", "jp_latest.json", "hk_latest.json",
+                 "tw_latest.json", "in_latest.json", "ca_latest.json", "au_latest.json", "eu_latest.json", "id_latest.json"):
         src = os.path.join(site_data, name)
         if os.path.exists(src):
             dst = os.path.join(MINI_DIR, name)

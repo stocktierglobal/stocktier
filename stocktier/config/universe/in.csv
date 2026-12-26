@@ -1,0 +1,50 @@
+﻿rank,ticker,name,name_ko,group,kind,exchange,benchmark,note
+1,TCS.NS,Tata Consultancy Services,TCS,it,stock,NSE,^NSEI,IT 서비스
+2,INFY.NS,Infosys,인포시스,it,stock,NSE,^NSEI,IT 서비스
+3,HCLTECH.NS,HCL Technologies,HCL테크놀로지,it,stock,NSE,^NSEI,IT 서비스
+4,WIPRO.NS,Wipro,위프로,it,stock,NSE,^NSEI,IT 서비스
+5,TECHM.NS,Tech Mahindra,테크마힌드라,it,stock,NSE,^NSEI,IT 서비스
+6,PERSISTENT.NS,Persistent Systems,퍼시스턴트시스템즈,it,stock,NSE,^NSEI,디지털 엔지니어링
+7,HDFCBANK.NS,HDFC Bank,HDFC은행,finance,stock,NSE,^NSEI,최대 민간은행
+8,ICICIBANK.NS,ICICI Bank,ICICI은행,finance,stock,NSE,^NSEI,민간 대형은행
+9,SBIN.NS,State Bank of India,인도국립은행(SBI),finance,stock,NSE,^NSEI,최대 국영은행
+10,KOTAKBANK.NS,Kotak Mahindra Bank,코탁마힌드라은행,finance,stock,NSE,^NSEI,민간은행
+11,AXISBANK.NS,Axis Bank,액시스은행,finance,stock,NSE,^NSEI,민간은행
+12,BAJFINANCE.NS,Bajaj Finance,바자즈파이낸스,finance,stock,NSE,^NSEI,소비자금융 NBFC
+13,BAJAJFINSV.NS,Bajaj Finserv,바자즈핀서브,finance,stock,NSE,^NSEI,금융 복합
+14,INDUSINDBK.NS,IndusInd Bank,인더스인드은행,finance,stock,NSE,^NSEI,민간은행
+15,BANKBARODA.NS,Bank of Baroda,바롯다은행,finance,stock,NSE,^NSEI,국영은행
+16,HDFCLIFE.NS,HDFC Life Insurance,HDFC생명,finance,stock,NSE,^NSEI,생명보험
+17,SBILIFE.NS,SBI Life Insurance,SBI생명,finance,stock,NSE,^NSEI,생명보험
+18,JIOFIN.NS,Jio Financial Services,지오파이낸셜,finance,stock,NSE,^NSEI,리테일 금융
+19,RELIANCE.NS,Reliance Industries,릴라이언스인더스트리,energy,stock,NSE,^NSEI,정유·석유화학·통신
+20,ONGC.NS,Oil and Natural Gas Corp.,ONGC,energy,stock,NSE,^NSEI,석유·가스 탐사
+21,COALINDIA.NS,Coal India,코일인디아,energy,stock,NSE,^NSEI,세계 최대 석탄 생산
+22,IOC.NS,Indian Oil Corp.,인도석유,energy,stock,NSE,^NSEI,정유·유통
+23,NTPC.NS,NTPC,NTPC,energy,stock,NSE,^NSEI,최대 발전사
+24,POWERGRID.NS,Power Grid Corp. of India,파워그리드,energy,stock,NSE,^NSEI,송전망
+25,TATAPOWER.NS,Tata Power,타타파워,energy,stock,NSE,^NSEI,발전·재생에너지
+26,VEDL.NS,Vedanta,베단타,energy,stock,NSE,^NSEI,아연·알루미늄·구리
+27,TATASTEEL.NS,Tata Steel,타타스틸,energy,stock,NSE,^NSEI,철강
+28,JSWSTEEL.NS,JSW Steel,JSW스틸,energy,stock,NSE,^NSEI,철강
+29,HINDALCO.NS,Hindalco Industries,힌달코,energy,stock,NSE,^NSEI,알루미늄·구리
+30,ULTRACEMCO.NS,UltraTech Cement,울트라텍시멘트,energy,stock,NSE,^NSEI,시멘트 1위
+31,LT.NS,Larsen & Toubro,L&T,energy,stock,NSE,^NSEI,인도 최대 건설·엔지니어링
+32,HAL.NS,Hindustan Aeronautics,힌두스탄항공,energy,stock,NSE,^NSEI,국방 항공기
+33,ITC.NS,ITC,ITC,consumer,stock,NSE,^NSEI,담배·식품·호텔
+34,HINDUNILVR.NS,Hindustan Unilever,힌두스탄유니레버,consumer,stock,NSE,^NSEI,생활용품
+35,NESTLEIND.NS,Nestle India,네슬레인디아,consumer,stock,NSE,^NSEI,식품
+36,BRITANNIA.NS,Britannia Industries,브리타니아,consumer,stock,NSE,^NSEI,비스킷·제과
+37,TATACONSUM.NS,Tata Consumer Products,타타컨슈머,consumer,stock,NSE,^NSEI,차·커피·식품
+38,DMART.NS,Avenue Supermarts,DMart,consumer,stock,NSE,^NSEI,대형 할인마트
+39,TRENT.NS,Trent,트렌트,consumer,stock,NSE,^NSEI,패션 소매
+40,TITAN.NS,Titan Company,티탄,consumer,stock,NSE,^NSEI,보석·시계
+41,MARUTI.NS,Maruti Suzuki India,마루티스즈키,consumer,stock,NSE,^NSEI,인도 최대 승용차
+42,M&M.NS,Mahindra & Mahindra,마힌드라,consumer,stock,NSE,^NSEI,SUV·트랙터
+43,EICHERMOT.NS,Eicher Motors,아이처모터스,consumer,stock,NSE,^NSEI,로얄엔필드 모터사이클
+44,HEROMOTOCO.NS,Hero MotoCorp,히어로모토코프,consumer,stock,NSE,^NSEI,최대 이륜차
+45,BHARTIARTL.NS,Bharti Airtel,바르티에어텔,consumer,stock,NSE,^NSEI,통신 2위
+46,SUNPHARMA.NS,Sun Pharmaceutical Industries,선파마슈티컬,pharma,stock,NSE,^NSEI,제약 1위
+47,DRREDDY.NS,Dr. Reddy's Laboratories,닥터레디스,pharma,stock,NSE,^NSEI,제네릭 제약
+48,CIPLA.NS,Cipla,시플라,pharma,stock,NSE,^NSEI,제약
+49,APOLLOHOSP.NS,Apollo Hospitals Enterprise,아폴로병원,pharma,stock,NSE,^NSEI,병원 체인

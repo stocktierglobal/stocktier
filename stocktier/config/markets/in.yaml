@@ -1,0 +1,79 @@
+market: IN
+name: 인도 주식
+name_en: India Stocks
+name_ja: インド株
+name_zh: 印度股票
+currency: INR
+currency_symbol: ₹
+decimals: 2
+update_schedule:
+  kst: 평일(월~금) 18:00 KST · 하루 1회
+  cron_utc: ''
+  reason: 인도국립증권거래소 정규장(15:30 IST 마감 = 19:00 KST) 종료 후 종가 정산 여유 반영
+  holiday_policy: 휴장일(새 거래일 없음)에는 기존 최신 종가일을 유지하고 불필요한 변경 커밋을 만들지 않음
+base_date: '2026-12-24'
+base_label: 2026-12-24 정규장 종가 기준
+base_label_en: As of 2026-12-24 regular session close
+base_label_ja: 2026-12-24 大引け基準
+base_label_zh: 截至 2026-12-24 收盘
+timezone: Asia/Kolkata
+indices:
+- code: ^NSEI
+  key: NIFTY50
+  name: Nifty 50
+  name_ko: 니프티 50
+  name_en: Nifty 50
+  name_ja: ニフティ50
+  name_zh: Nifty 50
+benchmarks:
+  ^NSEI:
+    name: Nifty 50
+    name_ko: 니프티 50
+    name_ja: ニフティ50
+    name_zh: Nifty 50
+groups:
+- key: it
+  name: IT·소프트웨어 서비스
+  name_en: IT · Software Services
+  name_ja: IT・ソフトウェア
+  name_zh: IT·软件服务
+  expect: 6
+  rule: IT·소프트웨어 서비스 6종목 — IT 아웃소싱·소프트웨어 대표주 · 5축 100점, 거래대금·자금유입 25점
+- key: finance
+  name: 은행·NBFC·보험
+  name_en: Banks · NBFC · Insurance
+  name_ja: 銀行・NBFC・保険
+  name_zh: 银行·非银金融·保险
+  expect: 12
+  rule: 은행·NBFC·보험 12종목 — 민간·국영 은행·소비자금융·보험 대표주 · 5축 100점, 거래대금·자금유입 25점
+- key: energy
+  name: 에너지·소재·산업재
+  name_en: Energy · Materials · Industrials
+  name_ja: エネルギー・素材・資本財
+  name_zh: 能源·材料·工业
+  expect: 14
+  rule: 에너지·소재·산업재 14종목 — 정유·전력·철강·시멘트·건설·국방 대표주 · 5축 100점, 거래대금·자금유입 25점
+- key: consumer
+  name: 소비재·자동차·통신
+  name_en: Consumer · Autos · Telecom
+  name_ja: 消費財・自動車・通信
+  name_zh: 消费·汽车·通信
+  expect: 13
+  rule: 소비재·자동차·통신 14종목 — 식품·생활용품·자동차·통신 대표주 · 5축 100점, 거래대금·자금유입 25점
+- key: pharma
+  name: 제약·헬스케어·인프라
+  name_en: Pharma · Healthcare · Infra
+  name_ja: 医薬・ヘルスケア・インフラ
+  name_zh: 医药·医疗·基础设施
+  expect: 4
+  rule: 제약·헬스케어·인프라 4종목 — 제약·병원·인프라 대표주 · 5축 100점, 거래대금·자금유입 25점
+universe:
+- market: IN
+  file: config/universe/in.csv
+  expect: 49
+  rule: Yahoo Finance 1년 일봉(최신 거래일이 시장 대표 지수와 일치·거래정지 없음) + 펀더멘털(시총·PBR·EPS) 조회 안정
+    종목만 편입(상장 120거래일 미만·ETF 제외)
+outputs:
+  processed: data/processed/in_scored.json
+  site_json: site/data/in_latest.json
+  mini_app_json: ../mini-apps/stocktier/in_latest.json

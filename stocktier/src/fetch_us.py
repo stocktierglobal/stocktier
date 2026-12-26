@@ -33,12 +33,20 @@ import yaml
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 UA = "Mozilla/5.0"
 COOKIE = "/tmp/st_yahoo_cookie.txt"
-MARKETS = ("us", "jp", "hk")
+MARKETS = ("us", "jp", "hk", "tw", "in", "ca", "au", "eu", "id")
 REGION = {
     "us": {"ko": "미국", "en": "US", "suffix": " · US", "overrides": "us_overrides.csv", "std_hours": 6.5, "lunch": 0.0},
     "jp": {"ko": "일본", "en": "JP", "suffix": " · JP", "overrides": "jp_overrides.csv", "std_hours": 5.5, "lunch": 1.0},
     "hk": {"ko": "홍콩/중국", "en": "HK", "suffix": " · HK", "overrides": "hk_overrides.csv", "std_hours": 5.5, "lunch": 1.0},
+    "tw": {"ko": "대만", "en": "TW", "suffix": " · TW", "overrides": "tw_overrides.csv", "std_hours": 4.5, "lunch": 0.0},
+    "in": {"ko": "인도", "en": "IN", "suffix": " · IN", "overrides": "in_overrides.csv", "std_hours": 6.25, "lunch": 0.0},
+    "ca": {"ko": "캐나다", "en": "CA", "suffix": " · CA", "overrides": "ca_overrides.csv", "std_hours": 6.5, "lunch": 0.0},
+    "au": {"ko": "호주", "en": "AU", "suffix": " · AU", "overrides": "au_overrides.csv", "std_hours": 6.0, "lunch": 0.0},
+    "eu": {"ko": "유럽", "en": "EU", "suffix": " · EU", "overrides": "eu_overrides.csv", "std_hours": 8.5, "lunch": 0.0},
+    "id": {"ko": "인도네시아", "en": "ID", "suffix": " · ID", "overrides": "id_overrides.csv", "std_hours": 5.5, "lunch": 1.5},
 }
+# 펀더멘털·차트 통화가 'GBp'(영국 펜스)처럼 보조단위로 오는 시장 — 본통화로 환산해 저장한다.
+PENCE_FACTOR = {"GBp": ("GBP", 0.01), "GBX": ("GBP", 0.01), "ZAc": ("ZAR", 0.01)}
 
 SECTOR_KO = {
     "Technology": "기술",
@@ -206,7 +214,14 @@ def parse_chart(d):
             "accumulatedTradingVolume": int(q["volume"][i] or 0) if q.get("volume") else 0,
         })
     bars.sort(key=lambda b: b["localDate"])
-    return bars, m
+    # 같은 localDate 중복 봉(Yahoo가 마지막 날 봉을 두 번 싣는 경우) 제거 — 마지막 값 유지
+    dedup = []
+    for b in bars:
+        if dedup and dedup[-1]["localDate"] == b["localDate"]:
+            dedup[-1] = b
+        else:
+            dedup.append(b)
+    return dedup, m
 
 
 def repair_last_bar_from_quote(bars, meta, quote):
@@ -297,7 +312,18 @@ def main():
             print(f"  [FAIL] chart {sym}", file=sys.stderr)
             continue
         bars, meta = parse_chart(d)
+        cur_raw = meta.get("currency") or ""
+        if cur_raw in PENCE_FACTOR:
+            new_cur, fac = PENCE_FACTOR[cur_raw]
+            for b_ in bars:
+                for k_ in ("openPrice", "highPrice", "lowPrice", "closePrice"):
+                    b_[k_] = round(float(b_[k_]) * fac, 4)
+            meta["currency"] = new_cur
         if sym.startswith("^"):
+            if cur_raw in PENCE_FACTOR:
+                for b_ in bars:
+                    for k_ in ("openPrice", "highPrice", "lowPrice", "closePrice"):
+                        b_[k_] = round(float(b_[k_]) * PENCE_FACTOR[cur_raw][1], 2)
             json.dump(bars, open(os.path.join(RAW, "index", f"{safe}.json"), "w", encoding="utf-8"), ensure_ascii=False)
         else:
             json.dump(bars, open(os.path.join(RAW, "daily", f"{sym}.json"), "w", encoding="utf-8"), ensure_ascii=False)
@@ -368,18 +394,29 @@ def main():
         ap_ = res.get("assetProfile", {}) or {}
         pr = res.get("price", {}) or {}
         qt = res.get("quoteType", {}) or {}
+        cur_code = pr.get("currency")
+        eps_val = raw(ks.get("trailingEps"))
+        pbr_val = raw(ks.get("priceToBook"))
+        if cur_code in PENCE_FACTOR:
+            # Yahoo는 LSE 종목의 priceToBook을 펜스 주가 / 파운드 장부가로 100배 부풀려 주고,
+            # trailingEps는 이미 파운드로 준다. PBR만 1/100 보정한다.
+            new_cur, fac = PENCE_FACTOR[cur_code]
+            if pbr_val is not None:
+                pbr_val = round(float(pbr_val) * fac, 4)
+            cur_code = new_cur
         out = {
             "symbol": t,
             "quoteType": qt.get("quoteType") or qt.get("raw"),
             "longName": pr.get("longName") or pr.get("shortName"),
-            "currency": pr.get("currency"),
+            "currency": cur_code,
+            "currency_original": pr.get("currency"),
             "exchangeName": pr.get("exchangeName"),
             "sector": ap_.get("sector"),
             "industry": ap_.get("industry"),
             "trailingPE": raw(sd.get("trailingPE")),
             "forwardPE": raw(sd.get("forwardPE")),
-            "priceToBook": raw(ks.get("priceToBook")),
-            "trailingEps": raw(ks.get("trailingEps")),
+            "priceToBook": pbr_val,
+            "trailingEps": eps_val,
             "dividendYield": raw(sd.get("dividendYield")),
             "marketCap": raw(pr.get("marketCap")),
             "averageVolume": raw(sd.get("averageVolume")),

@@ -1,6 +1,6 @@
-# Stocktier Global — Quantitative Stock Tier Board (KR & US)
+# Stocktier Global — Global Quantitative Stock Tier Board
 
-한국 80종목(KOSPI 50 + KOSDAQ 30)과 미국 37종목·ETF를 매일 같은 정량 규칙으로 평가해 **S · A · B · C** 티어와 근거 지표로 정리하는 무료 데일리 티어보드입니다.
+10개 시장 618종목(US 181 · KR 80 · JP 51 · HK/China 50 · TW 50 · IN 49 · CA 36 · AU 36 · EU 50 · ID 35)을 매일 같은 정량 규칙으로 평가해 **S · A · B · C** 티어와 근거 지표로 정리하는 무료 데일리 티어보드입니다. UI는 5개국어(EN · KO · JA · ZH · ID)를 제공합니다.
 
 - **사이트**: https://stocktierglobal.com (정적 배포: Cloudflare Pages, 출력 폴더 `stocktier/site`)
 - **운영**: 희맨(Hee-Man) · Stocktier Global
@@ -30,8 +30,16 @@ GitHub Actions(`.github/workflows/update-stocktier.yml`)가 매일 자동으로 
 
 | 시장 | 실행 시각 (KST) | cron (UTC) | 동작 |
 |---|---|---|---|
-| 한국 (KR) | 평일(월~금) 18:10 | `10 9 * * 1-5` | `src/fetch_data.py --force` → `run.py --market kr --check` |
+| 대만 (TW) | 평일 15:00 | `0 6 * * 1-5` | `src/fetch_us.py --market tw --refresh` → `run.py --market tw --check` |
+| 호주 (AU) | 평일 15:10 | `10 6 * * 1-5` | `src/fetch_us.py --market au --refresh` → `run.py --market au --check` |
+| 일본 (JP) | 평일 16:10 | `10 7 * * 1-5` | `src/fetch_us.py --market jp --refresh` → `run.py --market jp --check` |
+| 인도네시아 (ID) | 평일 17:00 | `0 8 * * 1-5` | `src/fetch_us.py --market id --refresh` → `run.py --market id --check` |
+| 홍콩/중국 (HK) | 평일 17:40 | `40 8 * * 1-5` | `src/fetch_us.py --market hk --refresh` → `run.py --market hk --check` |
+| 인도 (IN) | 평일 18:00 | `0 9 * * 1-5` | `src/fetch_us.py --market in --refresh` → `run.py --market in --check` |
+| 한국 (KR) | 평일 18:10 | `10 9 * * 1-5` | `src/fetch_data.py --force` → `run.py --market kr --check` |
 | 미국 (US) | 화~토 07:30 | `30 22 * * 1-5` | `src/fetch_us.py --refresh` → `run.py --market us --check` |
+| 캐나다 (CA) | 화~토 08:10 | `10 23 * * 1-5` | `src/fetch_us.py --market ca --refresh` → `run.py --market ca --check` |
+| 유럽 (EU) | 화~토 08:20 | `20 23 * * 1-5` | `src/fetch_us.py --market eu --refresh` → `run.py --market eu --check` |
 
 - `--check`가 **ALL PASS**일 때만 `build_seo.py`(종목 페이지 117개·`sitemap.xml`·`robots.txt`)까지 통과한 결과가 커밋됩니다.
 - 휴장일(새 거래일 없음)에는 기존 최신 종가일을 유지하고 커밋을 만들지 않습니다.

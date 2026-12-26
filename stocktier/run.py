@@ -36,6 +36,7 @@ if SRC not in sys.path:
 import phrases as phrase_lib  # noqa: E402
 import scoring  # noqa: E402
 import i18n_ja_zh  # noqa: E402
+import i18n_id  # noqa: E402
 
 SERVICE = "스톡티어 글로벌 (Stocktier Global)"
 SERVICE_EN = "Stocktier Global"
@@ -51,9 +52,22 @@ DISCLAIMER_ZH = "本页面为基于公开行情的量化计算参考值，不构
 DISCLAIMER_LEV_JA = "レバレッジ・インバースETFは日次リターン追随型の商品で、ボラティリティ減衰（複利・日割り）リスクがあり、長期保有に不向きな場合があります。"
 DISCLAIMER_LEV_ZH = "杠杆/反向ETF为每日收益追踪产品，存在波动损耗（复利/按日）风险，可能不适合长期持有。"
 
-REGION = {"US": ("미국", "US", "米国", "美国"), "JP": ("일본", "Japan", "日本", "日本"), "HK": ("홍콩/중국", "Hong Kong/China", "香港・中国", "香港/中国")}
-DECIMALS = {"KRW": 0, "JPY": 0, "USD": 2, "HKD": 2}
-TZ_TEXT = {"US": ("(ET)", "ET", "米国東部時間", "美东时间"), "JP": ("(JST)", "JST", "日本時間", "日本时间"), "HK": ("(HKT)", "HKT", "香港時間", "香港时间")}
+REGION = {"US": ("미국", "US", "米国", "美国"), "JP": ("일본", "Japan", "日本", "日本"), "HK": ("홍콩/중국", "Hong Kong/China", "香港・中国", "香港/中国"),
+          "TW": ("대만", "Taiwan", "台湾", "台湾"), "IN": ("인도", "India", "インド", "印度"), "CA": ("캐나다", "Canada", "カナダ", "加拿大"),
+          "AU": ("호주", "Australia", "オーストラリア", "澳大利亚"), "EU": ("유럽", "Europe", "欧州", "欧洲"),
+          "ID": ("인도네시아", "Indonesia", "インドネシア", "印度尼西亚")}
+DECIMALS = {"KRW": 0, "JPY": 0, "USD": 2, "HKD": 2, "TWD": 2, "INR": 2, "CAD": 2, "AUD": 2, "IDR": 0,
+            "EUR": 2, "GBP": 2, "CHF": 2, "DKK": 2, "SEK": 2, "NOK": 2}
+# 통화별 (표시 기호, 소수 자리) — 유럽 통합(EU)처럼 종목별 통화가 다른 시장용
+CURRENCY_INFO = {
+    "USD": ("$", 2), "HKD": ("HK$", 2), "JPY": ("¥", 0), "KRW": ("₩", 0),
+    "TWD": ("NT$", 2), "INR": ("₹", 2), "CAD": ("C$", 2), "AUD": ("A$", 2), "IDR": ("Rp", 0),
+    "EUR": ("€", 2), "GBP": ("£", 2), "CHF": ("CHF", 2), "DKK": ("kr", 2), "SEK": ("kr", 2), "NOK": ("kr", 2),
+}
+TZ_TEXT = {"US": ("(ET)", "ET", "米国東部時間", "美东时间"), "JP": ("(JST)", "JST", "日本時間", "日本时间"), "HK": ("(HKT)", "HKT", "香港時間", "香港时间"),
+           "TW": ("(TST)", "TST", "台湾時間", "台湾时间"), "IN": ("(IST)", "IST", "インド時間", "印度时间"), "CA": ("(ET)", "ET", "加東時間", "加东时间"),
+           "AU": ("(AEST)", "AEST", "豪州東部時間", "澳东时间"), "EU": ("(CET)", "CET", "欧州中央時間", "欧洲中部时间"),
+           "ID": ("(WIB)", "WIB", "西インドネシア時間", "印尼西部时间")}
 
 DATA_NOTE = {
     "US": {
@@ -79,6 +93,42 @@ DATA_NOTE = {
         "en": "Regular-session closing prices from daily OHLCV; indices are KOSPI/KOSDAQ daily closes. T-1 Volume & Flow uses 4 sessions (latest 5-day snapshot excluding T); valuation uses the latest fundamentals.",
         "ja": "日足OHLCVに基づく通常取引終値 · 指数はKOSPI・KOSDAQ指数の日足終値。格付変動（T-1）の需給は直近5営業日スナップショットから当日を除く4営業日基準、バリュエーションは最新ファンダメンタルを同様に適用。",
         "zh": "基于日线OHLCV的常规交易时段收盘价 · 指数为KOSPI、KOSDAQ指数日线收盘。等级变动（T-1）的资金供需按最近5个交易日快照中剔除当日的4个交易日计算，估值沿用最新基本面数据。",
+    },
+    "TW": {
+        "ko": "타이완증권거래소(TWSE) 정규장 종가 기준 · 지수는 대만 가권지수(TWII) 일봉 종가. 수급은 거래대금·자금유입(5일 추세)으로 대체. 신타이완달러(NT$) 소수 2자리 표시. 5축 100점, 거래대금·자금유입 25점.",
+        "en": "Taiwan Stock Exchange (TWSE) regular-session close; the index is the Taiwan Weighted Index (TWII) daily close. Volume & Flow uses trading value and the 5-day trading-value trend. Prices in New Taiwan dollars (NT$, 2 decimals). 5-axis 100 points with Volume & Flow 25.",
+        "ja": "台湾証券取引所（TWSE）通常取引終値基準 · 指数は台湾加権指数（TWII）の日足終値。需給は売買代金・資金流入（5日トレンド）で代替。台湾ドル（NT$）小数2桁表示。5軸100点、売買代金・資金流入25点。",
+        "zh": "以台湾证券交易所（TWSE）常规交易时段收盘价为准 · 指数为台湾加权指数（TWII）日线收盘。资金供需以成交额与5日资金流向趋势替代。新台币（NT$）保留两位小数。5轴100分，成交额与资金流向占25分。",
+    },
+    "IN": {
+        "ko": "인도국립증권거래소(NSE) 정규장 종가 기준 · 지수는 니프티 50(NIFTY) 일봉 종가. 수급은 거래대금·자금유입(5일 추세)으로 대체. 인도루피(₹) 소수 2자리 표시. 5축 100점, 거래대금·자금유입 25점.",
+        "en": "National Stock Exchange of India (NSE) regular-session close; the index is the Nifty 50 daily close. Volume & Flow uses trading value and the 5-day trading-value trend. Prices in Indian rupees (₹, 2 decimals). 5-axis 100 points with Volume & Flow 25.",
+        "ja": "インド国立証券取引所（NSE）通常取引終値基準 · 指数はニフティ50の日足終値。需給は売買代金・資金流入（5日トレンド）で代替。インドルピー（₹）小数2桁表示。5軸100点、売買代金・資金流入25点。",
+        "zh": "以印度国家证券交易所（NSE）常规交易时段收盘价为准 · 指数为Nifty 50日线收盘。资金供需以成交额与5日资金流向趋势替代。印度卢比（₹）保留两位小数。5轴100分，成交额与资金流向占25分。",
+    },
+    "CA": {
+        "ko": "토론토증권거래소(TSX) 정규장 종가 기준 · 지수는 S&P/TSX 종합지수 일봉 종가. 수급은 거래대금·자금유입(5일 추세)으로 대체. 캐나다달러(C$) 소수 2자리 표시. 5축 100점, 거래대금·자금유입 25점.",
+        "en": "Toronto Stock Exchange (TSX) regular-session close; the index is the S&P/TSX Composite daily close. Volume & Flow uses trading value and the 5-day trading-value trend. Prices in Canadian dollars (C$, 2 decimals). 5-axis 100 points with Volume & Flow 25.",
+        "ja": "トロント証券取引所（TSX）通常取引終値基準 · 指数はS&P/TSX総合指数の日足終値。需給は売買代金・資金流入（5日トレンド）で代替。カナダドル（C$）小数2桁表示。5軸100点、売買代金・資金流入25点。",
+        "zh": "以多伦多证券交易所（TSX）常规交易时段收盘价为准 · 指数为S&P/TSX综合指数日线收盘。资金供需以成交额与5日资金流向趋势替代。加元（C$）保留两位小数。5轴100分，成交额与资金流向占25分。",
+    },
+    "AU": {
+        "ko": "호주증권거래소(ASX) 정규장 종가 기준 · 지수는 S&P/ASX 200 일봉 종가. 수급은 거래대금·자금유입(5일 추세)으로 대체. 호주달러(A$) 소수 2자리 표시. 5축 100점, 거래대금·자금유입 25점.",
+        "en": "Australian Securities Exchange (ASX) regular-session close; the index is the S&P/ASX 200 daily close. Volume & Flow uses trading value and the 5-day trading-value trend. Prices in Australian dollars (A$, 2 decimals). 5-axis 100 points with Volume & Flow 25.",
+        "ja": "オーストラリア証券取引所（ASX）通常取引終値基準 · 指数はS&P/ASX 200の日足終値。需給は売買代金・資金流入（5日トレンド）で代替。豪ドル（A$）小数2桁表示。5軸100点、売買代金・資金流入25点。",
+        "zh": "以澳大利亚证券交易所（ASX）常规交易时段收盘价为准 · 指数为S&P/ASX 200日线收盘。资金供需以成交额与5日资金流向趋势替代。澳元（A$）保留两位小数。5轴100分，成交额与资金流向占25分。",
+    },
+    "EU": {
+        "ko": "유럽 주요 거래소(암스테르담·파리·프랑크푸르트·런던·취리히·코펜하겐) 정규장 종가 기준 · 벤치마크는 STOXX 유럽 600. 종목별 현지 통화(€·£·CHF·kr)로 표시하며, 거래소별 휴장일이 다르면 해당 종목 카드의 기준일은 그 거래소의 최신 거래일을 따른다. 런던 종목은 펜스(GBp) 시세를 파운드(£)로 환산. 5축 100점, 거래대금·자금유입 25점.",
+        "en": "Major European exchanges (Amsterdam, Paris, Frankfurt, London, Zurich, Copenhagen) regular-session closes; benchmark is the STOXX Europe 600. Prices are shown in each stock's local currency (€, £, CHF, kr); where exchange holidays differ, a stock card uses its own exchange's latest session date. London-listed prices are converted from pence (GBp) to pounds (£). 5-axis 100 points with Volume & Flow 25.",
+        "ja": "欧州主要取引所（アムステルダム・パリ・フランクフルト・ロンドン・チューリッヒ・コペンハーゲン）通常取引終値基準 · ベンチマークはSTOXX欧州600。銘柄ごとの現地通貨（€・£・CHF・kr）で表示し、取引所ごとに休業日が異なる場合は当該銘柄カードの基準日をその取引所の最新取引日とする。ロンドン銘柄はペンス（GBp）をポンド（£）に換算。5軸100点、売買代金・資金流入25点。",
+        "zh": "以欧洲主要交易所（阿姆斯特丹、巴黎、法兰克福、伦敦、苏黎世、哥本哈根）常规交易时段收盘价为准 · 基准为STOXX欧洲600。按各股票的当地货币（€、£、CHF、kr）显示；若各交易所节假日不同，该股票卡片以所属交易所的最新交易日为准。伦敦上市股票由便士（GBp）换算为英镑（£）。5轴100分，成交额与资金流向占25分。",
+    },
+    "ID": {
+        "ko": "인도네시아증권거래소(IDX) 정규장 종가 기준 · 지수는 IDX 종합지수(JKSE) 일봉 종가. 수급은 거래대금·자금유입(5일 추세)으로 대체. 루피아(Rp) 1,000단위 쉼표·정수 표시. 5축 100점, 거래대금·자금유입 25점.",
+        "en": "Indonesia Stock Exchange (IDX) regular-session close; the index is the IDX Composite (JKSE) daily close. Volume & Flow uses trading value and the 5-day trading-value trend. Prices in rupiah (Rp) with thousands separators, integer. 5-axis 100 points with Volume & Flow 25.",
+        "ja": "インドネシア証券取引所（IDX）通常取引終値基準 · 指数はIDX総合指数（JKSE）の日足終値。需給は売買代金・資金流入（5日トレンド）で代替。ルピア（Rp）は1,000単位のカンマ区切り・整数表示。5軸100点、売買代金・資金流入25点。",
+        "zh": "以印度尼西亚证券交易所（IDX）常规交易时段收盘价为准 · 指数为IDX综合指数（JKSE）日线收盘。资金供需以成交额与5日资金流向趋势替代。印尼盾（Rp）按千位逗号分隔、整数显示。5轴100分，成交额与资金流向占25分。",
     },
 }
 
@@ -155,43 +205,52 @@ def make_entry(meta, scored, prev_scored, bars, currency="KRW", indicator_nd=1, 
         "missing": scored["missing"],
     }
 
-    # ---- 일본어(ja) · 중국어(zh) 문구 ----
+    # ---- 일본어(ja) · 중국어(zh) · 인도네시아어(id) 문구 ----
     t = i18n_ja_zh.translate_scored(scored)
+    tid = i18n_id.translate_scored_id(scored)
     sector_en = meta.get("sector_en") or meta.get("sector") or ""
     sector_ja, sector_zh = i18n_ja_zh.sector_tr(sector_en)
+    sector_id = i18n_id.sector_tr_id(sector_en)
     ind_ja, ind_zh = i18n_ja_zh.industry_tr(meta.get("industry_en") or meta.get("industry"), meta.get("industry"))
+    ind_id = i18n_id.industry_tr_id(meta.get("industry_en") or meta.get("industry"), meta.get("industry"))
     peer_ja, peer_zh = i18n_ja_zh.peer_label_tr(det["value"].get("peer_label_en"), det["value"].get("peer_label"), region)
+    peer_id = i18n_id.peer_label_tr_id(det["value"].get("peer_label_en"), det["value"].get("peer_label"), region)
 
     flow = dict(det["flow"])
     flow.update({
         "supply_state_ja": t["supply_state_ja"], "supply_state_zh": t["supply_state_zh"],
         "volume_state_ja": t["volume_state_ja"], "volume_state_zh": t["volume_state_zh"],
         "tv_state_ja": t["tv_state_ja"], "tv_state_zh": t["tv_state_zh"],
+        "supply_state_id": tid["supply_state_id"], "volume_state_id": tid["volume_state_id"], "tv_state_id": tid["tv_state_id"],
     })
     levels = dict(lv)
     levels.update({
         "support_basis_ja": t["support_basis_ja"], "support_basis_zh": t["support_basis_zh"],
         "resistance_basis_ja": t["resistance_basis_ja"], "resistance_basis_zh": t["resistance_basis_zh"],
+        "support_basis_id": tid["support_basis_id"], "resistance_basis_id": tid["resistance_basis_id"],
     })
     rs = dict(det["rs"])
     rs["benchmark_label_ja"] = meta.get("benchmark_name_ja") or rs.get("benchmark_label_en")
     rs["benchmark_label_zh"] = meta.get("benchmark_name_zh") or rs.get("benchmark_label_en")
+    rs["benchmark_label_id"] = meta.get("benchmark_name_en") or rs.get("benchmark_label_en")
     rs["state_ja"] = t["rs_state_ja"]; rs["state_zh"] = t["rs_state_zh"]
     rs["note_ja"] = t["rs_note_ja"]; rs["note_zh"] = t["rs_note_zh"]
+    rs["state_id"] = tid["rs_state_id"]; rs["note_id"] = tid["rs_note_id"]
 
     entry = {
         "ticker": meta["ticker"], "name": meta["name"], "name_en": meta.get("name_en") or meta["name"],
         "name_ko": meta.get("name_ko") or meta.get("name_en") or meta["name"],
         "name_ja": meta.get("name_ja") or meta.get("name_en") or meta["name"],
         "name_zh": meta.get("name_zh") or meta.get("name_en") or meta["name"],
+        "name_id": meta.get("name_en") or meta["name"],
         "market_key": meta["market_key"], "market": meta["market"], "group": meta.get("group"),
         "kind": meta["kind"], "model": scored["model"],
         "exchange": meta.get("exchange") or meta["market"],
         "sector": meta.get("sector") or "", "sector_en": meta.get("sector_en") or meta.get("sector") or "",
-        "sector_ja": sector_ja, "sector_zh": sector_zh,
+        "sector_ja": sector_ja, "sector_zh": sector_zh, "sector_id": sector_id,
         "industry": meta.get("industry") or meta.get("sector") or "",
         "industry_en": meta.get("industry_en") or meta.get("industry") or meta.get("sector_en") or "",
-        "industry_ja": ind_ja, "industry_zh": ind_zh,
+        "industry_ja": ind_ja, "industry_zh": ind_zh, "industry_id": ind_id,
         "currency": currency, "decimals": decimals,
         "base_date": base_date, "prev_date": prev_date,
         "close": round(close, decimals) if decimals else int(round(close)),
@@ -201,6 +260,7 @@ def make_entry(meta, scored, prev_scored, bars, currency="KRW", indicator_nd=1, 
         "grade": scored["grade"], "score": scored["total"],
         "theme": scored["theme"], "theme_en": scored["theme_en"],
         "theme_ja": scored.get("theme_ja") or scored["theme_en"], "theme_zh": scored.get("theme_zh") or scored["theme_en"],
+        "theme_id": scored.get("theme_id") or scored["theme_en"],
         "prev": prev_info,
         "grade_changed": bool(prev_info and prev_info["grade_changed"]),
         "breakdown": scored["breakdown"], "breakdown_max": scored["breakdown_max"],
@@ -211,10 +271,10 @@ def make_entry(meta, scored, prev_scored, bars, currency="KRW", indicator_nd=1, 
             "div_yield": det["value"]["div_yield"], "cns_per": det["value"]["cns_per"],
             "industry_per": det["value"]["industry_per"], "industry_pbr": det["value"]["industry_pbr"],
             "peer_label": det["value"]["peer_label"], "peer_label_en": det["value"]["peer_label_en"],
-            "peer_label_ja": peer_ja, "peer_label_zh": peer_zh,
+            "peer_label_ja": peer_ja, "peer_label_zh": peer_zh, "peer_label_id": peer_id,
             "basis": det["value"]["basis"], "rel_per": det["value"]["rel_per"], "rel_pbr": det["value"]["rel_pbr"],
             "rel": det["value"]["rel"], "value_state": det["value"]["state"], "value_state_en": det["value"]["state_en"],
-            "value_state_ja": t["value_state_ja"], "value_state_zh": t["value_state_zh"],
+            "value_state_ja": t["value_state_ja"], "value_state_zh": t["value_state_zh"], "value_state_id": tid["value_state_id"],
         },
         "flow": flow,
         "rs": rs,
@@ -222,37 +282,39 @@ def make_entry(meta, scored, prev_scored, bars, currency="KRW", indicator_nd=1, 
             "trend": {"structure": det["trend"]["structure"],
                       "structure_state": det["trend"]["structure_state"], "structure_state_en": det["trend"]["structure_state_en"],
                       "structure_state_ja": t["structure_state_ja"], "structure_state_zh": t["structure_state_zh"],
+                      "structure_state_id": tid["structure_state_id"],
                       "bollinger": det["trend"]["bollinger"],
                       "bollinger_state": det["trend"]["bollinger_state"], "bollinger_state_en": det["trend"]["bollinger_state_en"],
                       "bollinger_state_ja": t["bollinger_state_ja"], "bollinger_state_zh": t["bollinger_state_zh"],
+                      "bollinger_state_id": tid["bollinger_state_id"],
                       "bullish_align": det["trend"]["bullish_align"]},
             "rs": {"state": det["rs"]["state"], "state_en": det["rs"]["state_en"],
-                   "state_ja": t["rs_state_ja"], "state_zh": t["rs_state_zh"],
+                   "state_ja": t["rs_state_ja"], "state_zh": t["rs_state_zh"], "state_id": tid["rs_state_id"],
                    "note": det["rs"]["note"], "note_en": det["rs"]["note_en"],
-                   "note_ja": t["rs_note_ja"], "note_zh": t["rs_note_zh"]},
+                   "note_ja": t["rs_note_ja"], "note_zh": t["rs_note_zh"], "note_id": tid["rs_note_id"]},
             "flow": {"model": det["flow"]["model"],
                      "supply_state": det["flow"]["supply_state"], "supply_state_en": det["flow"]["supply_state_en"],
-                     "supply_state_ja": t["supply_state_ja"], "supply_state_zh": t["supply_state_zh"],
+                     "supply_state_ja": t["supply_state_ja"], "supply_state_zh": t["supply_state_zh"], "supply_state_id": tid["supply_state_id"],
                      "volume_state": det["flow"]["volume_state"], "volume_state_en": det["flow"]["volume_state_en"],
-                     "volume_state_ja": t["volume_state_ja"], "volume_state_zh": t["volume_state_zh"],
+                     "volume_state_ja": t["volume_state_ja"], "volume_state_zh": t["volume_state_zh"], "volume_state_id": tid["volume_state_id"],
                      "tv_state": det["flow"]["tv_state"], "tv_state_en": det["flow"]["tv_state_en"],
-                     "tv_state_ja": t["tv_state_ja"], "tv_state_zh": t["tv_state_zh"],
+                     "tv_state_ja": t["tv_state_ja"], "tv_state_zh": t["tv_state_zh"], "tv_state_id": tid["tv_state_id"],
                      "supply_score": det["flow"]["supply_score"], "volume_score": det["flow"]["volume_score"],
                      "tv_score": det["flow"]["tv_score"]},
             "momentum": {"rsi": det["momentum"]["rsi"], "state": det["momentum"]["state"], "state_en": det["momentum"]["state_en"],
-                         "state_ja": t["momentum_state_ja"], "state_zh": t["momentum_state_zh"],
+                         "state_ja": t["momentum_state_ja"], "state_zh": t["momentum_state_zh"], "state_id": tid["momentum_state_id"],
                          "rebound": det["momentum"]["rebound"], "note": det["momentum"]["note"], "note_en": det["momentum"]["note_en"],
-                         "note_ja": t["momentum_note_ja"], "note_zh": t["momentum_note_zh"],
+                         "note_ja": t["momentum_note_ja"], "note_zh": t["momentum_note_zh"], "note_id": tid["momentum_note_id"],
                          "vol_cap_applied": det["momentum"].get("vol_cap_applied", False)},
             "value": {"state": det["value"]["state"], "state_en": det["value"]["state_en"],
-                      "state_ja": t["value_state_ja"], "state_zh": t["value_state_zh"]},
+                      "state_ja": t["value_state_ja"], "state_zh": t["value_state_zh"], "state_id": tid["value_state_id"]},
         },
         "phrases": phrase_lib.build_phrases(ind, scored, currency=currency, region=region,
-                                           bench=(meta.get("benchmark_name_ja"), meta.get("benchmark_name_zh"))),
+                                           bench=(meta.get("benchmark_name_ja"), meta.get("benchmark_name_zh"), meta.get("benchmark_name_en"))),
         "notes": scored["notes"], "notes_en": scored["notes_en"],
-        "notes_ja": t["notes_ja"], "notes_zh": t["notes_zh"],
+        "notes_ja": t["notes_ja"], "notes_zh": t["notes_zh"], "notes_id": tid["notes_id"],
         "notices": scored["notices"], "notices_en": scored["notices_en"],
-        "notices_ja": t["notices_ja"], "notices_zh": t["notices_zh"],
+        "notices_ja": t["notices_ja"], "notices_zh": t["notices_zh"], "notices_id": tid["notices_id"],
         "flags": scored["flags"],
         "missing": scored["missing"],
         "history_days": n,
@@ -261,6 +323,8 @@ def make_entry(meta, scored, prev_scored, bars, currency="KRW", indicator_nd=1, 
         "benchmark": meta.get("benchmark"),
         "benchmark_name": meta.get("benchmark_name"), "benchmark_name_en": meta.get("benchmark_name_en"),
         "benchmark_name_ja": meta.get("benchmark_name_ja"), "benchmark_name_zh": meta.get("benchmark_name_zh"),
+        "benchmark_name_id": meta.get("benchmark_name_en"),
+        "currency_symbol": meta.get("currency_symbol"),
         "source": meta.get("source", {}),
     }
     return entry
@@ -371,7 +435,7 @@ def build_kr(cfg, market_cfg):
     dn = DATA_NOTE["KR"]
     meta_out = {
         "key": "KR", "market_key": "KR", "market": market_cfg["market"],
-        "name": "한국 (KR)", "name_en": "Korea (KR)", "name_ja": "韓国 (KR)", "name_zh": "韩国 (KR)",
+        "name": "한국 (KR)", "name_en": "Korea (KR)", "name_ja": "韓国 (KR)", "name_zh": "韩国 (KR)", "name_id": "Korea (KR)",
         "market_name": market_cfg.get("name", "국내주식"), "market_name_en": "Korea Stocks",
         "market_name_ja": "韓国株", "market_name_zh": "韩国股票",
         "currency": market_cfg.get("currency", "KRW"), "currency_symbol": "₩", "decimals": 0,
@@ -379,6 +443,7 @@ def build_kr(cfg, market_cfg):
         "base_label_en": f"As of {base_date} regular session close (KST)",
         "base_label_ja": f"{base_date} 大引け（KST）基準",
         "base_label_zh": f"截至 {base_date} 收盘（韩国时间）",
+        "base_label_id": f"Per {base_date} penutupan sesi reguler (KST)",
         "timezone": market_cfg.get("timezone"), "model": "five",
         "generated_at": time.strftime("%Y-%m-%d %H:%M:%S"),
         "scoring_version": cfg.get("version", ""),
@@ -412,6 +477,7 @@ def build_overseas(cfg, market_cfg, key):
     decimals = market_cfg.get("decimals", DECIMALS.get(currency, 2))
     indicator_nd = 0 if decimals == 0 else 2
     symbol = market_cfg.get("currency_symbol") or ("$" if currency == "USD" else "")
+    multi_currency = (currency == "MULTI")
     reg = REGION.get(key, ("미국", "US", "米国", "美国"))
     rko, ren = reg[0], reg[1]
     bench_cfg = market_cfg.get("benchmarks") or {}
@@ -450,6 +516,15 @@ def build_overseas(cfg, market_cfg, key):
         t = r["ticker"]
         bars = load_json(os.path.join(raw, "daily", f"{t}.json"))
         fund = load_json(os.path.join(raw, "fundamentals", f"{t}.json"))
+        # 종목별 통화 — 유럽 통합(EU)처럼 한 시장 안에 여러 통화(€·£·CHF·kr)가 섞인 경우
+        stock_cur = currency
+        stock_dec = decimals
+        stock_ind_nd = indicator_nd
+        stock_sym = symbol
+        if multi_currency:
+            stock_cur = fund.get("currency") or currency
+            stock_sym, stock_dec = CURRENCY_INFO.get(stock_cur, (stock_cur, 2))
+            stock_ind_nd = 0 if stock_dec == 0 else 2
         # 조기 폐장(반일 거래) 보정: 최신 거래일 정규장이 짧으면 정규장 기준으로 거래량 환산
         sess = session.get(t) or {}
         vol_factor = 1.0
@@ -479,6 +554,7 @@ def build_overseas(cfg, market_cfg, key):
             "name_zh": r.get("name_zh") or en_name,
             "market_key": key, "market": r["exchange"], "group": r["group"], "kind": kind,
             "exchange": r["exchange"] + " · " + key,
+            "currency_symbol": stock_sym,
             "sector": fund.get("sector") or kind_label[0], "sector_en": fund.get("sector") or kind_label[0],
             "industry": fund.get("industry") or kind_label[1], "industry_en": fund.get("industry") or kind_label[1],
             "market_cap": fund.get("marketCap"), "trading_value": round(tv_today, 0),
@@ -490,7 +566,7 @@ def build_overseas(cfg, market_cfg, key):
                        "override": overrides.get(t),
                        "session_hours": sess.get("session_hours"), "volume_factor": vol_factor},
         }
-        e = make_entry(meta, scored, prev_scored, bars, currency=currency, indicator_nd=indicator_nd, decimals=decimals, region=key)
+        e = make_entry(meta, scored, prev_scored, bars, currency=stock_cur, indicator_nd=stock_ind_nd, decimals=stock_dec, region=key)
         e["name_ko"] = meta["name_ko"]
         e["invert"] = (r.get("invert") == "1")
         e["group_label"] = [g.get("name_en") or r["group"], g.get("name") or r["group"],
@@ -506,6 +582,7 @@ def build_overseas(cfg, market_cfg, key):
         "key": key, "market_key": key, "market": market_cfg["market"],
         "name": f"{rko} ({key})", "name_en": f"{ren} ({key})",
         "name_ja": f"{reg[2]} ({key})", "name_zh": f"{reg[3]} ({key})",
+        "name_id": f"{ren} ({key})",
         "market_name": market_cfg.get("name"), "market_name_en": market_cfg.get("name_en"),
         "market_name_ja": market_cfg.get("name_ja"), "market_name_zh": market_cfg.get("name_zh"),
         "currency": currency, "currency_symbol": symbol, "decimals": decimals,
@@ -514,6 +591,7 @@ def build_overseas(cfg, market_cfg, key):
         "base_label_en": f"As of {base_date} regular session close {tz_lab}",
         "base_label_ja": f"{base_date} 大引け（{tz_code}）基準",
         "base_label_zh": f"截至 {base_date} 收盘（{tz_zh}）",
+        "base_label_id": f"Per {base_date} penutupan sesi reguler ({tz_code})",
         "timezone": market_cfg.get("timezone"), "model": "hybrid",
         "generated_at": time.strftime("%Y-%m-%d %H:%M:%S"),
         "scoring_version": cfg.get("version", ""),
@@ -561,14 +639,15 @@ def grade_scale(cfg):
         out.append({"grade": g, "min": cfg["grades"][g], "theme": cfg["grade_theme"][g],
                     "theme_en": cfg["grade_theme_en"][g],
                     "theme_ja": (cfg.get("grade_theme_ja") or {}).get(g, cfg["grade_theme_en"][g]),
-                    "theme_zh": (cfg.get("grade_theme_zh") or {}).get(g, cfg["grade_theme_en"][g])})
+                    "theme_zh": (cfg.get("grade_theme_zh") or {}).get(g, cfg["grade_theme_en"][g]),
+                    "theme_id": (cfg.get("grade_theme_id") or {}).get(g, cfg["grade_theme_en"][g])})
     return out
 
 
 # --------------------------------------------------------------------------
 # 산출물
 # --------------------------------------------------------------------------
-MARKET_ORDER = ["KR", "US", "JP", "HK"]
+MARKET_ORDER = ["KR", "US", "JP", "HK", "TW", "IN", "CA", "AU", "EU", "ID"]
 
 
 def _paths():
@@ -666,18 +745,28 @@ def run_check(out, cfg, market_cfg, market_key):
     bad = [s["ticker"] for s in stocks if not (s["close"] and s["close"] > 0)]
     add("종가 유효성(>0)", not bad, f"{len(stocks) - len(bad)}/{len(stocks)} 유효" + (f", 이상: {bad}" if bad else ""))
 
-    # 3) 기준일 일치
-    bad_date = [s["ticker"] for s in stocks if s["base_date"] != base_date]
-    bad_idx = [i["code"] for i in out["indices"] if i["date"] != base_date]
-    extra = ""
-    ok = not bad_date and not bad_idx
-    if market_key == "KR":
-        bad_deal = [s["ticker"] for s in stocks if not s["source"].get("deal_trend_dates")
-                    or s["source"]["deal_trend_dates"][0] != base_date.replace("-", "")]
-        ok = ok and not bad_deal
-        extra = f", 수급 최신일 {len(stocks) - len(bad_deal)}/{len(stocks)}"
-    add(f"기준일 일치({base_date})", ok,
-        f"일봉 {len(stocks) - len(bad_date)}/{len(stocks)}, 지수 {len(out['indices']) - len(bad_idx)}/{len(out['indices'])}{extra}")
+    # 3) 기준일 일치 (EU: 거래소별 휴장일이 달라 종목별 최신 거래일이 다를 수 있어 최신 2거래일 허용)
+    all_dates = sorted(set([s["base_date"] for s in stocks] + [i["date"] for i in out["indices"]]))
+    if market_key == "EU":
+        allowed = set(all_dates[-2:])
+        bad_date = [s["ticker"] for s in stocks if s["base_date"] not in allowed]
+        bad_idx = [i["code"] for i in out["indices"] if i["date"] != base_date]
+        detail = (f"교환소별 최신 거래일 {', '.join(sorted(allowed))} · 일봉 "
+                  f"{len(stocks) - len(bad_date)}/{len(stocks)}, 지수 {len(out['indices']) - len(bad_idx)}/{len(out['indices'])}"
+                  + (f", 이상: {bad_date[:5]}" if bad_date else ""))
+        add(f"기준일 정합(교환소별 최신 거래일 {base_date} 기준)", not bad_date and not bad_idx, detail)
+    else:
+        bad_date = [s["ticker"] for s in stocks if s["base_date"] != base_date]
+        bad_idx = [i["code"] for i in out["indices"] if i["date"] != base_date]
+        extra = ""
+        ok = not bad_date and not bad_idx
+        if market_key == "KR":
+            bad_deal = [s["ticker"] for s in stocks if not s["source"].get("deal_trend_dates")
+                        or s["source"]["deal_trend_dates"][0] != base_date.replace("-", "")]
+            ok = ok and not bad_deal
+            extra = f", 수급 최신일 {len(stocks) - len(bad_deal)}/{len(stocks)}"
+        add(f"기준일 일치({base_date})", ok,
+            f"일봉 {len(stocks) - len(bad_date)}/{len(stocks)}, 지수 {len(out['indices']) - len(bad_idx)}/{len(out['indices'])}{extra}")
 
     # 4) 점수·등급 정합성
     w = cfg["weights"] if market_key == "KR" else None
@@ -708,16 +797,17 @@ def run_check(out, cfg, market_cfg, market_key):
         f"(상향 {out['meta']['tier_movers_count']['up']}·하향 {out['meta']['tier_movers_count']['down']})" +
         (f", 이상: {no_prev + bad_delta + bad_prev_date}" if (no_prev or bad_delta or bad_prev_date) else ""))
 
-    # 7) 4개국어(ko·en·ja·zh) 문구 완성도
-    langs = ("ko", "en", "ja", "zh")
+    # 7) 5개국어(ko·en·ja·zh·id) 문구 완성도
+    langs = ("ko", "en", "ja", "zh", "id")
     bad_lang = [s["ticker"] for s in stocks
-                if not s.get("name_en") or not s.get("name_ko") or not s.get("name_ja") or not s.get("name_zh")
-                or not s.get("theme_en") or not s.get("theme_ja") or not s.get("theme_zh")
+                if not s.get("name_en") or not s.get("name_ko") or not s.get("name_ja") or not s.get("name_zh") or not s.get("name_id")
+                or not s.get("theme_en") or not s.get("theme_ja") or not s.get("theme_zh") or not s.get("theme_id")
                 or not all(s["phrases"].get(lg, {}).get(k, {}).get("text") for lg in langs for k in ("trend", "flow", "value", "indicators"))
-                or not s["signals"]["trend"].get("structure_state_en") or not s["signals"]["trend"].get("structure_state_ja") or not s["signals"]["trend"].get("structure_state_zh")
-                or not s["signals"]["rs"].get("state_en") or not s["signals"]["rs"].get("state_ja") or not s["signals"]["rs"].get("state_zh")
-                or not s["valuation"].get("value_state_ja") or not s["valuation"].get("value_state_zh")]
-    add("4개국어(ko·en·ja·zh) 문구 완성도", not bad_lang, f"{len(stocks) - len(bad_lang)}/{len(stocks)} 완비" +
+                or not s["signals"]["trend"].get("structure_state_en") or not s["signals"]["trend"].get("structure_state_ja") or not s["signals"]["trend"].get("structure_state_zh") or not s["signals"]["trend"].get("structure_state_id")
+                or not s["signals"]["rs"].get("state_en") or not s["signals"]["rs"].get("state_ja") or not s["signals"]["rs"].get("state_zh") or not s["signals"]["rs"].get("state_id")
+                or not s["valuation"].get("value_state_ja") or not s["valuation"].get("value_state_zh") or not s["valuation"].get("value_state_id")
+                or not s["levels"].get("support_basis_id") or not s["levels"].get("resistance_basis_id")]
+    add("5개국어(ko·en·ja·zh·id) 문구 완성도", not bad_lang, f"{len(stocks) - len(bad_lang)}/{len(stocks)} 완비" +
         (f", 이상: {bad_lang[:5]}" if bad_lang else ""))
 
     if market_key == "US":
@@ -735,7 +825,7 @@ def run_check(out, cfg, market_cfg, market_key):
         add("ETF 4축 배점(가치 축 제외)", etf_ok, f"4축 모델 {len(etf)}종목 · 가치 축 0/0")
         ov = os.path.join(ROOT, "config", "universe", "us_overrides.csv")
         add("overrides.csv 기록", os.path.exists(ov), f"{len(out['meta'].get('overrides', []))}행")
-    if market_key in ("JP", "HK"):
+    if market_key in ("JP", "HK", "TW", "IN", "CA", "AU", "EU", "ID"):
         # 1년 일봉 완전성(거래정지·장기 누락 없음) + 펀더멘털 조회 안정성
         short = [f"{s['ticker']}({s['history_days']}일)" for s in stocks if s["history_days"] < 230]
         no_fund = [s["ticker"] for s in stocks if not (s.get("market_cap") and s["valuation"].get("pbr") is not None
@@ -754,6 +844,24 @@ def fmt_price(v, currency):
         return f"¥{v:,.0f}"
     if currency == "HKD":
         return f"HK${v:,.2f}"
+    if currency == "TWD":
+        return f"NT${v:,.2f}"
+    if currency == "INR":
+        return f"₹{v:,.2f}"
+    if currency == "CAD":
+        return f"C${v:,.2f}"
+    if currency == "AUD":
+        return f"A${v:,.2f}"
+    if currency == "IDR":
+        return f"Rp {v:,.0f}"
+    if currency == "EUR":
+        return f"€{v:,.2f}"
+    if currency == "GBP":
+        return f"£{v:,.2f}"
+    if currency == "CHF":
+        return f"CHF {v:,.2f}"
+    if currency in ("DKK", "SEK", "NOK"):
+        return f"kr {v:,.2f}"
     return f"${v:,.2f}"
 
 
@@ -780,7 +888,7 @@ def print_summary(out, market_key):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--market", default="kr", choices=["kr", "us", "jp", "hk", "all"])
+    ap.add_argument("--market", default="kr", choices=["kr", "us", "jp", "hk", "tw", "in", "ca", "au", "eu", "id", "all"])
     ap.add_argument("--check", action="store_true")
     args = ap.parse_args()
 

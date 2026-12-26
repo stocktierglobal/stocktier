@@ -1,0 +1,72 @@
+market: TW
+name: 대만 주식
+name_en: Taiwan Stocks
+name_ja: 台湾株
+name_zh: 台湾股票
+currency: TWD
+currency_symbol: NT$
+decimals: 2
+update_schedule:
+  kst: 평일(월~금) 15:00 KST · 하루 1회
+  cron_utc: ''
+  reason: 타이완증권거래소 정규장(13:30 TST 마감 = 14:30 KST) 종료 후 종가 정산 여유 반영
+  holiday_policy: 휴장일(새 거래일 없음)에는 기존 최신 종가일을 유지하고 불필요한 변경 커밋을 만들지 않음
+base_date: '2026-12-24'
+base_label: 2026-12-24 정규장 종가 기준
+base_label_en: As of 2026-12-24 regular session close
+base_label_ja: 2026-12-24 大引け基準
+base_label_zh: 截至 2026-12-24 收盘
+timezone: Asia/Taipei
+indices:
+- code: ^TWII
+  key: TWII
+  name: Taiwan Weighted Index
+  name_ko: 대만 가권지수
+  name_en: Taiwan Weighted Index
+  name_ja: 台湾加権指数
+  name_zh: 台湾加权指数
+benchmarks:
+  ^TWII:
+    name: Taiwan Weighted Index
+    name_ko: 대만 가권지수
+    name_ja: 台湾加権指数
+    name_zh: 台湾加权指数
+groups:
+- key: tech
+  name: 반도체·전자·AI
+  name_en: Semiconductors · Electronics · AI
+  name_ja: 半導体・電子・AI
+  name_zh: 半导体·电子·AI
+  expect: 20
+  rule: 반도체·전자·AI 20종목 — 파운드리·AI 서버·반도체 설계·전자부품 대표주 · 5축 100점, 거래대금·자금유입 25점
+- key: finance
+  name: 금융·보험
+  name_en: Finance · Insurance
+  name_ja: 金融・保険
+  name_zh: 金融·保险
+  expect: 14
+  rule: 금융·보험 14종목 — 은행·보험·증권·할부금융 대표주 · 5축 100점, 거래대금·자금유입 25점
+- key: telecom
+  name: 통신
+  name_en: Telecom
+  name_ja: 通信
+  name_zh: 通信
+  expect: 3
+  rule: 통신 3종목 — 이동통신·유선통신 대표주 · 5축 100점, 거래대금·자금유입 25점
+- key: industry
+  name: 산업·소재·에너지·소비
+  name_en: Industrials · Materials · Energy · Consumer
+  name_ja: 産業・素材・エネルギー・消費
+  name_zh: 工业·材料·能源·消费
+  expect: 13
+  rule: 산업·소재·에너지·소비 13종목 — 석유화학·철강·해운·식품·유통 대표주 · 5축 100점, 거래대금·자금유입 25점
+universe:
+- market: TW
+  file: config/universe/tw.csv
+  expect: 50
+  rule: Yahoo Finance 1년 일봉(최신 거래일이 시장 대표 지수와 일치·거래정지 없음) + 펀더멘털(시총·PBR·EPS) 조회 안정
+    종목만 편입(상장 120거래일 미만·ETF 제외)
+outputs:
+  processed: data/processed/tw_scored.json
+  site_json: site/data/tw_latest.json
+  mini_app_json: ../mini-apps/stocktier/tw_latest.json

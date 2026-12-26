@@ -1,0 +1,51 @@
+﻿rank,ticker,name,name_ko,group,kind,exchange,benchmark,note
+1,ASML.AS,ASML Holding,ASML,tech,stock,Euronext Amsterdam,^STOXX,EUV 노광장비 독점
+2,SAP.DE,SAP,SAP,tech,stock,XETRA,^STOXX,기업용 소프트웨어
+3,SIE.DE,Siemens,지멘스,tech,stock,XETRA,^STOXX,산업 자동화·전력
+4,SU.PA,Schneider Electric,슈나이더일렉트릭,tech,stock,Euronext Paris,^STOXX,전력관리·데이터센터
+5,AIR.PA,Airbus,에어버스,tech,stock,Euronext Paris,^STOXX,민항기
+6,SAF.PA,Safran,사프란,tech,stock,Euronext Paris,^STOXX,항공 엔진·부품
+7,RHM.DE,Rheinmetall,라인메탈,tech,stock,XETRA,^STOXX,방산
+8,IFX.DE,Infineon Technologies,인피니언,tech,stock,XETRA,^STOXX,전력반도체·차량용 반도체
+9,ABBN.SW,ABB,ABB,tech,stock,SIX Swiss,^STOXX,전기화·자동화
+10,ENR.DE,Siemens Energy,지멘스에너지,tech,stock,XETRA,^STOXX,가스터빈·송전
+11,RR.L,Rolls-Royce Holdings,롤스로이스,tech,stock,LSE,^STOXX,항공 엔진·방산
+12,MC.PA,LVMH,LVMH,luxury,stock,Euronext Paris,^STOXX,명품 1위
+13,OR.PA,L'Oreal,로레알,luxury,stock,Euronext Paris,^STOXX,화장품
+14,RMS.PA,Hermes International,에르메스,luxury,stock,Euronext Paris,^STOXX,명품
+15,EL.PA,EssilorLuxottica,에실로룩소티카,luxury,stock,Euronext Paris,^STOXX,안경·선글라스
+16,BN.PA,Danone,다논,luxury,stock,Euronext Paris,^STOXX,유제품·영아식
+17,HEIA.AS,Heineken,하이네켄,luxury,stock,Euronext Amsterdam,^STOXX,맥주
+18,AD.AS,Ahold Delhaize,알홀드델하이즈,luxury,stock,Euronext Amsterdam,^STOXX,식품 유통
+19,DG.PA,Vinci,빈치,luxury,stock,Euronext Paris,^STOXX,도로·공항 인프라
+20,RNO.PA,Renault,르노,luxury,stock,Euronext Paris,^STOXX,자동차
+21,STLAP.PA,Stellantis,스텔란티스,luxury,stock,Euronext Paris,^STOXX,자동차
+22,ALV.DE,Allianz,알리안츠,finance,stock,XETRA,^STOXX,유럽 최대 보험
+23,MUV2.DE,Munich Re,뮌헨재보험,finance,stock,XETRA,^STOXX,세계 최대 재보험
+24,CS.PA,AXA,악사,finance,stock,Euronext Paris,^STOXX,보험
+25,BNP.PA,BNP Paribas,BNP파리바,finance,stock,Euronext Paris,^STOXX,은행
+26,DBK.DE,Deutsche Bank,도이체방크,finance,stock,XETRA,^STOXX,은행
+27,DB1.DE,Deutsche Boerse,도이체뵈르제,finance,stock,XETRA,^STOXX,거래소·청산
+28,INGA.AS,ING Group,ING,finance,stock,Euronext Amsterdam,^STOXX,은행
+29,UBSG.SW,UBS Group,UBS,finance,stock,SIX Swiss,^STOXX,스위스 최대 은행
+30,ZURN.SW,Zurich Insurance Group,취리히보험,finance,stock,SIX Swiss,^STOXX,보험
+31,HSBA.L,HSBC Holdings,HSBC,finance,stock,LSE,^STOXX,글로벌 은행
+32,NOVO-B.CO,Novo Nordisk,노보노디스크,health,stock,Nasdaq Copenhagen,^STOXX,GLP-1 비만·당뇨
+33,SAN.PA,Sanofi,사노피,health,stock,Euronext Paris,^STOXX,제약
+34,NOVN.SW,Novartis,노바티스,health,stock,SIX Swiss,^STOXX,제약
+35,BAYN.DE,Bayer,바이엘,health,stock,XETRA,^STOXX,제약·농업
+36,LONN.SW,Lonza Group,론자,health,stock,SIX Swiss,^STOXX,CDMO
+37,AZN.L,AstraZeneca,아스트라제네카,health,stock,LSE,^STOXX,제약
+38,GSK.L,GSK,GSK,health,stock,LSE,^STOXX,백신·제약
+39,TTE.PA,TotalEnergies,토탈에너지스,energy,stock,Euronext Paris,^STOXX,석유·가스·재생에너지
+40,AI.PA,Air Liquide,에어리퀴드,energy,stock,Euronext Paris,^STOXX,산업가스
+41,BAS.DE,BASF,바스프,energy,stock,XETRA,^STOXX,세계 최대 화학
+42,SGO.PA,Saint-Gobain,생고뱅,energy,stock,Euronext Paris,^STOXX,건축 소재
+43,HEI.DE,Heidelberg Materials,하이델베르크머티리얼즈,energy,stock,XETRA,^STOXX,시멘트
+44,RWE.DE,RWE,RWE,energy,stock,XETRA,^STOXX,재생에너지 발전
+45,ENGI.PA,Engie,앙지,energy,stock,Euronext Paris,^STOXX,전력·가스
+46,SHEL.L,Shell,쉘,energy,stock,LSE,^STOXX,석유·가스
+47,DTE.DE,Deutsche Telekom,도이체텔레콤,telecom,stock,XETRA,^STOXX,유럽 최대 통신
+48,ORA.PA,Orange,오랑주,telecom,stock,Euronext Paris,^STOXX,통신
+49,SCMN.SW,Swisscom,스위스콤,telecom,stock,SIX Swiss,^STOXX,스위스 통신
+50,ULVR.L,Unilever,유니레버,telecom,stock,LSE,^STOXX,생활용품

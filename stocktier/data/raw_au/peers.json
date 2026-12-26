@@ -1,0 +1,143 @@
+{
+ "source": "Yahoo Finance quoteSummary (trailingPE, priceToBook, marketCap)",
+ "method": "시총 가중 조화평균 Σcap / Σ(cap/지표), 양수 값만",
+ "universe_per_avg": 20.15,
+ "universe_pbr_avg": 2.7958,
+ "sectors": {
+  "Basic Materials": {
+   "name": "Basic Materials",
+   "name_ko": "소재",
+   "members": [
+    "BHP.AX",
+    "RIO.AX",
+    "FMG.AX",
+    "MIN.AX",
+    "PLS.AX"
+   ],
+   "per_avg": 15.8685,
+   "pbr_avg": 2.971,
+   "basis": "섹터 구성 종목 시총 가중 조화평균"
+  },
+  "Communication Services": {
+   "name": "Communication Services",
+   "name_ko": "커뮤니케이션 서비스",
+   "members": [
+    "TLS.AX",
+    "REA.AX",
+    "CAR.AX"
+   ],
+   "per_avg": 28.406,
+   "pbr_avg": 5.2894,
+   "basis": "섹터 구성 종목 시총 가중 조화평균"
+  },
+  "Consumer Cyclical": {
+   "name": "Consumer Cyclical",
+   "name_ko": "경기소비재",
+   "members": [
+    "ALL.AX",
+    "WES.AX"
+   ],
+   "per_avg": 30.2748,
+   "pbr_avg": 9.3042,
+   "basis": "섹터 구성 종목 시총 가중 조화평균"
+  },
+  "Consumer Defensive": {
+   "name": "Consumer Defensive",
+   "name_ko": "필수소비재",
+   "members": [
+    "WOW.AX",
+    "COL.AX"
+   ],
+   "per_avg": 34.963,
+   "pbr_avg": 8.8239,
+   "basis": "섹터 구성 종목 시총 가중 조화평균"
+  },
+  "Energy": {
+   "name": "Energy",
+   "name_ko": "에너지",
+   "members": [
+    "WDS.AX",
+    "STO.AX"
+   ],
+   "per_avg": 16.8634,
+   "pbr_avg": 1.2763,
+   "basis": "섹터 구성 종목 시총 가중 조화평균"
+  },
+  "Financial Services": {
+   "name": "Financial Services",
+   "name_ko": "금융",
+   "members": [
+    "CBA.AX",
+    "NAB.AX",
+    "WBC.AX",
+    "ANZ.AX",
+    "MQG.AX",
+    "QBE.AX",
+    "SUN.AX",
+    "ASX.AX",
+    "CPU.AX"
+   ],
+   "per_avg": 20.0588,
+   "pbr_avg": 2.2903,
+   "basis": "섹터 구성 종목 시총 가중 조화평균"
+  },
+  "Healthcare": {
+   "name": "Healthcare",
+   "name_ko": "헬스케어",
+   "members": [
+    "CSL.AX",
+    "COH.AX",
+    "RMD.AX",
+    "SHL.AX",
+    "RHC.AX",
+    "FPH.AX"
+   ],
+   "per_avg": 29.6826,
+   "pbr_avg": 3.5286,
+   "basis": "섹터 구성 종목 시총 가중 조화평균"
+  },
+  "Industrials": {
+   "name": "Industrials",
+   "name_ko": "산업재",
+   "members": [
+    "TCL.AX",
+    "QAN.AX"
+   ],
+   "per_avg": 37.5876,
+   "pbr_avg": 6.7627,
+   "basis": "섹터 구성 종목 시총 가중 조화평균"
+  },
+  "Real Estate": {
+   "name": "Real Estate",
+   "name_ko": "부동산",
+   "members": [
+    "GMG.AX"
+   ],
+   "per_avg": 20.15,
+   "pbr_avg": 2.7958,
+   "basis": "구성 종목 2개 미만 → 호주 전체 종목 평균으로 대체"
+  },
+  "Technology": {
+   "name": "Technology",
+   "name_ko": "기술",
+   "members": [
+    "WTC.AX",
+    "XRO.AX",
+    "NXT.AX"
+   ],
+   "per_avg": 84.9115,
+   "pbr_avg": 3.3883,
+   "basis": "섹터 구성 종목 시총 가중 조화평균"
+  },
+  "Utilities": {
+   "name": "Utilities",
+   "name_ko": "유틸리티",
+   "members": [
+    "ORG.AX"
+   ],
+   "per_avg": 20.15,
+   "pbr_avg": 2.7958,
+   "basis": "구성 종목 2개 미만 → 호주 전체 종목 평균으로 대체"
+  }
+ }
+}

@@ -837,6 +837,7 @@ def score_market(kind, bars, index_by_date, cfg, kr=None, us=None):
         "theme": cfg["grade_theme"][grade], "theme_en": cfg["grade_theme_en"][grade],
         "theme_ja": (cfg.get("grade_theme_ja") or {}).get(grade, cfg["grade_theme_en"][grade]),
         "theme_zh": (cfg.get("grade_theme_zh") or {}).get(grade, cfg["grade_theme_en"][grade]),
+        "theme_id": (cfg.get("grade_theme_id") or {}).get(grade, cfg["grade_theme_en"][grade]),
         "breakdown": {"trend": trend_score, "rs": rs_score, "flow": flow_score, "momentum": mom_score, "value": val_score},
         "breakdown_max": breakdown_max,
         "details": {"trend": trend_d, "rs": rs_d, "flow": flow_d, "momentum": mom_d, "value": val_d},

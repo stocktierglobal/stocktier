@@ -1,25 +1,26 @@
-/* Stocktier Global — static page language switch (EN / KO / JA / ZH)
-   Guides and stock pages are written in Korean and English; Japanese and Simplified Chinese
-   selections switch the header/app language and fall back to the English text. */
+/* Stocktier Global — static page language switch (EN / KO / JA / ZH / ID)
+   Guides and stock pages are written in Korean and English; Japanese, Simplified Chinese
+   and Indonesian selections switch the header/app language and fall back to the English text. */
 (function () {
   'use strict';
   /* One storage key shared with the main app (stg_lang). Older pages wrote stg_site_lang; it is still read as a fallback. */
   var KEY = 'stg_lang';
   var LEGACY_KEY = 'stg_site_lang';
-  var LANGS = ['en', 'ko', 'ja', 'zh'];
+  var LANGS = ['en', 'ko', 'ja', 'zh', 'id'];
   var NOTE = {
     ja: 'このガイドページは現在、韓国語・英語のみで提供しています（日本語選択時は英語で表示）。ティアボードは日本語でもご覧いただけます。',
-    zh: '本指南页面目前仅提供韩语和英语（选择中文时显示英文）。分级看板支持简体中文。'
+    zh: '本指南页面目前仅提供韩语和英语（选择中文时显示英文）。分级看板支持简体中文。',
+    id: 'Halaman panduan ini saat ini tersedia dalam bahasa Korea dan Inggris (teks Inggris ditampilkan untuk pilihan Bahasa Indonesia). Papan tieri tersedia dalam Bahasa Indonesia.'
   };
   function norm(l) { return LANGS.indexOf(l) >= 0 ? l : 'en'; }
-  function contentLang(l) { return (l === 'ja' || l === 'zh') ? 'en' : l; }
+  function contentLang(l) { return (l === 'ja' || l === 'zh' || l === 'id') ? 'en' : l; }
   /* Put ?lang= before any #hash so anchor links keep working (methodology/?lang=ko#levels). */
   function withLang(href, lang) {
     var h = String(href || '');
     var hash = '';
     var hi = h.indexOf('#');
     if (hi >= 0) { hash = h.slice(hi); h = h.slice(0, hi); }
-    var base = h.replace(/([?&])lang=(ko|en|ja|zh)(&|$)/, function (m, p1, p2, p3) { return p3 ? p1 : ''; }).replace(/[?&]$/, '');
+    var base = h.replace(/([?&])lang=(ko|en|ja|zh|id)(&|$)/, function (m, p1, p2, p3) { return p3 ? p1 : ''; }).replace(/[?&]$/, '');
     if (lang === 'en') return base + hash;
     return base + (base.indexOf('?') >= 0 ? '&' : '?') + 'lang=' + lang + hash;
   }

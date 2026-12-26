@@ -167,6 +167,12 @@ grade_theme_zh:
   B: "指标中性区间"
   C: "指标偏弱区间"
 
+grade_theme_id:
+  S: "Kondisi kuantitatif kelas tertinggi"
+  A: "Kondisi kuantitatif kuat"
+  B: "Kondisi kuantitatif netral"
+  C: "Kondisi kuantitatif lemah"
+
 gates:
   s_min_total: 88
   s_min_rs: 20

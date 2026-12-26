@@ -1,0 +1,36 @@
+﻿rank,ticker,name,name_ko,group,kind,exchange,benchmark,note
+1,BBCA.JK,Bank Central Asia,BCA,finance,stock,IDX,^JKSE,인도네시아 최대 민간은행
+2,BBRI.JK,Bank Rakyat Indonesia,BRI,finance,stock,IDX,^JKSE,최대 은행(마이크로 중심)
+3,BMRI.JK,Bank Mandiri,만디리은행,finance,stock,IDX,^JKSE,국영 대형은행
+4,BBNI.JK,Bank Negara Indonesia,BNI,finance,stock,IDX,^JKSE,국영은행
+5,BBTN.JK,Bank Tabungan Negara,BTN,finance,stock,IDX,^JKSE,주택담보 특화 국영은행
+6,BRIS.JK,Bank Syariah Indonesia,BSI,finance,stock,IDX,^JKSE,최대 이슬람은행
+7,TLKM.JK,Telkom Indonesia,텔콤인도네시아,telco,stock,IDX,^JKSE,국영 통신
+8,ISAT.JK,Indosat Ooredoo Hutchison,인도삿,telco,stock,IDX,^JKSE,통신 2위
+9,EXCL.JK,XLSMART Telecom Sejahtera,XL스마트,telco,stock,IDX,^JKSE,통신 3위
+10,GOTO.JK,GoTo Gojek Tokopedia,고토,telco,stock,IDX,^JKSE,슈퍼앱·핀테크
+11,EMTK.JK,Elang Mahkota Teknologi,엘랑마코타,telco,stock,IDX,^JKSE,미디어·디지털
+12,TPIA.JK,Chandra Asri Pacific,찬드라아스리,energy,stock,IDX,^JKSE,석유화학
+13,BRPT.JK,Barito Pacific,바리토퍼시픽,energy,stock,IDX,^JKSE,석유화학 지주
+14,ADMR.JK,Adaro Minerals Indonesia,아다로미네랄스,energy,stock,IDX,^JKSE,석탄·알루미늄
+15,PTBA.JK,Bukit Asam,부킷아삼,energy,stock,IDX,^JKSE,석탄
+16,ITMG.JK,Indo Tambangraya Megah,ITMG,energy,stock,IDX,^JKSE,석탄
+17,UNTR.JK,United Tractors,유나이티드트랙터스,energy,stock,IDX,^JKSE,중장비·광업
+18,AMMN.JK,Amman Mineral Internasional,암만미네랄,energy,stock,IDX,^JKSE,구리·금광
+19,INCO.JK,Vale Indonesia,베일인도네시아,energy,stock,IDX,^JKSE,니켈
+20,ANTM.JK,Aneka Tambang,안탐,energy,stock,IDX,^JKSE,금·니켈
+21,PGEO.JK,Pertamina Geothermal Energy,PGE,energy,stock,IDX,^JKSE,지열 발전
+22,UNVR.JK,Unilever Indonesia,유니레버인도네시아,consumer,stock,IDX,^JKSE,생활용품
+23,ICBP.JK,Indofood CBP Sukses Makmur,인도푸드CBP,consumer,stock,IDX,^JKSE,인스턴트면·식품
+24,INDF.JK,Indofood Sukses Makmur,인도푸드,consumer,stock,IDX,^JKSE,식품 지주
+25,MYOR.JK,Mayora Indah,마요라,consumer,stock,IDX,^JKSE,과자·커피
+26,KLBF.JK,Kalbe Farma,칼베파르마,consumer,stock,IDX,^JKSE,제약
+27,CPIN.JK,Charoen Pokphand Indonesia,CP인도네시아,consumer,stock,IDX,^JKSE,사료·양계
+28,AMRT.JK,Sumber Alfaria Trijaya,알파마트,consumer,stock,IDX,^JKSE,편의점 체인
+29,MAPI.JK,Mitra Adiperkasa,MAPI,consumer,stock,IDX,^JKSE,패션·소매
+30,MIKA.JK,Mitra Keluarga Karyasehat,미트라켈루아르가,consumer,stock,IDX,^JKSE,병원
+31,HEAL.JK,Medikaloka Hermina,허미나,consumer,stock,IDX,^JKSE,병원
+32,SMGR.JK,Semen Indonesia,시멘인도네시아,industry,stock,IDX,^JKSE,시멘트
+33,INTP.JK,Indocement Tunggal Prakarsa,인도시멘트,industry,stock,IDX,^JKSE,시멘트
+34,JSMR.JK,Jasa Marga,자사마르가,industry,stock,IDX,^JKSE,유료도로
+35,ASII.JK,Astra International,아스트라인터내셔널,industry,stock,IDX,^JKSE,자동차·금융 복합기업
