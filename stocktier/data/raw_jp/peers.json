@@ -1,0 +1,148 @@
+{
+ "source": "Yahoo Finance quoteSummary (trailingPE, priceToBook, marketCap)",
+ "method": "시총 가중 조화평균 Σcap / Σ(cap/지표), 양수 값만",
+ "universe_per_avg": 18.5721,
+ "universe_pbr_avg": 2.1248,
+ "sectors": {
+  "Basic Materials": {
+   "name": "Basic Materials",
+   "name_ko": "소재",
+   "members": [
+    "4063.T",
+    "5401.T",
+    "5411.T"
+   ],
+   "per_avg": 15.7509,
+   "pbr_avg": 1.1508,
+   "basis": "섹터 구성 종목 시총 가중 조화평균"
+  },
+  "Communication Services": {
+   "name": "Communication Services",
+   "name_ko": "커뮤니케이션 서비스",
+   "members": [
+    "9984.T",
+    "7974.T",
+    "6098.T",
+    "9433.T",
+    "9432.T",
+    "9434.T"
+   ],
+   "per_avg": 21.1327,
+   "pbr_avg": 2.4591,
+   "basis": "섹터 구성 종목 시총 가중 조화평균"
+  },
+  "Consumer Cyclical": {
+   "name": "Consumer Cyclical",
+   "name_ko": "경기소비재",
+   "members": [
+    "7203.T",
+    "9983.T",
+    "7267.T",
+    "4755.T",
+    "7832.T",
+    "8136.T"
+   ],
+   "per_avg": 14.7195,
+   "pbr_avg": 1.4682,
+   "basis": "섹터 구성 종목 시총 가중 조화평균"
+  },
+  "Consumer Defensive": {
+   "name": "Consumer Defensive",
+   "name_ko": "필수소비재",
+   "members": [
+    "3382.T",
+    "2802.T",
+    "2503.T",
+    "4911.T"
+   ],
+   "per_avg": 19.3324,
+   "pbr_avg": 2.0372,
+   "basis": "섹터 구성 종목 시총 가중 조화평균"
+  },
+  "Energy": {
+   "name": "Energy",
+   "name_ko": "에너지",
+   "members": [
+    "1605.T"
+   ],
+   "per_avg": 18.5721,
+   "pbr_avg": 2.1248,
+   "basis": "구성 종목 2개 미만 → 일본 전체 종목 평균으로 대체"
+  },
+  "Financial Services": {
+   "name": "Financial Services",
+   "name_ko": "금융",
+   "members": [
+    "8306.T",
+    "8316.T",
+    "8411.T",
+    "8766.T",
+    "8604.T",
+    "8591.T"
+   ],
+   "per_avg": 11.8222,
+   "pbr_avg": 1.5156,
+   "basis": "섹터 구성 종목 시총 가중 조화평균"
+  },
+  "Healthcare": {
+   "name": "Healthcare",
+   "name_ko": "헬스케어",
+   "members": [
+    "4502.T",
+    "4568.T",
+    "4519.T",
+    "7733.T",
+    "7741.T"
+   ],
+   "per_avg": 32.8837,
+   "pbr_avg": 2.9915,
+   "basis": "섹터 구성 종목 시총 가중 조화평균"
+  },
+  "Industrials": {
+   "name": "Industrials",
+   "name_ko": "산업재",
+   "members": [
+    "8031.T",
+    "8058.T",
+    "8001.T",
+    "7011.T",
+    "7012.T",
+    "6501.T",
+    "6954.T"
+   ],
+   "per_avg": 21.3387,
+   "pbr_avg": 2.4321,
+   "basis": "섹터 구성 종목 시총 가중 조화평균"
+  },
+  "Real Estate": {
+   "name": "Real Estate",
+   "name_ko": "부동산",
+   "members": [
+    "8801.T"
+   ],
+   "per_avg": 18.5721,
+   "pbr_avg": 2.1248,
+   "basis": "구성 종목 2개 미만 → 일본 전체 종목 평균으로 대체"
+  },
+  "Technology": {
+   "name": "Technology",
+   "name_ko": "기술",
+   "members": [
+    "6758.T",
+    "8035.T",
+    "6857.T",
+    "6146.T",
+    "6920.T",
+    "6723.T",
+    "6861.T",
+    "6702.T",
+    "6701.T",
+    "6762.T",
+    "6981.T"
+   ],
+   "per_avg": 25.6515,
+   "pbr_avg": 4.2955,
+   "basis": "섹터 구성 종목 시총 가중 조화평균"
+  }
+ }
+}

@@ -155,6 +155,18 @@ grade_theme_en:
   B: "Neutral quantitative setup"
   C: "Weak quantitative setup"
 
+grade_theme_ja:
+  S: "指標最上位の局面"
+  A: "指標良好な局面"
+  B: "指標中立の局面"
+  C: "指標弱含みの局面"
+
+grade_theme_zh:
+  S: "指标最强区间"
+  A: "指标良好区间"
+  B: "指标中性区间"
+  C: "指标偏弱区间"
+
 gates:
   s_min_total: 88
   s_min_rs: 20

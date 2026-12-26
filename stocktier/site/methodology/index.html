@@ -36,8 +36,10 @@
       <a href="../about/"><span data-lang="ko">소개</span><span data-lang="en">About</span></a>
     </nav>
     <div class="lang-switch" role="group" aria-label="Language">
-      <button type="button" data-set-lang="ko" aria-pressed="true">KO</button>
-      <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+      <button type="button" data-set-lang="ko" aria-pressed="false">KO</button>
+      <button type="button" data-set-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-set-lang="ja" aria-pressed="false">JA</button>
+      <button type="button" data-set-lang="zh" aria-pressed="false">ZH</button>
     </div>
   </div>
 </header>
@@ -49,14 +51,14 @@
   <div class="page-hero">
     <span class="eyebrow">Methodology</span>
     <h1>지표 산출 가이드 &amp; 스코어링 방법론</h1>
-    <p class="lead">Stocktier Global은 한국 80종목과 미국 181종목·ETF의 일봉 시세를 같은 규칙으로 계산해 <b>S · A · B · C</b> 티어와 해석 문구, 지지·저항·이탈 참고선을 매일 만들어 냅니다. 이 페이지는 점수가 어떻게 나오고 등급이 어떻게 정해지는지, 어떤 방어 규칙이 작동하는지를 투명하게 공개합니다.</p>
+    <p class="lead">Stocktier Global은 미국 181종목·ETF, 한국 80종목, 일본 50종목, 홍콩/중국 50종목(총 361개)의 일봉 시세를 같은 규칙으로 계산해 <b>S · A · B · C</b> 티어와 해석 문구, 지지·저항·이탈 참고선을 매일 만들어 냅니다. 이 페이지는 점수가 어떻게 나오고 등급이 어떻게 정해지는지, 어떤 방어 규칙이 작동하는지를 투명하게 공개합니다.</p>
     <div class="meta-line"><span>기준 데이터 · <b>정규장 일봉 OHLCV</b></span><span>기준 예시 · <b>2026-12-24 종가</b></span><span>스코어링 버전 · <b>v6-global-1.0</b></span></div>
   </div>
 
   <div class="grid g4" style="margin-top:18px">
     <div class="tile"><div class="t-k">Total</div><div class="t-v">100<span style="font-size:13px">점</span></div><div class="t-s">5대 영역 합산 (ETF는 4축)</div></div>
     <div class="tile"><div class="t-k">Grades</div><div class="t-v">S·A·B·C</div><div class="t-s">88 / 72 / 55점 컷 + 게이트</div></div>
-    <div class="tile"><div class="t-k">Coverage</div><div class="t-v">261</div><div class="t-s">KR 80 + US 181종목·ETF</div></div>
+    <div class="tile"><div class="t-k">Coverage</div><div class="t-v">361</div><div class="t-s">US 181 · KR 80 · JP 50 · HK 50</div></div>
     <div class="tile"><div class="t-k">Update</div><div class="t-v">Daily</div><div class="t-s">KR 평일 18:10 · US 화~토 07:30 KST</div></div>
   </div>
 
@@ -77,21 +79,30 @@
   </div>
 
   <h2 id="universe">1. 평가 대상과 커버리지</h2>
-  <p>Stocktier Global v6 유니버스는 <b>한국 80종목 + 미국 181종목·ETF = 총 261개</b>입니다. 우선순위와 유동성을 기준으로 뽑은 대표 종목을 매일 같은 잣대로 비교하기 위한 표본이며, 시장 상황에 따라 향후 글로벌 시장으로 확장할 수 있습니다.</p>
+  <p>Stocktier Global v6 유니버스는 <b>미국 181종목·ETF + 한국 80종목 + 일본 50종목 + 홍콩/중국 50종목 = 총 361개</b>입니다. 우선순위와 유동성을 기준으로 뽑은 대표 종목을 매일 같은 잣대로 비교하기 위한 표본이며, 일본·홍콩/중국 종목은 Yahoo Finance 1년 일봉이 누락 없이 완전하고 최신 거래일이 시장 지수(Nikkei 225 · Hang Seng)와 일치하며 펀더멘털 조회가 안정적인 종목만 편입했습니다.</p>
   <div class="table-wrap">
     <table>
       <thead><tr><th>시장</th><th>구성</th><th class="num">종목 수</th><th>선정 기준</th></tr></thead>
       <tbody>
         <tr><td><b>한국 (KR)</b></td><td>KOSPI 50 + KOSDAQ 30</td><td class="num">80</td><td>KOSPI는 시가총액 상위 200 풀에서 거래대금 상위 50(우선주·스팩·관리종목·거래정지 제외), KOSDAQ은 거래대금 상위 30(스팩·ETF/ETN·관리종목·거래정지·상장 이력 120거래일 미만 제외)</td></tr>
-        <tr><td rowspan="5"><b>미국 (US)</b></td><td>지수·배당·섹터 ETF</td><td class="num">8</td><td>SPY, VOO, QQQ, SCHD, SMH, SOXX, XLF, XLV 등 시장 대표 ETF</td></tr>
-        <tr><td>레버리지·인버스 ETF</td><td class="num">4</td><td>TQQQ, SQQQ, SOXL, SOXS — 일간 3배 추종 상품</td></tr>
-        <tr><td>AI·반도체·메모리·파운드리</td><td class="num">10</td><td>AI·반도체 밸류체인 대표 주도주</td></tr>
-        <tr><td>빅테크·플랫폼·고변동 성장주</td><td class="num">12</td><td>빅테크·플랫폼·고성장·고변동 종목</td></tr>
-        <tr><td>균형형 섹터 주도주</td><td class="num">3</td><td>섹터 균형·방어 성격의 주도주</td></tr>
+        <tr><td rowspan="5"><b>미국 (US)</b></td><td>지수·배당·섹터 ETF</td><td class="num">23</td><td>SPY, VOO, QQQ, SCHD, SMH, SOXX, XLF, XLV, TLT, GLD, IBIT, JEPI 등 시장 대표 ETF</td></tr>
+        <tr><td>레버리지·인버스 ETF</td><td class="num">6</td><td>TQQQ, SQQQ, SOXL, SOXS, TSLL, NVDL — 일간 2~3배 추종 상품</td></tr>
+        <tr><td>AI·반도체·메모리·파운드리</td><td class="num">41</td><td>AI·반도체 밸류체인 대표 주도주</td></tr>
+        <tr><td>빅테크·플랫폼·고변동 성장주</td><td class="num">61</td><td>빅테크·플랫폼·고성장·고변동 종목</td></tr>
+        <tr><td>균형형 섹터 주도주</td><td class="num">50</td><td>섹터 균형·방어 성격의 주도주</td></tr>
+        <tr><td rowspan="4"><b>일본 (JP)</b></td><td>반도체·전자·IT·통신</td><td class="num">20</td><td>도쿄일렉트론, 어드반테스트, 소니그룹, 키엔스, 소프트뱅크그룹 등</td></tr>
+        <tr><td>자동차·중공업·소재·에너지</td><td class="num">8</td><td>도요타자동차, 미쓰비시중공업, 신에쓰화학, 일본제철, INPEX 등</td></tr>
+        <tr><td>금융·상사·부동산</td><td class="num">10</td><td>미쓰비시UFJ, 미쓰이물산, 미쓰비시상사, 이토추상사, 미쓰이부동산 등</td></tr>
+        <tr><td>소비재·헬스케어·엔터</td><td class="num">12</td><td>패스트리테일링, 닌텐도, 다케다제약, 다이이찌산쿄, 산리오 등</td></tr>
+        <tr><td rowspan="5"><b>홍콩/중국 (HK)</b></td><td>인터넷·플랫폼·게임</td><td class="num">11</td><td>텐센트, 알리바바, 메이투안, 징둥닷컴, 바이두, 넷이즈 등</td></tr>
+        <tr><td>반도체·하드웨어·전기차</td><td class="num">11</td><td>비야디, 샤오미, SMIC, 샤오펑, 니오, CATL 등</td></tr>
+        <tr><td>금융·보험</td><td class="num">10</td><td>공상은행, 건설은행, HSBC, AIA, 핑안보험, 홍콩거래소 등</td></tr>
+        <tr><td>통신·에너지·소재·부동산</td><td class="num">8</td><td>중국이동, CNOOC, 페트로차이나, 쯔진광업, CK허치슨, 링크리츠 등</td></tr>
+        <tr><td>소비재·헬스케어</td><td class="num">10</td><td>안타스포츠, 팝마트, 농푸산취안, 우시바이오로직스, 화룬맥주 등</td></tr>
       </tbody>
     </table>
   </div>
-  <p class="table-note">한국 종목은 KOSPI·KOSDAQ 지수를, 미국 종목은 각 종목의 벤치마크(S&amp;P 500 · NASDAQ 종합 · NASDAQ-100 · PHLX 반도체)를 상대강도 비교 기준으로 사용합니다.</p>
+  <p class="table-note">한국 종목은 KOSPI·KOSDAQ 지수를, 미국 종목은 각 종목의 벤치마크(S&amp;P 500 · NASDAQ 종합 · NASDAQ-100 · PHLX 반도체), 일본 종목은 닛케이 225, 홍콩/중국 종목은 항셍지수를 상대강도 비교 기준으로 사용합니다. 일본·홍콩/중국 종목은 상장 120거래일 미만·ETF·거래정지 이력 종목을 제외했습니다.</p>
 
   <h2 id="five-axis">2. 5대 영역 100점 배점</h2>
   <p>일반 주식은 <b>추세·위치 25 + 지수 대비 상대강도 25 + 수급·거래량 25 + 모멘텀 15 + 가치 10</b>의 5개 영역을 합산해 100점 만점으로 평가합니다. 각 영역은 다시 세부 항목으로 나뉘며, 동일한 일봉 데이터와 지표(5/20/60/120일 이동평균, 볼린저밴드(20,2), RSI(14), ATR(14))로 계산됩니다.</p>
@@ -180,7 +191,7 @@
   <p class="table-note">당일 +7% 이상 급등한 종목은 모멘텀을 11점으로 제한합니다. RSI 데이터가 부족한 신규 상장 종목은 중립(7.5→8점) 처리합니다.</p>
 
   <h3>⑤ 가치 (10점)</h3>
-  <p>PER과 PBR을 비교 대상 평균과 견줘 상대 밸류에이션을 계산합니다. 한국은 업종 평균(시가총액 상위 15종목의 시총 가중 조화평균), 미국은 섹터 평균(구성 종목 2개 미만 섹터는 미국 전체 평균으로 대체)을 사용합니다.</p>
+  <p>PER과 PBR을 비교 대상 평균과 견줘 상대 밸류에이션을 계산합니다. 한국은 업종 평균(시가총액 상위 15종목의 시총 가중 조화평균), 미국·일본·홍콩/중국은 섹터 평균(구성 종목 2개 미만 섹터는 해당 국가 전체 평균으로 대체)을 사용합니다. 미국·일본·홍콩/중국 주식 수급은 일별 투자자별 순매수 데이터가 제한되어 거래대금·자금유입 추세로 대체합니다.</p>
   <div class="formula">상대 밸류 = (PER ÷ 비교 PER + PBR ÷ 비교 PBR) ÷ 2</div>
   <div class="table-wrap">
     <table>
@@ -345,14 +356,14 @@ B · C 등급
   <div class="page-hero">
     <span class="eyebrow">Methodology</span>
     <h1>Scoring Methodology &amp; Indicator Guide</h1>
-    <p class="lead">Stocktier Global scores <b>80 Korean stocks</b> and <b>181 US stocks &amp; ETFs</b> with one consistent rule set, producing daily <b>S · A · B · C</b> tiers, plain-language notes and support / resistance / exit reference lines. This page explains how scores are built, how grades are decided and which guardrails apply.</p>
+    <p class="lead">Stocktier Global scores <b>181 US stocks &amp; ETFs</b>, <b>80 Korean stocks</b>, <b>50 Japanese stocks</b> and <b>50 Hong Kong / China stocks</b> (361 in total) with one consistent rule set, producing daily <b>S · A · B · C</b> tiers, plain-language notes and support / resistance / exit reference lines. This page explains how scores are built, how grades are decided and which guardrails apply.</p>
     <div class="meta-line"><span>Data · <b>Regular-session daily OHLCV</b></span><span>Example date · <b>2026-12-24 close</b></span><span>Scoring version · <b>v6-global-1.0</b></span></div>
   </div>
 
   <div class="grid g4" style="margin-top:18px">
     <div class="tile"><div class="t-k">Total</div><div class="t-v">100<span style="font-size:13px">pts</span></div><div class="t-s">Five axes summed (four for ETFs)</div></div>
     <div class="tile"><div class="t-k">Grades</div><div class="t-v">S·A·B·C</div><div class="t-s">88 / 72 / 55 cut-offs + gates</div></div>
-    <div class="tile"><div class="t-k">Coverage</div><div class="t-v">261</div><div class="t-s">KR 80 + US 181 stocks &amp; ETFs</div></div>
+    <div class="tile"><div class="t-k">Coverage</div><div class="t-v">361</div><div class="t-s">US 181 · KR 80 · JP 50 · HK 50</div></div>
     <div class="tile"><div class="t-k">Update</div><div class="t-v">Daily</div><div class="t-s">KR weekdays 18:10 · US Tue–Sat 07:30 KST</div></div>
   </div>
 
@@ -373,21 +384,30 @@ B · C 등급
   </div>
 
   <h2 id="en-universe">1. Universe &amp; coverage</h2>
-  <p>The v6 universe covers <b>80 Korean stocks and 181 US stocks/ETFs — 261 instruments in total</b>, chosen for liquidity and representativeness so they can be compared on the same yardstick every day. The coverage can expand to more global markets over time.</p>
+  <p>The v6 universe covers <b>181 US stocks/ETFs, 80 Korean stocks, 50 Japanese stocks and 50 Hong Kong / China stocks — 361 instruments in total</b>, chosen for liquidity and representativeness so they can be compared on the same yardstick every day. Japanese and Hong Kong/China names are included only when the Yahoo Finance 1-year daily history is complete, the latest session matches the market index (Nikkei 225 / Hang Seng) and fundamentals are stable.</p>
   <div class="table-wrap">
     <table>
       <thead><tr><th>Market</th><th>Composition</th><th class="num">Count</th><th>Selection rule</th></tr></thead>
       <tbody>
         <tr><td><b>Korea (KR)</b></td><td>KOSPI 50 + KOSDAQ 30</td><td class="num">80</td><td>KOSPI: top 50 by trading value from the top-200 market-cap pool (preferred shares, SPACs, managed/halted names excluded). KOSDAQ: top 30 by trading value (SPACs, ETFs/ETNs, managed/halted names and listings under 120 sessions excluded).</td></tr>
-        <tr><td rowspan="5"><b>United States (US)</b></td><td>Index / dividend / sector ETFs</td><td class="num">8</td><td>SPY, VOO, QQQ, SCHD, SMH, SOXX, XLF, XLV and other market benchmarks</td></tr>
-        <tr><td>Leveraged / inverse ETFs</td><td class="num">4</td><td>TQQQ, SQQQ, SOXL, SOXS — daily 3x products</td></tr>
-        <tr><td>AI · semiconductors · memory · foundry</td><td class="num">10</td><td>Representative names across the AI and semiconductor value chain</td></tr>
-        <tr><td>Big Tech · platforms · high-volatility growth</td><td class="num">12</td><td>Large platforms and high-growth, high-volatility leaders</td></tr>
-        <tr><td>Balanced sector leaders</td><td class="num">3</td><td>Sector-balanced, defensive leaders</td></tr>
+        <tr><td rowspan="5"><b>United States (US)</b></td><td>Index / dividend / sector ETFs</td><td class="num">23</td><td>SPY, VOO, QQQ, SCHD, SMH, SOXX, XLF, XLV, TLT, GLD, IBIT, JEPI and other market benchmarks</td></tr>
+        <tr><td>Leveraged / inverse ETFs</td><td class="num">6</td><td>TQQQ, SQQQ, SOXL, SOXS, TSLL, NVDL — daily 2x/3x products</td></tr>
+        <tr><td>AI · semiconductors · memory · foundry</td><td class="num">41</td><td>Representative names across the AI and semiconductor value chain</td></tr>
+        <tr><td>Big Tech · platforms · high-volatility growth</td><td class="num">61</td><td>Large platforms and high-growth, high-volatility leaders</td></tr>
+        <tr><td>Balanced sector leaders</td><td class="num">50</td><td>Sector-balanced, defensive leaders</td></tr>
+        <tr><td rowspan="4"><b>Japan (JP)</b></td><td>Semiconductors · electronics · IT · telecom</td><td class="num">20</td><td>Tokyo Electron, Advantest, Sony Group, Keyence, SoftBank Group and others</td></tr>
+        <tr><td>Autos · heavy industry · materials · energy</td><td class="num">8</td><td>Toyota Motor, Mitsubishi Heavy Industries, Shin-Etsu Chemical, Nippon Steel, INPEX and others</td></tr>
+        <tr><td>Finance · trading houses · real estate</td><td class="num">10</td><td>Mitsubishi UFJ, Mitsui &amp; Co., Mitsubishi Corp., ITOCHU, Mitsui Fudosan and others</td></tr>
+        <tr><td>Consumer · healthcare · entertainment</td><td class="num">12</td><td>Fast Retailing, Nintendo, Takeda, Daiichi Sankyo, Sanrio and others</td></tr>
+        <tr><td rowspan="5"><b>Hong Kong / China (HK)</b></td><td>Internet · platform · gaming</td><td class="num">11</td><td>Tencent, Alibaba, Meituan, JD.com, Baidu, NetEase and others</td></tr>
+        <tr><td>Semiconductors · hardware · EV</td><td class="num">11</td><td>BYD, Xiaomi, SMIC, XPeng, NIO, CATL and others</td></tr>
+        <tr><td>Finance · insurance</td><td class="num">10</td><td>ICBC, CCB, HSBC, AIA, Ping An, HKEX and others</td></tr>
+        <tr><td>Telecom · energy · materials · property</td><td class="num">8</td><td>China Mobile, CNOOC, PetroChina, Zijin Mining, CK Hutchison, Link REIT and others</td></tr>
+        <tr><td>Consumer · healthcare</td><td class="num">10</td><td>ANTA Sports, Pop Mart, Nongfu Spring, WuXi Biologics, China Resources Beer and others</td></tr>
       </tbody>
     </table>
   </div>
-  <p class="table-note">Korean stocks use the KOSPI/KOSDAQ index as benchmark; US names use their own benchmark (S&amp;P 500, NASDAQ Composite, NASDAQ-100, PHLX Semiconductor) for relative strength.</p>
+  <p class="table-note">Korean stocks use the KOSPI/KOSDAQ index as benchmark; US names use their own benchmark (S&amp;P 500, NASDAQ Composite, NASDAQ-100, PHLX Semiconductor), Japanese names the Nikkei 225 and Hong Kong/China names the Hang Seng Index for relative strength. Listings under 120 sessions, ETFs and names with a trading-halt history are excluded from the JP/HK universes.</p>
 
   <h2 id="en-five-axis">2. Five axes, 100 points</h2>
   <p>For individual stocks: <b>Trend &amp; position 25 + Relative strength vs index 25 + Flow &amp; volume 25 + Momentum 15 + Valuation 10</b>. Each axis is built from daily OHLCV and standard indicators (5/20/60/120-day moving averages, Bollinger Bands (20,2), RSI(14), ATR(14)).</p>
@@ -476,7 +496,7 @@ B · C 등급
   <p class="table-note">A +7% or larger daily jump caps momentum at 11 points. New listings without enough history receive a neutral score.</p>
 
   <h3>⑤ Valuation (10)</h3>
-  <p>PER and PBR are compared with the peer average: the industry average for Korea (top 15 by market cap, cap-weighted harmonic mean) and the sector average for the US (sectors with fewer than two members fall back to the US universe average).</p>
+  <p>PER and PBR are compared with the peer average: the industry average for Korea (top 15 by market cap, cap-weighted harmonic mean) and the sector average for the US, Japan and Hong Kong/China (sectors with fewer than two members fall back to the country universe average). For US, Japanese and Hong Kong/China stocks, investor-level net flow is limited so trading value and the 5-day fund-flow trend are used instead.</p>
   <div class="formula">Relative valuation = (PER ÷ peer PER + PBR ÷ peer PBR) ÷ 2</div>
   <div class="table-wrap">
     <table>

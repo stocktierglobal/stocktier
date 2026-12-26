@@ -1,0 +1,51 @@
+﻿rank,ticker,name,name_ko,name_en,name_ja,name_zh,group,kind,exchange,benchmark,note
+1,0700.HK,Tencent Holdings,텐센트홀딩스,Tencent Holdings,テンセント・ホールディングス,腾讯控股,internet,stock,HKEX,^HSI,위챗·게임·클라우드
+2,9988.HK,Alibaba Group Holding,알리바바,Alibaba Group Holding,アリババ・グループ・ホールディング,阿里巴巴,internet,stock,HKEX,^HSI,이커머스·클라우드
+3,3690.HK,Meituan,메이투안,Meituan,美団（メイトゥアン）,美团,internet,stock,HKEX,^HSI,음식배달·로컬 서비스
+4,1810.HK,Xiaomi Corporation,샤오미,Xiaomi Corporation,小米集団（シャオミ）,小米集团,tech,stock,HKEX,^HSI,스마트폰·IoT·전기차
+5,9618.HK,JD.com,징둥닷컴,JD.com,JD.com（京東集団）,京东集团,internet,stock,HKEX,^HSI,이커머스·물류
+6,9888.HK,Baidu,바이두,Baidu,バイドゥ,百度集团,internet,stock,HKEX,^HSI,검색·AI·자율주행
+7,9999.HK,NetEase,넷이즈,NetEase,網易（ネットイーズ）,网易,internet,stock,HKEX,^HSI,게임·음악·교육
+8,1211.HK,BYD Company,비야디,BYD Company,BYD（比亜迪）,比亚迪股份,tech,stock,HKEX,^HSI,전기차·배터리
+9,0175.HK,Geely Automobile Holdings,지리자동차,Geely Automobile Holdings,吉利汽車（ジーリー）,吉利汽车,tech,stock,HKEX,^HSI,자동차
+10,2015.HK,Li Auto,리오토,Li Auto,理想汽車（リ・オート）,理想汽车,tech,stock,HKEX,^HSI,프리미엄 전기차(EREV)
+11,9868.HK,XPeng,샤오펑,XPeng,小鵬汽車（シャオポン）,小鹏汽车,tech,stock,HKEX,^HSI,전기차·자율주행
+12,9866.HK,NIO,니오,NIO,NIO（蔚来）,蔚来,tech,stock,HKEX,^HSI,프리미엄 전기차·배터리 스왑
+13,0981.HK,Semiconductor Manufacturing International Corporation,SMIC,Semiconductor Manufacturing International Corporation,中芯国際集積電路製造（SMIC）,中芯国际,tech,stock,HKEX,^HSI,파운드리(중국 최대)
+14,0992.HK,Lenovo Group,레노버,Lenovo Group,レノボ・グループ,联想集团,tech,stock,HKEX,^HSI,PC·서버
+15,9961.HK,Trip.com Group,트립닷컴,Trip.com Group,トリップ・ドットコム・グループ,携程集团,internet,stock,HKEX,^HSI,여행 플랫폼
+16,1024.HK,Kuaishou Technology,콰이쇼우,Kuaishou Technology,快手科技（クアイショウ）,快手,internet,stock,HKEX,^HSI,숏폼·라이브커머스
+17,9626.HK,Bilibili,빌리빌리,Bilibili,ビリビリ,哔哩哔哩,internet,stock,HKEX,^HSI,영상·커뮤니티
+18,0941.HK,China Mobile,중국이동,China Mobile,中国移動通信（チャイナ・モバイル）,中国移动,energy,stock,HKEX,^HSI,이동통신
+19,0883.HK,CNOOC,CNOOC,CNOOC,CNOOC（中海油）,中国海洋石油,energy,stock,HKEX,^HSI,해양 석유·가스
+20,0857.HK,PetroChina,페트로차이나,PetroChina,ペトロチャイナ,中国石油股份,energy,stock,HKEX,^HSI,석유·가스
+21,1398.HK,Industrial and Commercial Bank of China,공상은행,Industrial and Commercial Bank of China,中国工商銀行（ICBC）,工商银行,finance,stock,HKEX,^HSI,중국 최대 은행
+22,0939.HK,China Construction Bank,건설은행,China Construction Bank,中国建設銀行,建设银行,finance,stock,HKEX,^HSI,대형 은행
+23,3988.HK,Bank of China,중국은행,Bank of China,中国銀行,中国银行,finance,stock,HKEX,^HSI,대형 은행
+24,0005.HK,HSBC Holdings,HSBC홀딩스,HSBC Holdings,HSBCホールディングス,汇丰控股,finance,stock,HKEX,^HSI,글로벌 은행
+25,1299.HK,AIA Group,AIA그룹,AIA Group,AIAグループ,友邦保险,finance,stock,HKEX,^HSI,아시아 생명보험
+26,2318.HK,Ping An Insurance (Group) Company of China,핑안보험,Ping An Insurance (Group) Company of China,中国平安保険,中国平安,finance,stock,HKEX,^HSI,보험·금융
+27,0388.HK,Hong Kong Exchanges and Clearing,홍콩거래소,Hong Kong Exchanges and Clearing,香港取引所,香港交易所,finance,stock,HKEX,^HSI,홍콩 증권거래소
+28,6030.HK,CITIC Securities Company,중신증권,CITIC Securities Company,中信証券,中信证券,finance,stock,HKEX,^HSI,증권
+29,2628.HK,China Life Insurance,중국인수보험,China Life Insurance,中国人寿保険,中国人寿,finance,stock,HKEX,^HSI,생명보험
+30,3968.HK,China Merchants Bank,초상은행,China Merchants Bank,招商銀行,招商银行,finance,stock,HKEX,^HSI,리테일 은행
+31,6862.HK,Haidilao International Holding,하이디라오,Haidilao International Holding,海底撈（ハイディラオ）,海底捞,consumer,stock,HKEX,^HSI,훠궈 레스토랑 체인
+32,2020.HK,ANTA Sports Products,안타스포츠,ANTA Sports Products,アンタ・スポーツ,安踏体育,consumer,stock,HKEX,^HSI,스포츠 브랜드
+33,2331.HK,Li Ning Company,리닝,Li Ning Company,李寧（リーニン）,李宁,consumer,stock,HKEX,^HSI,스포츠 브랜드
+34,9992.HK,Pop Mart International Group,팝마트,Pop Mart International Group,ポップマート,泡泡玛特,consumer,stock,HKEX,^HSI,컬렉터블 토이·IP
+35,9633.HK,Nongfu Spring,농푸산취안,Nongfu Spring,農夫山泉（ノンフー・スプリング）,农夫山泉,consumer,stock,HKEX,^HSI,생수·음료
+36,2319.HK,China Mengniu Dairy,멍뉴유업,China Mengniu Dairy,蒙牛乳業（モンニウ）,蒙牛乳业,consumer,stock,HKEX,^HSI,유제품
+37,2269.HK,WuXi Biologics (Cayman),우시바이오로직스,WuXi Biologics (Cayman),薬明生物技術（ウーシー・バイオロジックス）,药明生物,consumer,stock,HKEX,^HSI,CDMO 바이오의약품
+38,1801.HK,Innovent Biologics,이노벤트바이오로직스,Innovent Biologics,信達生物製薬（イノベント）,信达生物,consumer,stock,HKEX,^HSI,항체 바이오신약
+39,6160.HK,BeOne Medicines,베이진,BeOne Medicines,ベイジーン（BeOne Medicines）,百济神州,consumer,stock,HKEX,^HSI,항암제 글로벌 바이오
+40,2899.HK,Zijin Mining Group,쯔진광업,Zijin Mining Group,紫金鉱業集団,紫金矿业,energy,stock,HKEX,^HSI,금·구리 광업
+41,1088.HK,China Shenhua Energy,중국선화에너지,China Shenhua Energy,中国神華能源,中国神华,energy,stock,HKEX,^HSI,석탄·발전
+42,0291.HK,China Resources Beer (Holdings),화룬맥주,China Resources Beer (Holdings),華潤ビール（中国資源ビール）,华润啤酒,consumer,stock,HKEX,^HSI,맥주(하이네켄 중국)
+43,0001.HK,CK Hutchison Holdings,CK허치슨,CK Hutchison Holdings,CKハチソン・ホールディングス,长江和记实业,energy,stock,HKEX,^HSI,항만·소매·통신 종합
+44,0016.HK,Sun Hung Kai Properties,선훙가이부동산,Sun Hung Kai Properties,新鴻基地産,新鸿基地产,energy,stock,HKEX,^HSI,홍콩 부동산 개발
+45,0823.HK,Link Real Estate Investment Trust,링크리츠,Link Real Estate Investment Trust,リンク・リート,领展房产基金,energy,stock,HKEX,^HSI,아시아 최대 리테일 REIT
+46,2382.HK,Sunny Optical Technology (Group),순위광학,Sunny Optical Technology (Group),舜宇光学科技（サニー・オプティカル）,舜宇光学科技,tech,stock,HKEX,^HSI,스마트폰 카메라 모듈·렌즈
+47,0285.HK,BYD Electronic (International),비야디전자,BYD Electronic (International),比亜迪電子（BYDエレクトロニック）,比亚迪电子,tech,stock,HKEX,^HSI,전자부품·EMS
+48,3888.HK,Kingsoft Corporation,킹소프트,Kingsoft Corporation,キングソフト,金山软件,internet,stock,HKEX,^HSI,게임·오피스 SW
+49,0020.HK,SenseTime Group,센스타임,SenseTime Group,商湯集団（センスタイム）,商汤,internet,stock,HKEX,^HSI,AI 컴퓨팅·모델
+50,3750.HK,Contemporary Amperex Technology (CATL),CATL,Contemporary Amperex Technology (CATL),CATL（寧徳時代）,宁德时代,tech,stock,HKEX,^HSI,전기차 배터리 세계 1위

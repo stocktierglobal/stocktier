@@ -52,8 +52,12 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 28px 0; }
 .mono { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-variant-numeric: tabular-nums; }
 .up { color: var(--up); } .down { color: var(--down); } .quiet { color: var(--quiet); } .faint { color: var(--faint); }
 
-/* language visibility */
-html[lang="ko"] [data-lang="en"], html[lang="en"] [data-lang="ko"] { display: none !important; }
+/* language visibility — guides are written in KO/EN; JA/ZH fall back to English */
+html[lang="ko"] [data-lang="en"], html[lang="en"] [data-lang="ko"],
+html[lang="ja"] [data-lang="ko"], html[lang="zh"] [data-lang="ko"] { display: none !important; }
+.lang-note { margin: 0 0 14px; padding: 10px 13px; border-radius: 12px; border: 1px solid rgba(120,180,255,.28); background: rgba(96,165,250,.09); color: #C7DEFF; font-size: 13px; line-height: 1.55; }
+.lang-switch button { min-width: 30px; padding: 0 7px; }
+@media (max-width: 520px) { .lang-switch button { min-width: 26px; padding: 0 5px; font-size: 11px; } .site-nav a { padding: 7px 7px; font-size: 12.5px; } }
 
 .wrap { max-width: var(--wide); margin: 0 auto; padding: 0 20px; }
 .narrow { max-width: var(--maxw); }

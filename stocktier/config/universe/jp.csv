@@ -1,0 +1,51 @@
+﻿rank,ticker,name,name_ko,name_en,name_ja,name_zh,group,kind,exchange,benchmark,note
+1,7203.T,Toyota Motor,도요타자동차,Toyota Motor,トヨタ自動車,丰田汽车,auto,stock,TSE,^N225,자동차 · 세계 1위 판매량
+2,6758.T,Sony Group,소니그룹,Sony Group,ソニーグループ,索尼集团,tech,stock,TSE,^N225,게임·음악·이미지센서
+3,8035.T,Tokyo Electron,도쿄일렉트론,Tokyo Electron,東京エレクトロン,东京电子,tech,stock,TSE,^N225,반도체 증착·식각 장비
+4,6857.T,Advantest,어드반테스트,Advantest,アドバンテスト,爱德万测试,tech,stock,TSE,^N225,반도체 테스트 장비
+5,6146.T,Disco,디스코,Disco,ディスコ,迪思科,tech,stock,TSE,^N225,반도체 웨이퍼 절단·연마 장비
+6,6920.T,Lasertec,레이저텍,Lasertec,レーザーテック,激光技术,tech,stock,TSE,^N225,EUV 마스크 검사 장비
+7,6723.T,Renesas Electronics,르네사스일렉트로닉스,Renesas Electronics,ルネサスエレクトロニクス,瑞萨电子,tech,stock,TSE,^N225,차량용 마이크로컨트롤러
+8,6861.T,Keyence,키엔스,Keyence,キーエンス,基恩士,tech,stock,TSE,^N225,센서·계측기 자동화
+9,9984.T,SoftBank Group,소프트뱅크그룹,SoftBank Group,ソフトバンクグループ,软银集团,tech,stock,TSE,^N225,IT 투자지주(비전펀드)
+10,7974.T,Nintendo,닌텐도,Nintendo,任天堂,任天堂,consumer,stock,TSE,^N225,게임기·게임 소프트웨어
+11,9983.T,Fast Retailing,패스트리테일링,Fast Retailing,ファーストリテイリング,迅销集团,consumer,stock,TSE,^N225,유니클로 운영
+12,8306.T,Mitsubishi UFJ Financial Group,미쓰비시UFJ파이낸셜그룹,Mitsubishi UFJ Financial Group,三菱UFJフィナンシャル・グループ,三菱日联金融集团,finance,stock,TSE,^N225,일본 최대 은행그룹
+13,8031.T,Mitsui & Co.,미쓰이물산,Mitsui & Co.,三井物産,三井物产,finance,stock,TSE,^N225,종합상사
+14,8058.T,Mitsubishi Corporation,미쓰비시상사,Mitsubishi Corporation,三菱商事,三菱商事,finance,stock,TSE,^N225,종합상사
+15,8001.T,ITOCHU Corporation,이토추상사,ITOCHU Corporation,伊藤忠商事,伊藤忠商事,finance,stock,TSE,^N225,종합상사
+16,7011.T,Mitsubishi Heavy Industries,미쓰비시중공업,Mitsubishi Heavy Industries,三菱重工業,三菱重工,auto,stock,TSE,^N225,방산·발전설비·항공
+17,7012.T,Kawasaki Heavy Industries,가와사키중공업,Kawasaki Heavy Industries,川崎重工業,川崎重工,auto,stock,TSE,^N225,항공·철도·선박·방산
+18,6501.T,Hitachi,히타치제작소,Hitachi,日立製作所,日立,tech,stock,TSE,^N225,전력인프라·IT·디지털
+19,6702.T,Fujitsu,후지쯔,Fujitsu,富士通,富士通,tech,stock,TSE,^N225,IT 서비스·컴퓨팅
+20,6701.T,NEC,NEC,NEC,NEC,日本电气,tech,stock,TSE,^N225,IT·네트워크·방산
+21,7267.T,Honda Motor,혼다자동차,Honda Motor,本田技研工業,本田汽车,auto,stock,TSE,^N225,자동차·이륜차
+22,4063.T,Shin-Etsu Chemical,신에쓰화학,Shin-Etsu Chemical,信越化学工業,信越化学,auto,stock,TSE,^N225,실리콘 웨이퍼·PVC
+23,6762.T,TDK,TDK,TDK,TDK,TDK,tech,stock,TSE,^N225,MLCC·배터리·전자부품
+24,6981.T,Murata Manufacturing,무라타제작소,Murata Manufacturing,村田製作所,村田制作所,tech,stock,TSE,^N225,MLCC 세계 1위
+25,6954.T,Fanuc,화낙,Fanuc,ファナック,发那科,tech,stock,TSE,^N225,산업용 로봇·CNC
+26,6098.T,Recruit Holdings,리크루트홀딩스,Recruit Holdings,リクルートホールディングス,瑞可利控股,tech,stock,TSE,^N225,인재·구인 플랫폼(인디드)
+27,9433.T,KDDI,KDDI,KDDI,KDDI,KDDI,tech,stock,TSE,^N225,통신사(au)
+28,9432.T,NTT,NTT,NTT,日本電信電話,日本电信电话,tech,stock,TSE,^N225,통신사·IT서비스
+29,9434.T,SoftBank Corp.,소프트뱅크,SoftBank Corp.,ソフトバンク,软银公司,tech,stock,TSE,^N225,통신사
+30,4755.T,Rakuten Group,라쿠텐그룹,Rakuten Group,楽天グループ,乐天集团,tech,stock,TSE,^N225,이커머스·핀테크·통신
+31,3382.T,Seven & i Holdings,세븐앤아이홀딩스,Seven & i Holdings,セブン＆アイ・ホールディングス,7&i控股,consumer,stock,TSE,^N225,편의점·소매
+32,4502.T,Takeda Pharmaceutical,다케다제약,Takeda Pharmaceutical,武田薬品工業,武田药品,consumer,stock,TSE,^N225,제약
+33,4568.T,Daiichi Sankyo,다이이찌산쿄,Daiichi Sankyo,第一三共,第一三共,consumer,stock,TSE,^N225,제약(ADC 항암제)
+34,4519.T,Chugai Pharmaceutical,주가이제약,Chugai Pharmaceutical,中外製薬,中外制药,consumer,stock,TSE,^N225,제약
+35,7733.T,Olympus,올림푸스,Olympus,オリンパス,奥林巴斯,consumer,stock,TSE,^N225,내시경·의료기기
+36,7741.T,HOYA,호야,HOYA,HOYA,豪雅,tech,stock,TSE,^N225,광학·의료기기·반도체 마스크 블랭크
+37,8316.T,Sumitomo Mitsui Financial Group,미쓰이스미토모파이낸셜그룹,Sumitomo Mitsui Financial Group,三井住友フィナンシャルグループ,三井住友金融集团,finance,stock,TSE,^N225,은행그룹
+38,8411.T,Mizuho Financial Group,미즈호파이낸셜그룹,Mizuho Financial Group,みずほフィナンシャルグループ,瑞穗金融集团,finance,stock,TSE,^N225,은행그룹
+39,8766.T,Tokio Marine Holdings,도쿄해상홀딩스,Tokio Marine Holdings,東京海上ホールディングス,东京海上控股,finance,stock,TSE,^N225,손해보험
+40,8604.T,Nomura Holdings,노무라홀딩스,Nomura Holdings,野村ホールディングス,野村控股,finance,stock,TSE,^N225,증권
+41,8591.T,ORIX,오릭스,ORIX,オリックス,欧力士,finance,stock,TSE,^N225,종합 금융·리스
+42,8801.T,Mitsui Fudosan,미쓰이부동산,Mitsui Fudosan,三井不動産,三井不动产,finance,stock,TSE,^N225,부동산 개발
+43,5401.T,Nippon Steel,일본제철,Nippon Steel,日本製鉄,日本制铁,auto,stock,TSE,^N225,철강
+44,5411.T,JFE Holdings,JFE홀딩스,JFE Holdings,JFEホールディングス,JFE控股,auto,stock,TSE,^N225,철강
+45,1605.T,INPEX,INPEX,INPEX,INPEX,INPEX,auto,stock,TSE,^N225,석유·천연가스
+46,2802.T,Ajinomoto,아지노모토,Ajinomoto,味の素,味之素,consumer,stock,TSE,^N225,식품·조미료
+47,2503.T,Kirin Holdings,기린홀딩스,Kirin Holdings,キリンホールディングス,麒麟控股,consumer,stock,TSE,^N225,맥주·음료·제약
+48,4911.T,Shiseido,시세이도,Shiseido,資生堂,资生堂,consumer,stock,TSE,^N225,화장품
+49,7832.T,Bandai Namco Holdings,반다이남코홀딩스,Bandai Namco Holdings,バンダイナムコホールディングス,万代南梦宫控股,consumer,stock,TSE,^N225,장난감·게임
+50,8136.T,Sanrio,산리오,Sanrio,サンリオ,三丽鸥,consumer,stock,TSE,^N225,캐릭터 IP(헬로키티)

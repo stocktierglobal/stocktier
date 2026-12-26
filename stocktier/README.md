@@ -1,23 +1,25 @@
-# Stocktier Global (stocktierglobal.com) — KR 80 + US 37 데일리 티어보드
+# Stocktier Global (stocktierglobal.com) — US 181 + KR 80 + JP 50 + HK 50 데일리 티어보드 (KO·EN·JA·ZH)
 
-v6 기획서의 정량 스코어링 규칙을 한국 80종목 + 미국 181종목/ETF 실제 시세로 구현한 글로벌 데이터 파이프라인 + 웹 앱입니다.
-기준일: **2026-12-24 정규장 종가** (KR: KST, US: ET · 미국은 조기 폐장 3.5시간 세션을 6.5시간 기준으로 거래량 환산).
+v6 기획서의 정량 스코어링 규칙을 미국 181종목/ETF + 한국 80종목 + 일본 50종목 + 홍콩/중국 50종목(총 361개) 실제 시세로 구현한 글로벌 데이터 파이프라인 + 웹 앱입니다. UI와 해석 문구는 한국어·영어·일본어·중국어(간체) 4개 언어를 지원하고, 헤더는 2줄(로고 / 국가·언어 전환) 구조입니다.
+기준일: **US 2026-12-24(ET) · KR 2026-12-24(KST) · JP 2026-12-25(JST) · HK 2026-12-24(HKT)** (미국·홍콩 반일 거래일은 거래량을 정규장 기준으로 환산). 기본 첫 화면은 US + EN이며, URL 쿼리(?market=&lang=)나 사용자가 헤더에서 저장한 선택이 우선합니다.
 
 ## 폴더 구조
 
 ```
 stocktier/
-├── run.py                         # python3 stocktier/run.py --market kr|us|all --check
+├── run.py                         # python3 stocktier/run.py --market kr|us|jp|hk|all --check
 ├── config/
 │   ├── scoring.yaml               # 5축 + ETF 4축 + 레버리지 + 신규상장 규칙 전체 설정
-│   ├── markets/kr.yaml, us.yaml   # 시장 설정(기준일·지수·벤치마크·유니버스 그룹·출력 경로)
+│   ├── markets/kr.yaml, us.yaml, jp.yaml, hk.yaml   # 시장 설정(기준일·지수·벤치마크·유니버스 그룹·4개 언어명)
 │   └── universe/
 │       ├── kospi.csv, kosdaq.csv  # KR 80종목 (50 + 30)
 │       ├── kr_names_en.csv        # KR 종목 영문명(한/영 전환용)
 │       ├── us.csv                 # US 181종목/ETF (그룹·종류·거래소·벤치마크·invert·비고)
-│       └── us_overrides.csv       # 신규상장·특수상품·조회 불가 기록 (fetch_us.py 가 실제 수집 결과로 갱신)
+│       ├── jp.csv                 # JP 50종목 (.T 도쿄, name_ko/en/ja/zh·그룹·벤치마크 ^N225)
+│       ├── hk.csv                 # HK 50종목 (.HK 홍콩, name_ko/en/ja/zh·그룹·벤치마크 ^HSI)
+│       └── *_overrides.csv        # 신규상장·특수상품·조회 불가 기록 (fetch_us.py 가 실제 수집 결과로 갱신)
 ├── src/
-│   ├── fetch_us.py                # US 37 + 지수(^GSPC·^IXIC·^DJI·^NDX·^SOX) 일괄 수집(Yahoo) + 섹터 피어 평균
+│   ├── fetch_us.py                # --market us|jp|hk — 해당 시장 + 지수(US: ^GSPC·^IXIC·^DJI·^NDX·^SOX / JP: ^N225 / HK: ^HSI·^HSCE) 일괄 수집(Yahoo) + 섹터 피어 평균 + 반일장 마지막 봉·거래량 보정
 │   ├── indicators.py              # MA·볼린저(20,2)·RSI(14)·ATR(14)
 │   ├── scoring.py                 # 5축(주식) / 4축(ETF) / 레버리지 상한 / 신규상장 보정 / 한·영 판정
 │   ├── phrases.py                 # #추세·#수급·#가치·#지표해석 4줄 문구 (ko/en)
@@ -37,7 +39,7 @@ stocktier/
 │   ├── assets/site.css, site.js   # 정적 가이드·정책·종목 페이지 공용 스타일/언어 전환
 │   ├── methodology/ glossary/ about/ privacy/ terms/ disclaimer/  # 애드센스 승인용 정적 페이지(한/영)
 │   ├── kr/{ticker}/, us/{ticker}/ # build_seo.py 가 생성하는 전체 종목 SEO 랜딩 페이지
-│   ├── sitemap.xml, robots.txt    # build_seo.py 생성 (홈+가이드 6+종목 261 = 268 URL)
+│   ├── sitemap.xml, robots.txt    # build_seo.py 생성 (홈+가이드 6+종목 361 = 368 URL)
 │   └── data/                      # kr_latest.json, us_latest.json, global_latest.json
 ├── .github/workflows/update-stocktier.yml  # 매일 자동 갱신 워크플로우(리포 루트 .github/ 로 복사)
 ├── requirements.txt               # PyYAML
@@ -55,7 +57,13 @@ python3 stocktier/src/fetch_us.py
 # 스코어링 + 검증 + 글로벌 빌드(사이트·미니앱 HTML/JSON) — --check 통과 후 build_seo.py(전체 종목 페이지·sitemap·robots)도 실행·검증
 python3 stocktier/run.py --market kr --check
 python3 stocktier/run.py --market us --check
+python3 stocktier/run.py --market jp --check
+python3 stocktier/run.py --market hk --check
 python3 stocktier/run.py --market all --check
+
+# 일본·홍콩/중국 데이터 수집(각 50종목 + 지수 — Yahoo chart 1y + quoteSummary, 반일장 마지막 봉은 v7/quote 로 복원)
+python3 stocktier/src/fetch_us.py --market jp --refresh
+python3 stocktier/src/fetch_us.py --market hk --refresh
 
 # SEO 페이지만 따로 다시 만들기(가이드 페이지 수정 후 등)
 python3 stocktier/src/build_seo.py
@@ -114,6 +122,9 @@ PER/PBR·투자자 수급 미적용(`breakdown.value = 0/0`, `model: "etf4"`), S
 - **US**: Yahoo Finance `v8/finance/chart`(range=1y, 일봉 OHLCV·세션 길이) + `v10/finance/quoteSummary`(trailingPE·priceToBook·trailingEps·dividendYield·marketCap·sector, 쿠키+crumb).
   - 181종목 전부 조회 성공(조회 불가 0종목). 특수 상태는 `config/universe/us_overrides.csv`와 `data/raw_us/fetch_report.json`에 기록.
   - 섹터 평균: 유니버스 내 같은 섹터 주식의 시총 가중 조화평균(Σcap / Σ(cap/지표), 양수만). 구성 1종목 섹터(COST)는 미국 전체 평균으로 대체.
+- **JP / HK**: US와 같은 Yahoo Finance `v8/finance/chart`(1년 일봉) + `v10/finance/quoteSummary`. `v7/finance/quote`로 반일 거래일(크리스마스 이브 등) 마지막 봉의 시가·고가·저가·종가·거래량을 복원하고 세션 길이로 거래량을 환산합니다.
+  - JP 50종목: 1년 일봉 243거래일(2025-12-25~2026-12-25), 최신 거래일이 닛케이 225와 일치, 누락 0. 벤치마크 ^N225.
+  - HK 50종목: 1년 일봉 247거래일(2025-12-24~2026-12-24), 최신 거래일이 항셍지수와 일치, 누락 0. 벤치마크 ^HSI. 상장 120거래일 미만·ETF(2800.HK·3033.HK 등)·거래정지 이력 종목은 제외.
 
 ## 웹 앱 / 미니앱
 

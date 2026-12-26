@@ -80,6 +80,10 @@ def fmt_price(v, currency):
         return "-"
     if currency == "KRW":
         return f"{f:,.0f}원"
+    if currency == "JPY":
+        return f"¥{f:,.0f}"
+    if currency == "HKD":
+        return f"HK${f:,.2f}"
     return f"${f:,.2f}"
 
 
@@ -90,6 +94,10 @@ def fmt_price_plain(v, currency):
         return "-"
     if currency == "KRW":
         return f"{f:,.0f}"
+    if currency == "JPY":
+        return f"¥{f:,.0f}"
+    if currency == "HKD":
+        return f"HK${f:,.2f}"
     return f"{f:,.2f}"
 
 
@@ -100,7 +108,27 @@ def fmt_price_en(v, currency):
         return "-"
     if currency == "KRW":
         return f"{f:,.0f} KRW"
+    if currency == "JPY":
+        return f"¥{f:,.0f} JPY"
+    if currency == "HKD":
+        return f"HK${f:,.2f} HKD"
     return f"${f:,.2f}"
+
+
+def signed_change(v, currency):
+    try:
+        f = float(v or 0)
+    except (TypeError, ValueError):
+        f = 0.0
+    sgn = "+" if f > 0 else ("-" if f < 0 else "")
+    a = abs(f)
+    if currency == "KRW":
+        return f"{sgn}{a:,.0f}원"
+    if currency == "JPY":
+        return f"{sgn}¥{a:,.0f}"
+    if currency == "HKD":
+        return f"{sgn}HK${a:,.2f}"
+    return f"{sgn}${a:,.2f}"
 
 
 def title_label(name, ticker):
@@ -131,12 +159,21 @@ def arrow_of(v):
     return "▲" if f > 0 else ("▼" if f < 0 else "")
 
 
+MARKET_LABEL = {
+    "KR": ("한국", "Korea", "韓国", "韩国"),
+    "US": ("미국", "United States", "米国", "美国"),
+    "JP": ("일본", "Japan", "日本", "日本"),
+    "HK": ("홍콩/중국", "Hong Kong / China", "香港・中国", "香港/中国"),
+}
+
+
 def names_of(s, mk):
     if mk == "KR":
-        return {"ko": s.get("name") or s.get("name_en") or s["ticker"],
-                "en": s.get("name_en") or s.get("name") or s["ticker"]}
-    return {"ko": s.get("name_ko") or s.get("name") or s["ticker"],
-            "en": s.get("name_en") or s.get("name") or s["ticker"]}
+        en = s.get("name_en") or s.get("name") or s["ticker"]
+        return {"ko": s.get("name") or en, "en": en, "ja": en, "zh": en}
+    en = s.get("name_en") or s.get("name") or s["ticker"]
+    return {"ko": s.get("name_ko") or en, "en": en,
+            "ja": s.get("name_ja") or en, "zh": s.get("name_zh") or en}
 
 
 def header_html(prefix, active=None):
@@ -157,8 +194,10 @@ def header_html(prefix, active=None):
       {nav("about", "소개", "About", prefix + "about/")}
     </nav>
     <div class="lang-switch" role="group" aria-label="Language">
-      <button type="button" data-set-lang="ko" aria-pressed="true">KO</button>
-      <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+      <button type="button" data-set-lang="ko" aria-pressed="false">KO</button>
+      <button type="button" data-set-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-set-lang="ja" aria-pressed="false">JA</button>
+      <button type="button" data-set-lang="zh" aria-pressed="false">ZH</button>
     </div>
   </div>
 </header>'''
@@ -357,30 +396,28 @@ def stock_page(s, mk, meta, stocks):
     close_px = fmt_price(s["close"], cur)
     chg_cls = cls_of(s.get("change_pct"))
     chg_txt = f'{e(fmt_price(s.get("change"), cur))} ({e(fmt_pct(s.get("change_pct")))})'
-    if cur == "USD":
-        chg_signed = f'{"+" if (s.get("change") or 0) > 0 else ""}{s.get("change", 0):,.2f} ({fmt_pct(s.get("change_pct"))})'
-    else:
-        chg_signed = f'{"+" if (s.get("change") or 0) > 0 else ""}{s.get("change", 0):,.0f}원 ({fmt_pct(s.get("change_pct"))})'
+    chg_signed = f'{e(signed_change(s.get("change"), cur))} ({fmt_pct(s.get("change_pct"))})'
 
+    mlab = MARKET_LABEL.get(mk, MARKET_LABEL["US"])
+    market_ko, market_en = mlab[0], mlab[1]
+    dir_l = mk.lower()
     if mk == "KR":
         group_ko = s.get("market") or "KR"
         group_en = s.get("market") or "KR"
-        market_ko, market_en = "한국", "Korea"
         board_url = "../../index.html?market=kr"
         detail_url = f"../../index.html?market=kr&amp;stock={e(ticker)}"
         bench_ko = s.get("benchmark_name") or "지수"
     else:
-        gl = s.get("group_label") or [s.get("group") or "US", s.get("group") or "US"]
-        group_en = gl[0] if len(gl) > 0 else "US"
+        gl = s.get("group_label") or [s.get("group") or mk, s.get("group") or mk]
+        group_en = gl[0] if len(gl) > 0 else mk
         group_ko = gl[1] if len(gl) > 1 else group_en
-        market_ko, market_en = "미국", "United States"
-        board_url = "../../index.html?market=us"
-        detail_url = f"../../index.html?market=us&amp;stock={e(ticker)}"
+        board_url = f"../../index.html?market={dir_l}"
+        detail_url = f"../../index.html?market={dir_l}&amp;stock={e(ticker)}"
         bench_ko = s.get("benchmark_name") or "지수"
     bench_en = s.get("benchmark_name_en") or bench_ko
     industry_ko = s.get("industry") or s.get("sector") or ""
     industry_en = s.get("industry_en") or s.get("sector_en") or s.get("sector") or industry_ko
-    badges = [f'<span class="badge">{e(market_ko)} · {e(group_ko)}</span>']
+    badges = [f'<span class="badge"><span data-lang="ko">{e(market_ko)} · {e(group_ko)}</span><span data-lang="en">{e(market_en)} · {e(group_en)}</span></span>']
     exch = s.get("exchange") or ""
     if exch and exch != group_ko and not exch.startswith(group_ko + " "):
         badges.append(f'<span class="badge">{e(exch)}</span>')
@@ -404,7 +441,7 @@ def stock_page(s, mk, meta, stocks):
     desc_ko = (f'{base_label_ko} {label_ko} 정량 스코어 {grade}등급 {score}점. '
                f'지지 참고대 {fmt_price(s["levels"]["support_avg"], cur)}, 상단 저항 {fmt_price(s["levels"]["resistance"], cur)}, '
                f'하방 이탈 {fmt_price(s["levels"]["exit"], cur)}, 1차 손익비 {s["levels"].get("risk_reward")}. '
-               f'추세·수급·가치 핵심 포인트와 5대 축 점수 요약.')
+               + ('추세·수급·가치 핵심 포인트와 5대 축 점수 요약.' if mk == "KR" else '추세·거래대금·가치 핵심 포인트와 5대 축 점수 요약.'))
     desc_en = (f'{nm["en"]} ({ticker}) scored {grade} tier, {score} pts on the {base_date} close. '
                f'Support zone {fmt_price_en(s["levels"]["support_avg"], cur)}, resistance {fmt_price_en(s["levels"]["resistance"], cur)}, '
                f'downside exit {fmt_price_en(s["levels"]["exit"], cur)}, risk/reward {s["levels"].get("risk_reward")}. '
@@ -454,6 +491,8 @@ def stock_page(s, mk, meta, stocks):
 <meta property="og:url" content="{e(canonical)}">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:locale:alternate" content="zh_CN">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="{e(title_ko)}">
 <meta name="twitter:description" content="{e(desc_ko)}">
@@ -565,12 +604,12 @@ def build(global_json_path=None):
         data = json.load(f)
     markets = data.get("markets") or {}
     meta_all = (data.get("meta") or {}).get("markets") or {}
-    order = (data.get("meta") or {}).get("market_order") or [k for k in ("KR", "US") if k in markets]
+    order = (data.get("meta") or {}).get("market_order") or [k for k in ("KR", "US", "JP", "HK") if k in markets]
 
     pages = []
     counts = {}
     for mk in order:
-        if mk not in ("KR", "US"):
+        if mk not in ("KR", "US", "JP", "HK"):
             continue
         stocks = (markets.get(mk) or {}).get("stocks") or []
         meta = dict(meta_all.get(mk) or {})
@@ -595,7 +634,7 @@ def build(global_json_path=None):
     with open(os.path.join(SITE, "robots.txt"), "w", encoding="utf-8") as f:
         f.write(robots)
 
-    print(f"  SEO: 종목 페이지 {len(pages)}개 (KR {counts.get('KR', 0)} · US {counts.get('US', 0)}) · sitemap {len(sitemap_urls)} URL · robots.txt")
+    print(f"  SEO: 종목 페이지 {len(pages)}개 (KR {counts.get('KR', 0)} · US {counts.get('US', 0)} · JP {counts.get('JP', 0)} · HK {counts.get('HK', 0)}) · sitemap {len(sitemap_urls)} URL · robots.txt")
     ok, checks = validate_site(data, pages, sitemap_urls)
     print("\n=== SEO 정적 페이지 검증 ===")
     for name, passed, detail in checks:
@@ -697,9 +736,9 @@ def validate_site(data, pages, sitemap_urls):
         checks.append((name, ok, detail))
         ok_all &= ok
 
-    expected_total = sum(len((data.get("markets") or {}).get(k, {}).get("stocks") or []) for k in ("KR", "US"))
-    add("종목 페이지 수", expected_total > 0 and len(pages) == expected_total,
-        f"{len(pages)}/{expected_total} (KR {sum(1 for p in pages if '/kr/' in p['url'])} · US {sum(1 for p in pages if '/us/' in p['url'])})")
+    expected_total = sum(len((data.get("markets") or {}).get(k, {}).get("stocks") or []) for k in ("KR", "US", "JP", "HK"))
+    add("종목 페이지 수 (4개국)", expected_total > 0 and len(pages) == expected_total,
+        f"{len(pages)}/{expected_total} (" + " · ".join(f"{mk} {sum(1 for p in pages if '/' + mk.lower() + '/' in p['url'])}" for mk in ("KR", "US", "JP", "HK")) + ")")
 
     # 1) 종목 페이지 필수 요소
     bad_canon, bad_meta, bad_og, bad_body, bad_cta, titles, descs = [], [], [], [], [], {}, {}
@@ -751,7 +790,8 @@ def validate_site(data, pages, sitemap_urls):
             continue
         txt, c = _parse_html(gp)
         metas = {m.get("name"): (m.get("content") or "") for m in c.metas if m.get("name")}
-        if not (c.titles and metas.get("description") and c.has_ko and c.has_en and f"https://stocktierglobal.com/{slug}/" in txt):
+        lang4 = all(f'data-set-lang="{lg}"' in txt for lg in ("ko", "en", "ja", "zh"))
+        if not (c.titles and metas.get("description") and c.has_ko and c.has_en and lang4 and f"https://stocktierglobal.com/{slug}/" in txt):
             missing_guides.append(slug)
     add("가이드·정책 페이지 6개", not missing_guides,
         "methodology · glossary · about · privacy · terms · disclaimer" if not missing_guides else f"누락/불완비: {missing_guides}")
@@ -806,7 +846,8 @@ def validate_site(data, pages, sitemap_urls):
     site_txt = open(site_idx, encoding="utf-8").read() if os.path.exists(site_idx) else ""
     mini_txt = open(mini_idx, encoding="utf-8").read() if os.path.exists(mini_idx) else ""
     foot_ok = ('id="footNav"' in site_txt and "renderFootNav" in site_txt and "parseQuery" in site_txt
-               and 'name="st-runtime" content="site"' in site_txt)
+               and 'name="st-runtime" content="site"' in site_txt
+               and all(f"FLAGS" in site_txt and x in site_txt for x in ("CN/HK", "DEFAULT_LOCALE", "LANGS")))
     mini_ok = ('name="st-runtime" content="mini"' in mini_txt and "openSiteInfo" in mini_txt
                and 'id="footNav"' in mini_txt and len(mini_txt) == len(site_txt))
     add("메인 사이트 푸터 내비 · query 진입", foot_ok, "footNav · renderFootNav · parseQuery · st-runtime=site")

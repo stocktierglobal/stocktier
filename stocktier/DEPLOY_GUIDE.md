@@ -53,7 +53,7 @@ stocktier/ (GitHub: stocktierglobal/stocktier)     ← GitHub 리포지토리 �
     ├── requirements.txt
     ├── DEPLOY_GUIDE.md
     ├── README.md
-    ├── config/                                    ← scoring.yaml, markets/kr.yaml·us.yaml, universe/*.csv
+    ├── config/                                    ← scoring.yaml, markets/kr.yaml·us.yaml·jp.yaml·hk.yaml, universe/*.csv
     ├── src/                                       ← fetch_data.py, fetch_us.py, scoring.py, build_seo.py ...
     ├── data/                                      ← raw/, raw_us/, processed/
     └── site/                                      ← ★ Cloudflare Pages가 배포할 정적 사이트
@@ -65,6 +65,8 @@ stocktier/ (GitHub: stocktierglobal/stocktier)     ← GitHub 리포지토리 �
         ├── methodology/ glossary/ about/ privacy/ terms/ disclaimer/
         ├── kr/{ticker}/index.html                 ← 80개
         ├── us/{ticker}/index.html                 ← 181개
+        ├── jp/{ticker}/index.html                 ← 50개 (예: jp/7203.T/)
+        ├── hk/{ticker}/index.html                 ← 50개 (예: hk/0700.HK/)
         └── data/ (global_latest.json 등)
 ```
 
@@ -144,6 +146,7 @@ git push -u origin main
 
 1. **KR 실행**: `python3 src/fetch_data.py --force` → `python3 run.py --market kr --check`
 2. **US 실행**: `python3 src/fetch_us.py --refresh` → `python3 run.py --market us --check`
+   - **JP / HK 수동 갱신**: `python3 src/fetch_us.py --market jp --refresh` → `python3 run.py --market jp --check` (HK는 `hk`) — 현재 자동 워크플로에는 KR·US만 예약되어 있습니다.
 3. `run.py --check`가 **ALL PASS**일 때만 `build_seo.py`가 실행되어 전체 종목 페이지·`sitemap.xml`·`robots.txt`까지 다시 생성하고, SEO 검증까지 통과해야 커밋 단계로 넘어갑니다.
 4. **휴장일 처리**: 생성된 기준일(`base_date`)이 커밋된 기준일과 같으면 “새 거래일 없음”으로 판단해 작업 트리를 되돌리고 **커밋·푸시를 하지 않습니다**. 기존 최신 종가일과 데이터가 그대로 유지됩니다.
 5. 새 거래일이 있으면 `stocktier/site`, `stocktier/data/processed`, `stocktier/data/raw`, `stocktier/data/raw_us`, `stocktier/config/universe/us_overrides.csv`(있으면 `mini-apps/stocktier`도)를 커밋·푸시 → Cloudflare Pages 자동 배포.
@@ -163,7 +166,7 @@ git push -u origin main
 1. [search.google.com/search-console](https://search.google.com/search-console) → **속성 추가**.
 2. **도메인** 속성 선택 → `stocktierglobal.com` 입력 → 표시되는 **TXT 레코드**를 Cloudflare DNS(DNS → Records → Add record → TXT, Name `@`)에 추가 → **확인**.
    - DNS 접근이 어렵다면 **URL 접두어** 속성으로 `https://stocktierglobal.com/` 을 추가하고 HTML 태그/파일 확인 방법을 써도 됩니다.
-3. 속성 확인 후 왼쪽 **Sitemaps** → `sitemap.xml` 입력 → **제출** → 상태 “성공” 확인(URL 268개: 홈 1 + 가이드·정책 6 + 종목 261).
+3. 속성 확인 후 왼쪽 **Sitemaps** → `sitemap.xml` 입력 → **제출** → 상태 “성공” 확인(URL 368개: 홈 1 + 가이드·정책 6 + 종목 361).
 4. **URL 검사**로 대표 URL 4~5개를 색인 요청: `/`, `/methodology/`, `/glossary/`, `/kr/005930/`, `/us/AMZN/`.
 5. **robots.txt** 확인: 도구에서 `robots.txt` 검사 → `Sitemap: https://stocktierglobal.com/sitemap.xml` 인식 확인.
 6. 첫 색인까지 보통 며칠~2주. 워크플로우가 매일 `lastmod`를 갱신하므로 새 거래일마다 재크롤링됩니다.
@@ -176,7 +179,7 @@ git push -u origin main
 ### 6.1 신청 전 — 승인에 필요한 기반 (모두 완료된 상태)
 
 - [x] **고유 콘텐츠 페이지 6종** (한/영 전환): 산출 방법론 `/methodology/`, 지표 용어사전 `/glossary/`, 소개 `/about/`, 개인정보처리방침 `/privacy/`, 이용약관 `/terms/`, 투자 유의·면책 `/disclaimer/`
-- [x] **261개 종목 랜딩 페이지**: 고유 `<title>`·`meta description`·Open Graph·canonical, JS 없이 읽히는 점수·등급·지지/저항/이탈 참고선·4대 핵심 포인트
+- [x] **361개 종목 랜딩 페이지**: 고유 `<title>`·`meta description`·Open Graph·canonical, JS 없이 읽히는 점수·등급·지지/저항/이탈 참고선·4대 핵심 포인트
 - [x] **`sitemap.xml`(268 URL) + `robots.txt`** — Search Console 제출 및 색인 진행
 - [x] **모든 페이지 푸터/상단 내비게이션**으로 정책·가이드 페이지 접근 가능
 - [x] **개인정보처리방침에 쿠키·방문 통계·Google AdSense 제3자 광고 고지** 및 맞춤형 광고 거부 방법 안내

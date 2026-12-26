@@ -1,18 +1,20 @@
 #!/usr/bin/env python3
-"""미국 181종목/ETF + 지수 일괄 수집 (Yahoo Finance chart / quoteSummary).
+"""해외시장(미국 US · 일본 JP · 홍콩 HK) 종목/ETF + 지수 일괄 수집 (Yahoo Finance chart / quoteSummary).
 
-수집 산출물 (stocktier/data/raw_us/):
+시장별 산출물 (stocktier/data/raw_{market}/):
   chart/{symbol}.json       Yahoo chart API 원본 응답 (range=1y, interval=1d)
   daily/{ticker}.json       정규화 일봉 OHLCV (KR 파이프라인과 동일 포맷)
-  index/{CODE}.json         지수 일봉 (^GSPC·^IXIC·^DJI·^NDX·^SOX)
+  index/{CODE}.json         지수 일봉 (US: ^GSPC·^IXIC·^DJI·^NDX·^SOX / JP: ^N225 / HK: ^HSI·^HSCE)
   fundamentals/{ticker}.json  PER·PBR·EPS·배당수익률·시총·섹터/업종·거래소
   peers.json                섹터별 PER/PBR 시총 가중 조화평균 (가치 축 비교 기준)
+  session.json              최신 거래일 정규장 길이(조기 폐장·반일 거래 보정용)
   fetch_report.json         종목별 수집 상태(거래일 수·기간·상태·비고)
 
 사용법:
-  python3 stocktier/src/fetch_us.py            # 전체 수집
-  python3 stocktier/src/fetch_us.py --reuse    # 기존 chart 응답이 있으면 재사용
-  python3 stocktier/src/fetch_us.py --refresh  # 기존 chart·fundamentals 캐시를 무시하고 새로 수집 (매일 자동 갱신용)
+  python3 stocktier/src/fetch_us.py                    # 미국 (기본)
+  python3 stocktier/src/fetch_us.py --market jp        # 일본 (.T, 도쿄)
+  python3 stocktier/src/fetch_us.py --market hk        # 홍콩/중국 (.HK, 홍콩)
+  python3 stocktier/src/fetch_us.py --market jp --refresh   # 캐시 무시하고 새로 수집
 """
 from __future__ import annotations
 
@@ -29,9 +31,14 @@ import urllib.parse
 import yaml
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-RAW = os.path.join(ROOT, "data", "raw_us")
 UA = "Mozilla/5.0"
 COOKIE = "/tmp/st_yahoo_cookie.txt"
+MARKETS = ("us", "jp", "hk")
+REGION = {
+    "us": {"ko": "미국", "en": "US", "suffix": " · US", "overrides": "us_overrides.csv", "std_hours": 6.5, "lunch": 0.0},
+    "jp": {"ko": "일본", "en": "JP", "suffix": " · JP", "overrides": "jp_overrides.csv", "std_hours": 5.5, "lunch": 1.0},
+    "hk": {"ko": "홍콩/중국", "en": "HK", "suffix": " · HK", "overrides": "hk_overrides.csv", "std_hours": 5.5, "lunch": 1.0},
+}
 
 SECTOR_KO = {
     "Technology": "기술",
@@ -52,12 +59,18 @@ GROUP_LABEL = {
     "ai": ("AI · Semiconductors · Memory · Foundry", "AI·반도체·메모리·파운드리"),
     "big": ("Big Tech · Platforms · High-Vol Growth", "빅테크·플랫폼·고변동 성장주"),
     "bal": ("Balanced Sector Leaders", "균형형 섹터 주도주"),
+    "tech": ("Semiconductors · Electronics · IT · Telecom", "반도체·전자·IT·통신"),
+    "auto": ("Autos · Heavy Industry · Materials · Energy", "자동차·중공업·소재·에너지"),
+    "finance": ("Finance · Trading Houses · Real Estate", "금융·상사·부동산"),
+    "consumer": ("Consumer · Healthcare · Entertainment", "소비재·헬스케어·엔터"),
+    "internet": ("Internet · Platform · Gaming", "인터넷·플랫폼·게임"),
+    "energy": ("Telecom · Energy · Materials · Property", "통신·에너지·소재·부동산"),
 }
 KIND_LABEL = {
     "etf": ("Index / Dividend / Sector ETF", "지수·배당·섹터 ETF"),
     "lev": ("Leveraged ETF (daily 3x)", "레버리지 ETF (일간 3배)"),
     "inv": ("Inverse ETF (daily -3x)", "인버스 ETF (일간 -3배)"),
-    "stock": ("US Stock", "미국 주식"),
+    "stock": ("Stock", "주식"),
 }
 
 
@@ -133,6 +146,36 @@ def fetch_summary(symbol, crumb_holder):
     return None
 
 
+def fetch_quotes(symbols, crumb_holder):
+    """v7/finance/quote — 최신 거래일 시가·고가·저가·종가·거래량 (반일 거래 장 마감 보정용)."""
+    out = {}
+    for i in range(0, len(symbols), 40):
+        batch = symbols[i:i + 40]
+        for attempt in range(4):
+            if not crumb_holder.get("crumb"):
+                crumb_holder["crumb"] = refresh_crumb()
+            crumb = crumb_holder.get("crumb")
+            if not crumb:
+                time.sleep(1.0)
+                continue
+            url = ("https://query1.finance.yahoo.com/v7/finance/quote?symbols="
+                   + urllib.parse.quote(",".join(batch)) + "&crumb=" + urllib.parse.quote(crumb))
+            txt, code = run_curl(["-b", COOKIE, url])
+            if code == 200:
+                try:
+                    d = json.loads(txt)
+                    for r in (d.get("quoteResponse", {}).get("result") or []):
+                        if r.get("symbol"):
+                            out[r["symbol"]] = r
+                    break
+                except Exception:
+                    pass
+            crumb_holder["crumb"] = None
+            time.sleep(4.0 if code == 429 else 1.0 * (attempt + 1))
+        time.sleep(0.3)
+    return out
+
+
 def raw(v):
     if isinstance(v, dict):
         return v.get("raw")
@@ -166,22 +209,68 @@ def parse_chart(d):
     return bars, m
 
 
+def repair_last_bar_from_quote(bars, meta, quote):
+    """반일 거래(크리스마스 이브 등) 장 마감일에는 Yahoo 일봉 마지막 봉의 시·고·저가가
+    종가와 같고 거래량이 0으로 비어 오는 경우가 있다. v7/quote 응답에 최신 거래일의
+    실제 시가·고가·저가·종가·거래량이 있으면 마지막 봉을 그 값으로 복원한다."""
+    if not bars or not quote:
+        return False
+    last = bars[-1]
+    if last.get("accumulatedTradingVolume", 0) > 0:
+        return False
+    off = meta.get("gmtoffset", 0) or 0
+    qt = quote.get("regularMarketTime")
+    if not qt:
+        return False
+    qdate = ymd(qt, off)
+    if qdate != last["localDate"]:
+        return False
+    price = quote.get("regularMarketPrice")
+    vol = quote.get("regularMarketVolume")
+    if not price or not vol:
+        return False
+    last["openPrice"] = float(quote.get("regularMarketOpen") or price)
+    last["highPrice"] = float(quote.get("regularMarketDayHigh") or price)
+    last["lowPrice"] = float(quote.get("regularMarketDayLow") or price)
+    last["closePrice"] = float(price)
+    last["accumulatedTradingVolume"] = int(vol)
+    return True
+
+
+def session_meta(meta, reg_lunch, std_hours):
+    """최신 거래일 정규장 길이(실질 거래시간 기준)와 조기 폐장 여부·환산 계수."""
+    reg = (meta.get("currentTradingPeriod") or {}).get("regular") or {}
+    if not reg.get("start") or not reg.get("end"):
+        return None, None, False, 1.0
+    wall = (reg["end"] - reg["start"]) / 3600.0
+    lunch = reg_lunch if wall > reg_lunch + 2.0 else 0.0
+    eff = round(wall - lunch, 2)
+    early = bool(eff > 0 and eff < std_hours * 0.9)
+    factor = round(std_hours / eff, 3) if (early and eff > 0) else 1.0
+    return eff, std_hours, early, factor
+
+
 def main():
     ap = argparse.ArgumentParser()
+    ap.add_argument("--market", default="us", choices=list(MARKETS))
     ap.add_argument("--reuse", action="store_true")
     ap.add_argument("--refresh", action="store_true", help="기존 chart·fundamentals 캐시를 무시하고 새로 수집")
     ap.add_argument("--stage", default="all", choices=["all", "chart", "fundamentals", "post"])
     ap.add_argument("--limit", type=int, default=0)
     args = ap.parse_args()
 
-    market = yaml.safe_load(open(os.path.join(ROOT, "config", "markets", "us.yaml"), encoding="utf-8"))
-    rows = list(csv.DictReader(open(os.path.join(ROOT, "config", "universe", "us.csv"), encoding="utf-8-sig")))
+    mkt = args.market
+    reg = REGION[mkt]
+    RAW = os.path.join(ROOT, "data", f"raw_{mkt}")
+    market = yaml.safe_load(open(os.path.join(ROOT, "config", "markets", f"{mkt}.yaml"), encoding="utf-8"))
+    rows = list(csv.DictReader(open(os.path.join(ROOT, "config", "universe", f"{mkt}.csv"), encoding="utf-8-sig")))
     for d in ("chart", "daily", "index", "fundamentals"):
         os.makedirs(os.path.join(RAW, d), exist_ok=True)
 
     index_codes = [ix["code"] for ix in market["indices"]]
     bench_codes = sorted({r["benchmark"] for r in rows} | set(market.get("benchmarks", {}).keys()))
     symbols = [r["ticker"] for r in rows] + sorted(set(index_codes + bench_codes))
+    crumb_holder = {"crumb": None}
 
     # 1) 차트 수집
     chart_meta = {}
@@ -222,15 +311,42 @@ def main():
             "last": bars[-1]["localDate"] if bars else None,
             "price": meta.get("regularMarketPrice"),
         }
-        print(f"  chart {sym:<6} {len(bars):>4} bars  {chart_meta[sym]['first']}~{chart_meta[sym]['last']}  "
+        print(f"  chart {sym:<9} {len(bars):>4} bars  {chart_meta[sym]['first']}~{chart_meta[sym]['last']}  "
               f"last close {bars[-1]['closePrice'] if bars else '-'}", flush=True)
 
     if args.stage == "chart":
         print("chart stage done")
         return
 
+    # 1.5) 반일 거래(조기 폐장)일 마지막 봉 보정 — Yahoo 일봉 마지막 봉 거래량이 0이면 v7/quote 값으로 복원
+    repaired = []
+    zero_last = []
+    for r in rows:
+        t = r["ticker"]
+        p = os.path.join(RAW, "daily", f"{t}.json")
+        if not os.path.exists(p):
+            continue
+        bars = json.load(open(p, encoding="utf-8"))
+        if bars and bars[-1].get("accumulatedTradingVolume", 0) == 0:
+            zero_last.append(t)
+    if zero_last:
+        quotes = fetch_quotes(zero_last, crumb_holder)
+        for t in zero_last:
+            cpath = os.path.join(RAW, "chart", f"{t}.json")
+            if not os.path.exists(cpath):
+                continue
+            d = json.load(open(cpath, encoding="utf-8"))
+            meta = d["chart"]["result"][0]["meta"]
+            bars = json.load(open(os.path.join(RAW, "daily", f"{t}.json"), encoding="utf-8"))
+            if repair_last_bar_from_quote(bars, meta, quotes.get(t)):
+                json.dump(bars, open(os.path.join(RAW, "daily", f"{t}.json"), "w", encoding="utf-8"), ensure_ascii=False)
+                repaired.append(t)
+    print(f"  last-bar repair: 대상 {len(zero_last)}종목 · 복원 {len(repaired)}종목" + (f" (예: {repaired[:3]})" if repaired else ""))
+
+    if args.stage == "chart":
+        return
+
     # 2) 펀더멘털 수집
-    crumb_holder = {"crumb": None}
     fdone = 0
     for k, r in enumerate(rows):
         t = r["ticker"]
@@ -309,7 +425,7 @@ def main():
             "name": sec, "name_ko": SECTOR_KO.get(sec, sec),
             "members": [m["ticker"] for m in mem],
             "per_avg": per, "pbr_avg": pbr,
-            "basis": "섹터 구성 종목 시총 가중 조화평균" if len(mem) >= 2 else "구성 종목 2개 미만 → 미국 전체 종목 평균으로 대체",
+            "basis": f"섹터 구성 종목 시총 가중 조화평균" if len(mem) >= 2 else f"구성 종목 2개 미만 → {reg['ko']} 전체 종목 평균으로 대체",
         }
     uni_per = wavg(indiv, "trailingPE")
     uni_pbr = wavg(indiv, "priceToBook")
@@ -337,11 +453,10 @@ def main():
         try:
             d = json.load(open(cpath, encoding="utf-8"))
             m = d["chart"]["result"][0]["meta"]
-            reg = (m.get("currentTradingPeriod") or {}).get("regular") or {}
-            hours = round((reg.get("end", 0) - reg.get("start", 0)) / 3600.0, 2) if reg.get("start") else None
+            eff, std, early, factor = session_meta(m, reg["lunch"], reg["std_hours"])
             bars = json.load(open(os.path.join(RAW, "daily", f"{t}.json"), encoding="utf-8"))
-            session[t] = {"date": bars[-1]["localDate"] if bars else None, "session_hours": hours,
-                          "standard_hours": 6.5, "early_close": bool(hours and hours < 6.0)}
+            session[t] = {"date": bars[-1]["localDate"] if bars else None, "session_hours": eff,
+                          "standard_hours": std, "early_close": early, "volume_factor": factor}
         except Exception:
             pass
     json.dump(session, open(os.path.join(RAW, "session.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
@@ -366,15 +481,15 @@ def main():
             "history_days": n,
             "first_date": f"{bars[0]['localDate'][:4]}-{bars[0]['localDate'][4:6]}-{bars[0]['localDate'][6:]}" if n else None,
             "last_date": f"{bars[-1]['localDate'][:4]}-{bars[-1]['localDate'][4:6]}-{bars[-1]['localDate'][6:]}" if n else None,
-            "benchmark": r["benchmark"], "invert": r["invert"] == "1",
+            "benchmark": r["benchmark"], "invert": r["invert"] == "1" if "invert" in r else False,
             "fundamentals": os.path.exists(os.path.join(RAW, "fundamentals", f"{t}.json")),
         }
     json.dump({"symbols": symbols, "chart_meta": chart_meta, "tickers": report},
               open(os.path.join(RAW, "fetch_report.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 
-    # us_overrides.csv — 조회 불가/신규 상장/특수 상품을 실제 수집 결과로 투명하게 기록
+    # overrides.csv — 조회 불가/신규 상장/특수 상품을 실제 수집 결과로 투명하게 기록
     bench_names = market.get("benchmarks", {})
-    with open(os.path.join(ROOT, "config", "universe", "us_overrides.csv"), "w", encoding="utf-8", newline="") as f:
+    with open(os.path.join(ROOT, "config", "universe", reg["overrides"]), "w", encoding="utf-8", newline="") as f:
         w = csv.writer(f)
         w.writerow(["ticker", "status", "history_days", "first_date", "last_date", "benchmark", "benchmark_name", "reason"])
         for r in rows:
@@ -399,7 +514,7 @@ def main():
                         r["benchmark"], bn, " / ".join(reasons)])
 
     ok = sum(1 for t, rp in report.items() if rp["status"] != "missing")
-    print(f"\n수집 완료: {ok}/{len(rows)}종목 · 지수 {len(index_codes)}종목")
+    print(f"\n[{mkt.upper()}] 수집 완료: {ok}/{len(rows)}종목 · 지수 {len(index_codes)}종목")
     print(f"  peers: " + ", ".join(f"{k} PER {v['per_avg']}" for k, v in compiled_peers.items()))
 
 

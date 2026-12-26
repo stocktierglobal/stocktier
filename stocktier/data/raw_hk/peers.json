@@ -1,0 +1,148 @@
+{
+ "source": "Yahoo Finance quoteSummary (trailingPE, priceToBook, marketCap)",
+ "method": "시총 가중 조화평균 Σcap / Σ(cap/지표), 양수 값만",
+ "universe_per_avg": 9.9,
+ "universe_pbr_avg": 1.0854,
+ "sectors": {
+  "Basic Materials": {
+   "name": "Basic Materials",
+   "name_ko": "소재",
+   "members": [
+    "2899.HK"
+   ],
+   "per_avg": 9.9,
+   "pbr_avg": 1.0854,
+   "basis": "구성 종목 2개 미만 → 홍콩/중국 전체 종목 평균으로 대체"
+  },
+  "Communication Services": {
+   "name": "Communication Services",
+   "name_ko": "커뮤니케이션 서비스",
+   "members": [
+    "0700.HK",
+    "9888.HK",
+    "9999.HK",
+    "1024.HK",
+    "9626.HK",
+    "0941.HK",
+    "3888.HK"
+   ],
+   "per_avg": 12.4719,
+   "pbr_avg": 1.5683,
+   "basis": "섹터 구성 종목 시총 가중 조화평균"
+  },
+  "Consumer Cyclical": {
+   "name": "Consumer Cyclical",
+   "name_ko": "경기소비재",
+   "members": [
+    "9988.HK",
+    "3690.HK",
+    "9618.HK",
+    "1211.HK",
+    "0175.HK",
+    "2015.HK",
+    "9868.HK",
+    "9866.HK",
+    "9961.HK",
+    "6862.HK",
+    "2020.HK",
+    "2331.HK",
+    "9992.HK"
+   ],
+   "per_avg": 13.2505,
+   "pbr_avg": 1.4602,
+   "basis": "섹터 구성 종목 시총 가중 조화평균"
+  },
+  "Consumer Defensive": {
+   "name": "Consumer Defensive",
+   "name_ko": "필수소비재",
+   "members": [
+    "9633.HK",
+    "2319.HK",
+    "0291.HK"
+   ],
+   "per_avg": 28.9306,
+   "pbr_avg": 5.2862,
+   "basis": "섹터 구성 종목 시총 가중 조화평균"
+  },
+  "Energy": {
+   "name": "Energy",
+   "name_ko": "에너지",
+   "members": [
+    "0883.HK",
+    "0857.HK",
+    "1088.HK"
+   ],
+   "per_avg": 8.5526,
+   "pbr_avg": 1.086,
+   "basis": "섹터 구성 종목 시총 가중 조화평균"
+  },
+  "Financial Services": {
+   "name": "Financial Services",
+   "name_ko": "금융",
+   "members": [
+    "1398.HK",
+    "0939.HK",
+    "3988.HK",
+    "0005.HK",
+    "1299.HK",
+    "2318.HK",
+    "0388.HK",
+    "6030.HK",
+    "2628.HK",
+    "3968.HK"
+   ],
+   "per_avg": 7.9608,
+   "pbr_avg": 0.7935,
+   "basis": "섹터 구성 종목 시총 가중 조화평균"
+  },
+  "Healthcare": {
+   "name": "Healthcare",
+   "name_ko": "헬스케어",
+   "members": [
+    "2269.HK",
+    "1801.HK",
+    "6160.HK"
+   ],
+   "per_avg": 56.0304,
+   "pbr_avg": 6.0823,
+   "basis": "섹터 구성 종목 시총 가중 조화평균"
+  },
+  "Industrials": {
+   "name": "Industrials",
+   "name_ko": "산업재",
+   "members": [
+    "0001.HK",
+    "3750.HK"
+   ],
+   "per_avg": 11.8915,
+   "pbr_avg": 1.5934,
+   "basis": "섹터 구성 종목 시총 가중 조화평균"
+  },
+  "Real Estate": {
+   "name": "Real Estate",
+   "name_ko": "부동산",
+   "members": [
+    "0016.HK",
+    "0823.HK"
+   ],
+   "per_avg": 14.3978,
+   "pbr_avg": 0.5247,
+   "basis": "섹터 구성 종목 시총 가중 조화평균"
+  },
+  "Technology": {
+   "name": "Technology",
+   "name_ko": "기술",
+   "members": [
+    "1810.HK",
+    "0981.HK",
+    "0992.HK",
+    "2382.HK",
+    "0285.HK",
+    "0020.HK"
+   ],
+   "per_avg": 21.8376,
+   "pbr_avg": 2.0971,
+   "basis": "섹터 구성 종목 시총 가중 조화평균"
+  }
+ }
+}

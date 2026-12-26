@@ -1,0 +1,84 @@
+market: HK
+name: 홍콩/중국 주식
+name_en: Hong Kong / China Stocks
+name_ja: 香港・中国株
+name_zh: 香港/中国股票
+currency: HKD
+currency_symbol: "HK$"
+decimals: 2
+# 자동 갱신 기준 시간 (홍콩 정규장 16:00 HKT = 17:00 KST 마감 후 종가 정산 여유 반영)
+update_schedule:
+  kst: "화~토 08:00 KST · 하루 1회"
+  cron_utc: "0 23 * * 1-5"
+  reason: "홍콩 정규장(16:00 HKT 마감) 종료 후 Yahoo 종가 정산 여유 반영"
+  holiday_policy: "휴장일(새 거래일 없음)에는 기존 최신 종가일을 유지하고 불필요한 변경 커밋을 만들지 않음"
+# base_date는 현재 스냅샷 기준(참고용). run.py는 실제 최신 봉 거래일에서 기준일을 다시 계산한다.
+base_date: "2026-12-24"
+base_label: "2026-12-24 정규장 종가 기준 (HKT)"
+base_label_en: "As of 2026-12-24 regular session close (HKT)"
+base_label_ja: "2026-12-24 大引け（HKT）基準"
+base_label_zh: "截至 2026-12-24 收盘（HKT）"
+timezone: Asia/Hong_Kong
+indices:
+  - code: "^HSI"
+    key: HSI
+    name: Hang Seng
+    name_ko: 항셍지수
+    name_en: Hang Seng Index
+    name_ja: ハンセン指数
+    name_zh: 恒生指数
+  - code: "^HSCE"
+    key: HSCE
+    name: HSCEI
+    name_ko: 항셍중국기업지수
+    name_en: Hang Seng China Enterprises
+    name_ja: ハンセン中国企業指数
+    name_zh: 恒生中国企业指数
+benchmarks:
+  "^HSI": { name: "Hang Seng Index", name_ko: "항셍지수", name_ja: "ハンセン指数", name_zh: "恒生指数" }
+  "^HSCE": { name: "Hang Seng China Enterprises", name_ko: "항셍중국기업지수", name_ja: "ハンセン中国企業指数", name_zh: "恒生中国企业指数" }
+groups:
+  - key: internet
+    name: 인터넷·플랫폼·게임
+    name_en: Internet · Platform · Gaming
+    name_ja: インターネット・プラットフォーム・ゲーム
+    name_zh: 互联网·平台·游戏
+    expect: 11
+    rule: "이커머스·플랫폼·게임·AI 대표주 11종목 — 5축 100점, 거래대금·자금유입 25점"
+  - key: tech
+    name: 반도체·하드웨어·전기차
+    name_en: Semiconductors · Hardware · EV
+    name_ja: 半導体・ハードウェア・EV
+    name_zh: 半导体·硬件·电动车
+    expect: 11
+    rule: "파운드리·전자부품·스마트폰·전기차·배터리 대표주 11종목 — 5축 100점, 거래대금·자금유입 25점"
+  - key: finance
+    name: 금융·보험
+    name_en: Finance · Insurance
+    name_ja: 金融・保険
+    name_zh: 金融·保险
+    expect: 10
+    rule: "은행·보험·증권·거래소 대표주 10종목 — 5축 100점, 거래대금·자금유입 25점"
+  - key: energy
+    name: 통신·에너지·소재·부동산
+    name_en: Telecom · Energy · Materials · Property
+    name_ja: 通信・エネルギー・素材・不動産
+    name_zh: 通信·能源·材料·房地产
+    expect: 8
+    rule: "이동통신·석유·석탄·금광·부동산·REIT 대표주 8종목 — 5축 100점, 거래대금·자금유입 25점"
+  - key: consumer
+    name: 소비재·헬스케어
+    name_en: Consumer · Healthcare
+    name_ja: 消費財・ヘルスケア
+    name_zh: 消费·医疗健康
+    expect: 10
+    rule: "스포츠·식음료·유제품·바이오·CDMO 대표주 10종목 — 5축 100점, 거래대금·자금유입 25점"
+universe:
+  - market: HK
+    file: config/universe/hk.csv
+    expect: 50
+    rule: "중국·홍콩 대표 대형주 50종목 — Yahoo Finance 1년 일봉(최신 거래일이 항셍지수 최신 거래일과 일치·거래정지 없음) + 펀더멘털 조회 안정 종목만 편입(상장 120거래일 미만·ETF 제외)"
+outputs:
+  processed: data/processed/hk_scored.json
+  site_json: site/data/hk_latest.json
+  mini_app_json: ../mini-apps/stocktier/hk_latest.json

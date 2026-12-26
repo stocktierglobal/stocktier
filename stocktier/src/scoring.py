@@ -502,25 +502,26 @@ def score_value_kr(integration, industry, cfg):
     return score_value(per, pbr, eps, divy, cns_per, ind_per, ind_pbr, cfg, label, label, "kr_industry")
 
 
-def score_value_us(fund, peers, sector_en, cfg):
+def score_value_us(fund, peers, sector_en, cfg, region=("미국", "US")):
+    """해외 주식(US·JP·HK) 가치 축 — 섹터 시총 가중 조화평균 대비 PER·PBR 비교."""
     per = fund.get("trailingPE")
     pbr = fund.get("priceToBook")
     eps = fund.get("trailingEps")
     divy = fund.get("dividendYield")
     divy_pct = round(divy * 100, 2) if isinstance(divy, (int, float)) else None
+    rko, ren = region
     sec = peers.get("sectors", {}).get(sector_en) if sector_en else None
     if sec:
         ind_per, ind_pbr = sec.get("per_avg"), sec.get("pbr_avg")
         n = len(sec.get("members") or [])
         if n >= 2:
-            label = exploit = f"{GB_LABEL.get(sector_en, (sector_en, sector_en))[0]} 섹터({n}종목) 평균"
+            label = f"{GB_LABEL.get(sector_en, (sector_en, sector_en))[0]} 섹터({n}종목) 평균"
             label_en = f"{sector_en} sector average ({n} stocks)"
         else:
-            label, label_en = "미국 종목 전체 평균(섹터 구성 1종목)", "US universe average (single-stock sector)"
-            exploit = label
+            label, label_en = f"{rko} 종목 전체 평균(섹터 구성 1종목)", f"{ren} universe average (single-stock sector)"
     else:
         ind_per, ind_pbr = peers.get("universe_per_avg"), peers.get("universe_pbr_avg")
-        label, label_en = "미국 종목 전체 평균", "US universe average"
+        label, label_en = f"{rko} 종목 전체 평균", f"{ren} universe average"
     return score_value(per, pbr, eps, divy_pct, fund.get("forwardPE"), ind_per, ind_pbr, cfg, label, label_en, "us_sector")
 
 
@@ -670,7 +671,8 @@ def score_market(kind, bars, index_by_date, cfg, kr=None, us=None):
     elif kr is not None:
         val_score, val_d = score_value_kr(kr["integration"], kr.get("industry"), cfg)
     else:
-        val_score, val_d = score_value_us(us.get("fundamentals") or {}, us.get("peers") or {}, us.get("sector"), cfg)
+        val_score, val_d = score_value_us(us.get("fundamentals") or {}, us.get("peers") or {}, us.get("sector"), cfg,
+                                           region=us.get("region") or ("미국", "US"))
 
     total = trend_score + rs_score + flow_score + mom_score + val_score
     g = cfg["grades"]
@@ -782,6 +784,8 @@ def score_market(kind, bars, index_by_date, cfg, kr=None, us=None):
         "ind": ind, "model": model, "kind": kind,
         "total": total, "grade": grade,
         "theme": cfg["grade_theme"][grade], "theme_en": cfg["grade_theme_en"][grade],
+        "theme_ja": (cfg.get("grade_theme_ja") or {}).get(grade, cfg["grade_theme_en"][grade]),
+        "theme_zh": (cfg.get("grade_theme_zh") or {}).get(grade, cfg["grade_theme_en"][grade]),
         "breakdown": {"trend": trend_score, "rs": rs_score, "flow": flow_score, "momentum": mom_score, "value": val_score},
         "breakdown_max": breakdown_max,
         "details": {"trend": trend_d, "rs": rs_d, "flow": flow_d, "momentum": mom_d, "value": val_d},

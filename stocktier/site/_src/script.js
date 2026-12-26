@@ -102,7 +102,8 @@
       nav_methodology: '산출 방법론', nav_glossary: '지표 용어사전', nav_about: '소개', nav_privacy: '개인정보처리방침', nav_terms: '이용약관', nav_disclaimer: '투자 유의·면책',
       info_lead: '{name} 페이지는 Stocktier Global 웹사이트(stocktierglobal.com)에서 확인하실 수 있어요. 티어보드 앱에서는 요약만 제공합니다.',
       info_open: '{name} 웹사이트에서 열기',
-      info_note: '새 창으로 웹사이트의 같은 페이지가 열립니다. 지금 보던 앱 화면은 그대로 유지됩니다.'
+      info_note: '새 창으로 웹사이트의 같은 페이지가 열립니다. 지금 보던 앱 화면은 그대로 유지됩니다.',
+      close_word: '종가', exch_time: '거래소 시간대: ', boll_word: '볼린저', verdict_word: '판정: ', peer_word: '업종', vs_peer_word: '대비', div_yield_word: '배당수익률', industry_word: '업종', rsi_ob: '과열 경계', rsi_os: '과매도', rsi_neutral: '중립권', sessions_word: '거래일', flow_both_days: '동반', flow_single_days: '단독', flow_foreign_streak: '외국인 연속 순매수 ', png_prev_close: '전일 종가 ', png_axes: '축별 점수', png_points: '핵심 투자 포인트'
     },
     en: {
       tagline: 'Global quantitative tier board',
@@ -182,7 +183,170 @@
       nav_methodology: 'Methodology', nav_glossary: 'Glossary', nav_about: 'About', nav_privacy: 'Privacy', nav_terms: 'Terms', nav_disclaimer: 'Disclaimer',
       info_lead: 'The {name} page is available on the Stocktier Global website (stocktierglobal.com). The tier-board app shows only the summary.',
       info_open: 'Open {name} on the website',
-      info_note: 'Opens the same page of the website in a new window. Your current app screen stays as it is.'
+      info_note: 'Opens the same page of the website in a new window. Your current app screen stays as it is.',
+      close_word: 'close', exch_time: 'Exchange time: ', boll_word: 'Bollinger', verdict_word: 'Verdict: ', peer_word: 'peer', vs_peer_word: 'vs', div_yield_word: 'Dividend yield', industry_word: 'industry', rsi_ob: 'overbought watch', rsi_os: 'oversold', rsi_neutral: 'neutral zone', sessions_word: 'sessions', flow_both_days: 'both', flow_single_days: 'single', flow_foreign_streak: 'foreign streak ', png_prev_close: 'Prev close ', png_axes: 'AXIS SCORES', png_points: 'KEY POINTS'
+    },
+    ja: {
+      tagline: 'グローバル定量ティアボード',
+      all: 'すべて',
+      search_ph: '銘柄名またはティッカーで検索',
+      search_clear: '検索語をクリア',
+      movers_title: '格付変動', movers_sub: '前日終値(T-1)比で格付が変わった銘柄', movers_short: 'T-1比', movers_empty: '前日比で格付が変わった銘柄はありません。',
+      movers_up: '格上げ', movers_down: '格下げ',
+      result_all: '全{n}銘柄', result_shown: '{n}銘柄を表示', sort: 'スコア順',
+      no_result: '検索結果がありません。銘柄名またはティッカーを確認してください。',
+      tier_S_desc: 'トレンド・需給・相対強度が揃った指標最上位の局面',
+      tier_A_desc: '中期の流れと勢いが良好な局面（押し目確認を含む）',
+      tier_B_desc: '方向感の確認が必要な中立局面',
+      tier_C_desc: '逆配列・相対的な弱さ・需給流出が重なった弱気局面',
+      tier_S_empty: '本日はS評価の銘柄がありません。Sは総合88点以上かつ相対強度・トレンドのゲート、順配列のすべてを満たす必要があります。上位の評価から候補を確認してください。',
+      tier_empty: '条件に合う{g}評価の銘柄がありません。',
+      cnt_names: '銘柄', score_pts: '点',
+      rules_title: '算出方法',
+      visitors_today: '本日の訪問者', visitors_total: '累計訪問者', visitors_local: 'この端末で集計', visitors_live: 'リアルタイム集計',
+      detail_back: 'ティアボード', detail_save: 'スコアカードPNG保存', save_hint: 'スコアカードを画像として保存して共有できます（1080×1440）',
+      lv_support: 'サポート参考帯', lv_resistance: '上値レジスタンス参考線', lv_exit: '下値離脱参考線',
+      lv_avg: '平均 {v}', lv_note: 'サポート参考帯の平均 {avg} 基準からの距離 · リスクリワード {rr}（{basis}）',
+      sec_axes5: '5軸スコア', sec_axes4: '4軸スコア', sec_points: '主要ポイント',
+      card_prev: '前日', card_new: '新規上場 · {n}営業日', card_lev: 'レバレッジ 3X', card_inv: 'インバース 3X',
+      tier_word: 'TIER', as_of: '基準日',
+      verdict_title: '5軸判定', verdict_title4: '4軸判定',
+      basis_btn: '5軸判定・算出根拠指標を見る', basis_btn4: '4軸判定・算出根拠指標を見る',
+      basis_title: '5軸判定・算出根拠指標', basis_title4: '4軸判定・算出根拠指標',
+      basis_judge: '軸ごとの判定', basis_metrics: '算出根拠指標', basis_notes: '適用されたゲート・補正', basis_notices: '注意・ご案内',
+      m_price: '現在値', m_mcap: '時価総額', m_tval: '売買代金（当日）', m_sector: '業種・セクター', m_peer_per: '比較平均PER', m_peer_pbr: '比較平均PBR',
+      m_rsi: 'RSI(14)', m_atr: 'ATR(14)', m_vol: '出来高比率', m_vol_sub: '20日平均比', m_highvol: '高ボラティリティ（≥6%）', m_dailyvol: '日次ボラティリティ',
+      m_ma5: '5日線', m_ma20: '20日線', m_ma60: '60日線', m_ma120: '120日線', m_na: '未算出（上場初期）',
+      m_bb: 'ボリンジャー(20,2)', m_bb_mid: '中心', m_high60: '60日高値', m_high60_sub: '高値比 {v}', m_low20: '20日最安値', m_high20: '20日高値',
+      m_valuation: 'PER / PBR', m_div: '配当利回り', m_flow: '需給（5営業日）', m_flow_us: '売買代金トレンド', m_flow_vol: '売買代金比率',
+      m_rs: '指数比リターン', m_rs_20: '{b} 比 20日', m_rr: 'リスクリワード', m_rr_sub: 'サポート平均・レジスタンス・離脱基準',
+      m_res_basis: 'レジスタンス基準', m_sup_basis: 'サポート基準', m_hist: '上場後の営業日数', m_prev: '前日(T-1)スコア・評価',
+      hist_new: '新規上場 — 60・120日線など一部の長期指標が制限', hist_ok: '正常算出',
+      val_loss: '赤字・未算出',
+      community_title: 'コミュニティの意見',
+      vote_q: 'この銘柄の{tier}評価に同意しますか？',
+      vote_agree: '同意', vote_disagree: '不同意', vote_total: '{n}人参加', vote_mine: '自分の選択：{v}', vote_none: 'まだ投票はありません',
+      vote_login_hint: '投票・コメントは簡単ログイン後に参加できます',
+      cmt_title: 'コメント', cmt_ph: 'この銘柄への意見を書いてください（最大500文字）', cmt_submit: 'コメント投稿',
+      cmt_empty: 'まだコメントはありません。最初の意見を書いてみましょう。', cmt_login_btn: '簡単ログインして参加する',
+      cmt_loading: '読み込み中…',
+      cmt_edit: '編集', cmt_delete: '削除', cmt_save: '保存', cmt_cancel: 'キャンセル', cmt_confirm: '確認',
+      cmt_delete_q: 'このコメントを削除しますか？', cmt_edited: '（編集済み）', cmt_edit_ph: 'コメント編集（最大500文字）',
+      login_title: '簡単ログイン', login_lead: 'Kakao・Naver・Googleのいずれかを選び、ニックネームで気軽に参加してください。',
+      login_nick: 'ニックネーム', login_nick_ph: 'ニックネーム（1〜20文字）',
+      prov_kakao: 'Kakao', prov_naver: 'Naver', prov_google: 'Google',
+      cons_age: '14歳以上です <b>（必須）</b>',
+      cons_privacy: '個人情報の収集・利用に同意します <b>（必須）</b>',
+      cons_privacy_detail: '収集項目：ニックネーム、簡単ログイン提供元、投票・コメント参加記録 · 収集目的：コミュニティの投票・コメント機能の提供、不正参加の防止 · 保有期間：サービス運営期間内（退会申請時は即時破棄） · 同意を拒否できますが、拒否すると投票・コメントへの参加が制限されます。',
+      cons_terms: '利用規約に同意します <b>（必須）</b>',
+      cons_terms_detail: 'コミュニティでは売買推奨・投資助言・相場操縦・暴言・広告目的の投稿を禁止します。書かれたコメントはサービス運営目的で閲覧・保管されることがあり、違反時は事前の通知なく削除されることがあります。投票とコメントは個人の意見であり、投資判断の根拠にはなりません。',
+      login_submit: '同意して始める',
+      login_note: '簡単ログインはニックネームベースの体験用ログインで、実際のKakao・Naver・Googleアカウントとは連携されません。入力したニックネームと活動記録は、このサービスの投票・コメント機能にのみ使用されます。',
+      login_err: 'ログインに失敗しました。しばらくしてからもう一度お試しください。',
+      login_err_nick: 'ニックネームを1〜20文字で入力してください。',
+      login_err_provider: 'ログイン提供元を選択してください。',
+      login_err_consent: '必須の同意項目をすべて確認してください。',
+      user_chip: '{nick}さん 参加中',
+      err_network: 'ネットワークエラーが発生しました。しばらくしてからもう一度お試しください。',
+      err_empty_comment: 'コメント内容を入力してください。',
+      err_long_comment: 'コメントは最大500文字まで入力できます。',
+      toast_saved: 'スコアカード画像を保存しました',
+      toast_voted: '投票が反映されました',
+      toast_commented: 'コメントを投稿しました',
+      toast_edited: 'コメントを編集しました', toast_deleted: 'コメントを削除しました',
+      err_cmt_forbidden: 'ご本人のコメントのみ編集・削除できます。',
+      err_cmt_missing: 'コメントが見つかりません。更新してもう一度お試しください。',
+      toast_login: '{nick}さん、ようこそ',
+      prov_label_kakao: 'Kakao', prov_label_naver: 'Naver', prov_label_google: 'Google',
+      card_disclaimer: '本カードは公開相場に基づく定量的な計算の参考値であり、売買推奨・投資助言ではありません。最終判断と責任は投資家ご本人にあります。',
+      foot_extra: '格付変動(Tier Movers)は最新終値日(T)と前営業日(T-1)を同じエンジンで計算した結果です。',
+      foot_nav_title: 'STOCKTIER 案内',
+      nav_methodology: '算出方法', nav_glossary: '指標用語集', nav_about: '紹介', nav_privacy: 'プライバシーポリシー', nav_terms: '利用規約', nav_disclaimer: '投資上の注意・免責',
+      info_lead: '{name} ページは Stocktier Global ウェブサイト(stocktierglobal.com)でご覧いただけます。ティアボードアプリでは要約のみを提供します。',
+      info_open: '{name} をウェブサイトで開く',
+      info_note: '新しいウィンドウでウェブサイトの同じページが開きます。ご覧中のアプリ画面はそのまま保持されます。',
+      close_word: '終値', exch_time: '取引所時間帯：', boll_word: 'ボリンジャー', verdict_word: '判定：', peer_word: '平均', vs_peer_word: '比', div_yield_word: '配当利回り', industry_word: '業種', rsi_ob: '過熱警戒', rsi_os: '売られ過ぎ', rsi_neutral: '中立圏', sessions_word: '営業日', flow_both_days: '同時', flow_single_days: '単独', flow_foreign_streak: '外国人連続純買い ', png_prev_close: '前日終値 ', png_axes: 'AXIS SCORES', png_points: '主要ポイント'
+    },
+    zh: {
+      tagline: '全球量化分级看板',
+      all: '全部',
+      search_ph: '搜索名称或代码',
+      search_clear: '清除搜索词',
+      movers_title: '等级变动', movers_sub: '较前收盘(T-1)等级发生变化的标的', movers_short: '较T-1', movers_empty: '较前一交易日没有等级发生变化的标的。',
+      movers_up: '上调', movers_down: '下调',
+      result_all: '共{n}只标的', result_shown: '显示 {n} 只', sort: '按分数排序',
+      no_result: '没有搜索结果。请检查名称或代码。',
+      tier_S_desc: '趋势、资金与相对强度齐备的指标最强区间',
+      tier_A_desc: '中期走势与动能良好（含回调确认）',
+      tier_B_desc: '方向有待确认的中性区间',
+      tier_C_desc: '空头排列、相对弱势与资金流出叠加的偏弱区间',
+      tier_S_empty: '今日没有S级标的。S需要总分88分以上，并同时满足相对强度、趋势门槛与多头排列。请查看上位等级中的候选。',
+      tier_empty: '没有符合筛选条件的{g}级标的。',
+      cnt_names: '只', score_pts: '分',
+      rules_title: '如何计算',
+      visitors_today: '今日访客', visitors_total: '累计访客', visitors_local: '本设备统计', visitors_live: '实时统计',
+      detail_back: '分级看板', detail_save: '保存评分卡PNG', save_hint: '可将评分卡保存为图片并分享（1080×1440）',
+      lv_support: '支撑参考区', lv_resistance: '上方阻力参考线', lv_exit: '下行离场参考线',
+      lv_avg: '均值 {v}', lv_note: '相对支撑参考区均值 {avg} 的距离 · 盈亏比 {rr}（{basis}）',
+      sec_axes5: '五轴评分', sec_axes4: '四轴评分', sec_points: '核心看点',
+      card_prev: '前日', card_new: '新上市 · {n}个交易日', card_lev: '杠杆 3X', card_inv: '反向 3X',
+      tier_word: 'TIER', as_of: '基准日',
+      verdict_title: '五轴判定', verdict_title4: '四轴判定',
+      basis_btn: '查看五轴判定与计算依据指标', basis_btn4: '查看四轴判定与计算依据指标',
+      basis_title: '五轴判定与计算依据指标', basis_title4: '四轴判定与计算依据指标',
+      basis_judge: '各轴判定', basis_metrics: '计算依据指标', basis_notes: '已适用的门槛与修正', basis_notices: '提示与注意',
+      m_price: '现价', m_mcap: '总市值', m_tval: '成交额（当日）', m_sector: '行业·板块', m_peer_per: '对比平均PER', m_peer_pbr: '对比平均PBR',
+      m_rsi: 'RSI(14)', m_atr: 'ATR(14)', m_vol: '成交量比率', m_vol_sub: '较20日均值', m_highvol: '高波动（≥6%）', m_dailyvol: '日波动',
+      m_ma5: '5日均线', m_ma20: '20日均线', m_ma60: '60日均线', m_ma120: '120日均线', m_na: '未计算（上市初期）',
+      m_bb: '布林带(20,2)', m_bb_mid: '中轨', m_high60: '60日高点', m_high60_sub: '较高点 {v}', m_low20: '20日最低', m_high20: '20日最高',
+      m_valuation: 'PER / PBR', m_div: '股息率', m_flow: '资金流向（5个交易日）', m_flow_us: '成交额趋势', m_flow_vol: '成交额比率',
+      m_rs: '相对指数超额收益', m_rs_20: '较 {b} 20日', m_rr: '盈亏比', m_rr_sub: '支撑均值 · 阻力 · 离场基准',
+      m_res_basis: '阻力基准', m_sup_basis: '支撑基准', m_hist: '上市以来交易日', m_prev: '前日(T-1)分数·等级',
+      hist_new: '新上市 — 60/120日均线等部分长期指标受限', hist_ok: '正常计算',
+      val_loss: '亏损·未计算',
+      community_title: '社区观点',
+      vote_q: '是否认同该标的的{tier}级判定？',
+      vote_agree: '认同', vote_disagree: '不认同', vote_total: '{n}人参与', vote_mine: '我的选择：{v}', vote_none: '暂无投票',
+      vote_login_hint: '投票与评论需简单登录后参与',
+      cmt_title: '评论', cmt_ph: '写下您对该标的的看法（最多500字）', cmt_submit: '发表评论',
+      cmt_empty: '暂无评论，来写下第一条看法吧。', cmt_login_btn: '简单登录后参与',
+      cmt_loading: '加载中…',
+      cmt_edit: '编辑', cmt_delete: '删除', cmt_save: '保存', cmt_cancel: '取消', cmt_confirm: '确认',
+      cmt_delete_q: '要删除这条评论吗？', cmt_edited: '（已编辑）', cmt_edit_ph: '编辑评论（最多500字）',
+      login_title: '简单登录', login_lead: '选择 Kakao、Naver 或 Google，用昵称即可轻松参与。',
+      login_nick: '昵称', login_nick_ph: '昵称（1~20字）',
+      prov_kakao: 'Kakao', prov_naver: 'Naver', prov_google: 'Google',
+      cons_age: '我已满14周岁 <b>（必填）</b>',
+      cons_privacy: '同意收集和使用个人信息 <b>（必填）</b>',
+      cons_privacy_detail: '收集项目：昵称、简单登录提供方、投票·评论参与记录 · 收集目的：提供社区投票·评论功能及防止不当参与 · 保存期限：服务运营期间内（申请退出时立即销毁） · 您可以拒绝同意，但拒绝后将无法参与投票·评论。',
+      cons_terms: '同意服务条款 <b>（必填）</b>',
+      cons_terms_detail: '社区禁止买卖推荐、投资建议、操纵行情、辱骂及广告内容。发表的评论可能为服务运营目的被查阅和保存，违规时可能不经通知予以删除。投票与评论仅为个人观点，不能作为投资判断依据。',
+      login_submit: '同意并开始',
+      login_note: '简单登录为基于昵称的体验式登录，不与真实的 Kakao、Naver、Google 账号关联。您输入的昵称与活动记录仅用于本服务的投票·评论功能。',
+      login_err: '登录失败，请稍后重试。',
+      login_err_nick: '请输入1~20个字符的昵称。',
+      login_err_provider: '请选择登录提供方。',
+      login_err_consent: '请勾选全部必填同意项。',
+      user_chip: '{nick} 正在参与',
+      err_network: '发生网络错误，请稍后重试。',
+      err_empty_comment: '请输入评论内容。',
+      err_long_comment: '评论最多可输入500字。',
+      toast_saved: '评分卡图片已保存',
+      toast_voted: '投票已记录',
+      toast_commented: '评论已发表',
+      toast_edited: '评论已修改', toast_deleted: '评论已删除',
+      err_cmt_forbidden: '只能修改或删除本人的评论。',
+      err_cmt_missing: '找不到该评论。请刷新后重试。',
+      toast_login: '{nick}，欢迎您',
+      prov_label_kakao: 'Kakao', prov_label_naver: 'Naver', prov_label_google: 'Google',
+      card_disclaimer: '本卡片为基于公开行情的量化计算参考值，不构成买卖推荐或投资建议。最终判断与责任由投资者本人承担。',
+      foot_extra: '等级变动(Tier Movers)为最新收盘日(T)与上一交易日(T-1)用同一引擎计算的结果。',
+      foot_nav_title: 'STOCKTIER 指南',
+      nav_methodology: '计算方法', nav_glossary: '指标词典', nav_about: '关于', nav_privacy: '隐私政策', nav_terms: '服务条款', nav_disclaimer: '投资提示·免责声明',
+      info_lead: '{name} 页面可在 Stocktier Global 网站(stocktierglobal.com)查看。分级看板应用仅提供摘要。',
+      info_open: '在网站打开 {name}',
+      info_note: '将在新窗口打开网站的同一页面，当前应用画面保持不变。',
+      close_word: '收盘', exch_time: '交易所时区：', boll_word: '布林带', verdict_word: '判定：', peer_word: '平均', vs_peer_word: '较', div_yield_word: '股息率', industry_word: '行业', rsi_ob: '超买警戒', rsi_os: '超卖', rsi_neutral: '中性区间', sessions_word: '个交易日', flow_both_days: '同步', flow_single_days: '单边', flow_foreign_streak: '外资连续净买入 ', png_prev_close: '前收盘 ', png_axes: 'AXIS SCORES', png_points: '核心看点'
     }
   };
 
@@ -191,24 +355,37 @@
     if (s == null) s = I18N.ko[k] || k;
     return String(s).replace(/\{(\w+)\}/g, function (m, key) { return (vars && vars[key] != null) ? vars[key] : ''; });
   }
+  var LANGS = ['ko', 'en', 'ja', 'zh'];
+  var LANG_NAME = { ko: '한국어', en: 'English', ja: '日本語', zh: '简体中文' };
   function L() { return state.lang === 'en'; }
+  function langField(o, key) {
+    if (!o) return '';
+    if (state.lang === 'ko') return o[key];
+    var v = o[key + '_' + state.lang];
+    if (v != null && v !== '') return v;
+    return o[key + '_en'] || o[key] || '';
+  }
+  function langList(s, key) {
+    var v = s[key + '_' + state.lang];
+    if (v && Object.prototype.toString.call(v) === '[object Array]') return v;
+    if (state.lang === 'ko') return s[key] || [];
+    return s[key + '_en'] || s[key] || [];
+  }
+  function nmOf(x) {
+    if (!x) return '';
+    if (state.lang === 'ko') return x.name_ko || x.name || x.name_en || '';
+    if (state.lang === 'en') return x.name_en || x.name || '';
+    return x['name_' + state.lang] || x.name_en || x.name || '';
+  }
 
   /* ================= state ================= */
-  /* Auto region / language defaults: Korea (ko language or Asia/Seoul timezone) → KR+ko, else US+en.
-     A direct header click is remembered for the session (sessionStorage) and wins over auto-detection. */
-  function detectLocale() {
-    var nav = '';
-    try { nav = String((navigator.languages && navigator.languages[0]) || navigator.language || ''); } catch (e) {}
-    var tz = '';
-    try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
-    var isKo = /^ko(?:[-_]|$)/i.test(nav) || tz === 'Asia/Seoul';
-    return isKo ? { country: 'KR', lang: 'ko' } : { country: 'US', lang: 'en' };
-  }
-  var AUTO = detectLocale();
-  var sCountry = store.sget('stg_country');
-  var sLang = store.sget('stg_lang');
-  var initCountry = (sCountry && ORDER.indexOf(sCountry) >= 0) ? sCountry : (ORDER.indexOf(AUTO.country) >= 0 ? AUTO.country : ORDER[0]);
-  var initLang = (sLang === 'ko' || sLang === 'en') ? sLang : AUTO.lang;
+  /* Default first screen: always US + EN (US-site concept).
+     A URL query (?market=&lang=) or a header choice the user saved (localStorage) wins over the default. */
+  var DEFAULT_LOCALE = { country: 'US', lang: 'en' };
+  var sCountry = store.get('stg_country');
+  var sLang = store.get('stg_lang');
+  var initCountry = (sCountry && ORDER.indexOf(sCountry) >= 0) ? sCountry : (ORDER.indexOf(DEFAULT_LOCALE.country) >= 0 ? DEFAULT_LOCALE.country : ORDER[0]);
+  var initLang = (LANGS.indexOf(sLang) >= 0) ? sLang : DEFAULT_LOCALE.lang;
   var state = {
     country: initCountry,
     lang: initLang,
@@ -217,7 +394,7 @@
     detail: null
   };
   if (ORDER.indexOf(state.country) < 0) state.country = ORDER[0];
-  if (state.lang !== 'en') state.lang = 'ko';
+  if (LANGS.indexOf(state.lang) < 0) state.lang = 'en';
   try {
     var sv = JSON.parse(store.sget('stg_view') || 'null');
     if (sv) { if (sv.grade) state.grade = sv.grade; if (sv.open) { for (var k in sv.open) state.open[k] = !!sv.open[k]; } }
@@ -232,23 +409,29 @@
   function price(v, cur, decs) {
     if (v == null) return '-';
     if (cur === 'USD') return '$' + dec(v, 2);
+    if (cur === 'JPY') return '¥' + ((decs != null && decs > 0) ? dec(v, decs) : group3(v));
+    if (cur === 'HKD') return 'HK$' + dec(v, 2);
     var d = (decs != null) ? decs : 0;
-    if (L()) return '₩' + (d ? dec(v, d) : group3(v));
+    if (state.lang !== 'ko') return '₩' + (d ? dec(v, d) : group3(v));
     return (d ? dec(v, d) : group3(v)) + '원';
   }
   function signedMoney(v, cur) {
     if (v == null) return '-';
     var sgn = v > 0 ? '+' : (v < 0 ? '-' : '');
     if (cur === 'USD') return sgn + '$' + dec(Math.abs(v), 2);
-    return sgn + (L() ? '₩' : '') + group3(Math.abs(v)) + (L() ? '' : '원');
+    if (cur === 'JPY') return sgn + '¥' + group3(Math.abs(v));
+    if (cur === 'HKD') return sgn + 'HK$' + dec(Math.abs(v), 2);
+    return sgn + (state.lang !== 'ko' ? '₩' : '') + group3(Math.abs(v)) + (state.lang !== 'ko' ? '' : '원');
   }
   function shortPrice(v, cur) {
     if (v == null) return '-';
     v = Number(v);
     if (cur === 'USD') { return v >= 1000 ? '$' + group3(v) : '$' + dec(v, 2); }
-    var pre = L() ? '₩' : '';
-    if (v >= 1e8) return pre + (v / 1e8).toFixed(1).replace(/\.0$/, '') + (L() ? 'B' : '억');
-    if (v >= 1e4) return pre + (v / 1e4).toFixed(1).replace(/\.0$/, '') + (L() ? '만' : '만');
+    if (cur === 'JPY') { return v >= 10000 ? '¥' + (v / 10000).toFixed(1).replace(/\.0$/, '') + '万' : '¥' + group3(v); }
+    if (cur === 'HKD') { return v >= 1000 ? 'HK$' + group3(v) : 'HK$' + dec(v, 2); }
+    var pre = state.lang !== 'ko' ? '₩' : '';
+    if (v >= 1e8) return pre + (v / 1e8).toFixed(1).replace(/\.0$/, '') + (state.lang === 'ko' ? '억' : (state.lang === 'zh' ? '亿' : '億'));
+    if (v >= 1e4) return pre + (v / 1e4).toFixed(1).replace(/\.0$/, '') + '万';
     return pre + group3(v);
   }
   function supportRange(lv, cur, mode) {
@@ -259,15 +442,16 @@
   function bigMoney(v, cur) {
     if (v == null) return '-';
     v = Number(v);
-    if (cur === 'USD') {
-      if (v >= 1e12) return '$' + (v / 1e12).toFixed(2) + 'T';
-      if (v >= 1e9) return '$' + (v / 1e9).toFixed(1) + 'B';
-      if (v >= 1e6) return '$' + (v / 1e6).toFixed(1) + 'M';
-      return '$' + group3(v);
+    if (cur === 'USD' || cur === 'HKD' || cur === 'JPY') {
+      var pre = cur === 'USD' ? '$' : (cur === 'HKD' ? 'HK$' : '¥');
+      if (v >= 1e12) return pre + (v / 1e12).toFixed(2) + 'T';
+      if (v >= 1e9) return pre + (v / 1e9).toFixed(1) + 'B';
+      if (v >= 1e6) return pre + (v / 1e6).toFixed(1) + 'M';
+      return pre + group3(v);
     }
     var eok = v / 1e8;
-    if (eok >= 10000) return (eok / 10000).toFixed(1).replace(/\.0$/, '') + '조';
-    return group3(Math.round(eok)) + '억';
+    if (eok >= 10000) return (eok / 10000).toFixed(1).replace(/\.0$/, '') + (state.lang === 'ko' ? '조' : (state.lang === 'zh' ? '万亿' : '兆'));
+    return group3(Math.round(eok)) + (state.lang === 'ko' ? '억' : (state.lang === 'zh' ? '亿' : '億'));
   }
   function pct(v) { var n = Number(v); if (!isFinite(n)) return '-'; return (n > 0 ? '+' : '') + n.toFixed(2) + '%'; }
   function fnum(v, d) { if (v == null || !isFinite(Number(v))) return '-'; var n = Number(v); return (n > 0 && d >= 0 ? '' : '') + n.toFixed(d == null ? 2 : d); }
@@ -275,10 +459,13 @@
   function cls(v) { return v > 0 ? 'up' : (v < 0 ? 'down' : 'flat'); }
   function arrow(v) { return v > 0 ? '▲' : (v < 0 ? '▼' : ''); }
   function gRank(g) { return ({ S: 3, A: 2, B: 1, C: 0 })[g] || 0; }
-  function nm(s) { return L() ? (s.name_en || s.name) : (s.name_ko || s.name); }
-  function secNm(s) { return L() ? (s.sector_en || s.sector || s.industry) : (s.sector || s.industry || ''); }
-  function th(s) { return L() ? s.theme_en : s.theme; }
-  function st(o, key) { if (!o) return ''; return L() ? (o[key + '_en'] || o[key] || '') : (o[key] || ''); }
+  function nm(s) { return nmOf(s); }
+  function secNm(s) {
+    if (state.lang === 'ko') return s.sector || s.industry || '';
+    return langField(s, 'sector') || langField(s, 'industry') || '';
+  }
+  function th(s) { return langField(s, 'theme') || s.theme || ''; }
+  function st(o, key) { return langField(o, key); }
   function fmtScore(v) { return (Math.round(v * 10) / 10).toString(); }
   var toastTimer = null;
   function toast(msg) { var el = $('toast'); el.textContent = msg; el.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(function () { el.classList.remove('show'); }, 2200); }
@@ -286,53 +473,70 @@
   function curStocks() { return MKTS[state.country].stocks || []; }
   function curMovers() { return MKTS[state.country].tier_movers || []; }
 
-  function gradeTheme(g) { var arr = (META.markets[state.country].grade_scale || []).filter(function (x) { return x.grade === g; }); return arr.length ? (L() ? arr[0].theme_en : arr[0].theme) : ''; }
+  function gradeTheme(g) { var arr = (META.markets[state.country].grade_scale || []).filter(function (x) { return x.grade === g; }); return arr.length ? (langField(arr[0], 'theme') || arr[0].theme) : ''; }
   function tvShort(f) { var x = st(f, 'tv_state'); var parts = String(x).split('— '); return parts.length > 1 ? parts[parts.length - 1] : x; }
+  var AXIS_L = {
+    ko: { trend: '추세·위치', rs: '상대강도', flow_kr: '수급·거래량', flow_vol: '거래대금·자금유입', momentum: '모멘텀', value: '가치', s_trend: '추세', s_rs: '상대강도', s_flow: '수급', s_momentum: '모멘텀', s_value: '가치' },
+    en: { trend: 'Trend & position', rs: 'Relative strength', flow_kr: 'Flow & volume', flow_vol: 'Trading value & flow', momentum: 'Momentum', value: 'Valuation', s_trend: 'Trend', s_rs: 'RS', s_flow: 'Flow', s_momentum: 'Mom.', s_value: 'Value' },
+    ja: { trend: 'トレンド・位置', rs: '相対強度', flow_kr: '需給・出来高', flow_vol: '売買代金・資金流入', momentum: 'モメンタム', value: 'バリュエーション', s_trend: 'トレンド', s_rs: '相対強度', s_flow: '需給', s_momentum: 'モメンタム', s_value: 'バリュエーション' },
+    zh: { trend: '趋势·位置', rs: '相对强度', flow_kr: '资金·成交量', flow_vol: '成交额·资金流向', momentum: '动量', value: '估值', s_trend: '趋势', s_rs: '相对强度', s_flow: '资金', s_momentum: '动量', s_value: '估值' }
+  };
   function axisName(k, s) {
-    var en = L();
-    if (k === 'trend') return en ? 'Trend & position' : '추세·위치';
-    if (k === 'rs') return en ? 'Relative strength' : '상대강도';
-    if (k === 'flow') {
-      if (s.flow && s.flow.model === 'kr_supply') return en ? 'Flow & volume' : '수급·거래량';
-      return en ? 'Trading value & flow' : '거래대금·자금유입';
-    }
-    if (k === 'momentum') return en ? 'Momentum' : '모멘텀';
-    return en ? 'Valuation' : '가치';
+    var d = AXIS_L[state.lang] || AXIS_L.en;
+    if (k === 'trend') return d.trend;
+    if (k === 'rs') return d.rs;
+    if (k === 'flow') return (s.flow && s.flow.model === 'kr_supply') ? d.flow_kr : d.flow_vol;
+    if (k === 'momentum') return d.momentum;
+    return d.value;
   }
   function axisShort(k) {
-    var en = L();
-    if (k === 'trend') return en ? 'Trend' : '추세';
-    if (k === 'rs') return en ? 'RS' : '상대강도';
-    if (k === 'flow') return en ? 'Flow' : '수급';
-    if (k === 'momentum') return en ? 'Mom.' : '모멘텀';
-    return en ? 'Value' : '가치';
+    var d = AXIS_L[state.lang] || AXIS_L.en;
+    if (k === 'trend') return d.s_trend;
+    if (k === 'rs') return d.s_rs;
+    if (k === 'flow') return d.s_flow;
+    if (k === 'momentum') return d.s_momentum;
+    return d.s_value;
   }
   function axisKeys(s) { return s.model === 'etf4' ? ['trend', 'rs', 'flow', 'momentum'] : ['trend', 'rs', 'flow', 'momentum', 'value']; }
 
   /* ================= defense-gate badges (강등·상한 사유) ================= */
+  var GATE_L = {
+    ko: { s: 'S게이트 상한', rs: '상대강도 상한', bear: '역배열 상한', bb: '볼린저 하한 상한', lev: '레버리지 상한',
+      capmax: ' (최대 {g})', capshort: '상한{g}', captitle: '방어 게이트 — 최대 {g}등급 상한',
+      surge_short: '급등', surge_detail: '⚠ 당일 급등', surge_title: '당일 +7% 이상 급등 — 지지 상단을 5일선으로 보수 적용',
+      rr_short: '손익비↓', rr_detail: '⚠ 손익비 강등 ({a}→{b})', rr_title: '1차 손익비 1.5 미만 — 1단계 강등 ({a}→{b})' },
+    en: { s: 'S Gate Cap', rs: 'RS Cap', bear: 'Bear Align Cap', bb: 'Lower Band Cap', lev: 'Leverage Cap',
+      capmax: ' (max {g})', capshort: 'Cap {g}', captitle: 'Defense gate — grade capped at {g}',
+      surge_short: 'Surge', surge_detail: '⚠ Daily surge', surge_title: 'Traded +7% or more today — support zone tightened to the 5-day MA',
+      rr_short: 'R/R↓', rr_detail: '⚠ R/R Gate ({a}→{b})', rr_title: 'Initial risk/reward below 1.5 — downgraded one step ({a}→{b})' },
+    ja: { s: 'Sゲート上限', rs: '相対強度上限', bear: '逆配列上限', bb: '下バンド上限', lev: 'レバレッジ上限',
+      capmax: '（最大 {g}）', capshort: '上限{g}', captitle: 'ディフェンスゲート — 最大{g}評価が上限',
+      surge_short: '急騰', surge_detail: '⚠ 本日急騰', surge_title: '本日+7%以上の急騰 — サポート上限を5日線に保守適用',
+      rr_short: 'R/R↓', rr_detail: '⚠ リスクリワード格下げ（{a}→{b}）', rr_title: '一次リスクリワードが1.5未満 — 1段階格下げ（{a}→{b}）' },
+    zh: { s: 'S级门槛上限', rs: '相对强度上限', bear: '空头排列上限', bb: '布林下轨上限', lev: '杠杆上限',
+      capmax: '（最高 {g}）', capshort: '上限{g}', captitle: '防守门槛 — 最高{g}级',
+      surge_short: '大涨', surge_detail: '⚠ 当日大涨', surge_title: '当日大涨+7%以上 — 支撑上沿保守收紧至5日均线',
+      rr_short: '盈亏比↓', rr_detail: '⚠ 盈亏比降档（{a}→{b}）', rr_title: '初次盈亏比低于1.5 — 降一档（{a}→{b}）' }
+  };
+  function gateTxt(k, vars) {
+    var d = GATE_L[state.lang] || GATE_L.en;
+    var sv = d[k] != null ? d[k] : (GATE_L.en[k] != null ? GATE_L.en[k] : k);
+    return String(sv).replace(/\{(\w+)\}/g, function (m, key) { return (vars && vars[key] != null) ? vars[key] : ''; });
+  }
   function capBadge(kind, g) {
-    var en = L();
-    var meta = {
-      s: { ko: 'S게이트 상한', en: 'S Gate Cap' },
-      rs: { ko: '상대강도 상한', en: 'RS Cap' },
-      bear: { ko: '역배열 상한', en: 'Bear Align Cap' },
-      bb: { ko: '볼린저 하한 상한', en: 'Lower Band Cap' },
-      lev: { ko: '레버리지 상한', en: 'Leverage Cap' }
-    }[kind];
     return {
       key: 'cap:' + kind, tone: 'cap',
-      short: en ? ('Cap ' + g) : ('상한' + g),
-      detail: '⚠ ' + (en ? (meta.en + ' (max ' + g + ')') : (meta.ko + ' (최대 ' + g + ')')),
-      title: en ? ('Defense gate — grade capped at ' + g) : ('방어 게이트 — 최대 ' + g + '등급 상한')
+      short: gateTxt('capshort', { g: g }),
+      detail: '⚠ ' + gateTxt(kind) + gateTxt('capmax', { g: g }),
+      title: gateTxt('captitle', { g: g })
     };
   }
   function surgeBadge() {
-    var en = L();
     return {
       key: 'surge', tone: 'surge',
-      short: en ? 'Surge' : '급등',
-      detail: en ? '⚠ Daily surge' : '⚠ 당일 급등',
-      title: en ? 'Traded +7% or more today — support zone tightened to the 5-day MA' : '당일 +7% 이상 급등 — 지지 상단을 5일선으로 보수 적용'
+      short: gateTxt('surge_short'),
+      detail: gateTxt('surge_detail'),
+      title: gateTxt('surge_title')
     };
   }
   function gateBadges(s) {
@@ -346,9 +550,9 @@
       if (m) {
         add({
           key: 'rr', tone: 'rr',
-          short: L() ? 'R/R↓' : '손익비↓',
-          detail: L() ? ('⚠ R/R Gate (' + m[1] + '→' + m[2] + ')') : ('⚠ 손익비 강등 (' + m[1] + '→' + m[2] + ')'),
-          title: L() ? ('Initial risk/reward below 1.5 — downgraded one step (' + m[1] + '→' + m[2] + ')') : ('1차 손익비 1.5 미만 — 1단계 강등 (' + m[1] + '→' + m[2] + ')')
+          short: gateTxt('rr_short'),
+          detail: gateTxt('rr_detail', { a: m[1], b: m[2] }),
+          title: gateTxt('rr_title', { a: m[1], b: m[2] })
         });
         continue;
       }
@@ -370,51 +574,59 @@
   /* ================= header / toolbar ================= */
   function setLang(lang) {
     if (state.lang === lang) return;
-    state.lang = lang; store.sset('stg_lang', lang);
+    state.lang = lang; store.set('stg_lang', lang);
     renderAll();
     if (state.detail) renderDetail(BY[state.detail.mk][state.detail.ticker]);
     if (!$('basisModal').hidden && state.detail) { var sb = BY[state.detail.mk][state.detail.ticker]; $('basisTitle').textContent = sb.model === 'etf4' ? t('basis_title4') : t('basis_title'); $('basisBody').innerHTML = basisHTML(sb); }
     if (!$('loginModal').hidden) { renderLoginTexts(); updateLoginBtn(); }
   }
+  var COUNTRY_ORDER = ['US', 'KR', 'JP', 'HK'];
+  var FLAGS = { US: '🇺🇸', KR: '🇰🇷', JP: '🇯🇵', HK: '🇭🇰' };
+  var COUNTRY_TAG = { US: 'US', KR: 'KR', JP: 'JP', HK: 'CN/HK' };
   function renderHeader() {
     document.documentElement.lang = state.lang;
     var cs = $('countrySwitch'); cs.innerHTML = '';
-    ORDER.forEach(function (k) {
+    var order = COUNTRY_ORDER.filter(function (k) { return ORDER.indexOf(k) >= 0; });
+    ORDER.forEach(function (k) { if (order.indexOf(k) < 0) order.push(k); });
+    order.forEach(function (k) {
       var m = META.markets[k];
       var b = document.createElement('button'); b.type = 'button';
       b.setAttribute('aria-pressed', state.country === k ? 'true' : 'false');
-      b.setAttribute('aria-label', k === 'KR' ? '한국 시장 (KR)' : 'US market (US)');
-      b.title = L() ? (m.name_en || m.name) : (m.name || m.name_en);
-      b.innerHTML = '<span class="flag" aria-hidden="true">' + (k === 'KR' ? '🇰🇷' : '🇺🇸') + '</span>' + k;
+      b.setAttribute('aria-label', langField(m, 'name') || k);
+      b.title = langField(m, 'name') || k;
+      b.innerHTML = '<span class="flag" aria-hidden="true">' + (FLAGS[k] || '') + '</span>' + esc(COUNTRY_TAG[k] || k);
       b.addEventListener('click', function () {
         if (state.country === k) return;
         state.country = k; state.group = 'ALL'; state.q = '';
         $('search').value = ''; $('searchClear').classList.remove('show');
-        store.sset('stg_country', k);
+        store.set('stg_country', k);
         renderAll();
       });
       cs.appendChild(b);
     });
     var ls = $('langSwitch'); ls.innerHTML = '';
-    [['ko', 'KO'], ['en', 'EN']].forEach(function (x) {
-      var b = document.createElement('button'); b.type = 'button'; b.textContent = x[1];
-      b.setAttribute('aria-pressed', state.lang === x[0] ? 'true' : 'false');
-      b.setAttribute('aria-label', x[0] === 'ko' ? '한국어' : 'English');
-      b.addEventListener('click', function () { setLang(x[0]); });
+    LANGS.forEach(function (lg) {
+      var b = document.createElement('button'); b.type = 'button'; b.textContent = lg.toUpperCase();
+      b.setAttribute('aria-pressed', state.lang === lg ? 'true' : 'false');
+      b.setAttribute('aria-label', LANG_NAME[lg] || lg);
+      b.title = LANG_NAME[lg] || lg;
+      b.addEventListener('click', function () { setLang(lg); });
       ls.appendChild(b);
     });
     var m = curMeta(); var ix = MKTS[state.country].indices || [];
     var sub = $('brandSub');
-    if (sub && m.base_date) sub.textContent = 'stocktierglobal.com · ' + String(m.base_date).slice(5) + ' ' + (L() ? 'close' : '종가');
-    var bar = $('indexBar'); bar.className = 'index-bar' + (ix.length === 2 ? ' n2' : '');
+    if (sub && m.base_date) sub.textContent = 'stocktierglobal.com · ' + String(m.base_date).slice(5) + ' ' + t('close_word');
+    var top = $('topAsOf');
+    if (top && m.base_date) top.textContent = String(m.base_date) + ' ' + t('close_word');
+    var bar = $('indexBar'); bar.className = 'index-bar' + (ix.length === 1 ? ' n1' : (ix.length === 2 ? ' n2' : ''));
     bar.innerHTML = ix.map(function (i) {
-      var n = L() ? (i.name_en || i.name) : (i.name_ko || i.name);
+      var n = langField(i, 'name') || i.name;
       return '<div class="index-box"><span class="ix-name">' + esc(n) + '</span>' +
         '<span class="ix-close mono">' + dec(i.close, 2) + '</span>' +
         '<span class="ix-chg ' + cls(i.change_pct) + '">' + arrow(i.change_pct) + ' ' + dec(i.change, Math.abs(i.change) >= 100 ? 0 : 2) + ' (' + pct(i.change_pct) + ')</span></div>';
     }).join('');
-    $('asOf').textContent = L() ? (m.base_label_en || m.base_label) : m.base_label;
-    $('asOfNote').textContent = (L() ? 'Exchange time: ' : '거래소 시간대: ') + (m.timezone || '');
+    $('asOf').textContent = langField(m, 'base_label') || m.base_label;
+    $('asOfNote').textContent = t('exch_time') + (m.timezone || '');
     var ph = $('search'); ph.placeholder = t('search_ph'); ph.setAttribute('aria-label', t('search_ph'));
     $('sortLine').textContent = t('sort');
   }
@@ -422,11 +634,7 @@
   function groupDefs() {
     var m = curMeta();
     var list = [{ key: 'ALL', label: t('all') }];
-    if (state.country === 'KR') {
-      (m.groups || []).forEach(function (g) { list.push({ key: g.key, label: L() ? (g.name_en || g.name) : g.name }); });
-    } else {
-      (m.groups || []).forEach(function (g) { list.push({ key: g.key, label: L() ? (g.name_en || g.name) : g.name }); });
-    }
+    (m.groups || []).forEach(function (g) { list.push({ key: g.key, label: langField(g, 'name') || g.name }); });
     return list;
   }
   function groupKey(s) { return state.country === 'KR' ? s.market : s.group; }
@@ -485,7 +693,7 @@
     });
     return groups;
   }
-  function moverName(m) { return L() ? (m.name_en || m.name) : (m.name || m.name_en); }
+  function moverName(m) { return nmOf(m); }
   function renderMovers() {
     var sec = $('moversSection');
     var list = curMovers();
@@ -559,44 +767,159 @@
   }
 
   /* ================= rules / footer ================= */
-  function rulesList() {
-    var en = L();
-    if (state.country === 'KR') {
-      if (en) return [
-        ['<b>Universe</b> — KOSPI top 50 by trading value from the top-200 market-cap pool (preferred shares, SPACs, managed/halted names excluded) + KOSDAQ top 30 by trading value (listed ≥120 sessions). 80 names in total.'],
-        ['<b>5-axis 100 points</b> — Trend & position 25 + Relative strength vs index 25 + Flow & volume 25 + Momentum 15 + Valuation 10.'],
-        ['<b>Grades</b> — S ≥88 (total 88+, RS 20+, trend 20+, bullish alignment) / A 72–87 / B 55–71 / C &lt;55. RS ≤10 → max A, RS 0 → max B; falling 60/120-day bear alignment → max A; lower-band touch without bullish reversal → max B; risk/reward &lt;1.5 → one-step downgrade.'],
-        ['<b>Reference levels</b> — 120 sessions of daily OHLCV (20/60/120-day MAs, Bollinger 20,2, RSI 14, ATR 14). Percentages are measured against the support-zone average.'],
-        ['<b>Flow / valuation</b> — Foreign & institutional net buying over the last 5 KRX sessions; PER·PBR compared with the industry average (top-15 by market cap, cap-weighted harmonic mean); loss-making or missing → neutral 5 pts.'],
-        ['<b>Tier Movers</b> — Latest close (T) and the previous session (T-1) are scored by the same engine. T-1 flow uses the 4 prior sessions of the latest 5-day snapshot; valuation uses the same latest fundamentals.']
-      ];
-      return [
+  var RULES_TEXT = {
+    KR: {
+      ko: [
         ['<b>유니버스</b> — 코스피 시가총액 상위 200 풀에서 거래대금 상위 50종목(우선주·스팩·관리종목·거래정지 제외) + 코스닥 거래대금 상위 30종목(상장 이력 120거래일 미만 제외). 총 80종목.'],
         ['<b>5대 영역 100점</b> — 추세·위치 25 + 지수 대비 상대강도 25 + 수급·거래량 25 + 모멘텀 15 + 가치 10.'],
         ['<b>등급</b> — S 88+ (총점 88+·상대강도 20+·추세 20+·정배열 모두 충족) / A 72~87 / B 55~71 / C 55 미만. 상대강도 10점 이하 최대 A, 0점 최대 B, 60·120일선 하락 역배열 최대 A, 볼린저 하단 터치 후 양봉 전환 없으면 최대 B, 손익비 1.5 미만 1단계 강등.'],
         ['<b>가격대</b> — 최근 120거래일 일봉(20/60/120일선, 볼린저밴드(20,2), RSI(14), ATR(14))으로 산출. 표시 %는 지지 참고대 평균 대비 거리.'],
         ['<b>수급·가치</b> — 최근 5거래일(KRX 정규장) 외국인·기관 순매수 일수. PER·PBR은 업종 평균(시총 상위 15종목 시총 가중 조화평균)과 비교, 적자·미산출은 5점 중립.'],
         ['<b>등급 변동(Tier Movers)</b> — 최신 종가일(T)과 직전 거래일(T-1)을 같은 엔진으로 계산해 등급이 바뀐 종목. T-1 수급은 최근 5거래일 스냅샷에서 당일을 제외한 4거래일, 밸류에이션은 최신 펀더멘털을 동일 적용.']
-      ];
+      ],
+      en: [
+        ['<b>Universe</b> — KOSPI top 50 by trading value from the top-200 market-cap pool (preferred shares, SPACs, managed/halted names excluded) + KOSDAQ top 30 by trading value (listed ≥120 sessions). 80 names in total.'],
+        ['<b>5-axis 100 points</b> — Trend & position 25 + Relative strength vs index 25 + Flow & volume 25 + Momentum 15 + Valuation 10.'],
+        ['<b>Grades</b> — S ≥88 (total 88+, RS 20+, trend 20+, bullish alignment) / A 72–87 / B 55–71 / C &lt;55. RS ≤10 → max A, RS 0 → max B; falling 60/120-day bear alignment → max A; lower-band touch without bullish reversal → max B; risk/reward &lt;1.5 → one-step downgrade.'],
+        ['<b>Reference levels</b> — 120 sessions of daily OHLCV (20/60/120-day MAs, Bollinger 20,2, RSI 14, ATR 14). Percentages are measured against the support-zone average.'],
+        ['<b>Flow / valuation</b> — Foreign & institutional net buying over the last 5 KRX sessions; PER·PBR compared with the industry average (top-15 by market cap, cap-weighted harmonic mean); loss-making or missing → neutral 5 pts.'],
+        ['<b>Tier Movers</b> — Latest close (T) and the previous session (T-1) are scored by the same engine. T-1 flow uses the 4 prior sessions of the latest 5-day snapshot; valuation uses the same latest fundamentals.']
+      ],
+      ja: [
+        ['<b>ユニバース</b> — KOSPI時価総額上位200銘柄プールから売買代金上位50銘柄（優先株・SPAC・管理銘柄・売買停止は除外）＋KOSDAQ売買代金上位30銘柄（上場120営業日未満は除外）。計80銘柄。'],
+        ['<b>5軸100点</b> — トレンド・位置 25 ＋ 指数比相対強度 25 ＋ 需給・出来高 25 ＋ モメンタム 15 ＋ バリュエーション 10。'],
+        ['<b>評価</b> — S 88+（総合88+・相対強度20+・トレンド20+・順配列のすべて充足）／A 72〜87／B 55〜71／C 55未満。相対強度10点以下は上限A、0点は上限B、60・120日線下落の逆配列は上限A、下バンドタッチ後に陽線転換なしは上限B、リスクリワード1.5未満は1段階格下げ。'],
+        ['<b>参考価格帯</b> — 直近120営業日の日足（20/60/120日線、ボリンジャーバンド(20,2)、RSI(14)、ATR(14)）で算出。表示%はサポート参考帯平均比。'],
+        ['<b>需給・バリュエーション</b> — 直近5営業日（KRX通常取引）の外国人・機関の純買い日数。PER・PBRは業種平均（時価総額上位15銘柄の時価総額加重調和平均）と比較、赤字・未算出は5点中立。'],
+        ['<b>格付変動(Tier Movers)</b> — 最新終値日(T)と前営業日(T-1)を同じエンジンで計算し格付が変わった銘柄。T-1の需給は直近5営業日スナップショットから当日を除く4営業日、バリュエーションは最新ファンダメンタルを同様に適用。']
+      ],
+      zh: [
+        ['<b>标的范围</b> — 从KOSPI市值前200只中按成交额取前50（剔除优先股、SPAC、管理类及停牌股）＋KOSDAQ成交额前30（上市不足120个交易日剔除）。共80只。'],
+        ['<b>五轴100分</b> — 趋势与位置 25 ＋ 相对指数强度 25 ＋ 资金与成交量 25 ＋ 动量 15 ＋ 估值 10。'],
+        ['<b>等级</b> — S 88+（总分88+、相对强度20+、趋势20+且多头排列全部满足）／A 72~87／B 55~71／C 55以下。相对强度≤10分最高A、0分最高B，60/120日均线下行空头排列最高A，触及布林下轨后未收阳线最高B，盈亏比低于1.5降一档。'],
+        ['<b>参考价位</b> — 以近120个交易日日线（20/60/120日均线、布林带(20,2)、RSI(14)、ATR(14)）计算。所示%为相对支撑参考区均值的距离。'],
+        ['<b>资金与估值</b> — 近5个交易日（KRX常规交易）外资与机构净买入天数。PER·PBR与行业平均（市值前15只的市值加权调和平均）比较，亏损或未计算为5分中性。'],
+        ['<b>等级变动(Tier Movers)</b> — 最新收盘日(T)与上一交易日(T-1)用同一引擎计算后等级发生变化的标的。']
+      ]
+    },
+    US: {
+      ko: [
+        ['<b>유니버스</b> — v6 5장 미국 181종목/ETF: 지수·배당·섹터·채권·커버드콜 ETF 23 + 레버리지·인버스 ETF 6 + AI·반도체·메모리·파운드리·소프트웨어 41 + 빅테크·플랫폼·고변동 성장주 61 + 균형형 섹터 주도주 50.'],
+        ['<b>5대 영역 100점(개별주)</b> — 추세 25 + 지수 대비 상대강도 25 + 거래대금·자금유입 25 + 모멘텀 15 + 가치 10. 미국 주식은 일별 투자자별 수급 데이터가 제한되어 거래대금 급증도(15)+5일 거래대금 추세(10)로 대체.'],
+        ['<b>ETF 4축 100점</b> — 추세·이평선 30 + 기초지수 대비 상대강도 30 + 거래대금·자금유입 25 + RSI/변동성 모멘텀 15 (ATR 6% 이상 고변동성은 모멘텀 상한 8). 개별주 PER/PBR·수급 미적용.'],
+        ['<b>레버리지·인버스 ETF</b> — 최대 B등급 상한, 하방 이탈 참고선 이탈폭 상한(지지 평균 대비 −8%), 일간 수익률 감쇠 경고 표시. 인버스는 기초지수 역방향 기준.'],
+        ['<b>신규 상장</b> — 상장 이력 120거래일 미만(ANT 25일, SKHY 118일)은 60·120일선 등 장기 지표를 누락 처리하고 가용 단기 지표로 환산하거나 중립(50% 수준) 처리, 카드에 안내 문구 표시.'],
+        ['<b>등급 변동(Tier Movers)</b> — 최신 종가일(T)과 직전 거래일(T-1)을 같은 엔진으로 계산. 조기 폐장일(정규장 3.5시간 등)은 거래량을 6.5시간 기준으로 환산해 보정.'],
+        ['<b>데이터</b> — Yahoo Finance chart(일봉 OHLCV)·quoteSummary(PER·PBR·시총·섹터). 섹터 평균은 시총 가중 조화평균(구성 2종목 미만 섹터는 미국 전체 평균으로 대체).']
+      ],
+      en: [
+        ['<b>Universe</b> — v6 US 181 names: index/dividend/sector/bond/covered-call ETFs 23 + leveraged/inverse ETFs 6 + AI/semis/memory/foundry/software 41 + Big Tech/platform/high-volatility growth 61 + balanced sector leaders 50.'],
+        ['<b>5-axis 100 points (stocks)</b> — Trend 25 + Relative strength vs index 25 + Trading value &amp; fund flow 25 + Momentum 15 + Valuation 10. US investor-level flow is limited, so trading-value surge (15) and 5-day trading-value trend (10) are used instead.'],
+        ['<b>ETF 4-axis 100 points</b> — Trend/averages 30 + Relative strength vs underlying index 30 + Trading value &amp; flow 25 + RSI/volatility momentum 15 (ATR ≥6% caps momentum at 8). Company PER/PBR and investor flow are not applied.'],
+        ['<b>Leveraged / inverse ETFs</b> — capped at grade B; exit-distance cap (downside exit limited to −8% below the support average); daily-reset volatility-decay warning. Inverse products are measured against the inverted underlying index.'],
+        ['<b>New listings</b> — under 120 sessions (ANT 25, SKHY 118): 60/120-day MAs are left out without error and replaced by available short-term measures or neutral (50%); the card shows a notice.'],
+        ['<b>Tier Movers</b> — latest close (T) and previous session (T-1) scored by the same engine. Early-close sessions (e.g. 3.5 trading hours) have volume normalised to a 6.5-hour session.'],
+        ['<b>Data</b> — Yahoo Finance chart (daily OHLCV) and quoteSummary (PER, PBR, market cap, sector). Sector averages are cap-weighted harmonic means; single-stock sectors fall back to the US universe average.']
+      ],
+      ja: [
+        ['<b>ユニバース</b> — v6 米国181銘柄/ETF：指数・配当・セクター・債券・カバードコールETF 23 ＋ レバレッジ・インバースETF 6 ＋ AI・半導体・メモリ・ファウンドリ・ソフトウェア 41 ＋ ビッグテック・プラットフォーム・高ボラ成長株 61 ＋ バランス型セクターリーダー 50。'],
+        ['<b>5軸100点（個別株）</b> — トレンド 25 ＋ 指数比相対強度 25 ＋ 売買代金・資金流入 25 ＋ モメンタム 15 ＋ バリュエーション 10。米国株は投資家別の日次需給が限られるため、売買代金急増度(15)＋5日売買代金トレンド(10)で代替。'],
+        ['<b>ETF 4軸100点</b> — トレンド・移動平均 30 ＋ 基礎指数比相対強度 30 ＋ 売買代金・資金流入 25 ＋ RSI/ボラティリティ・モメンタム 15（ATR 6%以上の高ボラはモメンタム上限8）。個別株PER/PBR・需給は非適用。'],
+        ['<b>レバレッジ・インバースETF</b> — 上限B評価、下値離脱参考線の乖離幅上限（サポート平均比 −8%）、日次リターン減衰の警告を表示。インバースは基礎指数の逆方向基準。'],
+        ['<b>新規上場</b> — 上場120営業日未満（ANT 25日、SKHY 118日）は60・120日線などの長期指標を欠損処理し、利用可能な短期指標で換算または中立（50%水準）として処理、カードに案内を表示。'],
+        ['<b>格付変動(Tier Movers)</b> — 最新終値日(T)と前営業日(T-1)を同じエンジンで計算。短縮取引日（通常取引3.5時間など）は出来高を6.5時間基準に換算して補正。'],
+        ['<b>データ</b> — Yahoo Finance chart（日足OHLCV）・quoteSummary（PER・PBR・時価総額・セクター）。セクター平均は時価総額加重調和平均（構成2銘柄未満は米国全体平均で代替）。']
+      ],
+      zh: [
+        ['<b>标的范围</b> — v6 美股181只/ETF：指数·红利·板块·债券·备兑ETF 23 ＋ 杠杆·反向ETF 6 ＋ AI·半导体·存储·晶圆代工·软件 41 ＋ 大型科技·平台·高波动成长股 61 ＋ 均衡型板块龙头 50。'],
+        ['<b>五轴100分（个股）</b> — 趋势 25 ＋ 相对指数强度 25 ＋ 成交额与资金流向 25 ＋ 动量 15 ＋ 估值 10。美股缺少每日投资者分类数据，改用成交额激增度(15)＋5日成交额趋势(10)替代。'],
+        ['<b>ETF 四轴100分</b> — 趋势·均线 30 ＋ 相对基础指数强度 30 ＋ 成交额与资金流向 25 ＋ RSI/波动动量 15（ATR≥6%时动量上限8）。不适用个股PER/PBR与资金分类。'],
+        ['<b>杠杆·反向ETF</b> — 最高B级，适用下行离场参考线跌幅上限（支撑均值下方−8%），并显示每日收益损耗警示。反向产品以基础指数反向为基准。'],
+        ['<b>新上市</b> — 上市不足120个交易日（ANT 25日、SKHY 118日）的60/120日均线等长期指标按缺失处理，以可用短期指标折算或按中性（50%水平）处理，并在卡片提示。'],
+        ['<b>等级变动(Tier Movers)</b> — 最新收盘日(T)与上一交易日(T-1)用同一引擎计算。半日市（如3.5小时交易）成交量按6.5小时基准换算修正。'],
+        ['<b>数据</b> — Yahoo Finance chart（日线OHLCV）与 quoteSummary（PER·PBR·市值·板块）。板块平均为市值加权调和平均（板块仅1只时以美股全体平均替代）。']
+      ]
+    },
+    JP: {
+      ko: [
+        ['<b>유니버스</b> — 도쿄증권거래소 대표 대형주 50종목: 반도체·전자·IT·통신 20 + 자동차·중공업·소재·에너지 8 + 금융·상사·부동산 10 + 소비재·헬스케어·엔터 12. Yahoo Finance 1년 일봉(최신 거래일이 닛케이 225와 일치)과 펀더멘털 조회가 안정적인 종목만 편입.'],
+        ['<b>5대 영역 100점</b> — 추세·위치 25 + 닛케이 225 대비 상대강도 25 + 거래대금·자금유입 25 + 모멘텀 15 + 가치 10. 일본 주식은 일별 투자자별 수급 데이터가 제한되어 거래대금 급증도(15)+5일 거래대금 추세(10)로 대체.'],
+        ['<b>등급</b> — S 88+ (총점 88+·상대강도 20+·추세 20+·정배열 모두 충족) / A 72~87 / B 55~71 / C 55 미만. 상대강도 10점 이하 최대 A, 0점 최대 B, 60·120일선 하락 역배열 최대 A, 볼린저 하단 터치 후 양봉 전환 없으면 최대 B, 손익비 1.5 미만 1단계 강등.'],
+        ['<b>가격대</b> — 최근 일봉(20/60/120일선, 볼린저밴드(20,2), RSI(14), ATR(14))으로 산출. 엔화(¥) 정수 표시, 표시 %는 지지 참고대 평균 대비 거리.'],
+        ['<b>가치</b> — PER·PBR을 같은 섹터 평균(시총 가중 조화평균, 구성 2종목 이상)과 비교(구성 1종목 섹터는 일본 전체 평균). 적자·미산출은 5점 중립.'],
+        ['<b>등급 변동(Tier Movers)</b> — 최신 종가일(T)과 직전 거래일(T-1)을 같은 엔진으로 계산해 등급이 바뀐 종목. 전일(T-1)은 최신 봉을 제외한 전일까지의 시계열로 산출.'],
+        ['<b>데이터</b> — Yahoo Finance chart(일봉 OHLCV)·quoteSummary(PER·PBR·시총·섹터). 도쿄 정규장(09:00–15:30 JST) 종가 기준.']
+      ],
+      en: [
+        ['<b>Universe</b> — 50 Tokyo Stock Exchange large caps: semiconductors/electronics/IT/telecom 20 + autos/heavy industry/materials/energy 8 + finance/trading houses/real estate 10 + consumer/healthcare/entertainment 12. Only names with a complete Yahoo Finance 1-year daily history (latest session matches the Nikkei 225) and stable fundamentals are included.'],
+        ['<b>5-axis 100 points</b> — Trend & position 25 + Relative strength vs Nikkei 225 25 + Trading value &amp; fund flow 25 + Momentum 15 + Valuation 10. Japanese investor-level flow is limited, so trading-value surge (15) and 5-day trading-value trend (10) are used instead.'],
+        ['<b>Grades</b> — S ≥88 (total 88+, RS 20+, trend 20+, bullish alignment) / A 72–87 / B 55–71 / C &lt;55. RS ≤10 → max A, RS 0 → max B; falling 60/120-day bear alignment → max A; lower-band touch without bullish reversal → max B; risk/reward &lt;1.5 → one-step downgrade.'],
+        ['<b>Reference levels</b> — daily OHLCV (20/60/120-day MAs, Bollinger 20,2, RSI 14, ATR 14). Prices are shown in yen (¥, integer); percentages are measured against the support-zone average.'],
+        ['<b>Valuation</b> — PER·PBR compared with the sector average (cap-weighted harmonic mean, 2+ members; single-stock sectors use the Japan universe average). Loss-making or missing → neutral 5 pts.'],
+        ['<b>Tier Movers</b> — latest close (T) and previous session (T-1) scored by the same engine; T-1 uses the series up to the prior session.'],
+        ['<b>Data</b> — Yahoo Finance chart (daily OHLCV) and quoteSummary (PER, PBR, market cap, sector). Tokyo regular session (09:00–15:30 JST) close.']
+      ],
+      ja: [
+        ['<b>ユニバース</b> — 東京証券取引所の代表的な大型株50銘柄：半導体・電子・IT・通信 20 ＋ 自動車・重工業・素材・エネルギー 8 ＋ 金融・商社・不動産 10 ＋ 消費財・ヘルスケア・エンタメ 12。Yahoo Financeの1年日足（最新取引日が日経平均と一致）とファンダメンタル取得が安定した銘柄のみ採用。'],
+        ['<b>5軸100点</b> — トレンド・位置 25 ＋ 日経平均比相対強度 25 ＋ 売買代金・資金流入 25 ＋ モメンタム 15 ＋ バリュエーション 10。日本株は投資家別の日次需給が限られるため、売買代金急増度(15)＋5日売買代金トレンド(10)で代替。'],
+        ['<b>評価</b> — S 88+（総合88+・相対強度20+・トレンド20+・順配列のすべて充足）／A 72〜87／B 55〜71／C 55未満。相対強度10点以下は上限A、0点は上限B、60・120日線下落の逆配列は上限A、下バンドタッチ後に陽線転換なしは上限B、リスクリワード1.5未満は1段階格下げ。'],
+        ['<b>参考価格帯</b> — 日足（20/60/120日線、ボリンジャーバンド(20,2)、RSI(14)、ATR(14)）で算出。円（¥）整数表示、表示%はサポート参考帯平均比。'],
+        ['<b>バリュエーション</b> — PER・PBRを同一セクター平均（時価総額加重調和平均、構成2銘柄以上）と比較（構成1銘柄セクターは日本全体平均）。赤字・未算出は5点中立。'],
+        ['<b>格付変動(Tier Movers)</b> — 最新終値日(T)と前営業日(T-1)を同じエンジンで計算し格付が変わった銘柄。T-1は最新日を除いた前日までの系列で算出。'],
+        ['<b>データ</b> — Yahoo Finance chart（日足OHLCV）・quoteSummary（PER・PBR・時価総額・セクター）。東京通常取引（09:00–15:30 JST）終値基準。']
+      ],
+      zh: [
+        ['<b>标的范围</b> — 东京证券交易所代表大型股50只：半导体·电子·IT·通信 20 ＋ 汽车·重工业·材料·能源 8 ＋ 金融·商社·房地产 10 ＋ 消费·医疗健康·娱乐 12。仅收录 Yahoo Finance 1年日线完整（最新交易日与日经225一致）且基本面数据稳定的标的。'],
+        ['<b>五轴100分</b> — 趋势与位置 25 ＋ 相对日经225强度 25 ＋ 成交额与资金流向 25 ＋ 动量 15 ＋ 估值 10。日本股票缺少每日投资者分类数据，改用成交额激增度(15)＋5日成交额趋势(10)替代。'],
+        ['<b>等级</b> — S 88+（总分88+、相对强度20+、趋势20+且多头排列全部满足）／A 72~87／B 55~71／C 55以下。相对强度≤10分最高A、0分最高B，60/120日均线下行空头排列最高A，触及布林下轨后未收阳线最高B，盈亏比低于1.5降一档。'],
+        ['<b>参考价位</b> — 以日线（20/60/120日均线、布林带(20,2)、RSI(14)、ATR(14)）计算。以日元(¥)整数显示，所示%为相对支撑参考区均值的距离。'],
+        ['<b>估值</b> — PER·PBR与同板块平均（市值加权调和平均，成员2只以上）比较（仅1只的板块以日本全体平均替代）。亏损或未计算为5分中性。'],
+        ['<b>等级变动(Tier Movers)</b> — 最新收盘日(T)与上一交易日(T-1)用同一引擎计算后等级发生变化的标的。'],
+        ['<b>数据</b> — Yahoo Finance chart（日线OHLCV）与 quoteSummary（PER·PBR·市值·板块）。以东京常规交易（09:00–15:30 JST）收盘价为准。']
+      ]
+    },
+    HK: {
+      ko: [
+        ['<b>유니버스</b> — 홍콩증권거래소 대표 중국·홍콩 대형주 50종목: 인터넷·플랫폼·게임 11 + 반도체·하드웨어·전기차 11 + 금융·보험 10 + 통신·에너지·소재·부동산 8 + 소비재·헬스케어 10. 1년 일봉(최신 거래일이 항셍지수와 일치)과 펀더멘털 조회가 안정적인 종목만 편입(상장 120거래일 미만·ETF 제외).'],
+        ['<b>5대 영역 100점</b> — 추세·위치 25 + 항셍지수 대비 상대강도 25 + 거래대금·자금유입 25 + 모멘텀 15 + 가치 10. 수급은 거래대금 급증도(15)+5일 거래대금 추세(10)로 대체.'],
+        ['<b>등급</b> — S 88+ (총점 88+·상대강도 20+·추세 20+·정배열 모두 충족) / A 72~87 / B 55~71 / C 55 미만. 상대강도 10점 이하 최대 A, 0점 최대 B, 60·120일선 하락 역배열 최대 A, 볼린저 하단 터치 후 양봉 전환 없으면 최대 B, 손익비 1.5 미만 1단계 강등.'],
+        ['<b>가격대</b> — 최근 일봉(20/60/120일선, 볼린저밴드(20,2), RSI(14), ATR(14))으로 산출. 홍콩달러(HK$) 소수 2자리 표시. 반일 거래일(크리스마스 이브 오전장 등)은 거래량을 정규장 기준으로 환산.'],
+        ['<b>가치</b> — PER·PBR을 같은 섹터 평균(시총 가중 조화평균, 구성 2종목 이상)과 비교(구성 1종목 섹터는 홍콩/중국 전체 평균). 적자·미산출은 5점 중립.'],
+        ['<b>등급 변동(Tier Movers)</b> — 최신 종가일(T)과 직전 거래일(T-1)을 같은 엔진으로 계산해 등급이 바뀐 종목.'],
+        ['<b>데이터</b> — Yahoo Finance chart(일봉 OHLCV)·quoteSummary(PER·PBR·시총·섹터). 홍콩 정규장(HKT) 종가 기준.']
+      ],
+      en: [
+        ['<b>Universe</b> — 50 Hong Kong / China large caps on HKEX: internet/platform/gaming 11 + semiconductors/hardware/EV 11 + finance/insurance 10 + telecom/energy/materials/property 8 + consumer/healthcare 10. Only names with a complete Yahoo Finance 1-year daily history (latest session matches the Hang Seng Index) and stable fundamentals (listed ≥120 sessions; ETFs excluded).'],
+        ['<b>5-axis 100 points</b> — Trend & position 25 + Relative strength vs Hang Seng Index 25 + Trading value &amp; fund flow 25 + Momentum 15 + Valuation 10. Flow is proxied by trading-value surge (15) and 5-day trading-value trend (10).'],
+        ['<b>Grades</b> — S ≥88 (total 88+, RS 20+, trend 20+, bullish alignment) / A 72–87 / B 55–71 / C &lt;55. RS ≤10 → max A, RS 0 → max B; falling 60/120-day bear alignment → max A; lower-band touch without bullish reversal → max B; risk/reward &lt;1.5 → one-step downgrade.'],
+        ['<b>Reference levels</b> — daily OHLCV (20/60/120-day MAs, Bollinger 20,2, RSI 14, ATR 14). Prices in Hong Kong dollars (HK$, 2 decimals). Volumes on half-day sessions (e.g. Christmas Eve morning) are normalised to a full session.'],
+        ['<b>Valuation</b> — PER·PBR compared with the sector average (cap-weighted harmonic mean, 2+ members; single-stock sectors use the HK/China universe average). Loss-making or missing → neutral 5 pts.'],
+        ['<b>Tier Movers</b> — latest close (T) and previous session (T-1) scored by the same engine.'],
+        ['<b>Data</b> — Yahoo Finance chart (daily OHLCV) and quoteSummary (PER, PBR, market cap, sector). Hong Kong regular session (HKT) close.']
+      ],
+      ja: [
+        ['<b>ユニバース</b> — 香港証券取引所の中国・香港大型株50銘柄：インターネット・プラットフォーム・ゲーム 11 ＋ 半導体・ハードウェア・EV 11 ＋ 金融・保険 10 ＋ 通信・エネルギー・素材・不動産 8 ＋ 消費財・ヘルスケア 10。1年日足（最新取引日がハンセン指数と一致）とファンダメンタル取得が安定した銘柄のみ採用（上場120営業日未満・ETFは除外）。'],
+        ['<b>5軸100点</b> — トレンド・位置 25 ＋ ハンセン指数比相対強度 25 ＋ 売買代金・資金流入 25 ＋ モメンタム 15 ＋ バリュエーション 10。需給は売買代金急増度(15)＋5日売買代金トレンド(10)で代替。'],
+        ['<b>評価</b> — S 88+（総合88+・相対強度20+・トレンド20+・順配列のすべて充足）／A 72〜87／B 55〜71／C 55未満。相対強度10点以下は上限A、0点は上限B、60・120日線下落の逆配列は上限A、下バンドタッチ後に陽線転換なしは上限B、リスクリワード1.5未満は1段階格下げ。'],
+        ['<b>参考価格帯</b> — 日足（20/60/120日線、ボリンジャーバンド(20,2)、RSI(14)、ATR(14)）で算出。香港ドル（HK$）小数2桁表示。半日取引日（クリスマスイブ午前など）は出来高を通常取引日ベースに換算。'],
+        ['<b>バリュエーション</b> — PER・PBRを同一セクター平均（時価総額加重調和平均、構成2銘柄以上）と比較（構成1銘柄セクターは香港・中国全体平均）。赤字・未算出は5点中立。'],
+        ['<b>格付変動(Tier Movers)</b> — 最新終値日(T)と前営業日(T-1)を同じエンジンで計算し格付が変わった銘柄。'],
+        ['<b>データ</b> — Yahoo Finance chart（日足OHLCV）・quoteSummary（PER・PBR・時価総額・セクター）。香港通常取引（HKT）終値基準。']
+      ],
+      zh: [
+        ['<b>标的范围</b> — 香港交易所中国·香港代表大型股50只：互联网·平台·游戏 11 ＋ 半导体·硬件·电动车 11 ＋ 金融·保险 10 ＋ 通信·能源·材料·房地产 8 ＋ 消费·医疗健康 10。仅收录1年日线完整（最新交易日与恒生指数一致）且基本面数据稳定的标的（上市不足120个交易日及ETF除外）。'],
+        ['<b>五轴100分</b> — 趋势与位置 25 ＋ 相对恒生指数强度 25 ＋ 成交额与资金流向 25 ＋ 动量 15 ＋ 估值 10。资金以成交额激增度(15)＋5日成交额趋势(10)替代。'],
+        ['<b>等级</b> — S 88+（总分88+、相对强度20+、趋势20+且多头排列全部满足）／A 72~87／B 55~71／C 55以下。相对强度≤10分最高A、0分最高B，60/120日均线下行空头排列最高A，触及布林下轨后未收阳线最高B，盈亏比低于1.5降一档。'],
+        ['<b>参考价位</b> — 以日线（20/60/120日均线、布林带(20,2)、RSI(14)、ATR(14)）计算。以港币(HK$)两位小数显示。半日市（如平安夜上午）成交量已按全日基准换算。'],
+        ['<b>估值</b> — PER·PBR与同板块平均（市值加权调和平均，成员2只以上）比较（仅1只的板块以香港/中国全体平均替代）。亏损或未计算为5分中性。'],
+        ['<b>等级变动(Tier Movers)</b> — 最新收盘日(T)与上一交易日(T-1)用同一引擎计算后等级发生变化的标的。'],
+        ['<b>数据</b> — Yahoo Finance chart（日线OHLCV）与 quoteSummary（PER·PBR·市值·板块）。以香港常规交易（HKT）收盘价为准。']
+      ]
     }
-    if (en) return [
-      ['<b>Universe</b> — v6 US 181 names: index/dividend/sector/bond/covered-call ETFs 23 + leveraged/inverse ETFs 6 + AI/semis/memory/foundry/software 41 + Big Tech/platform/high-volatility growth 61 + balanced sector leaders 50.'],
-      ['<b>5-axis 100 points (stocks)</b> — Trend 25 + Relative strength vs index 25 + Trading value &amp; fund flow 25 + Momentum 15 + Valuation 10. US investor-level flow is limited, so trading-value surge (15) and 5-day trading-value trend (10) are used instead.'],
-      ['<b>ETF 4-axis 100 points</b> — Trend/averages 30 + Relative strength vs underlying index 30 + Trading value &amp; flow 25 + RSI/volatility momentum 15 (ATR ≥6% caps momentum at 8). Company PER/PBR and investor flow are not applied.'],
-      ['<b>Leveraged / inverse ETFs</b> — capped at grade B; exit-distance cap (downside exit limited to −8% below the support average); daily-reset volatility-decay warning. Inverse products are measured against the inverted underlying index.'],
-      ['<b>New listings</b> — under 120 sessions (ANT 25, SKHY 118): 60/120-day MAs are left out without error and replaced by available short-term measures or neutral (50%); the card shows a notice.'],
-      ['<b>Tier Movers</b> — latest close (T) and previous session (T-1) scored by the same engine. Early-close sessions (e.g. 3.5 trading hours) have volume normalised to a 6.5-hour session.'],
-      ['<b>Data</b> — Yahoo Finance chart (daily OHLCV) and quoteSummary (PER, PBR, market cap, sector). Sector averages are cap-weighted harmonic means; single-stock sectors fall back to the US universe average.']
-    ];
-    return [
-      ['<b>유니버스</b> — v6 5장 미국 181종목/ETF: 지수·배당·섹터·채권·커버드콜 ETF 23 + 레버리지·인버스 ETF 6 + AI·반도체·메모리·파운드리·소프트웨어 41 + 빅테크·플랫폼·고변동 성장주 61 + 균형형 섹터 주도주 50.'],
-      ['<b>5대 영역 100점(개별주)</b> — 추세 25 + 지수 대비 상대강도 25 + 거래대금·자금유입 25 + 모멘텀 15 + 가치 10. 미국 주식은 일별 투자자별 수급 데이터가 제한되어 거래대금 급증도(15)+5일 거래대금 추세(10)로 대체.'],
-      ['<b>ETF 4축 100점</b> — 추세·이평선 30 + 기초지수 대비 상대강도 30 + 거래대금·자금유입 25 + RSI/변동성 모멘텀 15 (ATR 6% 이상 고변동성은 모멘텀 상한 8). 개별주 PER/PBR·수급 미적용.'],
-      ['<b>레버리지·인버스 ETF</b> — 최대 B등급 상한, 하방 이탈 참고선 이탈폭 상한(지지 평균 대비 −8%), 일간 수익률 감쇠 경고 표시. 인버스는 기초지수 역방향 기준.'],
-      ['<b>신규 상장</b> — 상장 이력 120거래일 미만(ANT 25일, SKHY 118일)은 60·120일선 등 장기 지표를 누락 처리하고 가용 단기 지표로 환산하거나 중립(50% 수준) 처리, 카드에 안내 문구 표시.'],
-      ['<b>등급 변동(Tier Movers)</b> — 최신 종가일(T)과 직전 거래일(T-1)을 같은 엔진으로 계산. 조기 폐장일(정규장 3.5시간 등)은 거래량을 6.5시간 기준으로 환산해 보정.'],
-      ['<b>데이터</b> — Yahoo Finance chart(일봉 OHLCV)·quoteSummary(PER·PBR·시총·섹터). 섹터 평균은 시총 가중 조화평균(구성 2종목 미만 섹터는 미국 전체 평균으로 대체).']
-    ];
+  };
+  function rulesList() {
+    var byMk = RULES_TEXT[state.country] || RULES_TEXT.US;
+    return byMk[state.lang] || byMk.en;
   }
   var FOOT_LINKS = [['methodology', 'nav_methodology'], ['glossary', 'nav_glossary'], ['about', 'nav_about'],
     ['privacy', 'nav_privacy'], ['terms', 'nav_terms'], ['disclaimer', 'nav_disclaimer']];
@@ -611,25 +934,25 @@
     var html = '<span class="fn-title">' + esc(t('foot_nav_title')) + '</span>';
     FOOT_LINKS.forEach(function (l, i) {
       if (i) html += '<span class="fn-dot" aria-hidden="true">·</span>';
-      html += '<a href="' + l[0] + '/" data-foot="' + l[0] + '">' + esc(t(l[1])) + '</a>';
+      html += '<a href="' + l[0] + '/?lang=' + state.lang + '" data-foot="' + l[0] + '">' + esc(t(l[1])) + '</a>';
     });
     el.innerHTML = html;
   }
   function openSiteInfo(slug, label) {
     $('infoTitle').textContent = label;
     $('infoBody').innerHTML = '<p class="info-lead">' + esc(t('info_lead', { name: label })) + '</p>' +
-      '<a class="info-link" href="' + SITE_ORIGIN + slug + '/" target="_blank" rel="noopener noreferrer">' + esc(t('info_open', { name: label })) + ' ↗</a>' +
+      '<a class="info-link" href="' + SITE_ORIGIN + slug + '/?lang=' + state.lang + '" target="_blank" rel="noopener noreferrer">' + esc(t('info_open', { name: label })) + ' ↗</a>' +
       '<p class="info-note">' + esc(t('info_note')) + '</p>';
     showModal('infoModal');
   }
   function renderRules() {
     var m = curMeta();
     var items = rulesList().map(function (r) { return '<li>' + r[0] + '</li>'; }).join('');
-    var extra = m.leverage_warning ? (L() ? m.leverage_warning_en : m.leverage_warning) : '';
+    var extra = m.leverage_warning ? langField(m, 'leverage_warning') : '';
     $('rules').innerHTML = '<h2>' + esc(t('rules_title')) + '</h2><ul>' + items + '</ul>' +
-      '<p style="margin:8px 0 0">' + esc(L() ? m.data_note_en : m.data_note) + '</p>' +
+      '<p style="margin:8px 0 0">' + esc(langField(m, 'data_note')) + '</p>' +
       (extra ? '<p style="margin:6px 0 0">' + esc(extra) + '</p>' : '');
-    $('footDisclaimer').textContent = (L() ? META.disclaimer_en : META.disclaimer) + ' · ' + t('foot_extra') + ' · Stocktier Global · stocktierglobal.com';
+    $('footDisclaimer').textContent = langField(META, 'disclaimer') + ' · ' + t('foot_extra') + ' · Stocktier Global · stocktierglobal.com';
     renderFootNav();
   }
 
@@ -973,7 +1296,7 @@
       var p = (s.phrases[state.lang] || s.phrases.ko)[k];
       return '<div class="point"><span class="pt-tag">' + esc(p.tag) + '</span><span class="pt-text">' + esc(p.text) + '</span></div>';
     }).join('');
-    var notices = (L() ? s.notices_en : s.notices) || [];
+    var notices = langList(s, 'notices');
     var warnHTML = notices.length ? '<div class="card-notices">' + notices.map(function (n) {
       return '<div class="notice ' + (s.flags.leveraged ? 'warn' : 'info') + '">' + (s.flags.leveraged ? '⚠ ' : 'ℹ ') + esc(n) + '</div>';
     }).join('') + '</div>' : '';
@@ -1012,7 +1335,7 @@
       '<div class="lv"><label>' + esc(t('lv_resistance')) + '</label><b>' + price(lv.resistance, cur) + '</b><small class="pct-pos">' + (lv.pct_to_resistance_from_support > 0 ? '+' : '') + lv.pct_to_resistance_from_support.toFixed(1) + '%</small></div>' +
       '<div class="lv"><label>' + esc(t('lv_exit')) + '</label><b>' + price(lv.exit, cur) + '</b><small class="pct-neg">' + lv.pct_to_exit_from_support.toFixed(1) + '%</small></div>' +
     '</div>' +
-    '<div class="lv-note">' + esc(t('lv_note', { avg: shortPrice(lv.support_avg, cur), rr: lv.risk_reward.toFixed(2), basis: L() ? lv.resistance_basis_en : lv.resistance_basis })) + '</div>' +
+    '<div class="lv-note">' + esc(t('lv_note', { avg: shortPrice(lv.support_avg, cur), rr: lv.risk_reward.toFixed(2), basis: langField(lv, 'resistance_basis') })) + '</div>' +
     warnHTML +
     '<div class="card-sec-title">' + esc(isEtf ? t('sec_axes4') : t('sec_axes5')) + '</div><div class="axes">' + axes + '</div>' +
     '<div class="card-sec-title">' + esc(t('sec_points')) + '</div><div class="points">' + pts + '</div>' +
@@ -1021,25 +1344,40 @@
   }
 
   function judgeText(s, k) {
-    var en = L(), f = s.flow || {}, rs = s.rs || {}, sig = s.signals || {};
+    var lg = state.lang, f = s.flow || {}, rs = s.rs || {}, sig = s.signals || {};
     if (k === 'trend') {
       var tr = sig.trend || {};
-      return st(tr, 'structure_state') + ' (+' + (tr.structure || 0) + ') · ' + (en ? 'Bollinger ' : '볼린저 ') + st(tr, 'bollinger_state') + ' (+' + (tr.bollinger || 0) + ')';
+      return st(tr, 'structure_state') + ' (+' + (tr.structure || 0) + ') · ' + t('boll_word') + ' ' + st(tr, 'bollinger_state') + ' (+' + (tr.bollinger || 0) + ')';
     }
     if (k === 'rs') {
       var base = st(rs, 'state') + (st(rs, 'note') ? ' · ' + st(rs, 'note') : '');
       if (rs.excess10_pp == null) return base;
-      var bench = en ? (rs.benchmark_label_en || 'index') : (rs.benchmark_label || '지수');
-      if (en) return base + ' — 10-day ' + fmtPp(rs.excess10_pp) + ' · 20-day ' + fmtPp(rs.excess20_pp) + ' vs ' + bench + ' (stock 10-day ' + fnum(rs.ret10_pct) + '%, 20-day ' + fnum(rs.ret20_pct) + '%)';
-      return base + ' — 10일 ' + fmtPp(rs.excess10_pp) + ' · 20일 ' + fmtPp(rs.excess20_pp) + ' (' + bench + ' 대비; 종목 10일 ' + fnum(rs.ret10_pct) + '%, 20일 ' + fnum(rs.ret20_pct) + '%)';
+      var bench = langField(rs, 'benchmark_label') || (lg === 'ko' ? '지수' : 'index');
+      var a = fmtPp(rs.excess10_pp), b = fmtPp(rs.excess20_pp), r10 = fnum(rs.ret10_pct), r20 = fnum(rs.ret20_pct);
+      if (lg === 'ko') return base + ' — 10일 ' + a + ' · 20일 ' + b + ' (' + bench + ' 대비; 종목 10일 ' + r10 + '%, 20일 ' + r20 + '%)';
+      if (lg === 'ja') return base + ' — 10日 ' + a + ' · 20日 ' + b + '（' + bench + ' 比；銘柄 10日 ' + r10 + '%、20日 ' + r20 + '%）';
+      if (lg === 'zh') return base + ' — 10日 ' + a + ' · 20日 ' + b + '（较' + bench + '；个股10日 ' + r10 + '%、20日 ' + r20 + '%）';
+      return base + ' — 10-day ' + a + ' · 20-day ' + b + ' vs ' + bench + ' (stock 10-day ' + r10 + '%, 20-day ' + r20 + '%)';
     }
     if (k === 'flow') {
       if (f.model === 'kr_supply') {
-        if (en) return 'Last 5 sessions foreign & institutional net buying: both ' + f.both_buy_days + 'd · single ' + f.single_buy_days + 'd (foreign streak ' + f.foreign_consec_buy + 'd) · Volume ' + f.volume_ratio_pct + '% of 20-day avg (' + st(f, 'volume_state') + ')';
-        return '최근 5거래일 외인·기관 동반 순매수 ' + f.both_buy_days + '일·단독 ' + f.single_buy_days + '일 (외국인 연속 순매수 ' + f.foreign_consec_buy + '일) · 거래량 20일 평균 대비 ' + f.volume_ratio_pct + '% (' + st(f, 'volume_state') + ')';
+        if (lg === 'ko') return '최근 5거래일 외인·기관 동반 순매수 ' + f.both_buy_days + '일·단독 ' + f.single_buy_days + '일 (외국인 연속 순매수 ' + f.foreign_consec_buy + '일) · 거래량 20일 평균 대비 ' + f.volume_ratio_pct + '% (' + st(f, 'volume_state') + ')';
+        if (lg === 'ja') return '直近5営業日の外国人・機関純買い：同時 ' + f.both_buy_days + '日・単独 ' + f.single_buy_days + '日（外国人連続純買い ' + f.foreign_consec_buy + '日）· 出来高は20日平均比 ' + f.volume_ratio_pct + '%（' + st(f, 'volume_state') + '）';
+        if (lg === 'zh') return '近5个交易日外资与机构净买入：同步 ' + f.both_buy_days + '日·单边 ' + f.single_buy_days + '日（外资连续净买入 ' + f.foreign_consec_buy + '日）· 成交量为20日平均的 ' + f.volume_ratio_pct + '%（' + st(f, 'volume_state') + '）';
+        return 'Last 5 sessions foreign & institutional net buying: both ' + f.both_buy_days + 'd · single ' + f.single_buy_days + 'd (foreign streak ' + f.foreign_consec_buy + 'd) · Volume ' + f.volume_ratio_pct + '% of 20-day avg (' + st(f, 'volume_state') + ')';
       }
-      var s1 = en ? ('Trading value ' + f.volume_ratio_pct + '% of 20-day avg (' + st(f, 'volume_state') + ')') : ('거래대금 20일 평균 대비 ' + f.volume_ratio_pct + '% (' + st(f, 'volume_state') + ')');
-      var s2 = f.tv_trend_ratio_pct != null ? ' · ' + (en ? '5-day flow trend ' : '5일 거래대금 추세 ') + f.tv_trend_ratio_pct + '% (' + tvShort(f) + ')' : (' · ' + tvShort(f));
+      var s1;
+      if (lg === 'ko') s1 = '거래대금 20일 평균 대비 ' + f.volume_ratio_pct + '% (' + st(f, 'volume_state') + ')';
+      else if (lg === 'ja') s1 = '売買代金は20日平均比 ' + f.volume_ratio_pct + '%（' + st(f, 'volume_state') + '）';
+      else if (lg === 'zh') s1 = '成交额为20日平均的 ' + f.volume_ratio_pct + '%（' + st(f, 'volume_state') + '）';
+      else s1 = 'Trading value ' + f.volume_ratio_pct + '% of 20-day avg (' + st(f, 'volume_state') + ')';
+      var s2;
+      if (f.tv_trend_ratio_pct != null) {
+        if (lg === 'ko') s2 = ' · 5일 거래대금 추세 ' + f.tv_trend_ratio_pct + '% (' + tvShort(f) + ')';
+        else if (lg === 'ja') s2 = ' · 5日売買代金トレンド ' + f.tv_trend_ratio_pct + '%（' + tvShort(f) + '）';
+        else if (lg === 'zh') s2 = ' · 5日成交额趋势 ' + f.tv_trend_ratio_pct + '%（' + tvShort(f) + '）';
+        else s2 = ' · 5-day flow trend ' + f.tv_trend_ratio_pct + '% (' + tvShort(f) + ')';
+      } else { s2 = ' · ' + tvShort(f); }
       return s1 + s2;
     }
     if (k === 'momentum') {
@@ -1048,19 +1386,43 @@
     }
     var v = s.valuation || {};
     if (s.model === 'etf4') return st(v, 'value_state');
-    var parts = [(en ? 'Verdict: ' : '판정: ') + st(v, 'value_state')];
-    if (v.per != null) parts.push('PER ' + v.per.toFixed(2) + 'x' + (v.industry_per && v.industry_per > 0 ? (en ? ' (peer ' + v.industry_per.toFixed(2) + 'x, ' + Math.round((v.per / v.industry_per - 1) * 100) + '% vs peer)' : ' (업종 평균 ' + v.industry_per.toFixed(2) + '배 대비 ' + Math.round((v.per / v.industry_per - 1) * 100) + '%)') : ''));
-    if (v.pbr != null) parts.push('PBR ' + v.pbr.toFixed(2) + 'x' + (v.industry_pbr && v.industry_pbr > 0 ? (en ? ' (peer ' + v.industry_pbr.toFixed(2) + 'x)' : ' (업종 평균 ' + v.industry_pbr.toFixed(2) + '배)') : ''));
-    if (v.div_yield != null && v.div_yield > 0) parts.push((en ? 'Dividend yield ' : '배당수익률 ') + v.div_yield.toFixed(2) + '%');
-    if (v.peer_label) parts.push(en ? 'vs ' + (v.peer_label_en || 'peer group') : v.peer_label + ' 기준');
+    var parts = [t('verdict_word') + st(v, 'value_state')];
+    if (v.per != null) {
+      var perTxt = 'PER ' + v.per.toFixed(2) + 'x';
+      if (v.industry_per && v.industry_per > 0) {
+        var pctv = Math.round((v.per / v.industry_per - 1) * 100);
+        if (lg === 'ko') perTxt += ' (업종 평균 ' + v.industry_per.toFixed(2) + '배 대비 ' + pctv + '%)';
+        else if (lg === 'ja') perTxt += '（平均 ' + v.industry_per.toFixed(2) + '倍 比 ' + pctv + '%）';
+        else if (lg === 'zh') perTxt += '（较平均 ' + v.industry_per.toFixed(2) + '倍，' + pctv + '%）';
+        else perTxt += ' (peer ' + v.industry_per.toFixed(2) + 'x, ' + pctv + '% vs peer)';
+      }
+      parts.push(perTxt);
+    }
+    if (v.pbr != null) {
+      var pbrTxt = 'PBR ' + v.pbr.toFixed(2) + 'x';
+      if (v.industry_pbr && v.industry_pbr > 0) {
+        if (lg === 'ko') pbrTxt += ' (업종 평균 ' + v.industry_pbr.toFixed(2) + '배)';
+        else if (lg === 'ja') pbrTxt += '（平均 ' + v.industry_pbr.toFixed(2) + '倍）';
+        else if (lg === 'zh') pbrTxt += '（平均 ' + v.industry_pbr.toFixed(2) + '倍）';
+        else pbrTxt += ' (peer ' + v.industry_pbr.toFixed(2) + 'x)';
+      }
+      parts.push(pbrTxt);
+    }
+    if (v.div_yield != null && v.div_yield > 0) parts.push(t('div_yield_word') + ' ' + v.div_yield.toFixed(2) + '%');
+    if (v.peer_label) {
+      if (lg === 'ko') parts.push(v.peer_label + ' 기준');
+      else if (lg === 'ja') parts.push(langField(v, 'peer_label') + '基準');
+      else if (lg === 'zh') parts.push('较' + langField(v, 'peer_label'));
+      else parts.push('vs ' + (v.peer_label_en || 'peer group'));
+    }
     return parts.join(' · ');
   }
   function verdictHTML(s) {
     var rows = axisKeys(s).map(function (k) {
       return '<div class="judge-row"><span class="j-label">' + esc(axisName(k, s)) + '</span><span class="j-desc">' + esc(judgeText(s, k)) + '</span><span class="j-score">' + fmtScore(s.breakdown[k]) + '/' + s.breakdown_max[k] + '</span></div>';
     }).join('');
-    var notes = (L() ? s.notes_en : s.notes) || [];
-    var notices = (L() ? s.notices_en : s.notices) || [];
+    var notes = langList(s, 'notes');
+    var notices = langList(s, 'notices');
     return '<h3>' + esc(s.model === 'etf4' ? t('verdict_title4') : t('verdict_title')) + '<span class="pill">' + esc(s.grade + ' · ' + fmtScore(s.score) + ' / 100') + '</span></h3>' +
       '<div class="judge">' + rows + '</div>' +
       (notes.length ? '<ul class="note-list">' + notes.map(function (n) { return '<li>' + esc(n) + '</li>'; }).join('') + '</ul>' : '') +
@@ -1070,20 +1432,24 @@
 
   function basisHTML(s) {
     var cur = s.currency, ind = s.indicators, v = s.valuation, f = s.flow, rs = s.rs, lv = s.levels;
-    var en = L();
+    var en = state.lang === 'en', lg = state.lang;
     function cell(label, val, sub) { return '<div class="cell"><label>' + label + '</label><b>' + val + '</b>' + (sub ? '<small>' + sub + '</small>' : '') + '</div>'; }
     function ma(vv) { return vv != null ? price(vv, cur) : esc(t('m_na')); }
     var rows = axisKeys(s).map(function (k) {
       return '<div class="judge-row"><span class="j-label">' + esc(axisName(k, s)) + '</span><span class="j-desc">' + esc(judgeText(s, k)) + '</span><span class="j-score">' + fmtScore(s.breakdown[k]) + '/' + s.breakdown_max[k] + '</span></div>';
     }).join('');
+    var flowVal = lg === 'ko' ? ('동반 ' + f.both_buy_days + '일 · 단독 ' + f.single_buy_days + '일')
+      : (lg === 'en' ? ('both ' + f.both_buy_days + 'd · single ' + f.single_buy_days + 'd')
+        : (lg === 'ja' ? ('同時 ' + f.both_buy_days + '日 · 単独 ' + f.single_buy_days + '日') : ('同步 ' + f.both_buy_days + '日 · 单边 ' + f.single_buy_days + '日')));
+    var streakVal = t('flow_foreign_streak') + ' ' + f.foreign_consec_buy + (lg === 'ko' || lg === 'ja' || lg === 'zh' ? (lg === 'ja' ? '日' : (lg === 'zh' ? '日' : '일')) : 'd');
     var flowCell = f.model === 'kr_supply'
-      ? cell(t('m_flow'), (en ? 'both ' + f.both_buy_days + 'd · single ' + f.single_buy_days + 'd' : '동반 ' + f.both_buy_days + '일 · 단독 ' + f.single_buy_days + '일'), (en ? 'foreign streak ' : '외국인 연속 순매수 ') + f.foreign_consec_buy + (en ? 'd' : '일'))
+      ? cell(t('m_flow'), flowVal, streakVal)
       : cell(t('m_flow_us'), f.tv_trend_ratio_pct != null ? f.tv_trend_ratio_pct + '%' : '-', esc(tvShort(f)));
     var cells =
       cell(t('m_price'), price(s.close, cur), '<span class="' + cls(s.change_pct) + '">' + arrow(s.change_pct) + ' ' + pct(s.change_pct) + '</span> · ' + signedMoney(s.change, cur)) +
       cell(t('m_mcap'), s.market_cap != null ? bigMoney(s.market_cap, cur) : '-', t('m_tval') + ' ' + bigMoney(s.trading_value, cur)) +
-      cell(t('m_sector'), esc(secNm(s) || '-'), (en ? 'industry ' : '업종 ') + esc((en ? s.industry_en : s.industry) || '-')) +
-      cell('RSI(14)', ind.rsi != null ? ind.rsi : '-', ind.rsi >= 70 ? (en ? 'overbought watch' : '과열 경계') : (ind.rsi <= 30 ? (en ? 'oversold' : '과매도') : (en ? 'neutral zone' : '중립권'))) +
+      cell(t('m_sector'), esc(secNm(s) || '-'), esc(t('industry_word') + ' ') + esc(langField(s, 'industry') || '-')) +
+      cell('RSI(14)', ind.rsi != null ? ind.rsi : '-', ind.rsi >= 70 ? t('rsi_ob') : (ind.rsi <= 30 ? t('rsi_os') : t('rsi_neutral'))) +
       cell(t('m_atr'), ind.atr_pct != null ? ind.atr_pct + '%' : '-', ind.atr_pct >= 6 ? t('m_highvol') : t('m_dailyvol')) +
       cell(t('m_vol'), (ind.vol_ratio != null ? Math.round(ind.vol_ratio * 100) + '%' : '-'), t('m_vol_sub')) +
       cell(t('m_ma5'), ma(ind.ma5), t('m_ma20') + ' ' + ma(ind.ma20)) +
@@ -1092,16 +1458,16 @@
       cell(t('m_high60'), ind.high60 != null ? price(ind.high60, cur) : '-', ind.drawdown_60_pct != null ? esc(t('m_high60_sub', { v: (ind.drawdown_60_pct > 0 ? '+' : '') + ind.drawdown_60_pct + '%' })) : '-') +
       cell(t('m_low20'), ind.low20 != null ? price(ind.low20, cur) : '-', t('m_high20') + ' ' + (ind.high20 != null ? price(ind.high20, cur) : '-')) +
       cell(t('m_valuation'), (v.per != null ? v.per.toFixed(2) + 'x' : t('val_loss')) + ' / ' + (v.pbr != null ? v.pbr.toFixed(2) + 'x' : '-'), (v.div_yield != null ? t('m_div') + ' ' + v.div_yield.toFixed(2) + '%' : '')) +
-      cell(t('m_peer_per'), v.industry_per != null ? v.industry_per.toFixed(2) + 'x' : '-', t('m_peer_pbr') + ' ' + (v.industry_pbr != null ? v.industry_pbr.toFixed(2) + 'x' : '-') + (v.peer_label ? ' · ' + esc(en ? (v.peer_label_en || '') : v.peer_label) : '')) +
+      cell(t('m_peer_per'), v.industry_per != null ? v.industry_per.toFixed(2) + 'x' : '-', t('m_peer_pbr') + ' ' + (v.industry_pbr != null ? v.industry_pbr.toFixed(2) + 'x' : '-') + (v.peer_label ? ' · ' + esc(langField(v, 'peer_label')) : '')) +
       flowCell +
       (f.model === 'kr_supply' ? '' : cell(t('m_flow_vol'), ind.vol_ratio != null ? Math.round(ind.vol_ratio * 100) + '%' : '-', t('m_vol_sub'))) +
-      cell(t('m_rs'), rs.excess20_pp != null ? fmtPp(rs.excess20_pp) : '-', esc(t('m_rs_20', { b: en ? (rs.benchmark_label_en || 'index') : (rs.benchmark_label || '지수') })) + ' · ' + (rs.excess10_pp != null ? fmtPp(rs.excess10_pp) : '-')) +
+      cell(t('m_rs'), rs.excess20_pp != null ? fmtPp(rs.excess20_pp) : '-', esc(t('m_rs_20', { b: langField(rs, 'benchmark_label') || (en ? 'index' : '지수') })) + ' · ' + (rs.excess10_pp != null ? fmtPp(rs.excess10_pp) : '-')) +
       cell(t('m_rr'), lv.risk_reward.toFixed(2), t('m_rr_sub')) +
-      cell(t('m_res_basis'), esc(en ? lv.resistance_basis_en : lv.resistance_basis), esc(t('m_sup_basis') + ' ' + (en ? lv.support_basis_en : lv.support_basis))) +
-      cell(t('m_hist'), s.history_days + (en ? ' sessions' : '거래일'), esc(s.flags.new_listing ? t('hist_new') : t('hist_ok'))) +
+      cell(t('m_res_basis'), esc(langField(lv, 'resistance_basis')), esc(t('m_sup_basis') + ' ' + langField(lv, 'support_basis'))) +
+      cell(t('m_hist'), s.history_days + ' ' + t('sessions_word'), esc(s.flags.new_listing ? t('hist_new') : t('hist_ok'))) +
       cell(t('m_prev'), s.prev ? (s.prev.grade + ' · ' + fmtScore(s.prev.score)) : '-', s.prev ? (esc(s.prev.date) + ' · ' + (s.prev.delta > 0 ? '+' : '') + s.prev.delta + t('score_pts')) : '');
-    var notes = (L() ? s.notes_en : s.notes) || [];
-    var notices = (L() ? s.notices_en : s.notices) || [];
+    var notes = langList(s, 'notes');
+    var notices = langList(s, 'notices');
     return '<div class="basis-h">' + esc(t('basis_judge')) + '</div><div class="judge">' + rows + '</div>' +
       (notes.length ? '<ul class="note-list">' + notes.map(function (n) { return '<li>' + esc(n) + '</li>'; }).join('') + '</ul>' : '') +
       (notices.length ? '<div class="basis-h">' + esc(t('basis_notices')) + '</div><div class="notice-list">' + notices.map(function (n) { return '<div class="notice ' + (s.flags.leveraged ? 'warn' : 'info') + '">' + (s.flags.leveraged ? '⚠ ' : 'ℹ ') + esc(n) + '</div>'; }).join('') + '</div>' : '') +
@@ -1115,11 +1481,11 @@
     $('backLabel').textContent = t('detail_back');
     $('saveLabel').textContent = t('detail_save');
     $('saveHint').textContent = t('save_hint');
-    $('detailLang').textContent = state.lang === 'en' ? '한국어' : 'EN';
+    var dl = $('detailLang'); if (dl) { if (dl.tagName === 'SELECT') dl.value = state.lang; else dl.textContent = LANG_NAME[state.lang] || state.lang; }
     renderCommunity();
   }
   function parseHash() {
-    var m = /stock=(KR|US):([0-9A-Za-z.\-]+)/.exec(location.hash || '');
+    var m = /stock=(KR|US|JP|HK):([0-9A-Za-z.\-]+)/.exec(location.hash || '');
     if (m && BY[m[1]] && BY[m[1]][m[2]]) return { mk: m[1], ticker: m[2] };
     return null;
   }
@@ -1139,8 +1505,8 @@
       var tkRaw = sp.get('stock') || '';
       var lg = String(sp.get('lang') || '').toLowerCase();
       res = {};
-      if (mk === 'KR' || mk === 'US') res.mk = mk;
-      if (lg === 'ko' || lg === 'en') res.lang = lg;
+      if (mk === 'KR' || mk === 'US' || mk === 'JP' || mk === 'HK') res.mk = mk;
+      if (lg === 'ko' || lg === 'en' || lg === 'ja' || lg === 'zh') res.lang = lg;
       if (res.mk && tkRaw) { var tk = resolveTicker(res.mk, tkRaw); if (tk) res.ticker = tk; }
       if (!res.mk && !res.lang && !res.ticker) res = null;
     } catch (e) { res = null; }
@@ -1207,7 +1573,7 @@
   }
 
   /* ================= Canvas 1080x1440 PNG ================= */
-  var FONT = 'Pretendard, "Noto Sans KR", "Noto Sans CJK KR", "Apple SD Gothic Neo", system-ui, sans-serif';
+  var FONT = 'Pretendard, "Noto Sans KR", "Noto Sans CJK KR", "Noto Sans CJK JP", "Noto Sans CJK SC", "Noto Sans JP", "Noto Sans SC", "Apple SD Gothic Neo", "Hiragino Sans", "Microsoft YaHei", system-ui, sans-serif';
   var MONO = '"JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
   var GC = {
     S: { c: '#FACC15', b: '#FEF08A', d: '#7a5a05', glow: 'rgba(250,204,21,.46)' },
@@ -1243,7 +1609,7 @@
     var W = 1080, H = 1440, PAD = 56;
     var c = $('pngCanvas'); c.width = W; c.height = H;
     var ctx = c.getContext('2d');
-    var g = GC[s.grade], lv = s.levels, ind = s.indicators, cur = s.currency, en = L();
+    var g = GC[s.grade], lv = s.levels, ind = s.indicators, cur = s.currency, en = L(), lg = state.lang;
     var innerW = W - PAD * 2;
 
     var bg = ctx.createLinearGradient(0, 0, W, H);
@@ -1298,7 +1664,7 @@
     ctx.textAlign = 'center'; ctx.fillStyle = '#ffffff'; ctx.font = '800 46px ' + MONO; ctx.fillText(fmtScore(s.score), cx, cy + 10);
     ctx.fillStyle = '#94A3B8'; ctx.font = '700 17px ' + MONO; ctx.fillText('/ 100', cx, cy + 32);
     ctx.textAlign = 'right'; ctx.fillStyle = '#94A3B8'; ctx.font = '700 20px ' + MONO;
-    ctx.fillText((en ? 'AS OF ' : '기준일 ') + s.base_date, W - PAD, by + bs + 32);
+    ctx.fillText(t('as_of') + ' ' + s.base_date, W - PAD, by + bs + 32);
 
     /* left column */
     var lx = PAD, lw = rx - PAD - 28;
@@ -1311,9 +1677,9 @@
     gateBadges(s).forEach(function (b) {
       pills.push([b.detail, '#FFD08A', 'rgba(255,140,30,.22)', 'rgba(255,175,70,.8)']);
     });
-    if (s.flags.leveraged) pills.push([en ? (s.kind === 'inv' ? 'INVERSE 3X' : 'LEVERAGED 3X') : (s.kind === 'inv' ? '인버스 3X' : '레버리지 3X'), '#ffd08a', 'rgba(255,170,60,.16)', 'rgba(255,190,100,.6)']);
-    if (s.flags.new_listing) pills.push([(en ? 'NEW LISTING · ' : '신규 상장 · ') + s.history_days + (en ? 'D' : '일'), '#b9d8ff', 'rgba(96,165,250,.15)', 'rgba(120,180,255,.6)']);
-    if (s.prev && s.prev.grade !== s.grade) pills.push([(en ? 'PREV ' : '전일 ') + s.prev.grade + ' → ' + s.grade, gRank(s.grade) > gRank(s.prev.grade) ? '#ff9aa3' : '#9cc2ff', 'rgba(255,255,255,.07)', 'rgba(255,255,255,.25)']);
+    if (s.flags.leveraged) pills.push([s.kind === 'inv' ? t('card_inv') : t('card_lev'), '#ffd08a', 'rgba(255,170,60,.16)', 'rgba(255,190,100,.6)']);
+    if (s.flags.new_listing) pills.push([t('card_new', { n: s.history_days }), '#b9d8ff', 'rgba(96,165,250,.15)', 'rgba(120,180,255,.6)']);
+    if (s.prev && s.prev.grade !== s.grade) pills.push([t('card_prev') + ' ' + s.prev.grade + ' → ' + s.grade, gRank(s.grade) > gRank(s.prev.grade) ? '#ff9aa3' : '#9cc2ff', 'rgba(255,255,255,.07)', 'rgba(255,255,255,.25)']);
     ctx.font = '800 21px ' + FONT;
     var px = lx, py = 214, rows = 1;
     pills.forEach(function (p) {
@@ -1330,7 +1696,7 @@
     ctx.font = '800 27px ' + FONT; ctx.fillStyle = s.change_pct > 0 ? '#F6465D' : (s.change_pct < 0 ? '#4DA3FF' : '#94A3B8');
     ctx.fillText(arrow(s.change_pct) + ' ' + pct(s.change_pct), lx + pw + 14, priceY - 3);
     ctx.fillStyle = '#94A3B8'; ctx.font = '600 21px ' + FONT;
-    ctx.fillText((en ? 'Prev close ' : '전일 종가 ') + price(s.prev_close, cur) + ' (' + signedMoney(s.change, cur) + ')', lx, priceY + 34);
+    ctx.fillText(t('png_prev_close') + price(s.prev_close, cur) + ' (' + signedMoney(s.change, cur) + ')', lx, priceY + 34);
 
     var topEnd = Math.max(priceY + 66, by + bs + 58);
     ctx.strokeStyle = 'rgba(255,255,255,.10)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(PAD, topEnd); ctx.lineTo(W - PAD, topEnd); ctx.stroke();
@@ -1355,13 +1721,13 @@
     ctx.textAlign = 'left';
     var y = boxY + boxH + 30;
     ctx.fillStyle = '#94A3B8'; ctx.font = '600 20px ' + FONT;
-    var noteTxt = t('lv_note', { avg: price(lv.support_avg, cur), rr: lv.risk_reward.toFixed(2), basis: en ? lv.resistance_basis_en : lv.resistance_basis });
+    var noteTxt = t('lv_note', { avg: price(lv.support_avg, cur), rr: lv.risk_reward.toFixed(2), basis: langField(lv, 'resistance_basis') });
     ctx.font = '600 ' + fitFont(ctx, noteTxt, '600', 20, FONT, innerW) + 'px ' + FONT;
     ctx.fillText(noteTxt, PAD, y);
     y += 18;
 
     /* warnings / notices */
-    var notices = (en ? s.notices_en : s.notices) || [];
+    var notices = langList(s, 'notices');
     if (notices.length) {
       y += 8;
       notices.slice(0, 3).forEach(function (n) {
@@ -1380,7 +1746,7 @@
     /* axes */
     var keys = axisKeys(s);
     y += 18;
-    ctx.fillStyle = '#94A3B8'; ctx.font = '800 19px ' + MONO; spaced(ctx, en ? 'AXIS SCORES' : '축별 점수', PAD, y + 18, 2);
+    ctx.fillStyle = '#94A3B8'; ctx.font = '800 19px ' + MONO; spaced(ctx, t('png_axes'), PAD, y + 18, 2);
     y += 16;
     var rowH = 50;
     keys.forEach(function (k) {
@@ -1400,7 +1766,7 @@
 
     /* points */
     y += 14;
-    ctx.fillStyle = '#94A3B8'; ctx.font = '800 19px ' + MONO; spaced(ctx, en ? 'KEY POINTS' : '핵심 투자 포인트', PAD, y + 18, 2);
+    ctx.fillStyle = '#94A3B8'; ctx.font = '800 19px ' + MONO; spaced(ctx, t('png_points'), PAD, y + 18, 2);
     y += 30;
     var footTop = H - 122;
     var PT = 24, LH = 34;
@@ -1431,7 +1797,7 @@
     ctx.fillStyle = '#FACC15'; ctx.fillText('GLOBAL', PAD + wb + 8, H - 28);
     var wg = ctx.measureText('GLOBAL').width;
     ctx.fillStyle = '#64748B'; ctx.fillText(' · stocktierglobal.com', PAD + wb + wg + 8, H - 28);
-    ctx.fillStyle = '#64748B'; ctx.textAlign = 'right'; ctx.fillText((en ? 'AS OF ' : '기준일 ') + s.base_date, W - PAD, H - 28);
+    ctx.fillStyle = '#64748B'; ctx.textAlign = 'right'; ctx.fillText(t('as_of') + ' ' + s.base_date, W - PAD, H - 28);
     ctx.textAlign = 'left';
   }
   function exportPNG() {
@@ -1455,7 +1821,7 @@
     $('searchClear').addEventListener('click', function () { state.q = ''; $('search').value = ''; $('searchClear').classList.remove('show'); renderChips(); renderBoard(); $('search').focus(); });
     $('backBtn').addEventListener('click', function () { closeDetail(false); });
     $('saveBtn').addEventListener('click', exportPNG);
-    $('detailLang').addEventListener('click', function () { setLang(state.lang === 'en' ? 'ko' : 'en'); });
+    $('detailLang').addEventListener('change', function (e) { setLang(e.target.value); });
     var fnEl = $('footNav');
     if (fnEl) fnEl.addEventListener('click', function (e) {
       var a = e.target.closest ? e.target.closest('a[data-foot]') : null;
@@ -1533,8 +1899,8 @@
     bindStatic();
     var q = parseQuery();
     if (q) {
-      if (q.lang) { state.lang = q.lang; store.sset('stg_lang', q.lang); }
-      if (q.mk) { state.country = q.mk; state.group = 'ALL'; state.q = ''; store.sset('stg_country', q.mk); if (q.lang && q.mk === 'US') state.lang = q.lang; }
+      if (q.lang) { state.lang = q.lang; store.set('stg_lang', q.lang); }
+      if (q.mk) { state.country = q.mk; state.group = 'ALL'; state.q = ''; store.set('stg_country', q.mk); }
       renderAll();
       initStats();
       if (q.mk && q.ticker) openDetail(q.mk, q.ticker, true);

@@ -1,0 +1,69 @@
+market: JP
+name: 일본 주식
+name_en: Japan Stocks
+name_ja: 日本株
+name_zh: 日本股票
+currency: JPY
+currency_symbol: "¥"
+decimals: 0
+# 자동 갱신 기준 시간 (도쿄 정규장 15:30 JST = 15:30 KST 마감 후 종가 정산 여유 반영)
+update_schedule:
+  kst: "화~토 08:00 KST · 하루 1회"
+  cron_utc: "0 23 * * 1-5"
+  reason: "도쿄 정규장(15:30 JST 마감) 종료 후 Yahoo 종가 정산 여유 반영"
+  holiday_policy: "휴장일(새 거래일 없음)에는 기존 최신 종가일을 유지하고 불필요한 변경 커밋을 만들지 않음"
+# base_date는 현재 스냅샷 기준(참고용). run.py는 실제 최신 봉 거래일에서 기준일을 다시 계산한다.
+base_date: "2026-12-25"
+base_label: "2026-12-25 정규장 종가 기준 (JST)"
+base_label_en: "As of 2026-12-25 regular session close (JST)"
+base_label_ja: "2026-12-25 大引け（JST）基準"
+base_label_zh: "截至 2026-12-25 收盘（JST）"
+timezone: Asia/Tokyo
+indices:
+  - code: "^N225"
+    key: N225
+    name: Nikkei 225
+    name_ko: 닛케이 225
+    name_en: Nikkei 225
+    name_ja: 日経平均株価
+    name_zh: 日经225
+benchmarks:
+  "^N225": { name: "Nikkei 225", name_ko: "닛케이 225", name_ja: "日経平均株価", name_zh: "日经225" }
+groups:
+  - key: tech
+    name: 반도체·전자·IT·통신
+    name_en: Semiconductors · Electronics · IT · Telecom
+    name_ja: 半導体・電子・IT・通信
+    name_zh: 半导体·电子·IT·通信
+    expect: 20
+    rule: "반도체 장비·전자부품·IT 서비스·통신 대표주 20종목 — 5축 100점, 거래대금·자금유입 25점"
+  - key: auto
+    name: 자동차·중공업·소재·에너지
+    name_en: Autos · Heavy Industry · Materials · Energy
+    name_ja: 自動車・重工業・素材・エネルギー
+    name_zh: 汽车·重工业·材料·能源
+    expect: 8
+    rule: "자동차·중공업·철강·석유 대표주 8종목 — 5축 100점, 거래대금·자금유입 25점"
+  - key: finance
+    name: 금융·상사·부동산
+    name_en: Finance · Trading Houses · Real Estate
+    name_ja: 金融・商社・不動産
+    name_zh: 金融·商社·房地产
+    expect: 10
+    rule: "은행·보험·증권·종합상사·부동산 대표주 10종목 — 5축 100점, 거래대금·자금유입 25점"
+  - key: consumer
+    name: 소비재·헬스케어·엔터
+    name_en: Consumer · Healthcare · Entertainment
+    name_ja: 消費財・ヘルスケア・エンタメ
+    name_zh: 消费·医疗健康·娱乐
+    expect: 12
+    rule: "소비재·제약·의료기기·게임·엔터 대표주 12종목 — 5축 100점, 거래대금·자금유입 25점"
+universe:
+  - market: JP
+    file: config/universe/jp.csv
+    expect: 50
+    rule: "일본 개인투자자 관심도 높은 도쿄증권거래소 대표 대형주 50종목 — Yahoo Finance 1년 일봉(최신 거래일이 닛케이 225 최신 거래일과 일치·거래정지 없음) + 펀더멘털 조회 안정 종목만 편입"
+outputs:
+  processed: data/processed/jp_scored.json
+  site_json: site/data/jp_latest.json
+  mini_app_json: ../mini-apps/stocktier/jp_latest.json
