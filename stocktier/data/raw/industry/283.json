@@ -1,0 +1,162 @@
+{
+ "code": "283",
+ "name": "전기제품",
+ "total_members": 65,
+ "top_n": 15,
+ "members": [
+  {
+   "ticker": "373220",
+   "name": "LG에너지솔루션",
+   "market": "KOSPI",
+   "market_cap_eok": 790920.0,
+   "per": null,
+   "pbr": 4.2,
+   "eps": -10307.0,
+   "bps": 80543.0
+  },
+  {
+   "ticker": "006400",
+   "name": "삼성SDI",
+   "market": "KOSPI",
+   "market_cap_eok": 329875.0,
+   "per": 59.47,
+   "pbr": 1.47,
+   "eps": 7180.0,
+   "bps": 291198.0
+  },
+  {
+   "ticker": "247540",
+   "name": "에코프로비엠",
+   "market": "KOSDAQ",
+   "market_cap_eok": 101591.0,
+   "per": 849.55,
+   "pbr": 5.78,
+   "eps": 111.0,
+   "bps": 16325.0
+  },
+  {
+   "ticker": "066970",
+   "name": "엘앤에프",
+   "market": "KOSPI",
+   "market_cap_eok": 27261.0,
+   "per": null,
+   "pbr": 3.56,
+   "eps": -5932.0,
+   "bps": 18834.0
+  },
+  {
+   "ticker": "058610",
+   "name": "에스피지",
+   "market": "KOSDAQ",
+   "market_cap_eok": 23220.0,
+   "per": 415.48,
+   "pbr": 9.09,
+   "eps": 252.0,
+   "bps": 11521.0
+  },
+  {
+   "ticker": "450080",
+   "name": "에코프로머티",
+   "market": "KOSPI",
+   "market_cap_eok": 20890.0,
+   "per": 173.53,
+   "pbr": 2.08,
+   "eps": 170.0,
+   "bps": 14208.0
+  },
+  {
+   "ticker": "082920",
+   "name": "비츠로셀",
+   "market": "KOSDAQ",
+   "market_cap_eok": 10540.0,
+   "per": 17.31,
+   "pbr": 2.91,
+   "eps": 1349.0,
+   "bps": 8020.0
+  },
+  {
+   "ticker": "001820",
+   "name": "삼화콘덴서",
+   "market": "KOSPI",
+   "market_cap_eok": 9615.0,
+   "per": 65.05,
+   "pbr": 3.46,
+   "eps": 1422.0,
+   "bps": 26746.0
+  },
+  {
+   "ticker": "361610",
+   "name": "SK아이이테크놀로지",
+   "market": "KOSPI",
+   "market_cap_eok": 8800.0,
+   "per": null,
+   "pbr": 1.05,
+   "eps": -20172.0,
+   "bps": 10258.0
+  },
+  {
+   "ticker": "036830",
+   "name": "솔브레인홀딩스",
+   "market": "KOSDAQ",
+   "market_cap_eok": 8058.0,
+   "per": 1.86,
+   "pbr": 0.45,
+   "eps": 21142.0,
+   "bps": 86432.0
+  },
+  {
+   "ticker": "417200",
+   "name": "LS머트리얼즈",
+   "market": "KOSDAQ",
+   "market_cap_eok": 7076.0,
+   "per": 550.53,
+   "pbr": 3.85,
+   "eps": 19.0,
+   "bps": 2714.0
+  },
+  {
+   "ticker": "004490",
+   "name": "세방전지",
+   "market": "KOSPI",
+   "market_cap_eok": 6715.0,
+   "per": 7.65,
+   "pbr": 0.39,
+   "eps": 6335.0,
+   "bps": 123229.0
+  },
+  {
+   "ticker": "137400",
+   "name": "피엔티",
+   "market": "KOSDAQ",
+   "market_cap_eok": 6171.0,
+   "per": 17.03,
+   "pbr": 0.96,
+   "eps": 1530.0,
+   "bps": 27067.0
+  },
+  {
+   "ticker": "033790",
+   "name": "피노",
+   "market": "KOSDAQ",
+   "market_cap_eok": 5883.0,
+   "per": null,
+   "pbr": 3.17,
+   "eps": -10.0,
+   "bps": 2160.0
+  },
+  {
+   "ticker": "222080",
+   "name": "SFA넥셀",
+   "market": "KOSDAQ",
+   "market_cap_eok": 5398.0,
+   "per": 18.61,
+   "pbr": 1.01,
+   "eps": 373.0,
+   "bps": 6849.0
+  }
+ ],
+ "per_avg": 42.42,
+ "pbr_avg": 2.64,
+ "per_n": 11,
+ "pbr_n": 15
+}

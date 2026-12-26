@@ -1,0 +1,162 @@
+{
+ "code": "276",
+ "name": "복합기업",
+ "total_members": 25,
+ "top_n": 15,
+ "members": [
+  {
+   "ticker": "028260",
+   "name": "삼성물산",
+   "market": "KOSPI",
+   "market_cap_eok": 520558.0,
+   "per": 19.26,
+   "pbr": 0.6,
+   "eps": 16664.0,
+   "bps": 538678.0
+  },
+  {
+   "ticker": "003550",
+   "name": "LG",
+   "market": "KOSPI",
+   "market_cap_eok": 163439.0,
+   "per": 26.0,
+   "pbr": 0.57,
+   "eps": 4158.0,
+   "bps": 189396.0
+  },
+  {
+   "ticker": "000150",
+   "name": "두산",
+   "market": "KOSPI",
+   "market_cap_eok": 95391.0,
+   "per": 43.53,
+   "pbr": 4.86,
+   "eps": 15390.0,
+   "bps": 137889.0
+  },
+  {
+   "ticker": "000880",
+   "name": "한화",
+   "market": "KOSPI",
+   "market_cap_eok": 51942.0,
+   "per": 17.52,
+   "pbr": 0.57,
+   "eps": 5560.0,
+   "bps": 170599.0
+  },
+  {
+   "ticker": "001040",
+   "name": "CJ",
+   "market": "KOSPI",
+   "market_cap_eok": 36442.0,
+   "per": 491.73,
+   "pbr": 0.82,
+   "eps": 254.0,
+   "bps": 152776.0
+  },
+  {
+   "ticker": "004990",
+   "name": "롯데지주",
+   "market": "KOSPI",
+   "market_cap_eok": 27009.0,
+   "per": null,
+   "pbr": 0.35,
+   "eps": -3528.0,
+   "bps": 77857.0
+  },
+  {
+   "ticker": "004800",
+   "name": "효성",
+   "market": "KOSPI",
+   "market_cap_eok": 26333.0,
+   "per": 5.26,
+   "pbr": 0.98,
+   "eps": 29924.0,
+   "bps": 160099.0
+  },
+  {
+   "ticker": "005440",
+   "name": "현대지에프홀딩스",
+   "market": "KOSPI",
+   "market_cap_eok": 22914.0,
+   "per": 7.9,
+   "pbr": 0.45,
+   "eps": 1648.0,
+   "bps": 28916.0
+  },
+  {
+   "ticker": "001740",
+   "name": "SK네트웍스",
+   "market": "KOSPI",
+   "market_cap_eok": 12016.0,
+   "per": 13.11,
+   "pbr": 0.57,
+   "eps": 457.0,
+   "bps": 10540.0
+  },
+  {
+   "ticker": "000155",
+   "name": "두산우",
+   "market": "KOSPI",
+   "market_cap_eok": 8254.0,
+   "per": 15.63,
+   "pbr": 1.74,
+   "eps": 15390.0,
+   "bps": 137889.0
+  },
+  {
+   "ticker": "0220W0",
+   "name": "한화머시너리앤서비스홀딩스",
+   "market": "KOSPI",
+   "market_cap_eok": 5517.0,
+   "per": null,
+   "pbr": null,
+   "eps": null,
+   "bps": null
+  },
+  {
+   "ticker": "00104K",
+   "name": "CJ4우(전환)",
+   "market": "KOSPI",
+   "market_cap_eok": 5232.0,
+   "per": 487.4,
+   "pbr": 0.81,
+   "eps": 254.0,
+   "bps": 152776.0
+  },
+  {
+   "ticker": "00088K",
+   "name": "한화3우B",
+   "market": "KOSPI",
+   "market_cap_eok": 4239.0,
+   "per": 5.2,
+   "pbr": 0.17,
+   "eps": 5560.0,
+   "bps": 170599.0
+  },
+  {
+   "ticker": "002020",
+   "name": "코오롱",
+   "market": "KOSPI",
+   "market_cap_eok": 3130.0,
+   "per": 157.47,
+   "pbr": 0.18,
+   "eps": 154.0,
+   "bps": 133975.0
+  },
+  {
+   "ticker": "02826K",
+   "name": "삼성물산우B",
+   "market": "KOSPI",
+   "market_cap_eok": 2994.0,
+   "per": 12.24,
+   "pbr": 0.38,
+   "eps": 16664.0,
+   "bps": 538678.0
+  }
+ ],
+ "per_avg": 19.45,
+ "pbr_avg": 0.63,
+ "per_n": 13,
+ "pbr_n": 14
+}

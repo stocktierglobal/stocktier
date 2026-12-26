@@ -1,0 +1,224 @@
+{
+ "SPY": {
+  "date": "20261224",
+  "session_hours": 3.5,
+  "standard_hours": 6.5,
+  "early_close": true
+ },
+ "VOO": {
+  "date": "20261224",
+  "session_hours": 3.5,
+  "standard_hours": 6.5,
+  "early_close": true
+ },
+ "QQQ": {
+  "date": "20261224",
+  "session_hours": 3.5,
+  "standard_hours": 6.5,
+  "early_close": true
+ },
+ "SCHD": {
+  "date": "20261224",
+  "session_hours": 3.5,
+  "standard_hours": 6.5,
+  "early_close": true
+ },
+ "SMH": {
+  "date": "20261224",
+  "session_hours": 3.5,
+  "standard_hours": 6.5,
+  "early_close": true
+ },
+ "SOXX": {
+  "date": "20261224",
+  "session_hours": 3.5,
+  "standard_hours": 6.5,
+  "early_close": true
+ },
+ "XLF": {
+  "date": "20261224",
+  "session_hours": 3.5,
+  "standard_hours": 6.5,
+  "early_close": true
+ },
+ "XLV": {
+  "date": "20261224",
+  "session_hours": 3.5,
+  "standard_hours": 6.5,
+  "early_close": true
+ },
+ "TQQQ": {
+  "date": "20261224",
+  "session_hours": 3.5,
+  "standard_hours": 6.5,
+  "early_close": true
+ },
+ "SQQQ": {
+  "date": "20261224",
+  "session_hours": 3.5,
+  "standard_hours": 6.5,
+  "early_close": true
+ },
+ "SOXL": {
+  "date": "20261224",
+  "session_hours": 3.5,
+  "standard_hours": 6.5,
+  "early_close": true
+ },
+ "SOXS": {
+  "date": "20261224",
+  "session_hours": 3.5,
+  "standard_hours": 6.5,
+  "early_close": true
+ },
+ "NVDA": {
+  "date": "20261224",
+  "session_hours": 3.5,
+  "standard_hours": 6.5,
+  "early_close": true
+ },
+ "AVGO": {
+  "date": "20261224",
+  "session_hours": 3.5,
+  "standard_hours": 6.5,
+  "early_close": true
+ },
+ "AMD": {
+  "date": "20261224",
+  "session_hours": 3.5,
+  "standard_hours": 6.5,
+  "early_close": true
+ },
+ "TSM": {
+  "date": "20261224",
+  "session_hours": 3.5,
+  "standard_hours": 6.5,
+  "early_close": true
+ },
+ "ASML": {
+  "date": "20261224",
+  "session_hours": 3.5,
+  "standard_hours": 6.5,
+  "early_close": true
+ },
+ "MU": {
+  "date": "20261224",
+  "session_hours": 3.5,
+  "standard_hours": 6.5,
+  "early_close": true
+ },
+ "ANT": {
+  "date": "20261224",
+  "session_hours": 3.5,
+  "standard_hours": 6.5,
+  "early_close": true
+ },
+ "SKHY": {
+  "date": "20261224",
+  "session_hours": 3.5,
+  "standard_hours": 6.5,
+  "early_close": true
+ },
+ "SNDK": {
+  "date": "20261224",
+  "session_hours": 3.5,
+  "standard_hours": 6.5,
+  "early_close": true
+ },
+ "INTC": {
+  "date": "20261224",
+  "session_hours": 3.5,
+  "standard_hours": 6.5,
+  "early_close": true
+ },
+ "AAPL": {
+  "date": "20261224",
+  "session_hours": 3.5,
+  "standard_hours": 6.5,
+  "early_close": true
+ },
+ "MSFT": {
+  "date": "20261224",
+  "session_hours": 3.5,
+  "standard_hours": 6.5,
+  "early_close": true
+ },
+ "GOOGL": {
+  "date": "20261224",
+  "session_hours": 3.5,
+  "standard_hours": 6.5,
+  "early_close": true
+ },
+ "AMZN": {
+  "date": "20261224",
+  "session_hours": 3.5,
+  "standard_hours": 6.5,
+  "early_close": true
+ },
+ "META": {
+  "date": "20261224",
+  "session_hours": 3.5,
+  "standard_hours": 6.5,
+  "early_close": true
+ },
+ "NFLX": {
+  "date": "20261224",
+  "session_hours": 3.5,
+  "standard_hours": 6.5,
+  "early_close": true
+ },
+ "TSLA": {
+  "date": "20261224",
+  "session_hours": 3.5,
+  "standard_hours": 6.5,
+  "early_close": true
+ },
+ "PLTR": {
+  "date": "20261224",
+  "session_hours": 3.5,
+  "standard_hours": 6.5,
+  "early_close": true
+ },
+ "COIN": {
+  "date": "20261224",
+  "session_hours": 3.5,
+  "standard_hours": 6.5,
+  "early_close": true
+ },
+ "MSTR": {
+  "date": "20261224",
+  "session_hours": 3.5,
+  "standard_hours": 6.5,
+  "early_close": true
+ },
+ "IONQ": {
+  "date": "20261224",
+  "session_hours": 3.5,
+  "standard_hours": 6.5,
+  "early_close": true
+ },
+ "SPCX": {
+  "date": "20261224",
+  "session_hours": 3.5,
+  "standard_hours": 6.5,
+  "early_close": true
+ },
+ "JPM": {
+  "date": "20261224",
+  "session_hours": 3.5,
+  "standard_hours": 6.5,
+  "early_close": true
+ },
+ "COST": {
+  "date": "20261224",
+  "session_hours": 3.5,
+  "standard_hours": 6.5,
+  "early_close": true
+ },
+ "GE": {
+  "date": "20261224",
+  "session_hours": 3.5,
+  "standard_hours": 6.5,
+  "early_close": true
+ }
+}

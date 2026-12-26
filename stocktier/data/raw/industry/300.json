@@ -1,0 +1,152 @@
+{
+ "code": "300",
+ "name": "양방향미디어와서비스",
+ "total_members": 14,
+ "top_n": 15,
+ "members": [
+  {
+   "ticker": "035420",
+   "name": "NAVER",
+   "market": "KOSPI",
+   "market_cap_eok": 251996.0,
+   "per": 14.61,
+   "pbr": 0.86,
+   "eps": 10869.0,
+   "bps": 183891.0
+  },
+  {
+   "ticker": "035720",
+   "name": "카카오",
+   "market": "KOSPI",
+   "market_cap_eok": 136666.0,
+   "per": 35.87,
+   "pbr": 1.15,
+   "eps": 860.0,
+   "bps": 26712.0
+  },
+  {
+   "ticker": "376300",
+   "name": "디어유",
+   "market": "KOSDAQ",
+   "market_cap_eok": 4807.0,
+   "per": 25.09,
+   "pbr": 2.3,
+   "eps": 807.0,
+   "bps": 8797.0
+  },
+  {
+   "ticker": "067160",
+   "name": "SOOP",
+   "market": "KOSDAQ",
+   "market_cap_eok": 4017.0,
+   "per": 5.97,
+   "pbr": 0.81,
+   "eps": 6013.0,
+   "bps": 44425.0
+  },
+  {
+   "ticker": "020120",
+   "name": "키다리스튜디오",
+   "market": "KOSPI",
+   "market_cap_eok": 1557.0,
+   "per": 21.54,
+   "pbr": 0.73,
+   "eps": 195.0,
+   "bps": 5737.0
+  },
+  {
+   "ticker": "134580",
+   "name": "엔키AX",
+   "market": "KOSDAQ",
+   "market_cap_eok": 1294.0,
+   "per": 64.02,
+   "pbr": 3.38,
+   "eps": 41.0,
+   "bps": 776.0
+  },
+  {
+   "ticker": "408920",
+   "name": "메쎄이상",
+   "market": "KOSDAQ",
+   "market_cap_eok": 1194.0,
+   "per": 7.36,
+   "pbr": 1.33,
+   "eps": 377.0,
+   "bps": 2082.0
+  },
+  {
+   "ticker": "089230",
+   "name": "THE E&M",
+   "market": "KOSDAQ",
+   "market_cap_eok": 900.0,
+   "per": null,
+   "pbr": 3.24,
+   "eps": -757.0,
+   "bps": 695.0
+  },
+  {
+   "ticker": "317530",
+   "name": "에피소드컴퍼니",
+   "market": "KOSDAQ",
+   "market_cap_eok": 687.0,
+   "per": null,
+   "pbr": 1.43,
+   "eps": -123.0,
+   "bps": 2067.0
+  },
+  {
+   "ticker": "443250",
+   "name": "레뷰코퍼레이션",
+   "market": "KOSDAQ",
+   "market_cap_eok": 657.0,
+   "per": 14.72,
+   "pbr": 1.31,
+   "eps": 413.0,
+   "bps": 4658.0
+  },
+  {
+   "ticker": "214270",
+   "name": "FSN",
+   "market": "KOSDAQ",
+   "market_cap_eok": 519.0,
+   "per": null,
+   "pbr": 0.91,
+   "eps": -606.0,
+   "bps": 1263.0
+  },
+  {
+   "ticker": "289220",
+   "name": "자이언트스텝",
+   "market": "KOSDAQ",
+   "market_cap_eok": 361.0,
+   "per": null,
+   "pbr": 0.82,
+   "eps": -429.0,
+   "bps": 1977.0
+  },
+  {
+   "ticker": "207760",
+   "name": "미스터블루",
+   "market": "KOSDAQ",
+   "market_cap_eok": 280.0,
+   "per": null,
+   "pbr": 0.66,
+   "eps": -886.0,
+   "bps": 2567.0
+  },
+  {
+   "ticker": "417180",
+   "name": "핑거스토리",
+   "market": "KOSDAQ",
+   "market_cap_eok": 243.0,
+   "per": 79.63,
+   "pbr": 0.6,
+   "eps": 41.0,
+   "bps": 5436.0
+  }
+ ],
+ "per_avg": 18.11,
+ "pbr_avg": 0.95,
+ "per_n": 9,
+ "pbr_n": 14
+}

@@ -1,0 +1,177 @@
+# 스톡티어 글로벌(Stocktier Global) — 정량 스코어링 설정 (v6 기획서 기준)
+version: "v6-global-1.0"
+
+# 일반 주식 5축 배점
+weights:
+  trend: 25        # 추세·위치
+  rs: 25           # 지수 대비 상대강도
+  flow: 25         # 수급·거래량 (KR) / 거래대금 25 (US는 flow_volume 사용)
+  momentum: 15     # 모멘텀
+  value: 10        # 가치
+
+trend:
+  structure:
+    aligned_ma60_up: 12       # 정배열(현재가>20일>60일>120일) + 60일선 우상향
+    mid_up_ma20_support: 7    # 중기 우상향(60일선 또는 20일선 우상향) + 20일선 지지
+    reverse: 0                # 역배열·비정렬
+  bollinger:
+    above_mid_expanding: 13   # 중심선 위 + 상단 확장
+    lower_bounce_vol: 8       # 하단 지지 후 양봉 + 거래량
+    above_mid_plain: 8        # 중심선 위(확장 없음)
+    below_mid_neutral: 3      # 중심선 아래·하단 위
+    below_lower_bearish: 0    # 하단 이탈 후 음봉 지속
+
+rs:
+  index_down_stock_up: 25     # 지수 하락 중 종목 상승
+  outperform_3pp: 19          # +3%p 이상 아웃퍼폼
+  inline_2pp: 10              # ±2%p 동조
+  underperform: 0             # 지수보다 더 하락
+  outperform_threshold_pp: 3.0
+  underperform_threshold_pp: -2.0
+  surge_pct: 7.0              # 당일 급등 기준(하루 급등은 2거래일 이상 유지 시만 인정)
+  surge_cap: 10
+
+flow:                         # 한국 주식: 외인·기관 순매수 15 + 거래량 10
+  both_buy_days: 3
+  both_buy_score: 15          # 최근 5거래일 외인·기관 동반 순매수 3일+
+  single_buy_score: 9         # 동반은 아니지만 순매수 3일+
+  net_sell_score: 0           # 순매도 우위
+  volume_surge_ratio: 1.4
+  volume_surge_bull_score: 10 # 20일 평균 대비 140%+ 양봉
+  volume_surge_bear_score: 0  # 140%+ 음봉(투매)
+  volume_mid_ratio: 0.8
+  volume_mid_score: 5         # 80~139%
+  volume_dry_score: 0         # 80% 미만(투매·극감)
+
+flow_volume:                  # 미국 주식(수급 데이터 제한 → 거래대금·자금유입 대체) 25 = 거래대금 15 + 5일 자금유입 10
+  volume_surge_ratio: 1.4
+  volume_surge_bull_score: 15 # 20일 평균 거래대금 140%+ 양봉 → 자금 유입
+  volume_surge_bear_score: 0  # 140%+ 음봉(매물 출회)
+  volume_high_ratio: 1.1
+  volume_high_score: 9        # 110~139%
+  volume_mid_ratio: 0.8
+  volume_mid_score: 5         # 80~109%
+  volume_dry_score: 0         # 80% 미만(관심 감소)
+  tv_strong_ratio: 1.25
+  tv_strong_score: 10         # 5일 거래대금 평균 ÷ 직전 20일 평균 ≥ 125%
+  tv_mid_ratio: 1.05
+  tv_mid_score: 6
+  tv_weak_ratio: 0.85
+  tv_weak_score: 3
+
+momentum:
+  rsi_period: 14
+  good_low: 50
+  good_high: 68
+  mild_low: 35
+  mild_high: 49.999
+  mild_high_low: 68.0001
+  mild_high_high: 74.999
+  overheat: 75
+  oversold: 30
+  good_score: 15              # 50~68 또는 30 이하 탈출 반등
+  mild_score: 8               # 35~49 또는 69~74
+  caution_score: 3            # 75+ 과열(및 30 이하 반등 미확인·30~35 약세)
+  surge_pct: 7.0
+  surge_cap: 11               # 당일 +7% 이상 급등 시 모멘텀 상한
+
+value:
+  undervalued: 10
+  fair: 6
+  overvalued: 2
+  neutral: 5                  # 적자·데이터 없음
+  rel_undervalued: 0.8        # (PER/업종PER + PBR/업종PBR)/2 <= 0.8 → 저평가
+  rel_overvalued: 1.25        # >= 1.25 → 고평가
+
+# ETF 4축 배점 (v6 4장): 추세 30 + 상대강도 30 + 거래대금·자금유입 25 + RSI/변동성 모멘텀 15
+etf:
+  weights:
+    trend: 30
+    rs: 30
+    flow: 25
+    momentum: 15
+  trend:
+    structure:                 # 이평선 구조 18
+      aligned_ma60_up: 18
+      aligned: 13
+      mid_up_ma20_support: 10
+      above_ma20: 6
+      reverse: 0
+    bollinger:                 # 볼린저 12
+      above_mid_expanding: 12
+      lower_bounce_vol: 6
+      above_mid_plain: 8
+      below_mid_neutral: 3
+      below_lower_bearish: 0
+  rs:
+    index_down_match: 30
+    outperform_3pp: 24
+    inline_2pp: 12
+    underperform: 0
+    outperform_threshold_pp: 3.0
+    underperform_threshold_pp: -2.0
+    surge_pct: 7.0
+    surge_cap: 12
+  flow:                        # 거래대금·자금유입 25 (미국 주식과 동일 배점 구조)
+    volume_surge_ratio: 1.4
+    volume_surge_bull_score: 15
+    volume_surge_bear_score: 0
+    volume_high_ratio: 1.1
+    volume_high_score: 9
+    volume_mid_ratio: 0.8
+    volume_mid_score: 5
+    volume_dry_score: 0
+    tv_strong_ratio: 1.25
+    tv_strong_score: 10
+    tv_mid_ratio: 1.05
+    tv_mid_score: 6
+    tv_weak_ratio: 0.85
+    tv_weak_score: 3
+  momentum:                    # RSI/변동성 모멘텀 15
+    high_vol_atr_pct: 6.0      # ATR(14) ≥ 6% 고변동성 → 모멘텀 상한 8
+    high_vol_cap: 8
+  gates:
+    s_min_total: 88
+    s_min_rs: 24
+    s_min_trend: 24
+    s_require_bullish_align: true
+    rs_cap_a_at_or_below: 12   # 상대강도 12점 이하(4축 30점 만점 기준) → 최대 A
+
+grades:                       # 등급 하한 점수
+  S: 88
+  A: 72
+  B: 55
+  C: 0
+
+grade_theme:
+  S: "지표 최상위 구간"
+  A: "지표 양호 구간"
+  B: "지표 중립 구간"
+  C: "지표 약세 구간"
+
+grade_theme_en:
+  S: "Top-tier quantitative setup"
+  A: "Favorable quantitative setup"
+  B: "Neutral quantitative setup"
+  C: "Weak quantitative setup"
+
+gates:
+  s_min_total: 88
+  s_min_rs: 20
+  s_min_trend: 20
+  s_require_bullish_align: true
+  rs_cap_a_at_or_below: 10
+  rs_cap_b_at: 0
+  bear_align_cap: A           # 60·120일선 하락 역배열 최대 A
+  lower_touch_no_bull_cap: B  # 볼린저 하단 터치 후 양봉 전환 없음 → 양호 미부여
+  min_rr: 1.5                 # 손익비 < 1.5 → 1단계 강등
+  surge_pct: 7.0              # 당일 +7% 이상 급등 시 지지 상단 5일선 고정
+
+levels:
+  support_pullback_atr: 0.8   # Supmin = max(BBmid, 현재가 - 0.8×ATR14)
+  exit_atr_mult: 1.0          # 이탈 = min(Supmin, BBlower) - 1.0×ATR14
+  exit_clamp_min: -0.08       # 지지 평균 대비 -8%
+  exit_clamp_max: -0.04       # 지지 평균 대비 -4%
+  lev_exit_clamp_min: -0.08   # 레버리지·인버스 ETF 이탈폭 상한(지지 평균 대비 -8% 이탈 금지)
+  resistance_sa_r: 2.0        # S·A: min(2R, max(BBupper, 60일 전고점))
+  resistance_bc_r: 1.5        # B·C: min(1.5R, BBmid 또는 60일선)

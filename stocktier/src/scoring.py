@@ -1,0 +1,804 @@
+#!/usr/bin/env python3
+"""스톡티어 글로벌(Stocktier Global) 정량 스코어링 엔진 — v6 기준.
+
+지원 모델
+  1) five  : 일반 주식 5축 100점 (추세 25 · 상대강도 25 · 수급/거래대금 25 · 모멘텀 15 · 가치 10)
+  2) etf4  : 일반 ETF·레버리지/인버스 ETF 4축 100점
+             (추세 30 · 기대지수 대비 상대강도 30 · 거래대금·자금유입 25 · RSI/변동성 모멘텀 15)
+
+특수 규칙
+  - 레버리지·인버스 ETF: 최대 B등급 상한, 이탈폭 상한(지지 평균 대비 -8%), 일간 수익률 감쇠 경고 문구
+  - 신규 상장(120거래일 미만): 산출 불가한 장기 지표(60·120일선 등)는 오류 없이 누락 처리,
+    가용 단기 지표로 환산하거나 중립(50% 수준) 처리, 안내 문구 표기
+  - 모든 판정 문구는 한국어(state) + 영어(state_en) 쌍으로 제공
+"""
+from __future__ import annotations
+
+GRADE_RANK = {"S": 3, "A": 2, "B": 1, "C": 0}
+RANK_GRADE = {3: "S", 2: "A", 1: "B", 0: "C"}
+
+GB_LABEL = {
+    "Technology": ("기술", "Technology"),
+    "Communication Services": ("커뮤니케이션 서비스", "Communication Services"),
+    "Consumer Cyclical": ("경기소비재", "Consumer Cyclical"),
+    "Consumer Defensive": ("필수소비재", "Consumer Defensive"),
+    "Financial Services": ("금융", "Financial Services"),
+    "Healthcare": ("헬스케어", "Healthcare"),
+    "Industrials": ("산업재", "Industrials"),
+    "Energy": ("에너지", "Energy"),
+    "Basic Materials": ("소재", "Basic Materials"),
+    "Real Estate": ("부동산", "Real Estate"),
+    "Utilities": ("유틸리티", "Utilities"),
+}
+
+
+def parse_num(v):
+    """'5.78배', '3.27%', '31,809원' 같은 문자열에서 숫자 추출. 결측은 None."""
+    if v is None:
+        return None
+    if isinstance(v, (int, float)):
+        return float(v)
+    s = str(v).replace(",", "").replace("배", "").replace("%", "").replace("원", "").strip()
+    if s in ("", "-", "N/A", "N", "n/a"):
+        return None
+    try:
+        return float(s)
+    except Exception:
+        return None
+
+
+def cap_grade(grade, cap):
+    return RANK_GRADE[min(GRADE_RANK[grade], GRADE_RANK[cap])]
+
+
+def downgrade_grade(grade):
+    return RANK_GRADE[max(GRADE_RANK[grade] - 1, 0)]
+
+
+def _mean(xs):
+    xs = [x for x in xs if x is not None]
+    return sum(xs) / len(xs) if xs else None
+
+
+# --------------------------------------------------------------------------
+# 1) 추세·위치
+# --------------------------------------------------------------------------
+def _bollinger_state(ind):
+    """(점수키, 판정, 판정_en) — 볼린저밴드(20,2)·거래량."""
+    close, open_, bb_mid, bb_lower = ind["close"], ind["open"], ind["bb_mid"], ind["bb_lower"]
+    if bb_mid is None or bb_lower is None:
+        return "na", "밴드 미산출(데이터 부족) → 중립", "Not available (insufficient data) → neutral"
+    above_mid = close > bb_mid
+    touched_lower = bool(ind["low"] <= bb_lower or
+                         (ind["n"] >= 2 and ind["lows"][-2] <= ind["bb_lower_series"][-2]))
+    bull = close > open_
+    vol_ratio = ind["vol_ratio"] or 0.0
+    if above_mid and ind["bb_upper_expanding"]:
+        return "above_mid_expanding", "중심선 위 + 상단 확장", "Above midline, upper band expanding"
+    if touched_lower and bull and vol_ratio >= 1.0:
+        return "lower_bounce_vol", "하단 지지 후 양봉+거래량", "Lower-band bounce with bullish candle and volume"
+    if above_mid:
+        return "above_mid_plain", "중심선 위(확장 없음)", "Above midline (no expansion)"
+    if close < bb_lower and not bull:
+        return "below_lower_bearish", "하단 이탈 후 음봉 지속", "Below lower band, bearish candle continues"
+    return "below_mid_neutral", "중심선 아래·하단 위", "Below midline, above lower band"
+
+
+def score_trend(ind, cfg):
+    """일반 주식 추세·위치 (25 = 이평선 구조 12 + 볼린저 13)."""
+    c = cfg["trend"]
+    close, ma20, ma60, ma120 = ind["close"], ind["ma20"], ind["ma60"], ind["ma120"]
+    has60 = ma60 is not None
+    has120 = ma120 is not None
+    bullish_align = bool(has120 and close > ma20 > ma60 > ma120)
+
+    if not has60:
+        # 신규 상장: 60·120일선 미산출 → 가용 단기 지표(20일선) 기준 환산
+        if close >= ma20 and ind["ma20_up5"]:
+            structure, sstate, sstate_en = c["structure"]["mid_up_ma20_support"], \
+                "상장 초기 — 60·120일선 미산출, 20일선 우상향·지지로 환산", \
+                "New listing — no 60/120-day MA; converted from rising 20-day MA support"
+        elif close >= ma20:
+            structure, sstate, sstate_en = 4, \
+                "상장 초기 — 60·120일선 미산출, 20일선 위 기준 환산", \
+                "New listing — no 60/120-day MA; converted from price above 20-day MA"
+        else:
+            structure, sstate, sstate_en = 0, \
+                "상장 초기 — 60·120일선 미산출, 20일선 아래", \
+                "New listing — no 60/120-day MA; below 20-day MA"
+    elif bullish_align and ind["ma60_up5"]:
+        structure, sstate, sstate_en = c["structure"]["aligned_ma60_up"], \
+            "20·60·120일선 정배열 + 60일선 우상향", "Aligned 20>60>120-day MAs with 60-day MA rising"
+    elif (ind["ma60_up5"] or ind["ma20_up5"]) and close >= ma20:
+        structure, sstate, sstate_en = c["structure"]["mid_up_ma20_support"], \
+            "중기 우상향 + 20일선 지지", "Mid-term uptrend with 20-day MA support"
+    elif bullish_align:
+        structure, sstate, sstate_en = c["structure"]["reverse"], \
+            "정배열이지만 60일선 우상향 아님", "Aligned MAs but 60-day MA not rising"
+    elif has60 and close < ma20 < ma60 and (not has120 or ma60 < ma120):
+        structure, sstate, sstate_en = c["structure"]["reverse"], \
+            "역배열(현재가<20일<60일" + ("<120일" if has120 else "") + ")", \
+            "Bearish alignment (price<20-day<60-day" + ("<120-day" if has120 else "") + ")"
+    else:
+        structure, sstate, sstate_en = c["structure"]["reverse"], "이평선 혼조", "Mixed moving-average structure"
+
+    bkey, bstate, bstate_en = _bollinger_state(ind)
+    if bkey == "na":
+        boll = round(c["bollinger"]["above_mid_expanding"] * 0.5)
+    else:
+        boll = c["bollinger"][bkey]
+
+    detail = {
+        "structure": structure, "structure_state": sstate, "structure_state_en": sstate_en,
+        "bollinger": boll, "bollinger_state": bstate, "bollinger_state_en": bstate_en,
+        "bullish_align": bullish_align,
+    }
+    return structure + boll, detail
+
+
+def score_trend_etf(ind, cfg):
+    """일반 ETF 추세 30 = 이평선 구조 18 + 볼린저 12."""
+    c = cfg["etf"]["trend"]
+    close, ma20, ma60, ma120 = ind["close"], ind["ma20"], ind["ma60"], ind["ma120"]
+    has60 = ma60 is not None
+    has120 = ma120 is not None
+    bullish_align = bool(has120 and close > ma20 > ma60 > ma120)
+
+    if bullish_align and ind["ma60_up5"]:
+        structure, sstate, sstate_en = c["structure"]["aligned_ma60_up"], \
+            "20·60·120일선 정배열 + 60일선 우상향", "Aligned 20>60>120-day MAs with 60-day MA rising"
+    elif bullish_align:
+        structure, sstate, sstate_en = c["structure"]["aligned"], \
+            "20·60·120일선 정배열(60일선 기울기 평탄)", "Aligned 20>60>120-day MAs (60-day MA flat)"
+    elif (ind["ma60_up5"] or ind["ma20_up5"]) and close >= ma20:
+        structure, sstate, sstate_en = c["structure"]["mid_up_ma20_support"], \
+            "중기 우상향 + 20일선 지지", "Mid-term uptrend with 20-day MA support"
+    elif close >= ma20:
+        structure, sstate, sstate_en = c["structure"]["above_ma20"], \
+            "20일선 위(기울기 혼조)", "Above 20-day MA (mixed slope)"
+    elif has60 and close < ma20 < ma60 and (not has120 or ma60 < ma120):
+        structure, sstate, sstate_en = c["structure"]["reverse"], \
+            "역배열(현재가<20일<60일" + ("<120일" if has120 else "") + ")", \
+            "Bearish alignment (price<20-day<60-day" + ("<120-day" if has120 else "") + ")"
+    else:
+        structure, sstate, sstate_en = c["structure"]["reverse"], "이평선 혼조/역배열", "Mixed / bearish MA structure"
+
+    bkey, bstate, bstate_en = _bollinger_state(ind)
+    if bkey == "na":
+        boll = round(c["bollinger"]["above_mid_expanding"] * 0.5)
+    else:
+        boll = c["bollinger"][bkey]
+
+    return structure + boll, {
+        "structure": structure, "structure_state": sstate, "structure_state_en": sstate_en,
+        "bollinger": boll, "bollinger_state": bstate, "bollinger_state_en": bstate_en,
+        "bullish_align": bullish_align,
+    }
+
+
+# --------------------------------------------------------------------------
+# 2) 지수 대비 상대강도
+# --------------------------------------------------------------------------
+def _index_ret_on(index_by_date, stock_bars, offset_from_end, days):
+    """stock_bars 의 (끝에서 offset_from_end 번째) 날짜 기준 days 거래일 지수 수익률."""
+    i = len(stock_bars) - 1 - offset_from_end
+    j = i - days
+    if j < 0:
+        return None
+    d_now = stock_bars[i]["localDate"]
+    d_prev = stock_bars[j]["localDate"]
+    if d_now not in index_by_date or d_prev not in index_by_date:
+        return None
+    return index_by_date[d_now] / index_by_date[d_prev] - 1.0
+
+
+def rs_max_score(cfg, model):
+    return cfg["etf"]["rs"]["index_down_match"] if model == "etf4" else cfg["rs"]["index_down_stock_up"]
+
+
+def score_rs(ind, stock_bars, index_by_date, cfg, model="five", invert=False, bench_label=("지수", "benchmark")):
+    r = cfg["etf"]["rs"] if model == "etf4" else cfg["rs"]
+    max_score = r["index_down_match"] if model == "etf4" else r["index_down_stock_up"]
+    closes = ind["closes"]
+    if len(closes) < 21:
+        half = max_score * 0.5
+        return half, {
+            "ret10_pct": None, "ret20_pct": None, "idx10_pct": None, "idx20_pct": None,
+            "excess10_pp": None, "excess20_pp": None, "excess_avg_pp": None,
+            "state": "상장 초기로 10·20일 상대수익률 미산출 → 중립(50%)",
+            "state_en": "Insufficient history for 10/20-day excess return → neutral (50%)",
+            "note": "", "note_en": "", "invert": invert,
+            "benchmark_label": bench_label[0], "benchmark_label_en": bench_label[1],
+        }
+    ret10 = closes[-1] / closes[-11] - 1.0
+    ret20 = closes[-1] / closes[-21] - 1.0
+    idx10 = _index_ret_on(index_by_date, stock_bars, 0, 10)
+    idx20 = _index_ret_on(index_by_date, stock_bars, 0, 20)
+    if idx10 is None or idx20 is None:
+        half = max_score * 0.5
+        return half, {
+            "ret10_pct": round(ret10 * 100, 2), "ret20_pct": round(ret20 * 100, 2),
+            "idx10_pct": None, "idx20_pct": None, "excess10_pp": None, "excess20_pp": None,
+            "excess_avg_pp": None,
+            "state": "벤치마크 지수 일봉 결측 → 상대강도 중립(50%)",
+            "state_en": "Benchmark index data missing → RS neutral (50%)",
+            "note": "", "note_en": "", "invert": invert,
+            "benchmark_label": bench_label[0], "benchmark_label_en": bench_label[1],
+        }
+    # 인버스 ETF: 기초지수의 역방향을 기준으로 초과수익 계산
+    eff_idx10 = -idx10 if invert else idx10
+    eff_idx20 = -idx20 if invert else idx20
+    ex10 = (ret10 - eff_idx10) * 100.0
+    ex20 = (ret20 - eff_idx20) * 100.0
+    ex = (ex10 + ex20) / 2.0
+
+    if invert:
+        if (idx20 < 0 and ret20 > 0) or (idx10 < 0 and ret10 > 0):
+            score, state, state_en = max_score, "기초지수 하락 중 인버스 상승(방향 일치)", "Underlying index falling, inverse product rising (direction match)"
+        elif ex >= r["outperform_threshold_pp"]:
+            score, state, state_en = r["outperform_3pp"], "기초지수 역방향 대비 +3%p 이상 아웃퍼폼", "Outperforming the inverted benchmark by +3%p or more"
+        elif ex <= r["underperform_threshold_pp"]:
+            score, state, state_en = r["underperform"], "기초지수 역방향 대비 부진", "Underperforming the inverted benchmark"
+        else:
+            score, state, state_en = r["inline_2pp"], "기초지수 역방향과 ±2%p 동조", "In line with the inverted benchmark (±2%p)"
+    else:
+        if (idx20 < 0 and ret20 > 0) or (idx10 < 0 and ret10 > 0):
+            score, state, state_en = max_score, "지수 하락 중 종목 상승", "Rising while the index falls"
+        elif ex >= r["outperform_threshold_pp"]:
+            score, state, state_en = r["outperform_3pp"], "+3%p 이상 아웃퍼폼", "Outperforming the index by +3%p or more"
+        elif ex <= r["underperform_threshold_pp"]:
+            score, state, state_en = r["underperform"], "지수보다 더 하락", "Falling more than the index"
+        else:
+            score, state, state_en = r["inline_2pp"], "±2%p 동조", "In line with the index (±2%p)"
+    note, note_en = "", ""
+
+    # 하루 급등은 2거래일 이상 유지 시에만 인정
+    if ind["change_pct"] is not None and ind["change_pct"] >= r["surge_pct"] and score > r["surge_cap"]:
+        ret10p = closes[-2] / closes[-12] - 1.0 if len(closes) >= 13 else None
+        ret20p = closes[-2] / closes[-22] - 1.0 if len(closes) >= 23 else None
+        idx10p = _index_ret_on(index_by_date, stock_bars, 1, 10)
+        idx20p = _index_ret_on(index_by_date, stock_bars, 1, 20)
+        confirmed = False
+        if None not in (ret10p, ret20p, idx10p, idx20p):
+            e10 = -idx10p if invert else idx10p
+            e20 = -idx20p if invert else idx20p
+            ex_p = ((ret10p - e10) * 100.0 + (ret20p - e20) * 100.0) / 2.0
+            cond_top = (idx20p < 0 and ret20p > 0) or (idx10p < 0 and ret10p > 0)
+            confirmed = (ex_p >= r["outperform_threshold_pp"]) or cond_top
+        if not confirmed:
+            note = f"당일 +{ind['change_pct']:.1f}% 급등(전일 기준 아웃퍼폼 미확인) → 상대강도 {r['surge_cap']}점 상한"
+            note_en = f"Surged +{ind['change_pct']:.1f}% today without prior-day confirmation → RS capped at {r['surge_cap']}"
+            score = r["surge_cap"]
+            state += " (급등 1일차 — 2거래일 유지 확인 필요)"
+            state_en += " (first-day surge — needs 2-day confirmation)"
+
+    detail = {
+        "ret10_pct": round(ret10 * 100, 2), "ret20_pct": round(ret20 * 100, 2),
+        "idx10_pct": round(idx10 * 100, 2), "idx20_pct": round(idx20 * 100, 2),
+        "excess10_pp": round(ex10, 2), "excess20_pp": round(ex20, 2),
+        "excess_avg_pp": round(ex, 2), "state": state, "state_en": state_en,
+        "note": note, "note_en": note_en, "invert": invert,
+        "benchmark_label": bench_label[0], "benchmark_label_en": bench_label[1],
+    }
+    return score, detail
+
+
+# --------------------------------------------------------------------------
+# 3) 수급·거래량 (KR) / 거래대금·자금유입 (US·ETF)
+# --------------------------------------------------------------------------
+def score_flow_kr(ind, integration, cfg):
+    """한국 주식 수급·거래량 25 = 외인·기관 순매수 15 + 거래량 10."""
+    f = cfg["flow"]
+    deal = integration.get("dealTrendInfos") or []
+    days = deal[:5]
+    both = solo = f_consec = 0
+    f_sum = o_sum = i_sum = 0.0
+    for d in days:
+        fq = parse_num(d.get("foreignerPureBuyQuant")) or 0.0
+        oq = parse_num(d.get("organPureBuyQuant")) or 0.0
+        iq = parse_num(d.get("individualPureBuyQuant")) or 0.0
+        f_sum += fq
+        o_sum += oq
+        i_sum += iq
+        if fq > 0 and oq > 0:
+            both += 1
+        if (fq > 0) != (oq > 0):
+            solo += 1
+    for d in days:
+        fq = parse_num(d.get("foreignerPureBuyQuant")) or 0.0
+        if fq > 0:
+            f_consec += 1
+        else:
+            break
+
+    if both >= f["both_buy_days"]:
+        supply, sstate, sstate_en = f["both_buy_score"], f"외인·기관 동반 순매수 {both}일", f"Foreign & institutional net buying on {both} of 5 days"
+    elif both + solo >= f["both_buy_days"]:
+        supply, sstate, sstate_en = f["single_buy_score"], f"순매수 {both + solo}일(동반 {both}일)", f"Net buying on {both + solo} of 5 days (both {both})"
+    else:
+        supply, sstate, sstate_en = f["net_sell_score"], "순매도 우위", "Net selling dominates"
+
+    ratio = ind["vol_ratio"] or 0.0
+    bull = ind["close"] > ind["open"]
+    if ratio >= f["volume_surge_ratio"]:
+        vol_score = f["volume_surge_bull_score"] if bull else f["volume_surge_bear_score"]
+        vstate, vstate_en = ("급증 양봉", "Volume surge, bullish candle") if bull else ("급증 음봉(투매)", "Volume surge, bearish candle (selling)")
+    elif ratio >= f["volume_mid_ratio"]:
+        vol_score, vstate, vstate_en = f["volume_mid_score"], "보통 거래량", "Normal volume"
+    else:
+        vol_score, vstate, vstate_en = f["volume_dry_score"], "거래량 급감", "Volume drying up"
+
+    detail = {
+        "model": "kr_supply",
+        "both_buy_days": both, "single_buy_days": solo, "foreign_consec_buy": f_consec,
+        "foreign_net_sum": f_sum, "organ_net_sum": o_sum, "individual_net_sum": i_sum,
+        "supply_state": sstate, "supply_state_en": sstate_en, "supply_score": supply,
+        "volume_state": vstate, "volume_state_en": vstate_en, "volume_score": vol_score,
+        "volume_ratio_pct": round(ratio * 100, 1), "n_days": len(days),
+        "tv_trend_ratio_pct": None, "tv_state": "", "tv_state_en": "", "tv_score": 0,
+    }
+    return supply + vol_score, detail
+
+
+def trading_value_trend(ind):
+    """최근 5거래일 거래대금 평균 ÷ 직전 20거래일 평균 (n<25면 None)."""
+    closes, vols = ind["closes"], ind["vols"]
+    n = len(closes)
+    if n < 25:
+        return None
+    tv = [closes[i] * vols[i] for i in range(n)]
+    recent = sum(tv[-5:]) / 5.0
+    base = sum(tv[-25:-5]) / 20.0
+    if base <= 0:
+        return None
+    return recent / base
+
+
+def score_flow_volume(ind, cfg, model="five"):
+    """미국 주식·ETF 거래대금·자금유입 25 = 거래대금 급증도 15 + 5일 자금유입 추세 10."""
+    f = (cfg["etf"]["flow"] if model == "etf4" else cfg["flow_volume"])
+    ratio = ind["vol_ratio"] or 0.0
+    bull = ind["close"] > ind["open"]
+    if ratio >= f["volume_surge_ratio"]:
+        if bull:
+            vol_score, vstate, vstate_en = f["volume_surge_bull_score"], "거래대금 급증 양봉", "Trading value surge, bullish candle"
+        else:
+            vol_score, vstate, vstate_en = f["volume_surge_bear_score"], "거래대금 급증 음봉(매물 출회)", "Trading value surge, bearish candle (distribution)"
+    elif ratio >= f["volume_high_ratio"]:
+        vol_score, vstate, vstate_en = f["volume_high_score"], "거래대금 증가", "Trading value above average"
+    elif ratio >= f["volume_mid_ratio"]:
+        vol_score, vstate, vstate_en = f["volume_mid_score"], "보통 거래대금", "Normal trading value"
+    else:
+        vol_score, vstate, vstate_en = f["volume_dry_score"], "거래대금 급감(관심 감소)", "Trading value drying up (low interest)"
+
+    tvt = trading_value_trend(ind)
+    if tvt is None:
+        tv_score = round(f["tv_strong_score"] * 0.5)
+        tvs, tvs_en = "거래대금 추세 미산출(상장 초기) → 중립", "Trading-value trend unavailable (new listing) → neutral"
+    elif tvt >= f["tv_strong_ratio"]:
+        tv_score, tvs, tvs_en = f["tv_strong_score"], f"5일 거래대금 20일 평균 대비 {tvt * 100:.0f}% — 자금 유입", f"5-day trading value {tvt * 100:.0f}% of 20-day average — inflow"
+    elif tvt >= f["tv_mid_ratio"]:
+        tv_score, tvs, tvs_en = f["tv_mid_score"], f"5일 거래대금 20일 평균 대비 {tvt * 100:.0f}% — 완만한 유입", f"5-day trading value {tvt * 100:.0f}% of 20-day average — mild inflow"
+    elif tvt >= f["tv_weak_ratio"]:
+        tv_score, tvs, tvs_en = f["tv_weak_score"], f"5일 거래대금 20일 평균 대비 {tvt * 100:.0f}% — 중립", f"5-day trading value {tvt * 100:.0f}% of 20-day average — neutral"
+    else:
+        tv_score, tvs, tvs_en = 0, f"5일 거래대금 20일 평균 대비 {tvt * 100:.0f}% — 자금 이탈", f"5-day trading value {tvt * 100:.0f}% of 20-day average — outflow"
+
+    detail = {
+        "model": "volume",
+        "both_buy_days": None, "single_buy_days": None, "foreign_consec_buy": None,
+        "foreign_net_sum": None, "organ_net_sum": None, "individual_net_sum": None,
+        "supply_state": None, "supply_state_en": None, "supply_score": 0,
+        "volume_state": vstate, "volume_state_en": vstate_en, "volume_score": vol_score,
+        "volume_ratio_pct": round(ratio * 100, 1), "n_days": 0,
+        "tv_trend_ratio_pct": round(tvt * 100, 1) if tvt is not None else None,
+        "tv_state": tvs, "tv_state_en": tvs_en, "tv_score": tv_score,
+    }
+    return vol_score + tv_score, detail
+
+
+# --------------------------------------------------------------------------
+# 4) 모멘텀
+# --------------------------------------------------------------------------
+def score_momentum(ind, cfg, model="five"):
+    m = cfg["momentum"]
+    rsi = ind["rsi"]
+    if rsi is None:
+        half = round(m["good_score"] * 0.5)
+        return half, {"rsi": None, "rebound": False, "state": "RSI 미산출(데이터 부족) → 중립",
+                      "state_en": "RSI unavailable (insufficient data) → neutral", "note": "", "note_en": "", "vol_cap_applied": False}
+    rs = ind["rsi_series"]
+    prev_rsi = rs[-2] if len(rs) >= 2 else None
+    close, prev_close = ind["close"], ind["prev_close"]
+
+    rebound = False
+    if prev_rsi is not None:
+        if prev_rsi <= m["oversold"] < rsi:
+            rebound = True
+        recent = [x for x in rs[-6:-1] if x is not None]
+        touched_os = (rsi <= m["oversold"]) or (recent and min(recent) <= m["oversold"])
+        if touched_os and rsi > prev_rsi and prev_close is not None and close > prev_close:
+            rebound = True
+
+    if m["good_low"] <= rsi <= m["good_high"]:
+        score, state, state_en = m["good_score"], "RSI 50~68 건전 구간", "RSI 50–68 healthy zone"
+    elif rsi >= m["overheat"]:
+        score, state, state_en = m["caution_score"], "RSI 75+ 과열", "RSI 75+ overheated"
+    elif m["mild_high_low"] <= rsi <= m["mild_high_high"]:
+        score, state, state_en = m["mild_score"], "RSI 69~74", "RSI 69–74"
+    elif m["mild_low"] <= rsi <= m["mild_high"]:
+        score, state, state_en = m["mild_score"], "RSI 35~49", "RSI 35–49"
+    elif m["oversold"] < rsi < m["mild_low"]:
+        score, state, state_en = (m["good_score"], "RSI 30 이하 탈출 반등", "Rebound off RSI ≤30") if rebound \
+            else (m["caution_score"], "RSI 30~35 약세", "RSI 30–35 weak")
+    else:
+        score, state, state_en = (m["good_score"], "RSI 30 이하 탈출 반등", "Rebound off RSI ≤30") if rebound \
+            else (m["caution_score"], "RSI 30 이하 과매도 지속", "RSI ≤30 oversold persists")
+
+    note, note_en = "", ""
+    if ind["change_pct"] is not None and ind["change_pct"] >= m["surge_pct"] and score > m["surge_cap"]:
+        score = m["surge_cap"]
+        note = f"당일 +{ind['change_pct']:.1f}% 급등 → 모멘텀 상한 {m['surge_cap']}"
+        note_en = f"Surged +{ind['change_pct']:.1f}% today → momentum capped at {m['surge_cap']}"
+
+    vol_cap = False
+    if model == "etf4":
+        em = cfg["etf"]["momentum"]
+        if ind["atr_pct"] is not None and ind["atr_pct"] >= em["high_vol_atr_pct"] and score > em["high_vol_cap"]:
+            score = em["high_vol_cap"]
+            vol_cap = True
+            note = (note + " · " if note else "") + f"ATR(14) {ind['atr_pct']:.1f}% 고변동성 → 모멘텀 상한 {em['high_vol_cap']}"
+            note_en = (note_en + " · " if note_en else "") + f"ATR(14) {ind['atr_pct']:.1f}% high volatility → momentum capped at {em['high_vol_cap']}"
+
+    detail = {"rsi": round(rsi, 1), "rebound": rebound, "state": state, "state_en": state_en,
+              "note": note, "note_en": note_en, "vol_cap_applied": vol_cap}
+    return score, detail
+
+
+# --------------------------------------------------------------------------
+# 5) 가치
+# --------------------------------------------------------------------------
+def score_value(per, pbr, eps, divy, cns_per, ind_per, ind_pbr, cfg, peer_label, peer_label_en, basis):
+    v = cfg["value"]
+    rel_per = (per / ind_per) if (per and per > 0 and ind_per) else None
+    rel_pbr = (pbr / ind_pbr) if (pbr and pbr > 0 and ind_pbr) else None
+
+    if per is None or per <= 0 or pbr is None or pbr <= 0 or (eps is not None and eps <= 0):
+        score, state, state_en = v["neutral"], "적자·미산출 중립", "Neutral (loss-making / not available)"
+        rel = None
+    else:
+        rels = [x for x in (rel_per, rel_pbr) if x is not None]
+        rel = sum(rels) / len(rels) if rels else None
+        if rel is None:
+            score, state, state_en = v["neutral"], "데이터 없음 중립", "Neutral (no comparison data)"
+        elif rel <= v["rel_undervalued"]:
+            score, state, state_en = v["undervalued"], "저평가", "Undervalued"
+        elif rel >= v["rel_overvalued"]:
+            score, state, state_en = v["overvalued"], "고평가", "Overvalued"
+        else:
+            score, state, state_en = v["fair"], "보통", "Fair"
+    if per is None or per <= 0:
+        state_en = "Neutral (loss-making / PER n/a)" if state.startswith("적자") else state_en
+
+    detail = {"per": per, "pbr": pbr, "eps": eps, "div_yield": divy, "cns_per": cns_per,
+              "industry_per": ind_per, "industry_pbr": ind_pbr,
+              "peer_label": peer_label, "peer_label_en": peer_label_en, "basis": basis,
+              "rel_per": round(rel_per, 3) if rel_per else None,
+              "rel_pbr": round(rel_pbr, 3) if rel_pbr else None,
+              "rel": round(rel, 3) if rel else None, "state": state, "state_en": state_en}
+    return score, detail
+
+
+def score_value_kr(integration, industry, cfg):
+    ti = {x["code"]: x["value"] for x in integration.get("totalInfos", [])}
+    per = parse_num(ti.get("per"))
+    pbr = parse_num(ti.get("pbr"))
+    eps = parse_num(ti.get("eps"))
+    divy = parse_num(ti.get("dividendYieldRatio"))
+    cns_per = parse_num(ti.get("cnsPer"))
+    ind_per = (industry or {}).get("per_avg")
+    ind_pbr = (industry or {}).get("pbr_avg")
+    label = ((industry or {}).get("name") or "업종") + " 업종 평균(시총 상위 15종목)"
+    return score_value(per, pbr, eps, divy, cns_per, ind_per, ind_pbr, cfg, label, label, "kr_industry")
+
+
+def score_value_us(fund, peers, sector_en, cfg):
+    per = fund.get("trailingPE")
+    pbr = fund.get("priceToBook")
+    eps = fund.get("trailingEps")
+    divy = fund.get("dividendYield")
+    divy_pct = round(divy * 100, 2) if isinstance(divy, (int, float)) else None
+    sec = peers.get("sectors", {}).get(sector_en) if sector_en else None
+    if sec:
+        ind_per, ind_pbr = sec.get("per_avg"), sec.get("pbr_avg")
+        n = len(sec.get("members") or [])
+        if n >= 2:
+            label = exploit = f"{GB_LABEL.get(sector_en, (sector_en, sector_en))[0]} 섹터({n}종목) 평균"
+            label_en = f"{sector_en} sector average ({n} stocks)"
+        else:
+            label, label_en = "미국 종목 전체 평균(섹터 구성 1종목)", "US universe average (single-stock sector)"
+            exploit = label
+    else:
+        ind_per, ind_pbr = peers.get("universe_per_avg"), peers.get("universe_pbr_avg")
+        label, label_en = "미국 종목 전체 평균", "US universe average"
+    return score_value(per, pbr, eps, divy_pct, fund.get("forwardPE"), ind_per, ind_pbr, cfg, label, label_en, "us_sector")
+
+
+# --------------------------------------------------------------------------
+# 참고 가격대 (v5 5장 / v6 4장)
+# --------------------------------------------------------------------------
+def compute_levels(ind, grade, cfg, surge=False, leveraged=False):
+    lv = cfg["levels"]
+    close = ind["close"]
+    atr = ind["atr"] or (close * 0.02)
+    ma5, ma20, ma60 = ind["ma5"], ind["ma20"], ind["ma60"]
+    bbm, bbu, bbl = ind["bb_mid"], ind["bb_upper"], ind["bb_lower"]
+    high60, low20 = ind["high60"], ind["low20"]
+    if ma20 is None:
+        ma20 = close
+    if bbm is None:
+        bbm = ma20
+    if bbu is None:
+        bbu = close
+    if bbl is None:
+        bbl = min(ind["low20"] or close, close)
+
+    if close >= ma20:
+        sup_max = min(close, ma5 if ma5 is not None else close)
+        if surge:
+            sup_max = min(ma5 if ma5 is not None else close, close)
+        sup_min = max(bbm, close - lv["support_pullback_atr"] * atr)
+        support_basis, support_basis_en = "20일선·볼린저 중심선 인근", "Near 20-day MA / Bollinger midline"
+    else:
+        sup_max = close
+        sup_min = max(bbl, low20 if low20 is not None else close)
+        support_basis, support_basis_en = "최근 20일 최저가·볼린저 하단 인근", "Near 20-day low / lower Bollinger band"
+    if sup_min > sup_max:
+        sup_min = sup_max
+    sup_avg = (sup_min + sup_max) / 2.0
+
+    raw_exit = min(sup_min, bbl) - lv["exit_atr_mult"] * atr
+    raw_pct = raw_exit / sup_avg - 1.0
+    clamp_min = lv["lev_exit_clamp_min"] if leveraged else lv["exit_clamp_min"]
+    pct = max(clamp_min, min(lv["exit_clamp_max"], raw_pct))
+    exit_capped = raw_pct < clamp_min
+    exit_price = sup_avg * (1.0 + pct)
+    R = sup_avg - exit_price
+
+    if grade in ("S", "A"):
+        cap_val = max(bbu, high60 if high60 is not None else bbu)
+        target_raw = sup_avg + lv["resistance_sa_r"] * R
+        if cap_val >= target_raw:
+            resistance, res_basis, res_basis_en = target_raw, f"{lv['resistance_sa_r']:.0f}R 목표", f"{lv['resistance_sa_r']:.0f}R target"
+        else:
+            resistance = cap_val
+            if high60 is not None and high60 >= bbu:
+                res_basis, res_basis_en = "60일 고점 기준", "60-day high"
+            else:
+                res_basis, res_basis_en = "볼린저 상단 기준", "Upper Bollinger band"
+    else:
+        cands = [x for x in (bbm, ma60) if x is not None and x > close]
+        target_raw = sup_avg + lv["resistance_bc_r"] * R
+        if cands:
+            cap_val = min(cands)
+            if cap_val < target_raw:
+                resistance = cap_val
+                res_basis, res_basis_en = ("볼린저 중심선 기준", "Bollinger midline") if cap_val == bbm else ("60일선 기준", "60-day MA")
+            else:
+                resistance, res_basis, res_basis_en = target_raw, f"{lv['resistance_bc_r']:.1f}R 목표", f"{lv['resistance_bc_r']:.1f}R target"
+        else:
+            resistance, res_basis, res_basis_en = target_raw, f"{lv['resistance_bc_r']:.1f}R 목표", f"{lv['resistance_bc_r']:.1f}R target"
+    if resistance <= close:
+        resistance = max(target_raw, close * 1.02)
+        res_basis, res_basis_en = f"{lv['resistance_bc_r']:.1f}R 목표", f"{lv['resistance_bc_r']:.1f}R target"
+
+    pct_to_res = (resistance / sup_avg - 1.0) * 100.0
+    pct_to_exit = (exit_price / sup_avg - 1.0) * 100.0
+    rr = (resistance - sup_avg) / (sup_avg - exit_price) if sup_avg > exit_price else -1.0
+    rr_from_close = (resistance - close) / (close - exit_price) if close > exit_price else -1.0
+    return {
+        "support_min": round(sup_min), "support_max": round(sup_max), "support_avg": round(sup_avg),
+        "support_basis": support_basis, "support_basis_en": support_basis_en,
+        "resistance": round(resistance), "resistance_basis": res_basis, "resistance_basis_en": res_basis_en,
+        "exit": round(exit_price), "exit_capped": bool(exit_capped),
+        "exit_cap_pct": round(clamp_min * 100, 1),
+        "pct_to_resistance_from_support": round(pct_to_res, 1),
+        "pct_to_exit_from_support": round(pct_to_exit, 1),
+        "pct_to_resistance_from_close": round((resistance / close - 1) * 100, 1),
+        "pct_to_exit_from_close": round((exit_price / close - 1) * 100, 1),
+        "risk_reward": round(rr, 2), "risk_reward_from_close": round(rr_from_close, 2),
+        "R": round(R, 1),
+    }
+
+
+# --------------------------------------------------------------------------
+# 종합 평가 (모델 공통)
+# --------------------------------------------------------------------------
+def score_market(kind, bars, index_by_date, cfg, kr=None, us=None):
+    """종합 평가.
+
+    kind: "stock" | "etf" | "lev" | "inv"
+    kr  : {"integration":..., "industry":..., "basic":...}  (KR 주식)
+    us  : {"fundamentals":..., "peers":..., "sector":..., "benchmark_name":(ko,en)}  (US)
+    """
+    from indicators import compute_indicators
+
+    model = "five" if kind == "stock" else "etf4"
+    invert = kind == "inv"
+    leveraged = kind in ("lev", "inv")
+    ind = compute_indicators(bars)
+    n = ind["n"]
+    new_listing = n < 120
+    notes, notes_en = [], []
+
+    # 결측 장기 지표 목록
+    missing = []
+    for key, need in (("ma5", 5), ("ma20", 20), ("ma60", 60), ("ma120", 120)):
+        if ind.get(key) is None:
+            missing.append(key)
+
+    # 1) 추세
+    if model == "five":
+        trend_score, trend_d = score_trend(ind, cfg)
+    else:
+        trend_score, trend_d = score_trend_etf(ind, cfg)
+
+    # 2) 상대강도
+    bench_label = ("지수", "benchmark")
+    if us and us.get("benchmark_name"):
+        bench_label = us["benchmark_name"]
+    rs_score, rs_d = score_rs(ind, bars, index_by_date, cfg, model=model, invert=invert, bench_label=bench_label)
+
+    # 3) 수급·거래대금
+    if kr is not None:
+        flow_score, flow_d = score_flow_kr(ind, kr["integration"], cfg)
+    else:
+        flow_score, flow_d = score_flow_volume(ind, cfg, model=model)
+
+    # 4) 모멘텀
+    mom_score, mom_d = score_momentum(ind, cfg, model=model)
+
+    # 5) 가치
+    if model == "etf4":
+        val_score, val_d = 0, {
+            "per": None, "pbr": None, "eps": None, "div_yield": None, "cns_per": None,
+            "industry_per": None, "industry_pbr": None,
+            "peer_label": "개별주 PER/PBR 미적용(ETF)", "peer_label_en": "PER/PBR not applied (ETF)",
+            "basis": "etf", "rel_per": None, "rel_pbr": None, "rel": None,
+            "state": "ETF — 개별 기업 실적이 아닌 지수·바스켓 지표 기준", "state_en": "ETF — index/basket indicators, not company earnings",
+        }
+    elif kr is not None:
+        val_score, val_d = score_value_kr(kr["integration"], kr.get("industry"), cfg)
+    else:
+        val_score, val_d = score_value_us(us.get("fundamentals") or {}, us.get("peers") or {}, us.get("sector"), cfg)
+
+    total = trend_score + rs_score + flow_score + mom_score + val_score
+    g = cfg["grades"]
+    grade = "S" if total >= g["S"] else "A" if total >= g["A"] else "B" if total >= g["B"] else "C"
+    gates = cfg["gates"]
+    eg = cfg["etf"]["gates"]
+    bullish_align = trend_d["bullish_align"]
+
+    # 1) S등급 게이트
+    if grade == "S":
+        if model == "five":
+            ok = (total >= gates["s_min_total"] and rs_score >= gates["s_min_rs"] and
+                  trend_score >= gates["s_min_trend"] and (bullish_align or not gates["s_require_bullish_align"]))
+            cap_msg = ("S 게이트 미충족(총점 88+·상대강도 20+·추세 20+·정배열) → 최대 A",
+                       "S gate not met (score 88+, RS 20+, trend 20+, bullish alignment) → capped at A")
+        else:
+            ok = (total >= eg["s_min_total"] and rs_score >= eg["s_min_rs"] and
+                  trend_score >= eg["s_min_trend"] and (bullish_align or not eg["s_require_bullish_align"]))
+            cap_msg = ("S 게이트 미충족(총점 88+·상대강도 24+·추세 24+·정배열) → 최대 A",
+                       "S gate not met (score 88+, RS 24+, trend 24+, bullish alignment) → capped at A")
+        if not ok:
+            grade = "A"
+            notes.append(cap_msg[0])
+            notes_en.append(cap_msg[1])
+
+    # 2) 상대강도 제한
+    rs_cap_b = gates["rs_cap_b_at"]
+    rs_cap_a = eg["rs_cap_a_at_or_below"] if model == "etf4" else gates["rs_cap_a_at_or_below"]
+    if rs_score <= rs_cap_b:
+        if GRADE_RANK[grade] > GRADE_RANK["B"]:
+            notes.append("상대강도 0점 → 최대 B")
+            notes_en.append("Relative strength 0 → capped at B")
+        grade = cap_grade(grade, "B")
+    elif rs_score <= rs_cap_a:
+        if GRADE_RANK[grade] > GRADE_RANK["A"]:
+            notes.append(f"상대강도 {rs_cap_a}점 이하 → 최대 A")
+            notes_en.append(f"Relative strength ≤{rs_cap_a} → capped at A")
+        grade = cap_grade(grade, "A")
+
+    # 3) 60·120일선 하락 역배열 제한
+    ma60, ma120 = ind["ma60"], ind["ma120"]
+    bear_align = bool(ma120 is not None and ind["close"] < ind["ma20"] < ma60 < ma120)
+    ma60_down = bool(ma60 is not None and not ind["ma60_up5"])
+    ma120_down = bool(ma120 is not None and not ind["ma120_up5"])
+    if bear_align and ma60_down and ma120_down:
+        if GRADE_RANK[grade] > GRADE_RANK[gates["bear_align_cap"]]:
+            notes.append("60·120일선 하락 역배열 → 최대 A")
+            notes_en.append("Bearish alignment with falling 60/120-day MAs → capped at A")
+        grade = cap_grade(grade, gates["bear_align_cap"])
+
+    # 4) 볼린저 하단 터치 후 양봉 전환 없음
+    touched_lower_recent = bool(
+        ind["bb_lower"] is not None and (
+            ind["low"] <= ind["bb_lower"] or
+            (ind["n"] >= 2 and ind["lows"][-2] <= ind["bb_lower_series"][-2]) or
+            (ind["n"] >= 3 and ind["lows"][-3] <= ind["bb_lower_series"][-3]))
+    )
+    bull_candle = ind["close"] > ind["open"]
+    if touched_lower_recent and not bull_candle:
+        if GRADE_RANK[grade] > GRADE_RANK[gates["lower_touch_no_bull_cap"]]:
+            notes.append("볼린저 하단 터치 후 양봉 전환 없음 → 양호 등급 미부여(최대 B)")
+            notes_en.append("Touched lower Bollinger band without bullish reversal → capped at B")
+        grade = cap_grade(grade, gates["lower_touch_no_bull_cap"])
+
+    # 5) 레버리지·인버스 ETF 최대 B등급 상한
+    if leveraged:
+        if GRADE_RANK[grade] > GRADE_RANK["B"]:
+            notes.append("레버리지·인버스 ETF → 최대 B등급 상한")
+            notes_en.append("Leveraged/inverse ETF → capped at grade B")
+        grade = cap_grade(grade, "B")
+
+    # 6) 참고 가격대 + 손익비 제한
+    surge = bool(ind["change_pct"] is not None and ind["change_pct"] >= gates["surge_pct"])
+    levels = compute_levels(ind, grade, cfg, surge=surge, leveraged=leveraged)
+    if levels["risk_reward"] < gates["min_rr"]:
+        new_grade = downgrade_grade(grade)
+        if new_grade != grade:
+            notes.append(f"1차 손익비 {levels['risk_reward']:.2f} < {gates['min_rr']} → 1단계 강등({grade}→{new_grade})")
+            notes_en.append(f"Initial risk/reward {levels['risk_reward']:.2f} < {gates['min_rr']} → downgraded one step ({grade}→{new_grade})")
+        grade = new_grade
+        levels = compute_levels(ind, grade, cfg, surge=surge, leveraged=leveraged)
+
+    # 안내 문구(고정 고지)
+    notices, notices_en = [], []
+    if leveraged:
+        notices.append("일간 수익률 추종 상품으로 변동성 감쇠(복리/일할) 위험이 있으며 장기 보유에 부적합할 수 있음")
+        notices_en.append("Daily-reset product: volatility decay (daily compounding) risk — may be unsuitable for long-term holding")
+        notices.append(f"이탈폭 상한 적용: 하방 이탈 참고선은 지지 평균 대비 {levels['exit_cap_pct']:.0f}%를 넘지 않도록 제한")
+        notices_en.append(f"Exit-distance cap applied: downside exit line limited to {levels['exit_cap_pct']:.0f}% below the support average")
+    if model == "etf4":
+        notices.append("개별 기업 실적이 아닌 지수·바스켓 지표 기준 참고선")
+        notices_en.append("Reference lines based on index/basket indicators, not individual company earnings")
+    if new_listing:
+        if n < 60:
+            notices.append(f"상장 초기 데이터로 일부 장기 지표 산출 제한 (상장 후 {n}거래일 — 60·120일선 미산출)")
+            notices_en.append(f"Limited history: {n} trading days since listing — 60/120-day MAs unavailable")
+        elif n < 120:
+            notices.append(f"상장 초기 데이터로 일부 장기 지표 산출 제한 (상장 후 {n}거래일 — 120일선 미산출)")
+            notices_en.append(f"Limited history: {n} trading days since listing — 120-day MA unavailable")
+        notes.append("신규 상장: 결측 장기 지표는 가용 단기 지표로 환산하거나 중립(50% 수준)으로 처리")
+        notes_en.append("New listing: missing long-term indicators converted from available short-term data or treated as neutral (50%)")
+
+    breakdown_max = {"trend": cfg["weights"]["trend"], "rs": cfg["weights"]["rs"], "flow": cfg["weights"]["flow"],
+                     "momentum": cfg["weights"]["momentum"], "value": cfg["weights"]["value"]} if model == "five" else \
+        {"trend": cfg["etf"]["weights"]["trend"], "rs": cfg["etf"]["weights"]["rs"], "flow": cfg["etf"]["weights"]["flow"],
+         "momentum": cfg["etf"]["weights"]["momentum"], "value": 0}
+
+    return {
+        "ind": ind, "model": model, "kind": kind,
+        "total": total, "grade": grade,
+        "theme": cfg["grade_theme"][grade], "theme_en": cfg["grade_theme_en"][grade],
+        "breakdown": {"trend": trend_score, "rs": rs_score, "flow": flow_score, "momentum": mom_score, "value": val_score},
+        "breakdown_max": breakdown_max,
+        "details": {"trend": trend_d, "rs": rs_d, "flow": flow_d, "momentum": mom_d, "value": val_d},
+        "levels": levels,
+        "notes": notes, "notes_en": notes_en,
+        "notices": notices, "notices_en": notices_en,
+        "missing": missing,
+        "history_days": n,
+        "flags": {
+            "surge": surge, "bullish_align": bullish_align, "bear_align": bear_align,
+            "leveraged": leveraged, "inverse": invert,
+            "new_listing": new_listing, "short_history": n < 120,
+            "exit_capped": levels.get("exit_capped", False),
+        },
+    }
+
+
+# 하위 호환 래퍼 (KR 파이프라인 기존 시그니처)
+def score_stock(entry, bars, index_by_date, integration, basic, industry, cfg):
+    return score_market("stock", bars, index_by_date, cfg, kr={"integration": integration, "industry": industry, "basic": basic})

@@ -1,0 +1,38 @@
+rank,ticker,name,name_ko,group,kind,exchange,benchmark,invert,note
+1,SPY,SPDR S&P 500 ETF Trust,SPY (S&P 500 ETF),etf,etf,NYSE Arca,^GSPC,0,지수 ETF · S&P 500 추종
+2,VOO,Vanguard S&P 500 ETF,VOO (S&P 500 ETF),etf,etf,NYSE Arca,^GSPC,0,지수 ETF · S&P 500 추종
+3,QQQ,Invesco QQQ Trust,QQQ (나스닥100 ETF),etf,etf,NASDAQ,^NDX,0,지수 ETF · NASDAQ-100 추종
+4,SCHD,Schwab US Dividend Equity ETF,SCHD (미국 배당 ETF),etf,etf,NYSE Arca,^GSPC,0,배당 ETF · 다우 배당 성장
+5,SMH,VanEck Semiconductor ETF,SMH (반도체 ETF),etf,etf,NASDAQ,^SOX,0,섹터 ETF · 반도체
+6,SOXX,iShares Semiconductor ETF,SOXX (반도체 ETF),etf,etf,NASDAQ,^SOX,0,섹터 ETF · 반도체
+7,XLF,Financial Select Sector SPDR,XLF (금융 섹터 ETF),etf,etf,NYSE Arca,^GSPC,0,섹터 ETF · 금융
+8,XLV,Health Care Select Sector SPDR,XLV (헬스케어 섹터 ETF),etf,etf,NYSE Arca,^GSPC,0,섹터 ETF · 헬스케어
+9,TQQQ,ProShares UltraPro QQQ 3X,TQQQ (나스닥100 3배 레버리지),lev,lev,NASDAQ,^NDX,0,레버리지 ETF · NASDAQ-100 일간 3배
+10,SQQQ,ProShares UltraPro Short QQQ 3X,SQQQ (나스닥100 3배 인버스),lev,inv,NASDAQ,^NDX,1,인버스 ETF · NASDAQ-100 일간 -3배
+11,SOXL,Direxion Daily Semiconductor Bull 3X,SOXL (반도체 3배 레버리지),lev,lev,NYSE Arca,^SOX,0,레버리지 ETF · 반도체 일간 3배
+12,SOXS,Direxion Daily Semiconductor Bear 3X,SOXS (반도체 3배 인버스),lev,inv,NYSE Arca,^SOX,1,인버스 ETF · 반도체 일간 -3배
+13,NVDA,NVIDIA,엔비디아,ai,stock,NASDAQ,^IXIC,0,AI 가속기
+14,AVGO,Broadcom,브로드컴,ai,stock,NASDAQ,^IXIC,0,AI ASIC·네트워킹
+15,AMD,AMD,AMD,ai,stock,NASDAQ,^IXIC,0,CPU·GPU
+16,TSM,TSMC (ADR),TSMC,ai,stock,NYSE,^GSPC,0,파운드리
+17,ASML,ASML Holding,ASML,ai,stock,NASDAQ,^IXIC,0,노광 장비
+18,MU,Micron Technology,마이크론,ai,stock,NASDAQ,^IXIC,0,메모리(HBM)
+19,ANT,Anthropic,앤스로픽,ai,stock,NASDAQ,^IXIC,0,AI 모델 · 신규 상장
+20,SKHY,SK hynix (ADR),SK하이닉스 ADR,ai,stock,NASDAQ,^IXIC,0,메모리(HBM) · ADR 상장 이력 120거래일 미만
+21,SNDK,Sandisk,샌디스크,ai,stock,NASDAQ,^IXIC,0,NAND 메모리 · 2025년 분사
+22,INTC,Intel,인텔,ai,stock,NASDAQ,^IXIC,0,CPU·파운드리
+23,AAPL,Apple,애플,big,stock,NASDAQ,^IXIC,0,빅테크
+24,MSFT,Microsoft,마이크로소프트,big,stock,NASDAQ,^IXIC,0,빅테크·클라우드
+25,GOOGL,Alphabet (Google),알파벳(구글),big,stock,NASDAQ,^IXIC,0,빅테크·검색·AI
+26,AMZN,Amazon,아마존,big,stock,NASDAQ,^IXIC,0,이커머스·AWS
+27,META,Meta Platforms,메타,big,stock,NASDAQ,^IXIC,0,빅테크·광고
+28,NFLX,Netflix,넷플릭스,big,stock,NASDAQ,^IXIC,0,스트리밍
+29,TSLA,Tesla,테슬라,big,stock,NASDAQ,^IXIC,0,전기차·자율주행
+30,PLTR,Palantir,팔란티어,big,stock,NASDAQ,^IXIC,0,AI 소프트웨어
+31,COIN,Coinbase,코인베이스,big,stock,NASDAQ,^IXIC,0,크립토 거래소
+32,MSTR,Strategy (MSTR),스트래티지(MSTR),big,stock,NASDAQ,^IXIC,0,비트코인 트레저리
+33,IONQ,IonQ,아이온큐,big,stock,NYSE,^GSPC,0,양자컴퓨팅
+34,SPCX,SpaceX,스페이스X,big,stock,NASDAQ,^IXIC,0,우주·위성 · 신규 상장
+35,JPM,JPMorgan Chase,JP모건,bal,stock,NYSE,^GSPC,0,은행
+36,COST,Costco,코스트코,bal,stock,NASDAQ,^IXIC,0,소비재 유통
+37,GE,GE Aerospace,GE 에어로스페이스,bal,stock,NYSE,^GSPC,0,항공 엔진

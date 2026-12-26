@@ -1,0 +1,162 @@
+{
+ "code": "321",
+ "name": "증권",
+ "total_members": 39,
+ "top_n": 15,
+ "members": [
+  {
+   "ticker": "138040",
+   "name": "메리츠금융지주",
+   "market": "KOSPI",
+   "market_cap_eok": 223409.0,
+   "per": 10.25,
+   "pbr": 1.9,
+   "eps": 13027.0,
+   "bps": 70329.0
+  },
+  {
+   "ticker": "006800",
+   "name": "미래에셋증권",
+   "market": "KOSPI",
+   "market_cap_eok": 143629.0,
+   "per": 6.14,
+   "pbr": 1.05,
+   "eps": 4309.0,
+   "bps": 25240.0
+  },
+  {
+   "ticker": "005940",
+   "name": "NH투자증권",
+   "market": "KOSPI",
+   "market_cap_eok": 94148.0,
+   "per": 5.91,
+   "pbr": 0.9,
+   "eps": 4312.0,
+   "bps": 28360.0
+  },
+  {
+   "ticker": "071050",
+   "name": "한국금융지주",
+   "market": "KOSPI",
+   "market_cap_eok": 83923.0,
+   "per": 3.65,
+   "pbr": 0.65,
+   "eps": 41279.0,
+   "bps": 232740.0
+  },
+  {
+   "ticker": "016360",
+   "name": "삼성증권",
+   "market": "KOSPI",
+   "market_cap_eok": 73047.0,
+   "per": 4.85,
+   "pbr": 0.81,
+   "eps": 16874.0,
+   "bps": 100388.0
+  },
+  {
+   "ticker": "039490",
+   "name": "키움증권",
+   "market": "KOSPI",
+   "market_cap_eok": 67276.0,
+   "per": 4.34,
+   "pbr": 0.81,
+   "eps": 59094.0,
+   "bps": 315471.0
+  },
+  {
+   "ticker": "001720",
+   "name": "신영증권",
+   "market": "KOSPI",
+   "market_cap_eok": 22506.0,
+   "per": 11.73,
+   "pbr": 0.52,
+   "eps": 11668.0,
+   "bps": 263761.0
+  },
+  {
+   "ticker": "023590",
+   "name": "다우기술",
+   "market": "KOSPI",
+   "market_cap_eok": 17683.0,
+   "per": 2.57,
+   "pbr": 0.44,
+   "eps": 15909.0,
+   "bps": 92907.0
+  },
+  {
+   "ticker": "00680K",
+   "name": "미래에셋증권2우B",
+   "market": "KOSPI",
+   "market_cap_eok": 11213.0,
+   "per": 2.04,
+   "pbr": 0.35,
+   "eps": 4309.0,
+   "bps": 25240.0
+  },
+  {
+   "ticker": "003540",
+   "name": "대신증권",
+   "market": "KOSPI",
+   "market_cap_eok": 10790.0,
+   "per": 8.07,
+   "pbr": 0.39,
+   "eps": 2899.0,
+   "bps": 60526.0
+  },
+  {
+   "ticker": "003530",
+   "name": "한화투자증권",
+   "market": "KOSPI",
+   "market_cap_eok": 10053.0,
+   "per": 11.62,
+   "pbr": 0.37,
+   "eps": 327.0,
+   "bps": 10212.0
+  },
+  {
+   "ticker": "030610",
+   "name": "교보증권",
+   "market": "KOSPI",
+   "market_cap_eok": 9151.0,
+   "per": 5.29,
+   "pbr": 0.4,
+   "eps": 1519.0,
+   "bps": 20178.0
+  },
+  {
+   "ticker": "032190",
+   "name": "다우데이타",
+   "market": "KOSDAQ",
+   "market_cap_eok": 8943.0,
+   "per": 2.89,
+   "pbr": 0.48,
+   "eps": 8070.0,
+   "bps": 49024.0
+  },
+  {
+   "ticker": "003470",
+   "name": "유안타증권",
+   "market": "KOSPI",
+   "market_cap_eok": 8314.0,
+   "per": 4.38,
+   "pbr": 0.44,
+   "eps": 985.0,
+   "bps": 9857.0
+  },
+  {
+   "ticker": "071055",
+   "name": "한국금융지주우",
+   "market": "KOSPI",
+   "market_cap_eok": 6948.0,
+   "per": 2.87,
+   "pbr": 0.51,
+   "eps": 41279.0,
+   "bps": 232740.0
+  }
+ ],
+ "per_avg": 5.64,
+ "pbr_avg": 0.87,
+ "per_n": 15,
+ "pbr_n": 15
+}

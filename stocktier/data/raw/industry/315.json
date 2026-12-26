@@ -1,0 +1,132 @@
+{
+ "code": "315",
+ "name": "손해보험",
+ "total_members": 12,
+ "top_n": 15,
+ "members": [
+  {
+   "ticker": "000810",
+   "name": "삼성화재",
+   "market": "KOSPI",
+   "market_cap_eok": 267438.0,
+   "per": 13.8,
+   "pbr": 0.8,
+   "eps": 43414.0,
+   "bps": 749811.0
+  },
+  {
+   "ticker": "005830",
+   "name": "DB손해보험",
+   "market": "KOSPI",
+   "market_cap_eok": 115084.0,
+   "per": 6.15,
+   "pbr": 0.8,
+   "eps": 28577.0,
+   "bps": 219069.0
+  },
+  {
+   "ticker": "001450",
+   "name": "현대해상",
+   "market": "KOSPI",
+   "market_cap_eok": 38745.0,
+   "per": 5.29,
+   "pbr": 0.57,
+   "eps": 8593.0,
+   "bps": 79736.0
+  },
+  {
+   "ticker": "031210",
+   "name": "서울보증보험",
+   "market": "KOSPI",
+   "market_cap_eok": 26393.0,
+   "per": 9.29,
+   "pbr": 0.53,
+   "eps": 4070.0,
+   "bps": 70683.0
+  },
+  {
+   "ticker": "003690",
+   "name": "코리안리",
+   "market": "KOSPI",
+   "market_cap_eok": 22002.0,
+   "per": 5.28,
+   "pbr": 0.58,
+   "eps": 2360.0,
+   "bps": 21558.0
+  },
+  {
+   "ticker": "000815",
+   "name": "삼성화재우",
+   "market": "KOSPI",
+   "market_cap_eok": 11727.0,
+   "per": 8.98,
+   "pbr": 0.52,
+   "eps": 43414.0,
+   "bps": 749811.0
+  },
+  {
+   "ticker": "000370",
+   "name": "한화손해보험",
+   "market": "KOSPI",
+   "market_cap_eok": 9012.0,
+   "per": 3.12,
+   "pbr": 0.39,
+   "eps": 2474.0,
+   "bps": 19845.0
+  },
+  {
+   "ticker": "000400",
+   "name": "롯데손해보험",
+   "market": "KOSPI",
+   "market_cap_eok": 8255.0,
+   "per": null,
+   "pbr": 1.03,
+   "eps": -515.0,
+   "bps": 2586.0
+  },
+  {
+   "ticker": "211050",
+   "name": "인카금융서비스",
+   "market": "KOSDAQ",
+   "market_cap_eok": 5258.0,
+   "per": 6.49,
+   "pbr": 2.02,
+   "eps": 1664.0,
+   "bps": 5338.0
+  },
+  {
+   "ticker": "244920",
+   "name": "에이플러스에셋",
+   "market": "KOSPI",
+   "market_cap_eok": 3335.0,
+   "per": 9.57,
+   "pbr": 1.73,
+   "eps": 1542.0,
+   "bps": 8509.0
+  },
+  {
+   "ticker": "000540",
+   "name": "흥국화재",
+   "market": "KOSPI",
+   "market_cap_eok": 2046.0,
+   "per": null,
+   "pbr": 0.24,
+   "eps": -767.0,
+   "bps": 13401.0
+  },
+  {
+   "ticker": "000545",
+   "name": "흥국화재우",
+   "market": "KOSPI",
+   "market_cap_eok": 44.0,
+   "per": null,
+   "pbr": 0.43,
+   "eps": -767.0,
+   "bps": 13401.0
+  }
+ ],
+ "per_avg": 8.64,
+ "pbr_avg": 0.73,
+ "per_n": 9,
+ "pbr_n": 12
+}

@@ -1,0 +1,69 @@
+market: US
+name: 미국 주식·ETF
+name_en: US Stocks & ETFs
+currency: USD
+currency_symbol: "$"
+# 자동 갱신 기준 시간 (2026-12-26 확정) — 서머타임(05:00 KST 마감)·동절기(06:00 KST 마감) 및 Yahoo 종가 정산 여유 반영
+update_schedule:
+  kst: "화~토 07:30 KST · 하루 1회"
+  cron_utc: "30 22 * * 1-5"
+  reason: "서머타임(05:00 KST 마감)과 동절기(06:00 KST 마감) 및 Yahoo 종가 정산 여유 반영"
+  holiday_policy: "휴장일(새 거래일 없음)에는 기존 최신 종가일을 유지하고 불필요한 변경 커밋을 만들지 않음"
+# base_date는 현재 스냅샷 기준(참고용). run.py는 실제 최신 봉 거래일에서 기준일을 다시 계산한다.
+base_date: "2026-12-24"
+base_label: "2026-12-24 정규장 종가 기준 (ET)"
+base_label_en: "As of 2026-12-24 regular session close (ET)"
+timezone: America/New_York
+indices:
+  - code: "^GSPC"
+    key: SPX
+    name: S&P 500
+    name_ko: S&P 500
+  - code: "^IXIC"
+    key: IXIC
+    name: NASDAQ
+    name_ko: 나스닥
+  - code: "^DJI"
+    key: DJI
+    name: DOW
+    name_ko: 다우존스
+benchmarks:
+  "^GSPC": { name: "S&P 500", name_ko: "S&P 500" }
+  "^IXIC": { name: "NASDAQ Composite", name_ko: "나스닥 종합" }
+  "^NDX": { name: "NASDAQ-100", name_ko: "나스닥 100" }
+  "^SOX": { name: "PHLX Semiconductor", name_ko: "필라델피아 반도체" }
+groups:
+  - key: etf
+    name: 지수·배당·섹터 ETF
+    name_en: Index · Dividend · Sector ETF
+    expect: 8
+    rule: "지수·배당·섹터 ETF 8종목 — 4축 배점(추세 30·상대강도 30·거래대금 25·모멘텀 15), 개별주 PER/PBR·수급 미적용"
+  - key: lev
+    name: 레버리지·인버스 ETF
+    name_en: Leveraged · Inverse ETF
+    expect: 4
+    rule: "레버리지·인버스 ETF 4종목 — 4축 배점, 최대 B등급 상한·이탈폭 상한·일간 수익률 감쇠 경고"
+  - key: ai
+    name: AI·반도체·메모리·파운드리
+    name_en: AI · Semiconductors · Memory · Foundry
+    expect: 10
+    rule: "AI·반도체·메모리·파운드리 10종목 — 5축 100점, 급등 과열 룰, 신규 상장(ANT) 결측 보정"
+  - key: big
+    name: 빅테크·플랫폼·고변동 성장주
+    name_en: Big Tech · Platforms · High-Vol Growth
+    expect: 12
+    rule: "빅테크·플랫폼·고변동 성장주 12종목 — 5축 100점, 고변동성·손익비 체크, 신규 상장(SPCX) 보정"
+  - key: bal
+    name: 균형형 섹터 주도주
+    name_en: Balanced Sector Leaders
+    expect: 3
+    rule: "균형형 섹터 주도주 3종목 — 5축 100점, 포트폴리오 균형·방어 지표 점검"
+universe:
+  - market: US
+    file: config/universe/us.csv
+    expect: 37
+    rule: "v6 5장 미국 37종목/ETF 라인업 (지수·배당·섹터 ETF 8 + 레버리지·인버스 4 + AI·반도체 10 + 빅테크·고변동 12 + 균형형 3)"
+outputs:
+  processed: data/processed/us_scored.json
+  site_json: site/data/us_latest.json
+  mini_app_json: ../mini-apps/stocktier/us_latest.json

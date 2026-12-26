@@ -1,0 +1,132 @@
+{
+ "code": "326",
+ "name": "항공화물운송과물류",
+ "total_members": 12,
+ "top_n": 15,
+ "members": [
+  {
+   "ticker": "086280",
+   "name": "현대글로비스",
+   "market": "KOSPI",
+   "market_cap_eok": 175875.0,
+   "per": 10.2,
+   "pbr": 1.6,
+   "eps": 22987.0,
+   "bps": 146935.0
+  },
+  {
+   "ticker": "000120",
+   "name": "CJ대한통운",
+   "market": "KOSPI",
+   "market_cap_eok": 16379.0,
+   "per": 7.96,
+   "pbr": 0.35,
+   "eps": 9015.0,
+   "bps": 205932.0
+  },
+  {
+   "ticker": "000700",
+   "name": "유수홀딩스",
+   "market": "KOSPI",
+   "market_cap_eok": 3346.0,
+   "per": 41.72,
+   "pbr": 1.0,
+   "eps": 308.0,
+   "bps": 12832.0
+  },
+  {
+   "ticker": "002320",
+   "name": "한진",
+   "market": "KOSPI",
+   "market_cap_eok": 3191.0,
+   "per": null,
+   "pbr": 0.22,
+   "eps": -967.0,
+   "bps": 92253.0
+  },
+  {
+   "ticker": "004360",
+   "name": "세방",
+   "market": "KOSPI",
+   "market_cap_eok": 2441.0,
+   "per": 7.0,
+   "pbr": 0.23,
+   "eps": 1825.0,
+   "bps": 56102.0
+  },
+  {
+   "ticker": "033290",
+   "name": "로젠",
+   "market": "KOSDAQ",
+   "market_cap_eok": 1966.0,
+   "per": 27.74,
+   "pbr": 0.2,
+   "eps": 54.0,
+   "bps": 7510.0
+  },
+  {
+   "ticker": "009070",
+   "name": "KCTC",
+   "market": "KOSPI",
+   "market_cap_eok": 1086.0,
+   "per": 5.21,
+   "pbr": 0.33,
+   "eps": 695.0,
+   "bps": 11084.0
+  },
+  {
+   "ticker": "009180",
+   "name": "한솔로지스틱스",
+   "market": "KOSPI",
+   "market_cap_eok": 811.0,
+   "per": 5.83,
+   "pbr": 0.55,
+   "eps": 494.0,
+   "bps": 5280.0
+  },
+  {
+   "ticker": "004140",
+   "name": "동방",
+   "market": "KOSPI",
+   "market_cap_eok": 710.0,
+   "per": 15.25,
+   "pbr": 0.4,
+   "eps": 97.0,
+   "bps": 3739.0
+  },
+  {
+   "ticker": "004365",
+   "name": "세방우",
+   "market": "KOSPI",
+   "market_cap_eok": 307.0,
+   "per": 4.56,
+   "pbr": 0.15,
+   "eps": 1825.0,
+   "bps": 56102.0
+  },
+  {
+   "ticker": "032280",
+   "name": "삼일",
+   "market": "KOSDAQ",
+   "market_cap_eok": 246.0,
+   "per": 22.29,
+   "pbr": 0.35,
+   "eps": 68.0,
+   "bps": 4327.0
+  },
+  {
+   "ticker": "014130",
+   "name": "한익스프레스",
+   "market": "KOSPI",
+   "market_cap_eok": 235.0,
+   "per": null,
+   "pbr": 0.31,
+   "eps": -699.0,
+   "bps": 6492.0
+  }
+ ],
+ "per_avg": 10.02,
+ "pbr_avg": 1.01,
+ "per_n": 10,
+ "pbr_n": 12
+}

@@ -1,0 +1,59 @@
+# Stocktier Global — Quantitative Stock Tier Board (KR & US)
+
+한국 80종목(KOSPI 50 + KOSDAQ 30)과 미국 37종목·ETF를 매일 같은 정량 규칙으로 평가해 **S · A · B · C** 티어와 근거 지표로 정리하는 무료 데일리 티어보드입니다.
+
+- **사이트**: https://stocktierglobal.com (정적 배포: Cloudflare Pages, 출력 폴더 `stocktier/site`)
+- **운영**: 희맨(Hee-Man) · Stocktier Global
+- **문의**: [stocktierglobal@gmail.com](mailto:stocktierglobal@gmail.com)
+
+> 본 서비스의 모든 점수·등급·참고선은 공개 시세 기반 정량 계산 참고치이며 매매 추천·투자 자문이 아닙니다.
+
+## 리포지토리 구조
+
+```
+.
+├── .github/workflows/update-stocktier.yml   # 매일 자동 데이터 갱신 + 스코어링 + SEO 빌드/커밋
+└── stocktier/                               # 파이프라인 + 사이트 전체
+    ├── run.py                               # python3 stocktier/run.py --market all --check
+    ├── config/                              # scoring.yaml, markets/, universe/
+    ├── src/                                 # fetch_data.py, fetch_us.py, scoring.py, build_site.py, build_seo.py ...
+    ├── data/                                # raw/ (KR), raw_us/ (US), processed/
+    ├── site/                                # ★ 배포되는 정적 사이트 (홈, 종목 117, 가이드·정책 6, data/)
+    ├── requirements.txt                     # PyYAML
+    ├── README.md                            # 상세 스코어링·데이터 파이프라인 문서
+    └── DEPLOY_GUIDE.md                      # 도메인 · GitHub · Cloudflare Pages · Search Console · AdSense 체크리스트
+```
+
+## 자동 갱신
+
+GitHub Actions(`.github/workflows/update-stocktier.yml`)가 매일 자동으로 시세를 수집하고 스코어링·검증·정적 페이지 빌드 후 커밋합니다. cron은 UTC 기준입니다.
+
+| 시장 | 실행 시각 (KST) | cron (UTC) | 동작 |
+|---|---|---|---|
+| 한국 (KR) | 평일(월~금) 18:10 | `10 9 * * 1-5` | `src/fetch_data.py --force` → `run.py --market kr --check` |
+| 미국 (US) | 화~토 07:30 | `30 22 * * 1-5` | `src/fetch_us.py --refresh` → `run.py --market us --check` |
+
+- `--check`가 **ALL PASS**일 때만 `build_seo.py`(종목 페이지 117개·`sitemap.xml`·`robots.txt`)까지 통과한 결과가 커밋됩니다.
+- 휴장일(새 거래일 없음)에는 기존 최신 종가일을 유지하고 커밋을 만들지 않습니다.
+- 수동 실행: **Actions → Update Stocktier Global (data + SEO) → Run workflow** (`all` / `kr` / `us`).
+
+## 로컬 실행
+
+```bash
+pip install -r stocktier/requirements.txt
+python3 stocktier/run.py --market all --check
+```
+
+## 배포 (Cloudflare Pages)
+
+| 항목 | 값 |
+|---|---|
+| Repository | `stocktierglobal/stocktier` |
+| Production branch | `main` |
+| Framework preset | None |
+| Build command | (비움 — 빌드 단계 없음) |
+| Build output directory | `stocktier/site` |
+| Custom domain | `stocktierglobal.com` |
+
+도메인 구매·Search Console·AdSense 절차는 [`stocktier/DEPLOY_GUIDE.md`](stocktier/DEPLOY_GUIDE.md)를 참고하세요.
+스코어링 규칙·데이터 파이프라인 상세는 [`stocktier/README.md`](stocktier/README.md)에 있습니다.

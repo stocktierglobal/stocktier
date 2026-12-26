@@ -1,0 +1,52 @@
+{
+ "code": "333",
+ "name": "무선통신서비스",
+ "total_members": 4,
+ "top_n": 15,
+ "members": [
+  {
+   "ticker": "017670",
+   "name": "SK텔레콤",
+   "market": "KOSPI",
+   "market_cap_eok": 163240.0,
+   "per": 12.38,
+   "pbr": 1.05,
+   "eps": 6140.0,
+   "bps": 72475.0
+  },
+  {
+   "ticker": "032640",
+   "name": "LG유플러스",
+   "market": "KOSPI",
+   "market_cap_eok": 63664.0,
+   "per": 9.58,
+   "pbr": 0.7,
+   "eps": 1566.0,
+   "bps": 21551.0
+  },
+  {
+   "ticker": "065530",
+   "name": "와이어블",
+   "market": "KOSDAQ",
+   "market_cap_eok": 608.0,
+   "per": 9.41,
+   "pbr": 0.77,
+   "eps": 135.0,
+   "bps": 1651.0
+  },
+  {
+   "ticker": "006490",
+   "name": "프리티",
+   "market": "KOSPI",
+   "market_cap_eok": 144.0,
+   "per": null,
+   "pbr": 0.76,
+   "eps": -3439.0,
+   "bps": 3214.0
+  }
+ ],
+ "per_avg": 11.44,
+ "pbr_avg": 0.92,
+ "per_n": 3,
+ "pbr_n": 4
+}

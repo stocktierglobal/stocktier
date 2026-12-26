@@ -1,0 +1,87 @@
+{
+ "source": "Yahoo Finance quoteSummary (trailingPE, priceToBook, marketCap)",
+ "method": "시총 가중 조화평균 Σcap / Σ(cap/지표), 양수 값만",
+ "universe_per_avg": 22.7219,
+ "universe_pbr_avg": 8.578,
+ "sectors": {
+  "Communication Services": {
+   "name": "Communication Services",
+   "name_ko": "커뮤니케이션 서비스",
+   "members": [
+    "GOOGL",
+    "META",
+    "NFLX"
+   ],
+   "per_avg": 17.7421,
+   "pbr_avg": 5.9862,
+   "basis": "섹터 구성 종목 시총 가중 조화평균"
+  },
+  "Consumer Cyclical": {
+   "name": "Consumer Cyclical",
+   "name_ko": "경기소비재",
+   "members": [
+    "AMZN",
+    "TSLA"
+   ],
+   "per_avg": 32.9209,
+   "pbr_avg": 6.4303,
+   "basis": "섹터 구성 종목 시총 가중 조화평균"
+  },
+  "Consumer Defensive": {
+   "name": "Consumer Defensive",
+   "name_ko": "필수소비재",
+   "members": [
+    "COST"
+   ],
+   "per_avg": 22.7219,
+   "pbr_avg": 8.578,
+   "basis": "구성 종목 2개 미만 → 미국 전체 종목 평균으로 대체"
+  },
+  "Financial Services": {
+   "name": "Financial Services",
+   "name_ko": "금융",
+   "members": [
+    "COIN",
+    "JPM"
+   ],
+   "per_avg": 13.0663,
+   "pbr_avg": 2.3384,
+   "basis": "섹터 구성 종목 시총 가중 조화평균"
+  },
+  "Industrials": {
+   "name": "Industrials",
+   "name_ko": "산업재",
+   "members": [
+    "SPCX",
+    "GE"
+   ],
+   "per_avg": 201.5426,
+   "pbr_avg": 12.7585,
+   "basis": "섹터 구성 종목 시총 가중 조화평균"
+  },
+  "Technology": {
+   "name": "Technology",
+   "name_ko": "기술",
+   "members": [
+    "NVDA",
+    "AVGO",
+    "AMD",
+    "TSM",
+    "ASML",
+    "MU",
+    "ANT",
+    "SKHY",
+    "SNDK",
+    "INTC",
+    "AAPL",
+    "MSFT",
+    "PLTR",
+    "MSTR",
+    "IONQ"
+   ],
+   "per_avg": 20.9649,
+   "pbr_avg": 11.6797,
+   "basis": "섹터 구성 종목 시총 가중 조화평균"
+  }
+ }
+}

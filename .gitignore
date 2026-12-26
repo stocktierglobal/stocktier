@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+
+# 임시·검증 산출물
+.tmp_*/
+*.tmp
+*.log
+stocktier/logs/shots/
+
+# OS / 에디터
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

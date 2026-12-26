@@ -1,0 +1,162 @@
+{
+ "code": "313",
+ "name": "석유와가스",
+ "total_members": 19,
+ "top_n": 15,
+ "members": [
+  {
+   "ticker": "034730",
+   "name": "SK",
+   "market": "KOSPI",
+   "market_cap_eok": 386439.0,
+   "per": 3.06,
+   "pbr": 0.72,
+   "eps": 174100.0,
+   "bps": 737783.0
+  },
+  {
+   "ticker": "096770",
+   "name": "SK이노베이션",
+   "market": "KOSPI",
+   "market_cap_eok": 156374.0,
+   "per": 10.32,
+   "pbr": 0.62,
+   "eps": 8963.0,
+   "bps": 149961.0
+  },
+  {
+   "ticker": "010950",
+   "name": "S-Oil",
+   "market": "KOSPI",
+   "market_cap_eok": 107179.0,
+   "per": 3.83,
+   "pbr": 0.97,
+   "eps": 24838.0,
+   "bps": 98125.0
+  },
+  {
+   "ticker": "078930",
+   "name": "GS",
+   "market": "KOSPI",
+   "market_cap_eok": 67349.0,
+   "per": 2.62,
+   "pbr": 0.41,
+   "eps": 27669.0,
+   "bps": 175792.0
+  },
+  {
+   "ticker": "006120",
+   "name": "SK디스커버리",
+   "market": "KOSPI",
+   "market_cap_eok": 13687.0,
+   "per": 4.06,
+   "pbr": 0.38,
+   "eps": 19339.0,
+   "bps": 205561.0
+  },
+  {
+   "ticker": "010955",
+   "name": "S-Oil우",
+   "market": "KOSPI",
+   "market_cap_eok": 2506.0,
+   "per": 2.51,
+   "pbr": 0.63,
+   "eps": 24838.0,
+   "bps": 98125.0
+  },
+  {
+   "ticker": "03473K",
+   "name": "SK우",
+   "market": "KOSPI",
+   "market_cap_eok": 2148.0,
+   "per": 2.18,
+   "pbr": 0.51,
+   "eps": 174100.0,
+   "bps": 737783.0
+  },
+  {
+   "ticker": "128820",
+   "name": "대성산업",
+   "market": "KOSPI",
+   "market_cap_eok": 1898.0,
+   "per": null,
+   "pbr": 0.26,
+   "eps": -882.0,
+   "bps": 16284.0
+  },
+  {
+   "ticker": "0001A0",
+   "name": "덕양에너젠",
+   "market": "KOSDAQ",
+   "market_cap_eok": 1734.0,
+   "per": 36.22,
+   "pbr": 1.48,
+   "eps": 188.0,
+   "bps": 4607.0
+  },
+  {
+   "ticker": "024060",
+   "name": "흥구석유",
+   "market": "KOSDAQ",
+   "market_cap_eok": 1428.0,
+   "per": 288.48,
+   "pbr": 1.72,
+   "eps": 33.0,
+   "bps": 5524.0
+  },
+  {
+   "ticker": "002420",
+   "name": "우양피앤엘",
+   "market": "KOSPI",
+   "market_cap_eok": 1240.0,
+   "per": null,
+   "pbr": 0.43,
+   "eps": -3484.0,
+   "bps": 9206.0
+  },
+  {
+   "ticker": "014530",
+   "name": "극동유화",
+   "market": "KOSPI",
+   "market_cap_eok": 1070.0,
+   "per": 14.41,
+   "pbr": 0.52,
+   "eps": 213.0,
+   "bps": 5939.0
+  },
+  {
+   "ticker": "078935",
+   "name": "GS우",
+   "market": "KOSPI",
+   "market_cap_eok": 924.0,
+   "per": 1.88,
+   "pbr": 0.3,
+   "eps": 27669.0,
+   "bps": 175792.0
+  },
+  {
+   "ticker": "126880",
+   "name": "제이엔케이글로벌",
+   "market": "KOSDAQ",
+   "market_cap_eok": 745.0,
+   "per": 7.04,
+   "pbr": 0.4,
+   "eps": 457.0,
+   "bps": 7940.0
+  },
+  {
+   "ticker": "012700",
+   "name": "리드코프",
+   "market": "KOSDAQ",
+   "market_cap_eok": 652.0,
+   "per": 10.64,
+   "pbr": 0.15,
+   "eps": 236.0,
+   "bps": 16402.0
+  }
+ ],
+ "per_avg": 3.69,
+ "pbr_avg": 0.66,
+ "per_n": 13,
+ "pbr_n": 15
+}

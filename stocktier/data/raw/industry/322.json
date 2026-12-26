@@ -1,0 +1,162 @@
+{
+ "code": "322",
+ "name": "비철금속",
+ "total_members": 30,
+ "top_n": 15,
+ "members": [
+  {
+   "ticker": "010130",
+   "name": "고려아연",
+   "market": "KOSPI",
+   "market_cap_eok": 204555.0,
+   "per": 18.3,
+   "pbr": 1.88,
+   "eps": 53566.0,
+   "bps": 520744.0
+  },
+  {
+   "ticker": "103140",
+   "name": "풍산",
+   "market": "KOSPI",
+   "market_cap_eok": 15441.0,
+   "per": 6.66,
+   "pbr": 0.62,
+   "eps": 8278.0,
+   "bps": 89490.0
+  },
+  {
+   "ticker": "295310",
+   "name": "에이치브이엠",
+   "market": "KOSDAQ",
+   "market_cap_eok": 9951.0,
+   "per": 975.95,
+   "pbr": 6.31,
+   "eps": 79.0,
+   "bps": 12211.0
+  },
+  {
+   "ticker": "006110",
+   "name": "삼아알미늄",
+   "market": "KOSPI",
+   "market_cap_eok": 8499.0,
+   "per": null,
+   "pbr": 3.87,
+   "eps": -1273.0,
+   "bps": 14514.0
+  },
+  {
+   "ticker": "005810",
+   "name": "풍산홀딩스",
+   "market": "KOSPI",
+   "market_cap_eok": 5043.0,
+   "per": 4.34,
+   "pbr": 0.39,
+   "eps": 8210.0,
+   "bps": 90640.0
+  },
+  {
+   "ticker": "009160",
+   "name": "SIMPAC",
+   "market": "KOSPI",
+   "market_cap_eok": 3700.0,
+   "per": 13.16,
+   "pbr": 0.45,
+   "eps": 430.0,
+   "bps": 12465.0
+  },
+  {
+   "ticker": "054920",
+   "name": "한컴위드",
+   "market": "KOSDAQ",
+   "market_cap_eok": 2020.0,
+   "per": null,
+   "pbr": 1.38,
+   "eps": -820.0,
+   "bps": 5198.0
+  },
+  {
+   "ticker": "000480",
+   "name": "CR홀딩스",
+   "market": "KOSPI",
+   "market_cap_eok": 1953.0,
+   "per": null,
+   "pbr": 0.32,
+   "eps": -346.0,
+   "bps": 13213.0
+  },
+  {
+   "ticker": "008350",
+   "name": "남선알미늄",
+   "market": "KOSPI",
+   "market_cap_eok": 1390.0,
+   "per": 44.88,
+   "pbr": 0.48,
+   "eps": 24.0,
+   "bps": 2244.0
+  },
+  {
+   "ticker": "015890",
+   "name": "태경산업",
+   "market": "KOSPI",
+   "market_cap_eok": 1333.0,
+   "per": 5.2,
+   "pbr": 0.41,
+   "eps": 877.0,
+   "bps": 11242.0
+  },
+  {
+   "ticker": "462520",
+   "name": "조선내화",
+   "market": "KOSPI",
+   "market_cap_eok": 1304.0,
+   "per": null,
+   "pbr": 0.6,
+   "eps": -151.0,
+   "bps": 18256.0
+  },
+  {
+   "ticker": "001780",
+   "name": "알루코",
+   "market": "KOSPI",
+   "market_cap_eok": 1250.0,
+   "per": 49.65,
+   "pbr": 0.39,
+   "eps": 26.0,
+   "bps": 3282.0
+  },
+  {
+   "ticker": "081000",
+   "name": "일진다이아",
+   "market": "KOSPI",
+   "market_cap_eok": 1229.0,
+   "per": 8.14,
+   "pbr": 0.29,
+   "eps": 1063.0,
+   "bps": 29567.0
+  },
+  {
+   "ticker": "018470",
+   "name": "조일알미늄",
+   "market": "KOSPI",
+   "market_cap_eok": 1219.0,
+   "per": 7.45,
+   "pbr": 0.54,
+   "eps": 646.0,
+   "bps": 8926.0
+  },
+  {
+   "ticker": "025820",
+   "name": "이구산업",
+   "market": "KOSPI",
+   "market_cap_eok": 1147.0,
+   "per": 2.97,
+   "pbr": 0.64,
+   "eps": 1153.0,
+   "bps": 5365.0
+  }
+ ],
+ "per_avg": 15.43,
+ "pbr_avg": 1.4,
+ "per_n": 11,
+ "pbr_n": 15
+}

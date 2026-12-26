@@ -1,0 +1,162 @@
+{
+ "code": "307",
+ "name": "전자제품",
+ "total_members": 16,
+ "top_n": 15,
+ "members": [
+  {
+   "ticker": "066570",
+   "name": "LG전자",
+   "market": "KOSPI",
+   "market_cap_eok": 288238.0,
+   "per": 24.25,
+   "pbr": 1.29,
+   "eps": 7324.0,
+   "bps": 137740.0
+  },
+  {
+   "ticker": "066575",
+   "name": "LG전자우",
+   "market": "KOSPI",
+   "market_cap_eok": 10752.0,
+   "per": 8.62,
+   "pbr": 0.46,
+   "eps": 7324.0,
+   "bps": 137740.0
+  },
+  {
+   "ticker": "042600",
+   "name": "새로닉스",
+   "market": "KOSDAQ",
+   "market_cap_eok": 1024.0,
+   "per": 4.35,
+   "pbr": 1.11,
+   "eps": 1896.0,
+   "bps": 7409.0
+  },
+  {
+   "ticker": "008700",
+   "name": "아남전자",
+   "market": "KOSPI",
+   "market_cap_eok": 1014.0,
+   "per": 32.88,
+   "pbr": 0.77,
+   "eps": 40.0,
+   "bps": 1701.0
+  },
+  {
+   "ticker": "032540",
+   "name": "TJ미디어",
+   "market": "KOSDAQ",
+   "market_cap_eok": 808.0,
+   "per": 36.12,
+   "pbr": 1.02,
+   "eps": 107.0,
+   "bps": 3776.0
+  },
+  {
+   "ticker": "078890",
+   "name": "가온그룹",
+   "market": "KOSDAQ",
+   "market_cap_eok": 677.0,
+   "per": 3.42,
+   "pbr": 0.48,
+   "eps": 1075.0,
+   "bps": 7734.0
+  },
+  {
+   "ticker": "084730",
+   "name": "팅크웨어",
+   "market": "KOSDAQ",
+   "market_cap_eok": 639.0,
+   "per": null,
+   "pbr": 0.3,
+   "eps": -3370.0,
+   "bps": 18963.0
+  },
+  {
+   "ticker": "089850",
+   "name": "유비벨록스",
+   "market": "KOSDAQ",
+   "market_cap_eok": 557.0,
+   "per": null,
+   "pbr": 0.41,
+   "eps": -811.0,
+   "bps": 9114.0
+  },
+  {
+   "ticker": "175140",
+   "name": "아고스",
+   "market": "KOSDAQ",
+   "market_cap_eok": 499.0,
+   "per": null,
+   "pbr": 1.49,
+   "eps": -562.0,
+   "bps": 1345.0
+  },
+  {
+   "ticker": "038950",
+   "name": "파인디지털",
+   "market": "KOSDAQ",
+   "market_cap_eok": 327.0,
+   "per": null,
+   "pbr": 0.3,
+   "eps": -209.0,
+   "bps": 10742.0
+  },
+  {
+   "ticker": "115160",
+   "name": "휴맥스",
+   "market": "KOSDAQ",
+   "market_cap_eok": 261.0,
+   "per": 3.78,
+   "pbr": 0.16,
+   "eps": 1180.0,
+   "bps": 27682.0
+  },
+  {
+   "ticker": "032750",
+   "name": "삼진",
+   "market": "KOSDAQ",
+   "market_cap_eok": 257.0,
+   "per": 9.39,
+   "pbr": 0.24,
+   "eps": 303.0,
+   "bps": 11985.0
+  },
+  {
+   "ticker": "297570",
+   "name": "아틀라스링크",
+   "market": "KOSDAQ",
+   "market_cap_eok": 251.0,
+   "per": 3.0,
+   "pbr": 0.47,
+   "eps": 1208.0,
+   "bps": 7741.0
+  },
+  {
+   "ticker": "154040",
+   "name": "다산솔루에타",
+   "market": "KOSDAQ",
+   "market_cap_eok": 199.0,
+   "per": null,
+   "pbr": 0.34,
+   "eps": -1402.0,
+   "bps": 27179.0
+  },
+  {
+   "ticker": "009140",
+   "name": "케이아이이",
+   "market": "KOSPI",
+   "market_cap_eok": 187.0,
+   "per": 13.56,
+   "pbr": 0.23,
+   "eps": 526.0,
+   "bps": 30713.0
+  }
+ ],
+ "per_avg": 21.97,
+ "pbr_avg": 1.17,
+ "per_n": 10,
+ "pbr_n": 15
+}

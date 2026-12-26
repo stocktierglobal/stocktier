@@ -1,0 +1,102 @@
+{
+ "code": "305",
+ "name": "항공사",
+ "total_members": 9,
+ "top_n": 15,
+ "members": [
+  {
+   "ticker": "180640",
+   "name": "한진칼",
+   "market": "KOSPI",
+   "market_cap_eok": 114163.0,
+   "per": 35.82,
+   "pbr": 3.21,
+   "eps": 4774.0,
+   "bps": 53196.0
+  },
+  {
+   "ticker": "003490",
+   "name": "대한항공",
+   "market": "KOSPI",
+   "market_cap_eok": 109177.0,
+   "per": 11.37,
+   "pbr": 0.95,
+   "eps": 2607.0,
+   "bps": 31051.0
+  },
+  {
+   "ticker": "020560",
+   "name": "아시아나항공",
+   "market": "KOSPI",
+   "market_cap_eok": 17612.0,
+   "per": null,
+   "pbr": 4.91,
+   "eps": -3119.0,
+   "bps": 1741.0
+  },
+  {
+   "ticker": "089590",
+   "name": "제주항공",
+   "market": "KOSPI",
+   "market_cap_eok": 7758.0,
+   "per": 5.18,
+   "pbr": 1.46,
+   "eps": 1858.0,
+   "bps": 6592.0
+  },
+  {
+   "ticker": "272450",
+   "name": "진에어",
+   "market": "KOSPI",
+   "market_cap_eok": 3899.0,
+   "per": null,
+   "pbr": 1.84,
+   "eps": -514.0,
+   "bps": 4057.0
+  },
+  {
+   "ticker": "298690",
+   "name": "에어부산",
+   "market": "KOSPI",
+   "market_cap_eok": 3242.0,
+   "per": null,
+   "pbr": 2.1,
+   "eps": -280.0,
+   "bps": 947.0
+  },
+  {
+   "ticker": "091810",
+   "name": "트리니티항공",
+   "market": "KOSPI",
+   "market_cap_eok": 2874.0,
+   "per": null,
+   "pbr": 3.23,
+   "eps": -4032.0,
+   "bps": 871.0
+  },
+  {
+   "ticker": "18064K",
+   "name": "한진칼우",
+   "market": "KOSPI",
+   "market_cap_eok": 323.0,
+   "per": 12.76,
+   "pbr": 1.14,
+   "eps": 4774.0,
+   "bps": 53196.0
+  },
+  {
+   "ticker": "003495",
+   "name": "대한항공우",
+   "market": "KOSPI",
+   "market_cap_eok": 261.0,
+   "per": 9.01,
+   "pbr": 0.76,
+   "eps": 2607.0,
+   "bps": 31051.0
+  }
+ ],
+ "per_avg": 16.15,
+ "pbr_avg": 1.58,
+ "per_n": 5,
+ "pbr_n": 9
+}

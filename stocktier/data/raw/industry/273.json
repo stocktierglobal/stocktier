@@ -1,0 +1,142 @@
+{
+ "code": "273",
+ "name": "자동차",
+ "total_members": 13,
+ "top_n": 15,
+ "members": [
+  {
+   "ticker": "005380",
+   "name": "현대차",
+   "market": "KOSPI",
+   "market_cap_eok": 663301.0,
+   "per": 11.39,
+   "pbr": 0.73,
+   "eps": 28621.0,
+   "bps": 443872.0
+  },
+  {
+   "ticker": "000270",
+   "name": "기아",
+   "market": "KOSPI",
+   "market_cap_eok": 436872.0,
+   "per": 6.32,
+   "pbr": 0.7,
+   "eps": 17708.0,
+   "bps": 160222.0
+  },
+  {
+   "ticker": "005387",
+   "name": "현대차2우B",
+   "market": "KOSPI",
+   "market_cap_eok": 57038.0,
+   "per": 5.82,
+   "pbr": 0.38,
+   "eps": 28621.0,
+   "bps": 443872.0
+  },
+  {
+   "ticker": "005385",
+   "name": "현대차우",
+   "market": "KOSPI",
+   "market_cap_eok": 36999.0,
+   "per": 5.66,
+   "pbr": 0.36,
+   "eps": 28621.0,
+   "bps": 443872.0
+  },
+  {
+   "ticker": "003620",
+   "name": "KG모빌리티",
+   "market": "KOSPI",
+   "market_cap_eok": 4381.0,
+   "per": null,
+   "pbr": 0.31,
+   "eps": -340.0,
+   "bps": 6961.0
+  },
+  {
+   "ticker": "005389",
+   "name": "현대차3우B",
+   "market": "KOSPI",
+   "market_cap_eok": 3671.0,
+   "per": 5.52,
+   "pbr": 0.36,
+   "eps": 28621.0,
+   "bps": 443872.0
+  },
+  {
+   "ticker": "381970",
+   "name": "KG모빌리티플랫폼",
+   "market": "KOSPI",
+   "market_cap_eok": 2370.0,
+   "per": null,
+   "pbr": 1.14,
+   "eps": -120.0,
+   "bps": 4263.0
+  },
+  {
+   "ticker": "001390",
+   "name": "KG케미칼",
+   "market": "KOSPI",
+   "market_cap_eok": 2324.0,
+   "per": 4.77,
+   "pbr": 0.22,
+   "eps": 734.0,
+   "bps": 15567.0
+  },
+  {
+   "ticker": "151860",
+   "name": "KG에코솔루션",
+   "market": "KOSDAQ",
+   "market_cap_eok": 1859.0,
+   "per": 4.45,
+   "pbr": 0.11,
+   "eps": 878.0,
+   "bps": 34562.0
+  },
+  {
+   "ticker": "900140",
+   "name": "엘브이엠씨홀딩스",
+   "market": "KOSPI",
+   "market_cap_eok": 1779.0,
+   "per": 21.95,
+   "pbr": 0.37,
+   "eps": 42.0,
+   "bps": 2523.0
+  },
+  {
+   "ticker": "067990",
+   "name": "도이치모터스",
+   "market": "KOSDAQ",
+   "market_cap_eok": 1118.0,
+   "per": 43.15,
+   "pbr": 0.31,
+   "eps": 92.0,
+   "bps": 12892.0
+  },
+  {
+   "ticker": "000040",
+   "name": "다이나맥",
+   "market": "KOSPI",
+   "market_cap_eok": 239.0,
+   "per": 0.74,
+   "pbr": 0.32,
+   "eps": 1647.0,
+   "bps": 3788.0
+  },
+  {
+   "ticker": "066910",
+   "name": "손오공",
+   "market": "KOSDAQ",
+   "market_cap_eok": 205.0,
+   "per": null,
+   "pbr": 0.44,
+   "eps": -58.0,
+   "bps": 3030.0
+  }
+ ],
+ "per_avg": 8.27,
+ "pbr_avg": 0.66,
+ "per_n": 10,
+ "pbr_n": 13
+}

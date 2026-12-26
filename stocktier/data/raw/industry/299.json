@@ -1,0 +1,162 @@
+{
+ "code": "299",
+ "name": "기계",
+ "total_members": 103,
+ "top_n": 15,
+ "members": [
+  {
+   "ticker": "034020",
+   "name": "두산에너빌리티",
+   "market": "KOSPI",
+   "market_cap_eok": 352309.0,
+   "per": 162.24,
+   "pbr": 4.72,
+   "eps": 339.0,
+   "bps": 11648.0
+  },
+  {
+   "ticker": "277810",
+   "name": "레인보우로보틱스",
+   "market": "KOSDAQ",
+   "market_cap_eok": 104177.0,
+   "per": null,
+   "pbr": 79.61,
+   "eps": -8.0,
+   "bps": 6745.0
+  },
+  {
+   "ticker": "241560",
+   "name": "두산밥캣",
+   "market": "KOSPI",
+   "market_cap_eok": 46586.0,
+   "per": 9.13,
+   "pbr": 0.66,
+   "eps": 5326.0,
+   "bps": 73355.0
+  },
+  {
+   "ticker": "267270",
+   "name": "HD건설기계",
+   "market": "KOSPI",
+   "market_cap_eok": 42177.0,
+   "per": 9.41,
+   "pbr": 0.87,
+   "eps": 9440.0,
+   "bps": 101645.0
+  },
+  {
+   "ticker": "108490",
+   "name": "로보티즈",
+   "market": "KOSDAQ",
+   "market_cap_eok": 38952.0,
+   "per": null,
+   "pbr": 11.1,
+   "eps": -451.0,
+   "bps": 23918.0
+  },
+  {
+   "ticker": "454910",
+   "name": "두산로보틱스",
+   "market": "KOSPI",
+   "market_cap_eok": 37271.0,
+   "per": null,
+   "pbr": 12.23,
+   "eps": -878.0,
+   "bps": 4702.0
+  },
+  {
+   "ticker": "017800",
+   "name": "현대엘리베이터",
+   "market": "KOSPI",
+   "market_cap_eok": 25257.0,
+   "per": 12.8,
+   "pbr": 2.48,
+   "eps": 5389.0,
+   "bps": 27864.0
+  },
+  {
+   "ticker": "319400",
+   "name": "현대무벡스",
+   "market": "KOSDAQ",
+   "market_cap_eok": 20894.0,
+   "per": 253.51,
+   "pbr": 12.88,
+   "eps": 74.0,
+   "bps": 1457.0
+  },
+  {
+   "ticker": "056190",
+   "name": "SFA",
+   "market": "KOSDAQ",
+   "market_cap_eok": 10108.0,
+   "per": 18.21,
+   "pbr": 0.85,
+   "eps": 1546.0,
+   "bps": 33192.0
+  },
+  {
+   "ticker": "160190",
+   "name": "하이젠알앤엠",
+   "market": "KOSDAQ",
+   "market_cap_eok": 9004.0,
+   "per": null,
+   "pbr": 8.47,
+   "eps": -265.0,
+   "bps": 3442.0
+  },
+  {
+   "ticker": "090710",
+   "name": "휴림로봇",
+   "market": "KOSDAQ",
+   "market_cap_eok": 7976.0,
+   "per": null,
+   "pbr": 6.76,
+   "eps": -234.0,
+   "bps": 984.0
+  },
+  {
+   "ticker": "466100",
+   "name": "클로봇",
+   "market": "KOSDAQ",
+   "market_cap_eok": 7592.0,
+   "per": null,
+   "pbr": 4.39,
+   "eps": -70.0,
+   "bps": 5548.0
+  },
+  {
+   "ticker": "388720",
+   "name": "유일로보틱스",
+   "market": "KOSDAQ",
+   "market_cap_eok": 7139.0,
+   "per": null,
+   "pbr": 8.1,
+   "eps": -1699.0,
+   "bps": 7477.0
+  },
+  {
+   "ticker": "023160",
+   "name": "태광",
+   "market": "KOSDAQ",
+   "market_cap_eok": 6632.0,
+   "per": 8.99,
+   "pbr": 0.97,
+   "eps": 2898.0,
+   "bps": 26833.0
+  },
+  {
+   "ticker": "090360",
+   "name": "로보스타",
+   "market": "KOSDAQ",
+   "market_cap_eok": 6523.0,
+   "per": null,
+   "pbr": 7.46,
+   "eps": -47.0,
+   "bps": 8969.0
+  }
+ ],
+ "per_avg": 33.36,
+ "pbr_avg": 3.04,
+ "per_n": 7,
+ "pbr_n": 15
+}

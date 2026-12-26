@@ -1,0 +1,162 @@
+{
+ "code": "306",
+ "name": "전기장비",
+ "total_members": 35,
+ "top_n": 15,
+ "members": [
+  {
+   "ticker": "010120",
+   "name": "LS ELECTRIC",
+   "market": "KOSPI",
+   "market_cap_eok": 233700.0,
+   "per": 50.4,
+   "pbr": 9.23,
+   "eps": 3091.0,
+   "bps": 16872.0
+  },
+  {
+   "ticker": "298040",
+   "name": "효성중공업",
+   "market": "KOSPI",
+   "market_cap_eok": 204487.0,
+   "per": 31.25,
+   "pbr": 7.57,
+   "eps": 70186.0,
+   "bps": 289626.0
+  },
+  {
+   "ticker": "267260",
+   "name": "HD현대일렉트릭",
+   "market": "KOSPI",
+   "market_cap_eok": 198620.0,
+   "per": 23.56,
+   "pbr": 8.6,
+   "eps": 23385.0,
+   "bps": 64055.0
+  },
+  {
+   "ticker": "006260",
+   "name": "LS",
+   "market": "KOSPI",
+   "market_cap_eok": 74100.0,
+   "per": 13.61,
+   "pbr": 1.18,
+   "eps": 17448.0,
+   "bps": 202040.0
+  },
+  {
+   "ticker": "000500",
+   "name": "가온전선",
+   "market": "KOSPI",
+   "market_cap_eok": 67446.0,
+   "per": 89.21,
+   "pbr": 11.93,
+   "eps": 2539.0,
+   "bps": 18981.0
+  },
+  {
+   "ticker": "062040",
+   "name": "산일전기",
+   "market": "KOSPI",
+   "market_cap_eok": 41797.0,
+   "per": 22.59,
+   "pbr": 5.96,
+   "eps": 6038.0,
+   "bps": 22902.0
+  },
+  {
+   "ticker": "001440",
+   "name": "대한전선",
+   "market": "KOSPI",
+   "market_cap_eok": 40766.0,
+   "per": null,
+   "pbr": 2.08,
+   "eps": -115.0,
+   "bps": 9989.0
+  },
+  {
+   "ticker": "103590",
+   "name": "일진전기",
+   "market": "KOSPI",
+   "market_cap_eok": 29851.0,
+   "per": 18.15,
+   "pbr": 4.26,
+   "eps": 3449.0,
+   "bps": 14687.0
+  },
+  {
+   "ticker": "178320",
+   "name": "서진시스템",
+   "market": "KOSDAQ",
+   "market_cap_eok": 17110.0,
+   "per": null,
+   "pbr": 2.05,
+   "eps": -3967.0,
+   "bps": 13067.0
+  },
+  {
+   "ticker": "229640",
+   "name": "LS에코에너지",
+   "market": "KOSPI",
+   "market_cap_eok": 13597.0,
+   "per": 29.06,
+   "pbr": 5.52,
+   "eps": 1528.0,
+   "bps": 8041.0
+  },
+  {
+   "ticker": "006340",
+   "name": "대원전선",
+   "market": "KOSPI",
+   "market_cap_eok": 8759.0,
+   "per": 67.29,
+   "pbr": 6.14,
+   "eps": 166.0,
+   "bps": 1819.0
+  },
+  {
+   "ticker": "126340",
+   "name": "비나텍",
+   "market": "KOSDAQ",
+   "market_cap_eok": 7468.0,
+   "per": null,
+   "pbr": 7.4,
+   "eps": -5978.0,
+   "bps": 14045.0
+  },
+  {
+   "ticker": "033100",
+   "name": "제룡전기",
+   "market": "KOSDAQ",
+   "market_cap_eok": 6176.0,
+   "per": 13.13,
+   "pbr": 2.38,
+   "eps": 2929.0,
+   "bps": 16177.0
+  },
+  {
+   "ticker": "119850",
+   "name": "지엔씨에너지",
+   "market": "KOSDAQ",
+   "market_cap_eok": 5033.0,
+   "per": 24.6,
+   "pbr": 2.14,
+   "eps": 1244.0,
+   "bps": 14273.0
+  },
+  {
+   "ticker": "015860",
+   "name": "일진홀딩스",
+   "market": "KOSPI",
+   "market_cap_eok": 3617.0,
+   "per": null,
+   "pbr": 0.51,
+   "eps": -216.0,
+   "bps": 14485.0
+  }
+ ],
+ "per_avg": 28.89,
+ "pbr_avg": 4.7,
+ "per_n": 11,
+ "pbr_n": 15
+}

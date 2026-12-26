@@ -1,0 +1,162 @@
+{
+ "code": "267",
+ "name": "IT서비스",
+ "total_members": 114,
+ "top_n": 15,
+ "members": [
+  {
+   "ticker": "018260",
+   "name": "삼성에스디에스",
+   "market": "KOSPI",
+   "market_cap_eok": 236305.0,
+   "per": 37.51,
+   "pbr": 2.35,
+   "eps": 8145.0,
+   "bps": 130165.0
+  },
+  {
+   "ticker": "307950",
+   "name": "현대오토에버",
+   "market": "KOSPI",
+   "market_cap_eok": 136709.0,
+   "per": 74.63,
+   "pbr": 7.16,
+   "eps": 6680.0,
+   "bps": 69639.0
+  },
+  {
+   "ticker": "064400",
+   "name": "LG씨엔에스",
+   "market": "KOSPI",
+   "market_cap_eok": 101440.0,
+   "per": 22.1,
+   "pbr": 3.36,
+   "eps": 4737.0,
+   "bps": 31195.0
+  },
+  {
+   "ticker": "377300",
+   "name": "카카오페이",
+   "market": "KOSPI",
+   "market_cap_eok": 44526.0,
+   "per": 43.01,
+   "pbr": 2.33,
+   "eps": 765.0,
+   "bps": 14127.0
+  },
+  {
+   "ticker": "022100",
+   "name": "포스코DX",
+   "market": "KOSPI",
+   "market_cap_eok": 37401.0,
+   "per": 123.0,
+   "pbr": 6.42,
+   "eps": 200.0,
+   "bps": 3830.0
+  },
+  {
+   "ticker": "181710",
+   "name": "NHN",
+   "market": "KOSPI",
+   "market_cap_eok": 24893.0,
+   "per": 28.89,
+   "pbr": 1.58,
+   "eps": 2665.0,
+   "bps": 48605.0
+  },
+  {
+   "ticker": "093320",
+   "name": "케이아이엔엑스",
+   "market": "KOSDAQ",
+   "market_cap_eok": 8628.0,
+   "per": 34.09,
+   "pbr": 3.89,
+   "eps": 5186.0,
+   "bps": 45402.0
+  },
+  {
+   "ticker": "079940",
+   "name": "가비아",
+   "market": "KOSDAQ",
+   "market_cap_eok": 6596.0,
+   "per": 34.32,
+   "pbr": 3.48,
+   "eps": 1432.0,
+   "bps": 14128.0
+  },
+  {
+   "ticker": "052400",
+   "name": "코나아이",
+   "market": "KOSDAQ",
+   "market_cap_eok": 6514.0,
+   "per": 8.61,
+   "pbr": 2.34,
+   "eps": 3547.0,
+   "bps": 13066.0
+  },
+  {
+   "ticker": "060250",
+   "name": "NHN KCP",
+   "market": "KOSDAQ",
+   "market_cap_eok": 5968.0,
+   "per": 11.59,
+   "pbr": 1.73,
+   "eps": 1282.0,
+   "bps": 8591.0
+  },
+  {
+   "ticker": "0158S0",
+   "name": "엘리스",
+   "market": "KOSDAQ",
+   "market_cap_eok": 5765.0,
+   "per": 29.25,
+   "pbr": 4.41,
+   "eps": 1771.0,
+   "bps": 11735.0
+  },
+  {
+   "ticker": "042000",
+   "name": "카페24",
+   "market": "KOSDAQ",
+   "market_cap_eok": 5646.0,
+   "per": 17.18,
+   "pbr": 2.08,
+   "eps": 1359.0,
+   "bps": 11252.0
+  },
+  {
+   "ticker": "012030",
+   "name": "DB",
+   "market": "KOSPI",
+   "market_cap_eok": 5180.0,
+   "per": 10.06,
+   "pbr": 0.91,
+   "eps": 256.0,
+   "bps": 2834.0
+  },
+  {
+   "ticker": "124500",
+   "name": "아이티센글로벌",
+   "market": "KOSDAQ",
+   "market_cap_eok": 4803.0,
+   "per": 7.31,
+   "pbr": 2.9,
+   "eps": 2833.0,
+   "bps": 7144.0
+  },
+  {
+   "ticker": "034310",
+   "name": "NICE",
+   "market": "KOSPI",
+   "market_cap_eok": 4226.0,
+   "per": null,
+   "pbr": 0.6,
+   "eps": -190.0,
+   "bps": 20349.0
+  }
+ ],
+ "per_avg": 34.38,
+ "pbr_avg": 2.89,
+ "per_n": 14,
+ "pbr_n": 15
+}

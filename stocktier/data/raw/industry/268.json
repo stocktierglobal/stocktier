@@ -1,0 +1,162 @@
+{
+ "code": "268",
+ "name": "식품",
+ "total_members": 89,
+ "top_n": 15,
+ "members": [
+  {
+   "ticker": "003230",
+   "name": "삼양식품",
+   "market": "KOSPI",
+   "market_cap_eok": 82261.0,
+   "per": 17.61,
+   "pbr": 5.25,
+   "eps": 62019.0,
+   "bps": 208196.0
+  },
+  {
+   "ticker": "271560",
+   "name": "오리온",
+   "market": "KOSPI",
+   "market_cap_eok": 46249.0,
+   "per": 12.45,
+   "pbr": 1.22,
+   "eps": 9399.0,
+   "bps": 95908.0
+  },
+  {
+   "ticker": "097950",
+   "name": "CJ제일제당",
+   "market": "KOSPI",
+   "market_cap_eok": 27971.0,
+   "per": null,
+   "pbr": 0.45,
+   "eps": -44755.0,
+   "bps": 416609.0
+  },
+  {
+   "ticker": "026960",
+   "name": "동서",
+   "market": "KOSPI",
+   "market_cap_eok": 24925.0,
+   "per": 18.45,
+   "pbr": 1.44,
+   "eps": 1355.0,
+   "bps": 17338.0
+  },
+  {
+   "ticker": "140410",
+   "name": "메지온",
+   "market": "KOSDAQ",
+   "market_cap_eok": 22486.0,
+   "per": null,
+   "pbr": 47.83,
+   "eps": -975.0,
+   "bps": 1522.0
+  },
+  {
+   "ticker": "004370",
+   "name": "농심",
+   "market": "KOSPI",
+   "market_cap_eok": 21137.0,
+   "per": 12.01,
+   "pbr": 0.69,
+   "eps": 28928.0,
+   "bps": 501963.0
+  },
+  {
+   "ticker": "006040",
+   "name": "동원산업",
+   "market": "KOSPI",
+   "market_cap_eok": 17723.0,
+   "per": 4.53,
+   "pbr": 0.47,
+   "eps": 8866.0,
+   "bps": 84545.0
+  },
+  {
+   "ticker": "001800",
+   "name": "오리온홀딩스",
+   "market": "KOSPI",
+   "market_cap_eok": 15641.0,
+   "per": 11.88,
+   "pbr": 0.64,
+   "eps": 2189.0,
+   "bps": 40546.0
+  },
+  {
+   "ticker": "003380",
+   "name": "하림지주",
+   "market": "KOSDAQ",
+   "market_cap_eok": 14012.0,
+   "per": 5.55,
+   "pbr": 0.39,
+   "eps": 2256.0,
+   "bps": 32094.0
+  },
+  {
+   "ticker": "280360",
+   "name": "롯데웰푸드",
+   "market": "KOSPI",
+   "market_cap_eok": 12988.0,
+   "per": 14.9,
+   "pbr": 0.56,
+   "eps": 9468.0,
+   "bps": 252248.0
+  },
+  {
+   "ticker": "007310",
+   "name": "오뚜기",
+   "market": "KOSPI",
+   "market_cap_eok": 12514.0,
+   "per": 23.15,
+   "pbr": 0.52,
+   "eps": 13735.0,
+   "bps": 617202.0
+  },
+  {
+   "ticker": "005180",
+   "name": "빙그레",
+   "market": "KOSPI",
+   "market_cap_eok": 7286.0,
+   "per": 8.86,
+   "pbr": 0.88,
+   "eps": 9302.0,
+   "bps": 93353.0
+  },
+  {
+   "ticker": "453340",
+   "name": "현대그린푸드",
+   "market": "KOSPI",
+   "market_cap_eok": 6361.0,
+   "per": 6.43,
+   "pbr": 0.8,
+   "eps": 3118.0,
+   "bps": 24907.0
+  },
+  {
+   "ticker": "001680",
+   "name": "대상",
+   "market": "KOSPI",
+   "market_cap_eok": 5807.0,
+   "per": null,
+   "pbr": 0.57,
+   "eps": -8795.0,
+   "bps": 29272.0
+  },
+  {
+   "ticker": "072710",
+   "name": "농심홀딩스",
+   "market": "KOSPI",
+   "market_cap_eok": 4726.0,
+   "per": 5.94,
+   "pbr": 0.35,
+   "eps": 17147.0,
+   "bps": 293693.0
+  }
+ ],
+ "per_avg": 11.42,
+ "pbr_avg": 0.92,
+ "per_n": 12,
+ "pbr_n": 15
+}

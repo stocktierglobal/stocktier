@@ -1,0 +1,162 @@
+{
+ "code": "286",
+ "name": "생물공학",
+ "total_members": 56,
+ "top_n": 15,
+ "members": [
+  {
+   "ticker": "196170",
+   "name": "알테오젠",
+   "market": "KOSDAQ",
+   "market_cap_eok": 123037.0,
+   "per": 58.34,
+   "pbr": 22.8,
+   "eps": 3027.0,
+   "bps": 7746.0
+  },
+  {
+   "ticker": "298380",
+   "name": "에이비엘바이오",
+   "market": "KOSDAQ",
+   "market_cap_eok": 28106.0,
+   "per": null,
+   "pbr": 19.66,
+   "eps": -1470.0,
+   "bps": 2553.0
+  },
+  {
+   "ticker": "087010",
+   "name": "펩트론",
+   "market": "KOSDAQ",
+   "market_cap_eok": 24203.0,
+   "per": null,
+   "pbr": 19.95,
+   "eps": -1193.0,
+   "bps": 5203.0
+  },
+  {
+   "ticker": "145020",
+   "name": "휴젤",
+   "market": "KOSDAQ",
+   "market_cap_eok": 23978.0,
+   "per": 19.47,
+   "pbr": 2.02,
+   "eps": 10083.0,
+   "bps": 97387.0
+  },
+  {
+   "ticker": "347850",
+   "name": "디앤디파마텍",
+   "market": "KOSDAQ",
+   "market_cap_eok": 17069.0,
+   "per": null,
+   "pbr": 14.61,
+   "eps": -743.0,
+   "bps": 2539.0
+  },
+  {
+   "ticker": "214370",
+   "name": "케어젠",
+   "market": "KOSDAQ",
+   "market_cap_eok": 15228.0,
+   "per": 113.86,
+   "pbr": 6.61,
+   "eps": 249.0,
+   "bps": 4289.0
+  },
+  {
+   "ticker": "950260",
+   "name": "인제니아테라퓨틱스(Reg.S)",
+   "market": "KOSDAQ",
+   "market_cap_eok": 13770.0,
+   "per": null,
+   "pbr": 19.38,
+   "eps": -622.0,
+   "bps": 1437.0
+  },
+  {
+   "ticker": "007390",
+   "name": "네이처셀",
+   "market": "KOSDAQ",
+   "market_cap_eok": 12730.0,
+   "per": null,
+   "pbr": 24.47,
+   "eps": -167.0,
+   "bps": 807.0
+  },
+  {
+   "ticker": "0009K0",
+   "name": "에임드바이오",
+   "market": "KOSDAQ",
+   "market_cap_eok": 11591.0,
+   "per": 32.99,
+   "pbr": 5.82,
+   "eps": 539.0,
+   "bps": 3055.0
+  },
+  {
+   "ticker": "468530",
+   "name": "프로티나",
+   "market": "KOSDAQ",
+   "market_cap_eok": 10605.0,
+   "per": null,
+   "pbr": 51.99,
+   "eps": -1129.0,
+   "bps": 1837.0
+  },
+  {
+   "ticker": "950160",
+   "name": "코오롱티슈진",
+   "market": "KOSDAQ",
+   "market_cap_eok": 8998.0,
+   "per": null,
+   "pbr": 3.05,
+   "eps": -603.0,
+   "bps": 3475.0
+  },
+  {
+   "ticker": "476830",
+   "name": "알지노믹스",
+   "market": "KOSDAQ",
+   "market_cap_eok": 8681.0,
+   "per": null,
+   "pbr": 21.21,
+   "eps": -959.0,
+   "bps": 1452.0
+  },
+  {
+   "ticker": "358570",
+   "name": "지아이이노베이션",
+   "market": "KOSDAQ",
+   "market_cap_eok": 6453.0,
+   "per": null,
+   "pbr": 7.86,
+   "eps": -695.0,
+   "bps": 1273.0
+  },
+  {
+   "ticker": "086900",
+   "name": "메디톡스",
+   "market": "KOSDAQ",
+   "market_cap_eok": 6021.0,
+   "per": 32.82,
+   "pbr": 1.48,
+   "eps": 2514.0,
+   "bps": 55766.0
+  },
+  {
+   "ticker": "052020",
+   "name": "에스티큐브",
+   "market": "KOSDAQ",
+   "market_cap_eok": 4868.0,
+   "per": null,
+   "pbr": 9.74,
+   "eps": -420.0,
+   "bps": 735.0
+  }
+ ],
+ "per_avg": 44.86,
+ "pbr_avg": 8.87,
+ "per_n": 5,
+ "pbr_n": 15
+}

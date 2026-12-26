@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#090A0D">
+<title>주식 퀀트 지표 용어사전 — 이동평균 정배열·볼린저밴드·RSI·ATR·손익비·변동성 감쇠 | Stocktier Global</title>
+<meta name="description" content="이동평균선 정배열·역배열, 볼린저밴드(20,2), RSI(14), ATR(14), 지수 대비 상대강도(RS), PER·PBR 밸류에이션, 손익비(Risk-Reward Ratio), 변동성 감쇠(Volatility Decay) 등 Stocktier Global이 쓰는 주식 퀀트 지표를 공식과 예시로 설명하는 용어사전.">
+<link rel="canonical" href="https://stocktierglobal.com/glossary/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Stocktier Global">
+<meta property="og:title" content="주식 퀀트 지표 용어사전 | Stocktier Global">
+<meta property="og:description" content="이동평균 정배열·역배열, 볼린저밴드(20,2), RSI(14), ATR(14), 상대강도(RS), PER/PBR, 손익비, 변동성 감쇠까지 공식과 예시로 읽는 주식 퀀트 지표 용어사전.">
+<meta property="og:url" content="https://stocktierglobal.com/glossary/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%23FACC15'/%3E%3Crect x='4' y='13' width='4' height='7' rx='1' fill='%230B0C10'/%3E%3Crect x='10' y='8' width='4' height='12' rx='1' fill='%230B0C10'/%3E%3Crect x='16' y='4' width='4' height='16' rx='1' fill='%230B0C10'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js" defer></script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"DefinedTermSet","name":"주식 퀀트 지표 용어사전","url":"https://stocktierglobal.com/glossary/","inLanguage":"ko","publisher":{"@type":"Organization","name":"Stocktier Global","url":"https://stocktierglobal.com/"}}
+</script>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap head-row">
+    <a class="brand" href="../index.html" aria-label="Stocktier Global 홈">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="13.5" width="4.2" height="7.5" rx="1.1" fill="#0B0C10"/><rect x="9.9" y="8.5" width="4.2" height="12.5" rx="1.1" fill="#0B0C10"/><rect x="16.8" y="3" width="4.2" height="18" rx="1.1" fill="#0B0C10"/></svg></span>
+      <span class="brand-text"><span class="wordmark"><span class="wm-main">STOCKTIER</span><span class="wm-global">GLOBAL</span></span><span class="site-url">stocktierglobal.com</span></span>
+    </a>
+    <nav class="site-nav" aria-label="사이트 메뉴">
+      <a href="../index.html"><span data-lang="ko">티어보드</span><span data-lang="en">Tier board</span></a>
+      <a href="../methodology/"><span data-lang="ko">방법론</span><span data-lang="en">Methodology</span></a>
+      <a href="../glossary/" aria-current="page"><span data-lang="ko">용어사전</span><span data-lang="en">Glossary</span></a>
+      <a href="../about/"><span data-lang="ko">소개</span><span data-lang="en">About</span></a>
+    </nav>
+    <div class="lang-switch" role="group" aria-label="Language">
+      <button type="button" data-set-lang="ko" aria-pressed="true">KO</button>
+      <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap narrow">
+
+<!-- ============================== KO ============================== -->
+<div data-lang="ko">
+  <div class="page-hero">
+    <span class="eyebrow">Glossary</span>
+    <h1>주식 퀀트 지표 용어사전</h1>
+    <p class="lead">Stocktier Global의 스코어카드와 티어보드에 나오는 지표를 <b>정의 → 공식 → 서비스 적용 방식 → 숫자 예시</b> 순서로 정리했습니다. 처음 보는 용어가 나오면 이 페이지에서 바로 찾아보세요.</p>
+  </div>
+
+  <nav class="gloss-index" aria-label="용어 바로가기">
+    <a href="#ko-ma-alignment">이동평균 정배열·역배열</a>
+    <a href="#ko-bollinger">볼린저밴드(20,2)</a>
+    <a href="#ko-rsi">RSI(14)</a>
+    <a href="#ko-atr">ATR(14)</a>
+    <a href="#ko-relative-strength">상대강도(RS)</a>
+    <a href="#ko-per">PER</a>
+    <a href="#ko-pbr">PBR</a>
+    <a href="#ko-risk-reward">손익비(R/R)</a>
+    <a href="#ko-volatility-decay">변동성 감쇠</a>
+    <a href="#ko-trading-value">거래대금·거래량 비율</a>
+    <a href="#ko-investor-flow">수급(외인·기관)</a>
+    <a href="#ko-support-resistance">지지·저항·이탈 참고선</a>
+    <a href="#ko-harmonic-mean">시총 가중 조화평균</a>
+    <a href="#ko-tier-gate">티어와 게이트</a>
+  </nav>
+
+  <article class="term" id="ko-ma-alignment">
+    <h2>이동평균선 정배열 / 역배열</h2>
+    <div class="en-name">Moving Average Alignment — Bullish / Bearish</div>
+    <p>이동평균선(MA)은 일정 기간 종가의 평균을 이은 선으로, 추세의 방향과 평균 매입 단가를 보여 줍니다. 주가·단기선·중기선·장기선이 <b>위에서 아래로 기간이 긴 순서</b>로 나열되면 <b>정배열</b>, 반대로 <b>역배열</b>이라고 합니다.</p>
+    <div class="formula">정배열: 현재가 &gt; MA20 &gt; MA60 &gt; MA120
+역배열: 현재가 &lt; MA20 &lt; MA60 &lt; MA120</div>
+    <div class="tag-row"><span class="tag">MA20 · 20거래일 ≈ 1개월</span><span class="tag">MA60 ≈ 3개월</span><span class="tag">MA120 ≈ 6개월</span></div>
+    <h3>Stocktier에서는</h3>
+    <p>추세·위치 25점 중 <b>이동평균 구조 12점</b>을 정배열 + 60일선 우상향에 줍니다. 정배열은 S등급 게이트의 필수 조건이기도 합니다. 역배열이면서 60·120일선이 모두 하락이면 등급을 최대 A로 제한합니다.</p>
+    <h3>예시</h3>
+    <p>현재가 305,500원, MA20 264,700원, MA60 227,758원, MA120 222,758원이고 60일선이 우상향이면 “20·60·120일선 정배열 + 60일선 우상향”으로 12점입니다. 반대로 현재가 50,000원 &lt; MA20 52,000원 &lt; MA60 55,000원 &lt; MA120 58,000원이면 역배열입니다.</p>
+  </article>
+
+  <article class="term" id="ko-bollinger">
+    <h2>볼린저밴드 (20, 2)</h2>
+    <div class="en-name">Bollinger Bands (20, 2)</div>
+    <p>20거래일 이동평균을 중심선으로 두고, 그 위아래에 표준편차의 2배만큼 띠를 그린 가격 변동 범위입니다. 주가가 밴드 안에서 어디에 있는지, 변동성이 커지고 있는지를 동시에 보여 줍니다.</p>
+    <div class="formula">중심선 = MA20
+상단 밴드 = MA20 + 2 × 표준편차(20일)
+하단 밴드 = MA20 − 2 × 표준편차(20일)</div>
+    <p>일반적으로 주가의 약 95%가 밴드 안에서 움직입니다. 상단 밴드가 벌어지며 주가가 중심선 위에 있으면 상승 변동성이 커지는 구간, 하단 밴드에 닿은 뒤 양봉이 나오면 과매도 반등 후보로 해석합니다.</p>
+    <h3>Stocktier에서는</h3>
+    <p>추세 축의 <b>볼린저 위치 13점</b>에 반영합니다. 중심선 위 + 상단 확장 13점 / 중심선 위 8점 / 중심선 아래 3점 / 하단 이탈 음봉 0점이며, 최근 3일 내 하단 밴드를 터치했는데 양봉 전환이 없으면 등급을 최대 B로 제한합니다. 지지·이탈 참고선 계산에도 하단 밴드와 중심선이 사용됩니다.</p>
+    <h3>예시</h3>
+    <p>MA20이 264,700원이고 20일 표준편차가 32,572원이면 상단 329,844원, 하단 199,556원입니다. 종가 305,500원은 중심선 위이며 상단 밴드가 확장 중이면 13점입니다.</p>
+  </article>
+
+  <article class="term" id="ko-rsi">
+    <h2>RSI (14) — 상대강도지수</h2>
+    <div class="en-name">Relative Strength Index (14)</div>
+    <p>최근 14거래일 동안 상승한 날의 평균 폭과 하락한 날의 평균 폭을 비교해 0~100 사이의 값으로 나타낸 모멘텀 오실레이터입니다. 70 이상은 과매수, 30 이하는 과매도로 흔히 말하지만, 단독 매매 신호가 아니라 추세의 건강도를 보는 보조 지표로 쓰는 것이 안전합니다.</p>
+    <div class="formula">RS = (14일 평균 상승폭) ÷ (14일 평균 하락폭)
+RSI = 100 − 100 ÷ (1 + RS)</div>
+    <div class="tag-row"><span class="tag">50~68 · 건전</span><span class="tag">69~74 · 완만한 과열</span><span class="tag">75+ · 과열</span><span class="tag">30 이하 · 과매도</span></div>
+    <h3>Stocktier에서는</h3>
+    <p>모멘텀 15점의 기준입니다. <b>50~68 또는 30 이하에서 반등 확인</b> 15점, 35~49·69~74 8점, 75 이상·30~35·과매도 지속 3점입니다. 당일 +7% 이상 급등하면 11점으로 제한합니다.</p>
+    <h3>예시</h3>
+    <p>RSI가 68이면 건전 구간으로 15점, RSI가 82이면 과열로 3점입니다. RSI가 27이었다가 당일 상승 전환하며 종가도 올랐다면 “과매도 탈출 반등”으로 15점입니다.</p>
+  </article>
+
+  <article class="term" id="ko-atr">
+    <h2>ATR (14) — 평균 진폭</h2>
+    <div class="en-name">Average True Range (14)</div>
+    <p>최근 14거래일 동안 가격이 하루에 얼마나 크게 움직였는지를 보여 주는 변동성 지표입니다. 갭 상승·하락까지 포함한 실제 변동 폭(True Range)의 평균을 냅니다.</p>
+    <div class="formula">True Range = max(고가 − 저가, |고가 − 전일 종가|, |저가 − 전일 종가|)
+ATR(14) = 14일 True Range의 평균 (Wilder 방식)
+ATR%   = ATR ÷ 현재가 × 100</div>
+    <h3>Stocktier에서는</h3>
+    <p>지지·이탈 참고선의 거리를 정하고(ATR 배수), 변동성이 큰 종목에서 과도한 참고선이 나오지 않게 합니다. ATR%가 6% 이상인 ETF는 모멘텀 점수를 8점으로 제한합니다.</p>
+    <h3>예시</h3>
+    <p>삼성에스디에스(2026-12-24) ATR(14)는 20,019원, 현재가 305,500원 대비 6.55%로 변동성이 큰 편입니다. 지지 하단은 “현재가 − 0.8×ATR”로 약 289,485원으로 계산됩니다.</p>
+  </article>
+
+  <article class="term" id="ko-relative-strength">
+    <h2>지수 대비 상대강도 (RS)</h2>
+    <div class="en-name">Relative Strength vs Benchmark Index</div>
+    <p>같은 기간에 종목이 벤치마크 지수보다 얼마나 더 올랐는지(또는 덜 빠졌는지)를 비교한 수치입니다. RSI와 약어가 비슷하지만 전혀 다른 개념으로, RSI는 종목 자체의 상승·하락 폭 비율이고 <b>지수 대비 RS는 초과수익률</b>입니다.</p>
+    <div class="formula">초과수익(%p) = ((종목 10일 수익률 − 지수 10일 수익률)
+              + (종목 20일 수익률 − 지수 20일 수익률)) ÷ 2</div>
+    <h3>Stocktier에서는</h3>
+    <p>5대 영역 중 <b>상대강도 25점</b>으로, 지수 하락 중 종목 상승 25점 / +3%p 이상 아웃퍼폼 19점 / ±2%p 동조 10점 / 지수보다 더 하락 0점입니다. RS 10점 이하는 최대 A, 0점은 최대 B로 제한합니다.</p>
+    <h3>예시</h3>
+    <p>종목 10일 +2.86%, 20일 +58.04%이고 벤치마크 지수가 10일 −1.96%, 20일 +11.36%라면 초과수익은 10일 +4.82%p, 20일 +46.68%p, 평균 +25.75%p입니다. 두 기간 중 한 번이라도 “지수 하락·종목 상승”이면 25점입니다.</p>
+  </article>
+
+  <article class="term" id="ko-per">
+    <h2>PER — 주가수익비율</h2>
+    <div class="en-name">Price-to-Earnings Ratio (PER)</div>
+    <p>주가가 1주당 순이익(EPS)의 몇 배에 거래되는지를 나타내는 밸류에이션 지표입니다. 같은 업종·성장 단계의 기업과 비교할 때 의미가 있습니다.</p>
+    <div class="formula">PER = 주가 ÷ EPS(주당순이익)
+또는 PER = 시가총액 ÷ 당기순이익</div>
+    <h3>Stocktier에서는</h3>
+    <p>가치 10점의 절반을 차지합니다. 종목 PER을 업종(미국은 섹터) 평균 PER과 비교한 비율이 낮을수록 저평가로 봅니다. 적자이거나 PER·PBR을 계산할 수 없으면 가치 점수는 5점(중립)입니다.</p>
+    <h3>예시</h3>
+    <p>삼성에스디에스 PER 37.51배, IT서비스 업종 평균 34.38배라면 PER 비율은 37.51 ÷ 34.38 = 1.09배로 평균보다 9% 높습니다.</p>
+  </article>
+
+  <article class="term" id="ko-pbr">
+    <h2>PBR — 주가순자산비율</h2>
+    <div class="en-name">Price-to-Book Ratio (PBR)</div>
+    <p>주가가 1주당 순자산(BPS)의 몇 배인지를 보여 주는 지표입니다. 1배 미만이면 회사의 순자산보다 낮은 가격에 거래된다는 뜻이지만, 업종 특성에 따라 적정 수준이 크게 다릅니다.</p>
+    <div class="formula">PBR = 주가 ÷ BPS(주당순자산)
+또는 PBR = 시가총액 ÷ 자본총계</div>
+    <h3>Stocktier에서는</h3>
+    <p>PER과 함께 상대 밸류에이션을 계산합니다: <code>(PER 비율 + PBR 비율) ÷ 2</code>가 0.8 이하면 10점, 1.25 이상이면 2점, 그 사이는 6점입니다. 금융·제조 등 자산 비중이 큰 업종은 PBR이 낮게 나오는 경향이 있어 반드시 업종 평균과 비교합니다.</p>
+    <h3>예시</h3>
+    <p>PBR 2.35배, 업종 평균 2.89배라면 PBR 비율 0.81배입니다. PER 비율 1.09배와 평균 내면 상대 밸류 0.95배로 “보통(6점)” 구간입니다.</p>
+  </article>
+
+  <article class="term" id="ko-risk-reward">
+    <h2>손익비 (Risk-Reward Ratio, R/R)</h2>
+    <div class="en-name">Risk-Reward Ratio / Risk/Reward Ratio</div>
+    <p>감수하는 위험(손실 가능 폭) 대비 기대할 수 있는 보상(이익 가능 폭)의 비율입니다. 1.5라면 1의 위험을 지고 1.5의 보상을 기대한다는 뜻입니다. 값이 클수록 손익 구조가 유리하다고 봅니다.</p>
+    <div class="formula">손익비 = (상단 저항 − 지지 평균) ÷ (지지 평균 − 하방 이탈)
+R(1단위 위험) = 지지 평균 − 하방 이탈
+목표 저항 = 지지 평균 + k × R   (S·A: k=2.0 / B·C: k=1.5)</div>
+    <h3>Stocktier에서는</h3>
+    <p>1차 손익비가 <b>1.5 미만</b>이면 등급을 한 단계 강등하고 참고선을 다시 계산합니다. 현재가 기준 손익비(현재가에서 저항까지 ÷ 현재가에서 이탈까지)도 함께 표시해, 이미 지지대에서 멀어진 가격의 보상 대비 위험을 확인할 수 있게 합니다.</p>
+    <h3>예시</h3>
+    <p>지지 평균 290,742원, 저항 329,844원, 이탈 267,483원이면 위험 R = 23,259원, 보상 = 39,102원으로 손익비 1.68입니다. 1.5 이상이므로 강등 사유가 없습니다.</p>
+  </article>
+
+  <article class="term" id="ko-volatility-decay">
+    <h2>변동성 감쇠 (Volatility Decay)</h2>
+    <div class="en-name">Volatility Decay / Beta Slippage</div>
+    <p>레버리지·인버스 ETF처럼 <b>하루 수익률의 배수</b>를 추종하는 상품에서, 가격이 오르내리며 제자리로 돌아와도 복리 계산 때문에 상품 가치가 조금씩 깎이는 현상입니다. “매일 리밸런싱” 방식의 구조적 비용입니다.</p>
+    <div class="formula">기초지수가 +10%, −9.09%로 제자리(1.00)로 돌아오면
+2배 레버리지: (1 + 0.20) × (1 − 0.1818) = 0.982 → −1.8%
+3배 레버리지: (1 + 0.30) × (1 − 0.2727) = 0.945 → −5.5%</div>
+    <p>변동성이 클수록, 횡보 기간이 길수록 감쇠가 커집니다. 그래서 레버리지·인버스 ETF는 단기 추세 대응 수단으로 분류되며 장기 보유에 부적합할 수 있습니다.</p>
+    <h3>Stocktier에서는</h3>
+    <p>레버리지·인버스 ETF(TQQQ·SQQQ·SOXL·SOXS)에 대해 <b>최대 B등급 상한</b>, <b>하방 이탈폭 상한(지지 평균 대비 −8%)</b>, 그리고 변동성 감쇠 경고 문구를 카드·근거 모달·이미지에 고정 표시합니다.</p>
+  </article>
+
+  <article class="term" id="ko-trading-value">
+    <h2>거래대금 · 거래량 비율</h2>
+    <div class="en-name">Trading Value &amp; Volume Ratio</div>
+    <p><b>거래량</b>은 하루에 거래된 주식 수, <b>거래대금</b>은 거래량 × 가격으로 계산한 금액입니다. 비슷한 거래량이라도 비싼 주식이 더 큰 자금이 오간 것이므로, 미국 주식·ETF는 거래대금 기준으로 평가합니다.</p>
+    <div class="formula">거래량 비율(%) = 당일 거래량 ÷ 최근 20일 평균 거래량 × 100
+5일 자금유입 추세(%) = 최근 5일 평균 거래대금 ÷ 직전 20일 평균 거래대금 × 100</div>
+    <h3>Stocktier에서는</h3>
+    <p>한국 주식은 거래량 비율이 140% 이상 + 양봉이면 10점, 80~139% 5점, 그 밖은 0점입니다. 미국 주식·ETF는 거래대금 급증도(15점)와 5일 자금유입 추세(10점)를 합쳐 25점을 줍니다.</p>
+    <h3>예시</h3>
+    <p>20일 평균 거래량 100만 주인 종목이 양봉으로 140만 주 거래되면 “급증 양봉”으로 10점입니다. 같은 140만 주라도 음봉이면 투매·매물 출회로 0점입니다.</p>
+  </article>
+
+  <article class="term" id="ko-investor-flow">
+    <h2>수급 (외국인·기관 순매수)</h2>
+    <div class="en-name">Investor Flow — Foreign &amp; Institutional Net Buying</div>
+    <p>누가 순매수(매수 − 매도)했는지를 보는 지표입니다. 한국 증시에서는 외국인과 기관의 순매수 데이터가 매일 공개되어, 개인과 다른 방향의 자금 흐름을 확인할 수 있습니다.</p>
+    <h3>Stocktier에서는</h3>
+    <p>한국 주식 수급 25점 중 <b>15점</b>을 최근 5거래일 외국인·기관 <b>동반 순매수 3일 이상</b>(15점) 또는 한쪽 이상 순매수 3일 이상(9점)으로 평가합니다. 미국 주식은 일별 투자자별 수급 데이터가 제한되어 거래대금·자금유입으로 대체합니다.</p>
+    <h3>예시</h3>
+    <p>최근 5거래일 외국인 순매수 4일, 기관 순매수 3일, 그중 동반 매수 2일이면 “순매수 5일(동반 2일)”로 9점 구간입니다. 등급 변동(T-1) 계산에서는 당일을 뺀 직전 4거래일 기준으로 같은 규칙을 적용합니다.</p>
+  </article>
+
+  <article class="term" id="ko-support-resistance">
+    <h2>지지 · 저항 · 하방 이탈 참고선</h2>
+    <div class="en-name">Support / Resistance / Downside Exit Reference Lines</div>
+    <p>가격이 내려올 때 매수세가 유입될 수 있는 구간을 <b>지지 참고대</b>, 올라갈 때 매도 압력이 나올 수 있는 가격을 <b>상단 저항 참고선</b>, 지지가 무너졌을 때 위험 관리 기준으로 삼는 가격을 <b>하방 이탈 참고선</b>이라고 합니다. Stocktier Global의 참고선은 사람의 주관이 아니라 이동평균·볼린저밴드·ATR 공식으로 계산됩니다.</p>
+    <div class="formula">지지 상단 = 현재가 ≥ MA20 ? min(현재가, MA5) : 현재가
+지지 하단 = 현재가 ≥ MA20 ? max(중심선, 현재가 − 0.8×ATR) : max(하단 밴드, 20일 최저가)
+이탈 참고선 = 지지 평균 × (1 − 0.04 ~ 0.08)   ← −4% ~ −8% 범위로 제한
+상단 저항(S·A) = min(지지 평균 + 2R, max(볼린저 상단, 60일 고점))</div>
+    <p>표시되는 %는 모두 <b>지지 평균 대비 거리</b>입니다. 자세한 산식과 예시는 <a href="../methodology/#levels">산출 방법론</a>에서 확인할 수 있습니다.</p>
+  </article>
+
+  <article class="term" id="ko-harmonic-mean">
+    <h2>시가총액 가중 조화평균</h2>
+    <div class="en-name">Cap-weighted Harmonic Mean</div>
+    <p>업종·섹터 평균 PER이나 PBR을 구할 때 큰 회사의 비중을 반영하면서, 적자 기업(음수 PER)이나 극단값이 평균을 왜곡하지 않도록 쓰는 평균 방식입니다. 양수 값만 사용합니다.</p>
+    <div class="formula">가중 조화평균 = Σ(시가총액) ÷ Σ(시가총액 ÷ 지표값)</div>
+    <h3>Stocktier에서는</h3>
+    <p>한국은 업종별 시가총액 상위 15종목, 미국은 섹터 구성 종목을 대상으로 계산합니다. 구성 종목이 2개 미만인 섹터는 미국 전체 종목 평균으로 대체합니다.</p>
+  </article>
+
+  <article class="term" id="ko-tier-gate">
+    <h2>티어(S·A·B·C)와 게이트</h2>
+    <div class="en-name">Tier Grades S / A / B / C and Gates</div>
+    <p>Stocktier Global은 100점 만점 점수를 <b>S(88 이상) · A(72~87) · B(55~71) · C(55 미만)</b> 4개 티어로 나눕니다. 점수만으로 등급이 정해지지 않고, 추세·상대강도·정배열·손익비 같은 조건을 추가로 확인하는 <b>게이트</b>를 통과해야 상위 등급을 받을 수 있습니다.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>티어</th><th>점수</th><th>대표 의미</th></tr></thead>
+        <tbody>
+          <tr><td><b>S</b></td><td>88+</td><td>추세·수급·상대강도가 모두 정렬된 최상위 구간</td></tr>
+          <tr><td><b>A</b></td><td>72~87</td><td>중기 흐름과 탄력이 양호한 구간</td></tr>
+          <tr><td><b>B</b></td><td>55~71</td><td>방향 확인이 필요한 중립 구간</td></tr>
+          <tr><td><b>C</b></td><td>55 미만</td><td>역배열·상대 약세·수급 이탈이 겹친 약세 구간</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>게이트의 예: S등급은 총점 88+ · 상대강도 20+ · 추세 20+ · 정배열을 모두 충족해야 하고, 1차 손익비가 1.5 미만이면 한 단계 강등, 레버리지·인버스 ETF는 최대 B입니다. 전체 규칙은 <a href="../methodology/#grades">등급 컷과 게이트</a>를 참고하세요.</p>
+  </article>
+
+  <div class="callout brand"><b>더 읽어보기</b> — 5대 영역 배점과 참고선 산식 전체는 <a href="../methodology/">지표 산출 가이드 &amp; 스코어링 방법론</a>, 서비스 소개와 데이터 출처는 <a href="../about/">소개</a> 페이지에 있습니다.</div>
+</div>
+
+<!-- ============================== EN ============================== -->
+<div data-lang="en">
+  <div class="page-hero">
+    <span class="eyebrow">Glossary</span>
+    <h1>Quant Indicator Glossary</h1>
+    <p class="lead">Every indicator on the Stocktier Global scorecard, explained as <b>definition → formula → how the service uses it → numeric example</b>. Jump to a term whenever one looks unfamiliar.</p>
+  </div>
+
+  <nav class="gloss-index" aria-label="Jump to term">
+    <a href="#en-ma-alignment">MA alignment</a>
+    <a href="#en-bollinger">Bollinger Bands (20,2)</a>
+    <a href="#en-rsi">RSI (14)</a>
+    <a href="#en-atr">ATR (14)</a>
+    <a href="#en-relative-strength">Relative strength (RS)</a>
+    <a href="#en-per">PER</a>
+    <a href="#en-pbr">PBR</a>
+    <a href="#en-risk-reward">Risk-reward (R/R)</a>
+    <a href="#en-volatility-decay">Volatility decay</a>
+    <a href="#en-trading-value">Trading value &amp; volume ratio</a>
+    <a href="#en-investor-flow">Investor flow</a>
+    <a href="#en-support-resistance">Support / resistance / exit</a>
+    <a href="#en-harmonic-mean">Cap-weighted harmonic mean</a>
+    <a href="#en-tier-gate">Tiers &amp; gates</a>
+  </nav>
+
+  <article class="term" id="en-ma-alignment">
+    <h2>Moving Average Alignment — Bullish / Bearish</h2>
+    <div class="en-name">이동평균선 정배열 / 역배열</div>
+    <p>A moving average (MA) plots the average closing price over a window. When price and the short-, mid- and long-term MAs line up from shortest at the top to longest at the bottom, it is <b>bullish alignment</b>; the reverse order is <b>bearish alignment</b>.</p>
+    <div class="formula">Bullish: price &gt; MA20 &gt; MA60 &gt; MA120
+Bearish: price &lt; MA20 &lt; MA60 &lt; MA120</div>
+    <div class="tag-row"><span class="tag">MA20 · ~1 month</span><span class="tag">MA60 · ~3 months</span><span class="tag">MA120 · ~6 months</span></div>
+    <h3>In Stocktier</h3>
+    <p>The MA structure is worth <b>12 of 25 trend points</b>, awarded in full for bullish alignment plus a rising 60-day MA. Bullish alignment is also a required S-tier gate. Bearish alignment with both the 60- and 120-day MAs falling caps the grade at A.</p>
+    <h3>Example</h3>
+    <p>Close 305,500 with MA20 264,700, MA60 227,758, MA120 222,758 and a rising 60-day MA is “aligned 20&gt;60&gt;120 with a rising 60-day MA” — 12 points. Close below MA20 below MA60 below MA120 is bearish alignment.</p>
+  </article>
+
+  <article class="term" id="en-bollinger">
+    <h2>Bollinger Bands (20, 2)</h2>
+    <div class="en-name">볼린저밴드 (20, 2)</div>
+    <p>A 20-day moving average (the midline) with bands drawn two standard deviations above and below. They show where price sits inside its recent range and whether volatility is expanding.</p>
+    <div class="formula">Midline = MA20
+Upper band = MA20 + 2 × SD(20)
+Lower band = MA20 − 2 × SD(20)</div>
+    <p>Roughly 95% of prices stay inside the bands. Price above the midline with an expanding upper band signals rising upward volatility; a touch of the lower band followed by a bullish candle is a candidate oversold bounce.</p>
+    <h3>In Stocktier</h3>
+    <p>Bollinger position is worth <b>13 points</b> of the trend axis: above midline with expansion 13 / above midline 8 / below midline 3 / below lower band with a bearish candle 0. A lower-band touch within the last three sessions without a bullish reversal caps the grade at B. The bands are also used in the support and exit formulas.</p>
+    <h3>Example</h3>
+    <p>With MA20 of 264,700 and a 20-day standard deviation of 32,572, the bands are 329,844 (upper) and 199,556 (lower). A close of 305,500 above the midline with an expanding upper band scores 13.</p>
+  </article>
+
+  <article class="term" id="en-rsi">
+    <h2>RSI (14) — Relative Strength Index</h2>
+    <div class="en-name">상대강도지수 (14)</div>
+    <p>A 0–100 momentum oscillator comparing the average size of up days with the average size of down days over the last 14 sessions. Readings above 70 are commonly called overbought and below 30 oversold, but it is best used as a gauge of trend health rather than a standalone signal.</p>
+    <div class="formula">RS = (14-day average gain) ÷ (14-day average loss)
+RSI = 100 − 100 ÷ (1 + RS)</div>
+    <div class="tag-row"><span class="tag">50–68 · healthy</span><span class="tag">69–74 · mildly heated</span><span class="tag">75+ · overheated</span><span class="tag">≤30 · oversold</span></div>
+    <h3>In Stocktier</h3>
+    <p>RSI drives the 15-point momentum axis: <b>50–68 or a confirmed rebound from ≤30</b> scores 15; 35–49 and 69–74 score 8; 75+, 30–35 and persistent oversold score 3. A +7% or larger daily jump caps momentum at 11.</p>
+    <h3>Example</h3>
+    <p>RSI 68 scores 15; RSI 82 scores 3. If RSI was 27 and turned up with a higher close today, it counts as an oversold rebound and scores 15.</p>
+  </article>
+
+  <article class="term" id="en-atr">
+    <h2>ATR (14) — Average True Range</h2>
+    <div class="en-name">평균 진폭 (14)</div>
+    <p>A volatility measure showing how much price travels in a day over the last 14 sessions, including gaps. It averages the True Range.</p>
+    <div class="formula">True Range = max(high − low, |high − prev close|, |low − prev close|)
+ATR(14) = 14-day average of True Range (Wilder)
+ATR%   = ATR ÷ price × 100</div>
+    <h3>In Stocktier</h3>
+    <p>ATR sets the distance of the support and exit lines (ATR multiples) so reference levels stay reasonable for volatile names. ETFs with ATR% of 6% or more have momentum capped at 8.</p>
+    <h3>Example</h3>
+    <p>Samsung SDS (2026-12-24) has ATR(14) of 20,019 KRW — 6.55% of its 305,500 close. The support bottom “close − 0.8×ATR” comes out at about 289,485.</p>
+  </article>
+
+  <article class="term" id="en-relative-strength">
+    <h2>Relative Strength vs Benchmark Index (RS)</h2>
+    <div class="en-name">지수 대비 상대강도</div>
+    <p>How much more a stock rose (or less it fell) than its benchmark index over the same window. Not to be confused with RSI: RSI compares a stock's own up and down moves, while <b>relative strength here is excess return</b>.</p>
+    <div class="formula">Excess return (%p) = ((stock 10-day − index 10-day)
+                    + (stock 20-day − index 20-day)) ÷ 2</div>
+    <h3>In Stocktier</h3>
+    <p>The <b>25-point RS axis</b>: rising while the index falls 25 / +3%p outperformance 19 / in line ±2%p 10 / lagging 0. RS of 10 or less caps the grade at A, and 0 caps it at B.</p>
+    <h3>Example</h3>
+    <p>Stock +2.86% (10-day) and +58.04% (20-day) against an index of −1.96% and +11.36% gives excess returns of +4.82%p and +46.68%p — an average of +25.75%p. Because one window is “rising while the index falls”, it scores 25.</p>
+  </article>
+
+  <article class="term" id="en-per">
+    <h2>PER — Price-to-Earnings Ratio</h2>
+    <div class="en-name">주가수익비율</div>
+    <p>How many times earnings the share price trades at. It is most meaningful versus peers in the same industry and growth stage.</p>
+    <div class="formula">PER = share price ÷ EPS
+    = market cap ÷ net income</div>
+    <h3>In Stocktier</h3>
+    <p>Half of the valuation axis. A stock's PER is divided by the industry (US: sector) average PER; a lower ratio earns more value points. Loss-making or unavailable values are treated as neutral (5 points).</p>
+    <h3>Example</h3>
+    <p>Samsung SDS trades at 37.51x versus an IT services industry average of 34.38x — a ratio of 1.09, or 9% above average.</p>
+  </article>
+
+  <article class="term" id="en-pbr">
+    <h2>PBR — Price-to-Book Ratio</h2>
+    <div class="en-name">주가순자산비율</div>
+    <p>The share price relative to book value per share. Below 1.0x means the market values the company below its net assets, but what counts as “normal” differs sharply by industry.</p>
+    <div class="formula">PBR = share price ÷ book value per share (BPS)
+    = market cap ÷ total equity</div>
+    <h3>In Stocktier</h3>
+    <p>PBR combines with PER into relative valuation: <code>(PER ratio + PBR ratio) ÷ 2</code> ≤ 0.8 scores 10, ≥ 1.25 scores 2, and anything between scores 6. Banks and heavy-asset industries tend to show low PBR, so the comparison always uses industry peers.</p>
+    <h3>Example</h3>
+    <p>PBR 2.35x versus an industry average of 2.89x is a ratio of 0.81. Averaged with the PER ratio of 1.09, relative valuation is 0.95 — “fair” (6 points).</p>
+  </article>
+
+  <article class="term" id="en-risk-reward">
+    <h2>Risk-Reward Ratio (R/R)</h2>
+    <div class="en-name">손익비</div>
+    <p>The expected reward compared with the risk taken. A ratio of 1.5 means risking 1 to aim for 1.5; higher is more favourable.</p>
+    <div class="formula">R/R = (resistance − support average) ÷ (support average − exit)
+R (one risk unit) = support average − exit
+target resistance = support average + k × R   (S·A: k=2.0 / B·C: k=1.5)</div>
+    <h3>In Stocktier</h3>
+    <p>An initial R/R below <b>1.5</b> downgrades the grade one step and recalculates the levels. The R/R from the current close ((resistance − close) ÷ (close − exit)) is also shown so you can see what remains after price has moved away from support.</p>
+    <h3>Example</h3>
+    <p>Support average 290,742, resistance 329,844 and exit 267,483 give R = 23,259 and reward 39,102 — an R/R of 1.68, above the 1.5 threshold.</p>
+  </article>
+
+  <article class="term" id="en-volatility-decay">
+    <h2>Volatility Decay (Beta Slippage)</h2>
+    <div class="en-name">변동성 감쇠</div>
+    <p>In ETFs that track a <b>multiple of daily returns</b>, compounding causes the product's value to erode even if the underlying index ends up flat after moving up and down. It is a structural cost of daily rebalancing.</p>
+    <div class="formula">Underlying +10% then −9.09% returns to 1.00
+2x leveraged: (1 + 0.20) × (1 − 0.1818) = 0.982 → −1.8%
+3x leveraged: (1 + 0.30) × (1 − 0.2727) = 0.945 → −5.5%</div>
+    <p>The wider the swings and the longer the sideways period, the greater the decay. That is why leveraged and inverse ETFs are treated as short-term tactical tools that may be unsuitable for long-term holding.</p>
+    <h3>In Stocktier</h3>
+    <p>Leveraged and inverse ETFs (TQQQ, SQQQ, SOXL, SOXS) are capped at <b>grade B</b>, have a <b>downside exit-distance cap of −8%</b> below the support average, and always display a volatility-decay warning on the card, the basis modal and exported images.</p>
+  </article>
+
+  <article class="term" id="en-trading-value">
+    <h2>Trading Value &amp; Volume Ratio</h2>
+    <div class="en-name">거래대금 · 거래량 비율</div>
+    <p><b>Volume</b> is the number of shares traded in a day; <b>trading value</b> is volume × price, i.e. the amount of money that changed hands. US stocks and ETFs are scored on trading value so that higher-priced shares are compared fairly.</p>
+    <div class="formula">Volume ratio (%) = today's volume ÷ 20-day average volume × 100
+5-day fund-flow trend (%) = 5-day average trading value ÷ prior 20-day average × 100</div>
+    <h3>In Stocktier</h3>
+    <p>Korean stocks score 10 for a volume ratio of 140%+ on a bullish candle, 5 for 80–139%, otherwise 0. US stocks and ETFs combine trading-value surge (15) and the 5-day fund-flow trend (10) for 25 points.</p>
+    <h3>Example</h3>
+    <p>A stock averaging 1 million shares trades 1.4 million on a bullish candle → “volume surge, bullish” for 10 points. The same 1.4 million on a bearish candle is distribution — 0 points.</p>
+  </article>
+
+  <article class="term" id="en-investor-flow">
+    <h2>Investor Flow — Foreign &amp; Institutional Net Buying</h2>
+    <div class="en-name">수급 (외국인·기관 순매수)</div>
+    <p>Who is the net buyer (buys minus sells). Korean exchanges publish daily foreign and institutional net buying, revealing flows that can move against retail investors.</p>
+    <h3>In Stocktier</h3>
+    <p>For Korean stocks, 15 of the 25 flow points go to <b>foreign and institutional net buying on 3+ of the last 5 sessions</b> (both sides 15; at least one side 9). US stocks lack comparable daily investor flow data and use trading value instead.</p>
+    <h3>Example</h3>
+    <p>Over the last five sessions, foreign investors bought on 4 days and institutions on 3 days, with both on 2 days: “net buying on 5 of 5 sessions (both 2)” → 9 points. The T-1 tier-mover calculation applies the same rule to the four sessions excluding today.</p>
+  </article>
+
+  <article class="term" id="en-support-resistance">
+    <h2>Support / Resistance / Downside Exit Reference Lines</h2>
+    <div class="en-name">지지 · 저항 · 하방 이탈 참고선</div>
+    <p>A <b>support zone</b> is where buying may appear on a pullback; <b>resistance</b> is a price where selling pressure may appear on the way up; a <b>downside exit line</b> is the risk-management reference if support breaks. Stocktier Global calculates them mechanically from moving averages, Bollinger Bands and ATR.</p>
+    <div class="formula">support top    = close ≥ MA20 ? min(close, MA5) : close
+support bottom = close ≥ MA20 ? max(midline, close − 0.8×ATR) : max(lower band, 20-day low)
+exit line      = support average × (1 − 0.04…0.08)   ← clamped to −4%…−8%
+resistance (S·A) = min(support avg + 2R, max(Bollinger upper, 60-day high))</div>
+    <p>Every percentage shown is a distance from the <b>support average</b>. Full formulas and a worked example are on the <a href="../methodology/#en-levels">methodology page</a>.</p>
+  </article>
+
+  <article class="term" id="en-harmonic-mean">
+    <h2>Cap-weighted Harmonic Mean</h2>
+    <div class="en-name">시가총액 가중 조화평균</div>
+    <p>A way to average peer PER or PBR that weights larger companies more heavily while keeping loss-makers (negative PER) and extreme values from distorting the average. Only positive values are used.</p>
+    <div class="formula">Weighted harmonic mean = Σ market cap ÷ Σ (market cap ÷ metric)</div>
+    <h3>In Stocktier</h3>
+    <p>Korea uses the top 15 names by market cap in each industry; the US uses the stocks in each sector. Sectors with fewer than two members fall back to the US universe average.</p>
+  </article>
+
+  <article class="term" id="en-tier-gate">
+    <h2>Tier Grades S / A / B / C and Gates</h2>
+    <div class="en-name">티어와 게이트</div>
+    <p>The 100-point total maps to <b>S (88+) · A (72–87) · B (55–71) · C (below 55)</b>. The score alone does not decide the tier: <b>gates</b> check trend, relative strength, bullish alignment and risk/reward before a higher grade is granted.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Tier</th><th>Score</th><th>Typical meaning</th></tr></thead>
+        <tbody>
+          <tr><td><b>S</b></td><td>88+</td><td>Top-tier setup with trend, flow and relative strength aligned</td></tr>
+          <tr><td><b>A</b></td><td>72–87</td><td>Favorable mid-term trend and momentum</td></tr>
+          <tr><td><b>B</b></td><td>55–71</td><td>Neutral — direction needs confirmation</td></tr>
+          <tr><td><b>C</b></td><td>&lt; 55</td><td>Weak setup with bearish alignment, relative weakness or outflows</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Gate examples: S requires total 88+, RS 20+, trend 20+ and bullish alignment; an initial R/R below 1.5 downgrades one step; leveraged/inverse ETFs are capped at B. See <a href="../methodology/#en-grades">grade cut-offs and gates</a> for the full list.</p>
+  </article>
+
+  <div class="callout brand"><b>Read next</b> — the full axis weights and level formulas are on the <a href="../methodology/">Scoring Methodology page</a>; service coverage and data sources are on <a href="../about/">About</a>.</div>
+</div>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <nav class="foot-nav" aria-label="Footer">
+      <a href="../index.html"><span data-lang="ko">티어보드</span><span data-lang="en">Tier board</span></a><span class="dot">·</span>
+      <a href="../methodology/"><span data-lang="ko">산출 방법론</span><span data-lang="en">Methodology</span></a><span class="dot">·</span>
+      <a href="../glossary/"><span data-lang="ko">지표 용어사전</span><span data-lang="en">Glossary</span></a><span class="dot">·</span>
+      <a href="../about/"><span data-lang="ko">소개</span><span data-lang="en">About</span></a><span class="dot">·</span>
+      <a href="../privacy/"><span data-lang="ko">개인정보처리방침</span><span data-lang="en">Privacy</span></a><span class="dot">·</span>
+      <a href="../terms/"><span data-lang="ko">이용약관</span><span data-lang="en">Terms</span></a><span class="dot">·</span>
+      <a href="../disclaimer/"><span data-lang="ko">투자 유의·면책</span><span data-lang="en">Disclaimer</span></a>
+    </nav>
+    <p class="foot-disc"><span data-lang="ko">본 페이지는 공개 시세 기반 정량 계산 참고치이며 매매 추천·투자 자문이 아닙니다. 최종 판단과 책임은 투자자 본인에게 있습니다.</span><span data-lang="en">Reference figures are quantitative calculations from public market data, not investment advice or a recommendation. Final decisions and responsibility rest with the investor.</span></p>
+    <div class="foot-copy"><span>© 2026 Stocktier Global · stocktierglobal.com</span><span data-lang="ko">by 희맨 (Hee-Man)</span><span data-lang="en">by Hee-Man</span></div>
+  </div>
+</footer>
+</body>
+</html>

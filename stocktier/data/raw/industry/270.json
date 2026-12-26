@@ -1,0 +1,162 @@
+{
+ "code": "270",
+ "name": "자동차부품",
+ "total_members": 145,
+ "top_n": 15,
+ "members": [
+  {
+   "ticker": "012330",
+   "name": "현대모비스",
+   "market": "KOSPI",
+   "market_cap_eok": 414073.0,
+   "per": 12.67,
+   "pbr": 0.82,
+   "eps": 36399.0,
+   "bps": 560786.0
+  },
+  {
+   "ticker": "161390",
+   "name": "한국타이어앤테크놀로지",
+   "market": "KOSPI",
+   "market_cap_eok": 80767.0,
+   "per": 7.72,
+   "pbr": 0.65,
+   "eps": 8451.0,
+   "bps": 100625.0
+  },
+  {
+   "ticker": "018880",
+   "name": "한온시스템",
+   "market": "KOSPI",
+   "market_cap_eok": 39613.0,
+   "per": null,
+   "pbr": 1.11,
+   "eps": -216.0,
+   "bps": 3462.0
+  },
+  {
+   "ticker": "007340",
+   "name": "DN오토모티브",
+   "market": "KOSPI",
+   "market_cap_eok": 29051.0,
+   "per": 7.58,
+   "pbr": 1.13,
+   "eps": 6550.0,
+   "bps": 43843.0
+  },
+  {
+   "ticker": "437730",
+   "name": "삼현",
+   "market": "KOSDAQ",
+   "market_cap_eok": 25490.0,
+   "per": null,
+   "pbr": 21.56,
+   "eps": -401.0,
+   "bps": 3627.0
+  },
+  {
+   "ticker": "005850",
+   "name": "에스엘",
+   "market": "KOSPI",
+   "market_cap_eok": 24525.0,
+   "per": 7.99,
+   "pbr": 0.93,
+   "eps": 6607.0,
+   "bps": 56591.0
+  },
+  {
+   "ticker": "000240",
+   "name": "한국앤컴퍼니",
+   "market": "KOSPI",
+   "market_cap_eok": 22025.0,
+   "per": 7.05,
+   "pbr": 0.46,
+   "eps": 3291.0,
+   "bps": 50833.0
+  },
+  {
+   "ticker": "204320",
+   "name": "HL만도",
+   "market": "KOSPI",
+   "market_cap_eok": 21624.0,
+   "per": 27.61,
+   "pbr": 0.79,
+   "eps": 1668.0,
+   "bps": 58261.0
+  },
+  {
+   "ticker": "011210",
+   "name": "현대위아",
+   "market": "KOSPI",
+   "market_cap_eok": 15066.0,
+   "per": 20.29,
+   "pbr": 0.41,
+   "eps": 2730.0,
+   "bps": 136115.0
+  },
+  {
+   "ticker": "073240",
+   "name": "금호타이어",
+   "market": "KOSPI",
+   "market_cap_eok": 14995.0,
+   "per": 3.75,
+   "pbr": 0.69,
+   "eps": 1392.0,
+   "bps": 7521.0
+  },
+  {
+   "ticker": "003570",
+   "name": "SNT다이내믹스",
+   "market": "KOSPI",
+   "market_cap_eok": 7924.0,
+   "per": 29.94,
+   "pbr": 0.86,
+   "eps": 1062.0,
+   "bps": 36901.0
+  },
+  {
+   "ticker": "036530",
+   "name": "SNT홀딩스",
+   "market": "KOSPI",
+   "market_cap_eok": 6651.0,
+   "per": 10.59,
+   "pbr": 0.47,
+   "eps": 4217.0,
+   "bps": 94665.0
+  },
+  {
+   "ticker": "064960",
+   "name": "SNT모티브",
+   "market": "KOSPI",
+   "market_cap_eok": 6388.0,
+   "per": 10.99,
+   "pbr": 0.62,
+   "eps": 2439.0,
+   "bps": 43073.0
+  },
+  {
+   "ticker": "025540",
+   "name": "한국단자",
+   "market": "KOSPI",
+   "market_cap_eok": 6099.0,
+   "per": 8.92,
+   "pbr": 0.52,
+   "eps": 6762.0,
+   "bps": 114951.0
+  },
+  {
+   "ticker": "125490",
+   "name": "한라캐스트",
+   "market": "KOSDAQ",
+   "market_cap_eok": 5421.0,
+   "per": 232.03,
+   "pbr": 5.1,
+   "eps": 64.0,
+   "bps": 2914.0
+  }
+ ],
+ "per_avg": 10.75,
+ "pbr_avg": 0.8,
+ "per_n": 13,
+ "pbr_n": 15
+}

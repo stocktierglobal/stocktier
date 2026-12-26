@@ -1,0 +1,42 @@
+{
+ "code": "330",
+ "name": "생명보험",
+ "total_members": 3,
+ "top_n": 15,
+ "members": [
+  {
+   "ticker": "032830",
+   "name": "삼성생명",
+   "market": "KOSPI",
+   "market_cap_eok": 557000.0,
+   "per": 19.4,
+   "pbr": 0.41,
+   "eps": 14358.0,
+   "bps": 673542.0
+  },
+  {
+   "ticker": "088350",
+   "name": "한화생명",
+   "market": "KOSPI",
+   "market_cap_eok": 35610.0,
+   "per": 5.15,
+   "pbr": 0.2,
+   "eps": 796.0,
+   "bps": 20342.0
+  },
+  {
+   "ticker": "085620",
+   "name": "미래에셋생명",
+   "market": "KOSPI",
+   "market_cap_eok": 26157.0,
+   "per": 74.42,
+   "pbr": 0.95,
+   "eps": 260.0,
+   "bps": 20404.0
+  }
+ ],
+ "per_avg": 17.2,
+ "pbr_avg": 0.4,
+ "per_n": 3,
+ "pbr_n": 3
+}

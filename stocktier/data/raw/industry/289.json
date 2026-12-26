@@ -1,0 +1,162 @@
+{
+ "code": "289",
+ "name": "건축자재",
+ "total_members": 47,
+ "top_n": 15,
+ "members": [
+  {
+   "ticker": "002380",
+   "name": "KCC",
+   "market": "KOSPI",
+   "market_cap_eok": 38758.0,
+   "per": 2.47,
+   "pbr": 0.38,
+   "eps": 189358.0,
+   "bps": 1222456.0
+  },
+  {
+   "ticker": "300720",
+   "name": "한일시멘트",
+   "market": "KOSPI",
+   "market_cap_eok": 11642.0,
+   "per": 9.15,
+   "pbr": 0.61,
+   "eps": 1730.0,
+   "bps": 25944.0
+  },
+  {
+   "ticker": "038500",
+   "name": "삼표시멘트",
+   "market": "KOSDAQ",
+   "market_cap_eok": 7640.0,
+   "per": 24.25,
+   "pbr": 0.97,
+   "eps": 292.0,
+   "bps": 7272.0
+  },
+  {
+   "ticker": "003300",
+   "name": "한일홀딩스",
+   "market": "KOSPI",
+   "market_cap_eok": 5405.0,
+   "per": 8.2,
+   "pbr": 0.31,
+   "eps": 2138.0,
+   "bps": 55733.0
+  },
+  {
+   "ticker": "002030",
+   "name": "아세아",
+   "market": "KOSPI",
+   "market_cap_eok": 3885.0,
+   "per": 15.29,
+   "pbr": 0.25,
+   "eps": 12340.0,
+   "bps": 753297.0
+  },
+  {
+   "ticker": "344820",
+   "name": "KCC글라스",
+   "market": "KOSPI",
+   "market_cap_eok": 3402.0,
+   "per": null,
+   "pbr": 0.26,
+   "eps": -3941.0,
+   "bps": 82399.0
+  },
+  {
+   "ticker": "183190",
+   "name": "아세아시멘트",
+   "market": "KOSPI",
+   "market_cap_eok": 2979.0,
+   "per": 81.98,
+   "pbr": 0.27,
+   "eps": 101.0,
+   "bps": 30578.0
+  },
+  {
+   "ticker": "023410",
+   "name": "유진기업",
+   "market": "KOSDAQ",
+   "market_cap_eok": 2656.0,
+   "per": null,
+   "pbr": 0.24,
+   "eps": -115.0,
+   "bps": 14592.0
+  },
+  {
+   "ticker": "025900",
+   "name": "동화기업",
+   "market": "KOSDAQ",
+   "market_cap_eok": 2202.0,
+   "per": null,
+   "pbr": 0.26,
+   "eps": -1478.0,
+   "bps": 16562.0
+  },
+  {
+   "ticker": "108670",
+   "name": "LX하우시스",
+   "market": "KOSPI",
+   "market_cap_eok": 2161.0,
+   "per": 21.58,
+   "pbr": 0.27,
+   "eps": 1117.0,
+   "bps": 88708.0
+  },
+  {
+   "ticker": "000320",
+   "name": "노루홀딩스",
+   "market": "KOSPI",
+   "market_cap_eok": 2101.0,
+   "per": 8.14,
+   "pbr": 0.33,
+   "eps": 1943.0,
+   "bps": 48082.0
+  },
+  {
+   "ticker": "000860",
+   "name": "강남제비스코",
+   "market": "KOSPI",
+   "market_cap_eok": 1906.0,
+   "per": null,
+   "pbr": 0.31,
+   "eps": -525.0,
+   "bps": 47229.0
+  },
+  {
+   "ticker": "004980",
+   "name": "성신양회",
+   "market": "KOSPI",
+   "market_cap_eok": 1807.0,
+   "per": 7.0,
+   "pbr": 0.31,
+   "eps": 1053.0,
+   "bps": 23773.0
+  },
+  {
+   "ticker": "000390",
+   "name": "SP삼화",
+   "market": "KOSPI",
+   "market_cap_eok": 1651.0,
+   "per": 25.5,
+   "pbr": 0.49,
+   "eps": 238.0,
+   "bps": 12347.0
+  },
+  {
+   "ticker": "090350",
+   "name": "노루페인트",
+   "market": "KOSPI",
+   "market_cap_eok": 1610.0,
+   "per": 5.65,
+   "pbr": 0.38,
+   "eps": 1426.0,
+   "bps": 21244.0
+  }
+ ],
+ "per_avg": 4.15,
+ "pbr_avg": 0.37,
+ "per_n": 11,
+ "pbr_n": 15
+}

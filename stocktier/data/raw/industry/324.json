@@ -1,0 +1,162 @@
+{
+ "code": "324",
+ "name": "상업서비스와공급품",
+ "total_members": 28,
+ "top_n": 15,
+ "members": [
+  {
+   "ticker": "012750",
+   "name": "에스원",
+   "market": "KOSPI",
+   "market_cap_eok": 33540.0,
+   "per": 24.48,
+   "pbr": 1.9,
+   "eps": 4052.0,
+   "bps": 52223.0
+  },
+  {
+   "ticker": "030190",
+   "name": "NICE평가정보",
+   "market": "KOSPI",
+   "market_cap_eok": 10547.0,
+   "per": 12.88,
+   "pbr": 2.12,
+   "eps": 1405.0,
+   "bps": 8549.0
+  },
+  {
+   "ticker": "034950",
+   "name": "한국기업평가",
+   "market": "KOSDAQ",
+   "market_cap_eok": 4513.0,
+   "per": 18.04,
+   "pbr": 3.76,
+   "eps": 5511.0,
+   "bps": 26428.0
+  },
+  {
+   "ticker": "383310",
+   "name": "에코프로에이치엔",
+   "market": "KOSDAQ",
+   "market_cap_eok": 4289.0,
+   "per": 16.87,
+   "pbr": 1.33,
+   "eps": 1212.0,
+   "bps": 15372.0
+  },
+  {
+   "ticker": "203650",
+   "name": "드림시큐리티",
+   "market": "KOSDAQ",
+   "market_cap_eok": 3783.0,
+   "per": 32.92,
+   "pbr": 2.73,
+   "eps": 113.0,
+   "bps": 1362.0
+  },
+  {
+   "ticker": "122900",
+   "name": "아이마켓코리아",
+   "market": "KOSPI",
+   "market_cap_eok": 2791.0,
+   "per": 5.67,
+   "pbr": 0.67,
+   "eps": 1473.0,
+   "bps": 12546.0
+  },
+  {
+   "ticker": "377450",
+   "name": "리파인",
+   "market": "KOSDAQ",
+   "market_cap_eok": 2702.0,
+   "per": 38.78,
+   "pbr": 1.16,
+   "eps": 402.0,
+   "bps": 13413.0
+  },
+  {
+   "ticker": "448280",
+   "name": "에코아이",
+   "market": "KOSDAQ",
+   "market_cap_eok": 2563.0,
+   "per": 44.36,
+   "pbr": 2.01,
+   "eps": 195.0,
+   "bps": 4311.0
+  },
+  {
+   "ticker": "377460",
+   "name": "큐에이드",
+   "market": "KOSDAQ",
+   "market_cap_eok": 2532.0,
+   "per": null,
+   "pbr": 4.94,
+   "eps": -32.0,
+   "bps": 826.0
+  },
+  {
+   "ticker": "143240",
+   "name": "사람인",
+   "market": "KOSDAQ",
+   "market_cap_eok": 1866.0,
+   "per": 1.99,
+   "pbr": 0.65,
+   "eps": 8720.0,
+   "bps": 26640.0
+  },
+  {
+   "ticker": "092130",
+   "name": "이크레더블",
+   "market": "KOSDAQ",
+   "market_cap_eok": 1691.0,
+   "per": 12.95,
+   "pbr": 3.82,
+   "eps": 1084.0,
+   "bps": 3672.0
+  },
+  {
+   "ticker": "094280",
+   "name": "효성ITX",
+   "market": "KOSPI",
+   "market_cap_eok": 1329.0,
+   "per": 10.11,
+   "pbr": 1.8,
+   "eps": 1137.0,
+   "bps": 6378.0
+  },
+  {
+   "ticker": "060150",
+   "name": "인선이엔티",
+   "market": "KOSDAQ",
+   "market_cap_eok": 1303.0,
+   "per": 1430.0,
+   "pbr": 0.4,
+   "eps": 2.0,
+   "bps": 7160.0
+  },
+  {
+   "ticker": "049720",
+   "name": "고려신용정보",
+   "market": "KOSDAQ",
+   "market_cap_eok": 1301.0,
+   "per": 10.12,
+   "pbr": 1.99,
+   "eps": 899.0,
+   "bps": 4569.0
+  },
+  {
+   "ticker": "130580",
+   "name": "나이스디앤비",
+   "market": "KOSDAQ",
+   "market_cap_eok": 1221.0,
+   "per": 9.08,
+   "pbr": 0.98,
+   "eps": 873.0,
+   "bps": 8113.0
+  }
+ ],
+ "per_avg": 15.01,
+ "pbr_avg": 1.65,
+ "per_n": 14,
+ "pbr_n": 15
+}

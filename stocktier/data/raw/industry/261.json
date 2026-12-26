@@ -1,0 +1,162 @@
+{
+ "code": "261",
+ "name": "제약",
+ "total_members": 167,
+ "top_n": 15,
+ "members": [
+  {
+   "ticker": "207940",
+   "name": "삼성바이오로직스",
+   "market": "KOSPI",
+   "market_cap_eok": 692479.0,
+   "per": 38.76,
+   "pbr": 7.65,
+   "eps": 36792.0,
+   "bps": 186350.0
+  },
+  {
+   "ticker": "068270",
+   "name": "셀트리온",
+   "market": "KOSPI",
+   "market_cap_eok": 492114.0,
+   "per": 38.15,
+   "pbr": 2.79,
+   "eps": 5557.0,
+   "bps": 76110.0
+  },
+  {
+   "ticker": "0126Z0",
+   "name": "삼성에피스홀딩스",
+   "market": "KOSPI",
+   "market_cap_eok": 102145.0,
+   "per": 25.33,
+   "pbr": 1.65,
+   "eps": 16208.0,
+   "bps": 248716.0
+  },
+  {
+   "ticker": "326030",
+   "name": "SK바이오팜",
+   "market": "KOSPI",
+   "market_cap_eok": 66958.0,
+   "per": 17.57,
+   "pbr": 6.4,
+   "eps": 4867.0,
+   "bps": 13349.0
+  },
+  {
+   "ticker": "128940",
+   "name": "한미약품",
+   "market": "KOSPI",
+   "market_cap_eok": 56375.0,
+   "per": 30.0,
+   "pbr": 4.11,
+   "eps": 14765.0,
+   "bps": 107818.0
+  },
+  {
+   "ticker": "000100",
+   "name": "유한양행",
+   "market": "KOSPI",
+   "market_cap_eok": 54476.0,
+   "per": 25.43,
+   "pbr": 2.31,
+   "eps": 2910.0,
+   "bps": 31973.0
+  },
+  {
+   "ticker": "000250",
+   "name": "삼천당제약",
+   "market": "KOSDAQ",
+   "market_cap_eok": 45977.0,
+   "per": 343.26,
+   "pbr": 15.29,
+   "eps": 571.0,
+   "bps": 12816.0
+  },
+  {
+   "ticker": "008930",
+   "name": "한미사이언스",
+   "market": "KOSPI",
+   "market_cap_eok": 40698.0,
+   "per": 30.53,
+   "pbr": 3.83,
+   "eps": 1962.0,
+   "bps": 15626.0
+  },
+  {
+   "ticker": "310210",
+   "name": "보로노이",
+   "market": "KOSDAQ",
+   "market_cap_eok": 38167.0,
+   "per": null,
+   "pbr": 65.1,
+   "eps": -4658.0,
+   "bps": 3149.0
+  },
+  {
+   "ticker": "009420",
+   "name": "한올바이오파마",
+   "market": "KOSPI",
+   "market_cap_eok": 29882.0,
+   "per": null,
+   "pbr": 18.88,
+   "eps": -424.0,
+   "bps": 3029.0
+  },
+  {
+   "ticker": "302440",
+   "name": "SK바이오사이언스",
+   "market": "KOSPI",
+   "market_cap_eok": 29068.0,
+   "per": null,
+   "pbr": 1.7,
+   "eps": -1258.0,
+   "bps": 21768.0
+  },
+  {
+   "ticker": "141080",
+   "name": "리가켐바이오",
+   "market": "KOSDAQ",
+   "market_cap_eok": 23627.0,
+   "per": null,
+   "pbr": 3.01,
+   "eps": -5867.0,
+   "bps": 21210.0
+  },
+  {
+   "ticker": "068760",
+   "name": "셀트리온제약",
+   "market": "KOSDAQ",
+   "market_cap_eok": 18205.0,
+   "per": 37.14,
+   "pbr": 3.88,
+   "eps": 1104.0,
+   "bps": 10565.0
+  },
+  {
+   "ticker": "237690",
+   "name": "에스티팜",
+   "market": "KOSDAQ",
+   "market_cap_eok": 17161.0,
+   "per": 28.38,
+   "pbr": 2.81,
+   "eps": 2896.0,
+   "bps": 29278.0
+  },
+  {
+   "ticker": "006280",
+   "name": "녹십자",
+   "market": "KOSPI",
+   "market_cap_eok": 14339.0,
+   "per": 9.17,
+   "pbr": 0.97,
+   "eps": 13377.0,
+   "bps": 126399.0
+  }
+ ],
+ "per_avg": 34.24,
+ "pbr_avg": 3.89,
+ "per_n": 11,
+ "pbr_n": 15
+}

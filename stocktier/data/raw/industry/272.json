@@ -1,0 +1,162 @@
+{
+ "code": "272",
+ "name": "화학",
+ "total_members": 118,
+ "top_n": 15,
+ "members": [
+  {
+   "ticker": "051910",
+   "name": "LG화학",
+   "market": "KOSPI",
+   "market_cap_eok": 184952.0,
+   "per": null,
+   "pbr": 0.64,
+   "eps": -29125.0,
+   "bps": 406427.0
+  },
+  {
+   "ticker": "003670",
+   "name": "포스코퓨처엠",
+   "market": "KOSPI",
+   "market_cap_eok": 149963.0,
+   "per": 335.19,
+   "pbr": 3.77,
+   "eps": 503.0,
+   "bps": 44777.0
+  },
+  {
+   "ticker": "086520",
+   "name": "에코프로",
+   "market": "KOSDAQ",
+   "market_cap_eok": 92464.0,
+   "per": null,
+   "pbr": 4.21,
+   "eps": -103.0,
+   "bps": 16180.0
+  },
+  {
+   "ticker": "010060",
+   "name": "OCI홀딩스",
+   "market": "KOSPI",
+   "market_cap_eok": 34180.0,
+   "per": 62.69,
+   "pbr": 0.89,
+   "eps": 2932.0,
+   "bps": 206076.0
+  },
+  {
+   "ticker": "011790",
+   "name": "SKC",
+   "market": "KOSPI",
+   "market_cap_eok": 32834.0,
+   "per": null,
+   "pbr": 2.05,
+   "eps": -20015.0,
+   "bps": 32319.0
+  },
+  {
+   "ticker": "011780",
+   "name": "금호석유화학",
+   "market": "KOSPI",
+   "market_cap_eok": 26041.0,
+   "per": 7.94,
+   "pbr": 0.4,
+   "eps": 13153.0,
+   "bps": 263405.0
+  },
+  {
+   "ticker": "457190",
+   "name": "이수스페셜티케미컬",
+   "market": "KOSPI",
+   "market_cap_eok": 25535.0,
+   "per": 563.33,
+   "pbr": 19.0,
+   "eps": 150.0,
+   "bps": 4448.0
+  },
+  {
+   "ticker": "011170",
+   "name": "롯데케미칼",
+   "market": "KOSPI",
+   "market_cap_eok": 24767.0,
+   "per": null,
+   "pbr": 0.2,
+   "eps": -31282.0,
+   "bps": 291281.0
+  },
+  {
+   "ticker": "014680",
+   "name": "한솔케미칼",
+   "market": "KOSPI",
+   "market_cap_eok": 19721.0,
+   "per": 13.35,
+   "pbr": 1.72,
+   "eps": 13689.0,
+   "bps": 106118.0
+  },
+  {
+   "ticker": "003240",
+   "name": "태광산업",
+   "market": "KOSPI",
+   "market_cap_eok": 11256.0,
+   "per": 44.66,
+   "pbr": 0.21,
+   "eps": 22640.0,
+   "bps": 4795517.0
+  },
+  {
+   "ticker": "120110",
+   "name": "코오롱인더",
+   "market": "KOSPI",
+   "market_cap_eok": 11230.0,
+   "per": 8.92,
+   "pbr": 0.29,
+   "eps": 4205.0,
+   "bps": 129022.0
+  },
+  {
+   "ticker": "005070",
+   "name": "코스모신소재",
+   "market": "KOSPI",
+   "market_cap_eok": 11027.0,
+   "per": 404.88,
+   "pbr": 2.02,
+   "eps": 82.0,
+   "bps": 16474.0
+  },
+  {
+   "ticker": "000210",
+   "name": "DL",
+   "market": "KOSPI",
+   "market_cap_eok": 10059.0,
+   "per": 4.2,
+   "pbr": 0.26,
+   "eps": 11434.0,
+   "bps": 182378.0
+  },
+  {
+   "ticker": "121600",
+   "name": "나노신소재",
+   "market": "KOSDAQ",
+   "market_cap_eok": 9544.0,
+   "per": 61.42,
+   "pbr": 3.71,
+   "eps": 1283.0,
+   "bps": 21215.0
+  },
+  {
+   "ticker": "093370",
+   "name": "후성",
+   "market": "KOSPI",
+   "market_cap_eok": 9226.0,
+   "per": 26.03,
+   "pbr": 2.47,
+   "eps": 330.0,
+   "bps": 3474.0
+  }
+ ],
+ "per_avg": 31.04,
+ "pbr_avg": 0.87,
+ "per_n": 11,
+ "pbr_n": 15
+}

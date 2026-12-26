@@ -1,0 +1,162 @@
+{
+ "code": "278",
+ "name": "반도체와반도체장비",
+ "total_members": 177,
+ "top_n": 15,
+ "members": [
+  {
+   "ticker": "005930",
+   "name": "삼성전자",
+   "market": "KOSPI",
+   "market_cap_eok": 10751306.0,
+   "per": 5.78,
+   "pbr": 1.98,
+   "eps": 31809.0,
+   "bps": 92903.0
+  },
+  {
+   "ticker": "000660",
+   "name": "SK하이닉스",
+   "market": "KOSPI",
+   "market_cap_eok": 8304889.0,
+   "per": 4.49,
+   "pbr": 2.71,
+   "eps": 261625.0,
+   "bps": 433826.0
+  },
+  {
+   "ticker": "005935",
+   "name": "삼성전자우",
+   "market": "KOSPI",
+   "market_cap_eok": 1262130.0,
+   "per": 4.95,
+   "pbr": 1.69,
+   "eps": 31809.0,
+   "bps": 92903.0
+  },
+  {
+   "ticker": "402340",
+   "name": "SK스퀘어",
+   "market": "KOSPI",
+   "market_cap_eok": 939299.0,
+   "per": 2.19,
+   "pbr": 1.41,
+   "eps": 324610.0,
+   "bps": 504422.0
+  },
+  {
+   "ticker": "042700",
+   "name": "한미반도체",
+   "market": "KOSPI",
+   "market_cap_eok": 156884.0,
+   "per": 82.01,
+   "pbr": 19.98,
+   "eps": 2007.0,
+   "bps": 8240.0
+  },
+  {
+   "ticker": "036930",
+   "name": "주성엔지니어링",
+   "market": "KOSDAQ",
+   "market_cap_eok": 65771.0,
+   "per": 239.42,
+   "pbr": 10.49,
+   "eps": 591.0,
+   "bps": 13484.0
+  },
+  {
+   "ticker": "007660",
+   "name": "이수페타시스",
+   "market": "KOSPI",
+   "market_cap_eok": 54176.0,
+   "per": 24.77,
+   "pbr": 5.97,
+   "eps": 2980.0,
+   "bps": 12363.0
+  },
+  {
+   "ticker": "058470",
+   "name": "리노공업",
+   "market": "KOSDAQ",
+   "market_cap_eok": 40011.0,
+   "per": 23.74,
+   "pbr": 4.98,
+   "eps": 2211.0,
+   "bps": 10533.0
+  },
+  {
+   "ticker": "222800",
+   "name": "심텍",
+   "market": "KOSDAQ",
+   "market_cap_eok": 39903.0,
+   "per": null,
+   "pbr": 5.88,
+   "eps": -860.0,
+   "bps": 17054.0
+  },
+  {
+   "ticker": "039030",
+   "name": "이오테크닉스",
+   "market": "KOSDAQ",
+   "market_cap_eok": 36219.0,
+   "per": 33.84,
+   "pbr": 4.76,
+   "eps": 8689.0,
+   "bps": 61778.0
+  },
+  {
+   "ticker": "403870",
+   "name": "HPSP",
+   "market": "KOSDAQ",
+   "market_cap_eok": 34566.0,
+   "per": 39.25,
+   "pbr": 10.38,
+   "eps": 1070.0,
+   "bps": 4045.0
+  },
+  {
+   "ticker": "240810",
+   "name": "원익IPS",
+   "market": "KOSDAQ",
+   "market_cap_eok": 34211.0,
+   "per": 23.09,
+   "pbr": 3.13,
+   "eps": 3018.0,
+   "bps": 22234.0
+  },
+  {
+   "ticker": "031980",
+   "name": "피에스케이홀딩스",
+   "market": "KOSDAQ",
+   "market_cap_eok": 34004.0,
+   "per": 31.47,
+   "pbr": 6.04,
+   "eps": 5011.0,
+   "bps": 26122.0
+  },
+  {
+   "ticker": "000990",
+   "name": "DB하이텍",
+   "market": "KOSPI",
+   "market_cap_eok": 32528.0,
+   "per": 11.64,
+   "pbr": 1.32,
+   "eps": 6511.0,
+   "bps": 57528.0
+  },
+  {
+   "ticker": "319660",
+   "name": "피에스케이",
+   "market": "KOSDAQ",
+   "market_cap_eok": 24651.0,
+   "per": 16.55,
+   "pbr": 3.83,
+   "eps": 5142.0,
+   "bps": 22208.0
+  }
+ ],
+ "per_avg": 4.94,
+ "pbr_avg": 2.18,
+ "per_n": 14,
+ "pbr_n": 15
+}

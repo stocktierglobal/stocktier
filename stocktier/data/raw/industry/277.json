@@ -1,0 +1,162 @@
+{
+ "code": "277",
+ "name": "창업투자",
+ "total_members": 86,
+ "top_n": 15,
+ "members": [
+  {
+   "ticker": "100790",
+   "name": "미래에셋벤처투자",
+   "market": "KOSDAQ",
+   "market_cap_eok": 12404.0,
+   "per": 65.96,
+   "pbr": 3.27,
+   "eps": 354.0,
+   "bps": 7143.0
+  },
+  {
+   "ticker": "027360",
+   "name": "아주IB투자",
+   "market": "KOSDAQ",
+   "market_cap_eok": 6166.0,
+   "per": 24.71,
+   "pbr": 2.17,
+   "eps": 206.0,
+   "bps": 2349.0
+  },
+  {
+   "ticker": "041190",
+   "name": "우리기술투자",
+   "market": "KOSDAQ",
+   "market_cap_eok": 3324.0,
+   "per": 9.13,
+   "pbr": 0.38,
+   "eps": 456.0,
+   "bps": 10898.0
+  },
+  {
+   "ticker": "026890",
+   "name": "스틱인베스트먼트",
+   "market": "KOSPI",
+   "market_cap_eok": 3047.0,
+   "per": 17.78,
+   "pbr": 1.09,
+   "eps": 442.0,
+   "bps": 7184.0
+  },
+  {
+   "ticker": "241520",
+   "name": "DSC인베스트먼트",
+   "market": "KOSDAQ",
+   "market_cap_eok": 1979.0,
+   "per": 8.28,
+   "pbr": 1.41,
+   "eps": 899.0,
+   "bps": 5284.0
+  },
+  {
+   "ticker": "289080",
+   "name": "SV인베스트먼트",
+   "market": "KOSDAQ",
+   "market_cap_eok": 1684.0,
+   "per": 254.55,
+   "pbr": 2.16,
+   "eps": 11.0,
+   "bps": 1294.0
+  },
+  {
+   "ticker": "293580",
+   "name": "나우IB",
+   "market": "KOSDAQ",
+   "market_cap_eok": 1055.0,
+   "per": null,
+   "pbr": 1.01,
+   "eps": -86.0,
+   "bps": 4415.0
+  },
+  {
+   "ticker": "330730",
+   "name": "스톤브릿지벤처스",
+   "market": "KOSDAQ",
+   "market_cap_eok": 929.0,
+   "per": 3.6,
+   "pbr": 0.83,
+   "eps": 1405.0,
+   "bps": 6112.0
+  },
+  {
+   "ticker": "309960",
+   "name": "LB인베스트먼트",
+   "market": "KOSDAQ",
+   "market_cap_eok": 917.0,
+   "per": 8.32,
+   "pbr": 0.71,
+   "eps": 475.0,
+   "bps": 5590.0
+  },
+  {
+   "ticker": "021080",
+   "name": "에이티넘인베스트",
+   "market": "KOSDAQ",
+   "market_cap_eok": 871.0,
+   "per": null,
+   "pbr": 0.42,
+   "eps": -13.0,
+   "bps": 4297.0
+  },
+  {
+   "ticker": "307930",
+   "name": "컴퍼니케이",
+   "market": "KOSDAQ",
+   "market_cap_eok": 852.0,
+   "per": 14.6,
+   "pbr": 1.03,
+   "eps": 374.0,
+   "bps": 5324.0
+  },
+  {
+   "ticker": "440290",
+   "name": "HB인베스트먼트",
+   "market": "KOSDAQ",
+   "market_cap_eok": 465.0,
+   "per": 7.83,
+   "pbr": 0.52,
+   "eps": 216.0,
+   "bps": 3282.0
+  },
+  {
+   "ticker": "019550",
+   "name": "SBI인베스트먼트",
+   "market": "KOSDAQ",
+   "market_cap_eok": 427.0,
+   "per": 3.21,
+   "pbr": 0.28,
+   "eps": 165.0,
+   "bps": 1925.0
+  },
+  {
+   "ticker": "246690",
+   "name": "TS인베스트먼트",
+   "market": "KOSDAQ",
+   "market_cap_eok": 382.0,
+   "per": 4.16,
+   "pbr": 0.39,
+   "eps": 400.0,
+   "bps": 4271.0
+  },
+  {
+   "ticker": "027830",
+   "name": "대성창투",
+   "market": "KOSDAQ",
+   "market_cap_eok": 377.0,
+   "per": 7.67,
+   "pbr": 0.37,
+   "eps": 455.0,
+   "bps": 9484.0
+  }
+ ],
+ "per_avg": 16.65,
+ "pbr_avg": 1.12,
+ "per_n": 13,
+ "pbr_n": 15
+}

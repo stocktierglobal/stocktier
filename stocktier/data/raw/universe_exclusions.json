@@ -1,0 +1,44 @@
+[
+ {
+  "market": "KOSDAQ",
+  "ticker": "0158J0",
+  "name": "제논",
+  "reason": "상장 이력 1거래일(<120)",
+  "trading_value_eok": 16342
+ },
+ {
+  "market": "KOSDAQ",
+  "ticker": "0091L0",
+  "name": "엔키화이트햇",
+  "reason": "상장 이력 10거래일(<120)",
+  "trading_value_eok": 7680
+ },
+ {
+  "market": "KOSDAQ",
+  "ticker": "480200",
+  "name": "인터엑스",
+  "reason": "상장 이력 4거래일(<120)",
+  "trading_value_eok": 2169
+ },
+ {
+  "market": "KOSDAQ",
+  "ticker": "273940",
+  "name": "데스틴파워",
+  "reason": "상장 이력 3거래일(<120)",
+  "trading_value_eok": 1607
+ },
+ {
+  "market": "KOSDAQ",
+  "ticker": "0012G0",
+  "name": "다비오",
+  "reason": "상장 이력 5거래일(<120)",
+  "trading_value_eok": 737
+ },
+ {
+  "market": "KOSDAQ",
+  "ticker": "0159M0",
+  "name": "엠디에스코리아",
+  "reason": "상장 이력 2거래일(<120)",
+  "trading_value_eok": 606
+ }
+]

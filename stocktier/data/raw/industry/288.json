@@ -1,0 +1,142 @@
+{
+ "code": "288",
+ "name": "건강관리기술",
+ "total_members": 13,
+ "top_n": 15,
+ "members": [
+  {
+   "ticker": "328130",
+   "name": "루닛",
+   "market": "KOSDAQ",
+   "market_cap_eok": 10208.0,
+   "per": null,
+   "pbr": 3.75,
+   "eps": -1530.0,
+   "bps": 3652.0
+  },
+  {
+   "ticker": "458870",
+   "name": "씨어스",
+   "market": "KOSDAQ",
+   "market_cap_eok": 7608.0,
+   "per": 22.7,
+   "pbr": 11.19,
+   "eps": 874.0,
+   "bps": 1773.0
+  },
+  {
+   "ticker": "394800",
+   "name": "쓰리빌리언",
+   "market": "KOSDAQ",
+   "market_cap_eok": 3508.0,
+   "per": 234.47,
+   "pbr": 13.84,
+   "eps": 47.0,
+   "bps": 796.0
+  },
+  {
+   "ticker": "071200",
+   "name": "인피니트헬스케어",
+   "market": "KOSDAQ",
+   "market_cap_eok": 2408.0,
+   "per": 8.12,
+   "pbr": 1.13,
+   "eps": 1216.0,
+   "bps": 8725.0
+  },
+  {
+   "ticker": "032620",
+   "name": "GC메디아이",
+   "market": "KOSDAQ",
+   "market_cap_eok": 2140.0,
+   "per": 82.0,
+   "pbr": 1.41,
+   "eps": 50.0,
+   "bps": 2905.0
+  },
+  {
+   "ticker": "035610",
+   "name": "솔본",
+   "market": "KOSDAQ",
+   "market_cap_eok": 1367.0,
+   "per": 65.79,
+   "pbr": 0.64,
+   "eps": 76.0,
+   "bps": 7813.0
+  },
+  {
+   "ticker": "386380",
+   "name": "스카이랩스",
+   "market": "KOSDAQ",
+   "market_cap_eok": 1278.0,
+   "per": null,
+   "pbr": 4.09,
+   "eps": -4043.0,
+   "bps": 1667.0
+  },
+  {
+   "ticker": "338220",
+   "name": "뷰노",
+   "market": "KOSDAQ",
+   "market_cap_eok": 993.0,
+   "per": null,
+   "pbr": 4.13,
+   "eps": -1002.0,
+   "bps": 1717.0
+  },
+  {
+   "ticker": "099750",
+   "name": "이지케어텍",
+   "market": "KOSDAQ",
+   "market_cap_eok": 952.0,
+   "per": 28.22,
+   "pbr": 2.17,
+   "eps": 247.0,
+   "bps": 3207.0
+  },
+  {
+   "ticker": "380550",
+   "name": "뉴로핏",
+   "market": "KOSDAQ",
+   "market_cap_eok": 861.0,
+   "per": null,
+   "pbr": 3.14,
+   "eps": -1837.0,
+   "bps": 2247.0
+  },
+  {
+   "ticker": "032850",
+   "name": "비트컴퓨터",
+   "market": "KOSDAQ",
+   "market_cap_eok": 821.0,
+   "per": 9.96,
+   "pbr": 0.96,
+   "eps": 496.0,
+   "bps": 5155.0
+  },
+  {
+   "ticker": "322510",
+   "name": "제이엘케이",
+   "market": "KOSDAQ",
+   "market_cap_eok": 647.0,
+   "per": null,
+   "pbr": 2.1,
+   "eps": -652.0,
+   "bps": 1200.0
+  },
+  {
+   "ticker": "384470",
+   "name": "코어라인소프트",
+   "market": "KOSDAQ",
+   "market_cap_eok": 404.0,
+   "per": null,
+   "pbr": 3.89,
+   "eps": -688.0,
+   "bps": 579.0
+  }
+ ],
+ "per_avg": 23.22,
+ "pbr_avg": 2.77,
+ "per_n": 7,
+ "pbr_n": 13
+}

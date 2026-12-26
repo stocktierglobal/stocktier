@@ -1,0 +1,122 @@
+{
+ "code": "301",
+ "name": "은행",
+ "total_members": 11,
+ "top_n": 15,
+ "members": [
+  {
+   "ticker": "105560",
+   "name": "KB금융",
+   "market": "KOSPI",
+   "market_cap_eok": 509686.0,
+   "per": 8.33,
+   "pbr": 0.82,
+   "eps": 17248.0,
+   "bps": 174382.0
+  },
+  {
+   "ticker": "055550",
+   "name": "신한지주",
+   "market": "KOSPI",
+   "market_cap_eok": 397641.0,
+   "per": 7.4,
+   "pbr": 0.67,
+   "eps": 11602.0,
+   "bps": 128705.0
+  },
+  {
+   "ticker": "086790",
+   "name": "하나금융지주",
+   "market": "KOSPI",
+   "market_cap_eok": 306487.0,
+   "per": 7.5,
+   "pbr": 0.66,
+   "eps": 15189.0,
+   "bps": 172601.0
+  },
+  {
+   "ticker": "316140",
+   "name": "우리금융지주",
+   "market": "KOSPI",
+   "market_cap_eok": 222124.0,
+   "per": 7.41,
+   "pbr": 0.56,
+   "eps": 4071.0,
+   "bps": 53398.0
+  },
+  {
+   "ticker": "024110",
+   "name": "기업은행",
+   "market": "KOSPI",
+   "market_cap_eok": 150395.0,
+   "per": 5.65,
+   "pbr": 0.4,
+   "eps": 3339.0,
+   "bps": 47313.0
+  },
+  {
+   "ticker": "323410",
+   "name": "카카오뱅크",
+   "market": "KOSPI",
+   "market_cap_eok": 103953.0,
+   "per": 18.09,
+   "pbr": 1.54,
+   "eps": 1205.0,
+   "bps": 14172.0
+  },
+  {
+   "ticker": "175330",
+   "name": "JB금융지주",
+   "market": "KOSPI",
+   "market_cap_eok": 45232.0,
+   "per": 6.29,
+   "pbr": 0.73,
+   "eps": 3857.0,
+   "bps": 33155.0
+  },
+  {
+   "ticker": "138930",
+   "name": "BNK금융지주",
+   "market": "KOSPI",
+   "market_cap_eok": 42712.0,
+   "per": 6.48,
+   "pbr": 0.39,
+   "eps": 2147.0,
+   "bps": 35834.0
+  },
+  {
+   "ticker": "139130",
+   "name": "iM금융지주",
+   "market": "KOSPI",
+   "market_cap_eok": 25615.0,
+   "per": 6.12,
+   "pbr": 0.4,
+   "eps": 2672.0,
+   "bps": 40488.0
+  },
+  {
+   "ticker": "279570",
+   "name": "케이뱅크",
+   "market": "KOSPI",
+   "market_cap_eok": 19149.0,
+   "per": 16.68,
+   "pbr": 0.78,
+   "eps": 283.0,
+   "bps": 6088.0
+  },
+  {
+   "ticker": "006220",
+   "name": "제주은행",
+   "market": "KOSPI",
+   "market_cap_eok": 3315.0,
+   "per": 20.78,
+   "pbr": 0.48,
+   "eps": 422.0,
+   "bps": 18401.0
+  }
+ ],
+ "per_avg": 7.69,
+ "pbr_avg": 0.66,
+ "per_n": 11,
+ "pbr_n": 11
+}

@@ -1,0 +1,162 @@
+{
+ "code": "304",
+ "name": "철강",
+ "total_members": 59,
+ "top_n": 15,
+ "members": [
+  {
+   "ticker": "005490",
+   "name": "POSCO홀딩스",
+   "market": "KOSPI",
+   "market_cap_eok": 221084.0,
+   "per": 19.13,
+   "pbr": 0.38,
+   "eps": 14587.0,
+   "bps": 742630.0
+  },
+  {
+   "ticker": "004020",
+   "name": "현대제철",
+   "market": "KOSPI",
+   "market_cap_eok": 42102.0,
+   "per": 83.69,
+   "pbr": 0.22,
+   "eps": 377.0,
+   "bps": 145950.0
+  },
+  {
+   "ticker": "001430",
+   "name": "세아베스틸지주",
+   "market": "KOSPI",
+   "market_cap_eok": 14560.0,
+   "per": 34.76,
+   "pbr": 0.76,
+   "eps": 1168.0,
+   "bps": 53509.0
+  },
+  {
+   "ticker": "058650",
+   "name": "세아홀딩스",
+   "market": "KOSPI",
+   "market_cap_eok": 5369.0,
+   "per": 5.69,
+   "pbr": 0.23,
+   "eps": 23251.0,
+   "bps": 576700.0
+  },
+  {
+   "ticker": "003030",
+   "name": "세아제강지주",
+   "market": "KOSPI",
+   "market_cap_eok": 5260.0,
+   "per": null,
+   "pbr": 0.28,
+   "eps": -32329.0,
+   "bps": 450914.0
+  },
+  {
+   "ticker": "009520",
+   "name": "포스코엠텍",
+   "market": "KOSDAQ",
+   "market_cap_eok": 4726.0,
+   "per": 25.74,
+   "pbr": 3.66,
+   "eps": 441.0,
+   "bps": 3104.0
+  },
+  {
+   "ticker": "460860",
+   "name": "동국제강",
+   "market": "KOSPI",
+   "market_cap_eok": 4703.0,
+   "per": 44.3,
+   "pbr": 0.25,
+   "eps": 214.0,
+   "bps": 38115.0
+  },
+  {
+   "ticker": "002240",
+   "name": "고려제강",
+   "market": "KOSPI",
+   "market_cap_eok": 4523.0,
+   "per": 212.03,
+   "pbr": 0.25,
+   "eps": 79.0,
+   "bps": 66881.0
+  },
+  {
+   "ticker": "016380",
+   "name": "KG스틸",
+   "market": "KOSPI",
+   "market_cap_eok": 4465.0,
+   "per": 2.31,
+   "pbr": 0.2,
+   "eps": 1937.0,
+   "bps": 22786.0
+  },
+  {
+   "ticker": "104700",
+   "name": "한국철강",
+   "market": "KOSPI",
+   "market_cap_eok": 4126.0,
+   "per": null,
+   "pbr": 0.48,
+   "eps": -390.0,
+   "bps": 23776.0
+  },
+  {
+   "ticker": "001940",
+   "name": "KISCO홀딩스",
+   "market": "KOSPI",
+   "market_cap_eok": 3899.0,
+   "per": null,
+   "pbr": 0.29,
+   "eps": -1295.0,
+   "bps": 94812.0
+  },
+  {
+   "ticker": "001230",
+   "name": "동국홀딩스",
+   "market": "KOSPI",
+   "market_cap_eok": 3483.0,
+   "per": 8.21,
+   "pbr": 0.19,
+   "eps": 273.0,
+   "bps": 12092.0
+  },
+  {
+   "ticker": "306200",
+   "name": "세아제강",
+   "market": "KOSPI",
+   "market_cap_eok": 3392.0,
+   "per": 5.46,
+   "pbr": 0.29,
+   "eps": 21924.0,
+   "bps": 409117.0
+  },
+  {
+   "ticker": "084010",
+   "name": "대한제강",
+   "market": "KOSPI",
+   "market_cap_eok": 2788.0,
+   "per": null,
+   "pbr": 0.3,
+   "eps": -378.0,
+   "bps": 26983.0
+  },
+  {
+   "ticker": "002710",
+   "name": "TCC스틸",
+   "market": "KOSPI",
+   "market_cap_eok": 2569.0,
+   "per": null,
+   "pbr": 1.14,
+   "eps": -947.0,
+   "bps": 8570.0
+  }
+ ],
+ "per_avg": 18.45,
+ "pbr_avg": 0.34,
+ "per_n": 10,
+ "pbr_n": 15
+}
