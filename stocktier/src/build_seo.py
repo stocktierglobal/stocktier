@@ -25,6 +25,7 @@ from html.parser import HTMLParser
 from urllib.parse import urlsplit
 
 from ga4 import GA4_BLOCK, has_single_ga4, strip_ga4
+from adsense import ADSENSE_BLOCK, ADSENSE_CLIENT, ADS_TXT_BLOCK, ADS_TXT_LINE, has_single_adsense, strip_adsense
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = os.path.join(ROOT, "site")
@@ -593,6 +594,7 @@ def stock_page(s, mk, meta, stocks):
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#090A0D">
 {GA4_BLOCK}
+{ADSENSE_BLOCK}
 <title data-ko="{e(title_ko)}" data-en="{e(title_en)}">{e(title_ko)}</title>
 <meta name="description" content="{e(desc_ko)}" data-ko="{e(desc_ko)}" data-en="{e(desc_en)}">
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -753,8 +755,10 @@ def build(global_json_path=None):
     robots = "User-agent: *\nAllow: /\n\nSitemap: https://stocktierglobal.com/sitemap.xml\n"
     with open(os.path.join(SITE, "robots.txt"), "w", encoding="utf-8") as f:
         f.write(robots)
+    with open(os.path.join(SITE, "ads.txt"), "w", encoding="utf-8") as f:
+        f.write(ADS_TXT_BLOCK)
 
-    print(f"  SEO: 종목 페이지 {len(pages)}개 (" + " · ".join(f"{mk} {counts.get(mk, 0)}" for mk in order if mk in counts) + f") · sitemap {len(sitemap_urls)} URL · robots.txt")
+    print(f"  SEO: 종목 페이지 {len(pages)}개 (" + " · ".join(f"{mk} {counts.get(mk, 0)}" for mk in order if mk in counts) + f") · sitemap {len(sitemap_urls)} URL · robots.txt · ads.txt")
     ok, checks = validate_site(data, pages, sitemap_urls)
     print("\n=== SEO 정적 페이지 검증 ===")
     for name, passed, detail in checks:
@@ -861,7 +865,7 @@ def validate_site(data, pages, sitemap_urls):
         f"{len(pages)}/{expected_total} (" + " · ".join(f"{mk} {sum(1 for p in pages if '/' + mk.lower() + '/' in p['url'])}" for mk in ALL_MARKETS) + ")")
 
     # 1) 종목 페이지 필수 요소
-    bad_canon, bad_meta, bad_og, bad_body, bad_cta, bad_ga, titles, descs = [], [], [], [], [], [], {}, {}
+    bad_canon, bad_meta, bad_og, bad_body, bad_cta, bad_ga, bad_ads, titles, descs = [], [], [], [], [], [], [], {}, {}
     dup_titles, dup_desc = [], []
     for p in pages:
         path = p["path"]
@@ -871,6 +875,8 @@ def validate_site(data, pages, sitemap_urls):
         txt, c = _parse_html(path)
         if not has_single_ga4(txt):
             bad_ga.append(p["url"])
+        if not has_single_adsense(txt):
+            bad_ads.append(p["url"])
         metas = {m.get("name") or m.get("property"): (m.get("content") or "") for m in c.metas if m.get("name") or m.get("property")}
         canonical = ""
         for t, a, v in c.links:
@@ -904,10 +910,13 @@ def validate_site(data, pages, sitemap_urls):
     add("메인 앱 CTA 링크", not bad_cta, f"{len(pages) - len(bad_cta)}/{len(pages)} 포함")
     add("GA4 태그 삽입(종목 페이지 · G-6FMZCMGSNY)", not bad_ga,
         f"{len(pages) - len(bad_ga)}/{len(pages)} 페이지에 블록 정확히 1개" + (f", 이상 {bad_ga[:3]}" if bad_ga else ""))
+    add("AdSense 스크립트 삽입(종목 페이지 · ca-pub-5013525445530690)", not bad_ads,
+        f"{len(pages) - len(bad_ads)}/{len(pages)} 페이지에 블록 정확히 1개" + (f", 이상 {bad_ads[:3]}" if bad_ads else ""))
 
     # 2) 가이드/정책 페이지 6개
     missing_guides = []
     bad_ga_guides = []
+    bad_ads_guides = []
     for slug in GUIDE_SLUGS:
         gp = os.path.join(SITE, slug, "index.html")
         if not os.path.exists(gp):
@@ -916,6 +925,8 @@ def validate_site(data, pages, sitemap_urls):
         txt, c = _parse_html(gp)
         if not has_single_ga4(txt):
             bad_ga_guides.append(slug)
+        if not has_single_adsense(txt):
+            bad_ads_guides.append(slug)
         metas = {m.get("name"): (m.get("content") or "") for m in c.metas if m.get("name")}
         lang4 = all(f'data-set-lang="{lg}"' in txt for lg in ("ko", "en", "ja", "zh", "id"))
         if not (c.titles and metas.get("description") and c.has_ko and c.has_en and lang4 and f"https://stocktierglobal.com/{slug}/" in txt):
@@ -924,6 +935,8 @@ def validate_site(data, pages, sitemap_urls):
         "methodology · glossary · about · privacy · terms · disclaimer" if not missing_guides else f"누락/불완비: {missing_guides}")
     add("GA4 태그 삽입(가이드·정책 6페이지)", not bad_ga_guides,
         f"{len(GUIDE_SLUGS) - len(bad_ga_guides)}/{len(GUIDE_SLUGS)} 페이지에 블록 정확히 1개" + (f", 이상 {bad_ga_guides}" if bad_ga_guides else ""))
+    add("AdSense 스크립트 삽입(가이드·정책 6페이지)", not bad_ads_guides,
+        f"{len(GUIDE_SLUGS) - len(bad_ads_guides)}/{len(GUIDE_SLUGS)} 페이지에 블록 정확히 1개" + (f", 이상 {bad_ads_guides}" if bad_ads_guides else ""))
 
     # 3) sitemap
     sm_path = os.path.join(SITE, "sitemap.xml")
@@ -948,6 +961,12 @@ def validate_site(data, pages, sitemap_urls):
     rb_txt = open(rb_path, encoding="utf-8").read() if os.path.exists(rb_path) else ""
     add("robots.txt · Sitemap 지정", os.path.exists(rb_path) and "Sitemap: https://stocktierglobal.com/sitemap.xml" in rb_txt,
         "User-agent: * · Allow: / · Sitemap 연결" if rb_txt else "없음")
+
+    adstxt_path = os.path.join(SITE, "ads.txt")
+    adstxt_txt = open(adstxt_path, encoding="utf-8").read() if os.path.exists(adstxt_path) else ""
+    adstxt_lines = [ln.strip() for ln in adstxt_txt.splitlines() if ln.strip()]
+    add("ads.txt · AdSense 게시자 직거래 라인", adstxt_lines == [ADS_TXT_LINE],
+        adstxt_lines[0] if adstxt_lines == [ADS_TXT_LINE] else f"없음/불일치: {adstxt_txt.strip()[:80] or '파일 없음'}")
 
     # 4) 깨진 내부 링크 (전체 종목 + 가이드 6 페이지)
     broken = []
@@ -978,13 +997,17 @@ def validate_site(data, pages, sitemap_urls):
                and 'name="st-runtime" content="site"' in site_txt
                and all(f"FLAGS" in site_txt and x in site_txt for x in ("CN/HK", "DEFAULT_LOCALE", "LANGS")))
     mini_ok = ('name="st-runtime" content="mini"' in mini_txt and "openSiteInfo" in mini_txt
-               and 'id="footNav"' in mini_txt and len(mini_txt) == len(strip_ga4(site_txt)))
+               and 'id="footNav"' in mini_txt and len(mini_txt) == len(strip_adsense(strip_ga4(site_txt))))
     add("메인 사이트 푸터 내비 · query 진입", foot_ok, "footNav · renderFootNav · parseQuery · st-runtime=site")
-    add("미니앱 빌드 · 푸터 모달 전환", mini_ok, "mini-apps/stocktier/index.html · st-runtime=mini · openSiteInfo · GA4 제외")
+    add("미니앱 빌드 · 푸터 모달 전환", mini_ok, "mini-apps/stocktier/index.html · st-runtime=mini · openSiteInfo · GA4·AdSense 제외")
     site_ga = has_single_ga4(site_txt)
     mini_ga = "G-6FMZCMGSNY" in mini_txt or "googletagmanager.com/gtag/js" in mini_txt
     add("GA4 태그 삽입(홈 index.html · 미니앱 제외)", site_ga and not mini_ga,
         f"홈 블록 정확히 1개 {'OK' if site_ga else 'FAIL'} · 미니앱 사본 {'포함됨(FAIL)' if mini_ga else '0개(OK)'}")
+    site_ads = has_single_adsense(site_txt)
+    mini_ads = ADSENSE_CLIENT in mini_txt or "pagead2.googlesyndication.com" in mini_txt
+    add("AdSense 스크립트 삽입(홈 index.html · 미니앱 제외)", site_ads and not mini_ads,
+        f"홈 블록 정확히 1개 {'OK' if site_ads else 'FAIL'} · 미니앱 사본 {'포함됨(FAIL)' if mini_ads else '0개(OK)'}")
     return ok_all, checks
 
 
