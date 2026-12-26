@@ -50,6 +50,7 @@
   "4911.T",
   "7832.T",
   "8136.T",
+  "285A.T",
   "^N225"
  ],
  "chart_meta": {
@@ -552,6 +553,16 @@
    "first": "20251225",
    "last": "20261225",
    "price": 961.1
+  },
+  "285A.T": {
+   "exchange": "Tokyo",
+   "currency": "JPY",
+   "instrumentType": "EQUITY",
+   "longName": "Kioxia Holdings Corporation",
+   "bars": 243,
+   "first": "20251225",
+   "last": "20261225",
+   "price": 8847.0
   },
   "^N225": {
    "exchange": "Osaka",
@@ -1156,6 +1167,18 @@
   "8136.T": {
    "ticker": "8136.T",
    "group": "consumer",
+   "kind": "stock",
+   "status": "ok",
+   "history_days": 243,
+   "first_date": "2025-12-25",
+   "last_date": "2026-12-25",
+   "benchmark": "^N225",
+   "invert": false,
+   "fundamentals": true
+  },
+  "285A.T": {
+   "ticker": "285A.T",
+   "group": "tech",
    "kind": "stock",
    "status": "ok",
    "history_days": 243,

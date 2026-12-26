@@ -348,5 +348,12 @@
   "standard_hours": 5.5,
   "early_close": false,
   "volume_factor": 1.0
+ },
+ "285A.T": {
+  "date": "20261225",
+  "session_hours": 5.5,
+  "standard_hours": 5.5,
+  "early_close": false,
+  "volume_factor": 1.0
  }
 }

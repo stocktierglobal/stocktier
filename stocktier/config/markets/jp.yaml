@@ -35,8 +35,8 @@ groups:
     name_en: Semiconductors · Electronics · IT · Telecom
     name_ja: 半導体・電子・IT・通信
     name_zh: 半导体·电子·IT·通信
-    expect: 20
-    rule: "반도체 장비·전자부품·IT 서비스·통신 대표주 20종목 — 5축 100점, 거래대금·자금유입 25점"
+    expect: 21
+    rule: "반도체 장비·전자부품·IT 서비스·통신 대표주 21종목 — 5축 100점, 거래대금·자금유입 25점"
   - key: auto
     name: 자동차·중공업·소재·에너지
     name_en: Autos · Heavy Industry · Materials · Energy
@@ -61,8 +61,8 @@ groups:
 universe:
   - market: JP
     file: config/universe/jp.csv
-    expect: 50
-    rule: "일본 개인투자자 관심도 높은 도쿄증권거래소 대표 대형주 50종목 — Yahoo Finance 1년 일봉(최신 거래일이 닛케이 225 최신 거래일과 일치·거래정지 없음) + 펀더멘털 조회 안정 종목만 편입"
+    expect: 51
+    rule: "일본 개인투자자 관심도 높은 도쿄증권거래소 대표 대형주 51종목 — Yahoo Finance 1년 일봉(최신 거래일이 닛케이 225 최신 거래일과 일치·거래정지 없음) + 펀더멘털 조회 안정 종목만 편입"
 outputs:
   processed: data/processed/jp_scored.json
   site_json: site/data/jp_latest.json

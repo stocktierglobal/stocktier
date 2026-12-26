@@ -842,7 +842,7 @@
     },
     JP: {
       ko: [
-        ['<b>유니버스</b> — 도쿄증권거래소 대표 대형주 50종목: 반도체·전자·IT·통신 20 + 자동차·중공업·소재·에너지 8 + 금융·상사·부동산 10 + 소비재·헬스케어·엔터 12. Yahoo Finance 1년 일봉(최신 거래일이 닛케이 225와 일치)과 펀더멘털 조회가 안정적인 종목만 편입.'],
+        ['<b>유니버스</b> — 도쿄증권거래소 대표 대형주 51종목: 반도체·전자·IT·통신 21 + 자동차·중공업·소재·에너지 8 + 금융·상사·부동산 10 + 소비재·헬스케어·엔터 12. Yahoo Finance 1년 일봉(최신 거래일이 닛케이 225와 일치)과 펀더멘털 조회가 안정적인 종목만 편입.'],
         ['<b>5대 영역 100점</b> — 추세·위치 25 + 닛케이 225 대비 상대강도 25 + 거래대금·자금유입 25 + 모멘텀 15 + 가치 10. 일본 주식은 일별 투자자별 수급 데이터가 제한되어 거래대금 급증도(15)+5일 거래대금 추세(10)로 대체.'],
         ['<b>등급</b> — S 88+ (총점 88+·상대강도 20+·추세 20+·정배열 모두 충족) / A 72~87 / B 55~71 / C 55 미만. 상대강도 10점 이하 최대 A, 0점 최대 B, 60·120일선 하락 역배열 최대 A, 볼린저 하단 터치 후 양봉 전환 없으면 최대 B, 손익비 1.5 미만 1단계 강등.'],
         ['<b>가격대</b> — 최근 일봉(20/60/120일선, 볼린저밴드(20,2), RSI(14), ATR(14))으로 산출. 엔화(¥) 정수 표시, 표시 %는 지지 참고대 평균 대비 거리.'],
@@ -851,7 +851,7 @@
         ['<b>데이터</b> — Yahoo Finance chart(일봉 OHLCV)·quoteSummary(PER·PBR·시총·섹터). 도쿄 정규장(09:00–15:30 JST) 종가 기준.']
       ],
       en: [
-        ['<b>Universe</b> — 50 Tokyo Stock Exchange large caps: semiconductors/electronics/IT/telecom 20 + autos/heavy industry/materials/energy 8 + finance/trading houses/real estate 10 + consumer/healthcare/entertainment 12. Only names with a complete Yahoo Finance 1-year daily history (latest session matches the Nikkei 225) and stable fundamentals are included.'],
+        ['<b>Universe</b> — 51 Tokyo Stock Exchange large caps: semiconductors/electronics/IT/telecom 21 + autos/heavy industry/materials/energy 8 + finance/trading houses/real estate 10 + consumer/healthcare/entertainment 12. Only names with a complete Yahoo Finance 1-year daily history (latest session matches the Nikkei 225) and stable fundamentals are included.'],
         ['<b>5-axis 100 points</b> — Trend & position 25 + Relative strength vs Nikkei 225 25 + Trading value &amp; fund flow 25 + Momentum 15 + Valuation 10. Japanese investor-level flow is limited, so trading-value surge (15) and 5-day trading-value trend (10) are used instead.'],
         ['<b>Grades</b> — S ≥88 (total 88+, RS 20+, trend 20+, bullish alignment) / A 72–87 / B 55–71 / C &lt;55. RS ≤10 → max A, RS 0 → max B; falling 60/120-day bear alignment → max A; lower-band touch without bullish reversal → max B; risk/reward &lt;1.5 → one-step downgrade.'],
         ['<b>Reference levels</b> — daily OHLCV (20/60/120-day MAs, Bollinger 20,2, RSI 14, ATR 14). Prices are shown in yen (¥, integer); percentages are measured against the support-zone average.'],
@@ -860,7 +860,7 @@
         ['<b>Data</b> — Yahoo Finance chart (daily OHLCV) and quoteSummary (PER, PBR, market cap, sector). Tokyo regular session (09:00–15:30 JST) close.']
       ],
       ja: [
-        ['<b>ユニバース</b> — 東京証券取引所の代表的な大型株50銘柄：半導体・電子・IT・通信 20 ＋ 自動車・重工業・素材・エネルギー 8 ＋ 金融・商社・不動産 10 ＋ 消費財・ヘルスケア・エンタメ 12。Yahoo Financeの1年日足（最新取引日が日経平均と一致）とファンダメンタル取得が安定した銘柄のみ採用。'],
+        ['<b>ユニバース</b> — 東京証券取引所の代表的な大型株51銘柄：半導体・電子・IT・通信 21 ＋ 自動車・重工業・素材・エネルギー 8 ＋ 金融・商社・不動産 10 ＋ 消費財・ヘルスケア・エンタメ 12。Yahoo Financeの1年日足（最新取引日が日経平均と一致）とファンダメンタル取得が安定した銘柄のみ採用。'],
         ['<b>5軸100点</b> — トレンド・位置 25 ＋ 日経平均比相対強度 25 ＋ 売買代金・資金流入 25 ＋ モメンタム 15 ＋ バリュエーション 10。日本株は投資家別の日次需給が限られるため、売買代金急増度(15)＋5日売買代金トレンド(10)で代替。'],
         ['<b>評価</b> — S 88+（総合88+・相対強度20+・トレンド20+・順配列のすべて充足）／A 72〜87／B 55〜71／C 55未満。相対強度10点以下は上限A、0点は上限B、60・120日線下落の逆配列は上限A、下バンドタッチ後に陽線転換なしは上限B、リスクリワード1.5未満は1段階格下げ。'],
         ['<b>参考価格帯</b> — 日足（20/60/120日線、ボリンジャーバンド(20,2)、RSI(14)、ATR(14)）で算出。円（¥）整数表示、表示%はサポート参考帯平均比。'],
@@ -869,7 +869,7 @@
         ['<b>データ</b> — Yahoo Finance chart（日足OHLCV）・quoteSummary（PER・PBR・時価総額・セクター）。東京通常取引（09:00–15:30 JST）終値基準。']
       ],
       zh: [
-        ['<b>标的范围</b> — 东京证券交易所代表大型股50只：半导体·电子·IT·通信 20 ＋ 汽车·重工业·材料·能源 8 ＋ 金融·商社·房地产 10 ＋ 消费·医疗健康·娱乐 12。仅收录 Yahoo Finance 1年日线完整（最新交易日与日经225一致）且基本面数据稳定的标的。'],
+        ['<b>标的范围</b> — 东京证券交易所代表大型股51只：半导体·电子·IT·通信 21 ＋ 汽车·重工业·材料·能源 8 ＋ 金融·商社·房地产 10 ＋ 消费·医疗健康·娱乐 12。仅收录 Yahoo Finance 1年日线完整（最新交易日与日经225一致）且基本面数据稳定的标的。'],
         ['<b>五轴100分</b> — 趋势与位置 25 ＋ 相对日经225强度 25 ＋ 成交额与资金流向 25 ＋ 动量 15 ＋ 估值 10。日本股票缺少每日投资者分类数据，改用成交额激增度(15)＋5日成交额趋势(10)替代。'],
         ['<b>等级</b> — S 88+（总分88+、相对强度20+、趋势20+且多头排列全部满足）／A 72~87／B 55~71／C 55以下。相对强度≤10分最高A、0分最高B，60/120日均线下行空头排列最高A，触及布林下轨后未收阳线最高B，盈亏比低于1.5降一档。'],
         ['<b>参考价位</b> — 以日线（20/60/120日均线、布林带(20,2)、RSI(14)、ATR(14)）计算。以日元(¥)整数显示，所示%为相对支撑参考区均值的距离。'],
