@@ -620,14 +620,18 @@ def compute_levels(ind, grade, cfg, surge=False, leveraged=False):
     if grade in ("S", "A"):
         cap_val = max(bbu, high60 if high60 is not None else bbu)
         target_raw = sup_avg + lv["resistance_sa_r"] * R
+        min_target = sup_avg + lv.get("resistance_sa_min_r", 1.5) * R
         if cap_val >= target_raw:
             resistance, res_basis, res_basis_en = target_raw, f"{lv['resistance_sa_r']:.0f}R 목표", f"{lv['resistance_sa_r']:.0f}R target"
-        else:
+        elif cap_val >= min_target:
             resistance = cap_val
             if high60 is not None and high60 >= bbu:
                 res_basis, res_basis_en = "60일 고점 기준", "60-day high"
             else:
                 res_basis, res_basis_en = "볼린저 상단 기준", "Upper Bollinger band"
+        else:
+            # 60일 전고점·볼린저 상단이 1.5R도 안 될 만큼 가깝다(고점 부근·저변동성) → 1.5R 목표 사용
+            resistance, res_basis, res_basis_en = min_target, f"{lv.get('resistance_sa_min_r', 1.5):.1f}R 목표", f"{lv.get('resistance_sa_min_r', 1.5):.1f}R target"
     else:
         cands = [x for x in (bbm, ma60) if x is not None and x > close]
         target_raw = sup_avg + lv["resistance_bc_r"] * R
@@ -751,6 +755,21 @@ def score_market(kind, bars, index_by_date, cfg, kr=None, us=None):
             notes.append(cap_msg[0])
             notes_en.append(cap_msg[1])
 
+    # 1-b) 정배열 필수 게이트(일반 주식, ETF 제외) — 정배열 미충족 종목은 S·A 불가, 최대 B
+    if model == "five" and gates.get("a_require_bullish_align") and not bullish_align:
+        if GRADE_RANK[grade] > GRADE_RANK["B"]:
+            notes.append("정배열 미충족 → 최대 B")
+            notes_en.append("Bullish alignment not met → capped at B")
+        grade = cap_grade(grade, "B")
+
+    # 1-c) 당일 급등 상한 — 당일 +7% 이상 급등 종목은 S·A 진입 차단, 최대 B
+    surge = bool(ind["change_pct"] is not None and ind["change_pct"] >= gates["surge_pct"])
+    surge_cap = gates.get("surge_cap_grade")
+    if surge and surge_cap and GRADE_RANK[grade] > GRADE_RANK[surge_cap]:
+        notes.append(f"당일 +{ind['change_pct']:.1f}% 급등 → 최대 {surge_cap}")
+        notes_en.append(f"Surged +{ind['change_pct']:.1f}% today → capped at {surge_cap}")
+        grade = cap_grade(grade, surge_cap)
+
     # 2) 상대강도 제한
     rs_cap_b = gates["rs_cap_b_at"]
     rs_cap_a = eg["rs_cap_a_at_or_below"] if model == "etf4" else gates["rs_cap_a_at_or_below"]
@@ -797,8 +816,7 @@ def score_market(kind, bars, index_by_date, cfg, kr=None, us=None):
             notes_en.append("Leveraged/inverse ETF → capped at grade B")
         grade = cap_grade(grade, "B")
 
-    # 6) 참고 가격대 + 손익비 제한
-    surge = bool(ind["change_pct"] is not None and ind["change_pct"] >= gates["surge_pct"])
+    # 6) 참고 가격대 + 손익비 제한 (surge 는 1-c 게이트에서 산출)
     levels = compute_levels(ind, grade, cfg, surge=surge, leveraged=leveraged)
     if levels["risk_reward"] < gates["min_rr"]:
         new_grade = downgrade_grade(grade)

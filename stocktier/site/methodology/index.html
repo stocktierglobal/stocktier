@@ -78,7 +78,7 @@
 
   <div class="grid g4" style="margin-top:18px">
     <div class="tile"><div class="t-k">Total</div><div class="t-v">100<span style="font-size:13px">점</span></div><div class="t-s">5대 영역 합산 (ETF는 4축)</div></div>
-    <div class="tile"><div class="t-k">Grades</div><div class="t-v">S·A·B·C</div><div class="t-s">88 / 72 / 55점 컷 + 게이트</div></div>
+    <div class="tile"><div class="t-k">Grades</div><div class="t-v">S·A·B·C</div><div class="t-s">88 / 70 / 55점 컷 + 게이트</div></div>
     <div class="tile"><div class="t-k">Coverage</div><div class="t-v">362</div><div class="t-s">US 181 · KR 80 · JP 51 · HK 50</div></div>
     <div class="tile"><div class="t-k">Update</div><div class="t-v">Daily</div><div class="t-s">KR 평일 18:10 · US 화~토 07:30 KST</div></div>
   </div>
@@ -171,7 +171,7 @@
       </tbody>
     </table>
   </div>
-  <div class="callout info"><b>당일 급등 보정</b> — 하루 +7% 이상 급등한 종목은 전일 기준 초과수익이 확인되지 않으면 상대강도를 <b>10점</b>으로 제한합니다. 하루짜리 급등을 지속적인 아웃퍼폼으로 오인하지 않기 위한 장치입니다.</div>
+  <div class="callout info"><b>당일 급등 보정</b> — 하루 +7% 이상 급등한 종목은 전일 기준 초과수익이 확인되지 않으면 상대강도를 <b>10점</b>으로 제한하고, 등급은 <b>최대 B</b>(S·A 진입 차단)로 제한합니다. 하루짜리 급등을 지속적인 아웃퍼폼으로 오인하지 않기 위한 장치입니다.</div>
 
   <h3>③ 수급·거래량 (25점)</h3>
   <p><b>한국 주식</b>은 최근 5거래일(KRX 정규장) 외국인·기관 순매수 일수와 거래량 비율로 평가합니다. <b>미국 주식</b>은 일별 투자자별 수급 데이터가 제한되어 거래대금 급증도와 5일 자금유입 추세로 대체합니다.</p>
@@ -233,8 +233,8 @@
       <thead><tr><th>기본 등급</th><th>총점</th><th>의미</th></tr></thead>
       <tbody>
         <tr><td><span class="grade S" style="display:inline-flex;width:26px;height:26px;font-size:14px;border-radius:7px;vertical-align:middle">S</span> 최상위</td><td class="num">88 이상</td><td>추세·수급·상대강도가 모두 정렬된 지표 최상위 구간</td></tr>
-        <tr><td><span class="grade A" style="display:inline-flex;width:26px;height:26px;font-size:14px;border-radius:7px;vertical-align:middle">A</span> 양호</td><td class="num">72 ~ 87</td><td>중기 흐름과 탄력이 양호한 구간(눌림 확인 포함)</td></tr>
-        <tr><td><span class="grade B" style="display:inline-flex;width:26px;height:26px;font-size:14px;border-radius:7px;vertical-align:middle">B</span> 중립</td><td class="num">55 ~ 71</td><td>방향 확인이 필요한 중립 구간</td></tr>
+        <tr><td><span class="grade A" style="display:inline-flex;width:26px;height:26px;font-size:14px;border-radius:7px;vertical-align:middle">A</span> 양호</td><td class="num">70 ~ 87</td><td>중기 흐름과 탄력이 양호한 구간(정배열 필수·눌림 확인 포함)</td></tr>
+        <tr><td><span class="grade B" style="display:inline-flex;width:26px;height:26px;font-size:14px;border-radius:7px;vertical-align:middle">B</span> 중립</td><td class="num">55 ~ 69</td><td>방향 확인이 필요한 중립 구간(정배열 미충족·당일 급등 상한 포함)</td></tr>
         <tr><td><span class="grade C" style="display:inline-flex;width:26px;height:26px;font-size:14px;border-radius:7px;vertical-align:middle">C</span> 약세</td><td class="num">55 미만</td><td>역배열·상대 약세·수급 이탈이 겹친 약세 구간</td></tr>
       </tbody>
     </table>
@@ -244,12 +244,13 @@
       <thead><tr><th>게이트 / 방어 규칙</th><th>조건</th><th>효과</th></tr></thead>
       <tbody>
         <tr><td><b>S 등급 게이트</b></td><td>총점 88+ 이면서 상대강도 20+ · 추세 20+ · <b>정배열</b>(현재가 &gt; 20일 &gt; 60일 &gt; 120일선)까지 충족</td><td>하나라도 못 채우면 최대 <b>A</b></td></tr>
+        <tr><td><b>정배열 필수 게이트 (A티어)</b></td><td>일반 주식이 <b>정배열</b>(현재가 &gt; 20일 &gt; 60일 &gt; 120일선)이 아닐 때 (ETF 제외)</td><td>최대 <b>B</b> (S·A 불가)</td></tr>
         <tr><td><b>상대강도 하한</b></td><td>상대강도 ≤ 10점 / 상대강도 0점</td><td>≤10 → 최대 A / 0 → 최대 <b>B</b></td></tr>
         <tr><td><b>역배열 방어</b></td><td>현재가 &lt; 20일 &lt; 60일 &lt; 120일선이면서 60일선·120일선이 모두 하락</td><td>최대 <b>A</b></td></tr>
         <tr><td><b>볼린저 하단 이탈 방어</b></td><td>최근 3거래일 내 볼린저 하단을 터치했는데 당일 양봉 전환(종가 &gt; 시가)이 없음</td><td>최대 <b>B</b></td></tr>
         <tr><td><b>레버리지·인버스 상한</b></td><td>일간 3배 레버리지·인버스 ETF</td><td>최대 <b>B</b> (+ 이탈폭 · 감쇠 경고)</td></tr>
         <tr><td><b>손익비 방어</b></td><td>1차 손익비가 1.5 미만</td><td><b>1단계 강등</b> 후 참고선 재계산</td></tr>
-        <tr><td><b>당일 급등 보정</b></td><td>당일 +7% 이상 급등</td><td>RS 10점 · 모멘텀 11점 상한, 지지 상단을 5일선으로 고정</td></tr>
+        <tr><td><b>당일 급등 보정</b></td><td>당일 +7% 이상 급등</td><td>최대 <b>B</b> (S·A 진입 차단) · RS 10점 · 모멘텀 11점 상한, 지지 상단을 5일선으로 고정</td></tr>
       </tbody>
     </table>
   </div>
@@ -281,6 +282,7 @@
 S · A 등급
   저항 = min(지지 평균 + 2.0 × R, max(볼린저 상단, 60일 고점))
   → 상한(밴드 상단·60일 고점)이 더 낮으면 그 가격을 저항으로 사용
+  → 단, 그 상한이 지지 평균 + 1.5R 미만이면(고점 부근·저변동성) 1.5R 목표를 사용해 손익비 1.5를 확보
 
 B · C 등급
   저항 = min(지지 평균 + 1.5 × R, 현재가 위에 있는 가장 가까운 볼린저 중심선 또는 60일선)
@@ -291,7 +293,7 @@ B · C 등급
   <h3>손익비 (Risk-Reward Ratio)</h3>
   <div class="formula">1차 손익비 = (상단 저항 − 지지 평균) ÷ (지지 평균 − 이탈 참고선)
 현재가 기준 손익비 = (상단 저항 − 현재가) ÷ (현재가 − 이탈 참고선)</div>
-  <p>1차 손익비가 1.5 미만이면 등급을 한 단계 강등하고 참고선을 다시 계산합니다. 카드의 큰 %는 현재가 대비 거리이고, 보조 문구에 지지 평균 대비 저항·이탈 거리와 1차 손익비를 표시합니다. 현재가 기준 손익비는 근거 모달·정적 종목 페이지에 함께 표시해, 이미 지지대에서 멀어진 가격에서의 보상 대비 위험도 확인할 수 있게 합니다.</p>
+  <p>1차 손익비가 1.5 미만이면 등급을 한 단계 강등하고 참고선을 다시 계산합니다. S·A 등급은 상단 저항이 최소 1.5R가 되도록 잡기 때문에 손익비 방어로 강등되지 않고, B 등급이 볼린저 중심선·60일선에 막혀 1.5R를 확보하지 못하면 C로 한 단계 강등됩니다. 카드의 큰 %는 현재가 대비 거리이고, 보조 문구에 지지 평균 대비 저항·이탈 거리와 1차 손익비를 표시합니다. 현재가 기준 손익비는 근거 모달·정적 종목 페이지에 함께 표시해, 이미 지지대에서 멀어진 가격에서의 보상 대비 위험도 확인할 수 있게 합니다.</p>
 
   <h2 id="example">5. 실제 산출 예시 — 삼성에스디에스 (018260)</h2>
   <p>2026-12-24 종가 기준 실제 데이터로 참고선 계산 과정을 따라가 봅니다.</p>
@@ -325,7 +327,7 @@ B · C 등급
       </tbody>
     </table>
   </div>
-  <p>ETF S등급 게이트는 총점 88+ · 상대강도 24+ · 추세 24+ · 정배열이며, 상대강도 12점 이하면 최대 A입니다. 개별주 PER/PBR 가치 축은 0/0으로 비워 둡니다.</p>
+  <p>ETF S등급 게이트는 총점 88+ · 상대강도 24+ · 추세 24+ · 정배열이며, 상대강도 12점 이하면 최대 A입니다. 정배열 필수(최대 B) 게이트는 일반 주식에만 적용하고 ETF는 제외합니다. 개별주 PER/PBR 가치 축은 0/0으로 비워 둡니다.</p>
 
   <h3>레버리지·인버스 ETF</h3>
   <ul>
@@ -361,7 +363,7 @@ B · C 등급
   <h3>Q. 점수가 높으면 매수를 추천하는 건가요?</h3>
   <p>아니요. Stocktier Global의 점수와 등급은 공개 시세로 계산한 <b>정량적 참고 지표</b>이며 매매 추천·투자 자문이 아닙니다. 같은 85점이라도 변동성, 업종, 포트폴리오 상황에 따라 의미가 달라집니다.</p>
   <h3>Q. 왜 오늘 S등급 종목이 없나요?</h3>
-  <p>S등급은 총점 88점 이상이면서 상대강도 20점 이상, 추세 20점 이상, 정배열까지 모두 충족해야 합니다. 시장 전반이 조정을 받는 날에는 총점이 높아도 게이트를 통과하지 못해 S가 비거나, 레버리지 상한 등 방어 규칙으로 B 이하로 제한될 수 있습니다.</p>
+  <p>S등급은 총점 88점 이상이면서 상대강도 20점 이상, 추세 20점 이상, 정배열까지 모두 충족해야 합니다. A등급은 총점 70점 이상이면서 정배열을 갖춘 일반 주식이어야 하고, 당일 +7% 이상 급등한 종목은 S·A 없이 최대 B입니다. 시장 전반이 조정을 받는 날에는 총점이 높아도 게이트를 통과하지 못해 S·A가 비거나, 레버리지 상한 등 방어 규칙으로 B 이하로 제한될 수 있습니다.</p>
   <h3>Q. 지지·저항·이탈 참고선은 어떻게 활용하나요?</h3>
   <p>참고선은 이동평균·볼린저밴드·ATR로 기계적으로 계산한 <b>가격 구간의 참고값</b>입니다. 지지 참고대는 눌림 구간을 판단하는 기준, 상단 저항은 목표 가격의 참고, 하방 이탈 참고선은 위험 관리 구간을 보는 기준으로 쓰도록 만들어졌습니다.</p>
   <h3>Q. 데이터는 언제 갱신되나요?</h3>
@@ -383,7 +385,7 @@ B · C 등급
 
   <div class="grid g4" style="margin-top:18px">
     <div class="tile"><div class="t-k">Total</div><div class="t-v">100<span style="font-size:13px">pts</span></div><div class="t-s">Five axes summed (four for ETFs)</div></div>
-    <div class="tile"><div class="t-k">Grades</div><div class="t-v">S·A·B·C</div><div class="t-s">88 / 72 / 55 cut-offs + gates</div></div>
+    <div class="tile"><div class="t-k">Grades</div><div class="t-v">S·A·B·C</div><div class="t-s">88 / 70 / 55 cut-offs + gates</div></div>
     <div class="tile"><div class="t-k">Coverage</div><div class="t-v">362</div><div class="t-s">US 181 · KR 80 · JP 51 · HK 50</div></div>
     <div class="tile"><div class="t-k">Update</div><div class="t-v">Daily</div><div class="t-s">KR weekdays 18:10 · US Tue–Sat 07:30 KST</div></div>
   </div>
@@ -538,8 +540,8 @@ B · C 등급
       <thead><tr><th>Base grade</th><th>Total</th><th>Meaning</th></tr></thead>
       <tbody>
         <tr><td><span class="grade S" style="display:inline-flex;width:26px;height:26px;font-size:14px;border-radius:7px;vertical-align:middle">S</span> Top tier</td><td class="num">88+</td><td>Top quantitative setup with trend, volume &amp; flow and relative strength aligned</td></tr>
-        <tr><td><span class="grade A" style="display:inline-flex;width:26px;height:26px;font-size:14px;border-radius:7px;vertical-align:middle">A</span> Favorable</td><td class="num">72–87</td><td>Favorable mid-term trend and momentum (pullback confirmed)</td></tr>
-        <tr><td><span class="grade B" style="display:inline-flex;width:26px;height:26px;font-size:14px;border-radius:7px;vertical-align:middle">B</span> Neutral</td><td class="num">55–71</td><td>Neutral setup — direction needs confirmation</td></tr>
+        <tr><td><span class="grade A" style="display:inline-flex;width:26px;height:26px;font-size:14px;border-radius:7px;vertical-align:middle">A</span> Favorable</td><td class="num">70–87</td><td>Favorable mid-term trend and momentum (bullish alignment required · pullback confirmed)</td></tr>
+        <tr><td><span class="grade B" style="display:inline-flex;width:26px;height:26px;font-size:14px;border-radius:7px;vertical-align:middle">B</span> Neutral</td><td class="num">55–69</td><td>Neutral setup — direction needs confirmation (includes the alignment and same-day surge caps)</td></tr>
         <tr><td><span class="grade C" style="display:inline-flex;width:26px;height:26px;font-size:14px;border-radius:7px;vertical-align:middle">C</span> Weak</td><td class="num">&lt; 55</td><td>Weak setup with bearish alignment, relative weakness or outflows</td></tr>
       </tbody>
     </table>
@@ -549,12 +551,13 @@ B · C 등급
       <thead><tr><th>Gate / guardrail</th><th>Condition</th><th>Effect</th></tr></thead>
       <tbody>
         <tr><td><b>S-tier gate</b></td><td>Total 88+ and RS 20+, trend 20+ and <b>bullish alignment</b> (price &gt; 20 &gt; 60 &gt; 120-day MA)</td><td>Any miss → capped at <b>A</b></td></tr>
+        <tr><td><b>Bullish-alignment gate (A tier)</b></td><td>A regular stock not in <b>bullish alignment</b> (price &gt; 20 &gt; 60 &gt; 120-day MA) — ETFs excluded</td><td>Capped at <b>B</b> (no S or A)</td></tr>
         <tr><td><b>RS floor</b></td><td>RS ≤ 10 / RS = 0</td><td>≤10 → max A / 0 → max <b>B</b></td></tr>
         <tr><td><b>Bearish alignment</b></td><td>Price &lt; 20 &lt; 60 &lt; 120-day MA with both the 60- and 120-day MAs falling</td><td>Capped at <b>A</b></td></tr>
         <tr><td><b>Lower-band breakdown</b></td><td>Touched the lower Bollinger band within the last 3 sessions with no bullish candle today (close &gt; open)</td><td>Capped at <b>B</b></td></tr>
         <tr><td><b>Leveraged / inverse cap</b></td><td>Daily 3x leveraged or inverse ETFs</td><td>Capped at <b>B</b> (+ exit cap · decay warning)</td></tr>
         <tr><td><b>Risk/reward guard</b></td><td>Initial risk/reward below 1.5</td><td><b>Downgraded one step</b>, then levels recalculated</td></tr>
-        <tr><td><b>Daily surge adjustment</b></td><td>+7% or more today</td><td>RS cap 10 · momentum cap 11 · support top fixed at the 5-day MA</td></tr>
+        <tr><td><b>Daily surge adjustment</b></td><td>+7% or more today</td><td>Capped at <b>B</b> (no S or A) · RS cap 10 · momentum cap 11 · support top fixed at the 5-day MA</td></tr>
       </tbody>
     </table>
   </div>
@@ -586,6 +589,7 @@ exit line     = support average × (1 + exit distance)</div>
 Grade S · A
   resistance = min(support average + 2.0 × R, max(Bollinger upper band, 60-day high))
   → if the cap (band top / 60-day high) is lower, that price becomes the resistance
+  → however, if that cap is below support average + 1.5R (near highs / low volatility), the 1.5R target is used so R/R stays at 1.5
 
 Grade B · C
   resistance = min(support average + 1.5 × R, nearest of Bollinger midline / 60-day MA above price)
@@ -596,7 +600,7 @@ Common: if resistance ≤ price → max(1.5R target, price × 1.02)</div>
   <h3>Risk-reward ratio</h3>
   <div class="formula">Initial R/R        = (resistance − support average) ÷ (support average − exit line)
 R/R from the close = (resistance − close) ÷ (close − exit line)</div>
-  <p>When the initial R/R is below 1.5 the grade is downgraded one step and the levels are recalculated. The large percentages on the card measure distance from the current price, and the note beneath shows the distance from the support average (resistance / exit) together with the initial R/R. The R/R from the close is shown in the calculation-basis modal and on the static stock pages so you can see the reward-to-risk left after price has already moved away from support.</p>
+  <p>When the initial R/R is below 1.5 the grade is downgraded one step and the levels are recalculated. Because S/A resistance is floored at 1.5R, S and A grades are not downgraded by the R/R guard; a B grade whose resistance is capped by the Bollinger midline or 60-day MA below 1.5R is downgraded to C. The large percentages on the card measure distance from the current price, and the note beneath shows the distance from the support average (resistance / exit) together with the initial R/R. The R/R from the close is shown in the calculation-basis modal and on the static stock pages so you can see the reward-to-risk left after price has already moved away from support.</p>
 
   <h2 id="en-example">5. Worked example — Samsung SDS (018260)</h2>
   <p>Using the actual 2026-12-24 close data, here is how the reference lines are calculated step by step.</p>
@@ -630,7 +634,7 @@ R/R from the close = (resistance − close) ÷ (close − exit line)</div>
       </tbody>
     </table>
   </div>
-  <p>The ETF S gate requires total 88+, RS 24+, trend 24+ and bullish alignment; RS of 12 or less caps the grade at A. Company-level PER/PBR is left empty (0/0).</p>
+  <p>The ETF S gate requires total 88+, RS 24+, trend 24+ and bullish alignment; RS of 12 or less caps the grade at A. The bullish-alignment cap at B applies to regular stocks only (ETFs excluded). Company-level PER/PBR is left empty (0/0).</p>
 
   <h3>Leveraged &amp; inverse ETFs</h3>
   <ul>
@@ -666,7 +670,7 @@ R/R from the close = (resistance − close) ÷ (close − exit line)</div>
   <h3>Q. Does a high score mean I should buy?</h3>
   <p>No. The scores and tiers are <b>quantitative reference figures</b> calculated from public market data — not investment advice or a recommendation. The same 85 points can mean different things depending on volatility, sector and portfolio context.</p>
   <h3>Q. Why are there no S-tier names today?</h3>
-  <p>S-tier needs a total of 88+ plus RS 20+, trend 20+ and bullish alignment. In broad pullbacks even high-scoring names miss the gate, and guardrails such as the leverage cap can keep products at B or below.</p>
+  <p>S-tier needs a total of 88+ plus RS 20+, trend 20+ and bullish alignment. A-tier needs a total of 70+ and bullish alignment for a regular stock, and any stock surging +7% or more on the day is capped at B regardless of score. In broad pullbacks even high-scoring names miss the gates, and guardrails such as the leverage cap can keep products at B or below.</p>
   <h3>Q. How should the support / resistance / exit lines be used?</h3>
   <p>They are mechanical reference prices derived from moving averages, Bollinger Bands and ATR — a support zone for judging pullbacks, an upside resistance for reference targets, and a downside exit line for risk management.</p>
   <h3>Q. When is the data updated?</h3>

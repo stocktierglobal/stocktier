@@ -810,6 +810,16 @@ def run_check(out, cfg, market_cfg, market_key):
     add("5개국어(ko·en·ja·zh·id) 문구 완성도", not bad_lang, f"{len(stocks) - len(bad_lang)}/{len(stocks)} 완비" +
         (f", 이상: {bad_lang[:5]}" if bad_lang else ""))
 
+    # 8) 정배열 필수·당일 급등 상한 게이트 — 정배열 미충족 주식·당일 급등주는 S·A 불가(최대 B)
+    bad_align = [s["ticker"] for s in stocks
+                 if s["model"] == "five" and not s["flags"]["bullish_align"] and s["grade"] in ("S", "A")]
+    bad_surge = [s["ticker"] for s in stocks if s["flags"]["surge"] and s["grade"] in ("S", "A")]
+    n_align = sum(1 for s in stocks if s["model"] == "five" and not s["flags"]["bullish_align"])
+    n_surge = sum(1 for s in stocks if s["flags"]["surge"])
+    add("정배열 미충족 주식·당일 급등주 최대 B 상한", not bad_align and not bad_surge,
+        f"정배열 미충족 주식 {n_align}종목 중 S·A {len(bad_align)} · 당일 급등 {n_surge}종목 중 S·A {len(bad_surge)}" +
+        (f", 이상: {(bad_align + bad_surge)[:5]}" if (bad_align or bad_surge) else ""))
+
     if market_key == "US":
         lev = [s for s in stocks if s["kind"] in ("lev", "inv")]
         bad_lev = [s["ticker"] for s in lev if s["grade"] not in ("B", "C")]

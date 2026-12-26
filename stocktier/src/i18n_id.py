@@ -194,6 +194,8 @@ ID_TEMPLATES = [
     "Susunan bearish dengan MA 60/120 hari menurun → maksimal A",
     "Menyentuh pita bawah Bollinger tanpa pembalikan bullish → maksimal B",
     "ETF leveraged/inverse → maksimal peringkat B",
+    "Susunan naik tidak terpenuhi → maksimal B",
+    "Melonjak +{1}% hari ini → maksimal {2}",
     "Risk/reward awal {1} < {2} → diturunkan satu tingkat ({3}→{4})",
     "IPO baru: indikator jangka panjang yang hilang dikonversi dari data jangka pendek yang tersedia atau diperlakukan netral (50%)",
     "Produk reset harian: risiko peluruhan volatilitas (bunga majemuk harian) — mungkin kurang cocok untuk jangka panjang",

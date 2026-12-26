@@ -139,7 +139,7 @@ etf:
 
 grades:                       # 등급 하한 점수
   S: 88
-  A: 72
+  A: 70
   B: 55
   C: 0
 
@@ -178,6 +178,8 @@ gates:
   s_min_rs: 20
   s_min_trend: 20
   s_require_bullish_align: true
+  a_require_bullish_align: true   # 일반 주식(kind=stock, ETF 제외): 정배열 미충족 → S·A 불가, 최대 B
+  surge_cap_grade: B              # 당일 +7% 이상 급등 → S·A 진입 차단, 최대 B
   rs_cap_a_at_or_below: 10
   rs_cap_b_at: 0
   bear_align_cap: A           # 60·120일선 하락 역배열 최대 A
@@ -192,4 +194,5 @@ levels:
   exit_clamp_max: -0.04       # 지지 평균 대비 -4%
   lev_exit_clamp_min: -0.08   # 레버리지·인버스 ETF 이탈폭 상한(지지 평균 대비 -8% 이탈 금지)
   resistance_sa_r: 2.0        # S·A: min(2R, max(BBupper, 60일 전고점))
+  resistance_sa_min_r: 1.5    # S·A 상한이 1.5R 미만(고점 부근·저변동성)이면 1.5R 목표 사용 → 손익비 1.5 확보
   resistance_bc_r: 1.5        # B·C: min(1.5R, BBmid 또는 60일선)
