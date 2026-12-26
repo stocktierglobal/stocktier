@@ -90,7 +90,7 @@ async def main():
         print("detail hidden:", await page.eval_on_selector("#detail", "e => e.hidden"))
 
         # 미국 전환
-        await page.click('#countrySwitch button:nth-child(2)')
+        await page.click('#countrySwitch button[data-market="US"]')
         await page.wait_for_timeout(500)
         await page.screenshot(path=shot("g08_us_board_mobile_dark.png"))
         await page.screenshot(path=shot("g09_us_board_mobile_dark_full.png"), full_page=True)

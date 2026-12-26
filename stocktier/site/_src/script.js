@@ -722,19 +722,11 @@
     if (!$('basisModal').hidden && state.detail) { var sb = BY[state.detail.mk][state.detail.ticker]; $('basisTitle').textContent = sb.model === 'etf4' ? t('basis_title4') : t('basis_title'); $('basisBody').innerHTML = basisHTML(sb); }
     if (!$('loginModal').hidden) { renderLoginTexts(); updateLoginBtn(); }
   }
-  var COUNTRY_ORDER = ['US', 'KR', 'JP', 'HK'];
-  /* 기본 4개 탭 옆 More ▾ 드롭다운으로 전환하는 신규 6개 시장 */
-  var MORE_KEYS = ['TW', 'IN', 'CA', 'AU', 'EU', 'ID'];
+  /* 시장 선택 10개 전부 노출: 첫 번째는 US, 나머지는 화면 표시 라벨 알파벳순(AU · CA · CN/HK · EU · ID · IN · JP · KR · TW) */
+  var COUNTRY_ORDER = ['US', 'AU', 'CA', 'HK', 'EU', 'ID', 'IN', 'JP', 'KR', 'TW'];
   var FLAGS = { US: '🇺🇸', KR: '🇰🇷', JP: '🇯🇵', HK: '🇭🇰', TW: '🇹🇼', IN: '🇮🇳', CA: '🇨🇦', AU: '🇦🇺', EU: '🇪🇺', ID: '🇮🇩' };
   var COUNTRY_TAG = { US: 'US', KR: 'KR', JP: 'JP', HK: 'CN/HK', TW: 'TW', IN: 'IN', CA: 'CA', AU: 'AU', EU: 'EU', ID: 'ID' };
-  function closeMoreMenu() {
-    var w = $('countryMoreWrap'); if (!w) return;
-    w.classList.remove('open');
-    var b = $('countryMoreBtn'); if (b) b.setAttribute('aria-expanded', 'false');
-    var m = $('countryMoreMenu'); if (m) m.hidden = true;
-  }
   function selectCountry(k) {
-    closeMoreMenu();
     if (state.country === k) return;
     state.country = k; state.group = 'ALL'; state.q = '';
     $('search').value = ''; $('searchClear').classList.remove('show');
@@ -745,10 +737,12 @@
     document.documentElement.lang = state.lang;
     var cs = $('countrySwitch'); cs.innerHTML = '';
     var order = COUNTRY_ORDER.filter(function (k) { return ORDER.indexOf(k) >= 0; });
-    var extra = MORE_KEYS.filter(function (k) { return ORDER.indexOf(k) >= 0; });
+    // 정의되지 않은 새 시장이 데이터에 생기면 뒤에 붙여서라도 노출한다
+    ORDER.forEach(function (k) { if (order.indexOf(k) < 0) order.push(k); });
     order.forEach(function (k) {
-      var m = META.markets[k];
+      var m = META.markets[k] || {};
       var b = document.createElement('button'); b.type = 'button';
+      b.setAttribute('data-market', k);
       b.setAttribute('aria-pressed', state.country === k ? 'true' : 'false');
       b.setAttribute('aria-label', langField(m, 'name') || k);
       b.title = langField(m, 'name') || k;
@@ -756,38 +750,6 @@
       b.addEventListener('click', function () { selectCountry(k); });
       cs.appendChild(b);
     });
-    var oldWrap = $('countryMoreWrap');
-    if (oldWrap) oldWrap.parentNode.removeChild(oldWrap);
-    if (extra.length) {
-      var wrap = document.createElement('div'); wrap.className = 'more-wrap'; wrap.id = 'countryMoreWrap';
-      var curExtra = extra.indexOf(state.country) >= 0;
-      var mb = document.createElement('button'); mb.type = 'button'; mb.className = 'more-btn' + (curExtra ? ' active' : ''); mb.id = 'countryMoreBtn';
-      mb.setAttribute('aria-haspopup', 'true'); mb.setAttribute('aria-expanded', 'false');
-      mb.setAttribute('aria-label', t('x_country') + ' — More');
-      mb.innerHTML = '<span class="mb-more">More <span aria-hidden="true">▾</span></span>' +
-        '<span class="mb-cur"><span class="flag" aria-hidden="true">' + (FLAGS[state.country] || '') + '</span>' + esc(COUNTRY_TAG[state.country] || state.country) + ' ▾</span>';
-      var menu = document.createElement('div'); menu.className = 'more-menu'; menu.id = 'countryMoreMenu'; menu.setAttribute('role', 'menu'); menu.hidden = true;
-      extra.forEach(function (k) {
-        var m = META.markets[k];
-        var b = document.createElement('button'); b.type = 'button'; b.setAttribute('role', 'menuitemradio');
-        b.setAttribute('aria-checked', state.country === k ? 'true' : 'false');
-        b.setAttribute('aria-pressed', state.country === k ? 'true' : 'false');
-        b.setAttribute('data-more-market', k);
-        b.title = langField(m, 'name') || k;
-        b.innerHTML = '<span class="flag" aria-hidden="true">' + (FLAGS[k] || '') + '</span><span class="mm-tag">' + esc(COUNTRY_TAG[k] || k) + '</span><span class="mm-name">' + esc(langField(m, 'market_name') || langField(m, 'name') || k) + '</span>';
-        b.addEventListener('click', function (e) { e.stopPropagation(); selectCountry(k); });
-        menu.appendChild(b);
-      });
-      mb.addEventListener('click', function (e) {
-        e.stopPropagation();
-        var open = !wrap.classList.contains('open');
-        wrap.classList.toggle('open', open);
-        mb.setAttribute('aria-expanded', open ? 'true' : 'false');
-        menu.hidden = !open;
-      });
-      wrap.appendChild(mb); wrap.appendChild(menu);
-      if (cs.parentNode) cs.parentNode.insertBefore(wrap, cs.nextSibling);
-    }
     var ls = $('langSwitch'); ls.innerHTML = '';
     LANGS.forEach(function (lg) {
       var b = document.createElement('button'); b.type = 'button'; b.textContent = lg.toUpperCase();
@@ -800,8 +762,6 @@
     var m = curMeta(); var ix = MKTS[state.country].indices || [];
     var sub = $('brandSub');
     if (sub && m.base_date) sub.textContent = 'stocktierglobal.com · ' + String(m.base_date).slice(5) + ' ' + t('close_word');
-    var top = $('topAsOf');
-    if (top && m.base_date) top.textContent = String(m.base_date) + ' ' + t('close_word');
     var bar = $('indexBar'); bar.className = 'index-bar' + (ix.length === 1 ? ' n1' : (ix.length === 2 ? ' n2' : ''));
     bar.innerHTML = ix.map(function (i) {
       var n = langField(i, 'name') || i.name;
@@ -2355,7 +2315,6 @@
       $('basisModal').querySelector('.sheet').scrollTop = 0;
     });
     document.addEventListener('click', function (e) {
-      if (e.target && e.target.closest && !e.target.closest('#countryMoreWrap')) closeMoreMenu();
       var btn = e.target.closest ? e.target.closest('[data-close]') : null;
       if (btn) { hideModal(btn.getAttribute('data-close')); if (btn.getAttribute('data-close') === 'loginModal') comm.pending = null; return; }
       var mv = e.target.closest ? e.target.closest('.mchip, .mover, .tile') : null;
@@ -2402,7 +2361,6 @@
       else if (state.detail) closeDetail(true);
     });
     document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && $('countryMoreWrap') && $('countryMoreWrap').classList.contains('open')) { closeMoreMenu(); return; }
       if (e.key !== 'Escape') return;
       if (!$('infoModal').hidden) { hideModal('infoModal'); return; }
       if (!$('loginModal').hidden) { hideModal('loginModal'); comm.pending = null; return; }
