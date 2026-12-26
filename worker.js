@@ -17,8 +17,8 @@
  */
 
 const PROVIDERS = ['x', 'google', 'kakao', 'naver'];
-const MARKETS = ['kr', 'us', 'jp', 'hk'];
-const TICKER_RE = /^[0-9A-Za-z.\-]{1,12}$/;
+const MARKETS = ['kr', 'us', 'jp', 'hk', 'tw', 'in', 'ca', 'au', 'eu', 'id'];
+const TICKER_RE = /^[0-9A-Za-z.\-]{1,20}$/;
 const MAX_COMMENT = 500;
 const MAX_NICK = 20;
 const MAX_BODY_CHARS = 64 * 1024;
