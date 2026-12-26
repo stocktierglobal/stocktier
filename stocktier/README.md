@@ -133,6 +133,6 @@ PER/PBR·투자자 수급 미적용(`breakdown.value = 0/0`, `model: "etf4"`), S
 - 접속 지역·언어 자동 감지: `sessionStorage`에 직접 선택 기록이 없으면 `navigator.language`가 `ko`로 시작하거나 시간대가 `Asia/Seoul`이면 **KR+한국어**, 그 외 해외 접속은 **US+영어**로 시작. 헤더에서 누르면 즉시 반영되고 `sessionStorage`에 저장.
 - 홈: 지수 바 · 검색 · 시장/그룹 필터 · 티어 필터 · 초컴팩트 등급 변동(변동 방향+등급 변화 행별 묶음, 일정 폭 종목명 칩 — 말줄임·클릭 시 상세) · 전체 티어 보드(S/A/B/C) · 하단 방문자(오늘/누적).
 - 상세: 프리미엄 스코어카드(좌측 정보 / 우측 메탈릭 등급 배지 + 원형 점수 게이지) → 5(4)대 축 판정 → "5대 축 판정 · 산출 근거 지표 보기" 모달 → 커뮤니티(동의/비동의 비율 바, 댓글, 간편로그인 모달).
-- PNG: 1080×1440 Canvas 저장(`drawScorecard`) — 웹 카드와 같은 구성(메탈릭 배지·아크 게이지·참고선 박스·축 바·핵심 포인트·고지).
+- PNG: 1080×1350 Canvas 저장(`drawScorecard`) — 웹 카드와 같은 구성(메탈릭 배지·아크 게이지·참고선 박스·축 바·핵심 포인트·고지).
 - 미니앱 백엔드 `mini-apps/stocktier/app.py`: `GET /api/load`(고정 메타, 방문자 수 없음) · `GET /api/stats` · `GET /api/community` · `POST /api/auth` · `POST /api/vote` · `POST /api/comment`, SQLite `DATA_DIR/stocktier.db`.
   정적 사이트(`stocktier/site/index.html`, file://)에서는 `localStorage` 폴백으로 동일 UI가 동작합니다.

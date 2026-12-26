@@ -42,7 +42,7 @@
       cnt_names: '종목', score_pts: '점',
       rules_title: '어떻게 계산했나',
       visitors_today: '오늘 방문자', visitors_total: '누적 방문자', visitors_local: '이 기기에서 집계', visitors_live: '실시간 집계',
-      detail_back: '티어보드', detail_save: '스코어카드 PNG 저장', save_hint: '스코어카드를 이미지로 저장해 공유할 수 있어요 (1080×1440)',
+      detail_back: '티어보드', detail_save: '스코어카드 PNG 저장', save_hint: '스코어카드를 이미지로 저장해 공유할 수 있어요 (1080×1350)',
       lv_support: '지지 참고대', lv_resistance: '상단 저항 참고선', lv_exit: '하방 이탈 참고선',
       lv_avg: '평균 {v}', lv_note: '지지 참고대 평균 {avg} 기준 대비 거리 · 손익비 {rr} ({basis})',
       sec_axes5: '5대 축 점수', sec_axes4: '4대 축 점수', sec_points: '핵심 투자 포인트',
@@ -123,7 +123,7 @@
       cnt_names: 'names', score_pts: 'pts',
       rules_title: 'How it is calculated',
       visitors_today: 'Visitors today', visitors_total: 'Total visitors', visitors_local: 'counted on this device', visitors_live: 'live count',
-      detail_back: 'Tier board', detail_save: 'Save scorecard PNG', save_hint: 'Download the scorecard as an image (1080×1440)',
+      detail_back: 'Tier board', detail_save: 'Save scorecard PNG', save_hint: 'Download the scorecard as an image (1080×1350)',
       lv_support: 'Support zone', lv_resistance: 'Resistance line', lv_exit: 'Downside exit line',
       lv_avg: 'avg {v}', lv_note: 'Distance vs support average {avg} · Risk/reward {rr} ({basis})',
       sec_axes5: '5-AXIS SCORES', sec_axes4: '4-AXIS SCORES', sec_points: 'KEY POINTS',
@@ -204,7 +204,7 @@
       cnt_names: '銘柄', score_pts: '点',
       rules_title: '算出方法',
       visitors_today: '本日の訪問者', visitors_total: '累計訪問者', visitors_local: 'この端末で集計', visitors_live: 'リアルタイム集計',
-      detail_back: 'ティアボード', detail_save: 'スコアカードPNG保存', save_hint: 'スコアカードを画像として保存して共有できます（1080×1440）',
+      detail_back: 'ティアボード', detail_save: 'スコアカードPNG保存', save_hint: 'スコアカードを画像として保存して共有できます（1080×1350）',
       lv_support: 'サポート参考帯', lv_resistance: '上値レジスタンス参考線', lv_exit: '下値離脱参考線',
       lv_avg: '平均 {v}', lv_note: 'サポート参考帯の平均 {avg} 基準からの距離 · リスクリワード {rr}（{basis}）',
       sec_axes5: '5軸スコア', sec_axes4: '4軸スコア', sec_points: '主要ポイント',
@@ -285,7 +285,7 @@
       cnt_names: '只', score_pts: '分',
       rules_title: '如何计算',
       visitors_today: '今日访客', visitors_total: '累计访客', visitors_local: '本设备统计', visitors_live: '实时统计',
-      detail_back: '分级看板', detail_save: '保存评分卡PNG', save_hint: '可将评分卡保存为图片并分享（1080×1440）',
+      detail_back: '分级看板', detail_save: '保存评分卡PNG', save_hint: '可将评分卡保存为图片并分享（1080×1350）',
       lv_support: '支撑参考区', lv_resistance: '上方阻力参考线', lv_exit: '下行离场参考线',
       lv_avg: '均值 {v}', lv_note: '相对支撑参考区均值 {avg} 的距离 · 盈亏比 {rr}（{basis}）',
       sec_axes5: '五轴评分', sec_axes4: '四轴评分', sec_points: '核心看点',
@@ -1573,7 +1573,7 @@
     setTimeout(function () { try { $('loginNick').focus(); } catch (e) {} }, 60);
   }
 
-  /* ================= Canvas 1080x1440 PNG ================= */
+  /* ================= Canvas 1080x1350 PNG ================= */
   var FONT = 'Pretendard, "Noto Sans KR", "Noto Sans CJK KR", "Noto Sans CJK JP", "Noto Sans CJK SC", "Noto Sans JP", "Noto Sans SC", "Apple SD Gothic Neo", "Hiragino Sans", "Microsoft YaHei", system-ui, sans-serif';
   var MONO = '"JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
   var GC = {
@@ -1601,13 +1601,13 @@
     var cx = x; for (var i = 0; i < text.length; i++) { ctx.fillText(text[i], cx, y); cx += ctx.measureText(text[i]).width + gap; }
   }
   function drawPill(ctx, x, y, text, fg, bg, bd) {
-    ctx.font = '800 21px ' + FONT; var tw = ctx.measureText(text).width; var w = tw + 30, h = 40;
-    rr(ctx, x, y, w, h, 20); ctx.fillStyle = bg; ctx.fill(); ctx.strokeStyle = bd; ctx.lineWidth = 1.6; ctx.stroke();
-    ctx.fillStyle = fg; ctx.textAlign = 'left'; ctx.fillText(text, x + 15, y + 27);
+    ctx.font = '800 19px ' + FONT; var tw = ctx.measureText(text).width; var w = tw + 26, h = 36;
+    rr(ctx, x, y, w, h, 18); ctx.fillStyle = bg; ctx.fill(); ctx.strokeStyle = bd; ctx.lineWidth = 1.4; ctx.stroke();
+    ctx.fillStyle = fg; ctx.textAlign = 'left'; ctx.fillText(text, x + 13, y + 24);
     return w;
   }
   function drawScorecard(s) {
-    var W = 1080, H = 1440, PAD = 56;
+    var W = 1080, H = 1350, PAD = 56;
     var c = $('pngCanvas'); c.width = W; c.height = H;
     var ctx = c.getContext('2d');
     var g = GC[s.grade], lv = s.levels, ind = s.indicators, cur = s.currency, en = L(), lg = state.lang;
@@ -1625,53 +1625,53 @@
 
     ctx.textBaseline = 'alphabetic';
     /* yellow tier-ladder mark + STOCKTIER WHITE + GLOBAL YELLOW */
-    rr(ctx, PAD, 46, 34, 34, 9); ctx.fillStyle = '#FACC15'; ctx.fill();
+    rr(ctx, PAD, 36, 34, 34, 9); ctx.fillStyle = '#FACC15'; ctx.fill();
     ctx.fillStyle = '#0B0C10';
-    rr(ctx, PAD + 5, 65, 5, 10, 1.5); ctx.fill(); rr(ctx, PAD + 14.5, 58, 5, 17, 1.5); ctx.fill(); rr(ctx, PAD + 24, 51, 5, 24, 1.5); ctx.fill();
+    rr(ctx, PAD + 5, 55, 5, 10, 1.5); ctx.fill(); rr(ctx, PAD + 14.5, 48, 5, 17, 1.5); ctx.fill(); rr(ctx, PAD + 24, 41, 5, 24, 1.5); ctx.fill();
     ctx.textAlign = 'left'; ctx.fillStyle = '#F8FAFC'; ctx.font = '900 25px ' + FONT;
-    ctx.fillText('STOCKTIER', PAD + 46, 73);
+    ctx.fillText('STOCKTIER', PAD + 46, 63);
     var wStock = ctx.measureText('STOCKTIER').width;
     ctx.fillStyle = '#FACC15'; ctx.font = '900 17px ' + MONO;
-    spaced(ctx, 'GLOBAL', PAD + 46 + wStock + 12, 72, 2.5);
+    spaced(ctx, 'GLOBAL', PAD + 46 + wStock + 12, 62, 2.5);
     ctx.textAlign = 'right'; ctx.fillStyle = '#94A3B8'; ctx.font = '700 22px ' + MONO;
-    ctx.fillText((s.exchange || '').toUpperCase() + ' · ' + s.ticker, W - PAD, 73);
-    ctx.strokeStyle = 'rgba(255,255,255,.10)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(PAD, 100); ctx.lineTo(W - PAD, 100); ctx.stroke();
+    ctx.fillText((s.exchange || '').toUpperCase() + ' · ' + s.ticker, W - PAD, 63);
+    ctx.strokeStyle = 'rgba(255,255,255,.10)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(PAD, 88); ctx.lineTo(W - PAD, 88); ctx.stroke();
 
     /* right rail: grade badge + arc gauge */
-    var rx = W - PAD - 356;
-    var bx = rx, by = 126, bs = 168;
-    ctx.save(); ctx.shadowColor = g.glow; ctx.shadowBlur = 46; rr(ctx, bx, by, bs, bs, 34); ctx.fillStyle = '#12141A'; ctx.fill(); ctx.restore();
+    var rx = W - PAD - 318;
+    var bs = 148, bx = rx, by = 104;
+    ctx.save(); ctx.shadowColor = g.glow; ctx.shadowBlur = 40; rr(ctx, bx, by, bs, bs, 30); ctx.fillStyle = '#12141A'; ctx.fill(); ctx.restore();
     var bgr = ctx.createLinearGradient(bx, by, bx + bs, by + bs);
     bgr.addColorStop(0, '#2A2E3A'); bgr.addColorStop(.55, '#1B1E28'); bgr.addColorStop(1, '#12141A');
-    rr(ctx, bx, by, bs, bs, 34); ctx.fillStyle = bgr; ctx.fill();
+    rr(ctx, bx, by, bs, bs, 30); ctx.fillStyle = bgr; ctx.fill();
     var hgr = ctx.createRadialGradient(bx + bs * 0.3, by + bs * 0.02, 4, bx + bs * 0.3, by + bs * 0.02, bs * 0.95);
     hgr.addColorStop(0, 'rgba(255,255,255,.18)'); hgr.addColorStop(.42, 'rgba(255,255,255,.03)'); hgr.addColorStop(1, 'rgba(0,0,0,0)');
-    rr(ctx, bx, by, bs, bs, 34); ctx.fillStyle = hgr; ctx.fill();
-    rr(ctx, bx + 2, by + 2, bs - 4, bs - 4, 32); ctx.strokeStyle = g.c; ctx.lineWidth = 3.5; ctx.stroke();
-    var lg = ctx.createLinearGradient(0, by + 18, 0, by + bs - 20);
+    rr(ctx, bx, by, bs, bs, 30); ctx.fillStyle = hgr; ctx.fill();
+    rr(ctx, bx + 2, by + 2, bs - 4, bs - 4, 28); ctx.strokeStyle = g.c; ctx.lineWidth = 3.2; ctx.stroke();
+    var lg = ctx.createLinearGradient(0, by + 16, 0, by + bs - 18);
     lg.addColorStop(0, '#ffffff'); lg.addColorStop(.36, g.b); lg.addColorStop(.72, g.c); lg.addColorStop(1, g.d);
-    ctx.save(); ctx.textAlign = 'center'; ctx.font = '900 118px ' + FONT; ctx.shadowColor = g.glow; ctx.shadowBlur = 32; ctx.fillStyle = lg;
-    ctx.fillText(s.grade, bx + bs / 2, by + bs - 40); ctx.restore();
-    ctx.textAlign = 'center'; ctx.fillStyle = g.c; ctx.font = '800 15px ' + MONO;
-    spaced(ctx, 'TIER', bx + bs / 2 - 20, by + bs - 16, 5);
+    ctx.save(); ctx.textAlign = 'center'; ctx.font = '900 104px ' + FONT; ctx.shadowColor = g.glow; ctx.shadowBlur = 28; ctx.fillStyle = lg;
+    ctx.fillText(s.grade, bx + bs / 2, by + bs - 34); ctx.restore();
+    ctx.textAlign = 'center'; ctx.fillStyle = g.c; ctx.font = '800 14px ' + MONO;
+    spaced(ctx, 'TIER', bx + bs / 2 - 18, by + bs - 13, 5);
 
-    var cx = rx + bs + 22 + 78, cy = by + 84, GR = 68;
-    ctx.lineWidth = 15; ctx.lineCap = 'butt'; ctx.strokeStyle = 'rgba(255,255,255,.12)';
+    var cx = rx + bs + 22 + 64, cy = by + 74, GR = 64;
+    ctx.lineWidth = 14; ctx.lineCap = 'butt'; ctx.strokeStyle = 'rgba(255,255,255,.12)';
     ctx.beginPath(); ctx.arc(cx, cy, GR, 0, Math.PI * 2); ctx.stroke();
     var frac = Math.max(0, Math.min(100, s.score)) / 100;
-    ctx.save(); ctx.shadowColor = g.glow; ctx.shadowBlur = 18; ctx.strokeStyle = g.c; ctx.lineCap = 'round'; ctx.lineWidth = 15;
+    ctx.save(); ctx.shadowColor = g.glow; ctx.shadowBlur = 16; ctx.strokeStyle = g.c; ctx.lineCap = 'round'; ctx.lineWidth = 14;
     if (frac > 0) { ctx.beginPath(); ctx.arc(cx, cy, GR, -Math.PI / 2, -Math.PI / 2 + frac * Math.PI * 2); ctx.stroke(); }
     ctx.restore();
-    ctx.textAlign = 'center'; ctx.fillStyle = '#ffffff'; ctx.font = '800 46px ' + MONO; ctx.fillText(fmtScore(s.score), cx, cy + 10);
-    ctx.fillStyle = '#94A3B8'; ctx.font = '700 17px ' + MONO; ctx.fillText('/ 100', cx, cy + 32);
+    ctx.textAlign = 'center'; ctx.fillStyle = '#ffffff'; ctx.font = '800 42px ' + MONO; ctx.fillText(fmtScore(s.score), cx, cy + 9);
+    ctx.fillStyle = '#94A3B8'; ctx.font = '700 16px ' + MONO; ctx.fillText('/ 100', cx, cy + 30);
     ctx.textAlign = 'right'; ctx.fillStyle = '#94A3B8'; ctx.font = '700 20px ' + MONO;
-    ctx.fillText(t('as_of') + ' ' + s.base_date, W - PAD, by + bs + 32);
+    ctx.fillText(t('as_of') + ' ' + s.base_date, W - PAD, by + bs + 26);
 
     /* left column */
     var lx = PAD, lw = rx - PAD - 28;
     ctx.textAlign = 'left'; ctx.fillStyle = '#F8FAFC';
     var nameSize = fitFont(ctx, nm(s), '900', 64, FONT, lw);
-    ctx.font = '900 ' + nameSize + 'px ' + FONT; ctx.fillText(nm(s), lx, 188);
+    ctx.font = '900 ' + nameSize + 'px ' + FONT; ctx.fillText(nm(s), lx, 168);
     var pills = [];
     if (secNm(s)) pills.push([secNm(s), '#c9dbec', 'rgba(255,255,255,.08)', 'rgba(255,255,255,.22)']);
     pills.push([th(s), g.c, 'rgba(255,255,255,.06)', g.c]);
@@ -1681,29 +1681,29 @@
     if (s.flags.leveraged) pills.push([s.kind === 'inv' ? t('card_inv') : t('card_lev'), '#ffd08a', 'rgba(255,170,60,.16)', 'rgba(255,190,100,.6)']);
     if (s.flags.new_listing) pills.push([t('card_new', { n: s.history_days }), '#b9d8ff', 'rgba(96,165,250,.15)', 'rgba(120,180,255,.6)']);
     if (s.prev && s.prev.grade !== s.grade) pills.push([t('card_prev') + ' ' + s.prev.grade + ' → ' + s.grade, gRank(s.grade) > gRank(s.prev.grade) ? '#ff9aa3' : '#9cc2ff', 'rgba(255,255,255,.07)', 'rgba(255,255,255,.25)']);
-    ctx.font = '800 21px ' + FONT;
-    var px = lx, py = 214, rows = 1;
+    ctx.font = '800 19px ' + FONT;
+    var px = lx, py = 190, rows = 1;
     pills.forEach(function (p) {
-      var w = ctx.measureText(p[0]).width + 30;
-      if (px + w > lx + lw && px > lx) { px = lx; py += 48; rows += 1; }
+      var w = ctx.measureText(p[0]).width + 26;
+      if (px + w > lx + lw && px > lx) { px = lx; py += 42; rows += 1; }
       drawPill(ctx, px, py, p[0], p[1], p[2], p[3]);
       px += w + 8;
     });
-    var priceY = py + 48 + 64;
+    var priceY = py + 42 + 60;
     ctx.textAlign = 'left'; ctx.fillStyle = '#ffffff';
     var priceTxt = price(s.close, cur);
     ctx.font = '900 52px ' + MONO; ctx.fillText(priceTxt, lx, priceY);
     var pw = ctx.measureText(priceTxt).width;
-    ctx.font = '800 27px ' + FONT; ctx.fillStyle = s.change_pct > 0 ? '#F6465D' : (s.change_pct < 0 ? '#4DA3FF' : '#94A3B8');
+    ctx.font = '800 26px ' + FONT; ctx.fillStyle = s.change_pct > 0 ? '#F6465D' : (s.change_pct < 0 ? '#4DA3FF' : '#94A3B8');
     ctx.fillText(arrow(s.change_pct) + ' ' + pct(s.change_pct), lx + pw + 14, priceY - 3);
-    ctx.fillStyle = '#94A3B8'; ctx.font = '600 21px ' + FONT;
-    ctx.fillText(t('png_prev_close') + price(s.prev_close, cur) + ' (' + signedMoney(s.change, cur) + ')', lx, priceY + 34);
+    ctx.fillStyle = '#94A3B8'; ctx.font = '600 20px ' + FONT;
+    ctx.fillText(t('png_prev_close') + price(s.prev_close, cur) + ' (' + signedMoney(s.change, cur) + ')', lx, priceY + 30);
 
-    var topEnd = Math.max(priceY + 66, by + bs + 58);
+    var topEnd = Math.max(priceY + 60, by + bs + 44);
     ctx.strokeStyle = 'rgba(255,255,255,.10)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(PAD, topEnd); ctx.lineTo(W - PAD, topEnd); ctx.stroke();
 
     /* levels */
-    var boxY = topEnd + 26, boxH = 160, gap = 16, boxW = (innerW - gap * 2) / 3;
+    var boxY = topEnd + 22, boxH = 138, gap = 16, boxW = (innerW - gap * 2) / 3;
     var boxes = [
       { label: t('lv_support'), value: (cur !== 'USD' && Math.round(lv.support_min) === Math.round(lv.support_max)) ? price(lv.support_min, cur) : supportRange(lv, cur, 'short').replace('~', '–'), sub: t('lv_avg', { v: shortPrice(lv.support_avg, cur) }), color: '#b9cbe0' },
       { label: t('lv_resistance'), value: price(lv.resistance, cur), sub: (lv.pct_to_resistance_from_support > 0 ? '+' : '') + lv.pct_to_resistance_from_support.toFixed(1) + '%', color: '#4fe0ab' },
@@ -1711,66 +1711,66 @@
     ];
     boxes.forEach(function (b, i) {
       var x = PAD + i * (boxW + gap);
-      rr(ctx, x, boxY, boxW, boxH, 20); ctx.fillStyle = 'rgba(255,255,255,.04)'; ctx.fill();
+      rr(ctx, x, boxY, boxW, boxH, 18); ctx.fillStyle = 'rgba(255,255,255,.04)'; ctx.fill();
       ctx.strokeStyle = 'rgba(255,255,255,.09)'; ctx.lineWidth = 1.6; ctx.stroke();
       ctx.textAlign = 'center';
-      ctx.fillStyle = '#94A3B8'; ctx.font = '700 21px ' + FONT; ctx.fillText(b.label, x + boxW / 2, boxY + 42);
-      ctx.fillStyle = '#ffffff'; var vs = fitFont(ctx, b.value, '900', 32, FONT, boxW - 26);
-      ctx.font = '900 ' + vs + 'px ' + FONT; ctx.fillText(b.value, x + boxW / 2, boxY + 88);
-      ctx.fillStyle = b.color; ctx.font = '800 21px ' + FONT; ctx.fillText(b.sub, x + boxW / 2, boxY + 122);
+      ctx.fillStyle = '#94A3B8'; ctx.font = '700 19px ' + FONT; ctx.fillText(b.label, x + boxW / 2, boxY + 36);
+      ctx.fillStyle = '#ffffff'; var vs = fitFont(ctx, b.value, '900', 30, FONT, boxW - 24);
+      ctx.font = '900 ' + vs + 'px ' + FONT; ctx.fillText(b.value, x + boxW / 2, boxY + 77);
+      ctx.fillStyle = b.color; ctx.font = '800 19px ' + FONT; ctx.fillText(b.sub, x + boxW / 2, boxY + 109);
     });
     ctx.textAlign = 'left';
-    var y = boxY + boxH + 30;
-    ctx.fillStyle = '#94A3B8'; ctx.font = '600 20px ' + FONT;
+    var y = boxY + boxH + 24;
+    ctx.fillStyle = '#94A3B8'; ctx.font = '600 19px ' + FONT;
     var noteTxt = t('lv_note', { avg: price(lv.support_avg, cur), rr: lv.risk_reward.toFixed(2), basis: langField(lv, 'resistance_basis') });
-    ctx.font = '600 ' + fitFont(ctx, noteTxt, '600', 20, FONT, innerW) + 'px ' + FONT;
+    ctx.font = '600 ' + fitFont(ctx, noteTxt, '600', 19, FONT, innerW) + 'px ' + FONT;
     ctx.fillText(noteTxt, PAD, y);
-    y += 18;
+    y += 14;
 
     /* warnings / notices */
     var notices = langList(s, 'notices');
     if (notices.length) {
-      y += 8;
+      y += 5;
       notices.slice(0, 3).forEach(function (n) {
-        ctx.font = '600 20px ' + FONT;
-        var lines = wrapLines(ctx, n, innerW - 44);
-        var h = lines.length * 27 + 20;
-        rr(ctx, PAD, y, innerW, h, 12);
+        ctx.font = '600 18px ' + FONT;
+        var lines = wrapLines(ctx, n, innerW - 40);
+        var h = lines.length * 22 + 14;
+        rr(ctx, PAD, y, innerW, h, 11);
         ctx.fillStyle = s.flags.leveraged ? 'rgba(255,170,60,.14)' : 'rgba(96,165,250,.12)'; ctx.fill();
         ctx.strokeStyle = s.flags.leveraged ? 'rgba(255,190,100,.4)' : 'rgba(120,180,255,.32)'; ctx.lineWidth = 1.4; ctx.stroke();
         ctx.fillStyle = s.flags.leveraged ? '#ffd79a' : '#bcd9ff';
-        for (var li = 0; li < lines.length; li++) ctx.fillText(lines[li], PAD + 22, y + 31 + li * 27);
-        y += h + 8;
+        for (var li = 0; li < lines.length; li++) ctx.fillText(lines[li], PAD + 20, y + 22 + li * 22);
+        y += h + 5;
       });
     }
 
     /* axes */
     var keys = axisKeys(s);
-    y += 18;
-    ctx.fillStyle = '#94A3B8'; ctx.font = '800 19px ' + MONO; spaced(ctx, t('png_axes'), PAD, y + 18, 2);
-    y += 16;
-    var rowH = 50;
+    y += 12;
+    ctx.fillStyle = '#94A3B8'; ctx.font = '800 17px ' + MONO; spaced(ctx, t('png_axes'), PAD, y + 15, 2);
+    y += 13;
+    var rowH = 40;
     keys.forEach(function (k) {
       var val = s.breakdown[k], max = s.breakdown_max[k];
-      ctx.textAlign = 'left'; ctx.fillStyle = '#CBD5E1'; ctx.font = '700 23px ' + FONT;
-      ctx.fillText(axisName(k, s), PAD, y + 34);
+      ctx.textAlign = 'left'; ctx.fillStyle = '#CBD5E1'; ctx.font = '700 21px ' + FONT;
+      ctx.fillText(axisName(k, s), PAD, y + 27);
       var tx = PAD + 236, tw = innerW - 236 - 104;
-      rr(ctx, tx, y + 19, tw, 16, 8); ctx.fillStyle = 'rgba(255,255,255,.08)'; ctx.fill();
-      var fw = Math.max(8, tw * Math.min(1, val / max));
+      rr(ctx, tx, y + 12, tw, 14, 7); ctx.fillStyle = 'rgba(255,255,255,.08)'; ctx.fill();
+      var fw = Math.max(7, tw * Math.min(1, val / max));
       var fg = ctx.createLinearGradient(tx, 0, tx + fw, 0); fg.addColorStop(0, g.c); fg.addColorStop(1, '#ffffff');
-      rr(ctx, tx, y + 19, fw, 16, 8); ctx.fillStyle = fg; ctx.fill();
-      ctx.textAlign = 'right'; ctx.fillStyle = '#CBD5E1'; ctx.font = '700 21px ' + MONO;
-      ctx.fillText(fmtScore(val) + '/' + max, W - PAD, y + 34);
+      rr(ctx, tx, y + 12, fw, 14, 7); ctx.fillStyle = fg; ctx.fill();
+      ctx.textAlign = 'right'; ctx.fillStyle = '#CBD5E1'; ctx.font = '700 20px ' + MONO;
+      ctx.fillText(fmtScore(val) + '/' + max, W - PAD, y + 27);
       ctx.textAlign = 'left';
       y += rowH;
     });
 
     /* points */
-    y += 14;
-    ctx.fillStyle = '#94A3B8'; ctx.font = '800 19px ' + MONO; spaced(ctx, t('png_points'), PAD, y + 18, 2);
-    y += 30;
-    var footTop = H - 122;
-    var PT = 24, LH = 34;
+    y += 10;
+    ctx.fillStyle = '#94A3B8'; ctx.font = '800 17px ' + MONO; spaced(ctx, t('png_points'), PAD, y + 15, 2);
+    y += 24;
+    var footTop = H - 104;
+    var PT = 21, LH = 27;
     for (var pi = 0; pi < 4; pi++) {
       var pk = ['trend', 'flow', 'value', 'indicators'][pi];
       var ph = (s.phrases[state.lang] || s.phrases.ko)[pk];
@@ -1780,25 +1780,25 @@
       var lines2 = wrapLines(ctx, ph.text, innerW - tagW);
       var room = Math.floor((footTop - y) / LH);
       if (room < 1) break;
-      if (lines2.length > 3) { lines2 = lines2.slice(0, 3); lines2[2] = lines2[2].slice(0, -1) + '…'; }
+      if (lines2.length > 4) { lines2 = lines2.slice(0, 4); lines2[3] = lines2[3].slice(0, -1) + '…'; }
       if (lines2.length > room) lines2 = lines2.slice(0, room);
       for (var li2 = 0; li2 < lines2.length; li2++) ctx.fillText(lines2[li2], PAD + tagW, y + PT + li2 * LH);
-      y += lines2.length * LH + 12;
-      if (y > footTop - 10) break;
+      y += lines2.length * LH + 7;
+      if (y > footTop - 8) break;
     }
 
     /* footer */
     ctx.strokeStyle = 'rgba(255,255,255,.10)'; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.moveTo(PAD, footTop + 2); ctx.lineTo(W - PAD, footTop + 2); ctx.stroke();
-    ctx.fillStyle = '#94A3B8'; ctx.font = '500 18px ' + FONT;
+    ctx.fillStyle = '#94A3B8'; ctx.font = '500 17px ' + FONT;
     var disc = wrapLines(ctx, t('card_disclaimer'), innerW);
-    disc.slice(0, 2).forEach(function (ln, i) { ctx.fillText(ln, PAD, footTop + 32 + i * 24); });
-    ctx.font = '800 17px ' + MONO;
-    ctx.textAlign = 'left'; ctx.fillStyle = '#F8FAFC'; ctx.fillText('STOCKTIER', PAD, H - 28);
+    disc.slice(0, 2).forEach(function (ln, i) { ctx.fillText(ln, PAD, footTop + 28 + i * 22); });
+    ctx.font = '800 16px ' + MONO;
+    ctx.textAlign = 'left'; ctx.fillStyle = '#F8FAFC'; ctx.fillText('STOCKTIER', PAD, H - 24);
     var wb = ctx.measureText('STOCKTIER').width;
-    ctx.fillStyle = '#FACC15'; ctx.fillText('GLOBAL', PAD + wb + 8, H - 28);
+    ctx.fillStyle = '#FACC15'; ctx.fillText('GLOBAL', PAD + wb + 8, H - 24);
     var wg = ctx.measureText('GLOBAL').width;
-    ctx.fillStyle = '#64748B'; ctx.fillText(' · stocktierglobal.com', PAD + wb + wg + 8, H - 28);
-    ctx.fillStyle = '#64748B'; ctx.textAlign = 'right'; ctx.fillText(t('as_of') + ' ' + s.base_date, W - PAD, H - 28);
+    ctx.fillStyle = '#64748B'; ctx.fillText(' · stocktierglobal.com', PAD + wb + wg + 8, H - 24);
+    ctx.fillStyle = '#64748B'; ctx.textAlign = 'right'; ctx.fillText(t('as_of') + ' ' + s.base_date, W - PAD, H - 24);
     ctx.textAlign = 'left';
   }
   function exportPNG() {
