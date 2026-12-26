@@ -1,6 +1,6 @@
 # Stocktier Global — Global Quantitative Stock Tier Board
 
-10개 시장 618종목(US 181 · KR 80 · JP 51 · HK/China 50 · TW 50 · IN 49 · CA 36 · AU 36 · EU 50 · ID 35)을 매일 같은 정량 규칙으로 평가해 **S · A · B · C** 티어와 근거 지표로 정리하는 무료 데일리 티어보드입니다. UI는 5개국어(EN · KO · JA · ZH · ID)를 제공합니다.
+10개 시장 672종목(US 192 · KR 89 · JP 57 · HK/China 53 · TW 55 · IN 54 · CA 40 · AU 39 · EU 55 · ID 38)을 매일 같은 정량 규칙으로 평가해 **S · A · B · C** 티어와 근거 지표로 정리하는 무료 데일리 티어보드입니다. UI는 5개국어(EN · KO · JA · ZH · ID)를 제공합니다.
 
 - **사이트**: https://stocktierglobal.com (정적 배포: Cloudflare Pages, 출력 폴더 `stocktier/site`)
 - **운영**: 희맨(Hee-Man) · Stocktier Global

@@ -1,8 +1,8 @@
 {
  "source": "Yahoo Finance quoteSummary (trailingPE, priceToBook, marketCap)",
  "method": "시총 가중 조화평균 Σcap / Σ(cap/지표), 양수 값만",
- "universe_per_avg": 8.8469,
- "universe_pbr_avg": 1.5719,
+ "universe_per_avg": 9.3935,
+ "universe_pbr_avg": 1.7418,
  "sectors": {
   "Basic Materials": {
    "name": "Basic Materials",
@@ -29,10 +29,11 @@
     "TLKM.JK",
     "ISAT.JK",
     "EXCL.JK",
-    "EMTK.JK"
+    "EMTK.JK",
+    "FILM.JK"
    ],
    "per_avg": 11.8315,
-   "pbr_avg": 1.3503,
+   "pbr_avg": 1.345,
    "basis": "섹터 구성 종목 시총 가중 조화평균"
   },
   "Consumer Cyclical": {
@@ -41,8 +42,8 @@
    "members": [
     "MAPI.JK"
    ],
-   "per_avg": 8.8469,
-   "pbr_avg": 1.5719,
+   "per_avg": 9.3935,
+   "pbr_avg": 1.7418,
    "basis": "구성 종목 2개 미만 → 인도네시아 전체 종목 평균으로 대체"
   },
   "Consumer Defensive": {
@@ -65,10 +66,12 @@
    "name_ko": "에너지",
    "members": [
     "PTBA.JK",
-    "ITMG.JK"
+    "ITMG.JK",
+    "DSSA.JK",
+    "BYAN.JK"
    ],
-   "per_avg": 6.2229,
-   "pbr_avg": 2.2099,
+   "per_avg": 16.0835,
+   "pbr_avg": 16.1531,
    "basis": "섹터 구성 종목 시총 가중 조화평균"
   },
   "Financial Services": {
@@ -115,8 +118,8 @@
    "members": [
     "GOTO.JK"
    ],
-   "per_avg": 8.8469,
-   "pbr_avg": 1.5719,
+   "per_avg": 9.3935,
+   "pbr_avg": 1.7418,
    "basis": "구성 종목 2개 미만 → 인도네시아 전체 종목 평균으로 대체"
   },
   "Utilities": {
@@ -125,8 +128,8 @@
    "members": [
     "PGEO.JK"
    ],
-   "per_avg": 8.8469,
-   "pbr_avg": 1.5719,
+   "per_avg": 9.3935,
+   "pbr_avg": 1.7418,
    "basis": "구성 종목 2개 미만 → 인도네시아 전체 종목 평균으로 대체"
   }
  }

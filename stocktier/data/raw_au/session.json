@@ -250,5 +250,26 @@
   "standard_hours": 6.0,
   "early_close": false,
   "volume_factor": 1.0
+ },
+ "JHX.AX": {
+  "date": "20261224",
+  "session_hours": 6.2,
+  "standard_hours": 6.0,
+  "early_close": false,
+  "volume_factor": 1.0
+ },
+ "IAG.AX": {
+  "date": "20261224",
+  "session_hours": 6.2,
+  "standard_hours": 6.0,
+  "early_close": false,
+  "volume_factor": 1.0
+ },
+ "S32.AX": {
+  "date": "20261224",
+  "session_hours": 6.2,
+  "standard_hours": 6.0,
+  "early_close": false,
+  "volume_factor": 1.0
  }
 }

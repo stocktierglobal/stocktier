@@ -1,8 +1,8 @@
 {
  "source": "Yahoo Finance quoteSummary (trailingPE, priceToBook, marketCap)",
  "method": "시총 가중 조화평균 Σcap / Σ(cap/지표), 양수 값만",
- "universe_per_avg": 18.1334,
- "universe_pbr_avg": 2.7446,
+ "universe_per_avg": 17.9406,
+ "universe_pbr_avg": 2.7399,
  "sectors": {
   "Basic Materials": {
    "name": "Basic Materials",
@@ -10,10 +10,11 @@
    "members": [
     "NTR.TO",
     "ABX.TO",
-    "AEM.TO"
+    "AEM.TO",
+    "K.TO"
    ],
-   "per_avg": 12.3758,
-   "pbr_avg": 2.177,
+   "per_avg": 11.503,
+   "pbr_avg": 2.1859,
    "basis": "섹터 구성 종목 시총 가중 조화평균"
   },
   "Communication Services": {
@@ -100,17 +101,38 @@
    "pbr_avg": 3.6862,
    "basis": "섹터 구성 종목 시총 가중 조화평균"
   },
+  "Real Estate": {
+   "name": "Real Estate",
+   "name_ko": "부동산",
+   "members": [
+    "FSV.TO"
+   ],
+   "per_avg": 17.9406,
+   "pbr_avg": 2.7399,
+   "basis": "구성 종목 2개 미만 → 캐나다 전체 종목 평균으로 대체"
+  },
   "Technology": {
    "name": "Technology",
    "name_ko": "기술",
    "members": [
     "SHOP.TO",
     "OTEX.TO",
-    "CSU.TO"
+    "CSU.TO",
+    "GIB-A.TO"
    ],
-   "per_avg": 77.7897,
-   "pbr_avg": 13.3719,
+   "per_avg": 61.634,
+   "pbr_avg": 10.5264,
    "basis": "섹터 구성 종목 시총 가중 조화평균"
+  },
+  "Utilities": {
+   "name": "Utilities",
+   "name_ko": "유틸리티",
+   "members": [
+    "H.TO"
+   ],
+   "per_avg": 17.9406,
+   "pbr_avg": 2.7399,
+   "basis": "구성 종목 2개 미만 → 캐나다 전체 종목 평균으로 대체"
   }
  }
 }

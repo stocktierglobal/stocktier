@@ -250,5 +250,33 @@
   "standard_hours": 6.5,
   "early_close": false,
   "volume_factor": 1.0
+ },
+ "FSV.TO": {
+  "date": "20261224",
+  "session_hours": 6.5,
+  "standard_hours": 6.5,
+  "early_close": false,
+  "volume_factor": 1.0
+ },
+ "GIB-A.TO": {
+  "date": "20261224",
+  "session_hours": 6.5,
+  "standard_hours": 6.5,
+  "early_close": false,
+  "volume_factor": 1.0
+ },
+ "K.TO": {
+  "date": "20261224",
+  "session_hours": 6.5,
+  "standard_hours": 6.5,
+  "early_close": false,
+  "volume_factor": 1.0
+ },
+ "H.TO": {
+  "date": "20261224",
+  "session_hours": 6.5,
+  "standard_hours": 6.5,
+  "early_close": false,
+  "volume_factor": 1.0
  }
 }

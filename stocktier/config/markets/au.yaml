@@ -37,15 +37,15 @@ groups:
   name_en: Mining · Energy
   name_ja: 鉱業・エネルギー
   name_zh: 矿业·能源
-  expect: 7
-  rule: 광업·에너지 7종목 — 철광석·LNG·리튬 대표주 · 5축 100점, 거래대금·자금유입 25점
+  expect: 8
+  rule: 광업·에너지 8종목 — 철광석·LNG·리튬 대표주 · 5축 100점, 거래대금·자금유입 25점
 - key: finance
   name: 은행·보험·거래소
   name_en: Banks · Insurance · Exchange
   name_ja: 銀行・保険・取引所
   name_zh: 银行·保险·交易所
-  expect: 8
-  rule: 은행·보험·거래소 8종목 — 4대 은행·투자은행·보험·거래소 대표주 · 5축 100점, 거래대금·자금유입 25점
+  expect: 9
+  rule: 은행·보험·거래소 9종목 — 4대 은행·투자은행·보험·거래소 대표주 · 5축 100점, 거래대금·자금유입 25점
 - key: healthcare
   name: 헬스케어
   name_en: Healthcare
@@ -65,12 +65,12 @@ groups:
   name_en: Retail · Infrastructure · Industrials
   name_ja: 小売・インフラ・資本財
   name_zh: 零售·基础设施·工业
-  expect: 7
-  rule: 소비유통·인프라·산업재 7종목 — 소매·유료도로·물류·에너지 인프라 대표주 · 5축 100점, 거래대금·자금유입 25점
+  expect: 8
+  rule: 소비유통·인프라·산업재 8종목 — 소매·유료도로·물류·에너지 인프라 대표주 · 5축 100점, 거래대금·자금유입 25점
 universe:
 - market: AU
   file: config/universe/au.csv
-  expect: 36
+  expect: 39
   rule: Yahoo Finance 1년 일봉(최신 거래일이 시장 대표 지수와 일치·거래정지 없음) + 펀더멘털(시총·PBR·EPS) 조회 안정
     종목만 편입(상장 120거래일 미만·ETF 제외)
 outputs:

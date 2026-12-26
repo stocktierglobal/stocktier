@@ -37,8 +37,8 @@ groups:
   name_en: Semiconductors · Electronics · AI
   name_ja: 半導体・電子・AI
   name_zh: 半导体·电子·AI
-  expect: 20
-  rule: 반도체·전자·AI 20종목 — 파운드리·AI 서버·반도체 설계·전자부품 대표주 · 5축 100점, 거래대금·자금유입 25점
+  expect: 25
+  rule: 반도체·전자·AI 25종목 — 파운드리·AI 서버·반도체 설계·전자부품 대표주 · 5축 100점, 거래대금·자금유입 25점
 - key: finance
   name: 금융·보험
   name_en: Finance · Insurance
@@ -63,7 +63,7 @@ groups:
 universe:
 - market: TW
   file: config/universe/tw.csv
-  expect: 50
+  expect: 55
   rule: Yahoo Finance 1년 일봉(최신 거래일이 시장 대표 지수와 일치·거래정지 없음) + 펀더멘털(시총·PBR·EPS) 조회 안정
     종목만 편입(상장 120거래일 미만·ETF 제외)
 outputs:

@@ -348,5 +348,40 @@
   "standard_hours": 4.5,
   "early_close": false,
   "volume_factor": 1.0
+ },
+ "2356.TW": {
+  "date": "20261224",
+  "session_hours": 4.5,
+  "standard_hours": 4.5,
+  "early_close": false,
+  "volume_factor": 1.0
+ },
+ "2324.TW": {
+  "date": "20261224",
+  "session_hours": 4.5,
+  "standard_hours": 4.5,
+  "early_close": false,
+  "volume_factor": 1.0
+ },
+ "3017.TW": {
+  "date": "20261224",
+  "session_hours": 4.5,
+  "standard_hours": 4.5,
+  "early_close": false,
+  "volume_factor": 1.0
+ },
+ "6239.TW": {
+  "date": "20261224",
+  "session_hours": 4.5,
+  "standard_hours": 4.5,
+  "early_close": false,
+  "volume_factor": 1.0
+ },
+ "2408.TW": {
+  "date": "20261224",
+  "session_hours": 4.5,
+  "standard_hours": 4.5,
+  "early_close": false,
+  "volume_factor": 1.0
  }
 }

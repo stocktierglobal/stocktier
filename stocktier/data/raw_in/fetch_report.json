@@ -49,6 +49,11 @@
   "DRREDDY.NS",
   "CIPLA.NS",
   "APOLLOHOSP.NS",
+  "BAJAJ-AUTO.NS",
+  "ADANIENT.NS",
+  "ADANIPORTS.NS",
+  "DIVISLAB.NS",
+  "CHOLAFIN.NS",
   "^NSEI"
  ],
  "chart_meta": {
@@ -541,6 +546,56 @@
    "first": "20251224",
    "last": "20261224",
    "price": 9457.5
+  },
+  "BAJAJ-AUTO.NS": {
+   "exchange": "NSE",
+   "currency": "INR",
+   "instrumentType": "EQUITY",
+   "longName": "Bajaj Auto Limited",
+   "bars": 247,
+   "first": "20251224",
+   "last": "20261224",
+   "price": 10385.0
+  },
+  "ADANIENT.NS": {
+   "exchange": "NSE",
+   "currency": "INR",
+   "instrumentType": "EQUITY",
+   "longName": "Adani Enterprises Limited",
+   "bars": 247,
+   "first": "20251224",
+   "last": "20261224",
+   "price": 2286.8
+  },
+  "ADANIPORTS.NS": {
+   "exchange": "NSE",
+   "currency": "INR",
+   "instrumentType": "EQUITY",
+   "longName": "Adani Ports and Special Economic Zone Limited",
+   "bars": 247,
+   "first": "20251224",
+   "last": "20261224",
+   "price": 1797.3
+  },
+  "DIVISLAB.NS": {
+   "exchange": "NSE",
+   "currency": "INR",
+   "instrumentType": "EQUITY",
+   "longName": "Divi's Laboratories Limited",
+   "bars": 247,
+   "first": "20251224",
+   "last": "20261224",
+   "price": 12929.0
+  },
+  "CHOLAFIN.NS": {
+   "exchange": "NSE",
+   "currency": "INR",
+   "instrumentType": "EQUITY",
+   "longName": "Cholamandalam Investment and Finance Company Limited",
+   "bars": 247,
+   "first": "20251224",
+   "last": "20261224",
+   "price": 1743.1
   },
   "^NSEI": {
    "exchange": "NSE",
@@ -1133,6 +1188,66 @@
   "APOLLOHOSP.NS": {
    "ticker": "APOLLOHOSP.NS",
    "group": "pharma",
+   "kind": "stock",
+   "status": "ok",
+   "history_days": 247,
+   "first_date": "2025-12-24",
+   "last_date": "2026-12-24",
+   "benchmark": "^NSEI",
+   "invert": false,
+   "fundamentals": true
+  },
+  "BAJAJ-AUTO.NS": {
+   "ticker": "BAJAJ-AUTO.NS",
+   "group": "consumer",
+   "kind": "stock",
+   "status": "ok",
+   "history_days": 247,
+   "first_date": "2025-12-24",
+   "last_date": "2026-12-24",
+   "benchmark": "^NSEI",
+   "invert": false,
+   "fundamentals": true
+  },
+  "ADANIENT.NS": {
+   "ticker": "ADANIENT.NS",
+   "group": "energy",
+   "kind": "stock",
+   "status": "ok",
+   "history_days": 247,
+   "first_date": "2025-12-24",
+   "last_date": "2026-12-24",
+   "benchmark": "^NSEI",
+   "invert": false,
+   "fundamentals": true
+  },
+  "ADANIPORTS.NS": {
+   "ticker": "ADANIPORTS.NS",
+   "group": "energy",
+   "kind": "stock",
+   "status": "ok",
+   "history_days": 247,
+   "first_date": "2025-12-24",
+   "last_date": "2026-12-24",
+   "benchmark": "^NSEI",
+   "invert": false,
+   "fundamentals": true
+  },
+  "DIVISLAB.NS": {
+   "ticker": "DIVISLAB.NS",
+   "group": "pharma",
+   "kind": "stock",
+   "status": "ok",
+   "history_days": 247,
+   "first_date": "2025-12-24",
+   "last_date": "2026-12-24",
+   "benchmark": "^NSEI",
+   "invert": false,
+   "fundamentals": true
+  },
+  "CHOLAFIN.NS": {
+   "ticker": "CHOLAFIN.NS",
+   "group": "finance",
    "kind": "stock",
    "status": "ok",
    "history_days": 247,

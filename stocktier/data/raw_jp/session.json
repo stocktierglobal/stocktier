@@ -355,5 +355,47 @@
   "standard_hours": 5.5,
   "early_close": false,
   "volume_factor": 1.0
+ },
+ "7013.T": {
+  "date": "20261225",
+  "session_hours": 5.5,
+  "standard_hours": 5.5,
+  "early_close": false,
+  "volume_factor": 1.0
+ },
+ "6301.T": {
+  "date": "20261225",
+  "session_hours": 5.5,
+  "standard_hours": 5.5,
+  "early_close": false,
+  "volume_factor": 1.0
+ },
+ "4503.T": {
+  "date": "20261225",
+  "session_hours": 5.5,
+  "standard_hours": 5.5,
+  "early_close": false,
+  "volume_factor": 1.0
+ },
+ "9101.T": {
+  "date": "20261225",
+  "session_hours": 5.5,
+  "standard_hours": 5.5,
+  "early_close": false,
+  "volume_factor": 1.0
+ },
+ "8725.T": {
+  "date": "20261225",
+  "session_hours": 5.5,
+  "standard_hours": 5.5,
+  "early_close": false,
+  "volume_factor": 1.0
+ },
+ "6594.T": {
+  "date": "20261225",
+  "session_hours": 5.5,
+  "standard_hours": 5.5,
+  "early_close": false,
+  "volume_factor": 1.0
  }
 }

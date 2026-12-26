@@ -1,0 +1,32 @@
+{
+ "code": "336",
+ "name": "다각화된통신서비스",
+ "total_members": 2,
+ "top_n": 15,
+ "members": [
+  {
+   "ticker": "030200",
+   "name": "KT",
+   "market": "KOSPI",
+   "market_cap_eok": 119962.0,
+   "per": 9.79,
+   "pbr": 0.61,
+   "eps": 4862.0,
+   "bps": 77504.0
+  },
+  {
+   "ticker": "036630",
+   "name": "세종텔레콤",
+   "market": "KOSDAQ",
+   "market_cap_eok": 1378.0,
+   "per": 31.84,
+   "pbr": 0.68,
+   "eps": 309.0,
+   "bps": 14451.0
+  }
+ ],
+ "per_avg": 9.87,
+ "pbr_avg": 0.61,
+ "per_n": 2,
+ "pbr_n": 2
+}

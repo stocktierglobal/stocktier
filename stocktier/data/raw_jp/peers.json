@@ -1,8 +1,8 @@
 {
  "source": "Yahoo Finance quoteSummary (trailingPE, priceToBook, marketCap)",
  "method": "시총 가중 조화평균 Σcap / Σ(cap/지표), 양수 값만",
- "universe_per_avg": 18.3226,
- "universe_pbr_avg": 2.1541,
+ "universe_per_avg": 18.0015,
+ "universe_pbr_avg": 2.1185,
  "sectors": {
   "Basic Materials": {
    "name": "Basic Materials",
@@ -65,8 +65,8 @@
    "members": [
     "1605.T"
    ],
-   "per_avg": 18.3226,
-   "pbr_avg": 2.1541,
+   "per_avg": 18.0015,
+   "pbr_avg": 2.1185,
    "basis": "구성 종목 2개 미만 → 일본 전체 종목 평균으로 대체"
   },
   "Financial Services": {
@@ -78,10 +78,11 @@
     "8411.T",
     "8766.T",
     "8604.T",
-    "8591.T"
+    "8591.T",
+    "8725.T"
    ],
-   "per_avg": 11.8222,
-   "pbr_avg": 1.5156,
+   "per_avg": 11.7998,
+   "pbr_avg": 1.483,
    "basis": "섹터 구성 종목 시총 가중 조화평균"
   },
   "Healthcare": {
@@ -92,10 +93,11 @@
     "4568.T",
     "4519.T",
     "7733.T",
-    "7741.T"
+    "7741.T",
+    "4503.T"
    ],
-   "per_avg": 32.8837,
-   "pbr_avg": 2.9915,
+   "per_avg": 27.8995,
+   "pbr_avg": 2.918,
    "basis": "섹터 구성 종목 시총 가중 조화평균"
   },
   "Industrials": {
@@ -108,10 +110,14 @@
     "7011.T",
     "7012.T",
     "6501.T",
-    "6954.T"
+    "6954.T",
+    "7013.T",
+    "6301.T",
+    "9101.T",
+    "6594.T"
    ],
-   "per_avg": 21.3387,
-   "pbr_avg": 2.4321,
+   "per_avg": 20.0758,
+   "pbr_avg": 2.2908,
    "basis": "섹터 구성 종목 시총 가중 조화평균"
   },
   "Real Estate": {
@@ -120,8 +126,8 @@
    "members": [
     "8801.T"
    ],
-   "per_avg": 18.3226,
-   "pbr_avg": 2.1541,
+   "per_avg": 18.0015,
+   "pbr_avg": 2.1185,
    "basis": "구성 종목 2개 미만 → 일본 전체 종목 평균으로 대체"
   },
   "Technology": {

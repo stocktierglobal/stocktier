@@ -1,18 +1,19 @@
 {
  "source": "Yahoo Finance quoteSummary (trailingPE, priceToBook, marketCap)",
  "method": "시총 가중 조화평균 Σcap / Σ(cap/지표), 양수 값만",
- "universe_per_avg": 23.507,
- "universe_pbr_avg": 0.044,
+ "universe_per_avg": 23.4378,
+ "universe_pbr_avg": 0.0453,
  "sectors": {
   "Basic Materials": {
    "name": "Basic Materials",
    "name_ko": "소재",
    "members": [
     "MP",
-    "USAR"
+    "USAR",
+    "LIN"
    ],
-   "per_avg": 23.507,
-   "pbr_avg": 1.4325,
+   "per_avg": 33.7483,
+   "pbr_avg": 5.2613,
    "basis": "섹터 구성 종목 시총 가중 조화평균"
   },
   "Communication Services": {
@@ -52,10 +53,11 @@
     "SBUX",
     "LCID",
     "F",
-    "STLA"
+    "STLA",
+    "CVNA"
    ],
-   "per_avg": 31.467,
-   "pbr_avg": 5.9395,
+   "per_avg": 31.5644,
+   "pbr_avg": 5.9966,
    "basis": "섹터 구성 종목 시총 가중 조화평균"
   },
   "Consumer Defensive": {
@@ -116,10 +118,12 @@
     "WULF",
     "GLXY",
     "HUT",
-    "CLSK"
+    "CLSK",
+    "C",
+    "WFC"
    ],
-   "per_avg": 17.9254,
-   "pbr_avg": 0.0043,
+   "per_avg": 17.0828,
+   "pbr_avg": 0.0047,
    "basis": "섹터 구성 종목 시총 가중 조화평균"
   },
   "Healthcare": {
@@ -135,10 +139,15 @@
     "TEM",
     "HIMS",
     "PFE",
-    "RXRX"
+    "RXRX",
+    "ISRG",
+    "VRTX",
+    "REGN",
+    "TMO",
+    "ALNY"
    ],
-   "per_avg": 32.8557,
-   "pbr_avg": 7.3736,
+   "per_avg": 32.79,
+   "pbr_avg": 6.8101,
    "basis": "섹터 구성 종목 시총 가중 조화평균"
   },
   "Industrials": {
@@ -163,10 +172,11 @@
     "BWXT",
     "EOSE",
     "PL",
-    "ACHR"
+    "ACHR",
+    "FIX"
    ],
-   "per_avg": 86.8854,
-   "pbr_avg": 9.8031,
+   "per_avg": 84.1959,
+   "pbr_avg": 9.8308,
    "basis": "섹터 구성 종목 시총 가중 조화평균"
   },
   "Technology": {
@@ -226,10 +236,11 @@
     "GRAB",
     "CSCO",
     "NOK",
-    "CIFR"
+    "CIFR",
+    "ADP"
    ],
-   "per_avg": 22.6691,
-   "pbr_avg": 10.9944,
+   "per_avg": 22.692,
+   "pbr_avg": 11.0255,
    "basis": "섹터 구성 종목 시총 가중 조화평균"
   },
   "Utilities": {

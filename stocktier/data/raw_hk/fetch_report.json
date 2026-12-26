@@ -50,6 +50,9 @@
   "3888.HK",
   "0020.HK",
   "3750.HK",
+  "9987.HK",
+  "0241.HK",
+  "6690.HK",
   "^HSCE",
   "^HSI"
  ],
@@ -553,6 +556,36 @@
    "first": "20251224",
    "last": "20261224",
    "price": 303.6
+  },
+  "9987.HK": {
+   "exchange": "HKSE",
+   "currency": "HKD",
+   "instrumentType": "EQUITY",
+   "longName": "Yum China Holdings, Inc.",
+   "bars": 247,
+   "first": "20251224",
+   "last": "20261224",
+   "price": 412.2
+  },
+  "0241.HK": {
+   "exchange": "HKSE",
+   "currency": "HKD",
+   "instrumentType": "EQUITY",
+   "longName": "Alibaba Health Information Technology Limited",
+   "bars": 247,
+   "first": "20251224",
+   "last": "20261224",
+   "price": 2.815
+  },
+  "6690.HK": {
+   "exchange": "HKSE",
+   "currency": "HKD",
+   "instrumentType": "EQUITY",
+   "longName": "Haier Smart Home Co., Ltd.",
+   "bars": 247,
+   "first": "20251224",
+   "last": "20261224",
+   "price": 22.46
   },
   "^HSCE": {
    "exchange": "HKSE",
@@ -1167,6 +1200,42 @@
   "3750.HK": {
    "ticker": "3750.HK",
    "group": "tech",
+   "kind": "stock",
+   "status": "ok",
+   "history_days": 247,
+   "first_date": "2025-12-24",
+   "last_date": "2026-12-24",
+   "benchmark": "^HSI",
+   "invert": false,
+   "fundamentals": true
+  },
+  "9987.HK": {
+   "ticker": "9987.HK",
+   "group": "consumer",
+   "kind": "stock",
+   "status": "ok",
+   "history_days": 247,
+   "first_date": "2025-12-24",
+   "last_date": "2026-12-24",
+   "benchmark": "^HSI",
+   "invert": false,
+   "fundamentals": true
+  },
+  "0241.HK": {
+   "ticker": "0241.HK",
+   "group": "consumer",
+   "kind": "stock",
+   "status": "ok",
+   "history_days": 247,
+   "first_date": "2025-12-24",
+   "last_date": "2026-12-24",
+   "benchmark": "^HSI",
+   "invert": false,
+   "fundamentals": true
+  },
+  "6690.HK": {
+   "ticker": "6690.HK",
+   "group": "consumer",
    "kind": "stock",
    "status": "ok",
    "history_days": 247,

@@ -121,6 +121,18 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://stocktierglobal.com/au/IAG.AX/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://stocktierglobal.com/au/JHX.AX/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://stocktierglobal.com/au/MIN.AX/</loc>
     <lastmod>2026-12-24</lastmod>
     <changefreq>daily</changefreq>
@@ -188,6 +200,12 @@
   </url>
   <url>
     <loc>https://stocktierglobal.com/au/RMD.AX/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://stocktierglobal.com/au/S32.AX/</loc>
     <lastmod>2026-12-24</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
@@ -355,6 +373,24 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://stocktierglobal.com/ca/FSV.TO/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://stocktierglobal.com/ca/GIB-A.TO/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://stocktierglobal.com/ca/H.TO/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://stocktierglobal.com/ca/IFC.TO/</loc>
     <lastmod>2026-12-24</lastmod>
     <changefreq>daily</changefreq>
@@ -362,6 +398,12 @@
   </url>
   <url>
     <loc>https://stocktierglobal.com/ca/IMO.TO/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://stocktierglobal.com/ca/K.TO/</loc>
     <lastmod>2026-12-24</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
@@ -541,6 +583,12 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://stocktierglobal.com/eu/CFR.SW/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://stocktierglobal.com/eu/CS.PA/</loc>
     <lastmod>2026-12-24</lastmod>
     <changefreq>daily</changefreq>
@@ -560,6 +608,12 @@
   </url>
   <url>
     <loc>https://stocktierglobal.com/eu/DG.PA/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://stocktierglobal.com/eu/DSY.PA/</loc>
     <lastmod>2026-12-24</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
@@ -613,6 +667,12 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://stocktierglobal.com/eu/IBE.MC/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://stocktierglobal.com/eu/IFX.DE/</loc>
     <lastmod>2026-12-23</lastmod>
     <changefreq>daily</changefreq>
@@ -633,6 +693,12 @@
   <url>
     <loc>https://stocktierglobal.com/eu/MC.PA/</loc>
     <lastmod>2026-12-24</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://stocktierglobal.com/eu/MTX.DE/</loc>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
   </url>
@@ -663,6 +729,12 @@
   <url>
     <loc>https://stocktierglobal.com/eu/ORA.PA/</loc>
     <lastmod>2026-12-24</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://stocktierglobal.com/eu/RACE.MI/</loc>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
   </url>
@@ -800,6 +872,12 @@
   </url>
   <url>
     <loc>https://stocktierglobal.com/hk/0175.HK/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://stocktierglobal.com/hk/0241.HK/</loc>
     <lastmod>2026-12-24</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
@@ -1009,6 +1087,12 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://stocktierglobal.com/hk/6690.HK/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://stocktierglobal.com/hk/6862.HK/</loc>
     <lastmod>2026-12-24</lastmod>
     <changefreq>daily</changefreq>
@@ -1052,6 +1136,12 @@
   </url>
   <url>
     <loc>https://stocktierglobal.com/hk/9961.HK/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://stocktierglobal.com/hk/9987.HK/</loc>
     <lastmod>2026-12-24</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
@@ -1147,7 +1237,19 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://stocktierglobal.com/id/BYAN.JK/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://stocktierglobal.com/id/CPIN.JK/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://stocktierglobal.com/id/DSSA.JK/</loc>
     <lastmod>2026-12-23</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
@@ -1160,6 +1262,12 @@
   </url>
   <url>
     <loc>https://stocktierglobal.com/id/EXCL.JK/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://stocktierglobal.com/id/FILM.JK/</loc>
     <lastmod>2026-12-23</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
@@ -1285,6 +1393,18 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://stocktierglobal.com/in/ADANIENT.NS/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://stocktierglobal.com/in/ADANIPORTS.NS/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://stocktierglobal.com/in/APOLLOHOSP.NS/</loc>
     <lastmod>2026-12-24</lastmod>
     <changefreq>daily</changefreq>
@@ -1292,6 +1412,12 @@
   </url>
   <url>
     <loc>https://stocktierglobal.com/in/AXISBANK.NS/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://stocktierglobal.com/in/BAJAJ-AUTO.NS/</loc>
     <lastmod>2026-12-24</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
@@ -1327,6 +1453,12 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://stocktierglobal.com/in/CHOLAFIN.NS/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://stocktierglobal.com/in/CIPLA.NS/</loc>
     <lastmod>2026-12-24</lastmod>
     <changefreq>daily</changefreq>
@@ -1334,6 +1466,12 @@
   </url>
   <url>
     <loc>https://stocktierglobal.com/in/COALINDIA.NS/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://stocktierglobal.com/in/DIVISLAB.NS/</loc>
     <lastmod>2026-12-24</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
@@ -1621,6 +1759,12 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://stocktierglobal.com/jp/4503.T/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://stocktierglobal.com/jp/4519.T/</loc>
     <lastmod>2026-12-25</lastmod>
     <changefreq>daily</changefreq>
@@ -1669,7 +1813,19 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://stocktierglobal.com/jp/6301.T/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://stocktierglobal.com/jp/6501.T/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://stocktierglobal.com/jp/6594.T/</loc>
     <lastmod>2026-12-25</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
@@ -1742,6 +1898,12 @@
   </url>
   <url>
     <loc>https://stocktierglobal.com/jp/7012.T/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://stocktierglobal.com/jp/7013.T/</loc>
     <lastmod>2026-12-25</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
@@ -1843,6 +2005,12 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://stocktierglobal.com/jp/8725.T/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://stocktierglobal.com/jp/8766.T/</loc>
     <lastmod>2026-12-25</lastmod>
     <changefreq>daily</changefreq>
@@ -1850,6 +2018,12 @@
   </url>
   <url>
     <loc>https://stocktierglobal.com/jp/8801.T/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://stocktierglobal.com/jp/9101.T/</loc>
     <lastmod>2026-12-25</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
@@ -1987,6 +2161,12 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://stocktierglobal.com/kr/009540/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://stocktierglobal.com/kr/010120/</loc>
     <lastmod>2026-12-24</lastmod>
     <changefreq>daily</changefreq>
@@ -2059,7 +2239,19 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://stocktierglobal.com/kr/030200/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://stocktierglobal.com/kr/030530/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://stocktierglobal.com/kr/032640/</loc>
     <lastmod>2026-12-24</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
@@ -2119,6 +2311,12 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://stocktierglobal.com/kr/042660/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://stocktierglobal.com/kr/042700/</loc>
     <lastmod>2026-12-24</lastmod>
     <changefreq>daily</changefreq>
@@ -2155,6 +2353,12 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://stocktierglobal.com/kr/055550/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://stocktierglobal.com/kr/064400/</loc>
     <lastmod>2026-12-24</lastmod>
     <changefreq>daily</changefreq>
@@ -2162,6 +2366,12 @@
   </url>
   <url>
     <loc>https://stocktierglobal.com/kr/066570/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://stocktierglobal.com/kr/066970/</loc>
     <lastmod>2026-12-24</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
@@ -2192,6 +2402,12 @@
   </url>
   <url>
     <loc>https://stocktierglobal.com/kr/086520/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://stocktierglobal.com/kr/086790/</loc>
     <lastmod>2026-12-24</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
@@ -2269,6 +2485,12 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://stocktierglobal.com/kr/247540/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://stocktierglobal.com/kr/263860/</loc>
     <lastmod>2026-12-24</lastmod>
     <changefreq>daily</changefreq>
@@ -2306,6 +2528,12 @@
   </url>
   <url>
     <loc>https://stocktierglobal.com/kr/310210/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://stocktierglobal.com/kr/316140/</loc>
     <lastmod>2026-12-24</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
@@ -2425,6 +2653,12 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://stocktierglobal.com/tw/2324.TW/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://stocktierglobal.com/tw/2330.TW/</loc>
     <lastmod>2026-12-24</lastmod>
     <changefreq>daily</changefreq>
@@ -2438,6 +2672,12 @@
   </url>
   <url>
     <loc>https://stocktierglobal.com/tw/2354.TW/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://stocktierglobal.com/tw/2356.TW/</loc>
     <lastmod>2026-12-24</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
@@ -2474,6 +2714,12 @@
   </url>
   <url>
     <loc>https://stocktierglobal.com/tw/2395.TW/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://stocktierglobal.com/tw/2408.TW/</loc>
     <lastmod>2026-12-24</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
@@ -2599,6 +2845,12 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://stocktierglobal.com/tw/3017.TW/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://stocktierglobal.com/tw/3034.TW/</loc>
     <lastmod>2026-12-24</lastmod>
     <changefreq>daily</changefreq>
@@ -2653,6 +2905,12 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://stocktierglobal.com/tw/6239.TW/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://stocktierglobal.com/tw/6505.TW/</loc>
     <lastmod>2026-12-24</lastmod>
     <changefreq>daily</changefreq>
@@ -2695,6 +2953,12 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://stocktierglobal.com/us/ADP/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://stocktierglobal.com/us/AFRM/</loc>
     <lastmod>2026-12-24</lastmod>
     <changefreq>daily</changefreq>
@@ -2708,6 +2972,12 @@
   </url>
   <url>
     <loc>https://stocktierglobal.com/us/ALAB/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://stocktierglobal.com/us/ALNY/</loc>
     <lastmod>2026-12-24</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
@@ -2845,6 +3115,12 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://stocktierglobal.com/us/C/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://stocktierglobal.com/us/CCJ/</loc>
     <lastmod>2026-12-24</lastmod>
     <changefreq>daily</changefreq>
@@ -2917,6 +3193,12 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://stocktierglobal.com/us/CVNA/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://stocktierglobal.com/us/CVX/</loc>
     <lastmod>2026-12-24</lastmod>
     <changefreq>daily</changefreq>
@@ -2954,6 +3236,12 @@
   </url>
   <url>
     <loc>https://stocktierglobal.com/us/F/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://stocktierglobal.com/us/FIX/</loc>
     <lastmod>2026-12-24</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
@@ -3061,6 +3349,12 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://stocktierglobal.com/us/ISRG/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://stocktierglobal.com/us/IWM/</loc>
     <lastmod>2026-12-24</lastmod>
     <changefreq>daily</changefreq>
@@ -3122,6 +3416,12 @@
   </url>
   <url>
     <loc>https://stocktierglobal.com/us/LEU/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://stocktierglobal.com/us/LIN/</loc>
     <lastmod>2026-12-24</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
@@ -3409,6 +3709,12 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://stocktierglobal.com/us/REGN/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://stocktierglobal.com/us/RGTI/</loc>
     <lastmod>2026-12-24</lastmod>
     <changefreq>daily</changefreq>
@@ -3607,6 +3913,12 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://stocktierglobal.com/us/TMO/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://stocktierglobal.com/us/TQQQ/</loc>
     <lastmod>2026-12-24</lastmod>
     <changefreq>daily</changefreq>
@@ -3679,6 +3991,12 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://stocktierglobal.com/us/VRTX/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://stocktierglobal.com/us/VST/</loc>
     <lastmod>2026-12-24</lastmod>
     <changefreq>daily</changefreq>
@@ -3710,6 +4028,12 @@
   </url>
   <url>
     <loc>https://stocktierglobal.com/us/WDC/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://stocktierglobal.com/us/WFC/</loc>
     <lastmod>2026-12-24</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>

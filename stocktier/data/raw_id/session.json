@@ -243,5 +243,26 @@
   "standard_hours": 5.5,
   "early_close": false,
   "volume_factor": 1.0
+ },
+ "DSSA.JK": {
+  "date": "20261223",
+  "session_hours": 5.75,
+  "standard_hours": 5.5,
+  "early_close": false,
+  "volume_factor": 1.0
+ },
+ "BYAN.JK": {
+  "date": "20261223",
+  "session_hours": 5.75,
+  "standard_hours": 5.5,
+  "early_close": false,
+  "volume_factor": 1.0
+ },
+ "FILM.JK": {
+  "date": "20261223",
+  "session_hours": 5.75,
+  "standard_hours": 5.5,
+  "early_close": false,
+  "volume_factor": 1.0
  }
 }

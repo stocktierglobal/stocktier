@@ -36,6 +36,9 @@
   "ORG.AX",
   "GMG.AX",
   "QAN.AX",
+  "JHX.AX",
+  "IAG.AX",
+  "S32.AX",
   "^AXJO"
  ],
  "chart_meta": {
@@ -398,6 +401,36 @@
    "first": "20251224",
    "last": "20261224",
    "price": 9.88
+  },
+  "JHX.AX": {
+   "exchange": "ASX",
+   "currency": "AUD",
+   "instrumentType": "EQUITY",
+   "longName": "James Hardie Industries plc",
+   "bars": 255,
+   "first": "20251224",
+   "last": "20261224",
+   "price": 37.13
+  },
+  "IAG.AX": {
+   "exchange": "ASX",
+   "currency": "AUD",
+   "instrumentType": "EQUITY",
+   "longName": "Insurance Australia Group Limited",
+   "bars": 255,
+   "first": "20251224",
+   "last": "20261224",
+   "price": 9.48
+  },
+  "S32.AX": {
+   "exchange": "ASX",
+   "currency": "AUD",
+   "instrumentType": "EQUITY",
+   "longName": "South32 Limited",
+   "bars": 255,
+   "first": "20251224",
+   "last": "20261224",
+   "price": 4.71
   },
   "^AXJO": {
    "exchange": "ASX",
@@ -834,6 +867,42 @@
   "QAN.AX": {
    "ticker": "QAN.AX",
    "group": "industry",
+   "kind": "stock",
+   "status": "ok",
+   "history_days": 255,
+   "first_date": "2025-12-24",
+   "last_date": "2026-12-24",
+   "benchmark": "^AXJO",
+   "invert": false,
+   "fundamentals": true
+  },
+  "JHX.AX": {
+   "ticker": "JHX.AX",
+   "group": "industry",
+   "kind": "stock",
+   "status": "ok",
+   "history_days": 255,
+   "first_date": "2025-12-24",
+   "last_date": "2026-12-24",
+   "benchmark": "^AXJO",
+   "invert": false,
+   "fundamentals": true
+  },
+  "IAG.AX": {
+   "ticker": "IAG.AX",
+   "group": "finance",
+   "kind": "stock",
+   "status": "ok",
+   "history_days": 255,
+   "first_date": "2025-12-24",
+   "last_date": "2026-12-24",
+   "benchmark": "^AXJO",
+   "invert": false,
+   "fundamentals": true
+  },
+  "S32.AX": {
+   "ticker": "S32.AX",
+   "group": "materials",
    "kind": "stock",
    "status": "ok",
    "history_days": 255,

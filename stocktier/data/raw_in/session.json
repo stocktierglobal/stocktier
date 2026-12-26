@@ -341,5 +341,40 @@
   "standard_hours": 6.25,
   "early_close": false,
   "volume_factor": 1.0
+ },
+ "BAJAJ-AUTO.NS": {
+  "date": "20261224",
+  "session_hours": 6.25,
+  "standard_hours": 6.25,
+  "early_close": false,
+  "volume_factor": 1.0
+ },
+ "ADANIENT.NS": {
+  "date": "20261224",
+  "session_hours": 6.25,
+  "standard_hours": 6.25,
+  "early_close": false,
+  "volume_factor": 1.0
+ },
+ "ADANIPORTS.NS": {
+  "date": "20261224",
+  "session_hours": 6.25,
+  "standard_hours": 6.25,
+  "early_close": false,
+  "volume_factor": 1.0
+ },
+ "DIVISLAB.NS": {
+  "date": "20261224",
+  "session_hours": 6.25,
+  "standard_hours": 6.25,
+  "early_close": false,
+  "volume_factor": 1.0
+ },
+ "CHOLAFIN.NS": {
+  "date": "20261224",
+  "session_hours": 6.25,
+  "standard_hours": 6.25,
+  "early_close": false,
+  "volume_factor": 1.0
  }
 }

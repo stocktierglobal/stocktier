@@ -31,12 +31,12 @@ benchmarks:
 universe:
   - market: KOSPI
     file: config/universe/kospi.csv
-    expect: 50
-    rule: "시가총액 상위 200 풀(우선주·스팩·관리종목·거래정지 제외) 중 거래대금 상위 50"
+    expect: 57
+    rule: "시가총액 상위 200 풀(우선주·스팩·관리종목·거래정지 제외) 중 거래대금 상위 50 + 추가 편입 7종목(신한지주·하나금융지주·우리금융지주·LG유플러스·KT·HD한국조선해양·한화오션)"
   - market: KOSDAQ
     file: config/universe/kosdaq.csv
-    expect: 30
-    rule: "거래대금 상위 30 (스팩·ETF/ETN·관리종목·거래정지·상장 이력 120거래일 미만 제외)"
+    expect: 32
+    rule: "거래대금 상위 30 (스팩·ETF/ETN·관리종목·거래정지·상장 이력 120거래일 미만 제외) + 추가 편입 2종목(에코프로비엠·엘앤에프)"
 outputs:
   processed: data/processed/kr_scored.json
   site_json: site/data/kr_latest.json

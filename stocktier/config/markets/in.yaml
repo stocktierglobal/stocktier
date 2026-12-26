@@ -44,33 +44,33 @@ groups:
   name_en: Banks · NBFC · Insurance
   name_ja: 銀行・NBFC・保険
   name_zh: 银行·非银金融·保险
-  expect: 12
-  rule: 은행·NBFC·보험 12종목 — 민간·국영 은행·소비자금융·보험 대표주 · 5축 100점, 거래대금·자금유입 25점
+  expect: 13
+  rule: 은행·NBFC·보험 13종목 — 민간·국영 은행·소비자금융·보험 대표주 · 5축 100점, 거래대금·자금유입 25점
 - key: energy
   name: 에너지·소재·산업재
   name_en: Energy · Materials · Industrials
   name_ja: エネルギー・素材・資本財
   name_zh: 能源·材料·工业
-  expect: 14
-  rule: 에너지·소재·산업재 14종목 — 정유·전력·철강·시멘트·건설·국방 대표주 · 5축 100점, 거래대금·자금유입 25점
+  expect: 16
+  rule: 에너지·소재·산업재 16종목 — 정유·전력·철강·시멘트·건설·국방 대표주 · 5축 100점, 거래대금·자금유입 25점
 - key: consumer
   name: 소비재·자동차·통신
   name_en: Consumer · Autos · Telecom
   name_ja: 消費財・自動車・通信
   name_zh: 消费·汽车·通信
-  expect: 13
+  expect: 14
   rule: 소비재·자동차·통신 14종목 — 식품·생활용품·자동차·통신 대표주 · 5축 100점, 거래대금·자금유입 25점
 - key: pharma
   name: 제약·헬스케어·인프라
   name_en: Pharma · Healthcare · Infra
   name_ja: 医薬・ヘルスケア・インフラ
   name_zh: 医药·医疗·基础设施
-  expect: 4
-  rule: 제약·헬스케어·인프라 4종목 — 제약·병원·인프라 대표주 · 5축 100점, 거래대금·자금유입 25점
+  expect: 5
+  rule: 제약·헬스케어·인프라 5종목 — 제약·병원·인프라 대표주 · 5축 100점, 거래대금·자금유입 25점
 universe:
 - market: IN
   file: config/universe/in.csv
-  expect: 49
+  expect: 54
   rule: Yahoo Finance 1년 일봉(최신 거래일이 시장 대표 지수와 일치·거래정지 없음) + 펀더멘털(시총·PBR·EPS) 조회 안정
     종목만 편입(상장 120거래일 미만·ETF 제외)
 outputs:

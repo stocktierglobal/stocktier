@@ -348,5 +348,26 @@
   "standard_hours": 5.5,
   "early_close": true,
   "volume_factor": 2.115
+ },
+ "9987.HK": {
+  "date": "20261224",
+  "session_hours": 2.6,
+  "standard_hours": 5.5,
+  "early_close": true,
+  "volume_factor": 2.115
+ },
+ "0241.HK": {
+  "date": "20261224",
+  "session_hours": 2.6,
+  "standard_hours": 5.5,
+  "early_close": true,
+  "volume_factor": 2.115
+ },
+ "6690.HK": {
+  "date": "20261224",
+  "session_hours": 2.6,
+  "standard_hours": 5.5,
+  "early_close": true,
+  "volume_factor": 2.115
  }
 }

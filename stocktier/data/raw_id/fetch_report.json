@@ -35,6 +35,9 @@
   "INTP.JK",
   "JSMR.JK",
   "ASII.JK",
+  "DSSA.JK",
+  "BYAN.JK",
+  "FILM.JK",
   "^JKSE"
  ],
  "chart_meta": {
@@ -387,6 +390,36 @@
    "first": "20251223",
    "last": "20261223",
    "price": 5650.0
+  },
+  "DSSA.JK": {
+   "exchange": "Jakarta",
+   "currency": "IDR",
+   "instrumentType": "EQUITY",
+   "longName": "PT Dian Swastatika Sentosa Tbk",
+   "bars": 240,
+   "first": "20251223",
+   "last": "20261223",
+   "price": 520.0
+  },
+  "BYAN.JK": {
+   "exchange": "Jakarta",
+   "currency": "IDR",
+   "instrumentType": "EQUITY",
+   "longName": "PT Bayan Resources Tbk.",
+   "bars": 240,
+   "first": "20251223",
+   "last": "20261223",
+   "price": 8400.0
+  },
+  "FILM.JK": {
+   "exchange": "Jakarta",
+   "currency": "IDR",
+   "instrumentType": "EQUITY",
+   "longName": "PT.MD Entertainment Tbk",
+   "bars": 240,
+   "first": "20251223",
+   "last": "20261223",
+   "price": 272.0
   },
   "^JKSE": {
    "exchange": "Jakarta",
@@ -811,6 +844,42 @@
   "ASII.JK": {
    "ticker": "ASII.JK",
    "group": "industry",
+   "kind": "stock",
+   "status": "ok",
+   "history_days": 240,
+   "first_date": "2025-12-23",
+   "last_date": "2026-12-23",
+   "benchmark": "^JKSE",
+   "invert": false,
+   "fundamentals": true
+  },
+  "DSSA.JK": {
+   "ticker": "DSSA.JK",
+   "group": "energy",
+   "kind": "stock",
+   "status": "ok",
+   "history_days": 240,
+   "first_date": "2025-12-23",
+   "last_date": "2026-12-23",
+   "benchmark": "^JKSE",
+   "invert": false,
+   "fundamentals": true
+  },
+  "BYAN.JK": {
+   "ticker": "BYAN.JK",
+   "group": "energy",
+   "kind": "stock",
+   "status": "ok",
+   "history_days": 240,
+   "first_date": "2025-12-23",
+   "last_date": "2026-12-23",
+   "benchmark": "^JKSE",
+   "invert": false,
+   "fundamentals": true
+  },
+  "FILM.JK": {
+   "ticker": "FILM.JK",
+   "group": "telco",
    "kind": "stock",
    "status": "ok",
    "history_days": 240,

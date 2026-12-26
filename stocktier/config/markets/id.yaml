@@ -44,15 +44,15 @@ groups:
   name_en: Telecom · Digital
   name_ja: 通信・デジタル
   name_zh: 通信·数字
-  expect: 5
-  rule: 통신·디지털 5종목 — 통신·슈퍼앱·미디어 대표주 · 5축 100점, 거래대금·자금유입 25점
+  expect: 6
+  rule: 통신·디지털 6종목 — 통신·슈퍼앱·미디어 대표주 · 5축 100점, 거래대금·자금유입 25점
 - key: energy
   name: 에너지·광업·석유화학
   name_en: Energy · Mining · Chemicals
   name_ja: エネルギー・鉱業・化学
   name_zh: 能源·矿业·化工
-  expect: 10
-  rule: 에너지·광업·석유화학 10종목 — 석탄·니켈·구리·석유화학·지열 대표주 · 5축 100점, 거래대금·자금유입 25점
+  expect: 12
+  rule: 에너지·광업·석유화학 12종목 — 석탄·니켈·구리·석유화학·지열 대표주 · 5축 100점, 거래대금·자금유입 25점
 - key: consumer
   name: 소비재·헬스케어
   name_en: Consumer · Healthcare
@@ -70,7 +70,7 @@ groups:
 universe:
 - market: ID
   file: config/universe/id.csv
-  expect: 35
+  expect: 38
   rule: Yahoo Finance 1년 일봉(최신 거래일이 시장 대표 지수와 일치·거래정지 없음) + 펀더멘털(시총·PBR·EPS) 조회 안정
     종목만 편입(상장 120거래일 미만·ETF 제외)
 outputs:

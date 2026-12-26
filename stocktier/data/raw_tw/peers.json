@@ -1,8 +1,8 @@
 {
  "source": "Yahoo Finance quoteSummary (trailingPE, priceToBook, marketCap)",
  "method": "시총 가중 조화평균 Σcap / Σ(cap/지표), 양수 값만",
- "universe_per_avg": 20.0229,
- "universe_pbr_avg": 3.8693,
+ "universe_per_avg": 19.5189,
+ "universe_pbr_avg": 3.8432,
  "sectors": {
   "Basic Materials": {
    "name": "Basic Materials",
@@ -56,8 +56,8 @@
    "members": [
     "6505.TW"
    ],
-   "per_avg": 20.0229,
-   "pbr_avg": 3.8693,
+   "per_avg": 19.5189,
+   "pbr_avg": 3.8432,
    "basis": "구성 종목 2개 미만 → 대만 전체 종목 평균으로 대체"
   },
   "Financial Services": {
@@ -120,10 +120,15 @@
     "2383.TW",
     "3661.TW",
     "3443.TW",
-    "1303.TW"
+    "1303.TW",
+    "2356.TW",
+    "2324.TW",
+    "3017.TW",
+    "6239.TW",
+    "2408.TW"
    ],
-   "per_avg": 22.0455,
-   "pbr_avg": 6.0764,
+   "per_avg": 21.2634,
+   "pbr_avg": 5.9088,
    "basis": "섹터 구성 종목 시총 가중 조화평균"
   }
  }

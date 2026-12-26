@@ -51,18 +51,18 @@ groups:
   - key: big
     name: 빅테크·플랫폼·고변동 성장주
     name_en: Big Tech · Platforms · High-Vol Growth
-    expect: 61
-    rule: "빅테크·플랫폼·고변동 성장주 61종목 — 5축 100점, 고변동성·손익비 체크, 신규 상장(SPCX) 보정"
+    expect: 63
+    rule: "빅테크·플랫폼·고변동 성장주 63종목 — 5축 100점, 고변동성·손익비 체크, 신규 상장(SPCX) 보정"
   - key: bal
     name: 균형형 섹터 주도주
     name_en: Balanced Sector Leaders
-    expect: 50
-    rule: "균형형 섹터 주도주 50종목 — 5축 100점, 포트폴리오 균형·방어 지표 점검"
+    expect: 59
+    rule: "균형형 섹터 주도주 59종목 — 5축 100점, 포트폴리오 균형·방어 지표 점검"
 universe:
   - market: US
     file: config/universe/us.csv
-    expect: 181
-    rule: "v6 5장 미국 181종목/ETF 라인업 (지수·배당·섹터·채권 ETF 23 + 레버리지·인버스 6 + AI·반도체 41 + 빅테크·고변동 61 + 균형형 50)"
+    expect: 192
+    rule: "v6 5장 미국 192종목/ETF 라인업 (지수·배당·섹터·채권 ETF 23 + 레버리지·인버스 6 + AI·반도체 41 + 빅테크·고변동 63 + 균형형 59)"
 outputs:
   processed: data/processed/us_scored.json
   site_json: site/data/us_latest.json

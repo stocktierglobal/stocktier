@@ -526,6 +526,8 @@ KR_INDUSTRY_EN = {
     "항공화물운송과물류": "Air Freight & Logistics",
     "생명보험": "Life Insurance",
     "무선통신서비스": "Wireless Telecommunication Services",
+    "다각화된통신서비스": "Diversified Telecommunication Services",
+    "조선": "Shipbuilding",
 }
 
 

@@ -35,3 +35,7 @@
 34,DOL.TO,Dollarama,달러라마,consumer,stock,TSX,^GSPTSE,1달러 매장
 35,QSR.TO,Restaurant Brands International,레스토랑브랜즈,consumer,stock,TSX,^GSPTSE,버거킹·팀호튼
 36,ATD.TO,Alimentation Couche-Tard,쿠시타르,consumer,stock,TSX,^GSPTSE,편의점·주유소
+37,FSV.TO,FirstService Corporation,퍼스트서비스,industry,stock,TSX,^GSPTSE,주거용 부동산 관리·리모델링
+38,GIB-A.TO,CGI Inc.,CGI,tech,stock,TSX,^GSPTSE,IT 컨설팅·아웃소싱
+39,K.TO,Kinross Gold Corporation,킨로스골드,industry,stock,TSX,^GSPTSE,금광
+40,H.TO,Hydro One Limited,하이드로원,energy,stock,TSX,^GSPTSE,온타리오 송배전 유틸리티

@@ -71,13 +71,13 @@ groups:
     name_en: Consumer · Healthcare
     name_ja: 消費財・ヘルスケア
     name_zh: 消费·医疗健康
-    expect: 10
-    rule: "스포츠·식음료·유제품·바이오·CDMO 대표주 10종목 — 5축 100점, 거래대금·자금유입 25점"
+    expect: 13
+    rule: "스포츠·식음료·유제품·외식·가전·바이오·CDMO 대표주 13종목 — 5축 100점, 거래대금·자금유입 25점"
 universe:
   - market: HK
     file: config/universe/hk.csv
-    expect: 50
-    rule: "중국·홍콩 대표 대형주 50종목 — Yahoo Finance 1년 일봉(최신 거래일이 항셍지수 최신 거래일과 일치·거래정지 없음) + 펀더멘털 조회 안정 종목만 편입(상장 120거래일 미만·ETF 제외)"
+    expect: 53
+    rule: "중국·홍콩 대표 대형주 53종목 — Yahoo Finance 1년 일봉(최신 거래일이 항셍지수 최신 거래일과 일치·거래정지 없음) + 펀더멘털 조회 안정 종목만 편입(상장 120거래일 미만·ETF 제외)"
 outputs:
   processed: data/processed/hk_scored.json
   site_json: site/data/hk_latest.json

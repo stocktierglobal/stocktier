@@ -50,6 +50,11 @@
   "1216.TW",
   "2912.TW",
   "2207.TW",
+  "2356.TW",
+  "2324.TW",
+  "3017.TW",
+  "6239.TW",
+  "2408.TW",
   "^TWII"
  ],
  "chart_meta": {
@@ -552,6 +557,56 @@
    "first": "20251224",
    "last": "20261224",
    "price": 563.0
+  },
+  "2356.TW": {
+   "exchange": "Taiwan",
+   "currency": "TWD",
+   "instrumentType": "EQUITY",
+   "longName": "Inventec Corporation",
+   "bars": 243,
+   "first": "20251224",
+   "last": "20261224",
+   "price": 40.0
+  },
+  "2324.TW": {
+   "exchange": "Taiwan",
+   "currency": "TWD",
+   "instrumentType": "EQUITY",
+   "longName": "Compal Electronics, Inc.",
+   "bars": 243,
+   "first": "20251224",
+   "last": "20261224",
+   "price": 26.0
+  },
+  "3017.TW": {
+   "exchange": "Taiwan",
+   "currency": "TWD",
+   "instrumentType": "EQUITY",
+   "longName": "Asia Vital Components Co., Ltd.",
+   "bars": 243,
+   "first": "20251224",
+   "last": "20261224",
+   "price": 2325.0
+  },
+  "6239.TW": {
+   "exchange": "Taiwan",
+   "currency": "TWD",
+   "instrumentType": "EQUITY",
+   "longName": "Powertech Technology Inc.",
+   "bars": 243,
+   "first": "20251224",
+   "last": "20261224",
+   "price": 189.0
+  },
+  "2408.TW": {
+   "exchange": "Taiwan",
+   "currency": "TWD",
+   "instrumentType": "EQUITY",
+   "longName": "Nanya Technology Corporation",
+   "bars": 243,
+   "first": "20251224",
+   "last": "20261224",
+   "price": 270.0
   },
   "^TWII": {
    "exchange": "Taiwan",
@@ -1156,6 +1211,66 @@
   "2207.TW": {
    "ticker": "2207.TW",
    "group": "industry",
+   "kind": "stock",
+   "status": "ok",
+   "history_days": 243,
+   "first_date": "2025-12-24",
+   "last_date": "2026-12-24",
+   "benchmark": "^TWII",
+   "invert": false,
+   "fundamentals": true
+  },
+  "2356.TW": {
+   "ticker": "2356.TW",
+   "group": "tech",
+   "kind": "stock",
+   "status": "ok",
+   "history_days": 243,
+   "first_date": "2025-12-24",
+   "last_date": "2026-12-24",
+   "benchmark": "^TWII",
+   "invert": false,
+   "fundamentals": true
+  },
+  "2324.TW": {
+   "ticker": "2324.TW",
+   "group": "tech",
+   "kind": "stock",
+   "status": "ok",
+   "history_days": 243,
+   "first_date": "2025-12-24",
+   "last_date": "2026-12-24",
+   "benchmark": "^TWII",
+   "invert": false,
+   "fundamentals": true
+  },
+  "3017.TW": {
+   "ticker": "3017.TW",
+   "group": "tech",
+   "kind": "stock",
+   "status": "ok",
+   "history_days": 243,
+   "first_date": "2025-12-24",
+   "last_date": "2026-12-24",
+   "benchmark": "^TWII",
+   "invert": false,
+   "fundamentals": true
+  },
+  "6239.TW": {
+   "ticker": "6239.TW",
+   "group": "tech",
+   "kind": "stock",
+   "status": "ok",
+   "history_days": 243,
+   "first_date": "2025-12-24",
+   "last_date": "2026-12-24",
+   "benchmark": "^TWII",
+   "invert": false,
+   "fundamentals": true
+  },
+  "2408.TW": {
+   "ticker": "2408.TW",
+   "group": "tech",
    "kind": "stock",
    "status": "ok",
    "history_days": 243,

@@ -1,0 +1,162 @@
+{
+ "code": "291",
+ "name": "조선",
+ "total_members": 33,
+ "top_n": 15,
+ "members": [
+  {
+   "ticker": "329180",
+   "name": "HD현대중공업",
+   "market": "KOSPI",
+   "market_cap_eok": 291267.0,
+   "per": 11.63,
+   "pbr": 2.85,
+   "eps": 23859.0,
+   "bps": 97383.0
+  },
+  {
+   "ticker": "009540",
+   "name": "HD한국조선해양",
+   "market": "KOSPI",
+   "market_cap_eok": 192149.0,
+   "per": 5.59,
+   "pbr": 1.29,
+   "eps": 48585.0,
+   "bps": 210579.0
+  },
+  {
+   "ticker": "042660",
+   "name": "한화오션",
+   "market": "KOSPI",
+   "market_cap_eok": 159641.0,
+   "per": 8.19,
+   "pbr": 2.15,
+   "eps": 6364.0,
+   "bps": 24248.0
+  },
+  {
+   "ticker": "010140",
+   "name": "삼성중공업",
+   "market": "KOSPI",
+   "market_cap_eok": 139920.0,
+   "per": 15.65,
+   "pbr": 3.25,
+   "eps": 1016.0,
+   "bps": 4893.0
+  },
+  {
+   "ticker": "267250",
+   "name": "HD현대",
+   "market": "KOSPI",
+   "market_cap_eok": 122834.0,
+   "per": 3.94,
+   "pbr": 0.87,
+   "eps": 39452.0,
+   "bps": 177813.0
+  },
+  {
+   "ticker": "443060",
+   "name": "HD현대마린솔루션",
+   "market": "KOSPI",
+   "market_cap_eok": 91909.0,
+   "per": 32.0,
+   "pbr": 10.58,
+   "eps": 6407.0,
+   "bps": 19374.0
+  },
+  {
+   "ticker": "082740",
+   "name": "한화엔진",
+   "market": "KOSPI",
+   "market_cap_eok": 24784.0,
+   "per": 12.38,
+   "pbr": 3.99,
+   "eps": 2399.0,
+   "bps": 7450.0
+  },
+  {
+   "ticker": "439260",
+   "name": "대한조선",
+   "market": "KOSPI",
+   "market_cap_eok": 15388.0,
+   "per": 5.7,
+   "pbr": 1.25,
+   "eps": 7086.0,
+   "bps": 32444.0
+  },
+  {
+   "ticker": "071970",
+   "name": "HD현대마린엔진",
+   "market": "KOSPI",
+   "market_cap_eok": 13450.0,
+   "per": 6.15,
+   "pbr": 2.13,
+   "eps": 6445.0,
+   "bps": 18646.0
+  },
+  {
+   "ticker": "097230",
+   "name": "HJ중공업",
+   "market": "KOSPI",
+   "market_cap_eok": 11278.0,
+   "per": 6.3,
+   "pbr": 1.41,
+   "eps": 1984.0,
+   "bps": 8844.0
+  },
+  {
+   "ticker": "017960",
+   "name": "한국카본",
+   "market": "KOSPI",
+   "market_cap_eok": 7095.0,
+   "per": 6.87,
+   "pbr": 1.04,
+   "eps": 1998.0,
+   "bps": 13164.0
+  },
+  {
+   "ticker": "077970",
+   "name": "STX엔진",
+   "market": "KOSPI",
+   "market_cap_eok": 6199.0,
+   "per": 9.41,
+   "pbr": 1.59,
+   "eps": 1640.0,
+   "bps": 9740.0
+  },
+  {
+   "ticker": "075580",
+   "name": "세진중공업",
+   "market": "KOSPI",
+   "market_cap_eok": 4082.0,
+   "per": 6.38,
+   "pbr": 1.58,
+   "eps": 1126.0,
+   "bps": 4551.0
+  },
+  {
+   "ticker": "460930",
+   "name": "현대힘스",
+   "market": "KOSDAQ",
+   "market_cap_eok": 3665.0,
+   "per": 14.16,
+   "pbr": 1.36,
+   "eps": 729.0,
+   "bps": 7590.0
+  },
+  {
+   "ticker": "101930",
+   "name": "인화정공",
+   "market": "KOSDAQ",
+   "market_cap_eok": 3226.0,
+   "per": 8.33,
+   "pbr": 0.89,
+   "eps": 848.0,
+   "bps": 7977.0
+  }
+ ],
+ "per_avg": 8.14,
+ "pbr_avg": 1.9,
+ "per_n": 15,
+ "pbr_n": 15
+}

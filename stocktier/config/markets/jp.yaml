@@ -35,34 +35,34 @@ groups:
     name_en: Semiconductors · Electronics · IT · Telecom
     name_ja: 半導体・電子・IT・通信
     name_zh: 半导体·电子·IT·通信
-    expect: 21
-    rule: "반도체 장비·전자부품·IT 서비스·통신 대표주 21종목 — 5축 100점, 거래대금·자금유입 25점"
+    expect: 22
+    rule: "반도체 장비·전자부품·IT 서비스·통신 대표주 22종목 — 5축 100점, 거래대금·자금유입 25점"
   - key: auto
     name: 자동차·중공업·소재·에너지
     name_en: Autos · Heavy Industry · Materials · Energy
     name_ja: 自動車・重工業・素材・エネルギー
     name_zh: 汽车·重工业·材料·能源
-    expect: 8
-    rule: "자동차·중공업·철강·석유 대표주 8종목 — 5축 100점, 거래대금·자금유입 25점"
+    expect: 11
+    rule: "자동차·중공업·철강·석유 대표주 11종목 — 5축 100점, 거래대금·자금유입 25점"
   - key: finance
     name: 금융·상사·부동산
     name_en: Finance · Trading Houses · Real Estate
     name_ja: 金融・商社・不動産
     name_zh: 金融·商社·房地产
-    expect: 10
-    rule: "은행·보험·증권·종합상사·부동산 대표주 10종목 — 5축 100점, 거래대금·자금유입 25점"
+    expect: 11
+    rule: "은행·보험·증권·종합상사·부동산 대표주 11종목 — 5축 100점, 거래대금·자금유입 25점"
   - key: consumer
     name: 소비재·헬스케어·엔터
     name_en: Consumer · Healthcare · Entertainment
     name_ja: 消費財・ヘルスケア・エンタメ
     name_zh: 消费·医疗健康·娱乐
-    expect: 12
-    rule: "소비재·제약·의료기기·게임·엔터 대표주 12종목 — 5축 100점, 거래대금·자금유입 25점"
+    expect: 13
+    rule: "소비재·제약·의료기기·게임·엔터 대표주 13종목 — 5축 100점, 거래대금·자금유입 25점"
 universe:
   - market: JP
     file: config/universe/jp.csv
-    expect: 51
-    rule: "일본 개인투자자 관심도 높은 도쿄증권거래소 대표 대형주 51종목 — Yahoo Finance 1년 일봉(최신 거래일이 닛케이 225 최신 거래일과 일치·거래정지 없음) + 펀더멘털 조회 안정 종목만 편입"
+    expect: 57
+    rule: "일본 개인투자자 관심도 높은 도쿄증권거래소 대표 대형주 57종목 — Yahoo Finance 1년 일봉(최신 거래일이 닛케이 225 최신 거래일과 일치·거래정지 없음) + 펀더멘털 조회 안정 종목만 편입"
 outputs:
   processed: data/processed/jp_scored.json
   site_json: site/data/jp_latest.json

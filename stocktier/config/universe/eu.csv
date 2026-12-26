@@ -49,3 +49,8 @@
 48,ORA.PA,Orange,오랑주,telecom,stock,Euronext Paris,^STOXX,통신
 49,SCMN.SW,Swisscom,스위스콤,telecom,stock,SIX Swiss,^STOXX,스위스 통신
 50,ULVR.L,Unilever,유니레버,telecom,stock,LSE,^STOXX,생활용품
+51,RACE.MI,Ferrari,페라리,luxury,stock,Borsa Italiana,^STOXX,프리미엄 스포츠카
+52,DSY.PA,Dassault Systèmes,다쏘시스템,tech,stock,Euronext Paris,^STOXX,3D 설계 소프트웨어(CATIA·SOLIDWORKS)
+53,CFR.SW,Compagnie Financière Richemont,리치몬트,luxury,stock,SIX Swiss,^STOXX,명품(까르띠에·몽블랑)
+54,MTX.DE,MTU Aero Engines,MTU에어로엔진,tech,stock,XETRA,^STOXX,항공 엔진·유지보수
+55,IBE.MC,Iberdrola,이베르드롤라,energy,stock,BME Madrid,^STOXX,스페인 최대 전력·재생에너지

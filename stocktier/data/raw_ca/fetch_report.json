@@ -36,6 +36,10 @@
   "DOL.TO",
   "QSR.TO",
   "ATD.TO",
+  "FSV.TO",
+  "GIB-A.TO",
+  "K.TO",
+  "H.TO",
   "^GSPTSE"
  ],
  "chart_meta": {
@@ -398,6 +402,46 @@
    "first": "20251224",
    "last": "20261224",
    "price": 88.36
+  },
+  "FSV.TO": {
+   "exchange": "Toronto",
+   "currency": "CAD",
+   "instrumentType": "EQUITY",
+   "longName": "FirstService Corporation",
+   "bars": 252,
+   "first": "20251224",
+   "last": "20261224",
+   "price": 220.78
+  },
+  "GIB-A.TO": {
+   "exchange": "Toronto",
+   "currency": "CAD",
+   "instrumentType": "EQUITY",
+   "longName": "CGI Inc.",
+   "bars": 252,
+   "first": "20251224",
+   "last": "20261224",
+   "price": 122.9
+  },
+  "K.TO": {
+   "exchange": "Toronto",
+   "currency": "CAD",
+   "instrumentType": "EQUITY",
+   "longName": "Kinross Gold Corporation",
+   "bars": 252,
+   "first": "20251224",
+   "last": "20261224",
+   "price": 26.87
+  },
+  "H.TO": {
+   "exchange": "Toronto",
+   "currency": "CAD",
+   "instrumentType": "EQUITY",
+   "longName": "Hydro One Limited",
+   "bars": 252,
+   "first": "20251224",
+   "last": "20261224",
+   "price": 57.99
   },
   "^GSPTSE": {
    "exchange": "Toronto",
@@ -834,6 +878,54 @@
   "ATD.TO": {
    "ticker": "ATD.TO",
    "group": "consumer",
+   "kind": "stock",
+   "status": "ok",
+   "history_days": 252,
+   "first_date": "2025-12-24",
+   "last_date": "2026-12-24",
+   "benchmark": "^GSPTSE",
+   "invert": false,
+   "fundamentals": true
+  },
+  "FSV.TO": {
+   "ticker": "FSV.TO",
+   "group": "industry",
+   "kind": "stock",
+   "status": "ok",
+   "history_days": 252,
+   "first_date": "2025-12-24",
+   "last_date": "2026-12-24",
+   "benchmark": "^GSPTSE",
+   "invert": false,
+   "fundamentals": true
+  },
+  "GIB-A.TO": {
+   "ticker": "GIB-A.TO",
+   "group": "tech",
+   "kind": "stock",
+   "status": "ok",
+   "history_days": 252,
+   "first_date": "2025-12-24",
+   "last_date": "2026-12-24",
+   "benchmark": "^GSPTSE",
+   "invert": false,
+   "fundamentals": true
+  },
+  "K.TO": {
+   "ticker": "K.TO",
+   "group": "industry",
+   "kind": "stock",
+   "status": "ok",
+   "history_days": 252,
+   "first_date": "2025-12-24",
+   "last_date": "2026-12-24",
+   "benchmark": "^GSPTSE",
+   "invert": false,
+   "fundamentals": true
+  },
+  "H.TO": {
+   "ticker": "H.TO",
+   "group": "energy",
    "kind": "stock",
    "status": "ok",
    "history_days": 252,

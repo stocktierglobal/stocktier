@@ -180,3 +180,14 @@ rank,ticker,name,name_ko,group,kind,exchange,benchmark,invert,note
 179,EOSE,"Eos Energy Enterprises, Inc.",이오스 에너지,big,stock,NASDAQ,^IXIC,0,ESS 배터리(소형)
 180,PL,Planet Labs PBC,플래닛 랩스,big,stock,NYSE,^GSPC,0,위성 지구관측
 181,ACHR,Archer Aviation Inc.,아처 에비에이션,big,stock,NYSE,^GSPC,0,eVTOL(항공택시)
+182,ISRG,"Intuitive Surgical, Inc.",인튜이티브 서지컬,bal,stock,NASDAQ,^IXIC,0,로봇 수술(다빈치)
+183,VRTX,Vertex Pharmaceuticals Incorporated,버텍스 파마슈티컬스,bal,stock,NASDAQ,^IXIC,0,낭포성 섬유증·유전자치료
+184,REGN,"Regeneron Pharmaceuticals, Inc.",리제네론,bal,stock,NASDAQ,^IXIC,0,항체 신약·안과질환
+185,TMO,Thermo Fisher Scientific Inc.,써모 피셔 사이언티픽,bal,stock,NYSE,^GSPC,0,실험실 장비·CDMO·진단
+186,ADP,"Automatic Data Processing, Inc.",ADP,bal,stock,NASDAQ,^IXIC,0,급여·인사관리 서비스
+187,C,Citigroup Inc.,씨티그룹,bal,stock,NYSE,^GSPC,0,글로벌 대형 은행
+188,WFC,Wells Fargo & Company,웰스파고,bal,stock,NYSE,^GSPC,0,미국 대형 은행
+189,LIN,Linde plc,린데,bal,stock,NASDAQ,^IXIC,0,산업가스 세계 1위
+190,CVNA,Carvana Co.,카바나,big,stock,NYSE,^GSPC,0,온라인 중고차 거래
+191,ALNY,"Alnylam Pharmaceuticals, Inc.",알나일람,big,stock,NASDAQ,^IXIC,0,RNAi 유전자 치료제
+192,FIX,"Comfort Systems USA, Inc.",컴포트 시스템즈,bal,stock,NYSE,^GSPC,0,AI 데이터센터 냉각·전기설비
