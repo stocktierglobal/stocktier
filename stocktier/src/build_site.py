@@ -11,6 +11,8 @@ import json
 import os
 import sys
 
+from ga4 import strip_ga4
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TEMPLATE = os.path.join(ROOT, "site", "template.html")
 SITE_HTML = os.path.join(ROOT, "site", "index.html")
@@ -40,6 +42,8 @@ def build(global_json_path=None):
     # 미니앱 사본은 상대경로 가이드 페이지(/methodology/ 등)가 없으므로 런타임 표시를 mini 로 바꾼다.
     # (script.js 가 이 값을 보고 푸터 안내 링크를 모달 + 웹사이트 링크로 전환한다)
     mini_html = html.replace('<meta name="st-runtime" content="site">', '<meta name="st-runtime" content="mini">')
+    # 미니앱 오프라인 사본에서는 GA4 외부 스크립트(googletagmanager)를 제거한다.
+    mini_html = strip_ga4(mini_html)
     os.makedirs(MINI_DIR, exist_ok=True)
     with open(MINI_HTML, "w", encoding="utf-8") as f:
         f.write(mini_html)
