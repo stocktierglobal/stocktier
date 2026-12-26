@@ -278,6 +278,55 @@ def notices_html(s):
     return "".join(parts)
 
 
+def gate_badges(s):
+    """방어 게이트 강등·상한 배지 목록 (key, ko, en) — notes/notes_en/flags 에서 파생."""
+    out, seen = [], set()
+    notes_ko = s.get("notes") or []
+    notes_en = s.get("notes_en") or []
+
+    def add(key, ko, en):
+        if key not in seen:
+            seen.add(key)
+            out.append((key, ko, en))
+
+    def cap(key, ko_name, en_name, grade):
+        add(key, f"⚠ {ko_name} (최대 {grade})", f"⚠ {en_name} (max {grade})")
+
+    for i in range(max(len(notes_ko), len(notes_en))):
+        ko = str(notes_ko[i]) if i < len(notes_ko) else ""
+        en = str(notes_en[i]) if i < len(notes_en) else ""
+        m = (re.search(r"손익비.+?강등\s*\(\s*([SABC])\s*→\s*([SABC])\s*\)", ko)
+             or re.search(r"risk/reward.+?downgraded.+?\(\s*([SABC])\s*(?:→|->)\s*([SABC])\s*\)", en, re.I))
+        if m:
+            add("rr", f"⚠ 손익비 강등 ({m.group(1)}→{m.group(2)})", f"⚠ R/R Gate ({m.group(1)}→{m.group(2)})")
+            continue
+        if re.match(r"^S\s*게이트 미충족", ko) or re.match(r"^S gate not met", en, re.I):
+            cap("s", "S게이트 상한", "S Gate Cap", "A")
+            continue
+        m = re.search(r"^상대강도.+?최대\s*([SABC])", ko) or re.search(r"^Relative strength.+?capped at\s*([SABC])", en, re.I)
+        if m:
+            cap("rs", "상대강도 상한", "RS Cap", m.group(1))
+            continue
+        m = re.search(r"역배열.*최대\s*([SABC])", ko) or re.search(r"Bearish alignment.*capped at\s*([SABC])", en, re.I)
+        if m:
+            cap("bear", "역배열 상한", "Bear Align Cap", m.group(1))
+            continue
+        m = re.search(r"볼린저 하단 터치.*최대\s*([SABC])", ko) or re.search(r"lower Bollinger band.*capped at\s*([SABC])", en, re.I)
+        if m:
+            cap("bb", "볼린저 하한 상한", "Lower Band Cap", m.group(1))
+            continue
+        m = re.search(r"레버리지·인버스.*최대\s*([SABC])", ko) or re.search(r"Leveraged/inverse.*capped at grade\s*([SABC])", en, re.I)
+        if m:
+            cap("lev", "레버리지 상한", "Leverage Cap", m.group(1))
+            continue
+        if re.search(r"급등|과열", ko) or re.search(r"surge|overheat", en, re.I):
+            add("surge", "⚠ 당일 급등", "⚠ Daily surge")
+            continue
+    if (s.get("flags") or {}).get("surge"):
+        add("surge", "⚠ 당일 급등", "⚠ Daily surge")
+    return out
+
+
 def related_html(s, mk, stocks):
     others = [x for x in stocks if x["ticker"] != s["ticker"]]
     others.sort(key=lambda x: x.get("rank") or 9999)
@@ -336,6 +385,8 @@ def stock_page(s, mk, meta, stocks):
         badges.append(f'<span class="badge">{e(exch)}</span>')
     if industry_ko:
         badges.append(f'<span class="badge"><span data-lang="ko">{e(industry_ko)}</span><span data-lang="en">{e(industry_en)}</span></span>')
+    for gkey, gko, gen in gate_badges(s):
+        badges.append(f'<span class="badge gate {e(gkey)}"><span data-lang="ko">{e(gko)}</span><span data-lang="en">{e(gen)}</span></span>')
     if s.get("flags", {}).get("leveraged"):
         badges.append('<span class="badge warn"><span data-lang="ko">레버리지·인버스 · 최대 B</span><span data-lang="en">Leveraged / inverse · cap B</span></span>')
     if s.get("flags", {}).get("new_listing"):

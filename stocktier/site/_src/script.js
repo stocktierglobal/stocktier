@@ -299,6 +299,64 @@
   }
   function axisKeys(s) { return s.model === 'etf4' ? ['trend', 'rs', 'flow', 'momentum'] : ['trend', 'rs', 'flow', 'momentum', 'value']; }
 
+  /* ================= defense-gate badges (강등·상한 사유) ================= */
+  function capBadge(kind, g) {
+    var en = L();
+    var meta = {
+      s: { ko: 'S게이트 상한', en: 'S Gate Cap' },
+      rs: { ko: '상대강도 상한', en: 'RS Cap' },
+      bear: { ko: '역배열 상한', en: 'Bear Align Cap' },
+      bb: { ko: '볼린저 하한 상한', en: 'Lower Band Cap' },
+      lev: { ko: '레버리지 상한', en: 'Leverage Cap' }
+    }[kind];
+    return {
+      key: 'cap:' + kind, tone: 'cap',
+      short: en ? ('Cap ' + g) : ('상한' + g),
+      detail: '⚠ ' + (en ? (meta.en + ' (max ' + g + ')') : (meta.ko + ' (최대 ' + g + ')')),
+      title: en ? ('Defense gate — grade capped at ' + g) : ('방어 게이트 — 최대 ' + g + '등급 상한')
+    };
+  }
+  function surgeBadge() {
+    var en = L();
+    return {
+      key: 'surge', tone: 'surge',
+      short: en ? 'Surge' : '급등',
+      detail: en ? '⚠ Daily surge' : '⚠ 당일 급등',
+      title: en ? 'Traded +7% or more today — support zone tightened to the 5-day MA' : '당일 +7% 이상 급등 — 지지 상단을 5일선으로 보수 적용'
+    };
+  }
+  function gateBadges(s) {
+    var out = [], seen = {};
+    var notesKo = s.notes || [], notesEn = s.notes_en || [];
+    var n = Math.max(notesKo.length, notesEn.length);
+    function add(b) { if (b && !seen[b.key]) { seen[b.key] = 1; out.push(b); } }
+    for (var i = 0; i < n; i++) {
+      var ko = String(notesKo[i] || ''), en = String(notesEn[i] || ''), m;
+      m = ko.match(/손익비.+?강등\s*\(\s*([SABC])\s*→\s*([SABC])\s*\)/) || en.match(/risk\/reward.+?downgraded.+?\(\s*([SABC])\s*(?:→|->)\s*([SABC])\s*\)/i);
+      if (m) {
+        add({
+          key: 'rr', tone: 'rr',
+          short: L() ? 'R/R↓' : '손익비↓',
+          detail: L() ? ('⚠ R/R Gate (' + m[1] + '→' + m[2] + ')') : ('⚠ 손익비 강등 (' + m[1] + '→' + m[2] + ')'),
+          title: L() ? ('Initial risk/reward below 1.5 — downgraded one step (' + m[1] + '→' + m[2] + ')') : ('1차 손익비 1.5 미만 — 1단계 강등 (' + m[1] + '→' + m[2] + ')')
+        });
+        continue;
+      }
+      if (/^S\s*게이트 미충족/.test(ko) || /^S gate not met/i.test(en)) { add(capBadge('s', 'A')); continue; }
+      m = ko.match(/^상대강도.+?최대\s*([SABC])/) || en.match(/^Relative strength.+?capped at\s*([SABC])/i);
+      if (m) { add(capBadge('rs', m[1])); continue; }
+      m = ko.match(/역배열.*최대\s*([SABC])/) || en.match(/Bearish alignment.*capped at\s*([SABC])/i);
+      if (m) { add(capBadge('bear', m[1])); continue; }
+      m = ko.match(/볼린저 하단 터치.*최대\s*([SABC])/) || en.match(/lower Bollinger band.*capped at\s*([SABC])/i);
+      if (m) { add(capBadge('bb', m[1])); continue; }
+      m = ko.match(/레버리지·인버스.*최대\s*([SABC])/) || en.match(/Leveraged\/inverse.*capped at grade\s*([SABC])/i);
+      if (m) { add(capBadge('lev', m[1])); continue; }
+      if (/급등|과열/.test(ko) || /surge|overheat/i.test(en)) { add(surgeBadge()); continue; }
+    }
+    if (s.flags && s.flags.surge) add(surgeBadge());
+    return out;
+  }
+
   /* ================= header / toolbar ================= */
   function setLang(lang) {
     if (state.lang === lang) return;
@@ -444,10 +502,14 @@
   function tileHTML(s) {
     var moved = s.grade_changed && s.prev;
     var mvCls = moved ? (gRank(s.grade) > gRank(s.prev.grade) ? 'up' : 'down') : '';
-    return '<button class="tile ' + s.grade + (moved ? ' moved' : '') + '" type="button" data-mk="' + esc(s.market_key) + '" data-ticker="' + esc(s.ticker) + '" aria-label="' + esc(nm(s)) + ' ' + s.grade + ' ' + s.score + '">' +
+    var gb = gateBadges(s)[0];
+    var gateHTML = gb ? '<span class="tile-gate ' + gb.tone + '" title="' + esc(gb.title) + '">' + esc(gb.short) + '</span>' : '';
+    /* 등급 변동 타일은 우상단 변동 배지가 이름 자리를 차지하므로 게이트 배지를 종목코드 줄에 둔다 */
+    var topGate = moved ? '' : gateHTML, subGate = moved ? gateHTML : '';
+    return '<button class="tile ' + s.grade + (moved ? ' moved' : '') + '" type="button" data-mk="' + esc(s.market_key) + '" data-ticker="' + esc(s.ticker) + '" aria-label="' + esc(nm(s)) + ' ' + s.grade + ' ' + s.score + (gb ? ' · ' + gb.title : '') + '">' +
       (moved ? '<span class="tile-mv ' + mvCls + '">' + (mvCls === 'up' ? '▲' : '▼') + ' ' + s.prev.grade + '</span>' : '') +
-      '<span class="tile-top"><span class="tile-name">' + esc(nm(s)) + '</span><span class="tile-score">' + fmtScore(s.score) + '</span></span>' +
-      '<span class="tile-sub"><span class="tk">' + esc(s.ticker) + '</span><span class="mk">' + esc(s.market) + '</span></span>' +
+      '<span class="tile-top"><span class="tile-name">' + esc(nm(s)) + '</span>' + topGate + '<span class="tile-score">' + fmtScore(s.score) + '</span></span>' +
+      '<span class="tile-sub"><span class="tk">' + esc(s.ticker) + '</span><span class="mk">' + esc(s.market) + '</span>' + subGate + '</span>' +
       '<span class="tile-bot"><span class="tile-price mono">' + price(s.close, s.currency) + '</span><span class="tile-chg ' + cls(s.change_pct) + '">' + pct(s.change_pct) + '</span></span>' +
       '</button>';
   }
@@ -784,6 +846,9 @@
     var badges = '';
     if (secNm(s)) badges += '<span class="badge">' + esc(secNm(s)) + '</span>';
     badges += '<span class="badge theme">' + esc(th(s)) + '</span>';
+    gateBadges(s).forEach(function (b) {
+      badges += '<span class="badge gate ' + b.tone + '" title="' + esc(b.title) + '">' + esc(b.detail) + '</span>';
+    });
     if (s.flags.leveraged) badges += '<span class="badge lev">' + esc(s.kind === 'inv' ? t('card_inv') : t('card_lev')) + '</span>';
     if (s.flags.new_listing) badges += '<span class="badge new">' + esc(t('card_new', { n: s.history_days })) + '</span>';
     if (s.prev && s.prev.grade !== s.grade) badges += '<span class="badge move ' + (gRank(s.grade) > gRank(s.prev.grade) ? 'up' : 'down') + '">' + esc(t('card_prev') + ' ' + s.prev.grade + ' → ' + s.grade) + '</span>';
@@ -1109,6 +1174,9 @@
     var pills = [];
     if (secNm(s)) pills.push([secNm(s), '#c9dbec', 'rgba(255,255,255,.08)', 'rgba(255,255,255,.22)']);
     pills.push([th(s), g.c, 'rgba(255,255,255,.06)', g.c]);
+    gateBadges(s).forEach(function (b) {
+      pills.push([b.detail, '#FFD08A', 'rgba(255,140,30,.22)', 'rgba(255,175,70,.8)']);
+    });
     if (s.flags.leveraged) pills.push([en ? (s.kind === 'inv' ? 'INVERSE 3X' : 'LEVERAGED 3X') : (s.kind === 'inv' ? '인버스 3X' : '레버리지 3X'), '#ffd08a', 'rgba(255,170,60,.16)', 'rgba(255,190,100,.6)']);
     if (s.flags.new_listing) pills.push([(en ? 'NEW LISTING · ' : '신규 상장 · ') + s.history_days + (en ? 'D' : '일'), '#b9d8ff', 'rgba(96,165,250,.15)', 'rgba(120,180,255,.6)']);
     if (s.prev && s.prev.grade !== s.grade) pills.push([(en ? 'PREV ' : '전일 ') + s.prev.grade + ' → ' + s.grade, gRank(s.grade) > gRank(s.prev.grade) ? '#ff9aa3' : '#9cc2ff', 'rgba(255,255,255,.07)', 'rgba(255,255,255,.25)']);
