@@ -11,6 +11,9 @@ venv/
 *.log
 stocktier/logs/shots/
 
+# Cloudflare Wrangler local state
+.wrangler/
+
 # OS / 에디터
 .DS_Store
 Thumbs.db

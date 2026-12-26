@@ -19,6 +19,27 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%23FACC15'/%3E%3Crect x='4' y='13' width='4' height='7' rx='1' fill='%230B0C10'/%3E%3Crect x='10' y='8' width='4' height='12' rx='1' fill='%230B0C10'/%3E%3Crect x='16' y='4' width='4' height='16' rx='1' fill='%230B0C10'/%3E%3C/svg%3E">
 <meta name="description" content="Stocktier Global (stocktierglobal.com) — daily S·A·B·C quantitative tier board for US 181 stocks/ETFs, KR 80, JP 51 and HK/China 50. Support, resistance, exit levels and key points in KO · EN · JA · ZH.">
 <title>Stocktier Global — Daily Quant Stock Tiers</title>
+<link rel="canonical" href="https://stocktierglobal.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Stocktier Global">
+<meta property="og:title" content="Stocktier Global — Daily Quant Stock Tiers">
+<meta property="og:description" content="Daily S·A·B·C quantitative tier board for US · KR · JP · HK — 362 stocks scored every day with the same rules. Support, resistance and exit levels in English · 한국어 · 日本語 · 中文.">
+<meta property="og:url" content="https://stocktierglobal.com/">
+<meta property="og:image" content="https://stocktierglobal.com/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Stocktier Global — daily S·A·B·C quantitative stock tier board">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@Stocktierglobal">
+<meta name="twitter:creator" content="@Stocktierglobal">
+<meta name="twitter:title" content="Stocktier Global — Daily Quant Stock Tiers">
+<meta name="twitter:description" content="Daily S·A·B·C quantitative tier board for US · KR · JP · HK — 362 stocks scored every day. Support, resistance and exit levels in 4 languages.">
+<meta name="twitter:image" content="https://stocktierglobal.com/og-cover.png">
+<meta name="twitter:image:alt" content="Stocktier Global — daily S·A·B·C quantitative stock tier board">
 <style>
   /* OKX-style deep dark — fixed default theme (no light-mode switch, no system tracking) */
   :root {
@@ -261,6 +282,14 @@
   .back { height: 42px; }
   .save-hint { font-size: 11.5px; color: var(--faint); text-align: right; margin: -6px 4px 10px; }
   .back, .save-btn { white-space: nowrap; }
+  .share-row { display: flex; gap: 8px; padding: 0 2px 8px; }
+  .share-x, .copy-link { flex: 1 1 0; min-width: 0; min-height: 42px; padding: 0 10px; border-radius: 11px; display: inline-flex; align-items: center; justify-content: center; gap: 7px; font-size: 13px; font-weight: 900; white-space: nowrap; cursor: pointer; text-decoration: none; }
+  .share-x { background: #000; color: #fff; border: 1px solid var(--line-strong); }
+  .share-x:hover, .share-x:focus-visible { border-color: var(--brand); color: var(--brand); }
+  .share-x svg, .copy-link svg { width: 15px; height: 15px; flex: 0 0 auto; }
+  .copy-link { background: var(--panel-2); color: var(--text); border: 1px solid var(--line-strong); }
+  .copy-link:hover, .copy-link:focus-visible { border-color: var(--brand); color: var(--brand); }
+  .copy-link:active, .share-x:active { transform: scale(.98); }
   @media (max-width: 430px) {
     .detail-top { flex-wrap: wrap; row-gap: 6px; }
     .back { flex: 1 1 auto; min-width: 0; }
@@ -467,8 +496,9 @@
   .basis-h:first-child { margin-top: 2px; }
 
   .login-lead { margin: 4px 0 12px; font-size: 13px; color: var(--quiet); }
-  .providers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .providers { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
   .prov { min-height: 50px; border-radius: 12px; border: 1.5px solid var(--line); font-size: 13.5px; font-weight: 900; display: inline-flex; align-items: center; justify-content: center; gap: 6px; background: var(--panel-2); }
+  .prov.x { background: #000; color: #fff; border-color: #3a3f4b; }
   .prov.kakao { background: #fee500; color: #3c1e1e; border-color: #fee500; }
   .prov.naver { background: #03c75a; color: #fff; border-color: #03c75a; }
   .prov.google { background: #ffffff; color: #1f1f1f; border-color: #dadce0; }
@@ -599,6 +629,16 @@
         <span id="saveLabel">스코어카드 PNG 저장</span>
       </button>
     </div>
+    <div class="share-row">
+      <a class="share-x" id="shareXBtn" href="https://x.com/intent/post" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+        <span id="shareXLabel">Share on X</span>
+      </a>
+      <button class="copy-link" id="copyLinkBtn" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+        <span id="copyLinkLabel">Copy link</span>
+      </button>
+    </div>
     <div class="save-hint" id="saveHint"></div>
     <article class="card" id="card" aria-label="퀀트 스코어카드"></article>
     <section class="panel" id="verdict" aria-label="5대 축 판정"></section>
@@ -630,20 +670,18 @@
     <div class="sheet-body">
       <p class="login-lead" id="loginLead"></p>
       <div class="providers" id="providers" role="group" aria-label="로그인 제공자">
+        <button class="prov x" type="button" data-provider="x" aria-pressed="false">𝕏 X</button>
+        <button class="prov google" type="button" data-provider="google" aria-pressed="false">G Google</button>
         <button class="prov kakao" type="button" data-provider="kakao" aria-pressed="false">💬 카카오</button>
         <button class="prov naver" type="button" data-provider="naver" aria-pressed="false">N 네이버</button>
-        <button class="prov google" type="button" data-provider="google" aria-pressed="false">G 구글</button>
       </div>
       <div class="field">
         <label class="fl" id="nickLabel" for="loginNick"></label>
         <input id="loginNick" type="text" maxlength="20" autocomplete="off" autocapitalize="off" spellcheck="false">
       </div>
       <div class="consents">
-        <label class="chk"><input type="checkbox" id="chkAge"><span id="consAge"></span></label>
-        <label class="chk"><input type="checkbox" id="chkPrivacy"><span id="consPrivacy"></span></label>
+        <label class="chk"><input type="checkbox" id="chkConsent"><span id="consAll"></span></label>
         <div class="consent-detail" id="consentDetail"></div>
-        <label class="chk"><input type="checkbox" id="chkTerms"><span id="consTerms"></span></label>
-        <div class="consent-detail" id="consentTermsDetail"></div>
       </div>
       <div class="login-err" id="loginErr" role="alert"></div>
       <button class="primary login-submit" id="loginSubmit" type="button" disabled></button>

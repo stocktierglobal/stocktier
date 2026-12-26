@@ -44,16 +44,21 @@ pip install -r stocktier/requirements.txt
 python3 stocktier/run.py --market all --check
 ```
 
-## 배포 (Cloudflare Pages)
+## 배포 (Cloudflare Workers + D1)
 
 | 항목 | 값 |
 |---|---|
 | Repository | `stocktierglobal/stocktier` |
 | Production branch | `main` |
-| Framework preset | None |
-| Build command | (비움 — 빌드 단계 없음) |
-| Build output directory | `stocktier/site` |
+| 배포 | Cloudflare Workers Builds (`npx wrangler deploy`, 설정 `wrangler.jsonc`) |
+| Worker | `worker.js` — `/api/*`는 D1 백엔드, 그 밖의 요청은 `ASSETS` 정적 자산으로 전달 |
+| 정적 사이트 | `stocktier/site` (`assets.directory`) |
+| D1 데이터베이스 | `stocktier-db` (binding `DB`) |
 | Custom domain | `stocktierglobal.com` |
+
+- `worker.js` API: `/api/stats` · `/api/community` · `/api/auth` · `/api/vote` · `/api/comment` · `/api/comment/edit` · `/api/comment/delete` · `/api/account/delete` · `/api/load`.
+- 첫 API 요청에 D1 스키마가 자동 생성(`ensureSchema`)되므로 수동 SQL은 필요 없습니다.
+- 미니앱용 Flask 백엔드(`mini-apps/stocktier/app.py`)와 같은 API 규약을 사용합니다.
 
 도메인 구매·Search Console·AdSense 절차는 [`stocktier/DEPLOY_GUIDE.md`](stocktier/DEPLOY_GUIDE.md)를 참고하세요.
 스코어링 규칙·데이터 파이프라인 상세는 [`stocktier/README.md`](stocktier/README.md)에 있습니다.

@@ -213,6 +213,7 @@ def footer_html(prefix):
     for href, ko, en in links:
         parts.append(f'<a href="{prefix}{href}"><span data-lang="ko">{e(ko)}</span><span data-lang="en">{e(en)}</span></a>')
     nav = '<span class="dot">·</span>'.join(parts)
+    nav += '<span class="dot">·</span><a href="https://x.com/Stocktierglobal" target="_blank" rel="noopener noreferrer">𝕏 @Stocktierglobal</a>'
     return f'''<footer class="site-foot">
   <div class="wrap">
     <nav class="foot-nav" aria-label="Footer">
@@ -474,7 +475,15 @@ def stock_page(s, mk, meta, stocks):
     if len(desc_en) > 300:
         desc_en = desc_en[:297] + "…"
     canonical = f"{DOMAIN}/{dir_}/{ticker}/"
-    og_title = title_ko
+    # OG/Twitter: market language first — US/JP/HK default to English, KR to Korean
+    is_kr = (mk == "KR")
+    og_title = title_ko if is_kr else title_en
+    og_desc = desc_ko if is_kr else desc_en
+    og_locale = "ko_KR" if is_kr else "en_US"
+    og_alts = ("en_US", "ja_JP", "zh_CN") if is_kr else ("ko_KR", "ja_JP", "zh_CN")
+    og_image = DOMAIN + "/og-cover.png"
+    og_image_alt = (f'{nm["ko"]} ({ticker}) {grade}등급 {score}점 — Stocktier Global 스코어카드' if is_kr
+                    else f'{nm["en"]} ({ticker}) {grade} tier, {score} pts — Stocktier Global scorecard')
     ld = {
         "@context": "https://schema.org",
         "@type": "WebPage",
@@ -511,15 +520,22 @@ def stock_page(s, mk, meta, stocks):
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Stocktier Global">
 <meta property="og:title" content="{e(og_title)}">
-<meta property="og:description" content="{e(desc_ko)}">
+<meta property="og:description" content="{e(og_desc)}">
 <meta property="og:url" content="{e(canonical)}">
-<meta property="og:locale" content="ko_KR">
-<meta property="og:locale:alternate" content="en_US">
-<meta property="og:locale:alternate" content="ja_JP">
-<meta property="og:locale:alternate" content="zh_CN">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="{e(title_ko)}">
-<meta name="twitter:description" content="{e(desc_ko)}">
+<meta property="og:locale" content="{og_locale}">
+<meta property="og:locale:alternate" content="{og_alts[0]}">
+<meta property="og:locale:alternate" content="{og_alts[1]}">
+<meta property="og:locale:alternate" content="{og_alts[2]}">
+<meta property="og:image" content="{e(og_image)}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{e(og_image_alt)}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@Stocktierglobal">
+<meta name="twitter:title" content="{e(og_title)}">
+<meta name="twitter:description" content="{e(og_desc)}">
+<meta name="twitter:image" content="{e(og_image)}">
+<meta name="twitter:image:alt" content="{e(og_image_alt)}">
 <link rel="icon" href="{FAVICON}">
 <link rel="stylesheet" href="../../assets/site.css">
 <script src="../../assets/site.js" defer></script>

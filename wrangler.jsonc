@@ -1,7 +1,17 @@
 {
   "name": "stocktier",
+  "main": "worker.js",
   "compatibility_date": "2026-12-26",
   "assets": {
-    "directory": "./stocktier/site"
-  }
+    "directory": "./stocktier/site",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "stocktier-db",
+      "database_id": "8df4b81a-4b9c-49cc-826c-20d16caa30a7"
+    }
+  ]
 }

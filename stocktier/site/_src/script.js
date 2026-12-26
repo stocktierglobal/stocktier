@@ -45,6 +45,7 @@
       rules_title: '어떻게 계산했나',
       visitors_today: '오늘 방문자', visitors_total: '누적 방문자', visitors_local: '이 기기에서 집계', visitors_live: '실시간 집계',
       detail_back: '티어보드', detail_save: '스코어카드 PNG 저장', save_hint: '스코어카드를 이미지로 저장해 공유할 수 있어요 (1080×1350)',
+      detail_share: 'X에 공유', detail_copy: '링크 복사', range_sep: '~', share_text: '{name}({ticker}) {grade}등급 {score}점 · 지지 {sup} · 저항 {res} · 이탈 {exit}', toast_copied: '링크를 복사했어요', x_follow: 'X에서 Stocktier Global 팔로우',
       lv_support: '지지 참고대', lv_resistance: '상단 저항 참고선', lv_exit: '하방 이탈 참고선',
       lv_avg: '평균 {v}', lv_note: '현재가 대비 거리 · 지지 참고대 평균 {avg} 대비 저항 {res}·이탈 {exit} · 손익비 {rr} ({basis})',
       sec_axes5: '5대 축 점수', sec_axes4: '4대 축 점수', sec_points: '핵심 투자 포인트',
@@ -73,16 +74,14 @@
       cmt_loading: '불러오는 중…',
       cmt_edit: '수정', cmt_delete: '삭제', cmt_save: '저장', cmt_cancel: '취소', cmt_confirm: '확인',
       cmt_delete_q: '이 댓글을 삭제할까요?', cmt_edited: '(수정됨)', cmt_edit_ph: '댓글 수정 (최대 500자)',
-      login_title: '간편로그인', login_lead: '카카오 · 네이버 · 구글 중 하나를 선택하고 닉네임으로 간편하게 참여하세요.',
+      login_title: '간편로그인', login_lead: 'X · Google(또는 카카오·네이버)을 고르고 닉네임만 입력하면 바로 참여할 수 있어요.',
       login_nick: '닉네임', login_nick_ph: '닉네임 (1~20자)',
-      prov_kakao: '카카오', prov_naver: '네이버', prov_google: '구글',
-      cons_age: '만 14세 이상입니다 <b>(필수)</b>',
-      cons_privacy: '개인정보 수집 및 이용에 동의합니다 <b>(필수)</b>',
+      prov_x: 'X (트위터)', prov_google: '구글', prov_kakao: '카카오', prov_naver: '네이버',
+      cons_all: '만 14세 이상이며 <b>개인정보 수집·이용</b>과 <b>이용약관</b>에 모두 동의합니다 <b>(필수)</b>',
       cons_privacy_detail: '수집 항목: 닉네임, 간편로그인 제공자, 투표·댓글 참여 기록 · 수집 목적: 커뮤니티 투표·댓글 기능 제공 및 부정 참여 방지 · 보유 기간: 서비스 운영 기간 내(탈퇴 요청 시 즉시 파기) · 동의를 거부할 수 있으며, 거부 시 투표·댓글 참여가 제한됩니다.',
-      cons_terms: '이용약관에 동의합니다 <b>(필수)</b>',
       cons_terms_detail: '커뮤니티에서는 매매 추천·투자 자문·시세 조종·욕설·광고성 글을 금지합니다. 작성된 댓글은 서비스 운영 목적으로 열람·보관될 수 있고, 위반 시 사전 통지 없이 삭제될 수 있습니다. 투표와 댓글은 개인의 의견이며 투자 판단의 근거가 될 수 없습니다.',
       login_submit: '동의하고 시작하기',
-      login_note: '간편로그인은 닉네임 기반 체험용 로그인이며 실제 카카오·네이버·구글 계정과 연동되지 않습니다. 입력한 닉네임과 활동 기록은 이 서비스의 투표·댓글 기능에만 사용됩니다.',
+      login_note: '간편로그인은 Stocktier Global 커뮤니티 계정입니다. 닉네임과 참여 기록은 서버(Cloudflare D1)에 저장되어 모든 방문자에게 표시됩니다. 실제 X·구글·카카오·네이버 계정의 비밀번호를 요청하거나 계정에 로그인하지 않습니다.',
       login_err: '로그인에 실패했어요. 잠시 후 다시 시도해 주세요.',
       login_err_nick: '닉네임을 1~20자로 입력해 주세요.',
       login_err_provider: '로그인 제공자를 선택해 주세요.',
@@ -98,7 +97,7 @@
       err_cmt_forbidden: '본인 댓글만 수정·삭제할 수 있어요.',
       err_cmt_missing: '댓글을 찾을 수 없어요. 새로고침 후 다시 시도해 주세요.',
       toast_login: '{nick}님, 환영합니다',
-      prov_label_kakao: '카카오', prov_label_naver: '네이버', prov_label_google: '구글',
+      prov_label_kakao: '카카오', prov_label_naver: '네이버', prov_label_google: '구글', prov_label_x: 'X (트위터)',
       card_disclaimer: '본 카드는 공개 시세 기반 정량 계산 참고치이며 매매 추천·투자 자문이 아닙니다. 최종 판단과 책임은 투자자 본인에게 있습니다.',
       foot_extra: '등급 변동(Tier Movers)은 최신 종가일(T)과 직전 거래일(T-1)을 같은 엔진으로 계산한 결과입니다.',
       foot_nav_title: 'STOCKTIER 안내',
@@ -130,6 +129,7 @@
       rules_title: 'How it is calculated',
       visitors_today: 'Visitors today', visitors_total: 'Total visitors', visitors_local: 'counted on this device', visitors_live: 'live count',
       detail_back: 'Tier board', detail_save: 'Save scorecard PNG', save_hint: 'Download the scorecard as an image (1080×1350)',
+      detail_share: 'Share on X', detail_copy: 'Copy link', range_sep: '–', share_text: '{name} ({ticker}) · {grade} tier, {score} pts · Support {sup} · Resistance {res} · Exit {exit}', toast_copied: 'Link copied', x_follow: 'Follow Stocktier Global on X',
       lv_support: 'Support zone', lv_resistance: 'Resistance line', lv_exit: 'Downside exit line',
       lv_avg: 'Avg {v}', lv_note: 'Distance vs current price · vs support average {avg}: resistance {res}, exit {exit} · R/R {rr} ({basis})',
       sec_axes5: '5-AXIS SCORES', sec_axes4: '4-AXIS SCORES', sec_points: 'KEY POINTS',
@@ -158,16 +158,14 @@
       cmt_loading: 'Loading…',
       cmt_edit: 'Edit', cmt_delete: 'Delete', cmt_save: 'Save', cmt_cancel: 'Cancel', cmt_confirm: 'Confirm',
       cmt_delete_q: 'Delete this comment?', cmt_edited: '(edited)', cmt_edit_ph: 'Edit comment (max 500 characters)',
-      login_title: 'Quick sign-in', login_lead: 'Pick Kakao, Naver or Google and join with a nickname.',
+      login_title: 'Quick sign-in', login_lead: 'Pick X or Google (or Kakao · Naver), enter a nickname — that is all it takes to join.',
       login_nick: 'Nickname', login_nick_ph: 'Nickname (1–20 chars)',
-      prov_kakao: 'Kakao', prov_naver: 'Naver', prov_google: 'Google',
-      cons_age: 'I am 14 years or older <b>(required)</b>',
-      cons_privacy: 'I agree to the collection and use of personal information <b>(required)</b>',
+      prov_x: 'X', prov_google: 'Google', prov_kakao: 'Kakao', prov_naver: 'Naver',
+      cons_all: 'I am 14 or older and agree to the <b>Privacy Policy</b> and <b>Terms of Service</b> <b>(required)</b>',
       cons_privacy_detail: 'Collected: nickname, sign-in provider, vote/comment activity · Purpose: community voting and comments, abuse prevention · Retention: while the service operates (deleted on request) · You may refuse, but voting and comments will be unavailable.',
-      cons_terms: 'I agree to the Terms of Service <b>(required)</b>',
       cons_terms_detail: 'The community prohibits trading recommendations, investment advice, market manipulation, abuse and spam. Comments may be stored for moderation and removed without notice for violations. Votes and comments are personal opinions, not investment advice.',
       login_submit: 'Agree and continue',
-      login_note: 'Quick sign-in is a nickname-based demo and is not connected to real Kakao, Naver or Google accounts. Your nickname and activity are used only for the vote and comment features.',
+      login_note: 'Quick sign-in creates a Stocktier Global community account: your nickname and activity are stored on the server (Cloudflare D1) and shown to all visitors. It never asks for, or signs in with, real X, Google, Kakao or Naver credentials.',
       login_err: 'Sign-in failed. Please try again.',
       login_err_nick: 'Enter a nickname of 1–20 characters.',
       login_err_provider: 'Choose a sign-in provider.',
@@ -183,7 +181,7 @@
       err_cmt_forbidden: 'You can only edit or delete your own comments.',
       err_cmt_missing: 'Comment not found. Please refresh and try again.',
       toast_login: 'Welcome, {nick}',
-      prov_label_kakao: 'Kakao', prov_label_naver: 'Naver', prov_label_google: 'Google',
+      prov_label_kakao: 'Kakao', prov_label_naver: 'Naver', prov_label_google: 'Google', prov_label_x: 'X',
       card_disclaimer: 'Quantitative reference from public market data, not investment advice or a recommendation. Final decisions rest with the investor.',
       foot_extra: 'Tier Movers compares the latest close (T) with the previous session (T-1) using the same engine.',
       foot_nav_title: 'STOCKTIER GUIDES',
@@ -215,6 +213,7 @@
       rules_title: '算出方法',
       visitors_today: '本日の訪問者', visitors_total: '累計訪問者', visitors_local: 'この端末で集計', visitors_live: 'リアルタイム集計',
       detail_back: 'ティアボード', detail_save: 'スコアカードPNG保存', save_hint: 'スコアカードを画像として保存して共有できます（1080×1350）',
+      detail_share: 'Xでシェア', detail_copy: 'リンクをコピー', range_sep: '〜', share_text: '{name}（{ticker}）{grade}評価 {score}点 · サポート {sup} · レジスタンス {res} · 離脱 {exit}', toast_copied: 'リンクをコピーしました', x_follow: 'XでStocktier Globalをフォロー',
       lv_support: 'サポート参考帯', lv_resistance: '上値抵抗参考線', lv_exit: '下値離脱参考線',
       lv_avg: '平均 {v}', lv_note: '現在値比の距離 · サポート参考帯平均 {avg} 比：レジスタンス {res}・離脱 {exit} · リスクリワード {rr}（{basis}）',
       sec_axes5: '5軸スコア', sec_axes4: '4軸スコア', sec_points: '主要ポイント',
@@ -243,16 +242,14 @@
       cmt_loading: '読み込み中…',
       cmt_edit: '編集', cmt_delete: '削除', cmt_save: '保存', cmt_cancel: 'キャンセル', cmt_confirm: '確認',
       cmt_delete_q: 'このコメントを削除しますか？', cmt_edited: '（編集済み）', cmt_edit_ph: 'コメント編集（最大500文字）',
-      login_title: '簡単ログイン', login_lead: 'Kakao・Naver・Googleのいずれかを選び、ニックネームで気軽に参加してください。',
+      login_title: '簡単ログイン', login_lead: 'X・Google（またはKakao・Naver）を選び、ニックネームを入力するだけですぐ参加できます。',
       login_nick: 'ニックネーム', login_nick_ph: 'ニックネーム（1〜20文字）',
-      prov_kakao: 'Kakao', prov_naver: 'Naver', prov_google: 'Google',
-      cons_age: '14歳以上です <b>（必須）</b>',
-      cons_privacy: '個人情報の収集・利用に同意します <b>（必須）</b>',
+      prov_x: 'X', prov_google: 'Google', prov_kakao: 'Kakao', prov_naver: 'Naver',
+      cons_all: '14歳以上で、<b>個人情報の収集・利用</b>および<b>利用規約</b>に同意します <b>（必須）</b>',
       cons_privacy_detail: '収集項目：ニックネーム、簡単ログイン提供元、投票・コメント参加記録 · 収集目的：コミュニティの投票・コメント機能の提供、不正参加の防止 · 保有期間：サービス運営期間内（退会申請時は即時破棄） · 同意を拒否できますが、拒否すると投票・コメントへの参加が制限されます。',
-      cons_terms: '利用規約に同意します <b>（必須）</b>',
       cons_terms_detail: 'コミュニティでは売買推奨・投資助言・相場操縦・暴言・広告目的の投稿を禁止します。書かれたコメントはサービス運営目的で閲覧・保管されることがあり、違反時は事前の通知なく削除されることがあります。投票とコメントは個人の意見であり、投資判断の根拠にはなりません。',
       login_submit: '同意して始める',
-      login_note: '簡単ログインはニックネームベースの体験用ログインで、実際のKakao・Naver・Googleアカウントとは連携されません。入力したニックネームと活動記録は、このサービスの投票・コメント機能にのみ使用されます。',
+      login_note: '簡単ログインはStocktier Globalのコミュニティアカウントです。ニックネームと参加記録はサーバー（Cloudflare D1）に保存され、すべての訪問者に表示されます。実際のX・Google・Kakao・Naverアカウントのパスワードを求めたり、それらのアカウントでログインしたりすることはありません。',
       login_err: 'ログインに失敗しました。しばらくしてからもう一度お試しください。',
       login_err_nick: 'ニックネームを1〜20文字で入力してください。',
       login_err_provider: 'ログイン提供元を選択してください。',
@@ -268,7 +265,7 @@
       err_cmt_forbidden: 'ご本人のコメントのみ編集・削除できます。',
       err_cmt_missing: 'コメントが見つかりません。更新してもう一度お試しください。',
       toast_login: '{nick}さん、ようこそ',
-      prov_label_kakao: 'Kakao', prov_label_naver: 'Naver', prov_label_google: 'Google',
+      prov_label_kakao: 'Kakao', prov_label_naver: 'Naver', prov_label_google: 'Google', prov_label_x: 'X',
       card_disclaimer: '本カードは公開相場に基づく定量的な計算の参考値であり、売買推奨・投資助言ではありません。最終判断と責任は投資家ご本人にあります。',
       foot_extra: '格付変動(Tier Movers)は最新終値日(T)と前営業日(T-1)を同じエンジンで計算した結果です。',
       foot_nav_title: 'STOCKTIER 案内',
@@ -300,6 +297,7 @@
       rules_title: '如何计算',
       visitors_today: '今日访客', visitors_total: '累计访客', visitors_local: '本设备统计', visitors_live: '实时统计',
       detail_back: '分级看板', detail_save: '保存评分卡PNG', save_hint: '可将评分卡保存为图片并分享（1080×1350）',
+      detail_share: '分享到 X', detail_copy: '复制链接', range_sep: '~', share_text: '{name}（{ticker}）{grade}级 {score}分 · 支撑 {sup} · 阻力 {res} · 离场 {exit}', toast_copied: '已复制链接', x_follow: '在 X 关注 Stocktier Global',
       lv_support: '支撑参考区', lv_resistance: '上方阻力参考线', lv_exit: '下行离场参考线',
       lv_avg: '均值 {v}', lv_note: '相对现价的距离 · 较支撑参考区均值 {avg}：阻力 {res}·离场 {exit} · 盈亏比 {rr}（{basis}）',
       sec_axes5: '五轴评分', sec_axes4: '四轴评分', sec_points: '核心看点',
@@ -328,16 +326,14 @@
       cmt_loading: '加载中…',
       cmt_edit: '编辑', cmt_delete: '删除', cmt_save: '保存', cmt_cancel: '取消', cmt_confirm: '确认',
       cmt_delete_q: '要删除这条评论吗？', cmt_edited: '（已编辑）', cmt_edit_ph: '编辑评论（最多500字）',
-      login_title: '简单登录', login_lead: '选择 Kakao、Naver 或 Google，用昵称即可轻松参与。',
+      login_title: '简单登录', login_lead: '选择 X 或 Google（或 Kakao、Naver），输入昵称即可立即参与。',
       login_nick: '昵称', login_nick_ph: '昵称（1~20字）',
-      prov_kakao: 'Kakao', prov_naver: 'Naver', prov_google: 'Google',
-      cons_age: '我已满14周岁 <b>（必填）</b>',
-      cons_privacy: '同意收集和使用个人信息 <b>（必填）</b>',
+      prov_x: 'X', prov_google: 'Google', prov_kakao: 'Kakao', prov_naver: 'Naver',
+      cons_all: '我已满14周岁，并同意<b>个人信息收集与使用</b>及<b>服务条款</b> <b>（必填）</b>',
       cons_privacy_detail: '收集项目：昵称、简单登录提供方、投票·评论参与记录 · 收集目的：提供社区投票·评论功能及防止不当参与 · 保存期限：服务运营期间内（申请退出时立即销毁） · 您可以拒绝同意，但拒绝后将无法参与投票·评论。',
-      cons_terms: '同意服务条款 <b>（必填）</b>',
       cons_terms_detail: '社区禁止买卖推荐、投资建议、操纵行情、辱骂及广告内容。发表的评论可能为服务运营目的被查阅和保存，违规时可能不经通知予以删除。投票与评论仅为个人观点，不能作为投资判断依据。',
       login_submit: '同意并开始',
-      login_note: '简单登录为基于昵称的体验式登录，不与真实的 Kakao、Naver、Google 账号关联。您输入的昵称与活动记录仅用于本服务的投票·评论功能。',
+      login_note: '简单登录即创建 Stocktier Global 社区账号：昵称与参与记录会保存在服务器（Cloudflare D1）并向所有访客展示。不会要求真实的 X、Google、Kakao、Naver 账号密码，也不会登录这些账号。',
       login_err: '登录失败，请稍后重试。',
       login_err_nick: '请输入1~20个字符的昵称。',
       login_err_provider: '请选择登录提供方。',
@@ -353,7 +349,7 @@
       err_cmt_forbidden: '只能修改或删除本人的评论。',
       err_cmt_missing: '找不到该评论。请刷新后重试。',
       toast_login: '{nick}，欢迎您',
-      prov_label_kakao: 'Kakao', prov_label_naver: 'Naver', prov_label_google: 'Google',
+      prov_label_kakao: 'Kakao', prov_label_naver: 'Naver', prov_label_google: 'Google', prov_label_x: 'X',
       card_disclaimer: '本卡片为基于公开行情的量化计算参考值，不构成买卖推荐或投资建议。最终判断与责任由投资者本人承担。',
       foot_extra: '等级变动(Tier Movers)为最新收盘日(T)与上一交易日(T-1)用同一引擎计算的结果。',
       foot_nav_title: 'STOCKTIER 指南',
@@ -1008,6 +1004,7 @@
       if (i) html += '<span class="fn-dot" aria-hidden="true">·</span>';
       html += '<a href="' + l[0] + '/?lang=' + state.lang + '" data-foot="' + l[0] + '">' + esc(t(l[1])) + '</a>';
     });
+    html += '<span class="fn-dot" aria-hidden="true">·</span><a class="fn-x" href="https://x.com/Stocktierglobal" target="_blank" rel="noopener noreferrer" aria-label="' + esc(t('x_follow')) + '"><span aria-hidden="true">𝕏</span> @Stocktierglobal</a>';
     el.innerHTML = html;
   }
   function openSiteInfo(slug, label) {
@@ -1277,7 +1274,7 @@
 
     var cmts = d.comments || [];
     var listHTML = cmts.length ? '<ul class="cmt-list">' + cmts.map(function (c) {
-      var pv = { kakao: t('prov_label_kakao'), naver: t('prov_label_naver'), google: t('prov_label_google') }[c.provider] || c.provider;
+      var pv = { x: t('prov_label_x'), google: t('prov_label_google'), kakao: t('prov_label_kakao'), naver: t('prov_label_naver') }[c.provider] || c.provider;
       var mine = isMineCmt(c);
       var editing = comm.editing && String(comm.editing.id) === String(c.id);
       var deleting = comm.deleting != null && String(comm.deleting) === String(c.id);
@@ -1561,6 +1558,40 @@
       '<div class="basis-h">' + esc(t('basis_metrics')) + '</div><div class="kv">' + cells + '</div>';
   }
 
+  /* X 공유 루프 — 현재 언어의 정적 종목 페이지 URL + 종목명·등급·점수·지지/저항/이탈 프리필 */
+  function shareInfo(s) {
+    var mk = (state.detail ? state.detail.mk : state.country).toLowerCase();
+    var url = SITE_ORIGIN + mk + '/' + s.ticker + '/?lang=' + state.lang;
+    var lv = s.levels, cur = s.currency;
+    var sup = supportLines(lv, cur).map(function (x) { return String(x).replace(/^~/, ''); }).join(t('range_sep'));
+    var text = t('share_text', {
+      name: nm(s), ticker: s.ticker, grade: s.grade, score: fmtScore(s.score),
+      sup: sup, res: price(lv.resistance, cur), exit: price(lv.exit, cur)
+    });
+    var intent = 'https://x.com/intent/post?text=' + encodeURIComponent(text) + '&url=' + encodeURIComponent(url);
+    return { url: url, text: text, intent: intent };
+  }
+  function legacyCopy(txt) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = txt; ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed'; ta.style.top = '-1000px'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return ok;
+    } catch (e) { return false; }
+  }
+  function copyShareLink() {
+    var d = state.detail; if (!d) return;
+    var s = BY[d.mk] && BY[d.mk][d.ticker]; if (!s) return;
+    var url = shareInfo(s).url;
+    function done() { toast(t('toast_copied')); }
+    function fallback() { if (legacyCopy(url)) done(); else toast(t('err_network')); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(done).catch(fallback);
+    } else fallback();
+  }
   function renderDetail(s) {
     var card = $('card'); card.className = 'card ' + s.grade; card.innerHTML = cardHTML(s);
     $('verdict').innerHTML = verdictHTML(s);
@@ -1568,6 +1599,10 @@
     $('backLabel').textContent = t('detail_back');
     $('saveLabel').textContent = t('detail_save');
     $('saveHint').textContent = t('save_hint');
+    $('shareXLabel').textContent = t('detail_share');
+    $('copyLinkLabel').textContent = t('detail_copy');
+    var sx = $('shareXBtn');
+    if (sx) { var sh = shareInfo(s); sx.href = sh.intent; sx.setAttribute('aria-label', t('detail_share') + ' — ' + nm(s)); }
     var dl = $('detailLang'); if (dl) { if (dl.tagName === 'SELECT') dl.value = state.lang; else dl.textContent = LANG_NAME[state.lang] || state.lang; }
     renderCommunity();
   }
@@ -1628,28 +1663,26 @@
     $('loginLead').textContent = t('login_lead');
     $('nickLabel').textContent = t('login_nick');
     $('loginNick').placeholder = t('login_nick_ph');
-    $('consAge').innerHTML = t('cons_age');
-    $('consPrivacy').innerHTML = t('cons_privacy');
-    $('consentDetail').textContent = t('cons_privacy_detail');
-    $('consTerms').innerHTML = t('cons_terms');
-    $('consentTermsDetail').textContent = t('cons_terms_detail');
+    $('consAll').innerHTML = t('cons_all');
+    $('consentDetail').textContent = t('cons_privacy_detail') + ' ' + t('cons_terms_detail');
     $('loginSubmit').textContent = t('login_submit');
     $('loginNote').textContent = t('login_note');
+    var icons = { x: '𝕏 ', google: 'G ', kakao: '💬 ', naver: 'N ' };
     var pv = document.querySelectorAll('#providers .prov');
     for (var i = 0; i < pv.length; i++) {
       var p = pv[i].getAttribute('data-provider');
-      pv[i].textContent = (p === 'kakao' ? '💬 ' : (p === 'naver' ? 'N ' : 'G ')) + t('prov_label_' + p);
+      pv[i].textContent = (icons[p] || '') + t('prov_label_' + p);
     }
   }
   function updateLoginBtn() {
     var nick = $('loginNick').value.trim();
-    var ok = !!loginState.provider && nick.length >= 1 && nick.length <= 20 && $('chkAge').checked && $('chkPrivacy').checked && $('chkTerms').checked;
+    var ok = !!loginState.provider && nick.length >= 1 && nick.length <= 20 && $('chkConsent').checked;
     $('loginSubmit').disabled = !ok;
   }
   function openLogin() {
     loginState.provider = null;
     $('loginNick').value = (user && user.nickname) || '';
-    $('chkAge').checked = false; $('chkPrivacy').checked = false; $('chkTerms').checked = false;
+    $('chkConsent').checked = false;
     var pv = document.querySelectorAll('#providers .prov');
     for (var i = 0; i < pv.length; i++) pv[i].setAttribute('aria-pressed', 'false');
     $('loginErr').textContent = '';
@@ -2052,6 +2085,8 @@
     $('searchClear').addEventListener('click', function () { state.q = ''; $('search').value = ''; $('searchClear').classList.remove('show'); renderChips(); renderBoard(); $('search').focus(); });
     $('backBtn').addEventListener('click', function () { closeDetail(false); });
     $('saveBtn').addEventListener('click', exportPNG);
+    var copyBtn = $('copyLinkBtn');
+    if (copyBtn) copyBtn.addEventListener('click', copyShareLink);
     $('detailLang').addEventListener('change', function (e) { setLang(e.target.value); });
     var fnEl = $('footNav');
     if (fnEl) fnEl.addEventListener('click', function (e) {
@@ -2089,7 +2124,7 @@
       for (var i = 0; i < pv.length; i++) pv[i].setAttribute('aria-pressed', pv[i] === b ? 'true' : 'false');
       updateLoginBtn();
     });
-    ['loginNick', 'chkAge', 'chkPrivacy', 'chkTerms'].forEach(function (id) {
+    ['loginNick', 'chkConsent'].forEach(function (id) {
       $(id).addEventListener('input', updateLoginBtn);
       $(id).addEventListener('change', updateLoginBtn);
     });
@@ -2098,7 +2133,7 @@
       var nick = $('loginNick').value.trim();
       if (!loginState.provider) { $('loginErr').textContent = t('login_err_provider'); return; }
       if (nick.length < 1 || nick.length > 20) { $('loginErr').textContent = t('login_err_nick'); return; }
-      if (!($('chkAge').checked && $('chkPrivacy').checked && $('chkTerms').checked)) { $('loginErr').textContent = t('login_err_consent'); return; }
+      if (!$('chkConsent').checked) { $('loginErr').textContent = t('login_err_consent'); return; }
       $('loginErr').textContent = '';
       $('loginSubmit').disabled = true;
       submitAuth(loginState.provider, nick).then(function (u) {
