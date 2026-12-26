@@ -64,19 +64,19 @@ DATA_NOTE = {
     },
     "JP": {
         "ko": "도쿄 정규장(JST) 종가 기준 · 지수는 닛케이 225 일봉 종가. 일본 주식 수급은 일별 투자자별 순매수 데이터가 제한되어 거래대금·자금유입(5일 추세)으로 대체. 5축 100점, 거래대금·자금유입 25점.",
-        "en": "Tokyo regular-session (JST) closes; the index is the Nikkei 225 daily close. For Japanese stocks, investor-level net flow is limited so trading value and 5-day fund-flow trend are used instead. 5-axis 100 points with trading value & fund flow 25.",
+        "en": "Tokyo regular-session (JST) closes; the index is the Nikkei 225 daily close. For Japanese stocks, investor-level net flow is limited so trading value and 5-day fund-flow trend are used instead. 5-axis 100 points with Volume & Flow 25.",
         "ja": "東京通常取引（JST）終値基準 · 指数は日経平均株価の日足終値。日本株の需給は投資家別の日次純買いデータが限られるため、売買代金・資金流入（5日トレンド）で代替。5軸100点、売買代金・資金流入25点。",
         "zh": "以东京常规交易时段（日本时间）收盘价为准 · 指数为日经225日线收盘。日本股票因缺少每日投资者分类净买入数据，改用成交额与5日资金流向趋势替代。5轴100分，成交额与资金流向占25分。",
     },
     "HK": {
         "ko": "홍콩 정규장(HKT) 종가 기준 · 지수는 항셍지수·항셍중국기업지수 일봉 종가. 중국·홍콩 주식 수급은 일별 투자자별 순매수 데이터가 제한되어 거래대금·자금유입(5일 추세)으로 대체. 반일 거래일(오전장)은 거래량을 정규장 기준으로 환산. 5축 100점, 거래대금·자금유입 25점.",
-        "en": "Hong Kong regular-session (HKT) closes; indices are the Hang Seng Index and Hang Seng China Enterprises Index daily closes. For HK/China stocks, investor-level net flow is limited so trading value and 5-day fund-flow trend are used instead. Half-day sessions are normalised to full-session volume. 5-axis 100 points with trading value & fund flow 25.",
+        "en": "Hong Kong regular-session (HKT) closes; indices are the Hang Seng Index and Hang Seng China Enterprises Index daily closes. For HK/China stocks, investor-level net flow is limited so trading value and 5-day fund-flow trend are used instead. Half-day sessions are normalised to full-session volume. 5-axis 100 points with Volume & Flow 25.",
         "ja": "香港通常取引（HKT）終値基準 · 指数はハンセン指数・ハンセン中国企業指数の日足終値。香港・中国株の需給は投資家別の日次純買いデータが限られるため、売買代金・資金流入（5日トレンド）で代替。半日取引日は出来高を通常取引日ベースに換算。5軸100点、売買代金・資金流入25点。",
         "zh": "以香港常规交易时段（香港时间）收盘价为准 · 指数为恒生指数与恒生中国企业指数日线收盘。香港/中国股票因缺少每日投资者分类净买入数据，改用成交额与5日资金流向趋势替代。半日市成交额已按全日基准换算。5轴100分，成交额与资金流向占25分。",
     },
     "KR": {
         "ko": "일봉 OHLCV 기준 정규장 종가 · 지수는 코스피·코스닥 지수 일봉 종가. 등급 변동(T-1)의 수급은 최근 5거래일 스냅샷에서 당일을 제외한 4거래일 기준, 밸류에이션은 최신 펀더멘털을 동일 적용.",
-        "en": "Regular-session closing prices from daily OHLCV; indices are KOSPI/KOSDAQ daily closes. T-1 flow uses 4 sessions (latest 5-day snapshot excluding T); valuation uses the latest fundamentals.",
+        "en": "Regular-session closing prices from daily OHLCV; indices are KOSPI/KOSDAQ daily closes. T-1 Volume & Flow uses 4 sessions (latest 5-day snapshot excluding T); valuation uses the latest fundamentals.",
         "ja": "日足OHLCVに基づく通常取引終値 · 指数はKOSPI・KOSDAQ指数の日足終値。格付変動（T-1）の需給は直近5営業日スナップショットから当日を除く4営業日基準、バリュエーションは最新ファンダメンタルを同様に適用。",
         "zh": "基于日线OHLCV的常规交易时段收盘价 · 指数为KOSPI、KOSDAQ指数日线收盘。等级变动（T-1）的资金供需按最近5个交易日快照中剔除当日的4个交易日计算，估值沿用最新基本面数据。",
     },

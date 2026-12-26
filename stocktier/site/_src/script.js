@@ -114,7 +114,7 @@
       movers_up: 'Upgrades', movers_down: 'Downgrades',
       result_all: 'All {n} instruments', result_shown: 'Showing {n}', sort: 'Sorted by score',
       no_result: 'No matches. Check the name or ticker.',
-      tier_S_desc: 'Top-tier setup with trend, flow and relative strength aligned',
+      tier_S_desc: 'Top-tier setup with trend, volume & flow and relative strength aligned',
       tier_A_desc: 'Favorable mid-term trend and momentum (pullback confirmed)',
       tier_B_desc: 'Neutral setup — direction needs confirmation',
       tier_C_desc: 'Weak setup with bearish alignment, relative weakness or outflows',
@@ -477,7 +477,7 @@
   function tvShort(f) { var x = st(f, 'tv_state'); var parts = String(x).split('— '); return parts.length > 1 ? parts[parts.length - 1] : x; }
   var AXIS_L = {
     ko: { trend: '추세·위치', rs: '상대강도', flow_kr: '수급·거래량', flow_vol: '거래대금·자금유입', momentum: '모멘텀', value: '가치', s_trend: '추세', s_rs: '상대강도', s_flow: '수급', s_momentum: '모멘텀', s_value: '가치' },
-    en: { trend: 'Trend & position', rs: 'Relative strength', flow_kr: 'Flow & volume', flow_vol: 'Trading value & flow', momentum: 'Momentum', value: 'Valuation', s_trend: 'Trend', s_rs: 'RS', s_flow: 'Flow', s_momentum: 'Mom.', s_value: 'Value' },
+    en: { trend: 'Trend & position', rs: 'Relative strength', flow_kr: 'Volume & Flow', flow_vol: 'Volume & Flow', momentum: 'Momentum', value: 'Valuation', s_trend: 'Trend', s_rs: 'RS', s_flow: 'Volume & Flow', s_momentum: 'Mom.', s_value: 'Valuation' },
     ja: { trend: 'トレンド・位置', rs: '相対強度', flow_kr: '需給・出来高', flow_vol: '売買代金・資金流入', momentum: 'モメンタム', value: 'バリュエーション', s_trend: 'トレンド', s_rs: '相対強度', s_flow: '需給', s_momentum: 'モメンタム', s_value: 'バリュエーション' },
     zh: { trend: '趋势·位置', rs: '相对强度', flow_kr: '资金·成交量', flow_vol: '成交额·资金流向', momentum: '动量', value: '估值', s_trend: '趋势', s_rs: '相对强度', s_flow: '资金', s_momentum: '动量', s_value: '估值' }
   };
@@ -779,11 +779,11 @@
       ],
       en: [
         ['<b>Universe</b> — KOSPI top 50 by trading value from the top-200 market-cap pool (preferred shares, SPACs, managed/halted names excluded) + KOSDAQ top 30 by trading value (listed ≥120 sessions). 80 names in total.'],
-        ['<b>5-axis 100 points</b> — Trend & position 25 + Relative strength vs index 25 + Flow & volume 25 + Momentum 15 + Valuation 10.'],
+        ['<b>5-axis 100 points</b> — Trend & position 25 + Relative strength vs index 25 + Volume &amp; Flow 25 + Momentum 15 + Valuation 10.'],
         ['<b>Grades</b> — S ≥88 (total 88+, RS 20+, trend 20+, bullish alignment) / A 72–87 / B 55–71 / C &lt;55. RS ≤10 → max A, RS 0 → max B; falling 60/120-day bear alignment → max A; lower-band touch without bullish reversal → max B; risk/reward &lt;1.5 → one-step downgrade.'],
         ['<b>Reference levels</b> — 120 sessions of daily OHLCV (20/60/120-day MAs, Bollinger 20,2, RSI 14, ATR 14). Percentages are measured against the support-zone average.'],
-        ['<b>Flow / valuation</b> — Foreign & institutional net buying over the last 5 KRX sessions; PER·PBR compared with the industry average (top-15 by market cap, cap-weighted harmonic mean); loss-making or missing → neutral 5 pts.'],
-        ['<b>Tier Movers</b> — Latest close (T) and the previous session (T-1) are scored by the same engine. T-1 flow uses the 4 prior sessions of the latest 5-day snapshot; valuation uses the same latest fundamentals.']
+        ['<b>Volume &amp; Flow / Valuation</b> — Foreign & institutional net buying over the last 5 KRX sessions; PER·PBR compared with the industry average (top-15 by market cap, cap-weighted harmonic mean); loss-making or missing → neutral 5 pts.'],
+        ['<b>Tier Movers</b> — Latest close (T) and the previous session (T-1) are scored by the same engine. T-1 volume & flow uses the 4 prior sessions of the latest 5-day snapshot; valuation uses the same latest fundamentals.']
       ],
       ja: [
         ['<b>ユニバース</b> — KOSPI時価総額上位200銘柄プールから売買代金上位50銘柄（優先株・SPAC・管理銘柄・売買停止は除外）＋KOSDAQ売買代金上位30銘柄（上場120営業日未満は除外）。計80銘柄。'],
@@ -814,8 +814,8 @@
       ],
       en: [
         ['<b>Universe</b> — v6 US 181 names: index/dividend/sector/bond/covered-call ETFs 23 + leveraged/inverse ETFs 6 + AI/semis/memory/foundry/software 41 + Big Tech/platform/high-volatility growth 61 + balanced sector leaders 50.'],
-        ['<b>5-axis 100 points (stocks)</b> — Trend 25 + Relative strength vs index 25 + Trading value &amp; fund flow 25 + Momentum 15 + Valuation 10. US investor-level flow is limited, so trading-value surge (15) and 5-day trading-value trend (10) are used instead.'],
-        ['<b>ETF 4-axis 100 points</b> — Trend/averages 30 + Relative strength vs underlying index 30 + Trading value &amp; flow 25 + RSI/volatility momentum 15 (ATR ≥6% caps momentum at 8). Company PER/PBR and investor flow are not applied.'],
+        ['<b>5-axis 100 points (stocks)</b> — Trend 25 + Relative strength vs index 25 + Volume &amp; Flow 25 + Momentum 15 + Valuation 10. US investor-level flow is limited, so trading-value surge (15) and 5-day trading-value trend (10) are used instead.'],
+        ['<b>ETF 4-axis 100 points</b> — Trend/averages 30 + Relative strength vs underlying index 30 + Volume &amp; Flow 25 + RSI/volatility momentum 15 (ATR ≥6% caps momentum at 8). Company PER/PBR and investor flow are not applied.'],
         ['<b>Leveraged / inverse ETFs</b> — capped at grade B; exit-distance cap (downside exit limited to −8% below the support average); daily-reset volatility-decay warning. Inverse products are measured against the inverted underlying index.'],
         ['<b>New listings</b> — under 120 sessions (ANT 25, SKHY 118): 60/120-day MAs are left out without error and replaced by available short-term measures or neutral (50%); the card shows a notice.'],
         ['<b>Tier Movers</b> — latest close (T) and previous session (T-1) scored by the same engine. Early-close sessions (e.g. 3.5 trading hours) have volume normalised to a 6.5-hour session.'],
@@ -852,7 +852,7 @@
       ],
       en: [
         ['<b>Universe</b> — 51 Tokyo Stock Exchange large caps: semiconductors/electronics/IT/telecom 21 + autos/heavy industry/materials/energy 8 + finance/trading houses/real estate 10 + consumer/healthcare/entertainment 12. Only names with a complete Yahoo Finance 1-year daily history (latest session matches the Nikkei 225) and stable fundamentals are included.'],
-        ['<b>5-axis 100 points</b> — Trend & position 25 + Relative strength vs Nikkei 225 25 + Trading value &amp; fund flow 25 + Momentum 15 + Valuation 10. Japanese investor-level flow is limited, so trading-value surge (15) and 5-day trading-value trend (10) are used instead.'],
+        ['<b>5-axis 100 points</b> — Trend & position 25 + Relative strength vs Nikkei 225 25 + Volume &amp; Flow 25 + Momentum 15 + Valuation 10. Japanese investor-level flow is limited, so trading-value surge (15) and 5-day trading-value trend (10) are used instead.'],
         ['<b>Grades</b> — S ≥88 (total 88+, RS 20+, trend 20+, bullish alignment) / A 72–87 / B 55–71 / C &lt;55. RS ≤10 → max A, RS 0 → max B; falling 60/120-day bear alignment → max A; lower-band touch without bullish reversal → max B; risk/reward &lt;1.5 → one-step downgrade.'],
         ['<b>Reference levels</b> — daily OHLCV (20/60/120-day MAs, Bollinger 20,2, RSI 14, ATR 14). Prices are shown in yen (¥, integer); percentages are measured against the support-zone average.'],
         ['<b>Valuation</b> — PER·PBR compared with the sector average (cap-weighted harmonic mean, 2+ members; single-stock sectors use the Japan universe average). Loss-making or missing → neutral 5 pts.'],
@@ -890,7 +890,7 @@
       ],
       en: [
         ['<b>Universe</b> — 50 Hong Kong / China large caps on HKEX: internet/platform/gaming 11 + semiconductors/hardware/EV 11 + finance/insurance 10 + telecom/energy/materials/property 8 + consumer/healthcare 10. Only names with a complete Yahoo Finance 1-year daily history (latest session matches the Hang Seng Index) and stable fundamentals (listed ≥120 sessions; ETFs excluded).'],
-        ['<b>5-axis 100 points</b> — Trend & position 25 + Relative strength vs Hang Seng Index 25 + Trading value &amp; fund flow 25 + Momentum 15 + Valuation 10. Flow is proxied by trading-value surge (15) and 5-day trading-value trend (10).'],
+        ['<b>5-axis 100 points</b> — Trend & position 25 + Relative strength vs Hang Seng Index 25 + Volume &amp; Flow 25 + Momentum 15 + Valuation 10. Volume &amp; Flow is proxied by trading-value surge (15) and 5-day trading-value trend (10).'],
         ['<b>Grades</b> — S ≥88 (total 88+, RS 20+, trend 20+, bullish alignment) / A 72–87 / B 55–71 / C &lt;55. RS ≤10 → max A, RS 0 → max B; falling 60/120-day bear alignment → max A; lower-band touch without bullish reversal → max B; risk/reward &lt;1.5 → one-step downgrade.'],
         ['<b>Reference levels</b> — daily OHLCV (20/60/120-day MAs, Bollinger 20,2, RSI 14, ATR 14). Prices in Hong Kong dollars (HK$, 2 decimals). Volumes on half-day sessions (e.g. Christmas Eve morning) are normalised to a full session.'],
         ['<b>Valuation</b> — PER·PBR compared with the sector average (cap-weighted harmonic mean, 2+ members; single-stock sectors use the HK/China universe average). Loss-making or missing → neutral 5 pts.'],

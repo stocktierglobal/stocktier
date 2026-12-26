@@ -58,9 +58,9 @@ BRAND_MARK = ('<span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 
               '<rect x="16.8" y="3" width="4.2" height="18" rx="1.1" fill="#0B0C10"/></svg></span>')
 
 AXIS_KO = {"trend": "추세·위치", "rs": "지수 대비 상대강도", "flow": "수급·거래량", "momentum": "모멘텀", "value": "가치"}
-AXIS_EN = {"trend": "Trend & position", "rs": "Relative strength vs index", "flow": "Flow & volume", "momentum": "Momentum", "value": "Valuation"}
+AXIS_EN = {"trend": "Trend & position", "rs": "Relative strength vs index", "flow": "Volume & Flow", "momentum": "Momentum", "value": "Valuation"}
 AXIS_KO_US = dict(AXIS_KO, flow="거래대금·자금유입")
-AXIS_EN_US = dict(AXIS_EN, flow="Trading value & fund flow")
+AXIS_EN_US = dict(AXIS_EN, flow="Volume & Flow")
 
 
 def e(v):
@@ -447,7 +447,7 @@ def stock_page(s, mk, meta, stocks):
     desc_en = (f'{nm["en"]} ({ticker}) scored {grade} tier, {score} pts on the {base_date} close. '
                f'Support zone {fmt_price_en(s["levels"]["support_avg"], cur)}, resistance {fmt_price_en(s["levels"]["resistance"], cur)}, '
                f'downside exit {fmt_price_en(s["levels"]["exit"], cur)}, risk/reward {s["levels"].get("risk_reward")}. '
-               f'Key trend, flow and valuation points.')
+               f'Key trend, volume & flow and valuation points.')
     if len(desc_ko) > 300:
         desc_ko = desc_ko[:297] + "…"
     if len(desc_en) > 300:

@@ -16,7 +16,7 @@
 </script>
 <!-- GA4:END -->
 <title data-ko="지표 산출 가이드 · 스코어링 방법론 | Stocktier Global" data-en="Scoring Methodology &amp; Indicator Guide | Stocktier Global">Scoring Methodology &amp; Indicator Guide | Stocktier Global</title>
-<meta name="description" content="How Stocktier Global scores stocks and ETFs: the 5-axis 100-point breakdown (trend, relative strength, flow, momentum, valuation), S/A/B/C grade gates and guardrails, support/resistance/exit formulas, ETF 4-axis model, leverage cap and new-listing adjustments." data-ko="Stocktier Global의 5대 영역 100점 배점(추세·상대강도·수급·모멘텀·가치), S/A/B/C 등급 게이트와 방어 규칙, 지지·저항·이탈 참고선 산식, ETF 4축·레버리지 상한·신규 상장 결측 보정까지 산출 방법론을 예시와 함께 설명합니다." data-en="How Stocktier Global scores stocks and ETFs: the 5-axis 100-point breakdown (trend, relative strength, flow, momentum, valuation), S/A/B/C grade gates and guardrails, support/resistance/exit formulas, ETF 4-axis model, leverage cap and new-listing adjustments.">
+<meta name="description" content="How Stocktier Global scores stocks and ETFs: the 5-axis 100-point breakdown (trend, relative strength, volume & flow, momentum, valuation), S/A/B/C grade gates and guardrails, support/resistance/exit formulas, ETF 4-axis model, leverage cap and new-listing adjustments." data-ko="Stocktier Global의 5대 영역 100점 배점(추세·상대강도·수급·모멘텀·가치), S/A/B/C 등급 게이트와 방어 규칙, 지지·저항·이탈 참고선 산식, ETF 4축·레버리지 상한·신규 상장 결측 보정까지 산출 방법론을 예시와 함께 설명합니다." data-en="How Stocktier Global scores stocks and ETFs: the 5-axis 100-point breakdown (trend, relative strength, volume & flow, momentum, valuation), S/A/B/C grade gates and guardrails, support/resistance/exit formulas, ETF 4-axis model, leverage cap and new-listing adjustments.">
 <link rel="canonical" href="https://stocktierglobal.com/methodology/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Stocktier Global">
@@ -420,14 +420,14 @@ B · C 등급
   <p class="table-note">Korean stocks use the KOSPI/KOSDAQ index as benchmark; US names use their own benchmark (S&amp;P 500, NASDAQ Composite, NASDAQ-100, PHLX Semiconductor), Japanese names the Nikkei 225 and Hong Kong/China names the Hang Seng Index for relative strength. Listings under 120 sessions, ETFs and names with a trading-halt history are excluded from the JP/HK universes.</p>
 
   <h2 id="en-five-axis">2. Five axes, 100 points</h2>
-  <p>For individual stocks: <b>Trend &amp; position 25 + Relative strength vs index 25 + Flow &amp; volume 25 + Momentum 15 + Valuation 10</b>. Each axis is built from daily OHLCV and standard indicators (5/20/60/120-day moving averages, Bollinger Bands (20,2), RSI(14), ATR(14)).</p>
+  <p>For individual stocks: <b>Trend &amp; position 25 + Relative strength vs index 25 + Volume &amp; Flow 25 + Momentum 15 + Valuation 10</b>. Each axis is built from daily OHLCV and standard indicators (5/20/60/120-day moving averages, Bollinger Bands (20,2), RSI(14), ATR(14)).</p>
   <div class="table-wrap">
     <table>
       <thead><tr><th>Axis</th><th class="num">Points</th><th>Core question</th><th>Breakdown</th></tr></thead>
       <tbody>
         <tr><td><b>① Trend &amp; position</b></td><td class="num">25</td><td>Is price aligned in a clear direction?</td><td>MA structure <b>12</b> + Bollinger position <b>13</b></td></tr>
         <tr><td><b>② Relative strength (RS)</b></td><td class="num">25</td><td>Did it beat the index over the same window?</td><td>Average 10- and 20-day excess return</td></tr>
-        <tr><td><b>③ Flow &amp; volume</b></td><td class="num">25</td><td>Who is buying, and is volume showing up?</td><td>KR: foreign + institutional net buying <b>15</b> + volume <b>10</b> / US: trading-value surge <b>15</b> + 5-day fund-flow trend <b>10</b></td></tr>
+        <tr><td><b>③ Volume &amp; Flow</b></td><td class="num">25</td><td>Who is buying, and is volume showing up?</td><td>KR: foreign + institutional net buying <b>15</b> + volume <b>10</b> / US: trading-value surge <b>15</b> + 5-day fund-flow trend <b>10</b></td></tr>
         <tr><td><b>④ Momentum</b></td><td class="num">15</td><td>Is momentum healthy or overheated?</td><td>RSI(14) zones</td></tr>
         <tr><td><b>⑤ Valuation</b></td><td class="num">10</td><td>Cheap or expensive versus peers?</td><td>PER and PBR vs industry/sector averages</td></tr>
       </tbody>
@@ -467,7 +467,7 @@ B · C 등급
   </div>
   <div class="callout info"><b>One-day surge cap</b> — if a stock jumps +7% or more today without prior-day confirmation, RS is capped at <b>10</b>, so a single-day spike is not mistaken for sustained outperformance.</div>
 
-  <h3>③ Flow &amp; volume (25)</h3>
+  <h3>③ Volume &amp; Flow (25)</h3>
   <p><b>Korean stocks</b> are scored on foreign/institutional net-buying days over the last five KRX sessions and the volume ratio. <b>US stocks</b> lack daily investor-level flow, so the score uses trading-value surge and the 5-day fund-flow trend instead.</p>
   <div class="table-wrap">
     <table>
@@ -526,7 +526,7 @@ B · C 등급
     <table>
       <thead><tr><th>Base grade</th><th>Total</th><th>Meaning</th></tr></thead>
       <tbody>
-        <tr><td><span class="grade S" style="display:inline-flex;width:26px;height:26px;font-size:14px;border-radius:7px;vertical-align:middle">S</span> Top tier</td><td class="num">88+</td><td>Top quantitative setup with trend, flow and relative strength aligned</td></tr>
+        <tr><td><span class="grade S" style="display:inline-flex;width:26px;height:26px;font-size:14px;border-radius:7px;vertical-align:middle">S</span> Top tier</td><td class="num">88+</td><td>Top quantitative setup with trend, volume &amp; flow and relative strength aligned</td></tr>
         <tr><td><span class="grade A" style="display:inline-flex;width:26px;height:26px;font-size:14px;border-radius:7px;vertical-align:middle">A</span> Favorable</td><td class="num">72–87</td><td>Favorable mid-term trend and momentum (pullback confirmed)</td></tr>
         <tr><td><span class="grade B" style="display:inline-flex;width:26px;height:26px;font-size:14px;border-radius:7px;vertical-align:middle">B</span> Neutral</td><td class="num">55–71</td><td>Neutral setup — direction needs confirmation</td></tr>
         <tr><td><span class="grade C" style="display:inline-flex;width:26px;height:26px;font-size:14px;border-radius:7px;vertical-align:middle">C</span> Weak</td><td class="num">&lt; 55</td><td>Weak setup with bearish alignment, relative weakness or outflows</td></tr>
@@ -603,7 +603,7 @@ R/R from the close = (resistance − close) ÷ (close − exit line)</div>
       </tbody>
     </table>
   </div>
-  <p class="table-note">Same-day score breakdown: trend 25/25 · RS 25/25 · flow 14/25 · momentum 15/15 · valuation 6/10 = 85 (A). The exit line is pinned at the −8% cap, so the “exit-distance cap applied” notice appears.</p>
+  <p class="table-note">Same-day score breakdown: trend 25/25 · RS 25/25 · volume &amp; flow 14/25 · momentum 15/15 · valuation 6/10 = 85 (A). The exit line is pinned at the −8% cap, so the “exit-distance cap applied” notice appears.</p>
 
   <h2 id="en-etf">6. ETF 4-axis model · leveraged &amp; inverse ETFs</h2>
   <h3>Standard ETF 4-axis model</h3>
@@ -614,7 +614,7 @@ R/R from the close = (resistance − close) ÷ (close − exit line)</div>
       <tbody>
         <tr><td><b>Trend &amp; moving averages</b></td><td class="num">30</td><td>MA structure 18 (aligned + rising 60-day 18 / aligned 13 / mid-term uptrend with 20-day support 10 / above 20-day 6 / bearish 0) + Bollinger 12 (above midline &amp; expanding 12 / lower-band bounce 6 / above midline 8 / below midline 3 / below lower band 0)</td></tr>
         <tr><td><b>Relative strength vs underlying index</b></td><td class="num">30</td><td>Rising while the index falls 30 / +3%p outperformance 24 / ±2%p in line 12 / lagging 0</td></tr>
-        <tr><td><b>Trading value &amp; fund flow</b></td><td class="num">25</td><td>Same as US stocks (trading-value surge 15 + 5-day fund-flow trend 10)</td></tr>
+        <tr><td><b>Volume &amp; Flow</b></td><td class="num">25</td><td>Same as US stocks (trading-value surge 15 + 5-day fund-flow trend 10)</td></tr>
         <tr><td><b>RSI &amp; volatility momentum</b></td><td class="num">15</td><td>RSI zones 15/8/3; ATR(14) ≥ 6% (high volatility) caps momentum at 8</td></tr>
       </tbody>
     </table>
@@ -645,7 +645,7 @@ R/R from the close = (resistance − close) ÷ (close − exit line)</div>
   <h2 id="en-movers">8. Tier Movers (T-1 → T) &amp; data</h2>
   <p>We run <b>the exact same engine</b> on the latest close (T) and the prior session (T-1) and record names whose grade changed as <b>Tier Movers</b>, together with the score delta and direction.</p>
   <ul>
-    <li><b>KR T-1 flow</b> — the NAVER snapshot carries only the latest 5 sessions, so T-1 flow uses the 4 sessions excluding today. Valuation uses the same latest fundamentals.</li>
+    <li><b>KR T-1 Volume &amp; Flow</b> — the NAVER snapshot carries only the latest 5 sessions, so T-1 volume &amp; flow uses the 4 sessions excluding today. Valuation uses the same latest fundamentals.</li>
     <li><b>US early closes</b> — when the regular session ends in under 6 hours (e.g. a 3.5-hour half day), volume is normalised to a 6.5-hour session so volume/trading-value indicators remain comparable.</li>
     <li><b>As-of date</b> — the date shown at the top follows the latest actual bar date. On market holidays there is no new session, so the previous close date and data are kept unchanged.</li>
     <li><b>Automatic updates</b> — Korea updates once per weekday (Mon–Fri) at <b>18:10 KST</b>, after the 15:30 close and investor-flow finalisation; the US updates once per day Tue–Sat at <b>07:30 KST</b>, allowing for daylight-saving/winter close times and Yahoo settlement.</li>

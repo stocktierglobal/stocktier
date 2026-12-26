@@ -355,13 +355,13 @@ def indicators_phrase(ind, scored, currency="KRW", model="five", bench=None):
 def build_phrases(ind, scored, currency="KRW", region="KR", bench=None):
     model = scored.get("model", "five")
     if model == "etf4":
-        tags = [("#추세", "#Trend", "#トレンド", "#趋势"), ("#자금흐름", "#Flow", "#資金フロー", "#资金流向"),
+        tags = [("#추세", "#Trend", "#トレンド", "#趋势"), ("#자금흐름", "#Volume & Flow", "#資金フロー", "#资金流向"),
                 ("#ETF", "#ETF", "#ETF", "#ETF"), ("#지표해석", "#Levels", "#指標解説", "#指标解读")]
     elif scored.get("kind") == "stock" and scored["details"]["flow"].get("model") == "volume":
-        tags = [("#추세", "#Trend", "#トレンド", "#趋势"), ("#거래대금", "#Flow", "#売買代金", "#成交额"),
+        tags = [("#추세", "#Trend", "#トレンド", "#趋势"), ("#거래대금", "#Volume & Flow", "#売買代金", "#成交额"),
                 ("#가치", "#Valuation", "#バリュエーション", "#估值"), ("#지표해석", "#Levels", "#指標解説", "#指标解读")]
     else:
-        tags = [("#추세", "#Trend", "#トレンド", "#趋势"), ("#수급", "#Flow", "#需給", "#供需"),
+        tags = [("#추세", "#Trend", "#トレンド", "#趋势"), ("#수급", "#Volume & Flow", "#需給", "#供需"),
                 ("#가치", "#Valuation", "#バリュエーション", "#估值"), ("#지표해석", "#Levels", "#指標解説", "#指标解读")]
 
     tr = trend_phrase(ind, scored, model=model, currency=currency)
