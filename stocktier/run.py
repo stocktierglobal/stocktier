@@ -820,6 +820,16 @@ def run_check(out, cfg, market_cfg, market_key):
         f"정배열 미충족 주식 {n_align}종목 중 S·A {len(bad_align)} · 당일 급등 {n_surge}종목 중 S·A {len(bad_surge)}" +
         (f", 이상: {(bad_align + bad_surge)[:5]}" if (bad_align or bad_surge) else ""))
 
+    # 9) B상한 연쇄 강등 방지 — 점수 70점 이상(S·A 구간) 종목은 방어 게이트 상한으로 B가 되어도
+    #    손익비 1.5 미만 강등으로 C까지 내려가지 않고 최소 B를 유지한다
+    a_cut = cfg["grades"]["A"]
+    bad_cascade = [s["ticker"] for s in stocks if s["score"] >= a_cut and s["grade"] == "C"]
+    n_high = sum(1 for s in stocks if s["score"] >= a_cut)
+    n_cap_b = sum(1 for s in stocks if s["score"] >= a_cut and s["grade"] == "B")
+    add("70점 이상 종목 최소 B 유지(B상한 연쇄 강등 방지)", not bad_cascade,
+        f"70점 이상 {n_high}종목 중 B {n_cap_b} · C {len(bad_cascade)}" +
+        (f", 이상: {bad_cascade[:5]}" if bad_cascade else ""))
+
     if market_key == "US":
         lev = [s for s in stocks if s["kind"] in ("lev", "inv")]
         bad_lev = [s["ticker"] for s in lev if s["grade"] not in ("B", "C")]

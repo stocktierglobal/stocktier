@@ -987,7 +987,7 @@
       ko: [
         ['<b>유니버스</b> — 코스피 시가총액 상위 200 풀에서 거래대금 상위 50종목(우선주·스팩·관리종목·거래정지 제외) + 코스닥 거래대금 상위 30종목(상장 이력 120거래일 미만 제외). 총 80종목.'],
         ['<b>5대 영역 100점</b> — 추세·위치 25 + 지수 대비 상대강도 25 + 수급·거래량 25 + 모멘텀 15 + 가치 10.'],
-        ['<b>등급</b> — S 88+ (총점 88+·상대강도 20+·추세 20+·정배열 모두 충족) / A 70~87 / B 55~69 / C 55 미만. 상대강도 10점 이하 최대 A, 0점 최대 B, 60·120일선 하락 역배열 최대 A, 볼린저 하단 터치 후 양봉 전환 없으면 최대 B, 정배열 미충족 주식·당일 +7% 급등 최대 B, 손익비 1.5 미만 1단계 강등.'],
+        ['<b>등급</b> — S 88+ (총점 88+·상대강도 20+·추세 20+·정배열 모두 충족) / A 70~87 / B 55~69 / C 55 미만. 상대강도 10점 이하 최대 A, 0점 최대 B, 60·120일선 하락 역배열 최대 A, 볼린저 하단 터치 후 양봉 전환 없으면 최대 B, 정배열 미충족 주식·당일 +7% 급등 최대 B, 손익비 1.5 미만 1단계 강등(단, 70점 이상으로 상한 게이트 적용 시 B 유지).'],
         ['<b>가격대</b> — 최근 120거래일 일봉(20/60/120일선, 볼린저밴드(20,2), RSI(14), ATR(14))으로 산출. 표시 %는 지지 참고대 평균 대비 거리.'],
         ['<b>수급·가치</b> — 최근 5거래일(KRX 정규장) 외국인·기관 순매수 일수. PER·PBR은 업종 평균(시총 상위 15종목 시총 가중 조화평균)과 비교, 적자·미산출은 5점 중립.'],
         ['<b>등급 변동(Tier Movers)</b> — 최신 종가일(T)과 직전 거래일(T-1)을 같은 엔진으로 계산해 등급이 바뀐 종목. T-1 수급은 최근 5거래일 스냅샷에서 당일을 제외한 4거래일, 밸류에이션은 최신 펀더멘털을 동일 적용.']
@@ -995,7 +995,7 @@
       en: [
         ['<b>Universe</b> — KOSPI top 50 by trading value from the top-200 market-cap pool (preferred shares, SPACs, managed/halted names excluded) + KOSDAQ top 30 by trading value (listed ≥120 sessions). 80 names in total.'],
         ['<b>5-axis 100 points</b> — Trend & position 25 + Relative strength vs index 25 + Volume &amp; Flow 25 + Momentum 15 + Valuation 10.'],
-        ['<b>Grades</b> — S ≥88 (total 88+, RS 20+, trend 20+, bullish alignment) / A 70–87 / B 55–69 / C &lt;55. RS ≤10 → max A, RS 0 → max B; falling 60/120-day bear alignment → max A; lower-band touch without bullish reversal → max B; stocks without bullish alignment or up ≥7% today → max B; risk/reward &lt;1.5 → one-step downgrade.'],
+        ['<b>Grades</b> — S ≥88 (total 88+, RS 20+, trend 20+, bullish alignment) / A 70–87 / B 55–69 / C &lt;55. RS ≤10 → max A, RS 0 → max B; falling 60/120-day bear alignment → max A; lower-band touch without bullish reversal → max B; stocks without bullish alignment or up ≥7% today → max B; risk/reward &lt;1.5 → one-step downgrade (a 70+ score capped at B stays at B).'],
         ['<b>Reference levels</b> — 120 sessions of daily OHLCV (20/60/120-day MAs, Bollinger 20,2, RSI 14, ATR 14). Percentages are measured against the support-zone average.'],
         ['<b>Volume &amp; Flow / Valuation</b> — Foreign & institutional net buying over the last 5 KRX sessions; PER·PBR compared with the industry average (top-15 by market cap, cap-weighted harmonic mean); loss-making or missing → neutral 5 pts.'],
         ['<b>Tier Movers</b> — Latest close (T) and the previous session (T-1) are scored by the same engine. T-1 volume & flow uses the 4 prior sessions of the latest 5-day snapshot; valuation uses the same latest fundamentals.']
@@ -1003,7 +1003,7 @@
       ja: [
         ['<b>ユニバース</b> — KOSPI時価総額上位200銘柄プールから売買代金上位50銘柄（優先株・SPAC・管理銘柄・売買停止は除外）＋KOSDAQ売買代金上位30銘柄（上場120営業日未満は除外）。計80銘柄。'],
         ['<b>5軸100点</b> — トレンド・位置 25 ＋ 指数比相対強度 25 ＋ 需給・出来高 25 ＋ モメンタム 15 ＋ バリュエーション 10。'],
-        ['<b>評価</b> — S 88+（総合88+・相対強度20+・トレンド20+・順配列のすべて充足）／A 70〜87／B 55〜69／C 55未満。相対強度10点以下は上限A、0点は上限B、60・120日線下落の逆配列は上限A、下バンドタッチ後に陽線転換なしは上限B、順配列なしの個別株・当日+7%以上の急騰は上限B、リスクリワード1.5未満は1段階格下げ。'],
+        ['<b>評価</b> — S 88+（総合88+・相対強度20+・トレンド20+・順配列のすべて充足）／A 70〜87／B 55〜69／C 55未満。相対強度10点以下は上限A、0点は上限B、60・120日線下落の逆配列は上限A、下バンドタッチ後に陽線転換なしは上限B、順配列なしの個別株・当日+7%以上の急騰は上限B、リスクリワード1.5未満は1段階格下げ（ただし70点以上で上限制限の銘柄はB維持）。'],
         ['<b>参考価格帯</b> — 直近120営業日の日足（20/60/120日線、ボリンジャーバンド(20,2)、RSI(14)、ATR(14)）で算出。表示%はサポート参考帯平均比。'],
         ['<b>需給・バリュエーション</b> — 直近5営業日（KRX通常取引）の外国人・機関の純買い日数。PER・PBRは業種平均（時価総額上位15銘柄の時価総額加重調和平均）と比較、赤字・未算出は5点中立。'],
         ['<b>格付変動(Tier Movers)</b> — 最新終値日(T)と前営業日(T-1)を同じエンジンで計算し格付が変わった銘柄。T-1の需給は直近5営業日スナップショットから当日を除く4営業日、バリュエーションは最新ファンダメンタルを同様に適用。']
@@ -1011,7 +1011,7 @@
       zh: [
         ['<b>标的范围</b> — 从KOSPI市值前200只中按成交额取前50（剔除优先股、SPAC、管理类及停牌股）＋KOSDAQ成交额前30（上市不足120个交易日剔除）。共80只。'],
         ['<b>五轴100分</b> — 趋势与位置 25 ＋ 相对指数强度 25 ＋ 资金与成交量 25 ＋ 动量 15 ＋ 估值 10。'],
-        ['<b>等级</b> — S 88+（总分88+、相对强度20+、趋势20+且多头排列全部满足）／A 70~87／B 55~69／C 55以下。相对强度≤10分最高A、0分最高B，60/120日均线下行空头排列最高A，触及布林下轨后未收阳线最高B，未形成多头排列的个股·当日大涨+7%以上最高B，盈亏比低于1.5降一档。'],
+        ['<b>等级</b> — S 88+（总分88+、相对强度20+、趋势20+且多头排列全部满足）／A 70~87／B 55~69／C 55以下。相对强度≤10分最高A、0分最高B，60/120日均线下行空头排列最高A，触及布林下轨后未收阳线最高B，未形成多头排列的个股·当日大涨+7%以上最高B，盈亏比低于1.5降一档（但70分以上已受上限B限制的标的维持B）。'],
         ['<b>参考价位</b> — 以近120个交易日日线（20/60/120日均线、布林带(20,2)、RSI(14)、ATR(14)）计算。所示%为相对支撑参考区均值的距离。'],
         ['<b>资金与估值</b> — 近5个交易日（KRX常规交易）外资与机构净买入天数。PER·PBR与行业平均（市值前15只的市值加权调和平均）比较，亏损或未计算为5分中性。'],
         ['<b>等级变动(Tier Movers)</b> — 最新收盘日(T)与上一交易日(T-1)用同一引擎计算后等级发生变化的标的。']
@@ -1059,7 +1059,7 @@
       ko: [
         ['<b>유니버스</b> — 도쿄증권거래소 대표 대형주 51종목: 반도체·전자·IT·통신 21 + 자동차·중공업·소재·에너지 8 + 금융·상사·부동산 10 + 소비재·헬스케어·엔터 12. Yahoo Finance 1년 일봉(최신 거래일이 닛케이 225와 일치)과 펀더멘털 조회가 안정적인 종목만 편입.'],
         ['<b>5대 영역 100점</b> — 추세·위치 25 + 닛케이 225 대비 상대강도 25 + 거래대금·자금유입 25 + 모멘텀 15 + 가치 10. 일본 주식은 일별 투자자별 수급 데이터가 제한되어 거래대금 급증도(15)+5일 거래대금 추세(10)로 대체.'],
-        ['<b>등급</b> — S 88+ (총점 88+·상대강도 20+·추세 20+·정배열 모두 충족) / A 70~87 / B 55~69 / C 55 미만. 상대강도 10점 이하 최대 A, 0점 최대 B, 60·120일선 하락 역배열 최대 A, 볼린저 하단 터치 후 양봉 전환 없으면 최대 B, 정배열 미충족 주식·당일 +7% 급등 최대 B, 손익비 1.5 미만 1단계 강등.'],
+        ['<b>등급</b> — S 88+ (총점 88+·상대강도 20+·추세 20+·정배열 모두 충족) / A 70~87 / B 55~69 / C 55 미만. 상대강도 10점 이하 최대 A, 0점 최대 B, 60·120일선 하락 역배열 최대 A, 볼린저 하단 터치 후 양봉 전환 없으면 최대 B, 정배열 미충족 주식·당일 +7% 급등 최대 B, 손익비 1.5 미만 1단계 강등(단, 70점 이상으로 상한 게이트 적용 시 B 유지).'],
         ['<b>가격대</b> — 최근 일봉(20/60/120일선, 볼린저밴드(20,2), RSI(14), ATR(14))으로 산출. 엔화(¥) 정수 표시, 표시 %는 지지 참고대 평균 대비 거리.'],
         ['<b>가치</b> — PER·PBR을 같은 섹터 평균(시총 가중 조화평균, 구성 2종목 이상)과 비교(구성 1종목 섹터는 일본 전체 평균). 적자·미산출은 5점 중립.'],
         ['<b>등급 변동(Tier Movers)</b> — 최신 종가일(T)과 직전 거래일(T-1)을 같은 엔진으로 계산해 등급이 바뀐 종목. 전일(T-1)은 최신 봉을 제외한 전일까지의 시계열로 산출.'],
@@ -1068,7 +1068,7 @@
       en: [
         ['<b>Universe</b> — 51 Tokyo Stock Exchange large caps: semiconductors/electronics/IT/telecom 21 + autos/heavy industry/materials/energy 8 + finance/trading houses/real estate 10 + consumer/healthcare/entertainment 12. Only names with a complete Yahoo Finance 1-year daily history (latest session matches the Nikkei 225) and stable fundamentals are included.'],
         ['<b>5-axis 100 points</b> — Trend & position 25 + Relative strength vs Nikkei 225 25 + Volume &amp; Flow 25 + Momentum 15 + Valuation 10. Japanese investor-level flow is limited, so trading-value surge (15) and 5-day trading-value trend (10) are used instead.'],
-        ['<b>Grades</b> — S ≥88 (total 88+, RS 20+, trend 20+, bullish alignment) / A 70–87 / B 55–69 / C &lt;55. RS ≤10 → max A, RS 0 → max B; falling 60/120-day bear alignment → max A; lower-band touch without bullish reversal → max B; stocks without bullish alignment or up ≥7% today → max B; risk/reward &lt;1.5 → one-step downgrade.'],
+        ['<b>Grades</b> — S ≥88 (total 88+, RS 20+, trend 20+, bullish alignment) / A 70–87 / B 55–69 / C &lt;55. RS ≤10 → max A, RS 0 → max B; falling 60/120-day bear alignment → max A; lower-band touch without bullish reversal → max B; stocks without bullish alignment or up ≥7% today → max B; risk/reward &lt;1.5 → one-step downgrade (a 70+ score capped at B stays at B).'],
         ['<b>Reference levels</b> — daily OHLCV (20/60/120-day MAs, Bollinger 20,2, RSI 14, ATR 14). Prices are shown in yen (¥, integer); percentages are measured against the support-zone average.'],
         ['<b>Valuation</b> — PER·PBR compared with the sector average (cap-weighted harmonic mean, 2+ members; single-stock sectors use the Japan universe average). Loss-making or missing → neutral 5 pts.'],
         ['<b>Tier Movers</b> — latest close (T) and previous session (T-1) scored by the same engine; T-1 uses the series up to the prior session.'],
@@ -1077,7 +1077,7 @@
       ja: [
         ['<b>ユニバース</b> — 東京証券取引所の代表的な大型株51銘柄：半導体・電子・IT・通信 21 ＋ 自動車・重工業・素材・エネルギー 8 ＋ 金融・商社・不動産 10 ＋ 消費財・ヘルスケア・エンタメ 12。Yahoo Financeの1年日足（最新取引日が日経平均と一致）とファンダメンタル取得が安定した銘柄のみ採用。'],
         ['<b>5軸100点</b> — トレンド・位置 25 ＋ 日経平均比相対強度 25 ＋ 売買代金・資金流入 25 ＋ モメンタム 15 ＋ バリュエーション 10。日本株は投資家別の日次需給が限られるため、売買代金急増度(15)＋5日売買代金トレンド(10)で代替。'],
-        ['<b>評価</b> — S 88+（総合88+・相対強度20+・トレンド20+・順配列のすべて充足）／A 70〜87／B 55〜69／C 55未満。相対強度10点以下は上限A、0点は上限B、60・120日線下落の逆配列は上限A、下バンドタッチ後に陽線転換なしは上限B、順配列なしの個別株・当日+7%以上の急騰は上限B、リスクリワード1.5未満は1段階格下げ。'],
+        ['<b>評価</b> — S 88+（総合88+・相対強度20+・トレンド20+・順配列のすべて充足）／A 70〜87／B 55〜69／C 55未満。相対強度10点以下は上限A、0点は上限B、60・120日線下落の逆配列は上限A、下バンドタッチ後に陽線転換なしは上限B、順配列なしの個別株・当日+7%以上の急騰は上限B、リスクリワード1.5未満は1段階格下げ（ただし70点以上で上限制限の銘柄はB維持）。'],
         ['<b>参考価格帯</b> — 日足（20/60/120日線、ボリンジャーバンド(20,2)、RSI(14)、ATR(14)）で算出。円（¥）整数表示、表示%はサポート参考帯平均比。'],
         ['<b>バリュエーション</b> — PER・PBRを同一セクター平均（時価総額加重調和平均、構成2銘柄以上）と比較（構成1銘柄セクターは日本全体平均）。赤字・未算出は5点中立。'],
         ['<b>格付変動(Tier Movers)</b> — 最新終値日(T)と前営業日(T-1)を同じエンジンで計算し格付が変わった銘柄。T-1は最新日を除いた前日までの系列で算出。'],
@@ -1086,7 +1086,7 @@
       zh: [
         ['<b>标的范围</b> — 东京证券交易所代表大型股51只：半导体·电子·IT·通信 21 ＋ 汽车·重工业·材料·能源 8 ＋ 金融·商社·房地产 10 ＋ 消费·医疗健康·娱乐 12。仅收录 Yahoo Finance 1年日线完整（最新交易日与日经225一致）且基本面数据稳定的标的。'],
         ['<b>五轴100分</b> — 趋势与位置 25 ＋ 相对日经225强度 25 ＋ 成交额与资金流向 25 ＋ 动量 15 ＋ 估值 10。日本股票缺少每日投资者分类数据，改用成交额激增度(15)＋5日成交额趋势(10)替代。'],
-        ['<b>等级</b> — S 88+（总分88+、相对强度20+、趋势20+且多头排列全部满足）／A 70~87／B 55~69／C 55以下。相对强度≤10分最高A、0分最高B，60/120日均线下行空头排列最高A，触及布林下轨后未收阳线最高B，未形成多头排列的个股·当日大涨+7%以上最高B，盈亏比低于1.5降一档。'],
+        ['<b>等级</b> — S 88+（总分88+、相对强度20+、趋势20+且多头排列全部满足）／A 70~87／B 55~69／C 55以下。相对强度≤10分最高A、0分最高B，60/120日均线下行空头排列最高A，触及布林下轨后未收阳线最高B，未形成多头排列的个股·当日大涨+7%以上最高B，盈亏比低于1.5降一档（但70分以上已受上限B限制的标的维持B）。'],
         ['<b>参考价位</b> — 以日线（20/60/120日均线、布林带(20,2)、RSI(14)、ATR(14)）计算。以日元(¥)整数显示，所示%为相对支撑参考区均值的距离。'],
         ['<b>估值</b> — PER·PBR与同板块平均（市值加权调和平均，成员2只以上）比较（仅1只的板块以日本全体平均替代）。亏损或未计算为5分中性。'],
         ['<b>等级变动(Tier Movers)</b> — 最新收盘日(T)与上一交易日(T-1)用同一引擎计算后等级发生变化的标的。'],
@@ -1097,7 +1097,7 @@
       ko: [
         ['<b>유니버스</b> — 홍콩증권거래소 대표 중국·홍콩 대형주 50종목: 인터넷·플랫폼·게임 11 + 반도체·하드웨어·전기차 11 + 금융·보험 10 + 통신·에너지·소재·부동산 8 + 소비재·헬스케어 10. 1년 일봉(최신 거래일이 항셍지수와 일치)과 펀더멘털 조회가 안정적인 종목만 편입(상장 120거래일 미만·ETF 제외).'],
         ['<b>5대 영역 100점</b> — 추세·위치 25 + 항셍지수 대비 상대강도 25 + 거래대금·자금유입 25 + 모멘텀 15 + 가치 10. 수급은 거래대금 급증도(15)+5일 거래대금 추세(10)로 대체.'],
-        ['<b>등급</b> — S 88+ (총점 88+·상대강도 20+·추세 20+·정배열 모두 충족) / A 70~87 / B 55~69 / C 55 미만. 상대강도 10점 이하 최대 A, 0점 최대 B, 60·120일선 하락 역배열 최대 A, 볼린저 하단 터치 후 양봉 전환 없으면 최대 B, 정배열 미충족 주식·당일 +7% 급등 최대 B, 손익비 1.5 미만 1단계 강등.'],
+        ['<b>등급</b> — S 88+ (총점 88+·상대강도 20+·추세 20+·정배열 모두 충족) / A 70~87 / B 55~69 / C 55 미만. 상대강도 10점 이하 최대 A, 0점 최대 B, 60·120일선 하락 역배열 최대 A, 볼린저 하단 터치 후 양봉 전환 없으면 최대 B, 정배열 미충족 주식·당일 +7% 급등 최대 B, 손익비 1.5 미만 1단계 강등(단, 70점 이상으로 상한 게이트 적용 시 B 유지).'],
         ['<b>가격대</b> — 최근 일봉(20/60/120일선, 볼린저밴드(20,2), RSI(14), ATR(14))으로 산출. 홍콩달러(HK$) 소수 2자리 표시. 반일 거래일(크리스마스 이브 오전장 등)은 거래량을 정규장 기준으로 환산.'],
         ['<b>가치</b> — PER·PBR을 같은 섹터 평균(시총 가중 조화평균, 구성 2종목 이상)과 비교(구성 1종목 섹터는 홍콩/중국 전체 평균). 적자·미산출은 5점 중립.'],
         ['<b>등급 변동(Tier Movers)</b> — 최신 종가일(T)과 직전 거래일(T-1)을 같은 엔진으로 계산해 등급이 바뀐 종목.'],
@@ -1106,7 +1106,7 @@
       en: [
         ['<b>Universe</b> — 50 Hong Kong / China large caps on HKEX: internet/platform/gaming 11 + semiconductors/hardware/EV 11 + finance/insurance 10 + telecom/energy/materials/property 8 + consumer/healthcare 10. Only names with a complete Yahoo Finance 1-year daily history (latest session matches the Hang Seng Index) and stable fundamentals (listed ≥120 sessions; ETFs excluded).'],
         ['<b>5-axis 100 points</b> — Trend & position 25 + Relative strength vs Hang Seng Index 25 + Volume &amp; Flow 25 + Momentum 15 + Valuation 10. Volume &amp; Flow is proxied by trading-value surge (15) and 5-day trading-value trend (10).'],
-        ['<b>Grades</b> — S ≥88 (total 88+, RS 20+, trend 20+, bullish alignment) / A 70–87 / B 55–69 / C &lt;55. RS ≤10 → max A, RS 0 → max B; falling 60/120-day bear alignment → max A; lower-band touch without bullish reversal → max B; stocks without bullish alignment or up ≥7% today → max B; risk/reward &lt;1.5 → one-step downgrade.'],
+        ['<b>Grades</b> — S ≥88 (total 88+, RS 20+, trend 20+, bullish alignment) / A 70–87 / B 55–69 / C &lt;55. RS ≤10 → max A, RS 0 → max B; falling 60/120-day bear alignment → max A; lower-band touch without bullish reversal → max B; stocks without bullish alignment or up ≥7% today → max B; risk/reward &lt;1.5 → one-step downgrade (a 70+ score capped at B stays at B).'],
         ['<b>Reference levels</b> — daily OHLCV (20/60/120-day MAs, Bollinger 20,2, RSI 14, ATR 14). Prices in Hong Kong dollars (HK$, 2 decimals). Volumes on half-day sessions (e.g. Christmas Eve morning) are normalised to a full session.'],
         ['<b>Valuation</b> — PER·PBR compared with the sector average (cap-weighted harmonic mean, 2+ members; single-stock sectors use the HK/China universe average). Loss-making or missing → neutral 5 pts.'],
         ['<b>Tier Movers</b> — latest close (T) and previous session (T-1) scored by the same engine.'],
@@ -1115,7 +1115,7 @@
       ja: [
         ['<b>ユニバース</b> — 香港証券取引所の中国・香港大型株50銘柄：インターネット・プラットフォーム・ゲーム 11 ＋ 半導体・ハードウェア・EV 11 ＋ 金融・保険 10 ＋ 通信・エネルギー・素材・不動産 8 ＋ 消費財・ヘルスケア 10。1年日足（最新取引日がハンセン指数と一致）とファンダメンタル取得が安定した銘柄のみ採用（上場120営業日未満・ETFは除外）。'],
         ['<b>5軸100点</b> — トレンド・位置 25 ＋ ハンセン指数比相対強度 25 ＋ 売買代金・資金流入 25 ＋ モメンタム 15 ＋ バリュエーション 10。需給は売買代金急増度(15)＋5日売買代金トレンド(10)で代替。'],
-        ['<b>評価</b> — S 88+（総合88+・相対強度20+・トレンド20+・順配列のすべて充足）／A 70〜87／B 55〜69／C 55未満。相対強度10点以下は上限A、0点は上限B、60・120日線下落の逆配列は上限A、下バンドタッチ後に陽線転換なしは上限B、順配列なしの個別株・当日+7%以上の急騰は上限B、リスクリワード1.5未満は1段階格下げ。'],
+        ['<b>評価</b> — S 88+（総合88+・相対強度20+・トレンド20+・順配列のすべて充足）／A 70〜87／B 55〜69／C 55未満。相対強度10点以下は上限A、0点は上限B、60・120日線下落の逆配列は上限A、下バンドタッチ後に陽線転換なしは上限B、順配列なしの個別株・当日+7%以上の急騰は上限B、リスクリワード1.5未満は1段階格下げ（ただし70点以上で上限制限の銘柄はB維持）。'],
         ['<b>参考価格帯</b> — 日足（20/60/120日線、ボリンジャーバンド(20,2)、RSI(14)、ATR(14)）で算出。香港ドル（HK$）小数2桁表示。半日取引日（クリスマスイブ午前など）は出来高を通常取引日ベースに換算。'],
         ['<b>バリュエーション</b> — PER・PBRを同一セクター平均（時価総額加重調和平均、構成2銘柄以上）と比較（構成1銘柄セクターは香港・中国全体平均）。赤字・未算出は5点中立。'],
         ['<b>格付変動(Tier Movers)</b> — 最新終値日(T)と前営業日(T-1)を同じエンジンで計算し格付が変わった銘柄。'],
@@ -1124,7 +1124,7 @@
       zh: [
         ['<b>标的范围</b> — 香港交易所中国·香港代表大型股50只：互联网·平台·游戏 11 ＋ 半导体·硬件·电动车 11 ＋ 金融·保险 10 ＋ 通信·能源·材料·房地产 8 ＋ 消费·医疗健康 10。仅收录1年日线完整（最新交易日与恒生指数一致）且基本面数据稳定的标的（上市不足120个交易日及ETF除外）。'],
         ['<b>五轴100分</b> — 趋势与位置 25 ＋ 相对恒生指数强度 25 ＋ 成交额与资金流向 25 ＋ 动量 15 ＋ 估值 10。资金以成交额激增度(15)＋5日成交额趋势(10)替代。'],
-        ['<b>等级</b> — S 88+（总分88+、相对强度20+、趋势20+且多头排列全部满足）／A 70~87／B 55~69／C 55以下。相对强度≤10分最高A、0分最高B，60/120日均线下行空头排列最高A，触及布林下轨后未收阳线最高B，未形成多头排列的个股·当日大涨+7%以上最高B，盈亏比低于1.5降一档。'],
+        ['<b>等级</b> — S 88+（总分88+、相对强度20+、趋势20+且多头排列全部满足）／A 70~87／B 55~69／C 55以下。相对强度≤10分最高A、0分最高B，60/120日均线下行空头排列最高A，触及布林下轨后未收阳线最高B，未形成多头排列的个股·当日大涨+7%以上最高B，盈亏比低于1.5降一档（但70分以上已受上限B限制的标的维持B）。'],
         ['<b>参考价位</b> — 以日线（20/60/120日均线、布林带(20,2)、RSI(14)、ATR(14)）计算。以港币(HK$)两位小数显示。半日市（如平安夜上午）成交量已按全日基准换算。'],
         ['<b>估值</b> — PER·PBR与同板块平均（市值加权调和平均，成员2只以上）比较（仅1只的板块以香港/中国全体平均替代）。亏损或未计算为5分中性。'],
         ['<b>等级变动(Tier Movers)</b> — 最新收盘日(T)与上一交易日(T-1)用同一引擎计算后等级发生变化的标的。'],
@@ -1136,7 +1136,7 @@
     KR: [
       ['<b>Universe</b> — 50 saham KOSPI dengan nilai transaksi terbesar dari kumpulan 200 kapitalisasi terbesar (saham preferen, SPAC, saham pengawasan/halt dikecualikan) + 30 saham KOSDAQ menurut nilai transaksi (tercatat ≥120 sesi). Total 80 saham.'],
       ['<b>5 sumbu 100 poin</b> — Tren & posisi 25 + Kekuatan relatif vs indeks 25 + Arus & volume 25 + Momentum 15 + Valuasi 10.'],
-      ['<b>Peringkat</b> — S ≥88 (total 88+, RS 20+, tren 20+, susunan naik) / A 70–87 / B 55–69 / C &lt;55. RS ≤10 → maks A, RS 0 → maks B; susunan bearish MA 60/120 hari menurun → maks A; menyentuh pita bawah tanpa pembalikan bullish → maks B; saham tanpa susunan naik atau melonjak ≥7% hari ini → maks B; risk/reward &lt;1.5 → turun satu tingkat.'],
+      ['<b>Peringkat</b> — S ≥88 (total 88+, RS 20+, tren 20+, susunan naik) / A 70–87 / B 55–69 / C &lt;55. RS ≤10 → maks A, RS 0 → maks B; susunan bearish MA 60/120 hari menurun → maks A; menyentuh pita bawah tanpa pembalikan bullish → maks B; saham tanpa susunan naik atau melonjak ≥7% hari ini → maks B; risk/reward &lt;1.5 → turun satu tingkat (skor 70+ yang dibatasi di B tetap B).'],
       ['<b>Level referensi</b> — 120 sesi OHLCV harian (MA 20/60/120 hari, Bollinger 20,2, RSI 14, ATR 14). Persentase diukur terhadap rata-rata zona support.'],
       ['<b>Arus & valuasi</b> — Beli bersih asing & institusi pada 5 sesi KRX terakhir. PER·PBR dibanding rata-rata industri (15 saham kapitalisasi teratas, rata-rata harmonik tertimbang kapitalisasi); merugi/tidak tersedia → netral 5 poin.'],
       ['<b>Pergeseran Tieri</b> — Penutupan terbaru (T) dan sesi sebelumnya (T-1) dinilai dengan mesin yang sama.'],
@@ -1153,7 +1153,7 @@
     JP: [
       ['<b>Universe</b> — 51 saham besar Bursa Tokyo: semikonduktor·elektronik·IT·telekomunikasi 21 + otomotif·industri berat·material·energi 8 + keuangan·perdagangan umum·properti 10 + konsumen·kesehatan·hiburan 12. Hanya yang riwayat 1 tahun lengkap (sesi terbaru sama dengan Nikkei 225) dan fundamental stabil.'],
       ['<b>5 sumbu 100 poin</b> — Tren & posisi 25 + Kekuatan relatif vs Nikkei 225 25 + Volume &amp; Arus 25 + Momentum 15 + Valuasi 10. Data arus per investor terbatas → lonjakan nilai transaksi (15) + tren nilai transaksi 5 hari (10).'],
-      ['<b>Peringkat</b> — S ≥88 / A 70–87 / B 55–69 / C &lt;55; RS ≤10 maks A, RS 0 maks B; susunan bearish MA 60/120 menurun maks A; sentuh pita bawah tanpa candle bullish maks B; tanpa susunan naik atau melonjak ≥7% hari ini maks B; risk/reward &lt;1.5 turun satu tingkat.'],
+      ['<b>Peringkat</b> — S ≥88 / A 70–87 / B 55–69 / C &lt;55; RS ≤10 maks A, RS 0 maks B; susunan bearish MA 60/120 menurun maks A; sentuh pita bawah tanpa candle bullish maks B; tanpa susunan naik atau melonjak ≥7% hari ini maks B; risk/reward &lt;1.5 turun satu tingkat (skor 70+ yang dibatasi di B tetap B).'],
       ['<b>Level referensi</b> — OHLCV harian (MA 20/60/120 hari, Bollinger 20,2, RSI 14, ATR 14). Harga dalam yen (¥) bilangan bulat; persentase terhadap rata-rata support.'],
       ['<b>Valuasi</b> — PER·PBR dibanding rata-rata sektor (harmonik tertimbang kapitalisasi, ≥2 saham; sektor 1 saham memakai rata-rata Jepang). Merugi/tidak tersedia → netral 5 poin.'],
       ['<b>Pergeseran Tieri</b> — T dan T-1 dinilai mesin yang sama; T-1 memakai seri hingga sesi sebelumnya.'],

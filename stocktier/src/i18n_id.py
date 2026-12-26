@@ -211,6 +211,7 @@ ID_TEMPLATES = [
     "Basis garis tengah Bollinger",
     "Basis MA 60 hari",
     "PER/PBR tidak berlaku (ETF)",
+    "Risk/reward awal {1} < {2} — peringkat dibatasi B, tetap B (tanpa penurunan berantai)",
 ]
 
 assert len(ID_TEMPLATES) == len(RULES), (len(ID_TEMPLATES), len(RULES))

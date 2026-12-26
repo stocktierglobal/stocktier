@@ -249,7 +249,7 @@
         <tr><td><b>역배열 방어</b></td><td>현재가 &lt; 20일 &lt; 60일 &lt; 120일선이면서 60일선·120일선이 모두 하락</td><td>최대 <b>A</b></td></tr>
         <tr><td><b>볼린저 하단 이탈 방어</b></td><td>최근 3거래일 내 볼린저 하단을 터치했는데 당일 양봉 전환(종가 &gt; 시가)이 없음</td><td>최대 <b>B</b></td></tr>
         <tr><td><b>레버리지·인버스 상한</b></td><td>일간 3배 레버리지·인버스 ETF</td><td>최대 <b>B</b> (+ 이탈폭 · 감쇠 경고)</td></tr>
-        <tr><td><b>손익비 방어</b></td><td>1차 손익비가 1.5 미만</td><td><b>1단계 강등</b> 후 참고선 재계산</td></tr>
+        <tr><td><b>손익비 방어</b></td><td>1차 손익비가 1.5 미만</td><td><b>1단계 강등</b> 후 참고선 재계산 — 단, 점수 70점 이상이 B 상한(정배열 미충족·당일 급등 등)으로 내려온 종목은 <b>B 유지</b>(C로 연쇄 강등 없음)</td></tr>
         <tr><td><b>당일 급등 보정</b></td><td>당일 +7% 이상 급등</td><td>최대 <b>B</b> (S·A 진입 차단) · RS 10점 · 모멘텀 11점 상한, 지지 상단을 5일선으로 고정</td></tr>
       </tbody>
     </table>
@@ -293,7 +293,7 @@ B · C 등급
   <h3>손익비 (Risk-Reward Ratio)</h3>
   <div class="formula">1차 손익비 = (상단 저항 − 지지 평균) ÷ (지지 평균 − 이탈 참고선)
 현재가 기준 손익비 = (상단 저항 − 현재가) ÷ (현재가 − 이탈 참고선)</div>
-  <p>1차 손익비가 1.5 미만이면 등급을 한 단계 강등하고 참고선을 다시 계산합니다. S·A 등급은 상단 저항이 최소 1.5R가 되도록 잡기 때문에 손익비 방어로 강등되지 않고, B 등급이 볼린저 중심선·60일선에 막혀 1.5R를 확보하지 못하면 C로 한 단계 강등됩니다. 카드의 큰 %는 현재가 대비 거리이고, 보조 문구에 지지 평균 대비 저항·이탈 거리와 1차 손익비를 표시합니다. 현재가 기준 손익비는 근거 모달·정적 종목 페이지에 함께 표시해, 이미 지지대에서 멀어진 가격에서의 보상 대비 위험도 확인할 수 있게 합니다.</p>
+  <p>1차 손익비가 1.5 미만이면 등급을 한 단계 강등하고 참고선을 다시 계산합니다. S·A 등급은 상단 저항이 최소 1.5R가 되도록 잡기 때문에 손익비 방어로 강등되지 않고, B 등급이 볼린저 중심선·60일선에 막혀 1.5R를 확보하지 못하면 C로 한 단계 강등됩니다. 다만 총점 70점 이상(점수 기준 S·A)인데 정배열 미충족·당일 급등 등 방어 게이트 상한으로 B가 된 종목은 손익비가 1.5 미만이어도 C로 연쇄 강등하지 않고 B에서 멈춥니다. 카드의 큰 %는 현재가 대비 거리이고, 보조 문구에 지지 평균 대비 저항·이탈 거리와 1차 손익비를 표시합니다. 현재가 기준 손익비는 근거 모달·정적 종목 페이지에 함께 표시해, 이미 지지대에서 멀어진 가격에서의 보상 대비 위험도 확인할 수 있게 합니다.</p>
 
   <h2 id="example">5. 실제 산출 예시 — 삼성에스디에스 (018260)</h2>
   <p>2026-12-24 종가 기준 실제 데이터로 참고선 계산 과정을 따라가 봅니다.</p>
@@ -363,7 +363,7 @@ B · C 등급
   <h3>Q. 점수가 높으면 매수를 추천하는 건가요?</h3>
   <p>아니요. Stocktier Global의 점수와 등급은 공개 시세로 계산한 <b>정량적 참고 지표</b>이며 매매 추천·투자 자문이 아닙니다. 같은 85점이라도 변동성, 업종, 포트폴리오 상황에 따라 의미가 달라집니다.</p>
   <h3>Q. 왜 오늘 S등급 종목이 없나요?</h3>
-  <p>S등급은 총점 88점 이상이면서 상대강도 20점 이상, 추세 20점 이상, 정배열까지 모두 충족해야 합니다. A등급은 총점 70점 이상이면서 정배열을 갖춘 일반 주식이어야 하고, 당일 +7% 이상 급등한 종목은 S·A 없이 최대 B입니다. 시장 전반이 조정을 받는 날에는 총점이 높아도 게이트를 통과하지 못해 S·A가 비거나, 레버리지 상한 등 방어 규칙으로 B 이하로 제한될 수 있습니다.</p>
+  <p>S등급은 총점 88점 이상이면서 상대강도 20점 이상, 추세 20점 이상, 정배열까지 모두 충족해야 합니다. A등급은 총점 70점 이상이면서 정배열을 갖춘 일반 주식이어야 하고, 당일 +7% 이상 급등한 종목은 S·A 없이 최대 B입니다. 시장 전반이 조정을 받는 날에는 총점이 높아도 게이트를 통과하지 못해 S·A가 비거나, 레버리지 상한 등 방어 규칙으로 B 이하로 제한될 수 있습니다. 다만 점수 70점 이상으로 정배열·급등 상한에 걸려 B가 된 종목은 손익비 방어로 C까지 내려가지 않고 B를 유지합니다.</p>
   <h3>Q. 지지·저항·이탈 참고선은 어떻게 활용하나요?</h3>
   <p>참고선은 이동평균·볼린저밴드·ATR로 기계적으로 계산한 <b>가격 구간의 참고값</b>입니다. 지지 참고대는 눌림 구간을 판단하는 기준, 상단 저항은 목표 가격의 참고, 하방 이탈 참고선은 위험 관리 구간을 보는 기준으로 쓰도록 만들어졌습니다.</p>
   <h3>Q. 데이터는 언제 갱신되나요?</h3>
@@ -556,7 +556,7 @@ B · C 등급
         <tr><td><b>Bearish alignment</b></td><td>Price &lt; 20 &lt; 60 &lt; 120-day MA with both the 60- and 120-day MAs falling</td><td>Capped at <b>A</b></td></tr>
         <tr><td><b>Lower-band breakdown</b></td><td>Touched the lower Bollinger band within the last 3 sessions with no bullish candle today (close &gt; open)</td><td>Capped at <b>B</b></td></tr>
         <tr><td><b>Leveraged / inverse cap</b></td><td>Daily 3x leveraged or inverse ETFs</td><td>Capped at <b>B</b> (+ exit cap · decay warning)</td></tr>
-        <tr><td><b>Risk/reward guard</b></td><td>Initial risk/reward below 1.5</td><td><b>Downgraded one step</b>, then levels recalculated</td></tr>
+        <tr><td><b>Risk/reward guard</b></td><td>Initial risk/reward below 1.5</td><td><b>Downgraded one step</b>, then levels recalculated — except a stock scoring 70+ already capped at <b>B</b> by a gate (bullish alignment, daily surge, etc.), which stays at <b>B</b> (no cascade to C)</td></tr>
         <tr><td><b>Daily surge adjustment</b></td><td>+7% or more today</td><td>Capped at <b>B</b> (no S or A) · RS cap 10 · momentum cap 11 · support top fixed at the 5-day MA</td></tr>
       </tbody>
     </table>
@@ -600,7 +600,7 @@ Common: if resistance ≤ price → max(1.5R target, price × 1.02)</div>
   <h3>Risk-reward ratio</h3>
   <div class="formula">Initial R/R        = (resistance − support average) ÷ (support average − exit line)
 R/R from the close = (resistance − close) ÷ (close − exit line)</div>
-  <p>When the initial R/R is below 1.5 the grade is downgraded one step and the levels are recalculated. Because S/A resistance is floored at 1.5R, S and A grades are not downgraded by the R/R guard; a B grade whose resistance is capped by the Bollinger midline or 60-day MA below 1.5R is downgraded to C. The large percentages on the card measure distance from the current price, and the note beneath shows the distance from the support average (resistance / exit) together with the initial R/R. The R/R from the close is shown in the calculation-basis modal and on the static stock pages so you can see the reward-to-risk left after price has already moved away from support.</p>
+  <p>When the initial R/R is below 1.5 the grade is downgraded one step and the levels are recalculated. Because S/A resistance is floored at 1.5R, S and A grades are not downgraded by the R/R guard; a B grade whose resistance is capped by the Bollinger midline or 60-day MA below 1.5R is downgraded to C. However, a stock scoring 70+ (base grade S/A) that was capped at B by a defense gate such as bullish alignment or a same-day surge is not cascaded down to C; it stays at B even when its R/R is below 1.5. The large percentages on the card measure distance from the current price, and the note beneath shows the distance from the support average (resistance / exit) together with the initial R/R. The R/R from the close is shown in the calculation-basis modal and on the static stock pages so you can see the reward-to-risk left after price has already moved away from support.</p>
 
   <h2 id="en-example">5. Worked example — Samsung SDS (018260)</h2>
   <p>Using the actual 2026-12-24 close data, here is how the reference lines are calculated step by step.</p>
@@ -670,7 +670,7 @@ R/R from the close = (resistance − close) ÷ (close − exit line)</div>
   <h3>Q. Does a high score mean I should buy?</h3>
   <p>No. The scores and tiers are <b>quantitative reference figures</b> calculated from public market data — not investment advice or a recommendation. The same 85 points can mean different things depending on volatility, sector and portfolio context.</p>
   <h3>Q. Why are there no S-tier names today?</h3>
-  <p>S-tier needs a total of 88+ plus RS 20+, trend 20+ and bullish alignment. A-tier needs a total of 70+ and bullish alignment for a regular stock, and any stock surging +7% or more on the day is capped at B regardless of score. In broad pullbacks even high-scoring names miss the gates, and guardrails such as the leverage cap can keep products at B or below.</p>
+  <p>S-tier needs a total of 88+ plus RS 20+, trend 20+ and bullish alignment. A-tier needs a total of 70+ and bullish alignment for a regular stock, and any stock surging +7% or more on the day is capped at B regardless of score. In broad pullbacks even high-scoring names miss the gates, and guardrails such as the leverage cap can keep products at B or below. A stock scoring 70+ that was capped at B by the alignment or surge gate stays at B and is not cascaded to C by the R/R guard.</p>
   <h3>Q. How should the support / resistance / exit lines be used?</h3>
   <p>They are mechanical reference prices derived from moving averages, Bollinger Bands and ATR — a support zone for judging pullbacks, an upside resistance for reference targets, and a downside exit line for risk management.</p>
   <h3>Q. When is the data updated?</h3>

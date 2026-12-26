@@ -184,7 +184,7 @@ gates:
   rs_cap_b_at: 0
   bear_align_cap: A           # 60·120일선 하락 역배열 최대 A
   lower_touch_no_bull_cap: B  # 볼린저 하단 터치 후 양봉 전환 없음 → 양호 미부여
-  min_rr: 1.5                 # 손익비 < 1.5 → 1단계 강등
+  min_rr: 1.5                 # 손익비 < 1.5 → 1단계 강등 (단, 점수 70+ 종목이 방어 게이트 상한으로 B가 되면 B 유지 — C 연쇄 강등 방지)
   surge_pct: 7.0              # 당일 +7% 이상 급등 시 지지 상단 5일선 고정
 
 levels:

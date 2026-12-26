@@ -734,6 +734,7 @@ def score_market(kind, bars, index_by_date, cfg, kr=None, us=None):
     total = trend_score + rs_score + flow_score + mom_score + val_score
     g = cfg["grades"]
     grade = "S" if total >= g["S"] else "A" if total >= g["A"] else "B" if total >= g["B"] else "C"
+    score_grade = grade  # 게이트 적용 전 점수 기준 등급 (B상한 연쇄 강등 방지 판정용)
     gates = cfg["gates"]
     eg = cfg["etf"]["gates"]
     bullish_align = trend_d["bullish_align"]
@@ -817,14 +818,20 @@ def score_market(kind, bars, index_by_date, cfg, kr=None, us=None):
         grade = cap_grade(grade, "B")
 
     # 6) 참고 가격대 + 손익비 제한 (surge 는 1-c 게이트에서 산출)
+    #    단, 점수 기준 S·A(70점 이상)인데 위 방어 게이트 상한(정배열 미충족·당일 급등 등)으로
+    #    B까지 내려온 종목은 손익비 미달로 C까지 연쇄 강등하지 않고 B에서 정지한다.
     levels = compute_levels(ind, grade, cfg, surge=surge, leveraged=leveraged)
     if levels["risk_reward"] < gates["min_rr"]:
-        new_grade = downgrade_grade(grade)
-        if new_grade != grade:
-            notes.append(f"1차 손익비 {levels['risk_reward']:.2f} < {gates['min_rr']} → 1단계 강등({grade}→{new_grade})")
-            notes_en.append(f"Initial risk/reward {levels['risk_reward']:.2f} < {gates['min_rr']} → downgraded one step ({grade}→{new_grade})")
-        grade = new_grade
-        levels = compute_levels(ind, grade, cfg, surge=surge, leveraged=leveraged)
+        if score_grade in ("S", "A") and grade == "B":
+            notes.append(f"1차 손익비 {levels['risk_reward']:.2f} < {gates['min_rr']} — 등급 상한(B) 적용 종목이므로 B 유지(연쇄 강등 없음)")
+            notes_en.append(f"Initial risk/reward {levels['risk_reward']:.2f} < {gates['min_rr']} — grade capped at B, so B is kept (no cascade downgrade)")
+        else:
+            new_grade = downgrade_grade(grade)
+            if new_grade != grade:
+                notes.append(f"1차 손익비 {levels['risk_reward']:.2f} < {gates['min_rr']} → 1단계 강등({grade}→{new_grade})")
+                notes_en.append(f"Initial risk/reward {levels['risk_reward']:.2f} < {gates['min_rr']} → downgraded one step ({grade}→{new_grade})")
+            grade = new_grade
+            levels = compute_levels(ind, grade, cfg, surge=surge, leveraged=leveraged)
 
     # 안내 문구(고정 고지)
     notices, notices_en = [], []

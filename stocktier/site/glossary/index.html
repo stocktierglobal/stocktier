@@ -189,7 +189,7 @@ ATR%   = ATR ÷ 현재가 × 100</div>
 R(1단위 위험) = 지지 평균 − 하방 이탈
 목표 저항 = 지지 평균 + k × R   (S·A: k=2.0 / B·C: k=1.5)</div>
     <h3>Stocktier에서는</h3>
-    <p>1차 손익비가 <b>1.5 미만</b>이면 등급을 한 단계 강등하고 참고선을 다시 계산합니다. 현재가 기준 손익비(현재가에서 저항까지 ÷ 현재가에서 이탈까지)도 함께 표시해, 이미 지지대에서 멀어진 가격의 보상 대비 위험을 확인할 수 있게 합니다.</p>
+    <p>1차 손익비가 <b>1.5 미만</b>이면 등급을 한 단계 강등하고 참고선을 다시 계산합니다(단, 점수 70점 이상으로 정배열 미충족·당일 급등 등 상한 게이트에 걸려 B가 된 종목은 C로 연쇄 강등하지 않고 B 유지). 현재가 기준 손익비(현재가에서 저항까지 ÷ 현재가에서 이탈까지)도 함께 표시해, 이미 지지대에서 멀어진 가격의 보상 대비 위험을 확인할 수 있게 합니다.</p>
     <h3>예시</h3>
     <p>지지 평균 290,742원, 저항 329,844원, 이탈 267,483원이면 위험 R = 23,259원, 보상 = 39,102원으로 손익비 1.68입니다. 1.5 이상이므로 강등 사유가 없습니다.</p>
   </article>
@@ -263,7 +263,7 @@ R(1단위 위험) = 지지 평균 − 하방 이탈
         </tbody>
       </table>
     </div>
-    <p>게이트의 예: S등급은 총점 88+ · 상대강도 20+ · 추세 20+ · 정배열을 모두 충족해야 하고, 일반 주식은 정배열이 아니면 최대 B, 당일 +7% 이상 급등하면 최대 B입니다. 1차 손익비가 1.5 미만이면 한 단계 강등, 레버리지·인버스 ETF는 최대 B입니다. 전체 규칙은 <a href="../methodology/#grades">등급 컷과 게이트</a>를 참고하세요.</p>
+    <p>게이트의 예: S등급은 총점 88+ · 상대강도 20+ · 추세 20+ · 정배열을 모두 충족해야 하고, 일반 주식은 정배열이 아니면 최대 B, 당일 +7% 이상 급등하면 최대 B입니다. 1차 손익비가 1.5 미만이면 한 단계 강등(단, 70점 이상으로 B 상한이 걸린 종목은 B 유지), 레버리지·인버스 ETF는 최대 B입니다. 전체 규칙은 <a href="../methodology/#grades">등급 컷과 게이트</a>를 참고하세요.</p>
   </article>
 
   <div class="callout brand"><b>더 읽어보기</b> — 5대 영역 배점과 참고선 산식 전체는 <a href="../methodology/">지표 산출 가이드 &amp; 스코어링 방법론</a>, 서비스 소개와 데이터 출처는 <a href="../about/">소개</a> 페이지에 있습니다.</div>
@@ -383,7 +383,7 @@ ATR%   = ATR ÷ price × 100</div>
 R (one risk unit) = support average − exit
 target resistance = support average + k × R   (S·A: k=2.0 / B·C: k=1.5)</div>
     <h3>In Stocktier</h3>
-    <p>An initial R/R below <b>1.5</b> downgrades the grade one step and recalculates the levels. The R/R from the current close ((resistance − close) ÷ (close − exit)) is also shown so you can see what remains after price has moved away from support.</p>
+    <p>An initial R/R below <b>1.5</b> downgrades the grade one step and recalculates the levels (except a stock scoring 70+ capped at B by a gate such as bullish alignment or a daily surge, which stays at B instead of cascading to C). The R/R from the current close ((resistance − close) ÷ (close − exit)) is also shown so you can see what remains after price has moved away from support.</p>
     <h3>Example</h3>
     <p>Support average 290,742, resistance 329,844 and exit 267,483 give R = 23,259 and reward 39,102 — an R/R of 1.68, above the 1.5 threshold.</p>
   </article>
@@ -451,7 +451,7 @@ resistance (S·A) = min(support avg + 2R, max(Bollinger upper, 60-day high))</di
         </tbody>
       </table>
     </div>
-    <p>Gate examples: S requires total 88+, RS 20+, trend 20+ and bullish alignment; a regular stock without bullish alignment is capped at B, and a stock surging +7% or more on the day is capped at B; an initial R/R below 1.5 downgrades one step; leveraged/inverse ETFs are capped at B. See <a href="../methodology/#en-grades">grade cut-offs and gates</a> for the full list.</p>
+    <p>Gate examples: S requires total 88+, RS 20+, trend 20+ and bullish alignment; a regular stock without bullish alignment is capped at B, and a stock surging +7% or more on the day is capped at B; an initial R/R below 1.5 downgrades one step (a 70+ score capped at B stays at B); leveraged/inverse ETFs are capped at B. See <a href="../methodology/#en-grades">grade cut-offs and gates</a> for the full list.</p>
   </article>
 
   <div class="callout brand"><b>Read next</b> — the full axis weights and level formulas are on the <a href="../methodology/">Scoring Methodology page</a>; service coverage and data sources are on <a href="../about/">About</a>.</div>

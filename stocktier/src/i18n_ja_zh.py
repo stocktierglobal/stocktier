@@ -434,6 +434,9 @@ RULES = [
     (r"^60-day MA$", "60日線基準", "60日均线基准"),
     # --- 가치 비교 라벨 ---
     (r"^PER/PBR not applied \(ETF\)$", "個別株PER/PBR非適用（ETF）", "个股PER/PBR不适用（ETF）"),
+    (r"^Initial risk/reward ([\d.]+) < ([\d.]+) — grade capped at B, so B is kept \(no cascade downgrade\)$",
+     "一次リスクリワード {1} < {2} — 評価上限（B）適用銘柄のためB維持（連鎖格下げなし）",
+     "初次盈亏比 {1} < {2} — 已适用等级上限(B)的标的，维持B（不连锁降档）"),
 ]
 
 _COMPILED = [(re.compile(p), ja, zh) for p, ja, zh in RULES]
