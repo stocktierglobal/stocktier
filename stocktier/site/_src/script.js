@@ -131,7 +131,7 @@
       visitors_today: 'Visitors today', visitors_total: 'Total visitors', visitors_local: 'counted on this device', visitors_live: 'live count',
       detail_back: 'Tier board', detail_save: 'Save scorecard PNG', save_hint: 'Download the scorecard as an image (1080×1350)',
       lv_support: 'Support zone', lv_resistance: 'Resistance line', lv_exit: 'Downside exit line',
-      lv_avg: 'avg {v}', lv_note: 'Distance vs current price · vs support average {avg}: resistance {res}, exit {exit} · R/R {rr} ({basis})',
+      lv_avg: 'Avg {v}', lv_note: 'Distance vs current price · vs support average {avg}: resistance {res}, exit {exit} · R/R {rr} ({basis})',
       sec_axes5: '5-AXIS SCORES', sec_axes4: '4-AXIS SCORES', sec_points: 'KEY POINTS',
       card_prev: 'Prev', card_new: 'NEW LISTING · {n}D', card_lev: 'LEVERAGED 3X', card_inv: 'INVERSE 3X',
       tier_word: 'TIER', as_of: 'As of',
@@ -215,7 +215,7 @@
       rules_title: '算出方法',
       visitors_today: '本日の訪問者', visitors_total: '累計訪問者', visitors_local: 'この端末で集計', visitors_live: 'リアルタイム集計',
       detail_back: 'ティアボード', detail_save: 'スコアカードPNG保存', save_hint: 'スコアカードを画像として保存して共有できます（1080×1350）',
-      lv_support: 'サポート参考帯', lv_resistance: '上値レジスタンス参考線', lv_exit: '下値離脱参考線',
+      lv_support: 'サポート参考帯', lv_resistance: '上値抵抗参考線', lv_exit: '下値離脱参考線',
       lv_avg: '平均 {v}', lv_note: '現在値比の距離 · サポート参考帯平均 {avg} 比：レジスタンス {res}・離脱 {exit} · リスクリワード {rr}（{basis}）',
       sec_axes5: '5軸スコア', sec_axes4: '4軸スコア', sec_points: '主要ポイント',
       card_prev: '前日', card_new: '新規上場 · {n}営業日', card_lev: 'レバレッジ 3X', card_inv: 'インバース 3X',
@@ -448,11 +448,11 @@
       return v >= 10000 ? '¥' + (v / 10000).toFixed(1).replace(/\.0$/, '') + '万' : '¥' + group3(v);
     }
     if (cur === 'HKD') { return v >= 1000 ? 'HK$' + group3(v) : 'HK$' + dec(v, 2); }
-    /* KRW — KO: 만·억 / EN: ₩170K·₩1.2B / JA·ZH: 万·億(亿) */
+    /* KRW — KO: 만원·억원 / EN: ₩170K·₩1.2B / JA·ZH: ₩+숫자 */
     if (state.lang === 'ko') {
-      if (v >= 1e8) return (v / 1e8).toFixed(1).replace(/\.0$/, '') + '억';
-      if (v >= 1e4) return (v / 1e4).toFixed(1).replace(/\.0$/, '') + '만';
-      return group3(v);
+      if (v >= 1e8) return (v / 1e8).toFixed(1).replace(/\.0$/, '') + '억원';
+      if (v >= 1e4) return (v / 1e4).toFixed(1).replace(/\.0$/, '') + '만원';
+      return group3(v) + '원';
     }
     if (state.lang === 'en') {
       if (v >= 1e12) return '₩' + (v / 1e12).toFixed(1).replace(/\.0$/, '') + 'T';
@@ -466,19 +466,10 @@
     return '₩' + group3(v);
   }
   function isSingleSupport(lv) { return Math.round(Number(lv.support_min)) === Math.round(Number(lv.support_max)); }
-  function priceCompact(v, cur) {
-    /* 구간 표시용 — 달러·홍콩달러가 정수면 .00을 생략해 좁은 칸에서도 겹치지 않게 */
-    if (cur === 'USD') return '$' + (Math.abs(Number(v) - Math.round(Number(v))) < 0.005 ? group3(v) : dec(v, 2));
-    if (cur === 'HKD') return 'HK$' + (Math.abs(Number(v) - Math.round(Number(v))) < 0.005 ? group3(v) : dec(v, 2));
-    return price(v, cur);
-  }
-  function supportRange(lv, cur, mode) {
-    if (mode === 'short') {
-      if (isSingleSupport(lv)) return shortPrice(lv.support_min, cur);
-      return shortPrice(lv.support_min, cur) + '~' + shortPrice(lv.support_max, cur);
-    }
-    if (isSingleSupport(lv)) return price(lv.support_min, cur);
-    return priceCompact(lv.support_min, cur) + '~' + priceCompact(lv.support_max, cur);
+  /* 지지 참고대 — 상단 저항·하방 이탈과 동일한 풀 통화 표기. 구간이면 [하단, ~상단] 2줄 */
+  function supportLines(lv, cur) {
+    if (isSingleSupport(lv)) return [price(lv.support_min, cur)];
+    return [price(lv.support_min, cur), '~' + price(lv.support_max, cur)];
   }
   function pct1(v) { var n = Number(v); if (!isFinite(n)) return '-'; return (n > 0 ? '+' : '') + n.toFixed(1) + '%'; }
   function pctClose(v) { var n = Number(v); if (!isFinite(n)) return '-'; return (n > 0 ? '+' : '') + n.toFixed(Math.abs(n) < 0.1 ? 2 : 1) + '%'; }
@@ -1369,8 +1360,12 @@
   function lvVal(txt, extraCls) {
     var len = String(txt).length;
     var fs = len <= 8 ? 15 : (len <= 11 ? 13.5 : (len <= 14 ? 12 : (len <= 17 ? 11 : 10.5)));
-    var html = esc(txt).replace(/~/g, '<wbr>~');
+    var html = esc(txt);
     return '<b class="lv-val' + (extraCls ? ' ' + extraCls : '') + '" style="font-size:' + fs + 'px">' + html + '</b>';
+  }
+  function lvAvgFs(txt) {
+    var len = String(txt).length;
+    return len <= 9 ? 11.5 : (len <= 12 ? 11 : (len <= 15 ? 10.25 : 9.75));
   }
   function cardHTML(s) {
     var lv = s.levels, cur = s.currency;
@@ -1399,6 +1394,7 @@
     if (s.flags.new_listing) badges += '<span class="badge new">' + esc(t('card_new', { n: s.history_days })) + '</span>';
     if (s.prev && s.prev.grade !== s.grade) badges += '<span class="badge move ' + (gRank(s.grade) > gRank(s.prev.grade) ? 'up' : 'down') + '">' + esc(t('card_prev') + ' ' + s.prev.grade + ' → ' + s.grade) + '</span>';
 
+    var supAvgTxt = t('lv_avg', { v: price(lv.support_avg, cur) });
     var rr = 2 * Math.PI * 44, off = rr * (1 - Math.max(0, Math.min(100, s.score)) / 100);
     var gauge = '<div class="gauge-wrap" role="img" aria-label="score ' + s.score + ' / 100">' +
       '<svg class="gauge-svg" viewBox="0 0 112 112" aria-hidden="true"><circle class="g-track" cx="56" cy="56" r="44"></circle>' +
@@ -1420,11 +1416,11 @@
       '</div>' +
     '</div>' +
     '<div class="card-levels">' +
-      '<div class="lv lv-sup"><label>' + esc(t('lv_support')) + '</label>' + lvVal(supportRange(lv, cur, 'full'), 'lvl-full') + lvVal(supportRange(lv, cur, 'short'), 'lvl-short') + (isSingleSupport(lv) ? '' : '<small>' + esc(t('lv_avg', { v: shortPrice(lv.support_avg, cur) })) + '</small>') + '</div>' +
+      '<div class="lv lv-sup"><label>' + esc(t('lv_support')) + '</label>' + supportLines(lv, cur).map(function (ln) { return lvVal(ln); }).join('') + (isSingleSupport(lv) ? '' : '<small class="lv-avg" style="font-size:' + lvAvgFs(supAvgTxt) + 'px">' + esc(supAvgTxt) + '</small>') + '</div>' +
       '<div class="lv"><label>' + esc(t('lv_resistance')) + '</label>' + lvVal(price(lv.resistance, cur)) + '<small class="' + (lv.pct_to_resistance_from_close >= 0 ? 'pct-pos' : 'pct-neg') + '">' + pctClose(lv.pct_to_resistance_from_close) + '</small></div>' +
       '<div class="lv"><label>' + esc(t('lv_exit')) + '</label>' + lvVal(price(lv.exit, cur)) + '<small class="pct-neg">' + pctClose(lv.pct_to_exit_from_close) + '</small></div>' +
     '</div>' +
-    '<div class="lv-note">' + esc(t('lv_note', { avg: shortPrice(lv.support_avg, cur), res: pct1(lv.pct_to_resistance_from_support), exit: pct1(lv.pct_to_exit_from_support), rr: lv.risk_reward.toFixed(2), basis: langField(lv, 'resistance_basis') })) + '</div>' +
+    '<div class="lv-note">' + esc(t('lv_note', { avg: price(lv.support_avg, cur), res: pct1(lv.pct_to_resistance_from_support), exit: pct1(lv.pct_to_exit_from_support), rr: lv.risk_reward.toFixed(2), basis: langField(lv, 'resistance_basis') })) + '</div>' +
     warnHTML +
     '<div class="card-sec-title">' + esc(isEtf ? t('sec_axes4') : t('sec_axes5')) + '</div><div class="axes">' + axes + '</div>' +
     '<div class="card-sec-title">' + esc(t('sec_points')) + '</div><div class="points">' + pts + '</div>' +
@@ -1730,9 +1726,9 @@
 
     var singleSup = isSingleSupport(lv);
     var boxes = [
-      { label: t('lv_support'), value: singleSup ? price(lv.support_min, cur) : supportRange(lv, cur, 'short').replace('~', '–'), sub: singleSup ? '' : t('lv_avg', { v: shortPrice(lv.support_avg, cur) }), color: '#b9cbe0' },
-      { label: t('lv_resistance'), value: price(lv.resistance, cur), sub: pctClose(lv.pct_to_resistance_from_close), color: '#4fe0ab' },
-      { label: t('lv_exit'), value: price(lv.exit, cur), sub: pctClose(lv.pct_to_exit_from_close), color: '#ff8b98' }
+      { label: t('lv_support'), lines: supportLines(lv, cur), sub: singleSup ? '' : t('lv_avg', { v: price(lv.support_avg, cur) }), color: '#b9cbe0' },
+      { label: t('lv_resistance'), lines: [price(lv.resistance, cur)], sub: pctClose(lv.pct_to_resistance_from_close), color: '#4fe0ab' },
+      { label: t('lv_exit'), lines: [price(lv.exit, cur)], sub: pctClose(lv.pct_to_exit_from_close), color: '#ff8b98' }
     ];
     var noteTxt = t('lv_note', { avg: price(lv.support_avg, cur), res: pct1(lv.pct_to_resistance_from_support), exit: pct1(lv.pct_to_exit_from_support), rr: lv.risk_reward.toFixed(2), basis: langField(lv, 'resistance_basis') });
     var notices = langList(s, 'notices').slice(0, 3);
@@ -1800,10 +1796,12 @@
       p.boxY = p.topEnd + Math.round(m.g1);
       p.boxBottom = p.boxY + m.boxH;
       p.boxW = (innerW - m.boxGap * 2) / 3;
-      p.lvLabelY = p.boxY + Math.round(m.boxH * 0.25);
-      p.lvValueY = p.boxY + Math.round(m.boxH * 0.555);
-      p.lvSubY = p.boxY + Math.round(m.boxH * 0.79);
-      p.lvValueSizes = boxes.map(function (b) { return fitFont(ctx, b.value, '900', m.lvValueFs, FONT, p.boxW - 24); });
+      p.lvGeom = boxes.map(function (b) {
+        var labelY = p.boxY + Math.round(m.boxH * 0.25);
+        if (b.lines.length > 1) return { labelY: labelY, valueYs: [p.boxY + Math.round(m.boxH * 0.47), p.boxY + Math.round(m.boxH * 0.675)], subY: p.boxY + Math.round(m.boxH * 0.86) };
+        return { labelY: labelY, valueYs: [p.boxY + Math.round(m.boxH * 0.555)], subY: p.boxY + Math.round(m.boxH * 0.79) };
+      });
+      p.lvValueSizes = boxes.map(function (b) { return b.lines.map(function (ln) { return fitFont(ctx, ln, '900', m.lvValueFs, FONT, p.boxW - 24); }); });
 
       /* distance note */
       p.noteY = p.boxBottom + Math.round(m.g2);
@@ -1968,9 +1966,14 @@
       rr(ctx, x, plan.boxY, plan.boxW, m.boxH, m.boxRad); ctx.fillStyle = 'rgba(255,255,255,.04)'; ctx.fill();
       ctx.strokeStyle = 'rgba(255,255,255,.09)'; ctx.lineWidth = 1.6; ctx.stroke();
       ctx.textAlign = 'center';
-      ctx.fillStyle = '#94A3B8'; ctx.font = '700 ' + m.lvLabelFs + 'px ' + FONT; ctx.fillText(b.label, x + plan.boxW / 2, plan.lvLabelY);
-      ctx.fillStyle = '#ffffff'; ctx.font = '900 ' + plan.lvValueSizes[i] + 'px ' + FONT; ctx.fillText(b.value, x + plan.boxW / 2, plan.lvValueY);
-      ctx.fillStyle = b.color; ctx.font = '800 ' + m.lvSubFs + 'px ' + FONT; if (b.sub) ctx.fillText(b.sub, x + plan.boxW / 2, plan.lvSubY);
+      var geo = plan.lvGeom[i];
+      ctx.fillStyle = '#94A3B8'; ctx.font = '700 ' + m.lvLabelFs + 'px ' + FONT; ctx.fillText(b.label, x + plan.boxW / 2, geo.labelY);
+      ctx.fillStyle = '#ffffff';
+      b.lines.forEach(function (ln, li) {
+        ctx.font = '900 ' + plan.lvValueSizes[i][li] + 'px ' + FONT;
+        ctx.fillText(ln, x + plan.boxW / 2, geo.valueYs[li]);
+      });
+      if (b.sub) { ctx.fillStyle = b.color; ctx.font = '800 ' + m.lvSubFs + 'px ' + FONT; ctx.fillText(b.sub, x + plan.boxW / 2, geo.subY); }
     });
     ctx.textAlign = 'left';
     ctx.fillStyle = '#94A3B8'; ctx.font = '600 ' + plan.noteSize + 'px ' + FONT;

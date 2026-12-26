@@ -22,13 +22,51 @@ def short_price(v, currency="KRW"):
             return f"HK${v:,.0f}"
         return f"HK${v:,.2f}"
     if v >= 1e8:
-        return f"{v / 1e8:.1f}억".replace(".0억", "억")
+        return f"{v / 1e8:.1f}억원".replace(".0억", "억")
     if v >= 10000:
         s = f"{v / 10000:.1f}"
         if s.endswith(".0"):
             s = s[:-2]
-        return f"{s}만"
-    return f"{v:,.0f}"
+        return f"{s}만원"
+    return f"{v:,.0f}원"
+
+
+def _full_price(v, currency="KRW"):
+    """축약 없는 풀 가격 표기(한국어) — 3,943원 · ¥8,500 · HK$37.00 · $138.00."""
+    if v is None:
+        return "-"
+    v = float(v)
+    if currency == "USD":
+        return f"${v:,.2f}"
+    if currency == "HKD":
+        return f"HK${v:,.2f}"
+    if currency == "JPY":
+        return f"¥{v:,.0f}"
+    return f"{v:,.0f}원"
+
+
+def full_price_en(v, currency="KRW"):
+    if v is None:
+        return "-"
+    if currency == "KRW":
+        return f"₩{float(v):,.0f}"
+    return _full_price(v, currency)
+
+
+def full_price_ja(v, currency="KRW"):
+    if v is None:
+        return "-"
+    if currency == "KRW":
+        return f"{float(v):,.0f}ウォン"
+    return _full_price(v, currency)
+
+
+def full_price_zh(v, currency="KRW"):
+    if v is None:
+        return "-"
+    if currency == "KRW":
+        return f"{float(v):,.0f}韩元"
+    return _full_price(v, currency)
 
 
 def short_price_ja(v, currency="KRW"):
@@ -124,7 +162,7 @@ def trend_phrase(ind, scored, model="five", kind="stock", currency="KRW"):
                   "60日線下落・逆配列、長期トレンドは弱気（120日線未算出）",
                   "60日均线下行且空头排列，长期趋势偏弱（未计算120日均线）")
     if high60 and close >= high60 * 0.97:
-        return _b(f"60일 고점 {short_price(high60)} 대비 {dd:+.1f}%, 저항 테스트 구간",
+        return _b(f"60일 고점 {short_price(high60, currency)} 대비 {dd:+.1f}%, 저항 테스트 구간",
                   f"{dd:+.1f}% vs 60-day high — testing resistance",
                   f"60日高値 {short_price_ja(high60, currency)} 比 {dd:+.1f}%、レジスタンス試しの局面",
                   f"较60日高点 {short_price_zh(high60, currency)} {dd:+.1f}%，处于测试阻力区间")
@@ -149,7 +187,7 @@ def trend_phrase(ind, scored, model="five", kind="stock", currency="KRW"):
                   f"本日 {chg:+.1f}% の{kind_ja}、2営業日続くか要確認",
                   f"当日 {chg:+.1f}% {kind_zh}，需确认能否延续两个交易日")
     if ind["high20"] and close and (ind["high20"] - ind["low20"]) / close <= 0.10:
-        return _b(f"최근 20일 {short_price(ind['low20'])}~{short_price(ind['high20'])} 박스권 내 등락",
+        return _b(f"최근 20일 {short_price(ind['low20'], currency)}~{short_price(ind['high20'], currency)} 박스권 내 등락",
                   f"Range-bound between {short_price_en(ind['low20'], currency)} and {short_price_en(ind['high20'], currency)} over 20 days",
                   f"直近20日は {short_price_ja(ind['low20'], currency)}〜{short_price_ja(ind['high20'], currency)} のボックス圏内で推移",
                   f"近20日于 {short_price_zh(ind['low20'], currency)}~{short_price_zh(ind['high20'], currency)} 箱体内波动")
@@ -321,10 +359,10 @@ def indicators_phrase(ind, scored, currency="KRW", model="five", bench=None):
     cap_note_zh = "（已适用上限）" if (lev and lv.get("exit_capped")) else ""
     d_rs = scored["details"]["rs"]
     d_mom = scored["details"]["momentum"]
-    sp = lambda x: short_price(x, currency)  # noqa: E731
-    sp_en = lambda x: short_price_en(x, currency)  # noqa: E731
-    sp_ja = lambda x: short_price_ja(x, currency)  # noqa: E731
-    sp_zh = lambda x: short_price_zh(x, currency)  # noqa: E731
+    sp = lambda x: _full_price(x, currency)  # noqa: E731
+    sp_en = lambda x: full_price_en(x, currency)  # noqa: E731
+    sp_ja = lambda x: full_price_ja(x, currency)  # noqa: E731
+    sp_zh = lambda x: full_price_zh(x, currency)  # noqa: E731
     rb_ja, rb_zh = _tr(lv["resistance_basis_en"])
     rb_ko = lv["resistance_basis"].replace(" 기준", "")
     rb_en = lv["resistance_basis_en"]
