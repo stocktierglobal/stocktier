@@ -220,5 +220,869 @@
   "session_hours": 3.5,
   "standard_hours": 6.5,
   "early_close": true
+ },
+ "ORCL": {
+  "date": "20261224",
+  "session_hours": 3.5,
+  "standard_hours": 6.5,
+  "early_close": true
+ },
+ "ARM": {
+  "date": "20261224",
+  "session_hours": 3.5,
+  "standard_hours": 6.5,
+  "early_close": true
+ },
+ "MRVL": {
+  "date": "20261224",
+  "session_hours": 3.5,
+  "standard_hours": 6.5,
+  "early_close": true
+ },
+ "QCOM": {
+  "date": "20261224",
+  "session_hours": 3.5,
+  "standard_hours": 6.5,
+  "early_close": true
+ },
+ "TXN": {
+  "date": "20261224",
+  "session_hours": 3.5,
+  "standard_hours": 6.5,
+  "early_close": true
+ },
+ "AMAT": {
+  "date": "20261224",
+  "session_hours": 3.5,
+  "standard_hours": 6.5,
+  "early_close": true
+ },
+ "SMCI": {
+  "date": "20261224",
+  "session_hours": 3.5,
+  "standard_hours": 6.5,
+  "early_close": true
+ },
+ "CRWD": {
+  "date": "20261224",
+  "session_hours": 3.5,
+  "standard_hours": 6.5,
+  "early_close": true
+ },
+ "PANW": {
+  "date": "20261224",
+  "session_hours": 3.5,
+  "standard_hours": 6.5,
+  "early_close": true
+ },
+ "APP": {
+  "date": "20261224",
+  "session_hours": 3.5,
+  "standard_hours": 6.5,
+  "early_close": true
+ },
+ "CRWV": {
+  "date": "20261224",
+  "session_hours": 3.5,
+  "standard_hours": 6.5,
+  "early_close": true
+ },
+ "NBIS": {
+  "date": "20261224",
+  "session_hours": 3.5,
+  "standard_hours": 6.5,
+  "early_close": true
+ },
+ "IREN": {
+  "date": "20261224",
+  "session_hours": 3.5,
+  "standard_hours": 6.5,
+  "early_close": true
+ },
+ "NOW": {
+  "date": "20261224",
+  "session_hours": 3.5,
+  "standard_hours": 6.5,
+  "early_close": true
+ },
+ "RKLB": {
+  "date": "20261224",
+  "session_hours": 3.5,
+  "standard_hours": 6.5,
+  "early_close": true
+ },
+ "ASTS": {
+  "date": "20261224",
+  "session_hours": 3.5,
+  "standard_hours": 6.5,
+  "early_close": true
+ },
+ "LUNR": {
+  "date": "20261224",
+  "session_hours": 3.5,
+  "standard_hours": 6.5,
+  "early_close": true
+ },
+ "JOBY": {
+  "date": "20261224",
+  "session_hours": 3.5,
+  "standard_hours": 6.5,
+  "early_close": true
+ },
+ "ONDS": {
+  "date": "20261224",
+  "session_hours": 3.5,
+  "standard_hours": 6.5,
+  "early_close": true
+ },
+ "BA": {
+  "date": "20261224",
+  "session_hours": 3.5,
+  "standard_hours": 6.5,
+  "early_close": true
+ },
+ "RTX": {
+  "date": "20261224",
+  "session_hours": 3.5,
+  "standard_hours": 6.5,
+  "early_close": true
+ },
+ "OKLO": {
+  "date": "20261224",
+  "session_hours": 3.5,
+  "standard_hours": 6.5,
+  "early_close": true
+ },
+ "SMR": {
+  "date": "20261224",
+  "session_hours": 3.5,
+  "standard_hours": 6.5,
+  "early_close": true
+ },
+ "CEG": {
+  "date": "20261224",
+  "session_hours": 3.5,
+  "standard_hours": 6.5,
+  "early_close": true
+ },
+ "VST": {
+  "date": "20261224",
+  "session_hours": 3.5,
+  "standard_hours": 6.5,
+  "early_close": true
+ },
+ "CCJ": {
+  "date": "20261224",
+  "session_hours": 3.5,
+  "standard_hours": 6.5,
+  "early_close": true
+ },
+ "RGTI": {
+  "date": "20261224",
+  "session_hours": 3.5,
+  "standard_hours": 6.5,
+  "early_close": true
+ },
+ "QBTS": {
+  "date": "20261224",
+  "session_hours": 3.5,
+  "standard_hours": 6.5,
+  "early_close": true
+ },
+ "HOOD": {
+  "date": "20261224",
+  "session_hours": 3.5,
+  "standard_hours": 6.5,
+  "early_close": true
+ },
+ "SOFI": {
+  "date": "20261224",
+  "session_hours": 3.5,
+  "standard_hours": 6.5,
+  "early_close": true
+ },
+ "PYPL": {
+  "date": "20261224",
+  "session_hours": 3.5,
+  "standard_hours": 6.5,
+  "early_close": true
+ },
+ "XYZ": {
+  "date": "20261224",
+  "session_hours": 3.5,
+  "standard_hours": 6.5,
+  "early_close": true
+ },
+ "V": {
+  "date": "20261224",
+  "session_hours": 3.5,
+  "standard_hours": 6.5,
+  "early_close": true
+ },
+ "MA": {
+  "date": "20261224",
+  "session_hours": 3.5,
+  "standard_hours": 6.5,
+  "early_close": true
+ },
+ "BRK-B": {
+  "date": "20261224",
+  "session_hours": 3.5,
+  "standard_hours": 6.5,
+  "early_close": true
+ },
+ "NU": {
+  "date": "20261224",
+  "session_hours": 3.5,
+  "standard_hours": 6.5,
+  "early_close": true
+ },
+ "IBIT": {
+  "date": "20261224",
+  "session_hours": 3.5,
+  "standard_hours": 6.5,
+  "early_close": true
+ },
+ "BMNR": {
+  "date": "20261224",
+  "session_hours": 3.5,
+  "standard_hours": 6.5,
+  "early_close": true
+ },
+ "LLY": {
+  "date": "20261224",
+  "session_hours": 3.5,
+  "standard_hours": 6.5,
+  "early_close": true
+ },
+ "NVO": {
+  "date": "20261224",
+  "session_hours": 3.5,
+  "standard_hours": 6.5,
+  "early_close": true
+ },
+ "UNH": {
+  "date": "20261224",
+  "session_hours": 3.5,
+  "standard_hours": 6.5,
+  "early_close": true
+ },
+ "JNJ": {
+  "date": "20261224",
+  "session_hours": 3.5,
+  "standard_hours": 6.5,
+  "early_close": true
+ },
+ "ABBV": {
+  "date": "20261224",
+  "session_hours": 3.5,
+  "standard_hours": 6.5,
+  "early_close": true
+ },
+ "MRNA": {
+  "date": "20261224",
+  "session_hours": 3.5,
+  "standard_hours": 6.5,
+  "early_close": true
+ },
+ "TEM": {
+  "date": "20261224",
+  "session_hours": 3.5,
+  "standard_hours": 6.5,
+  "early_close": true
+ },
+ "HIMS": {
+  "date": "20261224",
+  "session_hours": 3.5,
+  "standard_hours": 6.5,
+  "early_close": true
+ },
+ "UBER": {
+  "date": "20261224",
+  "session_hours": 3.5,
+  "standard_hours": 6.5,
+  "early_close": true
+ },
+ "SHOP": {
+  "date": "20261224",
+  "session_hours": 3.5,
+  "standard_hours": 6.5,
+  "early_close": true
+ },
+ "WMT": {
+  "date": "20261224",
+  "session_hours": 3.5,
+  "standard_hours": 6.5,
+  "early_close": true
+ },
+ "NKE": {
+  "date": "20261224",
+  "session_hours": 3.5,
+  "standard_hours": 6.5,
+  "early_close": true
+ },
+ "DIS": {
+  "date": "20261224",
+  "session_hours": 3.5,
+  "standard_hours": 6.5,
+  "early_close": true
+ },
+ "GME": {
+  "date": "20261224",
+  "session_hours": 3.5,
+  "standard_hours": 6.5,
+  "early_close": true
+ },
+ "AMC": {
+  "date": "20261224",
+  "session_hours": 3.5,
+  "standard_hours": 6.5,
+  "early_close": true
+ },
+ "RDDT": {
+  "date": "20261224",
+  "session_hours": 3.5,
+  "standard_hours": 6.5,
+  "early_close": true
+ },
+ "RIVN": {
+  "date": "20261224",
+  "session_hours": 3.5,
+  "standard_hours": 6.5,
+  "early_close": true
+ },
+ "NIO": {
+  "date": "20261224",
+  "session_hours": 3.5,
+  "standard_hours": 6.5,
+  "early_close": true
+ },
+ "VTI": {
+  "date": "20261224",
+  "session_hours": 3.5,
+  "standard_hours": 6.5,
+  "early_close": true
+ },
+ "VGT": {
+  "date": "20261224",
+  "session_hours": 3.5,
+  "standard_hours": 6.5,
+  "early_close": true
+ },
+ "ARKK": {
+  "date": "20261224",
+  "session_hours": 3.5,
+  "standard_hours": 6.5,
+  "early_close": true
+ },
+ "JEPI": {
+  "date": "20261224",
+  "session_hours": 3.5,
+  "standard_hours": 6.5,
+  "early_close": true
+ },
+ "TLT": {
+  "date": "20261224",
+  "session_hours": 3.5,
+  "standard_hours": 6.5,
+  "early_close": true
+ },
+ "GLD": {
+  "date": "20261224",
+  "session_hours": 3.5,
+  "standard_hours": 6.5,
+  "early_close": true
+ },
+ "SLV": {
+  "date": "20261224",
+  "session_hours": 3.5,
+  "standard_hours": 6.5,
+  "early_close": true
+ },
+ "JEPQ": {
+  "date": "20261224",
+  "session_hours": 3.5,
+  "standard_hours": 6.5,
+  "early_close": true
+ },
+ "CRCL": {
+  "date": "20261224",
+  "session_hours": 3.5,
+  "standard_hours": 6.5,
+  "early_close": true
+ },
+ "MP": {
+  "date": "20261224",
+  "session_hours": 3.5,
+  "standard_hours": 6.5,
+  "early_close": true
+ },
+ "USAR": {
+  "date": "20261224",
+  "session_hours": 3.5,
+  "standard_hours": 6.5,
+  "early_close": true
+ },
+ "QUBT": {
+  "date": "20261224",
+  "session_hours": 3.5,
+  "standard_hours": 6.5,
+  "early_close": true
+ },
+ "RDW": {
+  "date": "20261224",
+  "session_hours": 3.5,
+  "standard_hours": 6.5,
+  "early_close": true
+ },
+ "DXYZ": {
+  "date": "20261224",
+  "session_hours": 3.5,
+  "standard_hours": 6.5,
+  "early_close": true
+ },
+ "LMT": {
+  "date": "20261224",
+  "session_hours": 3.5,
+  "standard_hours": 6.5,
+  "early_close": true
+ },
+ "NET": {
+  "date": "20261224",
+  "session_hours": 3.5,
+  "standard_hours": 6.5,
+  "early_close": true
+ },
+ "DDOG": {
+  "date": "20261224",
+  "session_hours": 3.5,
+  "standard_hours": 6.5,
+  "early_close": true
+ },
+ "IBM": {
+  "date": "20261224",
+  "session_hours": 3.5,
+  "standard_hours": 6.5,
+  "early_close": true
+ },
+ "SNOW": {
+  "date": "20261224",
+  "session_hours": 3.5,
+  "standard_hours": 6.5,
+  "early_close": true
+ },
+ "AI": {
+  "date": "20261224",
+  "session_hours": 3.5,
+  "standard_hours": 6.5,
+  "early_close": true
+ },
+ "CRM": {
+  "date": "20261224",
+  "session_hours": 3.5,
+  "standard_hours": 6.5,
+  "early_close": true
+ },
+ "OKTA": {
+  "date": "20261224",
+  "session_hours": 3.5,
+  "standard_hours": 6.5,
+  "early_close": true
+ },
+ "GLW": {
+  "date": "20261224",
+  "session_hours": 3.5,
+  "standard_hours": 6.5,
+  "early_close": true
+ },
+ "WDC": {
+  "date": "20261224",
+  "session_hours": 3.5,
+  "standard_hours": 6.5,
+  "early_close": true
+ },
+ "LRCX": {
+  "date": "20261224",
+  "session_hours": 3.5,
+  "standard_hours": 6.5,
+  "early_close": true
+ },
+ "KLAC": {
+  "date": "20261224",
+  "session_hours": 3.5,
+  "standard_hours": 6.5,
+  "early_close": true
+ },
+ "ANET": {
+  "date": "20261224",
+  "session_hours": 3.5,
+  "standard_hours": 6.5,
+  "early_close": true
+ },
+ "DELL": {
+  "date": "20261224",
+  "session_hours": 3.5,
+  "standard_hours": 6.5,
+  "early_close": true
+ },
+ "ALAB": {
+  "date": "20261224",
+  "session_hours": 3.5,
+  "standard_hours": 6.5,
+  "early_close": true
+ },
+ "CRDO": {
+  "date": "20261224",
+  "session_hours": 3.5,
+  "standard_hours": 6.5,
+  "early_close": true
+ },
+ "APLD": {
+  "date": "20261224",
+  "session_hours": 3.5,
+  "standard_hours": 6.5,
+  "early_close": true
+ },
+ "AVAV": {
+  "date": "20261224",
+  "session_hours": 3.5,
+  "standard_hours": 6.5,
+  "early_close": true
+ },
+ "KTOS": {
+  "date": "20261224",
+  "session_hours": 3.5,
+  "standard_hours": 6.5,
+  "early_close": true
+ },
+ "PFE": {
+  "date": "20261224",
+  "session_hours": 3.5,
+  "standard_hours": 6.5,
+  "early_close": true
+ },
+ "RXRX": {
+  "date": "20261224",
+  "session_hours": 3.5,
+  "standard_hours": 6.5,
+  "early_close": true
+ },
+ "ABNB": {
+  "date": "20261224",
+  "session_hours": 3.5,
+  "standard_hours": 6.5,
+  "early_close": true
+ },
+ "HD": {
+  "date": "20261224",
+  "session_hours": 3.5,
+  "standard_hours": 6.5,
+  "early_close": true
+ },
+ "MCD": {
+  "date": "20261224",
+  "session_hours": 3.5,
+  "standard_hours": 6.5,
+  "early_close": true
+ },
+ "SBUX": {
+  "date": "20261224",
+  "session_hours": 3.5,
+  "standard_hours": 6.5,
+  "early_close": true
+ },
+ "KO": {
+  "date": "20261224",
+  "session_hours": 3.5,
+  "standard_hours": 6.5,
+  "early_close": true
+ },
+ "LCID": {
+  "date": "20261224",
+  "session_hours": 3.5,
+  "standard_hours": 6.5,
+  "early_close": true
+ },
+ "F": {
+  "date": "20261224",
+  "session_hours": 3.5,
+  "standard_hours": 6.5,
+  "early_close": true
+ },
+ "MARA": {
+  "date": "20261224",
+  "session_hours": 3.5,
+  "standard_hours": 6.5,
+  "early_close": true
+ },
+ "RIOT": {
+  "date": "20261224",
+  "session_hours": 3.5,
+  "standard_hours": 6.5,
+  "early_close": true
+ },
+ "AFRM": {
+  "date": "20261224",
+  "session_hours": 3.5,
+  "standard_hours": 6.5,
+  "early_close": true
+ },
+ "AXP": {
+  "date": "20261224",
+  "session_hours": 3.5,
+  "standard_hours": 6.5,
+  "early_close": true
+ },
+ "BAC": {
+  "date": "20261224",
+  "session_hours": 3.5,
+  "standard_hours": 6.5,
+  "early_close": true
+ },
+ "TSLL": {
+  "date": "20261224",
+  "session_hours": 3.5,
+  "standard_hours": 6.5,
+  "early_close": true
+ },
+ "NVDL": {
+  "date": "20261224",
+  "session_hours": 3.5,
+  "standard_hours": 6.5,
+  "early_close": true
+ },
+ "VXUS": {
+  "date": "20261224",
+  "session_hours": 3.5,
+  "standard_hours": 6.5,
+  "early_close": true
+ },
+ "VT": {
+  "date": "20261224",
+  "session_hours": 3.5,
+  "standard_hours": 6.5,
+  "early_close": true
+ },
+ "SPYM": {
+  "date": "20261224",
+  "session_hours": 3.5,
+  "standard_hours": 6.5,
+  "early_close": true
+ },
+ "IWM": {
+  "date": "20261224",
+  "session_hours": 3.5,
+  "standard_hours": 6.5,
+  "early_close": true
+ },
+ "QQQM": {
+  "date": "20261224",
+  "session_hours": 3.5,
+  "standard_hours": 6.5,
+  "early_close": true
+ },
+ "SGOV": {
+  "date": "20261224",
+  "session_hours": 3.5,
+  "standard_hours": 6.5,
+  "early_close": true
+ },
+ "SNAP": {
+  "date": "20261224",
+  "session_hours": 3.5,
+  "standard_hours": 6.5,
+  "early_close": true
+ },
+ "GRAB": {
+  "date": "20261224",
+  "session_hours": 3.5,
+  "standard_hours": 6.5,
+  "early_close": true
+ },
+ "AAL": {
+  "date": "20261224",
+  "session_hours": 3.5,
+  "standard_hours": 6.5,
+  "early_close": true
+ },
+ "MO": {
+  "date": "20261224",
+  "session_hours": 3.5,
+  "standard_hours": 6.5,
+  "early_close": true
+ },
+ "PEP": {
+  "date": "20261224",
+  "session_hours": 3.5,
+  "standard_hours": 6.5,
+  "early_close": true
+ },
+ "XOM": {
+  "date": "20261224",
+  "session_hours": 3.5,
+  "standard_hours": 6.5,
+  "early_close": true
+ },
+ "CVX": {
+  "date": "20261224",
+  "session_hours": 3.5,
+  "standard_hours": 6.5,
+  "early_close": true
+ },
+ "BP": {
+  "date": "20261224",
+  "session_hours": 3.5,
+  "standard_hours": 6.5,
+  "early_close": true
+ },
+ "T": {
+  "date": "20261224",
+  "session_hours": 3.5,
+  "standard_hours": 6.5,
+  "early_close": true
+ },
+ "VZ": {
+  "date": "20261224",
+  "session_hours": 3.5,
+  "standard_hours": 6.5,
+  "early_close": true
+ },
+ "CSCO": {
+  "date": "20261224",
+  "session_hours": 3.5,
+  "standard_hours": 6.5,
+  "early_close": true
+ },
+ "NOK": {
+  "date": "20261224",
+  "session_hours": 3.5,
+  "standard_hours": 6.5,
+  "early_close": true
+ },
+ "STLA": {
+  "date": "20261224",
+  "session_hours": 3.5,
+  "standard_hours": 6.5,
+  "early_close": true
+ },
+ "SKYD": {
+  "date": "20261224",
+  "session_hours": 3.5,
+  "standard_hours": 6.5,
+  "early_close": true
+ },
+ "PURR": {
+  "date": "20261224",
+  "session_hours": 3.5,
+  "standard_hours": 6.5,
+  "early_close": true
+ },
+ "QXO": {
+  "date": "20261224",
+  "session_hours": 3.5,
+  "standard_hours": 6.5,
+  "early_close": true
+ },
+ "BLK": {
+  "date": "20261224",
+  "session_hours": 3.5,
+  "standard_hours": 6.5,
+  "early_close": true
+ },
+ "GS": {
+  "date": "20261224",
+  "session_hours": 3.5,
+  "standard_hours": 6.5,
+  "early_close": true
+ },
+ "SCHW": {
+  "date": "20261224",
+  "session_hours": 3.5,
+  "standard_hours": 6.5,
+  "early_close": true
+ },
+ "WULF": {
+  "date": "20261224",
+  "session_hours": 3.5,
+  "standard_hours": 6.5,
+  "early_close": true
+ },
+ "CIFR": {
+  "date": "20261224",
+  "session_hours": 3.5,
+  "standard_hours": 6.5,
+  "early_close": true
+ },
+ "GLXY": {
+  "date": "20261224",
+  "session_hours": 3.5,
+  "standard_hours": 6.5,
+  "early_close": true
+ },
+ "HUT": {
+  "date": "20261224",
+  "session_hours": 3.5,
+  "standard_hours": 6.5,
+  "early_close": true
+ },
+ "CLSK": {
+  "date": "20261224",
+  "session_hours": 3.5,
+  "standard_hours": 6.5,
+  "early_close": true
+ },
+ "NNE": {
+  "date": "20261224",
+  "session_hours": 3.5,
+  "standard_hours": 6.5,
+  "early_close": true
+ },
+ "LEU": {
+  "date": "20261224",
+  "session_hours": 3.5,
+  "standard_hours": 6.5,
+  "early_close": true
+ },
+ "UEC": {
+  "date": "20261224",
+  "session_hours": 3.5,
+  "standard_hours": 6.5,
+  "early_close": true
+ },
+ "BWXT": {
+  "date": "20261224",
+  "session_hours": 3.5,
+  "standard_hours": 6.5,
+  "early_close": true
+ },
+ "TLN": {
+  "date": "20261224",
+  "session_hours": 3.5,
+  "standard_hours": 6.5,
+  "early_close": true
+ },
+ "NRG": {
+  "date": "20261224",
+  "session_hours": 3.5,
+  "standard_hours": 6.5,
+  "early_close": true
+ },
+ "EOSE": {
+  "date": "20261224",
+  "session_hours": 3.5,
+  "standard_hours": 6.5,
+  "early_close": true
+ },
+ "PL": {
+  "date": "20261224",
+  "session_hours": 3.5,
+  "standard_hours": 6.5,
+  "early_close": true
+ },
+ "ACHR": {
+  "date": "20261224",
+  "session_hours": 3.5,
+  "standard_hours": 6.5,
+  "early_close": true
  }
 }

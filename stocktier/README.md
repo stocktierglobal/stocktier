@@ -1,6 +1,6 @@
 # Stocktier Global (stocktierglobal.com) — KR 80 + US 37 데일리 티어보드
 
-v6 기획서의 정량 스코어링 규칙을 한국 80종목 + 미국 37종목/ETF 실제 시세로 구현한 글로벌 데이터 파이프라인 + 웹 앱입니다.
+v6 기획서의 정량 스코어링 규칙을 한국 80종목 + 미국 181종목/ETF 실제 시세로 구현한 글로벌 데이터 파이프라인 + 웹 앱입니다.
 기준일: **2026-12-24 정규장 종가** (KR: KST, US: ET · 미국은 조기 폐장 3.5시간 세션을 6.5시간 기준으로 거래량 환산).
 
 ## 폴더 구조
@@ -14,7 +14,7 @@ stocktier/
 │   └── universe/
 │       ├── kospi.csv, kosdaq.csv  # KR 80종목 (50 + 30)
 │       ├── kr_names_en.csv        # KR 종목 영문명(한/영 전환용)
-│       ├── us.csv                 # US 37종목/ETF (그룹·종류·거래소·벤치마크·invert·비고)
+│       ├── us.csv                 # US 181종목/ETF (그룹·종류·거래소·벤치마크·invert·비고)
 │       └── us_overrides.csv       # 신규상장·특수상품·조회 불가 기록 (fetch_us.py 가 실제 수집 결과로 갱신)
 ├── src/
 │   ├── fetch_us.py                # US 37 + 지수(^GSPC·^IXIC·^DJI·^NDX·^SOX) 일괄 수집(Yahoo) + 섹터 피어 평균
@@ -23,7 +23,7 @@ stocktier/
 │   ├── phrases.py                 # #추세·#수급·#가치·#지표해석 4줄 문구 (ko/en)
 │   ├── build_template.py          # site/_src/head.html + script.js → template.html 조립
 │   ├── build_site.py              # template.html + global_latest.json → 사이트·미니앱 HTML/JSON
-│   ├── build_seo.py               # 117종목 SEO 랜딩 페이지 · sitemap.xml · robots.txt 생성 + 자체 검증
+│   ├── build_seo.py               # 전체 종목 SEO 랜딩 페이지 · sitemap.xml · robots.txt 생성 + 자체 검증(종목 수 동적)
 │   ├── test_global.py             # (개발용) Playwright 렌더링·로그인·투표·댓글·PNG 점검
 │   └── test_backend.py            # (개발용) Flask 백엔드 API + 페이지 연동 점검
 ├── data/
@@ -36,8 +36,8 @@ stocktier/
 │   ├── index.html                 # 정적 사이트(백엔드 없이 localStorage 폴백)
 │   ├── assets/site.css, site.js   # 정적 가이드·정책·종목 페이지 공용 스타일/언어 전환
 │   ├── methodology/ glossary/ about/ privacy/ terms/ disclaimer/  # 애드센스 승인용 정적 페이지(한/영)
-│   ├── kr/{ticker}/, us/{ticker}/ # build_seo.py 가 생성하는 117종목 SEO 랜딩 페이지
-│   ├── sitemap.xml, robots.txt    # build_seo.py 생성 (홈+가이드 6+종목 117 = 124 URL)
+│   ├── kr/{ticker}/, us/{ticker}/ # build_seo.py 가 생성하는 전체 종목 SEO 랜딩 페이지
+│   ├── sitemap.xml, robots.txt    # build_seo.py 생성 (홈+가이드 6+종목 261 = 268 URL)
 │   └── data/                      # kr_latest.json, us_latest.json, global_latest.json
 ├── .github/workflows/update-stocktier.yml  # 매일 자동 갱신 워크플로우(리포 루트 .github/ 로 복사)
 ├── requirements.txt               # PyYAML
@@ -52,7 +52,7 @@ stocktier/
 # (최초 1회) 미국 데이터 수집 — Yahoo chart + quoteSummary(쿠키/크럼) → raw_us, peers, overrides
 python3 stocktier/src/fetch_us.py
 
-# 스코어링 + 검증 + 글로벌 빌드(사이트·미니앱 HTML/JSON) — --check 통과 후 build_seo.py(117종목 페이지·sitemap·robots)도 실행·검증
+# 스코어링 + 검증 + 글로벌 빌드(사이트·미니앱 HTML/JSON) — --check 통과 후 build_seo.py(전체 종목 페이지·sitemap·robots)도 실행·검증
 python3 stocktier/run.py --market kr --check
 python3 stocktier/run.py --market us --check
 python3 stocktier/run.py --market all --check
@@ -112,7 +112,7 @@ PER/PBR·투자자 수급 미적용(`breakdown.value = 0/0`, `model: "etf4"`), S
 
 - **KR**: 네이버 증권 모바일 API (`m.stock.naver.com`, `api.stock.naver.com/chart/...`) — 기존 파이프라인 그대로.
 - **US**: Yahoo Finance `v8/finance/chart`(range=1y, 일봉 OHLCV·세션 길이) + `v10/finance/quoteSummary`(trailingPE·priceToBook·trailingEps·dividendYield·marketCap·sector, 쿠키+crumb).
-  - 37종목 전부 조회 성공(조회 불가 0종목). 특수 상태는 `config/universe/us_overrides.csv`와 `data/raw_us/fetch_report.json`에 기록.
+  - 181종목 전부 조회 성공(조회 불가 0종목). 특수 상태는 `config/universe/us_overrides.csv`와 `data/raw_us/fetch_report.json`에 기록.
   - 섹터 평균: 유니버스 내 같은 섹터 주식의 시총 가중 조화평균(Σcap / Σ(cap/지표), 양수만). 구성 1종목 섹터(COST)는 미국 전체 평균으로 대체.
 
 ## 웹 앱 / 미니앱

@@ -1,19 +1,39 @@
 {
  "source": "Yahoo Finance quoteSummary (trailingPE, priceToBook, marketCap)",
  "method": "시총 가중 조화평균 Σcap / Σ(cap/지표), 양수 값만",
- "universe_per_avg": 22.7219,
- "universe_pbr_avg": 8.578,
+ "universe_per_avg": 23.507,
+ "universe_pbr_avg": 0.044,
  "sectors": {
+  "Basic Materials": {
+   "name": "Basic Materials",
+   "name_ko": "소재",
+   "members": [
+    "MP",
+    "USAR"
+   ],
+   "per_avg": 23.507,
+   "pbr_avg": 1.4325,
+   "basis": "섹터 구성 종목 시총 가중 조화평균"
+  },
   "Communication Services": {
    "name": "Communication Services",
    "name_ko": "커뮤니케이션 서비스",
    "members": [
     "GOOGL",
     "META",
-    "NFLX"
+    "NFLX",
+    "APP",
+    "NBIS",
+    "DIS",
+    "AMC",
+    "RDDT",
+    "SNAP",
+    "T",
+    "VZ",
+    "SKYD"
    ],
-   "per_avg": 17.7421,
-   "pbr_avg": 5.9862,
+   "per_avg": 17.7782,
+   "pbr_avg": 4.8846,
    "basis": "섹터 구성 종목 시총 가중 조화평균"
   },
   "Consumer Cyclical": {
@@ -21,31 +41,104 @@
    "name_ko": "경기소비재",
    "members": [
     "AMZN",
-    "TSLA"
+    "TSLA",
+    "NKE",
+    "GME",
+    "RIVN",
+    "NIO",
+    "ABNB",
+    "HD",
+    "MCD",
+    "SBUX",
+    "LCID",
+    "F",
+    "STLA"
    ],
-   "per_avg": 32.9209,
-   "pbr_avg": 6.4303,
+   "per_avg": 31.467,
+   "pbr_avg": 5.9395,
    "basis": "섹터 구성 종목 시총 가중 조화평균"
   },
   "Consumer Defensive": {
    "name": "Consumer Defensive",
    "name_ko": "필수소비재",
    "members": [
-    "COST"
+    "COST",
+    "WMT",
+    "KO",
+    "MO",
+    "PEP"
    ],
-   "per_avg": 22.7219,
-   "pbr_avg": 8.578,
-   "basis": "구성 종목 2개 미만 → 미국 전체 종목 평균으로 대체"
+   "per_avg": 33.9067,
+   "pbr_avg": 11.1735,
+   "basis": "섹터 구성 종목 시총 가중 조화평균"
+  },
+  "Energy": {
+   "name": "Energy",
+   "name_ko": "에너지",
+   "members": [
+    "CCJ",
+    "XOM",
+    "CVX",
+    "BP",
+    "LEU",
+    "UEC"
+   ],
+   "per_avg": 16.0068,
+   "pbr_avg": 2.5014,
+   "basis": "섹터 구성 종목 시총 가중 조화평균"
   },
   "Financial Services": {
    "name": "Financial Services",
    "name_ko": "금융",
    "members": [
     "COIN",
-    "JPM"
+    "JPM",
+    "IREN",
+    "HOOD",
+    "SOFI",
+    "PYPL",
+    "V",
+    "MA",
+    "BRK-B",
+    "NU",
+    "BMNR",
+    "CRCL",
+    "DXYZ",
+    "MARA",
+    "RIOT",
+    "AFRM",
+    "AXP",
+    "BAC",
+    "PURR",
+    "BLK",
+    "GS",
+    "SCHW",
+    "WULF",
+    "GLXY",
+    "HUT",
+    "CLSK"
    ],
-   "per_avg": 13.0663,
-   "pbr_avg": 2.3384,
+   "per_avg": 17.9254,
+   "pbr_avg": 0.0043,
+   "basis": "섹터 구성 종목 시총 가중 조화평균"
+  },
+  "Healthcare": {
+   "name": "Healthcare",
+   "name_ko": "헬스케어",
+   "members": [
+    "LLY",
+    "NVO",
+    "UNH",
+    "JNJ",
+    "ABBV",
+    "MRNA",
+    "TEM",
+    "HIMS",
+    "PFE",
+    "RXRX"
+   ],
+   "per_avg": 32.8557,
+   "pbr_avg": 7.3736,
    "basis": "섹터 구성 종목 시총 가중 조화평균"
   },
   "Industrials": {
@@ -53,10 +146,27 @@
    "name_ko": "산업재",
    "members": [
     "SPCX",
-    "GE"
+    "GE",
+    "RKLB",
+    "LUNR",
+    "JOBY",
+    "BA",
+    "RTX",
+    "SMR",
+    "RDW",
+    "LMT",
+    "AVAV",
+    "KTOS",
+    "AAL",
+    "QXO",
+    "NNE",
+    "BWXT",
+    "EOSE",
+    "PL",
+    "ACHR"
    ],
-   "per_avg": 201.5426,
-   "pbr_avg": 12.7585,
+   "per_avg": 86.8854,
+   "pbr_avg": 9.8031,
    "basis": "섹터 구성 종목 시총 가중 조화평균"
   },
   "Technology": {
@@ -77,10 +187,63 @@
     "MSFT",
     "PLTR",
     "MSTR",
-    "IONQ"
+    "IONQ",
+    "ORCL",
+    "ARM",
+    "MRVL",
+    "QCOM",
+    "TXN",
+    "AMAT",
+    "SMCI",
+    "CRWD",
+    "PANW",
+    "CRWV",
+    "NOW",
+    "ASTS",
+    "ONDS",
+    "RGTI",
+    "QBTS",
+    "XYZ",
+    "UBER",
+    "SHOP",
+    "QUBT",
+    "NET",
+    "DDOG",
+    "IBM",
+    "SNOW",
+    "AI",
+    "CRM",
+    "OKTA",
+    "GLW",
+    "WDC",
+    "LRCX",
+    "KLAC",
+    "ANET",
+    "DELL",
+    "ALAB",
+    "CRDO",
+    "APLD",
+    "GRAB",
+    "CSCO",
+    "NOK",
+    "CIFR"
    ],
-   "per_avg": 20.9649,
-   "pbr_avg": 11.6797,
+   "per_avg": 22.6691,
+   "pbr_avg": 10.9944,
+   "basis": "섹터 구성 종목 시총 가중 조화평균"
+  },
+  "Utilities": {
+   "name": "Utilities",
+   "name_ko": "유틸리티",
+   "members": [
+    "OKLO",
+    "CEG",
+    "VST",
+    "TLN",
+    "NRG"
+   ],
+   "per_avg": 21.2875,
+   "pbr_avg": 4.2164,
    "basis": "섹터 구성 종목 시총 가중 조화평균"
   }
  }

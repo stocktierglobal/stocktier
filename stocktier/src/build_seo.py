@@ -2,10 +2,11 @@
 """Stocktier Global — SEO 정적 랜딩 페이지 · sitemap.xml · robots.txt 빌더.
 
 global_latest.json 을 읽어
-  - 117종목( KR 80 + US 37 ) 개별 정적 HTML: site/kr/{ticker}/index.html, site/us/{ticker}/index.html
-  - site/sitemap.xml (홈 + 가이드/정책 6 + 종목 117 = 124 URL)
+  - 전체 종목(KR + US) 개별 정적 HTML: site/kr/{ticker}/index.html, site/us/{ticker}/index.html
+  - site/sitemap.xml (홈 1 + 가이드/정책 6 + 종목 N URL)
   - site/robots.txt
 를 생성하고, 생성 결과(페이지 수·필수 태그·사이트맵·깨진 내부 링크)를 표준 라이브러리만으로 검증한다.
+종목 수·URL 수는 global_latest.json 의 실제 종목 수에서 동적으로 계산하므로 유니버스가 늘어나도 검증이 깨지지 않는다.
 
 사용법:
     python3 stocktier/src/build_seo.py
@@ -532,7 +533,7 @@ def stock_page(s, mk, meta, stocks):
 
 
 def build_sitemap(pages):
-    """홈 + 가이드 6 + 종목 117 = 124 URL."""
+    """홈 1 + 가이드 6 + 종목 N(동적) URL."""
     lastmod_by_url = {}
     for p in pages:
         lastmod_by_url[p["url"]] = p.get("lastmod") or ""
@@ -697,7 +698,7 @@ def validate_site(data, pages, sitemap_urls):
         ok_all &= ok
 
     expected_total = sum(len((data.get("markets") or {}).get(k, {}).get("stocks") or []) for k in ("KR", "US"))
-    add("종목 페이지 수", len(pages) == expected_total and expected_total == 117,
+    add("종목 페이지 수", expected_total > 0 and len(pages) == expected_total,
         f"{len(pages)}/{expected_total} (KR {sum(1 for p in pages if '/kr/' in p['url'])} · US {sum(1 for p in pages if '/us/' in p['url'])})")
 
     # 1) 종목 페이지 필수 요소
@@ -766,20 +767,20 @@ def validate_site(data, pages, sitemap_urls):
             expected = [DOMAIN + "/"] + [f"{DOMAIN}/{slug}/" for slug in GUIDE_SLUGS] + [p["canonical"] for p in pages]
             missing = [u for u in expected if u not in locs]
             missing_files = [u for u in locs if not os.path.exists(_url_to_file(u))]
-            sm_ok = len(locs) >= 124 and not missing and not missing_files and len(set(locs)) == len(locs)
-            sm_detail = f"{len(locs)} URL (홈 1 + 가이드 6 + 종목 {len(pages)})" + \
+            sm_ok = len(locs) == len(expected) and not missing and not missing_files and len(set(locs)) == len(locs)
+            sm_detail = f"{len(locs)} URL (홈 1 + 가이드 {len(GUIDE_SLUGS)} + 종목 {len(pages)})" + \
                         (f" · 누락 {len(missing)}" if missing else "") + \
                         (f" · 파일 없음 {missing_files[:3]}" if missing_files else "")
         except Exception as ex:  # noqa
             sm_detail = f"파싱 오류: {ex}"
-    add("sitemap.xml (124+ URL · 파일 존재)", sm_ok, sm_detail)
+    add(f"sitemap.xml ({1 + len(GUIDE_SLUGS) + len(pages)} URL · 파일 존재)", sm_ok, sm_detail)
 
     rb_path = os.path.join(SITE, "robots.txt")
     rb_txt = open(rb_path, encoding="utf-8").read() if os.path.exists(rb_path) else ""
     add("robots.txt · Sitemap 지정", os.path.exists(rb_path) and "Sitemap: https://stocktierglobal.com/sitemap.xml" in rb_txt,
         "User-agent: * · Allow: / · Sitemap 연결" if rb_txt else "없음")
 
-    # 4) 깨진 내부 링크 (종목 117 + 가이드 6 페이지)
+    # 4) 깨진 내부 링크 (전체 종목 + 가이드 6 페이지)
     broken = []
     page_files = [p["path"] for p in pages] + [os.path.join(SITE, s, "index.html") for s in GUIDE_SLUGS]
     checked = 0

@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""스톡티어 글로벌(Stocktier Global) — KR 80 + US 37 데일리 파이프라인.
+"""스톡티어 글로벌(Stocktier Global) — KR 80 + US 181 데일리 파이프라인.
 
 사용법:
     python3 stocktier/run.py --market kr --check     # 한국 80종목 스코어링 + 검증 + 글로벌 빌드
-    python3 stocktier/run.py --market us --check     # 미국 37종목/ETF 스코어링 + 검증 + 글로벌 빌드
+    python3 stocktier/run.py --market us --check     # 미국 181종목/ETF 스코어링 + 검증 + 글로벌 빌드
     python3 stocktier/run.py --market all --check    # 한국 + 미국 전체
 
 산출물:

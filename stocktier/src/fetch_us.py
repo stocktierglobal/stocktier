@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""미국 37종목/ETF + 지수 일괄 수집 (Yahoo Finance chart / quoteSummary).
+"""미국 181종목/ETF + 지수 일괄 수집 (Yahoo Finance chart / quoteSummary).
 
 수집 산출물 (stocktier/data/raw_us/):
   chart/{symbol}.json       Yahoo chart API 원본 응답 (range=1y, interval=1d)

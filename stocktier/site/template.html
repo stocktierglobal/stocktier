@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#090A0D">
 <meta name="st-runtime" content="site">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%23FACC15'/%3E%3Crect x='4' y='13' width='4' height='7' rx='1' fill='%230B0C10'/%3E%3Crect x='10' y='8' width='4' height='12' rx='1' fill='%230B0C10'/%3E%3Crect x='16' y='4' width='4' height='16' rx='1' fill='%230B0C10'/%3E%3C/svg%3E">
-<meta name="description" content="Stocktier Global (stocktierglobal.com) — 한국 80종목 + 미국 37종목/ETF를 정량 지표로 평가한 글로벌 데일리 S·A·B·C 티어보드. 2026-12-24 정규장 종가 기준.">
+<meta name="description" content="Stocktier Global (stocktierglobal.com) — 한국 80종목 + 미국 181종목/ETF를 정량 지표로 평가한 글로벌 데일리 S·A·B·C 티어보드. 2026-12-24 정규장 종가 기준.">
 <title>Stocktier Global — 글로벌 데일리 티어보드</title>
 <style>
   /* OKX-style deep dark — fixed default theme (no light-mode switch, no system tracking) */
@@ -398,6 +398,19 @@
   .cmt-prov.google { background: #ffffff; color: #1f1f1f; border: 1px solid #d7dbe0; }
   .cmt-time { color: var(--faint); font-size: 11px; margin-left: auto; }
   .cmt-body { margin: 5px 0 0; font-size: 14px; line-height: 1.55; color: var(--text); white-space: pre-wrap; }
+  .cmt-edited { color: var(--faint); font-size: 11px; }
+  .cmt-actions { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 6px; margin-top: 7px; }
+  .cmt-btn { min-height: 34px; padding: 0 11px; border-radius: 8px; border: 1px solid var(--line); background: var(--panel); color: var(--quiet); font-size: 12px; font-weight: 700; }
+  .cmt-btn:active { transform: scale(.97); }
+  .cmt-btn.save { color: var(--brand-ink); border-color: transparent; background: linear-gradient(180deg, #FDE047 0%, #FACC15 55%, #F59E0B 100%); font-weight: 900; }
+  .cmt-btn.danger { color: #ffffff; border-color: var(--up); background: var(--up); font-weight: 800; }
+  .cmt-btn.danger-ghost { color: var(--up); }
+  .cmt-confirm-q { margin-right: auto; font-size: 12px; color: var(--text-2); }
+  .cmt.confirming { border-color: color-mix(in srgb, var(--up) 55%, var(--line)); }
+  .cmt-edit-input { width: 100%; min-height: 68px; resize: vertical; margin-top: 6px; padding: 10px 11px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); font-size: 14px; line-height: 1.5; color: var(--text); }
+  .cmt-edit-input:focus { outline: none; border-color: var(--focus); box-shadow: 0 0 0 3px color-mix(in srgb, var(--focus) 20%, transparent); }
+  .cmt-edit-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 6px; }
+  .cmt-edit-row .cmt-actions { margin-top: 0; }
   .cmt-empty { margin: 12px 0 0; padding: 16px; text-align: center; color: var(--quiet); font-size: 13px; border: 1px dashed var(--line-strong); border-radius: 12px; }
 
   /* ---------- Modals ---------- */
@@ -658,6 +671,8 @@
       cmt_title: '댓글', cmt_ph: '이 종목에 대한 의견을 남겨 주세요 (최대 500자)', cmt_submit: '댓글 등록',
       cmt_empty: '아직 댓글이 없습니다. 첫 의견을 남겨 보세요.', cmt_login_btn: '간편로그인하고 참여하기',
       cmt_loading: '불러오는 중…',
+      cmt_edit: '수정', cmt_delete: '삭제', cmt_save: '저장', cmt_cancel: '취소', cmt_confirm: '확인',
+      cmt_delete_q: '이 댓글을 삭제할까요?', cmt_edited: '(수정됨)', cmt_edit_ph: '댓글 수정 (최대 500자)',
       login_title: '간편로그인', login_lead: '카카오 · 네이버 · 구글 중 하나를 선택하고 닉네임으로 간편하게 참여하세요.',
       login_nick: '닉네임', login_nick_ph: '닉네임 (1~20자)',
       prov_kakao: '카카오', prov_naver: '네이버', prov_google: '구글',
@@ -679,6 +694,9 @@
       toast_saved: '스코어카드 이미지를 저장했어요',
       toast_voted: '투표가 반영되었어요',
       toast_commented: '댓글이 등록되었어요',
+      toast_edited: '댓글을 수정했어요', toast_deleted: '댓글을 삭제했어요',
+      err_cmt_forbidden: '본인 댓글만 수정·삭제할 수 있어요.',
+      err_cmt_missing: '댓글을 찾을 수 없어요. 새로고침 후 다시 시도해 주세요.',
       toast_login: '{nick}님, 환영합니다',
       prov_label_kakao: '카카오', prov_label_naver: '네이버', prov_label_google: '구글',
       card_disclaimer: '본 카드는 공개 시세 기반 정량 계산 참고치이며 매매 추천·투자 자문이 아닙니다. 최종 판단과 책임은 투자자 본인에게 있습니다.',
@@ -733,6 +751,8 @@
       cmt_title: 'Comments', cmt_ph: 'Share your view on this stock (max 500 characters)', cmt_submit: 'Post comment',
       cmt_empty: 'No comments yet. Be the first to share.', cmt_login_btn: 'Sign in to join',
       cmt_loading: 'Loading…',
+      cmt_edit: 'Edit', cmt_delete: 'Delete', cmt_save: 'Save', cmt_cancel: 'Cancel', cmt_confirm: 'Confirm',
+      cmt_delete_q: 'Delete this comment?', cmt_edited: '(edited)', cmt_edit_ph: 'Edit comment (max 500 characters)',
       login_title: 'Quick sign-in', login_lead: 'Pick Kakao, Naver or Google and join with a nickname.',
       login_nick: 'Nickname', login_nick_ph: 'Nickname (1–20 chars)',
       prov_kakao: 'Kakao', prov_naver: 'Naver', prov_google: 'Google',
@@ -754,6 +774,9 @@
       toast_saved: 'Scorecard image saved',
       toast_voted: 'Your vote was recorded',
       toast_commented: 'Comment posted',
+      toast_edited: 'Comment updated', toast_deleted: 'Comment deleted',
+      err_cmt_forbidden: 'You can only edit or delete your own comments.',
+      err_cmt_missing: 'Comment not found. Please refresh and try again.',
       toast_login: 'Welcome, {nick}',
       prov_label_kakao: 'Kakao', prov_label_naver: 'Naver', prov_label_google: 'Google',
       card_disclaimer: 'Quantitative reference from public market data, not investment advice or a recommendation. Final decisions rest with the investor.',
@@ -1160,7 +1183,7 @@
       ];
     }
     if (en) return [
-      ['<b>Universe</b> — v6 US 37 names: index/dividend/sector ETFs 8 + leveraged/inverse ETFs 4 + AI/semis/memory/foundry 10 + Big Tech/platform/high-volatility growth 12 + balanced sector leaders 3.'],
+      ['<b>Universe</b> — v6 US 181 names: index/dividend/sector/bond/covered-call ETFs 23 + leveraged/inverse ETFs 6 + AI/semis/memory/foundry/software 41 + Big Tech/platform/high-volatility growth 61 + balanced sector leaders 50.'],
       ['<b>5-axis 100 points (stocks)</b> — Trend 25 + Relative strength vs index 25 + Trading value &amp; fund flow 25 + Momentum 15 + Valuation 10. US investor-level flow is limited, so trading-value surge (15) and 5-day trading-value trend (10) are used instead.'],
       ['<b>ETF 4-axis 100 points</b> — Trend/averages 30 + Relative strength vs underlying index 30 + Trading value &amp; flow 25 + RSI/volatility momentum 15 (ATR ≥6% caps momentum at 8). Company PER/PBR and investor flow are not applied.'],
       ['<b>Leveraged / inverse ETFs</b> — capped at grade B; exit-distance cap (downside exit limited to −8% below the support average); daily-reset volatility-decay warning. Inverse products are measured against the inverted underlying index.'],
@@ -1169,7 +1192,7 @@
       ['<b>Data</b> — Yahoo Finance chart (daily OHLCV) and quoteSummary (PER, PBR, market cap, sector). Sector averages are cap-weighted harmonic means; single-stock sectors fall back to the US universe average.']
     ];
     return [
-      ['<b>유니버스</b> — v6 5장 미국 37종목/ETF: 지수·배당·섹터 ETF 8 + 레버리지·인버스 ETF 4 + AI·반도체·메모리·파운드리 10 + 빅테크·플랫폼·고변동 성장주 12 + 균형형 섹터 주도주 3.'],
+      ['<b>유니버스</b> — v6 5장 미국 181종목/ETF: 지수·배당·섹터·채권·커버드콜 ETF 23 + 레버리지·인버스 ETF 6 + AI·반도체·메모리·파운드리·소프트웨어 41 + 빅테크·플랫폼·고변동 성장주 61 + 균형형 섹터 주도주 50.'],
       ['<b>5대 영역 100점(개별주)</b> — 추세 25 + 지수 대비 상대강도 25 + 거래대금·자금유입 25 + 모멘텀 15 + 가치 10. 미국 주식은 일별 투자자별 수급 데이터가 제한되어 거래대금 급증도(15)+5일 거래대금 추세(10)로 대체.'],
       ['<b>ETF 4축 100점</b> — 추세·이평선 30 + 기초지수 대비 상대강도 30 + 거래대금·자금유입 25 + RSI/변동성 모멘텀 15 (ATR 6% 이상 고변동성은 모멘텀 상한 8). 개별주 PER/PBR·수급 미적용.'],
       ['<b>레버리지·인버스 ETF</b> — 최대 B등급 상한, 하방 이탈 참고선 이탈폭 상한(지지 평균 대비 −8%), 일간 수익률 감쇠 경고 표시. 인버스는 기초지수 역방향 기준.'],
@@ -1245,7 +1268,7 @@
   /* ================= networking / community ================= */
   var backend = null;
   var user = store.getJSON('st_user', null);
-  var comm = { key: null, data: null, pending: null };
+  var comm = { key: null, data: null, pending: null, editing: null, deleting: null };
   var loginState = { provider: null };
 
   function fetchT(url, opts, ms) {
@@ -1271,6 +1294,7 @@
   }
   function loadCommunity(mk, ticker) {
     comm.key = mk + ':' + ticker;
+    comm.editing = null; comm.deleting = null;
     detectBackend().then(function (ok) {
       if (comm.key !== mk + ':' + ticker) return;
       if (ok) {
@@ -1290,6 +1314,19 @@
   function nowStamp() {
     var d = new Date(Date.now() + 9 * 3600 * 1000);
     return d.toISOString().slice(0, 16).replace('T', ' ');
+  }
+  function cmtOwnerKey() { return user ? ((user.provider || '') + ':' + (user.nickname || '')) : ''; }
+  function isMineCmt(c) {
+    if (!user || !c) return false;
+    if (c.mine === true) return true;
+    if (c.mine === false) return false;
+    if (c.owner) return c.owner === cmtOwnerKey();
+    return c.author === user.nickname && c.provider === user.provider;
+  }
+  function findCmt(id) {
+    var cmts = (comm.data && comm.data.comments) || [];
+    for (var i = 0; i < cmts.length; i++) if (String(cmts[i].id) === String(id)) return cmts[i];
+    return null;
   }
   function doVote(vote) {
     var d = state.detail; if (!d) return;
@@ -1326,9 +1363,76 @@
       }).catch(function () { toast(t('err_network')); });
     } else {
       var arr = store.getJSON('st_cmt_' + d.mk + '_' + d.ticker, []) || [];
-      arr.unshift({ id: Date.now(), author: user.nickname, provider: user.provider, body: body, created_at: nowStamp() });
+      arr.unshift({ id: Date.now(), author: user.nickname, provider: user.provider, body: body, created_at: nowStamp(), owner: cmtOwnerKey() });
       store.setJSON('st_cmt_' + d.mk + '_' + d.ticker, arr);
       comm.data = localCommunity(d.mk, d.ticker); comm.clearInput = true; renderCommunity(); toast(t('toast_commented'));
+    }
+  }
+  function startEditCmt(id) {
+    var c = findCmt(id); if (!c || !isMineCmt(c)) { toast(t('err_cmt_forbidden')); return; }
+    comm.deleting = null;
+    comm.editing = { id: c.id, text: c.body || '' };
+    renderCommunity();
+  }
+  function startDeleteCmt(id) {
+    var c = findCmt(id); if (!c || !isMineCmt(c)) { toast(t('err_cmt_forbidden')); return; }
+    comm.editing = null;
+    comm.deleting = c.id;
+    renderCommunity();
+  }
+  function cancelCmtAction() { comm.editing = null; comm.deleting = null; renderCommunity(); }
+  function doEditComment(id) {
+    var d = state.detail; if (!d) return;
+    var ed = comm.editing; if (!ed || String(ed.id) !== String(id)) return;
+    var body = (ed.text || '').trim();
+    if (!body) { toast(t('err_empty_comment')); return; }
+    if (body.length > 500) { toast(t('err_long_comment')); return; }
+    if (backend) {
+      postJSON('api/comment/edit', { market: d.mk.toLowerCase(), ticker: d.ticker, id: id, body: body }).then(function (x) {
+        if (x.status === 401) { user = null; store.setJSON('st_user', null); openLogin(); return; }
+        if (x.body && x.body.ok && x.body.community) { comm.data = x.body.community; comm.editing = null; renderCommunity(); toast(t('toast_edited')); return; }
+        if (x.body && x.body.error === 'too_long') { toast(t('err_long_comment')); return; }
+        if (x.status === 403) { toast(t('err_cmt_forbidden')); return; }
+        if (x.status === 404) { toast(t('err_cmt_missing')); comm.editing = null; loadCommunity(d.mk, d.ticker); return; }
+        toast(t('err_network'));
+      }).catch(function () { toast(t('err_network')); });
+    } else {
+      var arr = store.getJSON('st_cmt_' + d.mk + '_' + d.ticker, []) || [];
+      var found = false;
+      for (var i = 0; i < arr.length; i++) {
+        if (String(arr[i].id) === String(id)) {
+          if (!isMineCmt(arr[i])) { toast(t('err_cmt_forbidden')); return; }
+          arr[i].body = body; arr[i].edited = true; arr[i].edited_at = nowStamp(); found = true; break;
+        }
+      }
+      if (!found) { toast(t('err_cmt_missing')); comm.editing = null; renderCommunity(); return; }
+      store.setJSON('st_cmt_' + d.mk + '_' + d.ticker, arr);
+      comm.data = localCommunity(d.mk, d.ticker); comm.editing = null; renderCommunity(); toast(t('toast_edited'));
+    }
+  }
+  function doDeleteComment(id) {
+    var d = state.detail; if (!d) return;
+    if (backend) {
+      postJSON('api/comment/delete', { market: d.mk.toLowerCase(), ticker: d.ticker, id: id }).then(function (x) {
+        if (x.status === 401) { user = null; store.setJSON('st_user', null); openLogin(); return; }
+        if (x.body && x.body.ok && x.body.community) { comm.data = x.body.community; comm.deleting = null; renderCommunity(); toast(t('toast_deleted')); return; }
+        if (x.status === 403) { toast(t('err_cmt_forbidden')); return; }
+        if (x.status === 404) { toast(t('err_cmt_missing')); comm.deleting = null; loadCommunity(d.mk, d.ticker); return; }
+        toast(t('err_network'));
+      }).catch(function () { toast(t('err_network')); });
+    } else {
+      var arr = store.getJSON('st_cmt_' + d.mk + '_' + d.ticker, []) || [];
+      var next = [];
+      for (var i = 0; i < arr.length; i++) {
+        if (String(arr[i].id) === String(id)) {
+          if (!isMineCmt(arr[i])) { toast(t('err_cmt_forbidden')); return; }
+          continue;
+        }
+        next.push(arr[i]);
+      }
+      if (next.length === arr.length) { toast(t('err_cmt_missing')); comm.deleting = null; renderCommunity(); return; }
+      store.setJSON('st_cmt_' + d.mk + '_' + d.ticker, next);
+      comm.data = localCommunity(d.mk, d.ticker); comm.deleting = null; renderCommunity(); toast(t('toast_deleted'));
     }
   }
   function submitAuth(provider, nickname) {
@@ -1380,7 +1484,30 @@
     var cmts = d.comments || [];
     var listHTML = cmts.length ? '<ul class="cmt-list">' + cmts.map(function (c) {
       var pv = { kakao: t('prov_label_kakao'), naver: t('prov_label_naver'), google: t('prov_label_google') }[c.provider] || c.provider;
-      return '<li class="cmt"><div class="cmt-head"><span class="cmt-author">' + esc(c.author) + '</span><span class="cmt-prov ' + esc(c.provider) + '">' + esc(pv) + '</span><span class="cmt-time">' + esc(String(c.created_at || '').replace('T', ' ').slice(0, 16)) + '</span></div><p class="cmt-body">' + esc(c.body) + '</p></li>';
+      var mine = isMineCmt(c);
+      var editing = comm.editing && String(comm.editing.id) === String(c.id);
+      var deleting = comm.deleting != null && String(comm.deleting) === String(c.id);
+      var head = '<div class="cmt-head"><span class="cmt-author">' + esc(c.author) + '</span><span class="cmt-prov ' + esc(c.provider) + '">' + esc(pv) + '</span>' +
+        (c.edited ? '<span class="cmt-edited">' + esc(t('cmt_edited')) + '</span>' : '') +
+        '<span class="cmt-time">' + esc(String(c.created_at || '').replace('T', ' ').slice(0, 16)) + '</span></div>';
+      if (editing) {
+        var etxt = comm.editing.text != null ? comm.editing.text : (c.body || '');
+        return '<li class="cmt editing" data-cid="' + esc(c.id) + '">' + head +
+          '<textarea class="cmt-edit-input" id="cmtEdit_' + esc(c.id) + '" maxlength="500" aria-label="' + esc(t('cmt_edit_ph')) + '">' + esc(etxt) + '</textarea>' +
+          '<div class="cmt-edit-row"><span class="cmt-count" id="cmtEditCount">' + etxt.length + ' / 500</span>' +
+          '<div class="cmt-actions"><button type="button" class="cmt-btn save" data-cmt-save="' + esc(c.id) + '">' + esc(t('cmt_save')) + '</button>' +
+          '<button type="button" class="cmt-btn" data-cmt-cancel="1">' + esc(t('cmt_cancel')) + '</button></div></div></li>';
+      }
+      var act = '';
+      if (mine) {
+        act = deleting
+          ? '<div class="cmt-actions"><span class="cmt-confirm-q">' + esc(t('cmt_delete_q')) + '</span>' +
+            '<button type="button" class="cmt-btn danger" data-cmt-del-ok="' + esc(c.id) + '">' + esc(t('cmt_confirm')) + '</button>' +
+            '<button type="button" class="cmt-btn" data-cmt-cancel="1">' + esc(t('cmt_cancel')) + '</button></div>'
+          : '<div class="cmt-actions"><button type="button" class="cmt-btn" data-cmt-edit="' + esc(c.id) + '">' + esc(t('cmt_edit')) + '</button>' +
+            '<button type="button" class="cmt-btn danger-ghost" data-cmt-del="' + esc(c.id) + '">' + esc(t('cmt_delete')) + '</button></div>';
+      }
+      return '<li class="cmt' + (deleting ? ' confirming' : '') + '" data-cid="' + esc(c.id) + '">' + head + '<p class="cmt-body">' + esc(c.body) + '</p>' + act + '</li>';
     }).join('') + '</ul>' : '<p class="cmt-empty">' + esc(t('cmt_empty')) + '</p>';
 
     var formHTML = '<div class="cmt-form">' +
@@ -1402,6 +1529,10 @@
       var cc = $('cmtCount'); if (cc) cc.textContent = (ta.value || '').length + ' / 500';
       ta.addEventListener('input', function () { var c2 = $('cmtCount'); if (c2) c2.textContent = (ta.value || '').length + ' / 500'; });
     }
+    if (comm.editing) {
+      var et = $('cmtEdit_' + comm.editing.id);
+      if (et) { try { et.focus(); et.setSelectionRange(et.value.length, et.value.length); } catch (e2) {} }
+    }
   }
   function bindCommunityEvents() {
     $('community').addEventListener('click', function (e) {
@@ -1410,8 +1541,24 @@
       var sb = e.target.closest ? e.target.closest('#cmtSubmit') : null;
       if (sb) {
         if (!user) { var d = state.detail; var ta = $('cmtInput'); var body = ta ? (ta.value || '').trim() : ''; if (d && body) { comm.pending = { type: 'comment', body: body }; } openLogin(); return; }
-        doComment();
+        doComment(); return;
       }
+      var eb = e.target.closest ? e.target.closest('[data-cmt-edit]') : null;
+      if (eb) { startEditCmt(eb.getAttribute('data-cmt-edit')); return; }
+      var db = e.target.closest ? e.target.closest('[data-cmt-del]') : null;
+      if (db) { startDeleteCmt(db.getAttribute('data-cmt-del')); return; }
+      var dk = e.target.closest ? e.target.closest('[data-cmt-del-ok]') : null;
+      if (dk) { doDeleteComment(dk.getAttribute('data-cmt-del-ok')); return; }
+      var sv = e.target.closest ? e.target.closest('[data-cmt-save]') : null;
+      if (sv) { doEditComment(sv.getAttribute('data-cmt-save')); return; }
+      var cn = e.target.closest ? e.target.closest('[data-cmt-cancel]') : null;
+      if (cn) { cancelCmtAction(); return; }
+    });
+    $('community').addEventListener('input', function (e) {
+      var tgt = e.target;
+      if (!tgt || !tgt.id || String(tgt.id).indexOf('cmtEdit_') !== 0) return;
+      if (comm.editing) comm.editing.text = tgt.value;
+      var cc2 = $('cmtEditCount'); if (cc2) cc2.textContent = (tgt.value || '').length + ' / 500';
     });
   }
 

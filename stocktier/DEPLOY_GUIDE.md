@@ -64,7 +64,7 @@ stocktier/ (GitHub: stocktierglobal/stocktier)     ← GitHub 리포지토리 �
         ├── _src/ (head.html, script.js)           ← 원본(수정 후 run.py 로 재빌드)
         ├── methodology/ glossary/ about/ privacy/ terms/ disclaimer/
         ├── kr/{ticker}/index.html                 ← 80개
-        ├── us/{ticker}/index.html                 ← 37개
+        ├── us/{ticker}/index.html                 ← 181개
         └── data/ (global_latest.json 등)
 ```
 
@@ -120,7 +120,7 @@ git push -u origin main
    - `https://stocktierglobal.com/glossary/` — 용어사전
    - `https://stocktierglobal.com/about/`, `/privacy/`, `/terms/`, `/disclaimer/`
    - `https://stocktierglobal.com/kr/005930/` 같은 종목 페이지 → **CTA 버튼을 누르면 티어보드에서 해당 종목 카드가 바로 열림** (`/?market=kr&stock=005930` → 앱이 `market`·`stock` 쿼리를 읽음)
-   - `https://stocktierglobal.com/sitemap.xml` (124 URL), `https://stocktierglobal.com/robots.txt`
+   - `https://stocktierglobal.com/sitemap.xml` (268 URL), `https://stocktierglobal.com/robots.txt`
 
 > 자동 배포: `main` 브랜치에 push가 생길 때마다 Cloudflare Pages가 `stocktier/site`를 자동 재배포합니다. 매일 자동 갱신 워크플로우의 커밋·푸시도 그대로 배포로 이어집니다.
 
@@ -144,7 +144,7 @@ git push -u origin main
 
 1. **KR 실행**: `python3 src/fetch_data.py --force` → `python3 run.py --market kr --check`
 2. **US 실행**: `python3 src/fetch_us.py --refresh` → `python3 run.py --market us --check`
-3. `run.py --check`가 **ALL PASS**일 때만 `build_seo.py`가 실행되어 117개 종목 페이지·`sitemap.xml`·`robots.txt`까지 다시 생성하고, SEO 검증까지 통과해야 커밋 단계로 넘어갑니다.
+3. `run.py --check`가 **ALL PASS**일 때만 `build_seo.py`가 실행되어 전체 종목 페이지·`sitemap.xml`·`robots.txt`까지 다시 생성하고, SEO 검증까지 통과해야 커밋 단계로 넘어갑니다.
 4. **휴장일 처리**: 생성된 기준일(`base_date`)이 커밋된 기준일과 같으면 “새 거래일 없음”으로 판단해 작업 트리를 되돌리고 **커밋·푸시를 하지 않습니다**. 기존 최신 종가일과 데이터가 그대로 유지됩니다.
 5. 새 거래일이 있으면 `stocktier/site`, `stocktier/data/processed`, `stocktier/data/raw`, `stocktier/data/raw_us`, `stocktier/config/universe/us_overrides.csv`(있으면 `mini-apps/stocktier`도)를 커밋·푸시 → Cloudflare Pages 자동 배포.
 6. 언제든 수동 실행: **Actions → Update Stocktier Global (data + SEO) → Run workflow** → `all` / `kr` / `us` 선택.
@@ -163,7 +163,7 @@ git push -u origin main
 1. [search.google.com/search-console](https://search.google.com/search-console) → **속성 추가**.
 2. **도메인** 속성 선택 → `stocktierglobal.com` 입력 → 표시되는 **TXT 레코드**를 Cloudflare DNS(DNS → Records → Add record → TXT, Name `@`)에 추가 → **확인**.
    - DNS 접근이 어렵다면 **URL 접두어** 속성으로 `https://stocktierglobal.com/` 을 추가하고 HTML 태그/파일 확인 방법을 써도 됩니다.
-3. 속성 확인 후 왼쪽 **Sitemaps** → `sitemap.xml` 입력 → **제출** → 상태 “성공” 확인(URL 124개: 홈 1 + 가이드·정책 6 + 종목 117).
+3. 속성 확인 후 왼쪽 **Sitemaps** → `sitemap.xml` 입력 → **제출** → 상태 “성공” 확인(URL 268개: 홈 1 + 가이드·정책 6 + 종목 261).
 4. **URL 검사**로 대표 URL 4~5개를 색인 요청: `/`, `/methodology/`, `/glossary/`, `/kr/005930/`, `/us/AMZN/`.
 5. **robots.txt** 확인: 도구에서 `robots.txt` 검사 → `Sitemap: https://stocktierglobal.com/sitemap.xml` 인식 확인.
 6. 첫 색인까지 보통 며칠~2주. 워크플로우가 매일 `lastmod`를 갱신하므로 새 거래일마다 재크롤링됩니다.
@@ -176,8 +176,8 @@ git push -u origin main
 ### 6.1 신청 전 — 승인에 필요한 기반 (모두 완료된 상태)
 
 - [x] **고유 콘텐츠 페이지 6종** (한/영 전환): 산출 방법론 `/methodology/`, 지표 용어사전 `/glossary/`, 소개 `/about/`, 개인정보처리방침 `/privacy/`, 이용약관 `/terms/`, 투자 유의·면책 `/disclaimer/`
-- [x] **117개 종목 랜딩 페이지**: 고유 `<title>`·`meta description`·Open Graph·canonical, JS 없이 읽히는 점수·등급·지지/저항/이탈 참고선·4대 핵심 포인트
-- [x] **`sitemap.xml`(124 URL) + `robots.txt`** — Search Console 제출 및 색인 진행
+- [x] **261개 종목 랜딩 페이지**: 고유 `<title>`·`meta description`·Open Graph·canonical, JS 없이 읽히는 점수·등급·지지/저항/이탈 참고선·4대 핵심 포인트
+- [x] **`sitemap.xml`(268 URL) + `robots.txt`** — Search Console 제출 및 색인 진행
 - [x] **모든 페이지 푸터/상단 내비게이션**으로 정책·가이드 페이지 접근 가능
 - [x] **개인정보처리방침에 쿠키·방문 통계·Google AdSense 제3자 광고 고지** 및 맞춤형 광고 거부 방법 안내
 - [x] **모바일 대응·다크 테마 통일·HTTPS** (Cloudflare 자동)
@@ -200,7 +200,7 @@ git push -u origin main
 
 | 사유 | 대응 |
 |---|---|
-| 콘텐츠 부족 / 가치 낮음 | 가이드 페이지 분량·고유성 유지, 종목 페이지 텍스트가 자동 생성 요약 이상으로 충실한지 확인(이미 117개 랜딩에 요약·참고선·축 점수 포함) |
+| 콘텐츠 부족 / 가치 낮음 | 가이드 페이지 분량·고유성 유지, 종목 페이지 텍스트가 자동 생성 요약 이상으로 충실한지 확인(이미 261개 랜딩에 요약·참고선·축 점수 포함) |
 | 정책 위반(불법·도박·성인·허위) | 커뮤니티 댓글 모니터링, 금지 행위 규정(`/terms/`) 준수 |
 | 소유권 미확인 | AdSense 사이트 코드가 **모든 페이지**에 있는지, `ads.txt`가 루트에서 200으로 열리는지 확인 |
 | 사이트 접속 불가/크롤링 차단 | Cloudflare Pages 상태·SSL·`robots.txt` 확인, Search Console 색인 오류 해결 |
@@ -221,7 +221,7 @@ git push -u origin main
 - [ ] 푸터의 6개 안내 링크(산출 방법론·지표 용어사전·소개·개인정보처리방침·이용약관·투자 유의·면책) 모두 열림
 - [ ] 정적 페이지 KO/EN 전환, 모바일 표 레이아웃 정상
 - [ ] 종목 페이지 예: `/kr/018260/`, `/us/AMZN/` → CTA 클릭 시 티어보드 해당 종목 상세가 바로 열림
-- [ ] `sitemap.xml` 124 URL, `robots.txt` Sitemap 지정, Search Console 제출 완료
+- [ ] `sitemap.xml` 268 URL, `robots.txt` Sitemap 지정, Search Console 제출 완료
 - [ ] Actions 수동 실행(workflow_dispatch) 1회 성공 → 휴장일에는 커밋이 생기지 않음
 - [ ] Cloudflare Pages 최신 배포가 `main` 최신 커밋과 일치
 
