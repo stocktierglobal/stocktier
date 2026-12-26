@@ -57,6 +57,32 @@ def short_price_zh(v, currency="KRW"):
     return short_price(v, currency)
 
 
+def short_price_en(v, currency="KRW"):
+    """영문 문구용 축약 가격 — '만'·'万' 같은 한자·한국어 단위 없이 통화 기호와 K/M/B로 표기."""
+    if v is None:
+        return "-"
+    v = float(v)
+    if currency == "KRW":
+        if v >= 1e12:
+            return f"₩{v / 1e12:.1f}T".replace(".0T", "T")
+        if v >= 1e9:
+            return f"₩{v / 1e9:.1f}B".replace(".0B", "B")
+        if v >= 1e6:
+            return f"₩{v / 1e6:.1f}M".replace(".0M", "M")
+        if v >= 1e3:
+            return f"₩{v / 1e3:.1f}K".replace(".0K", "K")
+        return f"₩{v:,.0f}"
+    if currency == "JPY":
+        if v >= 1e6:
+            return f"¥{v / 1e6:.1f}M".replace(".0M", "M")
+        if v >= 1e3:
+            return f"¥{v / 1e3:.1f}K".replace(".0K", "K")
+        return f"¥{v:,.0f}"
+    if currency == "HKD":
+        return f"HK${v:,.0f}" if v >= 1000 else f"HK${v:,.2f}"
+    return f"${v:,.0f}" if v >= 1000 else f"${v:,.2f}"
+
+
 def _b(ko, en, ja=None, zh=None):
     return {"ko": ko, "en": en, "ja": ja if ja is not None else en, "zh": zh if zh is not None else en}
 
@@ -124,7 +150,7 @@ def trend_phrase(ind, scored, model="five", kind="stock", currency="KRW"):
                   f"当日 {chg:+.1f}% {kind_zh}，需确认能否延续两个交易日")
     if ind["high20"] and close and (ind["high20"] - ind["low20"]) / close <= 0.10:
         return _b(f"최근 20일 {short_price(ind['low20'])}~{short_price(ind['high20'])} 박스권 내 등락",
-                  f"Range-bound between {short_price(ind['low20'])} and {short_price(ind['high20'])} over 20 days",
+                  f"Range-bound between {short_price_en(ind['low20'], currency)} and {short_price_en(ind['high20'], currency)} over 20 days",
                   f"直近20日は {short_price_ja(ind['low20'], currency)}〜{short_price_ja(ind['high20'], currency)} のボックス圏内で推移",
                   f"近20日于 {short_price_zh(ind['low20'], currency)}~{short_price_zh(ind['high20'], currency)} 箱体内波动")
     if dd is not None and dd <= -10:
@@ -135,7 +161,7 @@ def trend_phrase(ind, scored, model="five", kind="stock", currency="KRW"):
         return _b(f"고점 대비 {dd:.1f}% 조정, {line} 안착 여부 확인 중",
                   f"Down {abs(dd):.1f}% from high — watching for a hold of the {line_en} MA",
                   f"高値比 {dd:.1f}% 調整、{line_ja}への定着を確認中",
-                  f"较高点回调 {dd:.1f}%，关注能否在{line_zh}企稳")
+                  f"较高点回落 {abs(dd):.1f}%，关注能否在{line_zh}企稳")
     if close > ma20:
         return _b("20일선 위에서 지지 확인 중", "Holding above the 20-day MA",
                   "20日線の上でサポートを確認中", "在20日均线上方确认支撑")
@@ -237,9 +263,9 @@ def value_phrase(ind, scored, model="five", region="KR"):
             return f"{label} {val:.2f}倍"
         gap = (1 - rel) * 100.0
         if rel <= 0.95:
-            return f"{label} {val:.2f}倍、平均比 {gap:.0f}%低い"
+            return f"{label} {val:.2f}倍、平均より {gap:.0f}%低い"
         if rel >= 1.05:
-            return f"{label} {val:.2f}倍、平均比 {-gap:.0f}%高い"
+            return f"{label} {val:.2f}倍、平均より {-gap:.0f}%高い"
         return f"{label} {val:.2f}倍、平均並み"
 
     def seg_zh(label, val, ind_val, rel):
@@ -296,34 +322,51 @@ def indicators_phrase(ind, scored, currency="KRW", model="five", bench=None):
     d_rs = scored["details"]["rs"]
     d_mom = scored["details"]["momentum"]
     sp = lambda x: short_price(x, currency)  # noqa: E731
+    sp_en = lambda x: short_price_en(x, currency)  # noqa: E731
     sp_ja = lambda x: short_price_ja(x, currency)  # noqa: E731
     sp_zh = lambda x: short_price_zh(x, currency)  # noqa: E731
     rb_ja, rb_zh = _tr(lv["resistance_basis_en"])
     rb_ko = lv["resistance_basis"].replace(" 기준", "")
     rb_en = lv["resistance_basis_en"]
+    # 지지 하단 == 지지 상단(단일가)이면 범위 'A~A' 대신 단일 가격만 표기
+    single = round(float(lv["support_min"])) == round(float(lv["support_max"]))
+    res_c = lv.get("pct_to_resistance_from_close")
+    exit_c = lv.get("pct_to_exit_from_close")
+    def _pc(v):
+        return f"{v:+.2f}%" if abs(v) < 0.1 else f"{v:+.1f}%"
+    res_c_t = _pc(res_c) if res_c is not None else ""
+    exit_c_t = _pc(exit_c) if exit_c is not None else ""
     ko = [
-        f"지지 {sp(lv['support_min'])}~{sp(lv['support_max'])}",
+        (f"지지 {sp(lv['support_min'])}" if single else f"지지 {sp(lv['support_min'])}~{sp(lv['support_max'])}"),
         f"저항 {sp(lv['resistance'])}({rb_ko})",
         f"이탈 {sp(lv['exit'])}" + cap_note,
-        f"지지평균 대비 저항 {lv['pct_to_resistance_from_support']:+.1f}%·이탈 {lv['pct_to_exit_from_support']:+.1f}%(손익비 {lv['risk_reward']:.2f})",
+        f"지지평균 대비 저항 {lv['pct_to_resistance_from_support']:+.1f}%·이탈 {lv['pct_to_exit_from_support']:+.1f}%"
+        + (f", 현재가 대비 저항 {res_c_t}·이탈 {exit_c_t}" if res_c is not None and exit_c is not None else "")
+        + f"(손익비 {lv['risk_reward']:.2f})",
     ]
     en = [
-        f"Support {sp(lv['support_min'])}–{sp(lv['support_max'])}",
-        f"Resistance {sp(lv['resistance'])} ({rb_en})",
-        f"Exit {sp(lv['exit'])}" + cap_note_en,
-        f"vs support avg: resistance {lv['pct_to_resistance_from_support']:+.1f}%, exit {lv['pct_to_exit_from_support']:+.1f}% (R/R {lv['risk_reward']:.2f})",
+        (f"Support {sp_en(lv['support_min'])}" if single else f"Support {sp_en(lv['support_min'])}–{sp_en(lv['support_max'])}"),
+        f"Resistance {sp_en(lv['resistance'])} ({rb_en})",
+        f"Exit {sp_en(lv['exit'])}" + cap_note_en,
+        f"vs support avg: resistance {lv['pct_to_resistance_from_support']:+.1f}%, exit {lv['pct_to_exit_from_support']:+.1f}%"
+        + (f"; vs current price: resistance {res_c_t}, exit {exit_c_t}" if res_c is not None and exit_c is not None else "")
+        + f" (R/R {lv['risk_reward']:.2f})",
     ]
     ja = [
-        f"サポート {sp_ja(lv['support_min'])}〜{sp_ja(lv['support_max'])}",
+        (f"サポート {sp_ja(lv['support_min'])}" if single else f"サポート {sp_ja(lv['support_min'])}〜{sp_ja(lv['support_max'])}"),
         f"レジスタンス {sp_ja(lv['resistance'])}（{rb_ja}）",
         f"離脱 {sp_ja(lv['exit'])}" + cap_note_ja,
-        f"サポート平均比：レジスタンス {lv['pct_to_resistance_from_support']:+.1f}%・離脱 {lv['pct_to_exit_from_support']:+.1f}%（リスクリワード {lv['risk_reward']:.2f}）",
+        f"サポート平均比：レジスタンス {lv['pct_to_resistance_from_support']:+.1f}%・離脱 {lv['pct_to_exit_from_support']:+.1f}%"
+        + (f"、現在値比：レジスタンス {res_c_t}・離脱 {exit_c_t}" if res_c is not None and exit_c is not None else "")
+        + f"（リスクリワード {lv['risk_reward']:.2f}）",
     ]
     zh = [
-        f"支撑 {sp_zh(lv['support_min'])}~{sp_zh(lv['support_max'])}",
+        (f"支撑 {sp_zh(lv['support_min'])}" if single else f"支撑 {sp_zh(lv['support_min'])}~{sp_zh(lv['support_max'])}"),
         f"阻力 {sp_zh(lv['resistance'])}（{rb_zh}）",
         f"离场 {sp_zh(lv['exit'])}" + cap_note_zh,
-        f"较支撑均值：阻力 {lv['pct_to_resistance_from_support']:+.1f}%·离场 {lv['pct_to_exit_from_support']:+.1f}%（盈亏比 {lv['risk_reward']:.2f}）",
+        f"较支撑均值：阻力 {lv['pct_to_resistance_from_support']:+.1f}%·离场 {lv['pct_to_exit_from_support']:+.1f}%"
+        + (f"；较现价：阻力 {res_c_t}·离场 {exit_c_t}" if res_c is not None and exit_c is not None else "")
+        + f"（盈亏比 {lv['risk_reward']:.2f}）",
     ]
     if ind["atr_pct"] is not None and ind["atr_pct"] >= 3.0:
         ko.append(f"ATR(14) {ind['atr_pct']:.1f}%로 변동성 큼")

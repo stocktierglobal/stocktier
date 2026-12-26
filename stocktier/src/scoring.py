@@ -489,6 +489,53 @@ def score_value(per, pbr, eps, divy, cns_per, ind_per, ind_pbr, cfg, peer_label,
     return score, detail
 
 
+# KR 업종명(네이버 증권 KSIC 명칭) → 영문 업종명 (영문 문구·정적 페이지의 한국어 업종명 누수 방지)
+KR_INDUSTRY_EN = {
+    "제약": "Pharmaceuticals",
+    "생명과학도구및서비스": "Life Sciences Tools & Services",
+    "화장품": "Cosmetics",
+    "IT서비스": "IT Services",
+    "식품": "Food Products",
+    "자동차부품": "Auto Parts",
+    "화학": "Chemicals",
+    "자동차": "Automobiles",
+    "복합기업": "Industrials Conglomerates",
+    "창업투자": "Venture Capital",
+    "반도체와반도체장비": "Semiconductors & Semiconductor Equipment",
+    "건설": "Construction & Engineering",
+    "전자장비와기기": "Electronic Equipment & Instruments",
+    "전기제품": "Electrical Products",
+    "우주항공과국방": "Aerospace & Defense",
+    "생물공학": "Biotechnology",
+    "소프트웨어": "Software",
+    "건강관리기술": "Health Care Technology",
+    "건축자재": "Building Materials",
+    "통신장비": "Communications Equipment",
+    "기계": "Machinery",
+    "양방향미디어와서비스": "Interactive Media & Services",
+    "은행": "Banks",
+    "철강": "Steel",
+    "항공사": "Airlines",
+    "전기장비": "Electrical Equipment",
+    "전자제품": "Consumer Electronics",
+    "석유와가스": "Oil, Gas & Consumable Fuels",
+    "손해보험": "Property & Casualty Insurance",
+    "증권": "Capital Markets",
+    "비철금속": "Nonferrous Metals",
+    "상업서비스와공급품": "Commercial Services & Supplies",
+    "항공화물운송과물류": "Air Freight & Logistics",
+    "생명보험": "Life Insurance",
+    "무선통신서비스": "Wireless Telecommunication Services",
+}
+
+
+def kr_industry_en(name):
+    """KR 업종 한글 명칭 → 영문 명칭(사전에 없으면 원문 유지)."""
+    if not name:
+        return ""
+    return KR_INDUSTRY_EN.get(name, name)
+
+
 def score_value_kr(integration, industry, cfg):
     ti = {x["code"]: x["value"] for x in integration.get("totalInfos", [])}
     per = parse_num(ti.get("per"))
@@ -498,8 +545,10 @@ def score_value_kr(integration, industry, cfg):
     cns_per = parse_num(ti.get("cnsPer"))
     ind_per = (industry or {}).get("per_avg")
     ind_pbr = (industry or {}).get("pbr_avg")
-    label = ((industry or {}).get("name") or "업종") + " 업종 평균(시총 상위 15종목)"
-    return score_value(per, pbr, eps, divy, cns_per, ind_per, ind_pbr, cfg, label, label, "kr_industry")
+    ind_name = (industry or {}).get("name") or "업종"
+    label = ind_name + " 업종 평균(시총 상위 15종목)"
+    label_en = (kr_industry_en((industry or {}).get("name")) or "Industry") + " industry average (top 15 by market cap)"
+    return score_value(per, pbr, eps, divy, cns_per, ind_per, ind_pbr, cfg, label, label_en, "kr_industry")
 
 
 def score_value_us(fund, peers, sector_en, cfg, region=("미국", "US")):
@@ -596,7 +645,9 @@ def compute_levels(ind, grade, cfg, surge=False, leveraged=False):
     pct_to_res = (resistance / sup_avg - 1.0) * 100.0
     pct_to_exit = (exit_price / sup_avg - 1.0) * 100.0
     rr = (resistance - sup_avg) / (sup_avg - exit_price) if sup_avg > exit_price else -1.0
-    rr_from_close = (resistance - close) / (close - exit_price) if close > exit_price else -1.0
+    # 화면에 표시되는 반올림 가격 기준(현재가 대비 거리·현재가 기준 손익비) — 표시 가격과 %가 서로 맞도록
+    res_out, exit_out = round(resistance), round(exit_price)
+    rr_from_close = (res_out - close) / (close - exit_out) if close > exit_out else -1.0
     return {
         "support_min": round(sup_min), "support_max": round(sup_max), "support_avg": round(sup_avg),
         "support_basis": support_basis, "support_basis_en": support_basis_en,
@@ -605,8 +656,8 @@ def compute_levels(ind, grade, cfg, surge=False, leveraged=False):
         "exit_cap_pct": round(clamp_min * 100, 1),
         "pct_to_resistance_from_support": round(pct_to_res, 1),
         "pct_to_exit_from_support": round(pct_to_exit, 1),
-        "pct_to_resistance_from_close": round((resistance / close - 1) * 100, 1),
-        "pct_to_exit_from_close": round((exit_price / close - 1) * 100, 1),
+        "pct_to_resistance_from_close": round((res_out / close - 1) * 100, 2),
+        "pct_to_exit_from_close": round((exit_out / close - 1) * 100, 2),
         "risk_reward": round(rr, 2), "risk_reward_from_close": round(rr_from_close, 2),
         "R": round(R, 1),
     }

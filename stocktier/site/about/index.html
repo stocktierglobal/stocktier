@@ -58,12 +58,14 @@
   <div class="page-hero">
     <span class="eyebrow">About</span>
     <h1>Stocktier Global 소개</h1>
-    <p class="lead"><b>stocktierglobal.com</b>은 한국과 미국의 대표 주식·ETF를 매일 같은 정량 규칙으로 평가해 <b>S · A · B · C</b> 티어와 근거 지표로 정리하는 무료 데일리 티어보드입니다. 감이나 소문이 아니라, 공개된 가격·거래량·밸류에이션 데이터를 누구나 같은 기준으로 볼 수 있게 만드는 것이 목표입니다.</p>
+    <p class="lead"><b>stocktierglobal.com</b>은 미국·한국·일본·홍콩/중국 4개 시장의 대표 주식·ETF를 매일 같은 정량 규칙으로 평가해 <b>S · A · B · C</b> 티어와 근거 지표로 정리하는 무료 데일리 티어보드입니다. 감이나 소문이 아니라, 공개된 가격·거래량·밸류에이션 데이터를 누구나 같은 기준으로 볼 수 있게 만드는 것이 목표입니다.</p>
   </div>
 
   <div class="grid g3" style="margin-top:18px">
     <div class="tile"><div class="t-k">KR</div><div class="t-v">80</div><div class="t-s">KOSPI 50 + KOSDAQ 30</div></div>
     <div class="tile"><div class="t-k">US</div><div class="t-v">181</div><div class="t-s">주식 152 + ETF 29</div></div>
+    <div class="tile"><div class="t-k">JP</div><div class="t-v">51</div><div class="t-s">도쿄 대형주</div></div>
+    <div class="tile"><div class="t-k">HK</div><div class="t-v">50</div><div class="t-s">홍콩/중국 대형주</div></div>
     <div class="tile"><div class="t-k">Coverage</div><div class="t-v">362</div><div class="t-s">US 181 · KR 80 · JP 51 · HK 50</div></div>
   </div>
 
@@ -72,7 +74,7 @@
     <li><b>글로벌 데일리 티어보드</b> — 362개 종목(미국 181 · 한국 80 · 일본 51 · 홍콩/중국 50)을 100점 기준으로 평가한 S·A·B·C 티어와 하루 사이 등급이 바뀐 “등급 변동(Tier Movers)”.</li>
     <li><b>5대 축 스코어카드</b> — 추세·위치, 지수 대비 상대강도, 수급·거래대금, 모멘텀, 가치의 영역별 점수와 판정 문구. ETF는 4축 모델.</li>
     <li><b>지지·저항·이탈 참고선</b> — 이동평균·볼린저밴드·ATR로 계산한 가격 참고 구간과 손익비.</li>
-    <li><b>스코어카드 이미지 저장</b> — 카드를 1080×1440 PNG로 저장해 기록·공유할 수 있습니다.</li>
+    <li><b>스코어카드 이미지 저장</b> — 카드를 1080×1350 PNG로 저장해 기록·공유할 수 있습니다.</li>
     <li><b>커뮤니티 의견</b> — 종목별 티어 판정에 대한 동의·비동의 투표와 댓글. 투표·댓글은 개인의 의견이며 투자 권유가 아닙니다.</li>
   </ul>
 
@@ -105,19 +107,19 @@
   <h2>데이터 출처와 갱신</h2>
   <div class="table-wrap">
     <table>
-      <thead><tr><th>항목</th><th>한국 (KR)</th><th>미국 (US)</th></tr></thead>
+      <thead><tr><th>항목</th><th>한국 (KR)</th><th>미국 (US)</th><th>일본 (JP)</th><th>홍콩/중국 (HK)</th></tr></thead>
       <tbody>
-        <tr><td>일봉 시세(OHLCV)</td><td>네이버 증권 공개 API (일봉 차트)</td><td>Yahoo Finance Chart API (range=1y)</td></tr>
-        <tr><td>수급</td><td>네이버 증권 통합 응답 — 최근 5거래일 외국인·기관·개인 순매수</td><td>일별 투자자별 수급 제한 → 거래대금·자금유입 추세로 대체</td></tr>
-        <tr><td>밸류에이션</td><td>네이버 증권 PER·PBR·EPS, 업종 평균(시총 가중 조화평균)</td><td>Yahoo Finance quoteSummary — PER·PBR·EPS·배당수익률·시총·섹터</td></tr>
-        <tr><td>지수</td><td>KOSPI · KOSDAQ 지수 일봉</td><td>S&amp;P 500 · NASDAQ 종합 · DOW · NASDAQ-100 · PHLX 반도체</td></tr>
-        <tr><td>자동 갱신</td><td><b>평일(월~금) 18:10 KST</b> — 15:30 정규장 종료 후 수급 확정 반영</td><td><b>화~토 07:30 KST</b> — 서머타임·동절기 마감과 종가 정산 여유 반영</td></tr>
+        <tr><td>일봉 시세(OHLCV)</td><td>네이버 증권 공개 API (일봉 차트)</td><td>Yahoo Finance Chart API (range=1y)</td><td>Yahoo Finance Chart API (range=1y)</td><td>Yahoo Finance Chart API (range=1y)</td></tr>
+        <tr><td>수급</td><td>네이버 증권 통합 응답 — 최근 5거래일 외국인·기관·개인 순매수</td><td>일별 투자자별 수급 제한 → 거래대금·자금유입 추세로 대체</td><td>일별 투자자별 수급 제한 → 거래대금·자금유입 추세로 대체</td><td>일별 투자자별 수급 제한 → 거래대금·자금유입 추세로 대체</td></tr>
+        <tr><td>밸류에이션</td><td>네이버 증권 PER·PBR·EPS, 업종 평균(시총 가중 조화평균)</td><td>Yahoo Finance quoteSummary — PER·PBR·EPS·배당수익률·시총·섹터</td><td>Yahoo Finance quoteSummary — PER·PBR·EPS·배당수익률·시총·섹터</td><td>Yahoo Finance quoteSummary — PER·PBR·EPS·배당수익률·시총·섹터</td></tr>
+        <tr><td>지수</td><td>KOSPI · KOSDAQ 지수 일봉</td><td>S&amp;P 500 · NASDAQ 종합 · DOW · NASDAQ-100 · PHLX 반도체</td><td>닛케이 225</td><td>항셍지수 · 항셍중국기업지수</td></tr>
+        <tr><td>갱신 목표</td><td><b>평일(월~금) 18:10 KST</b> — 15:30 정규장 종료 후 수급 확정 반영</td><td><b>화~토 07:30 KST</b> — 서머타임·동절기 마감과 종가 정산 여유 반영</td><td><b>평일(월~금) 16:10 KST</b> — 도쿄 15:30 JST 마감 후 종가 정산 여유 반영</td><td><b>평일(월~금) 17:40 KST</b> — 홍콩 16:00 HKT 마감 후 종가 정산 여유 반영</td></tr>
       </tbody>
     </table>
   </div>
   <div class="callout info"><b>기준일과 휴장일</b> — 모든 점수는 각 시장의 <b>최신 정규장 종가</b>를 기준으로 계산합니다. 휴장일처럼 새 거래일이 없으면 직전 최신 종가일과 데이터를 그대로 유지합니다. 지표는 공개 데이터를 자동 수집·계산하므로 일시적인 지연이나 오류가 있을 수 있으며, 투자 판단 전에 증권사·거래소의 공식 시세를 확인해 주세요.</div>
 
-  <div class="callout info"><b>일본·홍콩/중국 데이터</b> — 미국·일본·홍콩/중국 종목은 모두 Yahoo Finance Chart API(일봉 OHLCV, 1년)와 quoteSummary(PER·PBR·EPS·배당수익률·시총·섹터)를 사용합니다. 일본은 닛케이 225(도쿄 15:30 JST 마감), 홍콩/중국은 항셍지수·항셍중국기업지수(홍콩 16:00 HKT 마감)를 기준으로 하며, 반일 거래일은 거래량을 정규장 기준으로 환산합니다.</div>
+  <div class="callout info"><b>일본·홍콩/중국 데이터</b> — 미국·일본·홍콩/중국 종목은 모두 Yahoo Finance Chart API(일봉 OHLCV, 1년)와 quoteSummary(PER·PBR·EPS·배당수익률·시총·섹터)를 사용합니다. 일본은 닛케이 225(도쿄 15:30 JST 마감), 홍콩/중국은 항셍지수·항셍중국기업지수(홍콩 16:00 HKT 마감)를 기준으로 하며, 반일 거래일은 거래량을 정규장 기준으로 환산합니다. 한국·미국은 자동 예약 갱신이고, 일본(평일 16:10 KST)·홍콩/중국(평일 17:40 KST)은 같은 목표 시각에 맞춘 수동 갱신으로 운영합니다.</div>
 
   <h2>산출 기준을 투명하게 공개합니다</h2>
   <p>점수와 등급은 임의의 가중치가 아니라 문서화된 규칙으로 계산됩니다. 5대 영역 100점 배점, S/A/B/C 게이트, 지지·저항·이탈 참고선 산식, ETF 4축·레버리지 상한·신규 상장 결측 보정은 <a href="../methodology/">지표 산출 가이드 &amp; 스코어링 방법론</a>에 모두 공개되어 있고, 낯선 용어는 <a href="../glossary/">주식 퀀트 지표 용어사전</a>에서 확인할 수 있습니다.</p>
@@ -139,12 +141,14 @@
   <div class="page-hero">
     <span class="eyebrow">About</span>
     <h1>About Stocktier Global</h1>
-    <p class="lead"><b>stocktierglobal.com</b> is a free daily tier board that scores leading Korean and US stocks and ETFs with one consistent quantitative rule set, presenting <b>S · A · B · C</b> tiers with the indicators behind them. The goal is to make public price, volume and valuation data readable on the same yardstick for everyone — no hype, no rumours.</p>
+    <p class="lead"><b>stocktierglobal.com</b> is a free daily tier board that scores leading US, Korean, Japanese and Hong Kong/China stocks and ETFs with one consistent quantitative rule set, presenting <b>S · A · B · C</b> tiers with the indicators behind them. The goal is to make public price, volume and valuation data readable on the same yardstick for everyone — no hype, no rumours.</p>
   </div>
 
   <div class="grid g3" style="margin-top:18px">
     <div class="tile"><div class="t-k">KR</div><div class="t-v">80</div><div class="t-s">KOSPI 50 + KOSDAQ 30</div></div>
     <div class="tile"><div class="t-k">US</div><div class="t-v">181</div><div class="t-s">152 stocks + 29 ETFs</div></div>
+    <div class="tile"><div class="t-k">JP</div><div class="t-v">51</div><div class="t-s">Tokyo large caps</div></div>
+    <div class="tile"><div class="t-k">HK</div><div class="t-v">50</div><div class="t-s">Hong Kong / China large caps</div></div>
     <div class="tile"><div class="t-k">Coverage</div><div class="t-v">362</div><div class="t-s">US 181 · KR 80 · JP 51 · HK 50</div></div>
   </div>
 
@@ -153,7 +157,7 @@
     <li><b>Global daily tier board</b> — 362 instruments (US 181 · KR 80 · JP 51 · HK 50) scored out of 100 into S/A/B/C tiers, plus <b>Tier Movers</b> whose grade changed versus the prior session — in Korean, English, Japanese and Simplified Chinese.</li>
     <li><b>5-axis scorecard</b> — trend &amp; position, relative strength vs index, volume &amp; flow, momentum and valuation, with plain-language calls. ETFs use a 4-axis model.</li>
     <li><b>Support / resistance / exit reference lines</b> — price zones calculated from moving averages, Bollinger Bands and ATR, plus risk/reward.</li>
-    <li><b>Scorecard image export</b> — save the card as a 1080×1440 PNG to keep or share.</li>
+    <li><b>Scorecard image export</b> — save the card as a 1080×1350 PNG to keep or share.</li>
     <li><b>Community opinion</b> — agree/disagree votes and comments on each tier call. They are personal opinions, not investment advice.</li>
   </ul>
 
@@ -186,19 +190,19 @@
   <h2>Data sources &amp; update schedule</h2>
   <div class="table-wrap">
     <table>
-      <thead><tr><th>Item</th><th>Korea (KR)</th><th>United States (US)</th></tr></thead>
+      <thead><tr><th>Item</th><th>Korea (KR)</th><th>United States (US)</th><th>Japan (JP)</th><th>Hong Kong / China (HK)</th></tr></thead>
       <tbody>
-        <tr><td>Daily OHLCV</td><td>NAVER Finance public API (daily chart)</td><td>Yahoo Finance Chart API (range=1y)</td></tr>
-        <tr><td>Investor flow</td><td>NAVER integration response — foreign/institutional/retail net buying, last 5 sessions</td><td>Daily investor-level flow limited → replaced by trading value and fund-flow trend</td></tr>
-        <tr><td>Valuation</td><td>NAVER PER · PBR · EPS, industry average (cap-weighted harmonic mean)</td><td>Yahoo Finance quoteSummary — PER · PBR · EPS · dividend yield · market cap · sector</td></tr>
-        <tr><td>Indices</td><td>KOSPI · KOSDAQ daily closes</td><td>S&amp;P 500 · NASDAQ Composite · DOW · NASDAQ-100 · PHLX Semiconductor</td></tr>
-        <tr><td>Auto update</td><td><b>Weekdays (Mon–Fri) 18:10 KST</b> — after the 15:30 close and flow finalisation</td><td><b>Tue–Sat 07:30 KST</b> — allowing for daylight-saving/winter closes and settlement</td></tr>
+        <tr><td>Daily OHLCV</td><td>NAVER Finance public API (daily chart)</td><td>Yahoo Finance Chart API (range=1y)</td><td>Yahoo Finance Chart API (range=1y)</td><td>Yahoo Finance Chart API (range=1y)</td></tr>
+        <tr><td>Investor flow</td><td>NAVER integration response — foreign/institutional/retail net buying, last 5 sessions</td><td>Daily investor-level flow limited → replaced by trading value and fund-flow trend</td><td>Daily investor-level flow limited → replaced by trading value and fund-flow trend</td><td>Daily investor-level flow limited → replaced by trading value and fund-flow trend</td></tr>
+        <tr><td>Valuation</td><td>NAVER PER · PBR · EPS, industry average (cap-weighted harmonic mean)</td><td>Yahoo Finance quoteSummary — PER · PBR · EPS · dividend yield · market cap · sector</td><td>Yahoo Finance quoteSummary — PER · PBR · EPS · dividend yield · market cap · sector</td><td>Yahoo Finance quoteSummary — PER · PBR · EPS · dividend yield · market cap · sector</td></tr>
+        <tr><td>Indices</td><td>KOSPI · KOSDAQ daily closes</td><td>S&amp;P 500 · NASDAQ Composite · DOW · NASDAQ-100 · PHLX Semiconductor</td><td>Nikkei 225</td><td>Hang Seng Index · Hang Seng China Enterprises Index</td></tr>
+        <tr><td>Update target</td><td><b>Weekdays (Mon–Fri) 18:10 KST</b> — after the 15:30 close and flow finalisation</td><td><b>Tue–Sat 07:30 KST</b> — allowing for daylight-saving/winter closes and settlement</td><td><b>Weekdays (Mon–Fri) 16:10 KST</b> — after the 15:30 JST Tokyo close and settlement</td><td><b>Weekdays (Mon–Fri) 17:40 KST</b> — after the 16:00 HKT Hong Kong close and settlement</td></tr>
       </tbody>
     </table>
   </div>
   <div class="callout info"><b>As-of date &amp; holidays</b> — all scores use the <b>latest regular-session close</b> in each market. When there is no new session (market holiday), the previous close date and data are kept unchanged. Indicators are collected and calculated automatically from public data and may occasionally be delayed or wrong; always check official brokerage or exchange quotes before acting.</div>
 
-  <div class="callout info"><b>Japan &amp; Hong Kong/China data</b> — US, Japanese and Hong Kong/China names all use the Yahoo Finance Chart API (daily OHLCV, 1 year) and quoteSummary (PER, PBR, EPS, dividend yield, market cap, sector). Japan uses the Nikkei 225 (Tokyo close 15:30 JST); Hong Kong/China use the Hang Seng Index and Hang Seng China Enterprises Index (HK close 16:00 HKT). Half-day sessions are normalised to full-session volume.</div>
+  <div class="callout info"><b>Japan &amp; Hong Kong/China data</b> — US, Japanese and Hong Kong/China names all use the Yahoo Finance Chart API (daily OHLCV, 1 year) and quoteSummary (PER, PBR, EPS, dividend yield, market cap, sector). Japan uses the Nikkei 225 (Tokyo close 15:30 JST); Hong Kong/China use the Hang Seng Index and Hang Seng China Enterprises Index (HK close 16:00 HKT). Half-day sessions are normalised to full-session volume. Korea and the US run on an automatic schedule; Japan (weekdays 16:10 KST) and Hong Kong/China (weekdays 17:40 KST) are refreshed manually at their target times.</div>
 
   <h2>Open methodology</h2>
   <p>Scores and grades follow documented rules, not arbitrary weights. The 5-axis 100-point breakdown, S/A/B/C gates, support/resistance/exit formulas, ETF 4-axis model, leverage cap and new-listing adjustments are all published in the <a href="../methodology/">Scoring Methodology</a>, and unfamiliar terms are explained in the <a href="../glossary/">Quant Indicator Glossary</a>.</p>

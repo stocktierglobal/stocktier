@@ -349,7 +349,7 @@ def build_kr(cfg, market_cfg):
             "market_key": "KR", "market": mkt, "group": mkt, "kind": "stock",
             "exchange": mkt,
             "sector": '', "sector_en": '',
-            "industry": industry.get("name") or "", "industry_en": industry.get("name") or "",
+            "industry": industry.get("name") or "", "industry_en": scoring.kr_industry_en(industry.get("name")) or "",
             "market_cap": int(float(r["market_cap_eok"] or 0)) * 100_000_000,
             "trading_value": int(float(r["trading_value_eok"] or 0)) * 100_000_000,
             "market_cap_eok": int(float(r["market_cap_eok"] or 0)),

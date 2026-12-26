@@ -185,11 +185,11 @@ def header_html(prefix, active=None):
                 f'<span data-lang="en">{e(label_en)}</span></a>')
     return f'''<header class="site-head">
   <div class="wrap head-row">
-    <a class="brand" href="{prefix}index.html" aria-label="Stocktier Global 홈">
+    <a class="brand" href="{prefix}index.html" aria-label="Stocktier Global 홈" data-aria-ko="Stocktier Global 홈" data-aria-en="Stocktier Global home">
       {BRAND_MARK}
       <span class="brand-text"><span class="wordmark"><span class="wm-main">STOCKTIER</span><span class="wm-global">GLOBAL</span></span><span class="site-url">stocktierglobal.com</span></span>
     </a>
-    <nav class="site-nav" aria-label="사이트 메뉴">
+    <nav class="site-nav" aria-label="Site menu" data-aria-ko="사이트 메뉴" data-aria-en="Site menu">
       {nav("board", "티어보드", "Tier board", prefix + "index.html")}
       {nav("methodology", "방법론", "Methodology", prefix + "methodology/")}
       {nav("glossary", "용어사전", "Glossary", prefix + "glossary/")}
@@ -224,15 +224,28 @@ def footer_html(prefix):
 </footer>'''
 
 
+def price_bi(v, cur):
+    """정적 페이지(한/영 한 문서)용 가격 — 원화는 한국어 '원' / 영어 'KRW'를 각각 표시."""
+    if cur == "KRW":
+        return f'<span data-lang="ko">{e(fmt_price(v, cur))}</span><span data-lang="en">{e(fmt_price_en(v, cur))}</span>'
+    return e(fmt_price(v, cur))
+
+
 def levels_html(s, mk):
     lv = s["levels"]
     cur = s["currency"]
     name_ko = names_of(s, mk)["ko"]
-    sup_avg = fmt_price(lv["support_avg"], cur)
-    sup_rng_ko = f'{fmt_price(lv["support_min"], cur)} ~ {fmt_price(lv["support_max"], cur)}'
-    sup_rng_en = f'{fmt_price(lv["support_min"], cur)} – {fmt_price(lv["support_max"], cur)}'
-    res = fmt_price(lv["resistance"], cur)
-    ex = fmt_price(lv["exit"], cur)
+    sup_avg_plain = fmt_price(lv["support_avg"], cur)
+    sup_avg = price_bi(lv["support_avg"], cur)
+    sup_single = round(float(lv["support_min"])) == round(float(lv["support_max"]))
+    if sup_single:
+        sup_rng_ko = fmt_price(lv["support_min"], cur)
+        sup_rng_en = fmt_price_en(lv["support_min"], cur)
+    else:
+        sup_rng_ko = f'{fmt_price(lv["support_min"], cur)} ~ {fmt_price(lv["support_max"], cur)}'
+        sup_rng_en = f'{fmt_price_en(lv["support_min"], cur)} – {fmt_price_en(lv["support_max"], cur)}'
+    res = price_bi(lv["resistance"], cur)
+    ex = price_bi(lv["exit"], cur)
     pct_res_sup = fmt_pct(lv.get("pct_to_resistance_from_support"))
     pct_ex_sup = fmt_pct(lv.get("pct_to_exit_from_support"))
     pct_res_close = fmt_pct(lv.get("pct_to_resistance_from_close"))
@@ -250,21 +263,21 @@ def levels_html(s, mk):
     return f'''<div class="levels" aria-label="Reference price levels">
         <div class="lv-card sup">
           <div class="lv-k"><span data-lang="ko">지지 참고대</span><span data-lang="en">Support zone</span></div>
-          <div class="lv-v">{e(sup_avg)}</div>
+          <div class="lv-v">{sup_avg}</div>
           <div class="lv-s"><span data-lang="ko">{e(sup_rng_ko)} · {basis_ko}</span><span data-lang="en">{e(sup_rng_en)} · {basis_en}</span></div>
         </div>
         <div class="lv-card res">
           <div class="lv-k"><span data-lang="ko">상단 저항 참고선</span><span data-lang="en">Resistance line</span></div>
-          <div class="lv-v">{e(res)}</div>
-          <div class="lv-s"><span data-lang="ko">{res_ko} · 지지평균 대비 {pct_res_sup}</span><span data-lang="en">{res_en} · vs support avg {pct_res_sup}</span></div>
+          <div class="lv-v">{res}</div>
+          <div class="lv-s"><span data-lang="ko">{res_ko} · 현재가 대비 {pct_res_close}</span><span data-lang="en">{res_en} · vs current price {pct_res_close}</span></div>
         </div>
         <div class="lv-card exit">
           <div class="lv-k"><span data-lang="ko">하방 이탈 참고선</span><span data-lang="en">Downside exit line</span></div>
-          <div class="lv-v">{e(ex)}</div>
-          <div class="lv-s"><span data-lang="ko">지지평균 대비 {pct_ex_sup}{capped_ko}</span><span data-lang="en">vs support avg {pct_ex_sup}{capped_en}</span></div>
+          <div class="lv-v">{ex}</div>
+          <div class="lv-s"><span data-lang="ko">현재가 대비 {pct_ex_close}{capped_ko}</span><span data-lang="en">vs current price {pct_ex_close}{capped_en}</span></div>
         </div>
       </div>
-      <p class="lv-note"><span data-lang="ko">지지 참고대 평균 <b>{e(sup_avg)}</b> 기준 거리 · 현재가 대비 저항 {pct_res_close}·이탈 {pct_ex_close} · 1차 손익비 <b>{e(rr_txt)}</b> (현재가 기준 {e(rrc_txt)}) · <a href="../../methodology/#levels">산식 보기</a></span><span data-lang="en">Distances measured from the support-zone average <b>{e(sup_avg)}</b> · vs current price: resistance {pct_res_close}, exit {pct_ex_close} · Initial R/R <b>{e(rr_txt)}</b> (from close {e(rrc_txt)}) · <a href="../../methodology/#en-levels">formula</a></span></p>'''
+      <p class="lv-note"><span data-lang="ko">지지 참고대 평균 <b>{e(sup_avg_plain)}</b> 대비: 저항 {pct_res_sup}·이탈 {pct_ex_sup} · 현재가 대비: 저항 {pct_res_close}·이탈 {pct_ex_close} · 1차 손익비 <b>{e(rr_txt)}</b> (지지평균 기준 · 현재가 기준 {e(rrc_txt)}) · <a href="../../methodology/#levels">산식 보기</a></span><span data-lang="en">Vs support-zone average <b>{e(fmt_price_en(lv["support_avg"], cur))}</b>: resistance {pct_res_sup}, exit {pct_ex_sup} · vs current price: resistance {pct_res_close}, exit {pct_ex_close} · Initial R/R <b>{e(rr_txt)}</b> (from support average · from close {e(rrc_txt)}) · <a href="../../methodology/#en-levels">formula</a></span></p>'''
 
 
 def breakdown_html(s, mk):
@@ -373,11 +386,19 @@ def related_html(s, mk, stocks):
     others = [x for x in stocks if x["ticker"] != s["ticker"]]
     others.sort(key=lambda x: x.get("rank") or 9999)
     picks = others[:12]
-    links = "".join(
-        f'<a href="../{e(x["ticker"])}/"><span class="g {e(x["grade"])}">{e(x["grade"])}</span>'
-        f'<span>{e(names_of(x, mk)["ko"])}</span><span class="quiet">{e(x["ticker"])} · {fmt_score(x["score"])}</span></a>'
-        for x in picks)
-    return links
+    out = []
+    for x in picks:
+        nm = names_of(x, mk)
+        ko = nm["ko"]
+        en = nm["en"]
+        if en and en != ko:
+            name_html = f'<span data-lang="ko">{e(ko)}</span><span data-lang="en">{e(en)}</span>'
+        else:
+            name_html = f'<span data-lang="ko">{e(ko)}</span>'
+        out.append(
+            f'<a href="../{e(x["ticker"])}/"><span class="g {e(x["grade"])}">{e(x["grade"])}</span>'
+            f'{name_html}<span class="quiet">{e(x["ticker"])} · {fmt_score(x["score"])}</span></a>')
+    return "".join(out)
 
 
 def stock_page(s, mk, meta, stocks):

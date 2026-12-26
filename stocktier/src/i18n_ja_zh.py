@@ -333,7 +333,7 @@ RULES = [
     (r"^In line with the index \(±2%p\)$", "±2%p同調", "与指数同步（±2%p以内）"),
     (r"^Surged \+([\d.]+)% today without prior-day confirmation → RS capped at (\d+)$",
      "本日 +{1}%急騰（前日比のアウトパフォーム未確認）→ 相対強度 {2}点が上限",
-     "当日大涨 +{1}%（未确认前日超额表现）→ 相对强度上限 {2} 分"),
+     "当日大涨 +{1}%（未确认昨日超额表现）→ 相对强度上限 {2} 分"),
     # --- 수급·거래대금 ---
     (r"^Trading value surge, bullish candle$", "売買代金急増＋陽線", "成交额激增且收阳线"),
     (r"^Trading value surge, bearish candle \(distribution\)$",

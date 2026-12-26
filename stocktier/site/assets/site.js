@@ -3,8 +3,9 @@
    selections switch the header/app language and fall back to the English text. */
 (function () {
   'use strict';
-  var KEY = 'stg_site_lang';
-  var APP_KEY = 'stg_lang';
+  /* One storage key shared with the main app (stg_lang). Older pages wrote stg_site_lang; it is still read as a fallback. */
+  var KEY = 'stg_lang';
+  var LEGACY_KEY = 'stg_site_lang';
   var LANGS = ['en', 'ko', 'ja', 'zh'];
   var NOTE = {
     ja: 'このガイドページは現在、韓国語・英語のみで提供しています（日本語選択時は英語で表示）。ティアボードは日本語でもご覧いただけます。',
@@ -12,12 +13,22 @@
   };
   function norm(l) { return LANGS.indexOf(l) >= 0 ? l : 'en'; }
   function contentLang(l) { return (l === 'ja' || l === 'zh') ? 'en' : l; }
+  /* Put ?lang= before any #hash so anchor links keep working (methodology/?lang=ko#levels). */
+  function withLang(href, lang) {
+    var h = String(href || '');
+    var hash = '';
+    var hi = h.indexOf('#');
+    if (hi >= 0) { hash = h.slice(hi); h = h.slice(0, hi); }
+    var base = h.replace(/([?&])lang=(ko|en|ja|zh)(&|$)/, function (m, p1, p2, p3) { return p3 ? p1 : ''; }).replace(/[?&]$/, '');
+    if (lang === 'en') return base + hash;
+    return base + (base.indexOf('?') >= 0 ? '&' : '?') + 'lang=' + lang + hash;
+  }
   function syncAppLinks(lang) {
     var as = document.querySelectorAll('a[href*="index.html?market="], a[href*="index.html?lang="]');
     for (var i = 0; i < as.length; i++) {
-      var h = (as[i].getAttribute('href') || '').replace(/[&?]lang=(ko|en|ja|zh)/g, '');
-      if (lang === 'en' && !/[?&]market=/.test(h)) { as[i].setAttribute('href', h); continue; }
-      as[i].setAttribute('href', h + (h.indexOf('?') >= 0 ? '&' : '?') + 'lang=' + lang);
+      var h = as[i].getAttribute('href') || '';
+      if (lang === 'en' && !/[?&]market=/.test(h)) { as[i].setAttribute('href', withLang(h, 'en')); continue; }
+      as[i].setAttribute('href', withLang(h, lang));
     }
   }
   function syncLocalLinks(lang) {
@@ -26,9 +37,15 @@
       var h = as[i].getAttribute('href') || '';
       if (/^(https?:|mailto:|tel:|#|data:|javascript:)/i.test(h)) continue;
       if (h.indexOf('index.html') >= 0) continue;
-      var base = h.replace(/([?&])lang=(ko|en|ja|zh)(&|$)/, function (m, p1, p2, p3) { return p3 ? p1 : ''; }).replace(/[?&]$/, '');
-      if (lang === 'en') { as[i].setAttribute('href', base); continue; }
-      as[i].setAttribute('href', base + (base.indexOf('?') >= 0 ? '&' : '?') + 'lang=' + lang);
+      as[i].setAttribute('href', withLang(h, lang));
+    }
+  }
+  function syncAriaLabels() {
+    var els = document.querySelectorAll('[data-aria-ko]');
+    for (var i = 0; i < els.length; i++) {
+      var ko = els[i].getAttribute('data-aria-ko') || '';
+      var en = els[i].getAttribute('data-aria-en') || ko;
+      els[i].setAttribute('aria-label', contentLang(document.documentElement.lang || 'en') === 'en' ? en : ko);
     }
   }
   function showNote(lang) {
@@ -56,8 +73,9 @@
     }
     syncAppLinks(l);
     syncLocalLinks(l);
+    syncAriaLabels();
     showNote(l);
-    try { localStorage.setItem(KEY, l); localStorage.setItem(APP_KEY, l); } catch (e) {}
+    try { localStorage.setItem(KEY, l); localStorage.removeItem(LEGACY_KEY); } catch (e) {}
   }
   var initial = null;
   try {
@@ -65,7 +83,7 @@
     var ql = (sp.get('lang') || '').toLowerCase();
     if (LANGS.indexOf(ql) >= 0) initial = ql;
   } catch (e) {}
-  if (!initial) { try { initial = localStorage.getItem(KEY) || localStorage.getItem(APP_KEY); } catch (e) {} }
+  if (!initial) { try { initial = localStorage.getItem(KEY) || localStorage.getItem(LEGACY_KEY); } catch (e) {} }
   initial = norm(initial || 'en');
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setLang(initial); });
   else setLang(initial);
