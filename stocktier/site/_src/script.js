@@ -1600,10 +1600,11 @@
     if (ctx.letterSpacing !== undefined) { ctx.letterSpacing = gap + 'px'; ctx.fillText(text, x, y); ctx.letterSpacing = '0px'; return; }
     var cx = x; for (var i = 0; i < text.length; i++) { ctx.fillText(text[i], cx, y); cx += ctx.measureText(text[i]).width + gap; }
   }
-  function drawPill(ctx, x, y, text, fg, bg, bd) {
-    ctx.font = '800 19px ' + FONT; var tw = ctx.measureText(text).width; var w = tw + 26, h = 36;
-    rr(ctx, x, y, w, h, 18); ctx.fillStyle = bg; ctx.fill(); ctx.strokeStyle = bd; ctx.lineWidth = 1.4; ctx.stroke();
-    ctx.fillStyle = fg; ctx.textAlign = 'left'; ctx.fillText(text, x + 13, y + 24);
+  function drawPill(ctx, x, y, text, fg, bg, bd, fs, h, pad) {
+    fs = fs || 19; h = h || 36; pad = pad || 13;
+    ctx.font = '800 ' + fs + 'px ' + FONT; var tw = ctx.measureText(text).width; var w = tw + pad * 2;
+    rr(ctx, x, y, w, h, h / 2); ctx.fillStyle = bg; ctx.fill(); ctx.strokeStyle = bd; ctx.lineWidth = 1.4; ctx.stroke();
+    ctx.fillStyle = fg; ctx.textAlign = 'left'; ctx.fillText(text, x + pad, y + Math.round(h * 0.66));
     return w;
   }
   function drawScorecard(s) {
@@ -1612,6 +1613,7 @@
     var ctx = c.getContext('2d');
     var g = GC[s.grade], lv = s.levels, ind = s.indicators, cur = s.currency, en = L(), lg = state.lang;
     var innerW = W - PAD * 2;
+    var footTop = H - 104;
 
     var bg = ctx.createLinearGradient(0, 0, W, H);
     bg.addColorStop(0, '#171A22'); bg.addColorStop(.5, '#0F1116'); bg.addColorStop(1, '#090A0D');
@@ -1622,9 +1624,194 @@
     ctx.strokeStyle = 'rgba(255,255,255,.025)'; ctx.lineWidth = 1;
     for (var gx = PAD; gx < W; gx += 64) { ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, H); ctx.stroke(); }
     for (var gy = 0; gy < H; gy += 64) { ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(W, gy); ctx.stroke(); }
-
     ctx.textBaseline = 'alphabetic';
-    /* yellow tier-ladder mark + STOCKTIER WHITE + GLOBAL YELLOW */
+
+    /* ---- content strings ---- */
+    var nameTxt = nm(s);
+    var pills = [];
+    if (secNm(s)) pills.push([secNm(s), '#c9dbec', 'rgba(255,255,255,.08)', 'rgba(255,255,255,.22)']);
+    pills.push([th(s), g.c, 'rgba(255,255,255,.06)', g.c]);
+    gateBadges(s).forEach(function (b) {
+      pills.push([b.detail, '#FFD08A', 'rgba(255,140,30,.22)', 'rgba(255,175,70,.8)']);
+    });
+    if (s.flags.leveraged) pills.push([s.kind === 'inv' ? t('card_inv') : t('card_lev'), '#ffd08a', 'rgba(255,170,60,.16)', 'rgba(255,190,100,.6)']);
+    if (s.flags.new_listing) pills.push([t('card_new', { n: s.history_days }), '#b9d8ff', 'rgba(96,165,250,.15)', 'rgba(120,180,255,.6)']);
+    if (s.prev && s.prev.grade !== s.grade) pills.push([t('card_prev') + ' ' + s.prev.grade + ' → ' + s.grade, gRank(s.grade) > gRank(s.prev.grade) ? '#ff9aa3' : '#9cc2ff', 'rgba(255,255,255,.07)', 'rgba(255,255,255,.25)']);
+
+    var boxes = [
+      { label: t('lv_support'), value: (cur !== 'USD' && Math.round(lv.support_min) === Math.round(lv.support_max)) ? price(lv.support_min, cur) : supportRange(lv, cur, 'short').replace('~', '–'), sub: t('lv_avg', { v: shortPrice(lv.support_avg, cur) }), color: '#b9cbe0' },
+      { label: t('lv_resistance'), value: price(lv.resistance, cur), sub: (lv.pct_to_resistance_from_support > 0 ? '+' : '') + lv.pct_to_resistance_from_support.toFixed(1) + '%', color: '#4fe0ab' },
+      { label: t('lv_exit'), value: price(lv.exit, cur), sub: lv.pct_to_exit_from_support.toFixed(1) + '%', color: '#ff8b98' }
+    ];
+    var noteTxt = t('lv_note', { avg: price(lv.support_avg, cur), rr: lv.risk_reward.toFixed(2), basis: langField(lv, 'resistance_basis') });
+    var notices = langList(s, 'notices').slice(0, 3);
+    var keys = axisKeys(s);
+    var phraseSet = s.phrases[state.lang] || s.phrases.ko;
+    var pointDefs = [];
+    ['trend', 'flow', 'value', 'indicators'].forEach(function (pk) { if (phraseSet[pk]) pointDefs.push(phraseSet[pk]); });
+
+    /* ---- metrics: t = 0 generous (fills 1350 canvas) .. 1 compact (worst-case fallback) ---- */
+    function metrics(t, ex) {
+      ex = ex || {};
+      function I(a, b) { return Math.round(a + (b - a) * t); }
+      function F(a, b) { return a + (b - a) * t; }
+      return {
+        bs: I(164, 152), by: 104, bRad: I(32, 30), gradeFs: I(116, 108), tierFs: I(15, 14), tierGap: 5,
+        GR: I(78, 68), ring: I(17, 15), scoreFs: I(52, 44), capFs: I(18, 16), asOfFs: I(23, 20), asOfPad: I(34, 30),
+        railGap: I(24, 20),
+        nameFs: I(64, 58), pillFs: I(20, 19), pillH: I(38, 36), pillStep: I(44, 42), pillY: I(194, 192),
+        priceFs: I(58, 52), chgFs: I(27, 25), prevFs: I(21, 20), priceGap: I(58, 54), prevGap: I(32, 30), topPad: I(64, 58),
+        boxH: I(152, 138), boxGap: I(18, 16), boxRad: 18,
+        lvLabelFs: I(20, 19), lvValueFs: I(33, 30), lvSubFs: I(20, 19),
+        noteFs: I(20, 19),
+        noticeFs: F(19, 17.5), noticeLh: I(24, 22), noticePad: 16, noticeGap: I(6, 5) + (ex.gN || 0),
+        axisHeadFs: I(18, 17), rowH: I(48, 42), axisLabelFs: I(23, 21), barH: I(16, 14), axisScoreFs: I(22, 20),
+        pointFs: F(23, 20.5), pointLh: F(31, 27.5), pointTagGap: 12,
+        g1: I(26, 14) + (ex.g1 || 0),
+        g2: I(26, 20) + (ex.g2 || 0),
+        gNN: I(10, 6) + (ex.gNN || 0),
+        g3: I(34, 16) + (ex.g3 || 0),
+        g3b: I(12, 8) + (ex.g3b || 0),
+        g4: I(30, 14) + (ex.g4 || 0),
+        g4b: I(12, 8) + (ex.g4b || 0),
+        gItem: I(14, 6) + (ex.gItem || 0)
+      };
+    }
+
+    /* ---- layout pass: measure every block and return positions ---- */
+    function layout(m, clampToFoot) {
+      var p = { m: m };
+      /* top rail: badge + arc gauge share one right-aligned block */
+      p.gaugeOuter = m.GR + m.ring / 2;
+      p.cx = W - PAD - p.gaugeOuter;
+      p.rx = p.cx - p.gaugeOuter - m.railGap - m.bs;
+      p.lw = p.rx - PAD - 28;
+      p.asOfY = m.by + m.bs + m.asOfPad;
+
+      p.nameSize = fitFont(ctx, nameTxt, '900', m.nameFs, FONT, p.lw);
+
+      ctx.font = '800 ' + m.pillFs + 'px ' + FONT;
+      p.pillPad = Math.max(12, Math.round(m.pillFs * 0.65));
+      var px = PAD, py = m.pillY, rowsN = 1, pillPos = [];
+      pills.forEach(function (pl) {
+        var w = ctx.measureText(pl[0]).width + p.pillPad * 2;
+        if (px + w > PAD + p.lw && px > PAD) { px = PAD; py += m.pillStep; rowsN += 1; }
+        pillPos.push({ x: px, y: py, w: w, p: pl });
+        px += w + 8;
+      });
+      p.pillPos = pillPos; p.pillRows = rowsN;
+      p.pillsBottom = m.pillY + (rowsN - 1) * m.pillStep + m.pillH;
+      p.priceY = Math.round(p.pillsBottom + m.priceGap);
+      p.prevY = Math.round(p.priceY + m.prevGap);
+      p.topEnd = Math.round(Math.max(p.priceY + m.topPad, p.asOfY + 14));
+
+      /* levels */
+      p.boxY = p.topEnd + Math.round(m.g1);
+      p.boxBottom = p.boxY + m.boxH;
+      p.boxW = (innerW - m.boxGap * 2) / 3;
+      p.lvLabelY = p.boxY + Math.round(m.boxH * 0.25);
+      p.lvValueY = p.boxY + Math.round(m.boxH * 0.555);
+      p.lvSubY = p.boxY + Math.round(m.boxH * 0.79);
+      p.lvValueSizes = boxes.map(function (b) { return fitFont(ctx, b.value, '900', m.lvValueFs, FONT, p.boxW - 24); });
+
+      /* distance note */
+      p.noteY = p.boxBottom + Math.round(m.g2);
+      p.noteSize = fitFont(ctx, noteTxt, '600', m.noteFs, FONT, innerW);
+      var yc = p.noteY + Math.round(m.noteFs * 0.34);
+
+      /* notices */
+      p.noticesBlk = [];
+      if (notices.length) {
+        yc += Math.round(m.gNN);
+        ctx.font = '600 ' + m.noticeFs + 'px ' + FONT;
+        notices.forEach(function (n, ni) {
+          var lines = wrapLines(ctx, n, innerW - 40);
+          var h = Math.round(lines.length * m.noticeLh + m.noticePad);
+          p.noticesBlk.push({ y: yc, h: h, lines: lines });
+          yc += h + (ni < notices.length - 1 ? m.noticeGap : 0);
+        });
+      }
+
+      /* axes */
+      p.axisHeadY = Math.round(yc + m.g3);
+      p.rowsTop = Math.round(p.axisHeadY + m.g3b);
+      p.axesBottom = p.rowsTop + keys.length * m.rowH;
+
+      /* key points */
+      p.pointsHeadY = Math.round(p.axesBottom + m.g4);
+      var y = Math.round(p.pointsHeadY + m.g4b);
+      p.pointsTop = y;
+      p.points = [];
+      for (var i = 0; i < pointDefs.length; i++) {
+        var ph = pointDefs[i];
+        ctx.font = '900 ' + m.pointFs + 'px ' + FONT;
+        var tagW = ctx.measureText(ph.tag).width + m.pointTagGap;
+        ctx.font = '500 ' + m.pointFs + 'px ' + FONT;
+        var lines = wrapLines(ctx, ph.text, innerW - tagW);
+        if (lines.length > 5) { lines = lines.slice(0, 5); lines[4] = lines[4].replace(/\s*\S$/, '') + '…'; }
+        if (clampToFoot) {
+          var room = Math.floor((footTop - 8 - (y + m.pointFs)) / m.pointLh) + 1;
+          if (room < 1) break;
+          if (lines.length > room) { lines = lines.slice(0, room); lines[room - 1] = lines[room - 1].replace(/\s*\S$/, '') + '…'; }
+        }
+        p.points.push({ tag: ph.tag, tagW: tagW, lines: lines, y: y });
+        y = Math.round(y + lines.length * m.pointLh + m.gItem);
+      }
+      var lastPt = p.points[p.points.length - 1];
+      if (lastPt) {
+        p.bottom = Math.round(lastPt.y + (lastPt.lines.length - 1) * m.pointLh + m.pointFs * 1.22);
+      } else {
+        p.bottom = Math.round(p.pointsHeadY + m.axisHeadFs);
+      }
+      return p;
+    }
+
+    /* ---- slack allocation: spread spare height into section gaps ---- */
+    function spreadExtras(slack) {
+      var nN = notices.length, nI = pointDefs.length;
+      var capMap = {
+        g1: 22, g2: 8,
+        gNN: nN > 0 ? 12 : 0,
+        gN: nN > 1 ? 5 * (nN - 1) : 0,
+        g3: 28, g3b: 8, g4: 28, g4b: 10,
+        gItem: nI > 1 ? 10 * (nI - 1) : 0
+      };
+      var ex = {}, rem = slack, open = Object.keys(capMap).filter(function (k) { return capMap[k] > 0; });
+      for (var it = 0; it < 5 && rem > 0.5 && open.length; it++) {
+        var capSum = 0;
+        open.forEach(function (k) { capSum += capMap[k] - (ex[k] || 0); });
+        if (capSum <= 0.5) break;
+        var add = Math.min(rem, capSum), ratio = add / capSum;
+        open.forEach(function (k) { ex[k] = (ex[k] || 0) + (capMap[k] - (ex[k] || 0)) * ratio; });
+        rem -= add;
+        open = open.filter(function (k) { return (ex[k] || 0) < capMap[k] - 0.5; });
+      }
+      return {
+        g1: ex.g1 || 0, g2: ex.g2 || 0, gNN: ex.gNN || 0,
+        gN: (nN > 1 && ex.gN) ? ex.gN / (nN - 1) : 0,
+        g3: ex.g3 || 0, g3b: ex.g3b || 0, g4: ex.g4 || 0, g4b: ex.g4b || 0,
+        gItem: (nI > 1 && ex.gItem) ? ex.gItem / (nI - 1) : 0
+      };
+    }
+
+    var TARGET_END = 44, MIN_END = 30;
+    var plan = layout(metrics(0, null));
+    if (plan.bottom <= footTop - TARGET_END) {
+      var slack = (footTop - TARGET_END) - plan.bottom;
+      if (slack > 1) plan = layout(metrics(0, spreadExtras(slack)));
+    } else if (plan.bottom > footTop - MIN_END) {
+      for (var tt = 0.02; tt <= 1.0001; tt += 0.02) {
+        var pt = layout(metrics(tt, null));
+        plan = pt;
+        if (pt.bottom <= footTop - MIN_END) break;
+      }
+    }
+    /* absolute safety net: never draw key points across the footer line */
+    if (plan.bottom > footTop - 6) plan = layout(plan.m, true);
+
+    var m = plan.m;
+
+    /* ---- header ---- */
     rr(ctx, PAD, 36, 34, 34, 9); ctx.fillStyle = '#FACC15'; ctx.fill();
     ctx.fillStyle = '#0B0C10';
     rr(ctx, PAD + 5, 55, 5, 10, 1.5); ctx.fill(); rr(ctx, PAD + 14.5, 48, 5, 17, 1.5); ctx.fill(); rr(ctx, PAD + 24, 41, 5, 24, 1.5); ctx.fill();
@@ -1637,157 +1824,106 @@
     ctx.fillText((s.exchange || '').toUpperCase() + ' · ' + s.ticker, W - PAD, 63);
     ctx.strokeStyle = 'rgba(255,255,255,.10)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(PAD, 88); ctx.lineTo(W - PAD, 88); ctx.stroke();
 
-    /* right rail: grade badge + arc gauge */
-    var rx = W - PAD - 318;
-    var bs = 148, bx = rx, by = 104;
-    ctx.save(); ctx.shadowColor = g.glow; ctx.shadowBlur = 40; rr(ctx, bx, by, bs, bs, 30); ctx.fillStyle = '#12141A'; ctx.fill(); ctx.restore();
+    /* ---- right rail: grade badge + arc gauge ---- */
+    var bs = m.bs, bx = plan.rx, by = m.by;
+    ctx.save(); ctx.shadowColor = g.glow; ctx.shadowBlur = 40; rr(ctx, bx, by, bs, bs, m.bRad); ctx.fillStyle = '#12141A'; ctx.fill(); ctx.restore();
     var bgr = ctx.createLinearGradient(bx, by, bx + bs, by + bs);
     bgr.addColorStop(0, '#2A2E3A'); bgr.addColorStop(.55, '#1B1E28'); bgr.addColorStop(1, '#12141A');
-    rr(ctx, bx, by, bs, bs, 30); ctx.fillStyle = bgr; ctx.fill();
+    rr(ctx, bx, by, bs, bs, m.bRad); ctx.fillStyle = bgr; ctx.fill();
     var hgr = ctx.createRadialGradient(bx + bs * 0.3, by + bs * 0.02, 4, bx + bs * 0.3, by + bs * 0.02, bs * 0.95);
     hgr.addColorStop(0, 'rgba(255,255,255,.18)'); hgr.addColorStop(.42, 'rgba(255,255,255,.03)'); hgr.addColorStop(1, 'rgba(0,0,0,0)');
-    rr(ctx, bx, by, bs, bs, 30); ctx.fillStyle = hgr; ctx.fill();
-    rr(ctx, bx + 2, by + 2, bs - 4, bs - 4, 28); ctx.strokeStyle = g.c; ctx.lineWidth = 3.2; ctx.stroke();
+    rr(ctx, bx, by, bs, bs, m.bRad); ctx.fillStyle = hgr; ctx.fill();
+    rr(ctx, bx + 2, by + 2, bs - 4, bs - 4, m.bRad - 2); ctx.strokeStyle = g.c; ctx.lineWidth = 3.2; ctx.stroke();
     var lg = ctx.createLinearGradient(0, by + 16, 0, by + bs - 18);
     lg.addColorStop(0, '#ffffff'); lg.addColorStop(.36, g.b); lg.addColorStop(.72, g.c); lg.addColorStop(1, g.d);
-    ctx.save(); ctx.textAlign = 'center'; ctx.font = '900 104px ' + FONT; ctx.shadowColor = g.glow; ctx.shadowBlur = 28; ctx.fillStyle = lg;
-    ctx.fillText(s.grade, bx + bs / 2, by + bs - 34); ctx.restore();
-    ctx.textAlign = 'center'; ctx.fillStyle = g.c; ctx.font = '800 14px ' + MONO;
-    spaced(ctx, 'TIER', bx + bs / 2 - 18, by + bs - 13, 5);
+    ctx.save(); ctx.textAlign = 'center'; ctx.font = '900 ' + m.gradeFs + 'px ' + FONT; ctx.shadowColor = g.glow; ctx.shadowBlur = 28; ctx.fillStyle = lg;
+    ctx.fillText(s.grade, bx + bs / 2, by + bs - Math.round(bs * 0.21)); ctx.restore();
+    ctx.textAlign = 'center'; ctx.fillStyle = g.c; ctx.font = '800 ' + m.tierFs + 'px ' + MONO;
+    spaced(ctx, 'TIER', bx + bs / 2 - Math.round(m.tierFs * 1.35), by + bs - Math.round(bs * 0.08), m.tierGap);
 
-    var cx = rx + bs + 22 + 64, cy = by + 74, GR = 64;
-    ctx.lineWidth = 14; ctx.lineCap = 'butt'; ctx.strokeStyle = 'rgba(255,255,255,.12)';
+    var cx = plan.cx, cy = by + bs / 2, GR = m.GR;
+    ctx.lineWidth = m.ring; ctx.lineCap = 'butt'; ctx.strokeStyle = 'rgba(255,255,255,.12)';
     ctx.beginPath(); ctx.arc(cx, cy, GR, 0, Math.PI * 2); ctx.stroke();
     var frac = Math.max(0, Math.min(100, s.score)) / 100;
-    ctx.save(); ctx.shadowColor = g.glow; ctx.shadowBlur = 16; ctx.strokeStyle = g.c; ctx.lineCap = 'round'; ctx.lineWidth = 14;
+    ctx.save(); ctx.shadowColor = g.glow; ctx.shadowBlur = 16; ctx.strokeStyle = g.c; ctx.lineCap = 'round'; ctx.lineWidth = m.ring;
     if (frac > 0) { ctx.beginPath(); ctx.arc(cx, cy, GR, -Math.PI / 2, -Math.PI / 2 + frac * Math.PI * 2); ctx.stroke(); }
     ctx.restore();
-    ctx.textAlign = 'center'; ctx.fillStyle = '#ffffff'; ctx.font = '800 42px ' + MONO; ctx.fillText(fmtScore(s.score), cx, cy + 9);
-    ctx.fillStyle = '#94A3B8'; ctx.font = '700 16px ' + MONO; ctx.fillText('/ 100', cx, cy + 30);
-    ctx.textAlign = 'right'; ctx.fillStyle = '#94A3B8'; ctx.font = '700 20px ' + MONO;
-    ctx.fillText(t('as_of') + ' ' + s.base_date, W - PAD, by + bs + 26);
+    var scoreY = cy + Math.round(m.scoreFs * 0.21);
+    ctx.textAlign = 'center'; ctx.fillStyle = '#ffffff'; ctx.font = '800 ' + m.scoreFs + 'px ' + MONO; ctx.fillText(fmtScore(s.score), cx, scoreY);
+    ctx.fillStyle = '#94A3B8'; ctx.font = '700 ' + m.capFs + 'px ' + MONO; ctx.fillText('/ 100', cx, scoreY + Math.round(m.capFs * 1.3));
+    ctx.textAlign = 'right'; ctx.fillStyle = '#94A3B8'; ctx.font = '700 ' + m.asOfFs + 'px ' + MONO;
+    ctx.fillText(t('as_of') + ' ' + s.base_date, W - PAD, plan.asOfY);
 
-    /* left column */
-    var lx = PAD, lw = rx - PAD - 28;
+    /* ---- left column ---- */
+    var lx = PAD;
     ctx.textAlign = 'left'; ctx.fillStyle = '#F8FAFC';
-    var nameSize = fitFont(ctx, nm(s), '900', 64, FONT, lw);
-    ctx.font = '900 ' + nameSize + 'px ' + FONT; ctx.fillText(nm(s), lx, 168);
-    var pills = [];
-    if (secNm(s)) pills.push([secNm(s), '#c9dbec', 'rgba(255,255,255,.08)', 'rgba(255,255,255,.22)']);
-    pills.push([th(s), g.c, 'rgba(255,255,255,.06)', g.c]);
-    gateBadges(s).forEach(function (b) {
-      pills.push([b.detail, '#FFD08A', 'rgba(255,140,30,.22)', 'rgba(255,175,70,.8)']);
-    });
-    if (s.flags.leveraged) pills.push([s.kind === 'inv' ? t('card_inv') : t('card_lev'), '#ffd08a', 'rgba(255,170,60,.16)', 'rgba(255,190,100,.6)']);
-    if (s.flags.new_listing) pills.push([t('card_new', { n: s.history_days }), '#b9d8ff', 'rgba(96,165,250,.15)', 'rgba(120,180,255,.6)']);
-    if (s.prev && s.prev.grade !== s.grade) pills.push([t('card_prev') + ' ' + s.prev.grade + ' → ' + s.grade, gRank(s.grade) > gRank(s.prev.grade) ? '#ff9aa3' : '#9cc2ff', 'rgba(255,255,255,.07)', 'rgba(255,255,255,.25)']);
-    ctx.font = '800 19px ' + FONT;
-    var px = lx, py = 190, rows = 1;
-    pills.forEach(function (p) {
-      var w = ctx.measureText(p[0]).width + 26;
-      if (px + w > lx + lw && px > lx) { px = lx; py += 42; rows += 1; }
-      drawPill(ctx, px, py, p[0], p[1], p[2], p[3]);
-      px += w + 8;
-    });
-    var priceY = py + 42 + 60;
+    ctx.font = '900 ' + plan.nameSize + 'px ' + FONT; ctx.fillText(nameTxt, lx, 172);
+    plan.pillPos.forEach(function (q) { drawPill(ctx, q.x, q.y, q.p[0], q.p[1], q.p[2], q.p[3], m.pillFs, m.pillH, plan.pillPad); });
     ctx.textAlign = 'left'; ctx.fillStyle = '#ffffff';
     var priceTxt = price(s.close, cur);
-    ctx.font = '900 52px ' + MONO; ctx.fillText(priceTxt, lx, priceY);
+    ctx.font = '900 ' + m.priceFs + 'px ' + MONO; ctx.fillText(priceTxt, lx, plan.priceY);
     var pw = ctx.measureText(priceTxt).width;
-    ctx.font = '800 26px ' + FONT; ctx.fillStyle = s.change_pct > 0 ? '#F6465D' : (s.change_pct < 0 ? '#4DA3FF' : '#94A3B8');
-    ctx.fillText(arrow(s.change_pct) + ' ' + pct(s.change_pct), lx + pw + 14, priceY - 3);
-    ctx.fillStyle = '#94A3B8'; ctx.font = '600 20px ' + FONT;
-    ctx.fillText(t('png_prev_close') + price(s.prev_close, cur) + ' (' + signedMoney(s.change, cur) + ')', lx, priceY + 30);
+    ctx.font = '800 ' + m.chgFs + 'px ' + FONT; ctx.fillStyle = s.change_pct > 0 ? '#F6465D' : (s.change_pct < 0 ? '#4DA3FF' : '#94A3B8');
+    ctx.fillText(arrow(s.change_pct) + ' ' + pct(s.change_pct), lx + pw + 14, plan.priceY - Math.round(m.priceFs * 0.06));
+    ctx.fillStyle = '#94A3B8'; ctx.font = '600 ' + m.prevFs + 'px ' + FONT;
+    ctx.fillText(t('png_prev_close') + price(s.prev_close, cur) + ' (' + signedMoney(s.change, cur) + ')', lx, plan.prevY);
 
-    var topEnd = Math.max(priceY + 60, by + bs + 44);
+    var topEnd = plan.topEnd;
     ctx.strokeStyle = 'rgba(255,255,255,.10)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(PAD, topEnd); ctx.lineTo(W - PAD, topEnd); ctx.stroke();
 
-    /* levels */
-    var boxY = topEnd + 22, boxH = 138, gap = 16, boxW = (innerW - gap * 2) / 3;
-    var boxes = [
-      { label: t('lv_support'), value: (cur !== 'USD' && Math.round(lv.support_min) === Math.round(lv.support_max)) ? price(lv.support_min, cur) : supportRange(lv, cur, 'short').replace('~', '–'), sub: t('lv_avg', { v: shortPrice(lv.support_avg, cur) }), color: '#b9cbe0' },
-      { label: t('lv_resistance'), value: price(lv.resistance, cur), sub: (lv.pct_to_resistance_from_support > 0 ? '+' : '') + lv.pct_to_resistance_from_support.toFixed(1) + '%', color: '#4fe0ab' },
-      { label: t('lv_exit'), value: price(lv.exit, cur), sub: lv.pct_to_exit_from_support.toFixed(1) + '%', color: '#ff8b98' }
-    ];
+    /* ---- levels ---- */
     boxes.forEach(function (b, i) {
-      var x = PAD + i * (boxW + gap);
-      rr(ctx, x, boxY, boxW, boxH, 18); ctx.fillStyle = 'rgba(255,255,255,.04)'; ctx.fill();
+      var x = PAD + i * (plan.boxW + m.boxGap);
+      rr(ctx, x, plan.boxY, plan.boxW, m.boxH, m.boxRad); ctx.fillStyle = 'rgba(255,255,255,.04)'; ctx.fill();
       ctx.strokeStyle = 'rgba(255,255,255,.09)'; ctx.lineWidth = 1.6; ctx.stroke();
       ctx.textAlign = 'center';
-      ctx.fillStyle = '#94A3B8'; ctx.font = '700 19px ' + FONT; ctx.fillText(b.label, x + boxW / 2, boxY + 36);
-      ctx.fillStyle = '#ffffff'; var vs = fitFont(ctx, b.value, '900', 30, FONT, boxW - 24);
-      ctx.font = '900 ' + vs + 'px ' + FONT; ctx.fillText(b.value, x + boxW / 2, boxY + 77);
-      ctx.fillStyle = b.color; ctx.font = '800 19px ' + FONT; ctx.fillText(b.sub, x + boxW / 2, boxY + 109);
+      ctx.fillStyle = '#94A3B8'; ctx.font = '700 ' + m.lvLabelFs + 'px ' + FONT; ctx.fillText(b.label, x + plan.boxW / 2, plan.lvLabelY);
+      ctx.fillStyle = '#ffffff'; ctx.font = '900 ' + plan.lvValueSizes[i] + 'px ' + FONT; ctx.fillText(b.value, x + plan.boxW / 2, plan.lvValueY);
+      ctx.fillStyle = b.color; ctx.font = '800 ' + m.lvSubFs + 'px ' + FONT; ctx.fillText(b.sub, x + plan.boxW / 2, plan.lvSubY);
     });
     ctx.textAlign = 'left';
-    var y = boxY + boxH + 24;
-    ctx.fillStyle = '#94A3B8'; ctx.font = '600 19px ' + FONT;
-    var noteTxt = t('lv_note', { avg: price(lv.support_avg, cur), rr: lv.risk_reward.toFixed(2), basis: langField(lv, 'resistance_basis') });
-    ctx.font = '600 ' + fitFont(ctx, noteTxt, '600', 19, FONT, innerW) + 'px ' + FONT;
-    ctx.fillText(noteTxt, PAD, y);
-    y += 14;
+    ctx.fillStyle = '#94A3B8'; ctx.font = '600 ' + plan.noteSize + 'px ' + FONT;
+    ctx.fillText(noteTxt, PAD, plan.noteY);
 
-    /* warnings / notices */
-    var notices = langList(s, 'notices');
-    if (notices.length) {
-      y += 5;
-      notices.slice(0, 3).forEach(function (n) {
-        ctx.font = '600 18px ' + FONT;
-        var lines = wrapLines(ctx, n, innerW - 40);
-        var h = lines.length * 22 + 14;
-        rr(ctx, PAD, y, innerW, h, 11);
-        ctx.fillStyle = s.flags.leveraged ? 'rgba(255,170,60,.14)' : 'rgba(96,165,250,.12)'; ctx.fill();
-        ctx.strokeStyle = s.flags.leveraged ? 'rgba(255,190,100,.4)' : 'rgba(120,180,255,.32)'; ctx.lineWidth = 1.4; ctx.stroke();
-        ctx.fillStyle = s.flags.leveraged ? '#ffd79a' : '#bcd9ff';
-        for (var li = 0; li < lines.length; li++) ctx.fillText(lines[li], PAD + 20, y + 22 + li * 22);
-        y += h + 5;
-      });
-    }
-
-    /* axes */
-    var keys = axisKeys(s);
-    y += 12;
-    ctx.fillStyle = '#94A3B8'; ctx.font = '800 17px ' + MONO; spaced(ctx, t('png_axes'), PAD, y + 15, 2);
-    y += 13;
-    var rowH = 40;
-    keys.forEach(function (k) {
-      var val = s.breakdown[k], max = s.breakdown_max[k];
-      ctx.textAlign = 'left'; ctx.fillStyle = '#CBD5E1'; ctx.font = '700 21px ' + FONT;
-      ctx.fillText(axisName(k, s), PAD, y + 27);
-      var tx = PAD + 236, tw = innerW - 236 - 104;
-      rr(ctx, tx, y + 12, tw, 14, 7); ctx.fillStyle = 'rgba(255,255,255,.08)'; ctx.fill();
-      var fw = Math.max(7, tw * Math.min(1, val / max));
-      var fg = ctx.createLinearGradient(tx, 0, tx + fw, 0); fg.addColorStop(0, g.c); fg.addColorStop(1, '#ffffff');
-      rr(ctx, tx, y + 12, fw, 14, 7); ctx.fillStyle = fg; ctx.fill();
-      ctx.textAlign = 'right'; ctx.fillStyle = '#CBD5E1'; ctx.font = '700 20px ' + MONO;
-      ctx.fillText(fmtScore(val) + '/' + max, W - PAD, y + 27);
-      ctx.textAlign = 'left';
-      y += rowH;
+    /* ---- notices ---- */
+    plan.noticesBlk.forEach(function (nb) {
+      rr(ctx, PAD, nb.y, innerW, nb.h, 12);
+      ctx.fillStyle = s.flags.leveraged ? 'rgba(255,170,60,.14)' : 'rgba(96,165,250,.12)'; ctx.fill();
+      ctx.strokeStyle = s.flags.leveraged ? 'rgba(255,190,100,.4)' : 'rgba(120,180,255,.32)'; ctx.lineWidth = 1.4; ctx.stroke();
+      ctx.fillStyle = s.flags.leveraged ? '#ffd79a' : '#bcd9ff'; ctx.font = '600 ' + m.noticeFs + 'px ' + FONT;
+      for (var li = 0; li < nb.lines.length; li++) ctx.fillText(nb.lines[li], PAD + 20, nb.y + m.noticeLh + li * m.noticeLh);
     });
 
-    /* points */
-    y += 10;
-    ctx.fillStyle = '#94A3B8'; ctx.font = '800 17px ' + MONO; spaced(ctx, t('png_points'), PAD, y + 15, 2);
-    y += 24;
-    var footTop = H - 104;
-    var PT = 21, LH = 27;
-    for (var pi = 0; pi < 4; pi++) {
-      var pk = ['trend', 'flow', 'value', 'indicators'][pi];
-      var ph = (s.phrases[state.lang] || s.phrases.ko)[pk];
-      ctx.font = '900 ' + PT + 'px ' + FONT; var tagW = ctx.measureText(ph.tag).width + 12;
-      ctx.fillStyle = g.c; ctx.fillText(ph.tag, PAD, y + PT);
-      ctx.fillStyle = '#E2E8F0'; ctx.font = '500 ' + PT + 'px ' + FONT;
-      var lines2 = wrapLines(ctx, ph.text, innerW - tagW);
-      var room = Math.floor((footTop - y) / LH);
-      if (room < 1) break;
-      if (lines2.length > 4) { lines2 = lines2.slice(0, 4); lines2[3] = lines2[3].slice(0, -1) + '…'; }
-      if (lines2.length > room) lines2 = lines2.slice(0, room);
-      for (var li2 = 0; li2 < lines2.length; li2++) ctx.fillText(lines2[li2], PAD + tagW, y + PT + li2 * LH);
-      y += lines2.length * LH + 7;
-      if (y > footTop - 8) break;
-    }
+    /* ---- axes ---- */
+    ctx.fillStyle = '#94A3B8'; ctx.font = '800 ' + m.axisHeadFs + 'px ' + MONO; spaced(ctx, t('png_axes'), PAD, plan.axisHeadY, 2);
+    keys.forEach(function (k, i) {
+      var ry = plan.rowsTop + i * m.rowH;
+      var val = s.breakdown[k], max = s.breakdown_max[k];
+      ctx.textAlign = 'left'; ctx.fillStyle = '#CBD5E1'; ctx.font = '700 ' + m.axisLabelFs + 'px ' + FONT;
+      ctx.fillText(axisName(k, s), PAD, ry + Math.round(m.rowH * 0.645));
+      var tx = PAD + 236, tw = innerW - 236 - 104;
+      var barY = ry + (m.rowH - m.barH) / 2;
+      rr(ctx, tx, barY, tw, m.barH, m.barH / 2); ctx.fillStyle = 'rgba(255,255,255,.08)'; ctx.fill();
+      var fw = Math.max(m.barH / 2, tw * Math.min(1, val / max));
+      var fg2 = ctx.createLinearGradient(tx, 0, tx + fw, 0); fg2.addColorStop(0, g.c); fg2.addColorStop(1, '#ffffff');
+      rr(ctx, tx, barY, fw, m.barH, m.barH / 2); ctx.fillStyle = fg2; ctx.fill();
+      ctx.textAlign = 'right'; ctx.fillStyle = '#CBD5E1'; ctx.font = '700 ' + m.axisScoreFs + 'px ' + MONO;
+      ctx.fillText(fmtScore(val) + '/' + max, W - PAD, ry + Math.round(m.rowH * 0.645));
+      ctx.textAlign = 'left';
+    });
 
-    /* footer */
+    /* ---- key points ---- */
+    ctx.fillStyle = '#94A3B8'; ctx.font = '800 ' + m.axisHeadFs + 'px ' + MONO; spaced(ctx, t('png_points'), PAD, plan.pointsHeadY, 2);
+    plan.points.forEach(function (pt) {
+      ctx.textAlign = 'left';
+      ctx.font = '900 ' + m.pointFs + 'px ' + FONT; ctx.fillStyle = g.c;
+      ctx.fillText(pt.tag, PAD, pt.y + m.pointFs);
+      ctx.fillStyle = '#E2E8F0'; ctx.font = '500 ' + m.pointFs + 'px ' + FONT;
+      for (var li = 0; li < pt.lines.length; li++) ctx.fillText(pt.lines[li], PAD + pt.tagW, pt.y + m.pointFs + li * m.pointLh);
+    });
+    ctx.textAlign = 'left';
+
+    /* ---- footer ---- */
     ctx.strokeStyle = 'rgba(255,255,255,.10)'; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.moveTo(PAD, footTop + 2); ctx.lineTo(W - PAD, footTop + 2); ctx.stroke();
     ctx.fillStyle = '#94A3B8'; ctx.font = '500 17px ' + FONT;
     var disc = wrapLines(ctx, t('card_disclaimer'), innerW);
