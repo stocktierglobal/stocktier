@@ -2,21 +2,33 @@ name: Update Stocktier Global (data + SEO)
 
 on:
   schedule:
+    # TW: 평일(월~금) 15:00 KST 하루 1회 (UTC 06:00)
+    - cron: "0 6 * * 1-5"
+    # AU: 평일(월~금) 15:10 KST 하루 1회 (UTC 06:10)
+    - cron: "10 6 * * 1-5"
     # JP: 평일(월~금) 16:10 KST 하루 1회
     - cron: "10 7 * * 1-5"
+    # ID: 평일(월~금) 17:00 KST 하루 1회 (UTC 08:00)
+    - cron: "0 8 * * 1-5"
     # HK: 평일(월~금) 17:40 KST 하루 1회
     - cron: "40 8 * * 1-5"
+    # IN: 평일(월~금) 18:00 KST 하루 1회 (UTC 09:00)
+    - cron: "0 9 * * 1-5"
     # KR: 평일(월~금) 18:10 KST 하루 1회
     - cron: "10 9 * * 1-5"
     # US: 화~토 07:30 KST 하루 1회 (UTC 기준 전날 월~금 22:30)
     - cron: "30 22 * * 1-5"
+    # CA: 화~토 08:10 KST 하루 1회 (UTC 기준 전날 월~금 23:10)
+    - cron: "10 23 * * 1-5"
+    # EU: 화~토 08:20 KST 하루 1회 (UTC 기준 전날 월~금 23:20)
+    - cron: "20 23 * * 1-5"
   workflow_dispatch:
     inputs:
       market:
-        description: "수동 실행할 시장 (kr, us, jp, hk, all)"
+        description: "수동 실행할 시장 (kr, us, jp, hk, tw, in, ca, au, eu, id, all)"
         type: choice
         default: all
-        options: [all, kr, us, jp, hk]
+        options: [all, kr, us, jp, hk, tw, in, ca, au, eu, id]
 
 permissions:
   contents: write
@@ -28,7 +40,7 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 50
     defaults:
       run:
         working-directory: stocktier
@@ -51,14 +63,26 @@ jobs:
         run: |
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
             MARKET="${{ inputs.market }}"
+          elif [ "${{ github.event.schedule }}" = "0 6 * * 1-5" ]; then
+            MARKET="tw"
+          elif [ "${{ github.event.schedule }}" = "10 6 * * 1-5" ]; then
+            MARKET="au"
           elif [ "${{ github.event.schedule }}" = "10 7 * * 1-5" ]; then
             MARKET="jp"
+          elif [ "${{ github.event.schedule }}" = "0 8 * * 1-5" ]; then
+            MARKET="id"
           elif [ "${{ github.event.schedule }}" = "40 8 * * 1-5" ]; then
             MARKET="hk"
+          elif [ "${{ github.event.schedule }}" = "0 9 * * 1-5" ]; then
+            MARKET="in"
           elif [ "${{ github.event.schedule }}" = "10 9 * * 1-5" ]; then
             MARKET="kr"
           elif [ "${{ github.event.schedule }}" = "30 22 * * 1-5" ]; then
             MARKET="us"
+          elif [ "${{ github.event.schedule }}" = "10 23 * * 1-5" ]; then
+            MARKET="ca"
+          elif [ "${{ github.event.schedule }}" = "20 23 * * 1-5" ]; then
+            MARKET="eu"
           else
             MARKET="all"
           fi
@@ -69,7 +93,7 @@ jobs:
           python3 - <<'PY'
           import json, subprocess
           old = {}
-          for mk in ("kr", "us", "jp", "hk"):
+          for mk in ("kr", "us", "jp", "hk", "tw", "in", "ca", "au", "eu", "id"):
               try:
                   raw = subprocess.check_output([
                       "git", "show", f"HEAD:stocktier/site/data/{mk}_latest.json"
@@ -81,17 +105,41 @@ jobs:
               json.dump(old, f, ensure_ascii=False)
           PY
 
+      - name: "TW — fetch (15:00 KST) → score → --check → site/SEO build"
+        if: steps.pick.outputs.market == 'tw' || steps.pick.outputs.market == 'all'
+        run: |
+          python3 src/fetch_us.py --market tw --refresh
+          python3 run.py --market tw --check
+
+      - name: "AU — fetch (15:10 KST) → score → --check → site/SEO build"
+        if: steps.pick.outputs.market == 'au' || steps.pick.outputs.market == 'all'
+        run: |
+          python3 src/fetch_us.py --market au --refresh
+          python3 run.py --market au --check
+
       - name: "JP — fetch (16:10 KST) → score → --check → site/SEO build"
         if: steps.pick.outputs.market == 'jp' || steps.pick.outputs.market == 'all'
         run: |
           python3 src/fetch_us.py --market jp --refresh
           python3 run.py --market jp --check
 
+      - name: "ID — fetch (17:00 KST) → score → --check → site/SEO build"
+        if: steps.pick.outputs.market == 'id' || steps.pick.outputs.market == 'all'
+        run: |
+          python3 src/fetch_us.py --market id --refresh
+          python3 run.py --market id --check
+
       - name: "HK — fetch (17:40 KST) → score → --check → site/SEO build"
         if: steps.pick.outputs.market == 'hk' || steps.pick.outputs.market == 'all'
         run: |
           python3 src/fetch_us.py --market hk --refresh
           python3 run.py --market hk --check
+
+      - name: "IN — fetch (18:00 KST) → score → --check → site/SEO build"
+        if: steps.pick.outputs.market == 'in' || steps.pick.outputs.market == 'all'
+        run: |
+          python3 src/fetch_us.py --market in --refresh
+          python3 run.py --market in --check
 
       - name: "KR — fetch (18:10 KST) → score → --check → site/SEO build"
         if: steps.pick.outputs.market == 'kr' || steps.pick.outputs.market == 'all'
@@ -105,6 +153,18 @@ jobs:
           python3 src/fetch_us.py --refresh
           python3 run.py --market us --check
 
+      - name: "CA — fetch (Tue–Sat 08:10 KST) → score → --check → site/SEO build"
+        if: steps.pick.outputs.market == 'ca' || steps.pick.outputs.market == 'all'
+        run: |
+          python3 src/fetch_us.py --market ca --refresh
+          python3 run.py --market ca --check
+
+      - name: "EU — fetch (Tue–Sat 08:20 KST) → score → --check → site/SEO build"
+        if: steps.pick.outputs.market == 'eu' || steps.pick.outputs.market == 'all'
+        run: |
+          python3 src/fetch_us.py --market eu --refresh
+          python3 run.py --market eu --check
+
       - name: Detect new trading day
         id: change
         run: |
@@ -112,7 +172,7 @@ jobs:
           import json, os
           prev = json.load(open("/tmp/stocktier_prev_base.json", encoding="utf-8"))
           target = "${{ steps.pick.outputs.market }}"
-          keys = ["kr", "us", "jp", "hk"] if target == "all" else [target]
+          keys = ["kr", "us", "jp", "hk", "tw", "in", "ca", "au", "eu", "id"] if target == "all" else [target]
           new = {}
           for mk in keys:
               p = f"site/data/{mk}_latest.json"
@@ -138,7 +198,7 @@ jobs:
           cd "$GITHUB_WORKSPACE"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add stocktier/site stocktier/data/processed stocktier/data/raw stocktier/data/raw_us stocktier/data/raw_jp stocktier/data/raw_hk stocktier/config/universe/us_overrides.csv
+          git add stocktier/site stocktier/data/processed stocktier/data/raw stocktier/data/raw_us stocktier/data/raw_jp stocktier/data/raw_hk stocktier/data/raw_tw stocktier/data/raw_in stocktier/data/raw_ca stocktier/data/raw_au stocktier/data/raw_eu stocktier/data/raw_id stocktier/config/universe/*_overrides.csv
           if [ -d mini-apps/stocktier ]; then git add mini-apps/stocktier; fi
           if git diff --cached --quiet; then
             exit 0
