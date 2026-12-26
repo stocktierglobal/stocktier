@@ -355,7 +355,7 @@
     if (s == null) s = I18N.ko[k] || k;
     return String(s).replace(/\{(\w+)\}/g, function (m, key) { return (vars && vars[key] != null) ? vars[key] : ''; });
   }
-  var LANGS = ['ko', 'en', 'ja', 'zh'];
+  var LANGS = ['en', 'ko', 'ja', 'zh'];
   var LANG_NAME = { ko: '한국어', en: 'English', ja: '日本語', zh: '简体中文' };
   function L() { return state.lang === 'en'; }
   function langField(o, key) {
@@ -959,9 +959,10 @@
   /* ================= visitors ================= */
   function todayKST() { return new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10); }
   function renderVisitors(today, total, local) {
-    $('visitors').innerHTML = '<span class="vstat"><span>' + esc(t('visitors_today')) + '</span><b>' + group3(today) + '</b></span>' +
-      '<span class="vstat"><span>' + esc(t('visitors_total')) + '</span><b>' + group3(total) + '</b></span>' +
-      '<span class="vnote">' + esc(local ? t('visitors_local') : t('visitors_live')) + '</span>';
+    /* Visitor stats are always shown in English, regardless of the selected UI language. */
+    $('visitors').innerHTML = '<span class="vstat"><span>Visitors today</span><b>' + group3(today) + '</b></span>' +
+      '<span class="vstat"><span>Total visitors</span><b>' + group3(total) + '</b></span>' +
+      '<span class="vnote">' + esc(local ? 'counted on this device' : 'live count') + '</span>';
   }
   var backendPromise = null;
   function fallbackStats() {

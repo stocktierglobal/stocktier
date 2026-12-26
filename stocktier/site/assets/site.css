@@ -219,7 +219,14 @@ td.num, th.num { text-align: right; font-family: "JetBrains Mono", ui-monospace,
 /* ---------- Responsive ---------- */
 @media (max-width: 720px) {
   .wrap { padding: 0 16px; }
+  /* Two-row mobile header: brand + language switch on row 1, full-width nav on row 2 (no clipped "Tier b") */
+  .head-row { flex-wrap: wrap; gap: 6px 10px; min-height: 0; padding-top: 8px; padding-bottom: 8px; }
+  .brand { order: 1; }
+  .lang-switch { order: 2; margin-left: auto; }
+  .site-nav { order: 3; flex: 1 0 100%; margin-left: 0; gap: 0; }
+  html { scroll-padding-top: 104px; }
   .site-nav a { padding: 6px 7px; font-size: 12.5px; }
+  .term { scroll-margin-top: 108px; }
   .site-url { display: none; }
   .grid, .grid.g3, .grid.g4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .toc ol { columns: 1; }

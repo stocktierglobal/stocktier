@@ -196,8 +196,8 @@ def header_html(prefix, active=None):
       {nav("about", "소개", "About", prefix + "about/")}
     </nav>
     <div class="lang-switch" role="group" aria-label="Language">
-      <button type="button" data-set-lang="ko" aria-pressed="false">KO</button>
       <button type="button" data-set-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-set-lang="ko" aria-pressed="false">KO</button>
       <button type="button" data-set-lang="ja" aria-pressed="false">JA</button>
       <button type="button" data-set-lang="zh" aria-pressed="false">ZH</button>
     </div>
@@ -219,7 +219,7 @@ def footer_html(prefix):
       {nav}
     </nav>
     <p class="foot-disc"><span data-lang="ko">본 페이지는 공개 시세 기반 정량 계산 참고치이며 매매 추천·투자 자문이 아닙니다. 최종 판단과 책임은 투자자 본인에게 있습니다.</span><span data-lang="en">Reference figures are quantitative calculations from public market data, not investment advice or a recommendation. Final decisions and responsibility rest with the investor.</span></p>
-    <div class="foot-copy"><span>© 2026 Stocktier Global · stocktierglobal.com</span><span data-lang="ko">by 희맨 (Hee-Man)</span><span data-lang="en">by Hee-Man</span></div>
+    <div class="foot-copy"><span>© 2026 Stocktier Global · stocktierglobal.com</span></div>
   </div>
 </footer>'''
 

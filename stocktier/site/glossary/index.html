@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -15,13 +15,13 @@
   gtag('config', 'G-6FMZCMGSNY');
 </script>
 <!-- GA4:END -->
-<title>주식 퀀트 지표 용어사전 — 이동평균 정배열·볼린저밴드·RSI·ATR·손익비·변동성 감쇠 | Stocktier Global</title>
-<meta name="description" content="이동평균선 정배열·역배열, 볼린저밴드(20,2), RSI(14), ATR(14), 지수 대비 상대강도(RS), PER·PBR 밸류에이션, 손익비(Risk-Reward Ratio), 변동성 감쇠(Volatility Decay) 등 Stocktier Global이 쓰는 주식 퀀트 지표를 공식과 예시로 설명하는 용어사전.">
+<title data-ko="주식 퀀트 지표 용어사전 — 이동평균 정배열·볼린저밴드·RSI·ATR·손익비·변동성 감쇠 | Stocktier Global" data-en="Quant Indicator Glossary | Stocktier Global">Quant Indicator Glossary | Stocktier Global</title>
+<meta name="description" content="Quant indicators on the Stocktier Global scorecard explained as definition, formula, how the service uses it and a numeric example: MA alignment, Bollinger Bands (20,2), RSI (14), ATR (14), relative strength, PER, PBR, risk/reward, volatility decay and more." data-ko="이동평균선 정배열·역배열, 볼린저밴드(20,2), RSI(14), ATR(14), 지수 대비 상대강도(RS), PER·PBR 밸류에이션, 손익비(Risk-Reward Ratio), 변동성 감쇠(Volatility Decay) 등 Stocktier Global이 쓰는 주식 퀀트 지표를 공식과 예시로 설명하는 용어사전." data-en="Quant indicators on the Stocktier Global scorecard explained as definition, formula, how the service uses it and a numeric example: MA alignment, Bollinger Bands (20,2), RSI (14), ATR (14), relative strength, PER, PBR, risk/reward, volatility decay and more.">
 <link rel="canonical" href="https://stocktierglobal.com/glossary/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Stocktier Global">
-<meta property="og:title" content="주식 퀀트 지표 용어사전 | Stocktier Global">
-<meta property="og:description" content="이동평균 정배열·역배열, 볼린저밴드(20,2), RSI(14), ATR(14), 상대강도(RS), PER/PBR, 손익비, 변동성 감쇠까지 공식과 예시로 읽는 주식 퀀트 지표 용어사전.">
+<meta property="og:title" content="Quant Indicator Glossary | Stocktier Global">
+<meta property="og:description" content="MA alignment, Bollinger Bands (20,2), RSI (14), ATR (14), relative strength, PER/PBR, risk/reward and volatility decay — definitions, formulas and examples.">
 <meta property="og:url" content="https://stocktierglobal.com/glossary/">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%23FACC15'/%3E%3Crect x='4' y='13' width='4' height='7' rx='1' fill='%230B0C10'/%3E%3Crect x='10' y='8' width='4' height='12' rx='1' fill='%230B0C10'/%3E%3Crect x='16' y='4' width='4' height='16' rx='1' fill='%230B0C10'/%3E%3C/svg%3E">
@@ -46,8 +46,8 @@
       <a href="../about/"><span data-lang="ko">소개</span><span data-lang="en">About</span></a>
     </nav>
     <div class="lang-switch" role="group" aria-label="Language">
-      <button type="button" data-set-lang="ko" aria-pressed="false">KO</button>
       <button type="button" data-set-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-set-lang="ko" aria-pressed="false">KO</button>
       <button type="button" data-set-lang="ja" aria-pressed="false">JA</button>
       <button type="button" data-set-lang="zh" aria-pressed="false">ZH</button>
     </div>
@@ -285,7 +285,6 @@ R(1단위 위험) = 지지 평균 − 하방 이탈
 
   <article class="term" id="en-ma-alignment">
     <h2>Moving Average Alignment — Bullish / Bearish</h2>
-    <div class="en-name">이동평균선 정배열 / 역배열</div>
     <p>A moving average (MA) plots the average closing price over a window. When price and the short-, mid- and long-term MAs line up from shortest at the top to longest at the bottom, it is <b>bullish alignment</b>; the reverse order is <b>bearish alignment</b>.</p>
     <div class="formula">Bullish: price &gt; MA20 &gt; MA60 &gt; MA120
 Bearish: price &lt; MA20 &lt; MA60 &lt; MA120</div>
@@ -298,7 +297,6 @@ Bearish: price &lt; MA20 &lt; MA60 &lt; MA120</div>
 
   <article class="term" id="en-bollinger">
     <h2>Bollinger Bands (20, 2)</h2>
-    <div class="en-name">볼린저밴드 (20, 2)</div>
     <p>A 20-day moving average (the midline) with bands drawn two standard deviations above and below. They show where price sits inside its recent range and whether volatility is expanding.</p>
     <div class="formula">Midline = MA20
 Upper band = MA20 + 2 × SD(20)
@@ -312,7 +310,6 @@ Lower band = MA20 − 2 × SD(20)</div>
 
   <article class="term" id="en-rsi">
     <h2>RSI (14) — Relative Strength Index</h2>
-    <div class="en-name">상대강도지수 (14)</div>
     <p>A 0–100 momentum oscillator comparing the average size of up days with the average size of down days over the last 14 sessions. Readings above 70 are commonly called overbought and below 30 oversold, but it is best used as a gauge of trend health rather than a standalone signal.</p>
     <div class="formula">RS = (14-day average gain) ÷ (14-day average loss)
 RSI = 100 − 100 ÷ (1 + RS)</div>
@@ -325,7 +322,6 @@ RSI = 100 − 100 ÷ (1 + RS)</div>
 
   <article class="term" id="en-atr">
     <h2>ATR (14) — Average True Range</h2>
-    <div class="en-name">평균 진폭 (14)</div>
     <p>A volatility measure showing how much price travels in a day over the last 14 sessions, including gaps. It averages the True Range.</p>
     <div class="formula">True Range = max(high − low, |high − prev close|, |low − prev close|)
 ATR(14) = 14-day average of True Range (Wilder)
@@ -338,7 +334,6 @@ ATR%   = ATR ÷ price × 100</div>
 
   <article class="term" id="en-relative-strength">
     <h2>Relative Strength vs Benchmark Index (RS)</h2>
-    <div class="en-name">지수 대비 상대강도</div>
     <p>How much more a stock rose (or less it fell) than its benchmark index over the same window. Not to be confused with RSI: RSI compares a stock's own up and down moves, while <b>relative strength here is excess return</b>.</p>
     <div class="formula">Excess return (%p) = ((stock 10-day − index 10-day)
                     + (stock 20-day − index 20-day)) ÷ 2</div>
@@ -350,7 +345,6 @@ ATR%   = ATR ÷ price × 100</div>
 
   <article class="term" id="en-per">
     <h2>PER — Price-to-Earnings Ratio</h2>
-    <div class="en-name">주가수익비율</div>
     <p>How many times earnings the share price trades at. It is most meaningful versus peers in the same industry and growth stage.</p>
     <div class="formula">PER = share price ÷ EPS
     = market cap ÷ net income</div>
@@ -362,7 +356,6 @@ ATR%   = ATR ÷ price × 100</div>
 
   <article class="term" id="en-pbr">
     <h2>PBR — Price-to-Book Ratio</h2>
-    <div class="en-name">주가순자산비율</div>
     <p>The share price relative to book value per share. Below 1.0x means the market values the company below its net assets, but what counts as “normal” differs sharply by industry.</p>
     <div class="formula">PBR = share price ÷ book value per share (BPS)
     = market cap ÷ total equity</div>
@@ -374,7 +367,6 @@ ATR%   = ATR ÷ price × 100</div>
 
   <article class="term" id="en-risk-reward">
     <h2>Risk-Reward Ratio (R/R)</h2>
-    <div class="en-name">손익비</div>
     <p>The expected reward compared with the risk taken. A ratio of 1.5 means risking 1 to aim for 1.5; higher is more favourable.</p>
     <div class="formula">R/R = (resistance − support average) ÷ (support average − exit)
 R (one risk unit) = support average − exit
@@ -387,7 +379,6 @@ target resistance = support average + k × R   (S·A: k=2.0 / B·C: k=1.5)</div>
 
   <article class="term" id="en-volatility-decay">
     <h2>Volatility Decay (Beta Slippage)</h2>
-    <div class="en-name">변동성 감쇠</div>
     <p>In ETFs that track a <b>multiple of daily returns</b>, compounding causes the product's value to erode even if the underlying index ends up flat after moving up and down. It is a structural cost of daily rebalancing.</p>
     <div class="formula">Underlying +10% then −9.09% returns to 1.00
 2x leveraged: (1 + 0.20) × (1 − 0.1818) = 0.982 → −1.8%
@@ -399,7 +390,6 @@ target resistance = support average + k × R   (S·A: k=2.0 / B·C: k=1.5)</div>
 
   <article class="term" id="en-trading-value">
     <h2>Trading Value &amp; Volume Ratio</h2>
-    <div class="en-name">거래대금 · 거래량 비율</div>
     <p><b>Volume</b> is the number of shares traded in a day; <b>trading value</b> is volume × price, i.e. the amount of money that changed hands. US stocks and ETFs are scored on trading value so that higher-priced shares are compared fairly.</p>
     <div class="formula">Volume ratio (%) = today's volume ÷ 20-day average volume × 100
 5-day fund-flow trend (%) = 5-day average trading value ÷ prior 20-day average × 100</div>
@@ -411,7 +401,6 @@ target resistance = support average + k × R   (S·A: k=2.0 / B·C: k=1.5)</div>
 
   <article class="term" id="en-investor-flow">
     <h2>Investor Flow — Foreign &amp; Institutional Net Buying</h2>
-    <div class="en-name">수급 (외국인·기관 순매수)</div>
     <p>Who is the net buyer (buys minus sells). Korean exchanges publish daily foreign and institutional net buying, revealing flows that can move against retail investors.</p>
     <h3>In Stocktier</h3>
     <p>For Korean stocks, 15 of the 25 flow points go to <b>foreign and institutional net buying on 3+ of the last 5 sessions</b> (both sides 15; at least one side 9). US stocks lack comparable daily investor flow data and use trading value instead.</p>
@@ -421,7 +410,6 @@ target resistance = support average + k × R   (S·A: k=2.0 / B·C: k=1.5)</div>
 
   <article class="term" id="en-support-resistance">
     <h2>Support / Resistance / Downside Exit Reference Lines</h2>
-    <div class="en-name">지지 · 저항 · 하방 이탈 참고선</div>
     <p>A <b>support zone</b> is where buying may appear on a pullback; <b>resistance</b> is a price where selling pressure may appear on the way up; a <b>downside exit line</b> is the risk-management reference if support breaks. Stocktier Global calculates them mechanically from moving averages, Bollinger Bands and ATR.</p>
     <div class="formula">support top    = close ≥ MA20 ? min(close, MA5) : close
 support bottom = close ≥ MA20 ? max(midline, close − 0.8×ATR) : max(lower band, 20-day low)
@@ -432,7 +420,6 @@ resistance (S·A) = min(support avg + 2R, max(Bollinger upper, 60-day high))</di
 
   <article class="term" id="en-harmonic-mean">
     <h2>Cap-weighted Harmonic Mean</h2>
-    <div class="en-name">시가총액 가중 조화평균</div>
     <p>A way to average peer PER or PBR that weights larger companies more heavily while keeping loss-makers (negative PER) and extreme values from distorting the average. Only positive values are used.</p>
     <div class="formula">Weighted harmonic mean = Σ market cap ÷ Σ (market cap ÷ metric)</div>
     <h3>In Stocktier</h3>
@@ -441,7 +428,6 @@ resistance (S·A) = min(support avg + 2R, max(Bollinger upper, 60-day high))</di
 
   <article class="term" id="en-tier-gate">
     <h2>Tier Grades S / A / B / C and Gates</h2>
-    <div class="en-name">티어와 게이트</div>
     <p>The 100-point total maps to <b>S (88+) · A (72–87) · B (55–71) · C (below 55)</b>. The score alone does not decide the tier: <b>gates</b> check trend, relative strength, bullish alignment and risk/reward before a higher grade is granted.</p>
     <div class="table-wrap">
       <table>
@@ -474,7 +460,7 @@ resistance (S·A) = min(support avg + 2R, max(Bollinger upper, 60-day high))</di
       <a href="../disclaimer/"><span data-lang="ko">투자 유의·면책</span><span data-lang="en">Disclaimer</span></a>
     </nav>
     <p class="foot-disc"><span data-lang="ko">본 페이지는 공개 시세 기반 정량 계산 참고치이며 매매 추천·투자 자문이 아닙니다. 최종 판단과 책임은 투자자 본인에게 있습니다.</span><span data-lang="en">Reference figures are quantitative calculations from public market data, not investment advice or a recommendation. Final decisions and responsibility rest with the investor.</span></p>
-    <div class="foot-copy"><span>© 2026 Stocktier Global · stocktierglobal.com</span><span data-lang="ko">by 희맨 (Hee-Man)</span><span data-lang="en">by Hee-Man</span></div>
+    <div class="foot-copy"><span>© 2026 Stocktier Global · stocktierglobal.com</span></div>
   </div>
 </footer>
 </body>

@@ -1,11 +1,11 @@
-/* Stocktier Global — static page language switch (KO / EN / JA / ZH)
+/* Stocktier Global — static page language switch (EN / KO / JA / ZH)
    Guides and stock pages are written in Korean and English; Japanese and Simplified Chinese
    selections switch the header/app language and fall back to the English text. */
 (function () {
   'use strict';
   var KEY = 'stg_site_lang';
   var APP_KEY = 'stg_lang';
-  var LANGS = ['ko', 'en', 'ja', 'zh'];
+  var LANGS = ['en', 'ko', 'ja', 'zh'];
   var NOTE = {
     ja: 'このガイドページは現在、韓国語・英語のみで提供しています（日本語選択時は英語で表示）。ティアボードは日本語でもご覧いただけます。',
     zh: '本指南页面目前仅提供韩语和英语（选择中文时显示英文）。分级看板支持简体中文。'

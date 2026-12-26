@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -15,13 +15,13 @@
   gtag('config', 'G-6FMZCMGSNY');
 </script>
 <!-- GA4:END -->
-<title>지표 산출 가이드 · 스코어링 방법론 | Stocktier Global</title>
-<meta name="description" content="Stocktier Global의 5대 영역 100점 배점(추세·상대강도·수급·모멘텀·가치), S/A/B/C 등급 게이트와 방어 규칙, 지지·저항·이탈 참고선 산식, ETF 4축·레버리지 상한·신규 상장 결측 보정까지 산출 방법론을 예시와 함께 설명합니다.">
+<title data-ko="지표 산출 가이드 · 스코어링 방법론 | Stocktier Global" data-en="Scoring Methodology &amp; Indicator Guide | Stocktier Global">Scoring Methodology &amp; Indicator Guide | Stocktier Global</title>
+<meta name="description" content="How Stocktier Global scores stocks and ETFs: the 5-axis 100-point breakdown (trend, relative strength, flow, momentum, valuation), S/A/B/C grade gates and guardrails, support/resistance/exit formulas, ETF 4-axis model, leverage cap and new-listing adjustments." data-ko="Stocktier Global의 5대 영역 100점 배점(추세·상대강도·수급·모멘텀·가치), S/A/B/C 등급 게이트와 방어 규칙, 지지·저항·이탈 참고선 산식, ETF 4축·레버리지 상한·신규 상장 결측 보정까지 산출 방법론을 예시와 함께 설명합니다." data-en="How Stocktier Global scores stocks and ETFs: the 5-axis 100-point breakdown (trend, relative strength, flow, momentum, valuation), S/A/B/C grade gates and guardrails, support/resistance/exit formulas, ETF 4-axis model, leverage cap and new-listing adjustments.">
 <link rel="canonical" href="https://stocktierglobal.com/methodology/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Stocktier Global">
-<meta property="og:title" content="지표 산출 가이드 · 스코어링 방법론 | Stocktier Global">
-<meta property="og:description" content="5대 영역 100점 배점, S/A/B/C 게이트와 방어 규칙, 지지·저항·이탈 참고선 산식, ETF 4축·레버리지 상한·신규 상장 결측 보정을 예시 표로 정리한 Stocktier Global 산출 가이드.">
+<meta property="og:title" content="Scoring Methodology &amp; Indicator Guide | Stocktier Global">
+<meta property="og:description" content="The 5-axis 100-point model, S/A/B/C gates and guardrails, support/resistance/exit formulas, ETF 4-axis model, leverage cap and new-listing adjustments, with worked examples.">
 <meta property="og:url" content="https://stocktierglobal.com/methodology/">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%23FACC15'/%3E%3Crect x='4' y='13' width='4' height='7' rx='1' fill='%230B0C10'/%3E%3Crect x='10' y='8' width='4' height='12' rx='1' fill='%230B0C10'/%3E%3Crect x='16' y='4' width='4' height='16' rx='1' fill='%230B0C10'/%3E%3C/svg%3E">
@@ -46,8 +46,8 @@
       <a href="../about/"><span data-lang="ko">소개</span><span data-lang="en">About</span></a>
     </nav>
     <div class="lang-switch" role="group" aria-label="Language">
-      <button type="button" data-set-lang="ko" aria-pressed="false">KO</button>
       <button type="button" data-set-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-set-lang="ko" aria-pressed="false">KO</button>
       <button type="button" data-set-lang="ja" aria-pressed="false">JA</button>
       <button type="button" data-set-lang="zh" aria-pressed="false">ZH</button>
     </div>
@@ -61,14 +61,14 @@
   <div class="page-hero">
     <span class="eyebrow">Methodology</span>
     <h1>지표 산출 가이드 &amp; 스코어링 방법론</h1>
-    <p class="lead">Stocktier Global은 미국 181종목·ETF, 한국 80종목, 일본 50종목, 홍콩/중국 50종목(총 361개)의 일봉 시세를 같은 규칙으로 계산해 <b>S · A · B · C</b> 티어와 해석 문구, 지지·저항·이탈 참고선을 매일 만들어 냅니다. 이 페이지는 점수가 어떻게 나오고 등급이 어떻게 정해지는지, 어떤 방어 규칙이 작동하는지를 투명하게 공개합니다.</p>
+    <p class="lead">Stocktier Global은 미국 181종목·ETF, 한국 80종목, 일본 51종목, 홍콩/중국 50종목(총 362개)의 일봉 시세를 같은 규칙으로 계산해 <b>S · A · B · C</b> 티어와 해석 문구, 지지·저항·이탈 참고선을 매일 만들어 냅니다. 이 페이지는 점수가 어떻게 나오고 등급이 어떻게 정해지는지, 어떤 방어 규칙이 작동하는지를 투명하게 공개합니다.</p>
     <div class="meta-line"><span>기준 데이터 · <b>정규장 일봉 OHLCV</b></span><span>기준 예시 · <b>2026-12-24 종가</b></span><span>스코어링 버전 · <b>v6-global-1.0</b></span></div>
   </div>
 
   <div class="grid g4" style="margin-top:18px">
     <div class="tile"><div class="t-k">Total</div><div class="t-v">100<span style="font-size:13px">점</span></div><div class="t-s">5대 영역 합산 (ETF는 4축)</div></div>
     <div class="tile"><div class="t-k">Grades</div><div class="t-v">S·A·B·C</div><div class="t-s">88 / 72 / 55점 컷 + 게이트</div></div>
-    <div class="tile"><div class="t-k">Coverage</div><div class="t-v">361</div><div class="t-s">US 181 · KR 80 · JP 50 · HK 50</div></div>
+    <div class="tile"><div class="t-k">Coverage</div><div class="t-v">362</div><div class="t-s">US 181 · KR 80 · JP 51 · HK 50</div></div>
     <div class="tile"><div class="t-k">Update</div><div class="t-v">Daily</div><div class="t-s">KR 평일 18:10 · US 화~토 07:30 KST</div></div>
   </div>
 
@@ -89,7 +89,7 @@
   </div>
 
   <h2 id="universe">1. 평가 대상과 커버리지</h2>
-  <p>Stocktier Global v6 유니버스는 <b>미국 181종목·ETF + 한국 80종목 + 일본 50종목 + 홍콩/중국 50종목 = 총 361개</b>입니다. 우선순위와 유동성을 기준으로 뽑은 대표 종목을 매일 같은 잣대로 비교하기 위한 표본이며, 일본·홍콩/중국 종목은 Yahoo Finance 1년 일봉이 누락 없이 완전하고 최신 거래일이 시장 지수(Nikkei 225 · Hang Seng)와 일치하며 펀더멘털 조회가 안정적인 종목만 편입했습니다.</p>
+  <p>Stocktier Global v6 유니버스는 <b>미국 181종목·ETF + 한국 80종목 + 일본 51종목 + 홍콩/중국 50종목 = 총 362개</b>입니다. 우선순위와 유동성을 기준으로 뽑은 대표 종목을 매일 같은 잣대로 비교하기 위한 표본이며, 일본·홍콩/중국 종목은 Yahoo Finance 1년 일봉이 누락 없이 완전하고 최신 거래일이 시장 지수(Nikkei 225 · Hang Seng)와 일치하며 펀더멘털 조회가 안정적인 종목만 편입했습니다.</p>
   <div class="table-wrap">
     <table>
       <thead><tr><th>시장</th><th>구성</th><th class="num">종목 수</th><th>선정 기준</th></tr></thead>
@@ -100,7 +100,7 @@
         <tr><td>AI·반도체·메모리·파운드리</td><td class="num">41</td><td>AI·반도체 밸류체인 대표 주도주</td></tr>
         <tr><td>빅테크·플랫폼·고변동 성장주</td><td class="num">61</td><td>빅테크·플랫폼·고성장·고변동 종목</td></tr>
         <tr><td>균형형 섹터 주도주</td><td class="num">50</td><td>섹터 균형·방어 성격의 주도주</td></tr>
-        <tr><td rowspan="4"><b>일본 (JP)</b></td><td>반도체·전자·IT·통신</td><td class="num">20</td><td>도쿄일렉트론, 어드반테스트, 소니그룹, 키엔스, 소프트뱅크그룹 등</td></tr>
+        <tr><td rowspan="4"><b>일본 (JP)</b></td><td>반도체·전자·IT·통신</td><td class="num">21</td><td>도쿄일렉트론, 어드반테스트, 소니그룹, 키엔스, 소프트뱅크그룹, 키옥시아 등</td></tr>
         <tr><td>자동차·중공업·소재·에너지</td><td class="num">8</td><td>도요타자동차, 미쓰비시중공업, 신에쓰화학, 일본제철, INPEX 등</td></tr>
         <tr><td>금융·상사·부동산</td><td class="num">10</td><td>미쓰비시UFJ, 미쓰이물산, 미쓰비시상사, 이토추상사, 미쓰이부동산 등</td></tr>
         <tr><td>소비재·헬스케어·엔터</td><td class="num">12</td><td>패스트리테일링, 닌텐도, 다케다제약, 다이이찌산쿄, 산리오 등</td></tr>
@@ -366,14 +366,14 @@ B · C 등급
   <div class="page-hero">
     <span class="eyebrow">Methodology</span>
     <h1>Scoring Methodology &amp; Indicator Guide</h1>
-    <p class="lead">Stocktier Global scores <b>181 US stocks &amp; ETFs</b>, <b>80 Korean stocks</b>, <b>50 Japanese stocks</b> and <b>50 Hong Kong / China stocks</b> (361 in total) with one consistent rule set, producing daily <b>S · A · B · C</b> tiers, plain-language notes and support / resistance / exit reference lines. This page explains how scores are built, how grades are decided and which guardrails apply.</p>
+    <p class="lead">Stocktier Global scores <b>181 US stocks &amp; ETFs</b>, <b>80 Korean stocks</b>, <b>51 Japanese stocks</b> and <b>50 Hong Kong / China stocks</b> (362 in total) with one consistent rule set, producing daily <b>S · A · B · C</b> tiers, plain-language notes and support / resistance / exit reference lines. This page explains how scores are built, how grades are decided and which guardrails apply.</p>
     <div class="meta-line"><span>Data · <b>Regular-session daily OHLCV</b></span><span>Example date · <b>2026-12-24 close</b></span><span>Scoring version · <b>v6-global-1.0</b></span></div>
   </div>
 
   <div class="grid g4" style="margin-top:18px">
     <div class="tile"><div class="t-k">Total</div><div class="t-v">100<span style="font-size:13px">pts</span></div><div class="t-s">Five axes summed (four for ETFs)</div></div>
     <div class="tile"><div class="t-k">Grades</div><div class="t-v">S·A·B·C</div><div class="t-s">88 / 72 / 55 cut-offs + gates</div></div>
-    <div class="tile"><div class="t-k">Coverage</div><div class="t-v">361</div><div class="t-s">US 181 · KR 80 · JP 50 · HK 50</div></div>
+    <div class="tile"><div class="t-k">Coverage</div><div class="t-v">362</div><div class="t-s">US 181 · KR 80 · JP 51 · HK 50</div></div>
     <div class="tile"><div class="t-k">Update</div><div class="t-v">Daily</div><div class="t-s">KR weekdays 18:10 · US Tue–Sat 07:30 KST</div></div>
   </div>
 
@@ -394,7 +394,7 @@ B · C 등급
   </div>
 
   <h2 id="en-universe">1. Universe &amp; coverage</h2>
-  <p>The v6 universe covers <b>181 US stocks/ETFs, 80 Korean stocks, 50 Japanese stocks and 50 Hong Kong / China stocks — 361 instruments in total</b>, chosen for liquidity and representativeness so they can be compared on the same yardstick every day. Japanese and Hong Kong/China names are included only when the Yahoo Finance 1-year daily history is complete, the latest session matches the market index (Nikkei 225 / Hang Seng) and fundamentals are stable.</p>
+  <p>The v6 universe covers <b>181 US stocks/ETFs, 80 Korean stocks, 51 Japanese stocks and 50 Hong Kong / China stocks — 362 instruments in total</b>, chosen for liquidity and representativeness so they can be compared on the same yardstick every day. Japanese and Hong Kong/China names are included only when the Yahoo Finance 1-year daily history is complete, the latest session matches the market index (Nikkei 225 / Hang Seng) and fundamentals are stable.</p>
   <div class="table-wrap">
     <table>
       <thead><tr><th>Market</th><th>Composition</th><th class="num">Count</th><th>Selection rule</th></tr></thead>
@@ -405,7 +405,7 @@ B · C 등급
         <tr><td>AI · semiconductors · memory · foundry</td><td class="num">41</td><td>Representative names across the AI and semiconductor value chain</td></tr>
         <tr><td>Big Tech · platforms · high-volatility growth</td><td class="num">61</td><td>Large platforms and high-growth, high-volatility leaders</td></tr>
         <tr><td>Balanced sector leaders</td><td class="num">50</td><td>Sector-balanced, defensive leaders</td></tr>
-        <tr><td rowspan="4"><b>Japan (JP)</b></td><td>Semiconductors · electronics · IT · telecom</td><td class="num">20</td><td>Tokyo Electron, Advantest, Sony Group, Keyence, SoftBank Group and others</td></tr>
+        <tr><td rowspan="4"><b>Japan (JP)</b></td><td>Semiconductors · electronics · IT · telecom</td><td class="num">21</td><td>Tokyo Electron, Advantest, Sony Group, Keyence, SoftBank Group, Kioxia and others</td></tr>
         <tr><td>Autos · heavy industry · materials · energy</td><td class="num">8</td><td>Toyota Motor, Mitsubishi Heavy Industries, Shin-Etsu Chemical, Nippon Steel, INPEX and others</td></tr>
         <tr><td>Finance · trading houses · real estate</td><td class="num">10</td><td>Mitsubishi UFJ, Mitsui &amp; Co., Mitsubishi Corp., ITOCHU, Mitsui Fudosan and others</td></tr>
         <tr><td>Consumer · healthcare · entertainment</td><td class="num">12</td><td>Fast Retailing, Nintendo, Takeda, Daiichi Sankyo, Sanrio and others</td></tr>
@@ -680,7 +680,7 @@ R/R from the close = (resistance − close) ÷ (close − exit line)</div>
       <a href="../disclaimer/"><span data-lang="ko">투자 유의·면책</span><span data-lang="en">Disclaimer</span></a>
     </nav>
     <p class="foot-disc"><span data-lang="ko">본 페이지는 공개 시세 기반 정량 계산 참고치이며 매매 추천·투자 자문이 아닙니다. 최종 판단과 책임은 투자자 본인에게 있습니다.</span><span data-lang="en">Reference figures are quantitative calculations from public market data, not investment advice or a recommendation. Final decisions and responsibility rest with the investor.</span></p>
-    <div class="foot-copy"><span>© 2026 Stocktier Global · stocktierglobal.com</span><span data-lang="ko">by 희맨 (Hee-Man)</span><span data-lang="en">by Hee-Man</span></div>
+    <div class="foot-copy"><span>© 2026 Stocktier Global · stocktierglobal.com</span></div>
   </div>
 </footer>
 </body>
