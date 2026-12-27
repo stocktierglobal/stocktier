@@ -52,7 +52,8 @@ GUIDE_TITLES_EN = {
 FAVICON = ('<link rel="icon" href="/favicon.ico" sizes="any">\n'
            '<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">\n'
            '<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">\n'
-           '<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">')
+           '<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">\n'
+           '<link rel="manifest" href="/manifest.webmanifest">')
 BRAND_MARK = ('<span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true">'
               '<rect x="3" y="13.5" width="4.2" height="7.5" rx="1.1" fill="#0B0C10"/>'
               '<rect x="9.9" y="8.5" width="4.2" height="12.5" rx="1.1" fill="#0B0C10"/>'
@@ -1080,7 +1081,7 @@ def validate_site(data, pages, sitemap_urls):
 
     # 1) 종목 페이지 필수 요소
     bad_canon, bad_meta, bad_og, bad_body, bad_cta, bad_ga, bad_ads, titles, descs = [], [], [], [], [], [], [], {}, {}
-    bad_ja, bad_hant = [], []
+    bad_ja, bad_hant, bad_manifest = [], [], []
     dup_titles, dup_desc = [], []
     for p in pages:
         path = p["path"]
@@ -1110,6 +1111,8 @@ def validate_site(data, pages, sitemap_urls):
             bad_ja.append(p["url"])
         if "/hk/" in p["url"] and ("支撐參考區" not in txt or "評估軸" not in txt):
             bad_hant.append(p["url"])
+        if not any(t == "link" and a == "href" and v == "/manifest.webmanifest" for t, a, v in c.links):
+            bad_manifest.append(p["url"])
         if "index.html?market=" not in txt or "stock=" not in txt:
             bad_cta.append(p["url"])
         t = p["title"]
@@ -1135,6 +1138,8 @@ def validate_site(data, pages, sitemap_urls):
         f"{len(pages) - len(bad_ga)}/{len(pages)} 페이지에 블록 정확히 1개" + (f", 이상 {bad_ga[:3]}" if bad_ga else ""))
     add("AdSense 스크립트 삽입(종목 페이지 · ca-pub-5013525445530690)", not bad_ads,
         f"{len(pages) - len(bad_ads)}/{len(pages)} 페이지에 블록 정확히 1개" + (f", 이상 {bad_ads[:3]}" if bad_ads else ""))
+    add("PWA manifest 링크(종목 페이지)", not bad_manifest,
+        f"{len(pages) - len(bad_manifest)}/{len(pages)} 링크됨" + (f", 이상 {bad_manifest[:3]}" if bad_manifest else ""))
 
     # 2) 가이드/정책 페이지 6개
     missing_guides = []
@@ -1191,6 +1196,46 @@ def validate_site(data, pages, sitemap_urls):
     add("ads.txt · AdSense 게시자 직거래 라인", adstxt_lines == [ADS_TXT_LINE],
         adstxt_lines[0] if adstxt_lines == [ADS_TXT_LINE] else f"없음/불일치: {adstxt_txt.strip()[:80] or '파일 없음'}")
 
+    # 3-2) PWA(manifest · service worker · 가이드 페이지 manifest 링크)와 전 시장 통합검색 인덱스
+    mf_path = os.path.join(SITE, "manifest.webmanifest")
+    mf_ok, mf_detail = False, "manifest.webmanifest 없음"
+    if os.path.exists(mf_path):
+        try:
+            mf = json.load(open(mf_path, encoding="utf-8"))
+            icons = mf.get("icons") or []
+            missing_icons = [ic.get("src") for ic in icons if ic.get("src") and not os.path.exists(os.path.join(SITE, ic["src"].lstrip("/")))]
+            mf_ok = bool(mf.get("name") and mf.get("short_name") and mf.get("start_url") and mf.get("display") == "standalone"
+                         and any(ic.get("sizes") == "192x192" for ic in icons)
+                         and any(ic.get("sizes") == "512x512" for ic in icons) and not missing_icons)
+            mf_detail = (f"name={mf.get('name')} · icons {len(icons)}({'192·512 OK' if mf_ok else '점검 필요'}) · display={mf.get('display')}"
+                         + (f" · 누락 아이콘 {missing_icons}" if missing_icons else ""))
+        except Exception as ex:  # noqa
+            mf_detail = f"파싱 오류: {ex}"
+    add("PWA manifest.webmanifest (192·512 아이콘 · standalone)", mf_ok, mf_detail)
+    sw_path = os.path.join(SITE, "sw.js")
+    sw_txt = open(sw_path, encoding="utf-8").read() if os.path.exists(sw_path) else ""
+    sw_ok = bool(sw_txt and "addEventListener('fetch'" in sw_txt and "caches" in sw_txt
+                 and "no-store" in sw_txt and "startsWith('/api/')" in sw_txt)
+    add("PWA 서비스 워커 sw.js (HTML·JSON 네트워크 우선 · /api 미가로채기)", sw_ok,
+        f"{len(sw_txt)} bytes · network-first(no-store) · cache fallback" if sw_ok else "없음/형식 불일치")
+    no_mf = [slug for slug in GUIDE_SLUGS
+             if os.path.exists(os.path.join(SITE, slug, "index.html"))
+             and '<link rel="manifest" href="/manifest.webmanifest">' not in open(os.path.join(SITE, slug, "index.html"), encoding="utf-8").read()]
+    add("PWA manifest 링크(가이드·정책 6페이지)", not no_mf,
+        f"{len(GUIDE_SLUGS) - len(no_mf)}/{len(GUIDE_SLUGS)} 링크됨" + (f", 누락 {no_mf}" if no_mf else ""))
+    si_path = os.path.join(SITE, "data", "search_index.json")
+    si_ok, si_detail = False, "data/search_index.json 없음"
+    if os.path.exists(si_path):
+        try:
+            si = json.load(open(si_path, encoding="utf-8"))
+            si_items = si.get("items") or []
+            si_mks = set(it[0] for it in si_items)
+            si_ok = len(si_items) == expected_total and len(si_mks) == len(ALL_MARKETS) and all(len(it) >= 15 for it in si_items)
+            si_detail = f"{len(si_items)}종목 · {len(si_mks)}개 시장 · {os.path.getsize(si_path) / 1024:.0f} KB"
+        except Exception as ex:  # noqa
+            si_detail = f"파싱 오류: {ex}"
+    add("전 시장 통합검색 인덱스 data/search_index.json", si_ok, si_detail)
+
     # 4) 깨진 내부 링크 (전체 종목 + 가이드 6 페이지)
     broken = []
     page_files = [p["path"] for p in pages] + [os.path.join(SITE, s, "index.html") for s in GUIDE_SLUGS]
@@ -1234,6 +1279,11 @@ def validate_site(data, pages, sitemap_urls):
                and 'id="footNav"' in mini_txt and mini_full_ok)
     add("메인 사이트 푸터 내비 · query 진입 · 초기 시장 인라인(경량 lazy 빌드)", foot_ok,
         f"footNav · renderFootNav · parseQuery · st-runtime=site · lazy={bool(sd and sd.get('lazy'))} · 인라인 시장 {list((sd or {}).get('markets', {}).keys())} · index.html {len(site_txt) / 1048576:.2f} MB")
+    site_pwa = ('<link rel="manifest" href="/manifest.webmanifest">' in site_txt
+                and 'id="valueProp"' in site_txt and 'id="sortSwitch"' in site_txt and 'id="detailStar"' in site_txt
+                and 'id="nextUpdate"' in site_txt and 'tile-star' in site_txt and 'sw.js' in site_txt)
+    add("홈 PWA manifest · 가치제안 · 정렬 · 관심종목 · 다음 갱신 UI 포함", site_pwa,
+        "manifest 링크 · valueProp · sortSwitch · detailStar · nextUpdate · tile-star · sw.js" if site_pwa else "일부 누락")
     add("미니앱 빌드 · 전 시장 인라인 · 푸터 모달 전환", mini_ok,
         f"mini-apps/stocktier/index.html · st-runtime=mini · openSiteInfo · 인라인 시장 {len((md or {}).get('markets', {}))}개 · GA4·AdSense 제외")
     site_ga = has_single_ga4(site_txt)

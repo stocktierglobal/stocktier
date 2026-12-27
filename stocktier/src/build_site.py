@@ -47,6 +47,25 @@ def _fill_meta_tokens(html, counts, total):
     return html
 
 
+def _search_index(data):
+    """전 시장 통합검색·관심종목용 경량 인덱스 — 10개 시장 전 종목의 핵심 필드만 담는다.
+    항목: [시장, 티커, name_en, name_ko, name_ja, name_zh, name_id, 등급, 점수, 등락률, 종가, 통화, 소수자리, 시가총액, 거래소]"""
+    meta = data.get("meta") or {}
+    markets = data.get("markets") or {}
+    order = meta.get("market_order") or list(markets.keys())
+    items = []
+    for mk in order:
+        for s in (markets.get(mk) or {}).get("stocks") or []:
+            items.append([
+                mk, s.get("ticker"), s.get("name_en") or s.get("name") or "",
+                s.get("name_ko") or "", s.get("name_ja") or "", s.get("name_zh") or "", s.get("name_id") or "",
+                s.get("grade"), s.get("score"), s.get("change_pct"),
+                s.get("close"), s.get("currency") or "", s.get("decimals"),
+                s.get("market_cap"), s.get("market") or ""
+            ])
+    return {"generated_at": meta.get("generated_at") or "", "total": len(items), "order": order, "items": items}
+
+
 def build(global_json_path=None):
     # site/_src(헤드·스크립트 원본)가 있으면 template.html 을 먼저 조립
     try:
@@ -83,6 +102,12 @@ def build(global_json_path=None):
     with open(SITE_HTML, "w", encoding="utf-8") as f:
         f.write(html)
 
+    # --- 전 시장 통합검색·관심종목 인덱스 (웹 지연 로드용 경량 JSON) ---
+    sidx = _search_index(data)
+    sidx_path = os.path.join(site_data, "search_index.json")
+    with open(sidx_path, "w", encoding="utf-8") as f:
+        f.write(json.dumps(sidx, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/"))
+
     # --- 미니앱: 오프라인 사본 — 전 시장 인라인 유지, 런타임 표시를 mini 로, GA4·AdSense 제거 ---
     mini_html = tpl.replace(PLACEHOLDER, full_payload)
     mini_html = mini_html.replace('<meta name="st-runtime" content="site">', '<meta name="st-runtime" content="mini">')
@@ -101,6 +126,7 @@ def build(global_json_path=None):
                 f.write(open(src, encoding="utf-8").read())
             copied.append(name)
     print(f"  빌드: {os.path.relpath(SITE_HTML, os.path.dirname(ROOT))} ({len(html) / 1048576:.2f} MB — 초기 시장 {initial} 인라인 + 나머지 {max(0, len(order) - 1)}개 시장 지연 로드)")
+    print(f"  빌드: {os.path.relpath(sidx_path, os.path.dirname(ROOT))} ({len(sidx['items'])}종목 · {os.path.getsize(sidx_path) / 1024:.0f} KB — 전 시장 통합검색·관심종목 인덱스)")
     print(f"  빌드: {os.path.relpath(MINI_HTML, os.path.dirname(ROOT))} ({len(mini_html) / 1048576:.2f} MB — 전 시장 {len(order)}개 인라인)")
     print(f"  복사: {', '.join(copied)}")
     return SITE_HTML, MINI_HTML

@@ -38,6 +38,7 @@
 <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
 <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
 <link rel="stylesheet" href="../assets/site.css">
 <script src="../assets/site.js" defer></script>
 </head>
@@ -90,12 +91,16 @@
   <h2>2. 데이터 출처와 갱신</h2>
   <div class="table-wrap">
     <table>
-      <thead><tr><th>시장</th><th>출처</th><th>갱신 목표</th></tr></thead>
-      <tbody>
-        <tr><td><b>한국 (KR)</b></td><td>네이버 증권 공개 API — 일봉 OHLCV, 최근 5거래일 외국인·기관·개인 순매수, PER·PBR·EPS, 업종 지표, KOSPI·KOSDAQ 지수</td><td>평일(월~금) 18:10 KST</td></tr>
+      <thead><tr><td><b>한국 (KR)</b></td><td>네이버 증권 공개 API — 일봉 OHLCV, 최근 5거래일 외국인·기관·개인 순매수, PER·PBR·EPS, 업종 지표, KOSPI·KOSDAQ 지수</td><td>평일(월~금) 18:10 KST</td></tr>
         <tr><td><b>미국 (US)</b></td><td>Yahoo Finance Chart API(일봉 OHLCV) 및 quoteSummary(PER·PBR·EPS·배당수익률·시가총액·섹터), 주요 지수 일봉</td><td>화~토 07:30 KST</td></tr>
-        <tr><td><b>일본 (JP)</b></td><td>Yahoo Finance Chart API(일봉 OHLCV) 및 quoteSummary(PER·PBR·EPS·배당수익률·시가총액·섹터), 닛케이 225 일봉</td><td>평일(월~금) 16:10 KST (수동 갱신)</td></tr>
-        <tr><td><b>홍콩/중국 (HK)</b></td><td>Yahoo Finance Chart API(일봉 OHLCV) 및 quoteSummary(PER·PBR·EPS·배당수익률·시가총액·섹터), 항셍지수·항셍중국기업지수 일봉</td><td>평일(월~금) 17:40 KST (수동 갱신)</td></tr>
+        <tr><td><b>일본 (JP)</b></td><td>Yahoo Finance Chart API(일봉 OHLCV) 및 quoteSummary(PER·PBR·EPS·배당수익률·시가총액·섹터), 닛케이 225 일봉</td><td>평일(월~금) 16:10 KST</td></tr>
+        <tr><td><b>홍콩/중국 (HK)</b></td><td>홍콩거래소(HKEX) 상장 중국·홍콩 대표 기업 — Yahoo Finance Chart API(일봉 OHLCV) 및 quoteSummary(PER·PBR·EPS·배당수익률·시가총액·섹터), 항셍지수·항셍중국기업지수 일봉</td><td>평일(월~금) 17:40 KST</td></tr>
+        <tr><td><b>대만 (TW)</b></td><td>Yahoo Finance Chart API(일봉 OHLCV) 및 quoteSummary, 대만 가권지수(TWII) 일봉</td><td>평일(월~금) 15:00 KST</td></tr>
+        <tr><td><b>인도 (IN)</b></td><td>Yahoo Finance Chart API(일봉 OHLCV) 및 quoteSummary, 니프티 50 일봉</td><td>평일(월~금) 18:00 KST</td></tr>
+        <tr><td><b>캐나다 (CA)</b></td><td>Yahoo Finance Chart API(일봉 OHLCV) 및 quoteSummary, S&amp;P/TSX 종합지수 일봉</td><td>화~토 08:10 KST</td></tr>
+        <tr><td><b>호주 (AU)</b></td><td>Yahoo Finance Chart API(일봉 OHLCV) 및 quoteSummary, S&amp;P/ASX 200 일봉</td><td>평일(월~금) 15:10 KST</td></tr>
+        <tr><td><b>유럽 (EU)</b></td><td>Yahoo Finance Chart API(일봉 OHLCV) 및 quoteSummary, STOXX 유럽 600·유로스톡스 50·FTSE 100 일봉</td><td>화~토 08:20 KST</td></tr>
+        <tr><td><b>인도네시아 (ID)</b></td><td>Yahoo Finance Chart API(일봉 OHLCV) 및 quoteSummary, IDX 종합지수(JKSE) 일봉</td><td>평일(월~금) 17:00 KST</td></tr>
       </tbody>
     </table>
   </div>
@@ -166,12 +171,16 @@
   <h2>2. Data sources and updates</h2>
   <div class="table-wrap">
     <table>
-      <thead><tr><th>Market</th><th>Source</th><th>Update target</th></tr></thead>
-      <tbody>
-        <tr><td><b>Korea (KR)</b></td><td>NAVER Finance public API — daily OHLCV, foreign/institutional/retail net buying over 5 sessions, PER · PBR · EPS, industry data, KOSPI · KOSDAQ indices</td><td>Weekdays (Mon–Fri) 18:10 KST</td></tr>
+      <thead><tr><td><b>Korea (KR)</b></td><td>NAVER Finance public API — daily OHLCV, foreign/institutional/retail net buying over 5 sessions, PER · PBR · EPS, industry data, KOSPI · KOSDAQ indices</td><td>Weekdays (Mon–Fri) 18:10 KST</td></tr>
         <tr><td><b>United States (US)</b></td><td>Yahoo Finance Chart API (daily OHLCV), quoteSummary (PER · PBR · EPS · dividend yield · market cap · sector), major index daily closes</td><td>Tue–Sat 07:30 KST</td></tr>
-        <tr><td><b>Japan (JP)</b></td><td>Yahoo Finance Chart API (daily OHLCV), quoteSummary (PER · PBR · EPS · dividend yield · market cap · sector), Nikkei 225 daily closes</td><td>Weekdays (Mon–Fri) 16:10 KST (manual refresh)</td></tr>
-        <tr><td><b>Hong Kong / China (HK)</b></td><td>Yahoo Finance Chart API (daily OHLCV), quoteSummary (PER · PBR · EPS · dividend yield · market cap · sector), Hang Seng Index and Hang Seng China Enterprises Index daily closes</td><td>Weekdays (Mon–Fri) 17:40 KST (manual refresh)</td></tr>
+        <tr><td><b>Japan (JP)</b></td><td>Yahoo Finance Chart API (daily OHLCV), quoteSummary (PER · PBR · EPS · dividend yield · market cap · sector), Nikkei 225 daily closes</td><td>Weekdays (Mon–Fri) 16:10 KST</td></tr>
+        <tr><td><b>Hong Kong / China (HK)</b></td><td>Hong Kong-listed Chinese &amp; Hong Kong leaders (HKEX) — Yahoo Finance Chart API (daily OHLCV), quoteSummary (PER · PBR · EPS · dividend yield · market cap · sector), Hang Seng Index and Hang Seng China Enterprises Index daily closes</td><td>Weekdays (Mon–Fri) 17:40 KST</td></tr>
+        <tr><td><b>Taiwan (TW)</b></td><td>Yahoo Finance Chart API (daily OHLCV), quoteSummary, TAIEX (TWII) daily closes</td><td>Weekdays (Mon–Fri) 15:00 KST</td></tr>
+        <tr><td><b>India (IN)</b></td><td>Yahoo Finance Chart API (daily OHLCV), quoteSummary, Nifty 50 daily closes</td><td>Weekdays (Mon–Fri) 18:00 KST</td></tr>
+        <tr><td><b>Canada (CA)</b></td><td>Yahoo Finance Chart API (daily OHLCV), quoteSummary, S&amp;P/TSX Composite daily closes</td><td>Tue–Sat 08:10 KST</td></tr>
+        <tr><td><b>Australia (AU)</b></td><td>Yahoo Finance Chart API (daily OHLCV), quoteSummary, S&amp;P/ASX 200 daily closes</td><td>Weekdays (Mon–Fri) 15:10 KST</td></tr>
+        <tr><td><b>Europe (EU)</b></td><td>Yahoo Finance Chart API (daily OHLCV), quoteSummary, STOXX Europe 600 · Euro Stoxx 50 · FTSE 100 daily closes</td><td>Tue–Sat 08:20 KST</td></tr>
+        <tr><td><b>Indonesia (ID)</b></td><td>Yahoo Finance Chart API (daily OHLCV), quoteSummary, IDX Composite (JKSE) daily closes</td><td>Weekdays (Mon–Fri) 17:00 KST</td></tr>
       </tbody>
     </table>
   </div>

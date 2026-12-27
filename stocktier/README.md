@@ -132,7 +132,8 @@ PER/PBR·투자자 수급 미적용(`breakdown.value = 0/0`, `model: "etf4"`), S
 - 테마: **OKX 스타일 딥 다크 고정**(OS 라이트 모드여도 유지) — 바탕 `#090A0D`, 카드 `#12141A`, 서브 서피스 `#1B1E28`, 보더 `#232734`, 텍스트 `#F8FAFC`/`#94A3B8`, 브랜드 포인트 `#FACC15`/`#F59E0B`.
 - 헤더(1줄): STOCKTIER(화이트 볼드) + GLOBAL(옐로우 뱃지) 로고와 `stocktierglobal.com · 12-24 종가` 서브라인 · 국가 세그먼트(🇰🇷 KR | 🇺🇸 US) · 언어 세그먼트(KO | EN) · 기준일 배지.
 - 접속 지역·언어 자동 감지: `sessionStorage`에 직접 선택 기록이 없으면 `navigator.language`가 `ko`로 시작하거나 시간대가 `Asia/Seoul`이면 **KR+한국어**, 그 외 해외 접속은 **US+영어**로 시작. 헤더에서 누르면 즉시 반영되고 `sessionStorage`에 저장.
-- 홈: 지수 바 · 검색 · 시장/그룹 필터 · 티어 필터 · 초컴팩트 등급 변동(변동 방향+등급 변화 행별 묶음, 일정 폭 종목명 칩 — 말줄임·클릭 시 상세) · 전체 티어 보드(S/A/B/C) · 하단 방문자(오늘/누적).
+- 홈: 헤더(국가 10개 · 언어 5개) · 지수 바 · 기준일·다음 자동 갱신 시각(시장 현지 시간 + 브라우저 시간대) · 1줄 가치 제안 + 면책 · 10개 시장 통합 검색(티커·영문명·현지명, 결과에 국기·시장 배지) · 관심종목 탭(☆/★, localStorage `stg_watch`, 가입 없음) · 티어 필터 · 정렬(점수/등락률/시가총액) · 초컴팩트 등급 변동 · 전체 티어 보드(S/A/B/C, 타일 ☆ 토글 44px) · C등급이 많은 이유 1줄 안내. 공개 방문자 수 뱃지는 UI에서 숨기고 `/api/stats` 집계만 유지.
+- PWA: `site/manifest.webmanifest`(192·512·maskable 아이콘, standalone) + `site/sw.js`(HTML·JSON 네트워크 우선, `/api/*` 미가로채기) — 홈·가이드 6페이지·종목 672페이지에 `<link rel="manifest">`. 통합검색·관심종목용 경량 인덱스 `site/data/search_index.json`은 `build_site.py`가 생성.
 - 상세: 프리미엄 스코어카드(좌측 정보 / 우측 메탈릭 등급 배지 + 원형 점수 게이지) → 5(4)대 축 판정 → "5대 축 판정 · 산출 근거 지표 보기" 모달 → 커뮤니티(동의/비동의 비율 바, 댓글, 간편로그인 모달).
 - PNG: 1080×1350 Canvas 저장(`drawScorecard`) — 웹 카드와 같은 구성(메탈릭 배지·아크 게이지·참고선 박스·축 바·핵심 포인트·고지).
 - 미니앱 백엔드 `mini-apps/stocktier/app.py`: `GET /api/load`(고정 메타, 방문자 수 없음) · `GET /api/stats` · `GET /api/community` · `POST /api/auth` · `POST /api/vote` · `POST /api/comment`, SQLite `DATA_DIR/stocktier.db`.

@@ -23,6 +23,10 @@
 <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
 <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Stocktier">
 <meta name="description" content="Stocktier Global (stocktierglobal.com) — daily S·A·B·C quantitative tier board for __ST_TOTAL__ stocks across 10 markets: US __ST_US__, KR __ST_KR__, JP __ST_JP__, HK/China __ST_HK__, TW __ST_TW__, IN __ST_IN__, CA __ST_CA__, AU __ST_AU__, EU __ST_EU__ and ID __ST_ID__. Support, resistance, exit levels and key points in EN · KO · JA · ZH · ID.">
 <title>Stocktier Global — Daily Quant Stock Tiers</title>
 <link rel="canonical" href="https://stocktierglobal.com/">
@@ -154,7 +158,16 @@
   .index-box .ix-name { font-size: 11.5px; color: var(--quiet); font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .index-box .ix-close { font-size: 17px; font-weight: 800; letter-spacing: -0.02em; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .index-box .ix-chg { font-size: 11.5px; font-weight: 800; white-space: nowrap; letter-spacing: -0.01em; overflow: hidden; text-overflow: ellipsis; }
-  .asof-line { display: flex; align-items: center; gap: 7px; margin-top: 6px; font-size: 11.5px; color: var(--quiet); flex-wrap: wrap; }
+  .asof-line { display: flex; align-items: center; gap: 4px 7px; margin-top: 6px; font-size: 11.5px; color: var(--quiet); flex-wrap: wrap; }
+  .asof-next { display: inline-flex; align-items: center; gap: 4px; font-weight: 600; color: var(--quiet); }
+  .asof-next::before { content: "⟳"; color: var(--brand); font-size: 11px; line-height: 1; }
+  /* 5초 가치 제안 + 1줄 면책 (헤더 하단, 컴팩트) */
+  .valueprop { margin: 8px 2px 0; }
+  .valueprop .vp-main { display: block; font-size: 12.5px; font-weight: 800; color: var(--text-2); line-height: 1.45; letter-spacing: -.01em; }
+  .valueprop .vp-disc { display: block; margin-top: 1px; font-size: 10.5px; color: var(--faint); line-height: 1.4; }
+  /* C등급이 많은 이유 1줄 안내 */
+  .dist-note { margin: -2px 2px 9px; font-size: 11.5px; color: var(--quiet); line-height: 1.5; }
+  .dist-note b { color: var(--brand); font-weight: 800; }
   .asof-badge { display: inline-flex; align-items: center; gap: 6px; padding: 3px 9px; border-radius: 999px; background: var(--panel); border: 1px solid var(--line); font-weight: 700; color: var(--text-2); }
   .asof-badge .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--brand); box-shadow: 0 0 8px rgba(250, 204, 21, .85); }
 
@@ -177,6 +190,7 @@
   .search-wrap svg { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); width: 18px; height: 18px; color: var(--faint); pointer-events: none; }
   #search { width: 100%; height: 42px; padding: 0 44px 0 40px; background: var(--panel); border: 1px solid var(--line); border-radius: 11px; font-size: 16px; color: var(--text); appearance: none; }
   #search::placeholder { color: var(--faint); }
+  #search::-webkit-search-cancel-button, #search::-webkit-search-decoration { -webkit-appearance: none; appearance: none; display: none; }
   #search:focus { border-color: rgba(250, 204, 21, .55); outline: none; box-shadow: 0 0 0 3px rgba(250, 204, 21, .12); }
   .search-clear { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); width: 36px; height: 36px; border-radius: 999px; display: none; align-items: center; justify-content: center; color: var(--quiet); font-size: 17px; }
   .search-clear.show { display: flex; }
@@ -186,6 +200,9 @@
   .chip .n { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 11px; }
   .chip .dot { width: 7px; height: 7px; border-radius: 50%; }
   .chip[aria-pressed="true"] { border-color: var(--brand); color: var(--brand); background: rgba(250, 204, 21, .08); }
+  .chip.watch { border-color: rgba(250, 204, 21, .35); color: var(--text-2); }
+  .chip.watch .star { font-size: 12px; line-height: 1; }
+  .chip.watch[aria-pressed="true"] { border-color: var(--brand); color: var(--brand); background: rgba(250, 204, 21, .12); }
   .chip.g-S .dot { background: var(--g-S); } .chip.g-S[aria-pressed="true"] { border-color: var(--g-S); color: var(--g-S); background: var(--g-S-tint); }
   .chip.g-A .dot { background: var(--g-A); } .chip.g-A[aria-pressed="true"] { border-color: var(--g-A); color: var(--g-A); background: var(--g-A-tint); }
   .chip.g-B .dot { background: var(--g-B); } .chip.g-B[aria-pressed="true"] { border-color: var(--g-B); color: var(--g-B); background: var(--g-B-tint); }
@@ -221,7 +238,11 @@
   .movers-empty { padding: 14px; border: 1px dashed var(--line-strong); border-radius: 13px; color: var(--quiet); font-size: 13.5px; text-align: center; margin-bottom: 16px; }
 
   /* ---------- Board ---------- */
-  .result-line { font-size: 12.5px; color: var(--quiet); margin: 2px 2px 10px; display: flex; justify-content: space-between; gap: 10px; }
+  .result-line { font-size: 12.5px; color: var(--quiet); margin: 2px 2px 10px; display: flex; justify-content: space-between; align-items: center; gap: 6px 10px; flex-wrap: wrap; }
+  .sort-switch { display: inline-flex; align-items: center; gap: 2px; padding: 2px; background: var(--panel); border: 1px solid var(--line); border-radius: 999px; flex: 0 0 auto; margin-left: auto; }
+  .sort-btn { height: 26px; padding: 0 8px; border-radius: 999px; font-size: 11px; font-weight: 800; color: var(--quiet); white-space: nowrap; letter-spacing: -.01em; transition: background .12s, color .12s; }
+  .sort-btn:hover, .sort-btn:focus-visible { color: var(--text); }
+  .sort-btn[aria-pressed="true"] { background: var(--brand); color: var(--brand-ink); }
   .tier { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); margin-bottom: 12px; overflow: hidden; box-shadow: var(--shadow); }
   .tier-head { width: 100%; display: flex; align-items: center; gap: 11px; padding: 11px 13px; text-align: left; min-height: 56px; }
   .grade-badge { flex: 0 0 auto; width: 40px; height: 40px; border-radius: 11px; display: inline-flex; align-items: center; justify-content: center; font-size: 21px; font-weight: 900; border: 1px solid transparent; }
@@ -239,14 +260,19 @@
   .tier-body { padding: 2px 10px 12px; border-top: 1px solid var(--line); }
   .tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; padding-top: 10px; }
   .tile {
-    position: relative; text-align: left; min-height: 86px; padding: 9px 10px 8px;
+    position: relative; text-align: left; min-height: 86px; padding: 9px 10px 8px; cursor: pointer;
     border-radius: 12px; border: 1px solid var(--line); background: var(--panel-2);
     display: flex; flex-direction: column; gap: 2px; transition: transform .08s ease, border-color .12s;
   }
   .tile:active { transform: scale(.985); }
   .tile.S { border-color: var(--g-S-line); } .tile.A { border-color: var(--g-A-line); }
   .tile.B { border-color: var(--g-B-line); } .tile.C { border-color: var(--g-C-line); }
-  .tile-top { display: flex; align-items: baseline; gap: 6px; min-width: 0; }
+  .tile-top { display: flex; align-items: baseline; gap: 6px; min-width: 0; padding-right: 24px; }
+  /* 관심종목 ☆/★ 토글 — 44px 탭 영역(우상단), 타일 열기와 분리 */
+  .tile-star { position: absolute; top: 0; right: 0; width: 44px; height: 44px; z-index: 2; display: inline-flex; align-items: flex-start; justify-content: flex-end; padding: 7px 9px 0 0; border-radius: 12px; font-size: 17px; line-height: 1; color: var(--faint); transition: color .12s, transform .08s; }
+  .tile-star:hover, .tile-star:focus-visible { color: var(--brand); }
+  .tile-star:active { transform: scale(.88); }
+  .tile-star.on { color: var(--brand); text-shadow: 0 0 10px rgba(250, 204, 21, .45); }
   .tile-name { font-size: 14px; font-weight: 800; letter-spacing: -0.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; flex: 1 1 auto; }
   .tile-score { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 13px; font-weight: 800; color: var(--text); flex: 0 0 auto; }
   .tile-gate { flex: 0 0 auto; display: inline-flex; align-items: center; align-self: center; height: 16px; padding: 0 5px; border-radius: 999px; font-size: 9.5px; font-weight: 900; letter-spacing: -0.01em; line-height: 1; white-space: nowrap; color: #FFC46B; background: rgba(255, 150, 40, .18); border: 1px solid rgba(255, 170, 70, .5); }
@@ -259,11 +285,37 @@
   .tile-bot { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; margin-top: auto; }
   .tile-price { font-size: 13.5px; font-weight: 700; color: var(--text-2); white-space: nowrap; }
   .tile-chg { font-size: 12.5px; font-weight: 800; white-space: nowrap; }
-  .tile-mv { position: absolute; top: 8px; right: 8px; display: none; }
-  .tile.moved .tile-mv { display: inline-flex; align-items: center; gap: 3px; font-size: 10.5px; font-weight: 800; padding: 1px 5px; border-radius: 6px; }
+  .tile-mv { display: none; flex: 0 0 auto; align-items: center; gap: 3px; font-size: 10px; font-weight: 800; padding: 0 5px; height: 16px; border-radius: 6px; }
+  .tile.moved .tile-mv { display: inline-flex; }
   .tile.moved .tile-mv.up { background: color-mix(in srgb, var(--up) 16%, transparent); color: var(--up); }
   .tile.moved .tile-mv.down { background: color-mix(in srgb, var(--down) 16%, transparent); color: var(--down); }
-  .tile.moved .tile-top { padding-right: 42px; }
+
+  /* ---------- 검색 · 관심종목 결과 리스트 (전 시장 통합) ---------- */
+  body.list-mode #distBar, body.list-mode #cNote, body.list-mode #moversSection { display: none; }
+  body.list-mode main { padding-top: 10px; }
+  .stock-list { display: flex; flex-direction: column; gap: 6px; }
+  .srow { position: relative; display: flex; align-items: center; gap: 7px; min-height: 56px; padding: 7px 2px 7px 10px; border-radius: 12px; border: 1px solid var(--line); background: var(--panel); text-align: left; cursor: pointer; transition: border-color .12s; }
+  .srow:hover, .srow:focus-visible { border-color: rgba(250, 204, 21, .5); }
+  .srow:active { transform: scale(.995); }
+  .srow-flag { flex: 0 0 auto; width: 22px; text-align: center; font-size: 17px; line-height: 1; }
+  .srow-main { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+  .srow-name { font-size: 14px; font-weight: 800; letter-spacing: -.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .srow-meta { display: flex; align-items: center; gap: 5px; font-size: 11px; color: var(--quiet); white-space: nowrap; overflow: hidden; }
+  .srow-meta .tk { font-family: "JetBrains Mono", ui-monospace, monospace; }
+  .srow-meta .mk { padding: 0 5px; border-radius: 5px; background: var(--panel-3); font-size: 10px; font-weight: 700; color: var(--text-2); }
+  .srow-meta .srow-px { color: var(--text-2); font-weight: 700; }
+  .srow-grade { flex: 0 0 auto; width: 28px; height: 28px; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 900; border: 1px solid transparent; }
+  .srow-grade.S { color: var(--g-S); background: var(--g-S-tint); border-color: var(--g-S-line); }
+  .srow-grade.A { color: var(--g-A); background: var(--g-A-tint); border-color: var(--g-A-line); }
+  .srow-grade.B { color: var(--g-B); background: var(--g-B-tint); border-color: var(--g-B-line); }
+  .srow-grade.C { color: var(--g-C); background: var(--g-C-tint); border-color: var(--g-C-line); }
+  .srow-num { flex: 0 0 auto; min-width: 50px; display: flex; flex-direction: column; align-items: flex-end; line-height: 1.2; }
+  .srow-num b { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 14px; font-weight: 800; }
+  .srow-num small { font-size: 11.5px; font-weight: 800; }
+  .srow-star { flex: 0 0 auto; width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center; border-radius: 10px; font-size: 17px; line-height: 1; color: var(--faint); transition: color .12s, transform .08s; }
+  .srow-star:hover, .srow-star:focus-visible { color: var(--brand); }
+  .srow-star:active { transform: scale(.88); }
+  .srow-star.on { color: var(--brand); text-shadow: 0 0 10px rgba(250, 204, 21, .45); }
   .tier-empty { padding: 14px 4px 6px; color: var(--quiet); font-size: 13.5px; line-height: 1.6; }
   .tier-empty b { color: var(--text); }
   /* 0종목 등급 섹션: 기본은 초슬림 1줄 접힘, 헤더를 누르면 빈 안내문 펼침 */
@@ -314,6 +366,10 @@
   .save-btn:active { transform: scale(.98); }
   .save-btn svg { width: 17px; height: 17px; }
   .back { height: 42px; }
+  .detail-star { flex: 0 0 auto; width: 44px; height: 42px; border-radius: 11px; border: 1px solid var(--line-strong); background: var(--panel); font-size: 19px; line-height: 1; color: var(--quiet); display: inline-flex; align-items: center; justify-content: center; transition: color .12s, border-color .12s, background .12s, transform .08s; }
+  .detail-star:hover, .detail-star:focus-visible { color: var(--brand); border-color: rgba(250, 204, 21, .55); }
+  .detail-star:active { transform: scale(.93); }
+  .detail-star[aria-pressed="true"] { color: var(--brand); border-color: var(--brand); background: rgba(250, 204, 21, .10); }
   .save-hint { font-size: 11.5px; color: var(--faint); text-align: right; margin: -6px 4px 10px; }
   .motion-btn { margin-left: 0; height: 42px; padding: 0 14px; border-radius: 11px; background: linear-gradient(180deg, #2A2F3D 0%, #1A1D27 100%); color: #F8FAFC; border: 1px solid rgba(250, 204, 21, .55); font-size: 13.5px; font-weight: 900; display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; box-shadow: 0 6px 18px rgba(0, 0, 0, .28); }
   .motion-btn .mt-ico { font-size: 15px; line-height: 1; }
@@ -620,14 +676,15 @@
       <div class="country-switch" id="countrySwitch" role="group" aria-label="Country / Market"></div>
     </div>
     <div class="index-bar" id="indexBar" aria-label="Market indices"></div>
-    <div class="asof-line"><span class="asof-badge"><span class="dot"></span><span id="asOf"></span></span><span id="asOfNote"></span></div>
+    <div class="asof-line"><span class="asof-badge"><span class="dot"></span><span id="asOf"></span></span><span id="asOfNote"></span><span class="asof-next" id="nextUpdate"></span></div>
+    <p class="valueprop"><span class="vp-main" id="valueProp"></span><span class="vp-disc" id="vpDisc"></span></p>
   </header>
 
   <div class="toolbar">
     <div class="toolbar-inner">
       <div class="search-wrap">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-        <input id="search" type="search" inputmode="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="종목명 또는 티커 검색" aria-label="종목명 또는 티커 검색">
+        <input id="search" type="search" inputmode="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="10개 시장 검색: 종목명 또는 티커" aria-label="10개 시장 검색: 종목명 또는 티커">
         <button class="search-clear" id="searchClear" type="button" aria-label="검색어 지우기">✕</button>
       </div>
       <div class="chips" id="gradeChips" role="group" aria-label="티어 필터"></div>
@@ -636,15 +693,17 @@
 
   <main>
     <div class="dist dist-strip" id="distBar" aria-label="등급 분포"></div>
+    <div class="dist-note" id="cNote"></div>
     <section id="moversSection" aria-label="등급 변동"></section>
-    <div class="result-line"><span id="resultLine"></span><span id="sortLine"></span></div>
+    <div class="result-line"><span id="resultLine"></span><div class="sort-switch" id="sortSwitch" role="group"></div></div>
     <div id="board"></div>
   </main>
 
   <section class="rules" id="rules" aria-label="산정 기준"></section>
 
   <footer class="foot">
-    <div class="visitors" id="visitors" aria-live="polite"></div>
+    <!-- 공개 방문자 수 뱃지는 UI에서 숨김 — /api/stats 집계는 renderVisitors가 계속 호출 -->
+    <div class="visitors" id="visitors" aria-live="polite" hidden></div>
     <nav class="foot-nav" id="footNav" aria-label="사이트 안내"></nav>
     <p class="disclaimer" id="footDisclaimer"></p>
   </footer>
@@ -666,6 +725,7 @@
         <option value="zh-hant">繁體中文</option>
         <option value="id">Bahasa Indonesia</option>
       </select>
+      <button class="detail-star" id="detailStar" type="button" aria-pressed="false" aria-label="관심종목">☆</button>
       <button class="save-btn" id="saveBtn" type="button">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 19h16"/></svg>
         <span id="saveLabel">스코어카드 PNG 저장</span>
@@ -1240,6 +1300,87 @@
     if (s == null) s = I18N.ko[k] || k;
     return hant(String(s).replace(/\{(\w+)\}/g, function (m, key) { return (vars && vars[key] != null) ? vars[key] : ''; }));
   }
+  /* 가치 제안 · C등급 안내 · 다음 갱신 · 정렬 · 관심종목 · 통합검색 문구 (5개 언어). 기존 키는 덮어쓴다. */
+  var I18N_EXT = {
+    ko: {
+      vp: '{m}개 시장 {n}종목 — 같은 100점 기준으로 매일 다시 계산. 무료, 가입 없이.',
+      vp_disc: '공개 시세 기반 정량 참고치이며 투자 자문·매매 추천이 아닙니다.',
+      c_note: 'C등급이 많은 것은 정상입니다 — 정배열·모멘텀 게이트가 엄격해 상위 정렬 종목만 A·S에 도달합니다.',
+      next_update: '다음 갱신', your_time: '내 시간',
+      sort_score: '점수', sort_chg: '등락률', sort_cap: '시가총액', x_sort: '정렬',
+      watch: '관심종목', watch_add: '관심종목에 추가', watch_remove: '관심종목에서 제거',
+      watch_added: '관심종목에 추가했어요', watch_removed: '관심종목에서 뺐어요',
+      watch_empty: '아직 관심종목이 없어요. 종목 카드의 ☆를 누르면 여기에 모여요 — 이 기기에만 저장되고 가입은 필요 없어요.',
+      watch_count: '관심종목 {n}종목',
+      search_ph: '10개 시장 검색: 종목명 또는 티커',
+      search_result: '{m}개 시장에서 {n}종목',
+      search_loading: '10개 시장에서 검색 중…',
+      m_hist: '분석에 사용한 거래일'
+    },
+    en: {
+      vp: '{n} stocks · {m} markets — one 100-point rule set, rescored daily. Free, no sign-up.',
+      vp_disc: 'Quantitative reference from public market data — not investment advice or a recommendation.',
+      c_note: 'Many C grades is normal — strict bullish-alignment and momentum gates mean only top-aligned stocks reach A or S.',
+      next_update: 'Next update', your_time: 'your time',
+      sort_score: 'Score', sort_chg: 'Change %', sort_cap: 'Market cap', x_sort: 'Sort',
+      watch: 'Watchlist', watch_add: 'Add to watchlist', watch_remove: 'Remove from watchlist',
+      watch_added: 'Added to watchlist', watch_removed: 'Removed from watchlist',
+      watch_empty: 'No stocks in your watchlist yet. Tap ☆ on any stock card to keep it here — saved on this device only, no sign-up.',
+      watch_count: 'Watchlist · {n} stocks', watch_count1: 'Watchlist · {n} stock',
+      search_ph: 'Search 10 markets: name or ticker',
+      search_result: '{n} matches in {m} markets', search_result1: '{n} match in {m} market',
+      search_loading: 'Searching 10 markets…',
+      m_hist: 'Trading days analyzed'
+    },
+    ja: {
+      vp: '{m}市場{n}銘柄 — 同じ100点ルールで毎日再評価。無料・登録不要。',
+      vp_disc: '公開相場に基づく定量参考値であり、投資助言・売買推奨ではありません。',
+      c_note: 'C評価が多いのは正常です — 順配列・モメンタムのゲートが厳しく、上位に揃った銘柄だけがA・Sに届きます。',
+      next_update: '次回更新', your_time: '端末の時間',
+      sort_score: 'スコア', sort_chg: '騰落率', sort_cap: '時価総額', x_sort: '並び替え',
+      watch: 'ウォッチリスト', watch_add: 'ウォッチリストに追加', watch_remove: 'ウォッチリストから削除',
+      watch_added: 'ウォッチリストに追加しました', watch_removed: 'ウォッチリストから削除しました',
+      watch_empty: 'ウォッチリストはまだ空です。銘柄カードの☆を押すとここに集まります — この端末にのみ保存、登録不要。',
+      watch_count: 'ウォッチリスト {n}銘柄',
+      search_ph: '10市場を検索：銘柄名・ティッカー',
+      search_result: '{m}市場で{n}銘柄',
+      search_loading: '10市場を検索中…',
+      m_hist: '分析に使用した営業日'
+    },
+    zh: {
+      vp: '{m}个市场 {n} 只标的 — 每天用同一套100分规则重新评分。免费、无需注册。',
+      vp_disc: '基于公开行情的量化参考值，不构成投资建议或买卖推荐。',
+      c_note: 'C 级偏多属于正常 — 多头排列与动量门槛严格，只有走势最整齐的标的才能进入 A/S。',
+      next_update: '下次更新', your_time: '你的时间',
+      sort_score: '分数', sort_chg: '涨跌幅', sort_cap: '总市值', x_sort: '排序',
+      watch: '自选', watch_add: '加入自选', watch_remove: '移出自选',
+      watch_added: '已加入自选', watch_removed: '已移出自选',
+      watch_empty: '自选列表还是空的。点击任意标的卡片上的 ☆ 就会收集到这里 — 仅保存在本设备，无需注册。',
+      watch_count: '自选 {n} 只',
+      search_ph: '搜索10个市场：名称或代码',
+      search_result: '{m}个市场共 {n} 只',
+      search_loading: '正在搜索10个市场…',
+      m_hist: '分析所用交易日'
+    },
+    id: {
+      vp: '{n} saham · {m} pasar — satu aturan 100 poin, dinilai ulang setiap hari. Gratis, tanpa daftar.',
+      vp_disc: 'Referensi kuantitatif dari data pasar publik — bukan nasihat investasi.',
+      c_note: 'Banyak tieri C itu normal — gerbang susunan naik dan momentum ketat, hanya saham paling selaras yang mencapai A/S.',
+      next_update: 'Pembaruan berikutnya', your_time: 'waktu Anda',
+      sort_score: 'Skor', sort_chg: '% Ubah', sort_cap: 'Kap. pasar', x_sort: 'Urutkan',
+      watch: 'Daftar pantau', watch_add: 'Tambah ke daftar pantau', watch_remove: 'Hapus dari daftar pantau',
+      watch_added: 'Ditambahkan ke daftar pantau', watch_removed: 'Dihapus dari daftar pantau',
+      watch_empty: 'Daftar pantau masih kosong. Ketuk ☆ pada kartu saham untuk menyimpannya di sini — tersimpan hanya di perangkat ini, tanpa daftar.',
+      watch_count: 'Daftar pantau · {n} saham',
+      search_ph: 'Cari di 10 pasar: nama atau ticker',
+      search_result: '{n} hasil di {m} pasar',
+      search_loading: 'Mencari di 10 pasar…',
+      m_hist: 'Hari perdagangan yang dianalisis'
+    }
+  };
+  Object.keys(I18N_EXT).forEach(function (lg) { if (!I18N[lg]) return; for (var k in I18N_EXT[lg]) I18N[lg][k] = I18N_EXT[lg][k]; });
+  /* 대만(TW) 종목 현지 중국어명 — TWSE 공식 종목 약칭(2026-12-26 기준). 검색·중국어 화면 표시에 사용. */
+  var TW_ZH = { '2382.TW':'廣達', '6669.TW':'緯穎', '2379.TW':'瑞昱', '2395.TW':'研華', '2207.TW':'和泰車', '2317.TW':'鴻海', '2618.TW':'長榮航', '2412.TW':'中華電', '2609.TW':'陽明', '2615.TW':'萬海', '2354.TW':'鴻準', '2357.TW':'華碩', '2377.TW':'微星', '2324.TW':'仁寶', '3443.TW':'創意', '3661.TW':'世芯-KY', '2881.TW':'富邦金', '2603.TW':'長榮', '6505.TW':'台塑化', '3045.TW':'台灣大', '2880.TW':'華南金', '2330.TW':'台積電', '2886.TW':'兆豐金', '1301.TW':'台塑', '1326.TW':'台化', '1101.TW':'台泥', '2408.TW':'南亞科', '4904.TW':'遠傳', '1303.TW':'南亞', '3034.TW':'聯詠', '5871.TW':'中租-KY', '2356.TW':'英業達', '2887.TW':'台新新光金', '2883.TW':'凱基金', '3711.TW':'日月光投控', '2882.TW':'國泰金', '2891.TW':'中信金', '2884.TW':'玉山金', '1216.TW':'統一', '2912.TW':'統一超', '2345.TW':'智邦', '3008.TW':'大立光', '3231.TW':'緯創', '2308.TW':'台達電', '2002.TW':'中鋼', '2303.TW':'聯電', '6239.TW':'力成', '2890.TW':'永豐金', '3017.TW':'奇鋐', '2801.TW':'彰銀', '2454.TW':'聯發科', '2383.TW':'台光電', '2885.TW':'元大金', '2892.TW':'第一金', '5880.TW':'合庫金' };
   var LANGS = ['en', 'ko', 'ja', 'zh', 'id'];
   var LANG_NAME = { ko: '한국어', en: 'English', ja: '日本語', zh: '简体中文', id: 'Bahasa Indonesia' };
   function L() { return state.lang === 'en'; }
@@ -1262,6 +1403,7 @@
     if (!x) return '';
     if (state.lang === 'ko') return x.name_ko || x.name || x.name_en || '';
     if (state.lang === 'en') return x.name_en || x.name || '';
+    if (state.lang === 'zh' && TW_ZH[x.ticker] && (x.market_key === 'TW' || String(x.ticker).slice(-3) === '.TW')) return hant(TW_ZH[x.ticker]);
     return hant(x['name_' + state.lang] || x.name_en || x.name || '');
   }
 
@@ -1277,10 +1419,19 @@
     country: initCountry,
     lang: initLang,
     grade: 'ALL', q: '',
+    sort: (store.get('stg_sort') === 'chg' || store.get('stg_sort') === 'cap') ? store.get('stg_sort') : 'score',
+    watchOnly: false, viewList: null, viewLoading: false,
     open: { S: true, A: true, B: false, C: false },
     emptyOpen: {},
     detail: null
   };
+  /* 관심종목 — localStorage("stg_watch")에 "MK:TICKER" 목록으로 저장 (가입 없음, 기기에만) */
+  var WATCH = {};
+  (function () { var arr = store.getJSON('stg_watch', []); if (Object.prototype.toString.call(arr) === '[object Array]') arr.forEach(function (k) { WATCH[k] = 1; }); })();
+  function saveWatch() { store.setJSON('stg_watch', Object.keys(WATCH)); }
+  function wkey(mk, tk) { return mk + ':' + tk; }
+  function isWatched(mk, tk) { return !!WATCH[wkey(mk, tk)]; }
+  function watchCount() { return Object.keys(WATCH).length; }
   if (ORDER.indexOf(state.country) < 0) state.country = ORDER[0];
   if (LANGS.indexOf(state.lang) < 0) state.lang = 'en';
   try {
@@ -1532,6 +1683,7 @@
     if (state.country === k) return;
     var prev = state.country;
     state.country = k; state.q = '';
+    state.watchOnly = false; state.viewList = null; state.viewLoading = false;
     $('search').value = ''; $('searchClear').classList.remove('show');
     store.set('stg_country', k);
     if (marketLoaded(k)) { renderAll(); return; }
@@ -1598,15 +1750,59 @@
     }).join('');
     $('asOf').textContent = langField(m, 'base_label') || m.base_label;
     $('asOfNote').textContent = t('exch_time') + (m.timezone || '');
+    var nu = $('nextUpdate'); if (nu) nu.textContent = nextUpdateText(state.country, m);
+    var vp = $('valueProp'); if (vp) vp.textContent = t('vp', { n: totalStockCount(), m: ORDER.length });
+    var vpd = $('vpDisc'); if (vpd) vpd.textContent = t('vp_disc');
+    var cn = $('cNote'); if (cn) cn.textContent = t('c_note');
     var ph = $('search'); ph.placeholder = t('search_ph'); ph.setAttribute('aria-label', t('search_ph'));
-    $('sortLine').textContent = t('sort');
     applyAria();
     renderDist(m);
+  }
+  /* 시장별 자동 갱신 cron (UTC, 월~금) — .github/workflows/update-stocktier.yml 과 동일 */
+  var SCHED_UTC = { TW: [6, 0], AU: [6, 10], JP: [7, 10], ID: [8, 0], HK: [8, 40], IN: [9, 0], KR: [9, 10], US: [22, 30], CA: [23, 10], EU: [23, 20] };
+  var LOC_TAG = { ko: 'ko-KR', en: 'en-US', ja: 'ja-JP', zh: 'zh-CN', id: 'id-ID' };
+  function totalStockCount() {
+    var n = 0; ORDER.forEach(function (k) { n += Number(((META.markets || {})[k] || {}).count || 0); });
+    if (!n) ORDER.forEach(function (k) { n += ((MKTS[k] || {}).stocks || []).length; });
+    return n;
+  }
+  function nextRunUTC(mk, nowMs) {
+    var sch = SCHED_UTC[mk]; if (!sch) return null;
+    var d0 = new Date(nowMs);
+    for (var add = 0; add < 12; add++) {
+      var iso = new Date(d0.getUTCFullYear(), d0.getUTCMonth(), d0.getUTCDate() + add);
+      var t = Date.UTC(iso.getUTCFullYear(), iso.getUTCMonth(), iso.getUTCDate(), sch[0], sch[1], 0);
+      var wd = new Date(t).getUTCDay(); if (wd === 0 || wd === 6) continue;
+      if (t > nowMs) return new Date(t);
+    }
+    return null;
+  }
+  function fmtNext(d, tz) {
+    var loc = (state.lang === 'zh' && useHant()) ? 'zh-TW' : (LOC_TAG[state.lang] || 'en-US');
+    try {
+      var o = { weekday: 'short', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false, timeZoneName: 'short' };
+      if (tz) o.timeZone = tz;
+      return new Intl.DateTimeFormat(loc, o).format(d);
+    } catch (e) {
+      var p = function (x) { return (x < 10 ? '0' : '') + x; };
+      var hh = tz ? d.getUTCHours() : d.getHours(), mm = tz ? d.getUTCMinutes() : d.getMinutes();
+      return (tz ? 'UTC ' : '') + p(hh) + ':' + p(mm);
+    }
+  }
+  /* 기준일·거래소 시간 옆에 다음 자동 갱신 시각 — 시장 현지 시간 + 사용자 브라우저 시간대 */
+  function nextUpdateText(mk, m) {
+    var d = nextRunUTC(mk, Date.now()); if (!d) return '';
+    var mkt = fmtNext(d, m && m.timezone);
+    var usr = fmtNext(d, null);
+    var s = t('next_update') + ': ' + mkt;
+    if (usr !== mkt) s += ' · ' + t('your_time') + ' ' + usr;
+    return s;
   }
   function applyAria() {
     function set(id, key) { var el = $(id); if (el) el.setAttribute('aria-label', t(key)); }
     set('countrySwitch', 'x_country'); set('langSwitch', 'x_lang'); set('indexBar', 'x_indices');
-    set('searchClear', 'search_clear'); set('gradeChips', 'x_grade_filter');
+    set('searchClear', 'search_clear'); set('gradeChips', 'x_grade_filter'); set('sortSwitch', 'x_sort');
+    set('detailStar', 'watch');
     set('moversSection', 'movers_title'); set('rules', 'x_rules'); set('footNav', 'x_foot_nav');
     set('detail', 'x_detail'); set('backBtn', 'x_back'); set('card', 'x_card'); set('verdict', 'verdict_title');
     set('community', 'community_title'); set('basisModal', 'x_basis'); set('infoModal', 'x_foot_nav');
@@ -1632,19 +1828,159 @@
     db.innerHTML = '<span class="dist-lab">' + esc(t('dist_label')) + '</span><span class="dist-bar" aria-hidden="true">' + bar + '</span><span class="dist-cnts">' + cnts + '</span>';
   }
 
-  /* 업종·시장(KOSPI/KOSDAQ)·ETF 카테고리 탭은 제거 — 등급(S/A/B/C) 필터만 사용한다. 전 시장을 항상 전체(all)로 조회. */
-  function searchList() {
-    var q = state.q.trim().toLowerCase();
-    return curStocks().filter(function (s) {
-      if (q && (String(nm(s)).toLowerCase().indexOf(q) < 0) && String(s.name || '').toLowerCase().indexOf(q) < 0 && String(s.ticker).toLowerCase().indexOf(q) < 0) return false;
-      return true;
+  /* ================= cross-market index (통합검색 · 관심종목) ================= */
+  var IDX = null, IDX_PROMISE = null, IDX_HAY = null, IDX_TK = null;
+  function indexEntryFromRow(r) {
+    return { market_key: r[0], ticker: r[1], name_en: r[2], name_ko: r[3], name_ja: r[4], name_zh: r[5], name_id: r[6],
+      grade: r[7], score: r[8], change_pct: r[9], close: r[10], currency: r[11], decimals: r[12], market_cap: r[13], market: r[14] };
+  }
+  function buildIndexInline() {
+    var out = [];
+    ORDER.forEach(function (mk) { ((MKTS[mk] || {}).stocks || []).forEach(function (s) { out.push(s); }); });
+    return out;
+  }
+  function hayOf(e) {
+    var parts = [e.name_en, e.name_ko, e.name_ja, e.name_zh, e.name_id, e.name || ''];
+    var tz = TW_ZH[e.ticker]; if (tz) parts.push(tz);
+    if (e.name_zh) parts.push(toHant(e.name_zh));
+    if (tz) parts.push(toHant(tz));
+    return parts.join(' ').toLowerCase();
+  }
+  function indexReady() {
+    IDX_HAY = IDX.map(hayOf);
+    IDX_TK = IDX.map(function (e) { return String(e.ticker || '').toLowerCase(); });
+  }
+  function ensureIndex() {
+    if (IDX) return Promise.resolve(IDX);
+    if (!LAZY) { IDX = buildIndexInline(); indexReady(); return Promise.resolve(IDX); }
+    if (IDX_PROMISE) return IDX_PROMISE;
+    IDX_PROMISE = fetchT(DATA_BASE + 'search_index.json', { cache: 'no-cache' }, 15000).then(function (x) {
+      if (!(x && x.status === 200 && x.body && Object.prototype.toString.call(x.body.items) === '[object Array]')) throw new Error('index_load_failed');
+      IDX = x.body.items.map(indexEntryFromRow);
+      indexReady();
+      return IDX;
+    }).catch(function (e) { IDX_PROMISE = null; throw e; });
+    return IDX_PROMISE;
+  }
+  /* 티커는 앞글자 일치(2330 → 2330.TW), 이름·현지명은 부분 일치(삼성전자 · トヨタ · 台積電) */
+  function filterIndex(q) {
+    var out = [];
+    if (!IDX || !q) return out;
+    for (var i = 0; i < IDX.length; i++) { if (IDX_TK[i].indexOf(q) === 0 || IDX_HAY[i].indexOf(q) >= 0) out.push(IDX[i]); }
+    return out;
+  }
+  function watchItems() {
+    if (!IDX) return [];
+    return IDX.filter(function (e) { return !!WATCH[wkey(e.market_key, e.ticker)]; });
+  }
+
+  /* ================= sort switcher (Score / Change % / Market cap) ================= */
+  function numOr(v, d) { var n = Number(v); return isFinite(n) ? n : d; }
+  function sortItems(list) {
+    var k = state.sort || 'score';
+    return list.slice().sort(function (a, b) {
+      if (k === 'chg') return (numOr(b.change_pct, -1e9) - numOr(a.change_pct, -1e9)) || (numOr(b.score, 0) - numOr(a.score, 0)) || ((b.market_cap || 0) - (a.market_cap || 0));
+      if (k === 'cap') return ((b.market_cap || 0) - (a.market_cap || 0)) || (numOr(b.score, 0) - numOr(a.score, 0)) || (a.ticker < b.ticker ? -1 : 1);
+      return (numOr(b.score, 0) - numOr(a.score, 0)) || ((b.market_cap || 0) - (a.market_cap || 0)) || (a.ticker < b.ticker ? -1 : 1);
     });
   }
+  function renderSortSwitch() {
+    var el = $('sortSwitch'); if (!el) return;
+    el.innerHTML = '';
+    el.setAttribute('aria-label', t('x_sort'));
+    [{ k: 'score', key: 'sort_score' }, { k: 'chg', key: 'sort_chg' }, { k: 'cap', key: 'sort_cap' }].forEach(function (o) {
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'sort-btn';
+      b.setAttribute('data-sort', o.k);
+      b.setAttribute('aria-pressed', state.sort === o.k ? 'true' : 'false');
+      b.textContent = t(o.key);
+      b.addEventListener('click', function () {
+        if (state.sort === o.k) return;
+        state.sort = o.k; store.set('stg_sort', o.k);
+        renderSortSwitch(); renderBoard();
+      });
+      el.appendChild(b);
+    });
+  }
+
+  /* ================= view mode: 시장 보드 / 전 시장 통합검색 / 관심종목 ================= */
+  function isListMode() { return state.watchOnly || !!state.q.trim(); }
+  function syncViewMode() { document.body.classList.toggle('list-mode', isListMode()); }
+  function activeList() {
+    if (isListMode()) return state.viewList || [];
+    return curStocks();
+  }
+  function scrollTopNow() { try { if ((window.pageYOffset || document.documentElement.scrollTop || 0) > 0) window.scrollTo({ top: 0, behavior: 'instant' }); } catch (e) { window.scrollTo(0, 0); } }
+  function enterSearch() {
+    var q = state.q.trim().toLowerCase();
+    if (!q) { state.viewList = null; state.viewLoading = false; renderChips(); renderBoard(); syncViewMode(); return; }
+    scrollTopNow();
+    if (IDX) { state.viewList = filterIndex(q); state.viewLoading = false; renderChips(); renderBoard(); syncViewMode(); return; }
+    state.viewLoading = true; state.viewList = null; renderChips(); renderBoard(); syncViewMode();
+    ensureIndex().then(function () {
+      if (state.q.trim().toLowerCase() !== q || state.watchOnly) return;
+      state.viewList = filterIndex(q); state.viewLoading = false; renderChips(); renderBoard(); syncViewMode();
+    }).catch(function () {
+      if (state.q.trim().toLowerCase() !== q) return;
+      state.viewLoading = false; state.viewList = []; renderChips(); renderBoard(); toast(t('err_network'));
+    });
+  }
+  function enterWatch() {
+    if (IDX) { state.viewList = watchItems(); state.viewLoading = false; renderChips(); renderBoard(); syncViewMode(); return; }
+    state.viewLoading = true; state.viewList = null; renderChips(); renderBoard(); syncViewMode();
+    ensureIndex().then(function () {
+      if (!state.watchOnly) return;
+      state.viewList = watchItems(); state.viewLoading = false; renderChips(); renderBoard(); syncViewMode();
+    }).catch(function () {
+      if (!state.watchOnly) return;
+      state.viewLoading = false; state.viewList = []; renderChips(); renderBoard(); toast(t('err_network'));
+    });
+  }
+  function toggleWatchMode() {
+    if (state.watchOnly) {
+      state.watchOnly = false; state.viewList = null; state.viewLoading = false;
+      renderChips(); renderBoard(); syncViewMode(); return;
+    }
+    state.watchOnly = true;
+    if (state.q) { state.q = ''; $('search').value = ''; $('searchClear').classList.remove('show'); }
+    scrollTopNow();
+    enterWatch();
+  }
+  function toggleWatch(mk, tk) {
+    if (!mk || !tk) return;
+    var k = wkey(mk, tk), on = !WATCH[k];
+    if (on) WATCH[k] = 1; else delete WATCH[k];
+    saveWatch();
+    refreshWatchUI(mk, tk);
+    toast(on ? t('watch_added') : t('watch_removed'));
+  }
+  function refreshWatchUI(mk, tk) {
+    var k = wkey(mk, tk), on = !!WATCH[k];
+    var els = document.querySelectorAll('[data-wk="' + k + '"]');
+    for (var i = 0; i < els.length; i++) {
+      els[i].classList.toggle('on', on);
+      els[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+      els[i].textContent = on ? '★' : '☆';
+    }
+    var ds = $('detailStar');
+    if (ds && state.detail && state.detail.mk === mk && state.detail.ticker === tk) {
+      ds.setAttribute('aria-pressed', on ? 'true' : 'false');
+      ds.textContent = on ? '★' : '☆';
+    }
+    if (state.watchOnly) { state.viewList = watchItems(); renderChips(); renderBoard(); }
+    else renderChips();
+  }
+  /* 등급(S/A/B/C) 필터 + 관심종목 탭. 검색·관심종목 모드에서는 그 목록 기준으로 집계. */
   function renderChips() {
-    var list = searchList();
+    var list = activeList();
     var counts = { ALL: list.length, S: 0, A: 0, B: 0, C: 0 };
-    list.forEach(function (s) { counts[s.grade]++; });
+    list.forEach(function (s) { if (counts[s.grade] != null) counts[s.grade]++; });
     var wrap = $('gradeChips'); wrap.innerHTML = '';
+    var wc = document.createElement('button'); wc.type = 'button'; wc.className = 'chip watch';
+    wc.setAttribute('aria-pressed', state.watchOnly ? 'true' : 'false');
+    wc.setAttribute('aria-label', t('watch') + ' (' + watchCount() + ')');
+    wc.innerHTML = '<span class="star" aria-hidden="true">' + (state.watchOnly ? '★' : '☆') + '</span>' + esc(t('watch')) + ' <span class="n">' + watchCount() + '</span>';
+    wc.addEventListener('click', function () { toggleWatchMode(); });
+    wrap.appendChild(wc);
     var defs = [{ key: 'ALL', label: t('all') }].concat(['S', 'A', 'B', 'C'].map(function (g) { return { key: g, label: g }; }));
     defs.forEach(function (d) {
       var b = document.createElement('button'); b.type = 'button';
@@ -1704,24 +2040,59 @@
     var mvCls = moved ? (gRank(s.grade) > gRank(s.prev.grade) ? 'up' : 'down') : '';
     var gb = gateBadges(s)[0];
     var gateHTML = gb ? '<span class="tile-gate ' + gb.tone + '" title="' + esc(gb.title) + '">' + esc(gb.short) + '</span>' : '';
-    /* 등급 변동 타일은 우상단 변동 배지가 이름 자리를 차지하므로 게이트 배지를 종목코드 줄에 둔다 */
-    var topGate = moved ? '' : gateHTML, subGate = moved ? gateHTML : '';
-    return '<button class="tile ' + s.grade + (moved ? ' moved' : '') + '" type="button" data-mk="' + esc(s.market_key) + '" data-ticker="' + esc(s.ticker) + '" aria-label="' + esc(nm(s)) + ' ' + s.grade + ' ' + s.score + (gb ? ' · ' + gb.title : '') + '">' +
-      (moved ? '<span class="tile-mv ' + mvCls + '">' + (mvCls === 'up' ? '▲' : '▼') + ' ' + s.prev.grade + '</span>' : '') +
-      '<span class="tile-top"><span class="tile-name">' + esc(nm(s)) + '</span>' + topGate + '<span class="tile-score">' + fmtScore(s.score) + '</span></span>' +
-      '<span class="tile-sub"><span class="tk">' + esc(s.ticker) + '</span><span class="mk">' + esc(s.market) + '</span>' + subGate + '</span>' +
+    var mvHTML = moved ? '<span class="tile-mv ' + mvCls + '">' + (mvCls === 'up' ? '▲' : '▼') + ' ' + esc(s.prev.grade) + '</span>' : '';
+    var mk = s.market_key, on = isWatched(mk, s.ticker), wk = wkey(mk, s.ticker);
+    return '<div class="tile ' + s.grade + (moved ? ' moved' : '') + '" role="button" tabindex="0" data-mk="' + esc(mk) + '" data-ticker="' + esc(s.ticker) + '" aria-label="' + esc(nm(s)) + ' ' + s.grade + ' ' + s.score + (gb ? ' · ' + esc(gb.title) : '') + '">' +
+      '<button class="tile-star' + (on ? ' on' : '') + '" type="button" data-wk="' + esc(wk) + '" data-mk="' + esc(mk) + '" data-ticker="' + esc(s.ticker) + '" aria-pressed="' + (on ? 'true' : 'false') + '" aria-label="' + esc(t('watch') + ' — ' + nm(s)) + '" title="' + esc(t('watch')) + '">' + (on ? '★' : '☆') + '</button>' +
+      '<span class="tile-top"><span class="tile-name">' + esc(nm(s)) + '</span>' + gateHTML + '<span class="tile-score">' + fmtScore(s.score) + '</span></span>' +
+      '<span class="tile-sub"><span class="tk">' + esc(s.ticker) + '</span><span class="mk">' + esc(s.market) + '</span>' + mvHTML + '</span>' +
       '<span class="tile-bot"><span class="tile-price mono">' + price(s.close, s.currency) + '</span><span class="tile-chg ' + cls(s.change_pct) + '">' + pct(s.change_pct) + '</span></span>' +
-      '</button>';
+      '</div>';
+  }
+  /* 전 시장 통합검색 · 관심종목 결과 행 (시장 국기·배지·등급·점수·등락률·상세 열기) */
+  function rowHTML(s) {
+    var mk = s.market_key, on = isWatched(mk, s.ticker), wk = wkey(mk, s.ticker);
+    return '<div class="srow" role="listitem" tabindex="0" data-mk="' + esc(mk) + '" data-ticker="' + esc(s.ticker) + '" aria-label="' + esc(nm(s) + ' ' + s.grade + ' ' + fmtScore(s.score)) + '">' +
+      '<span class="srow-flag" aria-hidden="true">' + (FLAGS[mk] || '') + '</span>' +
+      '<span class="srow-main"><span class="srow-name">' + esc(nm(s)) + '</span>' +
+      '<span class="srow-meta"><span class="mk">' + esc(COUNTRY_TAG[mk] || mk) + '</span><span class="tk">' + esc(s.ticker) + '</span><span class="srow-px mono">' + price(s.close, s.currency) + '</span></span></span>' +
+      '<span class="srow-grade ' + s.grade + '">' + s.grade + '</span>' +
+      '<span class="srow-num"><b>' + fmtScore(s.score) + '</b><small class="' + cls(s.change_pct) + '">' + pct(s.change_pct) + '</small></span>' +
+      '<button class="srow-star' + (on ? ' on' : '') + '" type="button" data-wk="' + esc(wk) + '" data-mk="' + esc(mk) + '" data-ticker="' + esc(s.ticker) + '" aria-pressed="' + (on ? 'true' : 'false') + '" aria-label="' + esc(t('watch') + ' — ' + nm(s)) + '" title="' + esc(t('watch')) + '">' + (on ? '★' : '☆') + '</button>' +
+      '</div>';
+  }
+  function renderListBoard(board) {
+    var inWatch = state.watchOnly;
+    if (state.viewLoading && !state.viewList) {
+      var msg = inWatch ? t('loading_market') : t('search_loading');
+      $('resultLine').textContent = msg;
+      board.innerHTML = '<div class="no-result" role="status">' + esc(msg) + '</div>';
+      return;
+    }
+    var all = state.viewList || [];
+    var items = sortItems(all.filter(function (s) { return state.grade === 'ALL' || s.grade === state.grade; }));
+    if (inWatch) {
+      $('resultLine').textContent = t((items.length === 1 && I18N[state.lang].watch_count1) ? 'watch_count1' : 'watch_count', { n: items.length });
+      if (!all.length) { board.innerHTML = '<div class="no-result">' + esc(t('watch_empty')) + '</div>'; return; }
+    } else {
+      var mks = {}; items.forEach(function (s) { mks[s.market_key] = 1; });
+      $('resultLine').textContent = t((items.length === 1 && I18N[state.lang].search_result1) ? 'search_result1' : 'search_result', { n: items.length, m: Object.keys(mks).length });
+    }
+    if (!items.length) {
+      var em = state.grade === 'ALL' ? t('no_result') : t('tier_empty', { g: state.grade });
+      board.innerHTML = '<div class="no-result">' + esc(em) + '</div>'; return;
+    }
+    board.innerHTML = '<div class="stock-list" role="list">' + items.map(rowHTML).join('') + '</div>';
   }
   function renderBoard() {
-    var list = searchList();
     var board = $('board'); board.innerHTML = '';
-    $('resultLine').textContent = list.length === curStocks().length ? t('result_all', { n: curStocks().length }) : t('result_shown', { n: list.length });
-    if (!list.length) { board.innerHTML = '<div class="no-result">' + esc(t('no_result')) + '</div>'; return; }
+    if (isListMode()) { renderListBoard(board); return; }
+    var allStocks = curStocks();
+    $('resultLine').textContent = t('result_all', { n: allStocks.length });
+    if (!allStocks.length) { board.innerHTML = '<div class="no-result">' + esc(t('no_result')) + '</div>'; return; }
     ['S', 'A', 'B', 'C'].forEach(function (g) {
       if (state.grade !== 'ALL' && state.grade !== g) return;
-      var items = list.filter(function (s) { return s.grade === g; });
-      items.sort(function (a, b) { return b.score - a.score || (b.market_cap || 0) - (a.market_cap || 0) || (a.ticker < b.ticker ? -1 : 1); });
+      var items = sortItems(allStocks.filter(function (s) { return s.grade === g; }));
       var isZero = !items.length;
       /* 0종목 등급 섹션은 항상 기본 접힘으로 시작하고, 헤더를 누를 때만 빈 안내문을 펼친다 */
       var isOpen = function () { return isZero ? !!state.emptyOpen[g] : !!state.open[g]; };
@@ -1972,9 +2343,90 @@
       ['<b>Data</b> — Yahoo Finance chart &amp; quoteSummary; sesi reguler IDX (WIB) pada penutupan.'],
     ],
   };
+  /* TW·IN·CA·AU·EU·ID — ID 제외 언어는 공통 템플릿 + 시장별 벤치마크·통화·세션으로 규칙 문구를 생성 */
+  var RULES_GEN_TXT = {
+    ko: [
+      '<b>5대 영역 100점</b> — 추세·위치 25 + {bench} 대비 상대강도 25 + 거래대금·자금유입 25 + 모멘텀 15 + 가치 10. 수급은 거래대금 급증도(15)+5일 거래대금 추세(10)로 대체.',
+      '<b>등급</b> — S 88+ (총점 88+·상대강도 20+·추세 20+·정배열 모두 충족) / A 70~87 / B 55~69 / C 55 미만. 상대강도 10점 이하 최대 A, 0점 최대 B, 60·120일선 하락 역배열 최대 A, 볼린저 하단 터치 후 양봉 전환 없으면 최대 B, 정배열 미충족 주식·당일 +7% 급등 최대 B, 손익비 1.5 미만 1단계 강등(단, 70점 이상으로 상한 게이트 적용 시 B 유지).',
+      '<b>가격대</b> — 최근 일봉(20/60/120일선, 볼린저밴드(20,2), RSI(14), ATR(14))으로 산출. {cur} 표시, 표시 %는 지지 참고대 평균 대비 거리.',
+      '<b>가치</b> — PER·PBR을 같은 섹터 평균(시총 가중 조화평균, 구성 2종목 이상)과 비교(구성 1종목 섹터는 {peer}). 적자·미산출은 5점 중립.',
+      '<b>등급 변동(Tier Movers)</b> — 최신 종가일(T)과 직전 거래일(T-1)을 같은 엔진으로 계산해 등급이 바뀐 종목.',
+      '<b>데이터</b> — {data}'
+    ],
+    en: [
+      '<b>5-axis 100 points</b> — Trend & position 25 + Relative strength vs {bench} 25 + Volume &amp; Flow 25 + Momentum 15 + Valuation 10. Volume &amp; Flow is proxied by trading-value surge (15) and 5-day trading-value trend (10).',
+      '<b>Grades</b> — S ≥88 (total 88+, RS 20+, trend 20+, bullish alignment) / A 70–87 / B 55–69 / C &lt;55. RS ≤10 → max A, RS 0 → max B; falling 60/120-day bear alignment → max A; lower-band touch without bullish reversal → max B; stocks without bullish alignment or up ≥7% today → max B; risk/reward &lt;1.5 → one-step downgrade (a 70+ score capped at B stays at B).',
+      '<b>Reference levels</b> — daily OHLCV (20/60/120-day MAs, Bollinger 20,2, RSI 14, ATR 14). Prices in {cur}; percentages are measured against the support-zone average.',
+      '<b>Valuation</b> — PER·PBR compared with the sector average (cap-weighted harmonic mean, 2+ members; single-stock sectors use {peer}). Loss-making or missing → neutral 5 pts.',
+      '<b>Tier Movers</b> — latest close (T) and previous session (T-1) scored by the same engine.',
+      '<b>Data</b> — {data}'
+    ],
+    ja: [
+      '<b>5軸100点</b> — トレンド・位置 25 ＋ {bench} 比相対強度 25 ＋ 売買代金・資金流入 25 ＋ モメンタム 15 ＋ バリュエーション 10。需給は売買代金急増度(15)＋5日売買代金トレンド(10)で代替。',
+      '<b>評価</b> — S 88+（総合88+・相対強度20+・トレンド20+・順配列のすべて充足）／A 70〜87／B 55〜69／C 55未満。相対強度10点以下は上限A、0点は上限B、60・120日線下落の逆配列は上限A、下バンドタッチ後に陽線転換なしは上限B、順配列なしの個別株・当日+7%以上の急騰は上限B、リスクリワード1.5未満は1段階格下げ（ただし70点以上で上限制限の銘柄はB維持）。',
+      '<b>参考価格帯</b> — 日足（20/60/120日線、ボリンジャーバンド(20,2)、RSI(14)、ATR(14)）で算出。{cur} 表示、表示%はサポート参考帯平均比。',
+      '<b>バリュエーション</b> — PER・PBRを同一セクター平均（時価総額加重調和平均、構成2銘柄以上）と比較（構成1銘柄セクターは {peer}）。赤字・未算出は5点中立。',
+      '<b>格付変動(Tier Movers)</b> — 最新終値日(T)と前営業日(T-1)を同じエンジンで計算し格付が変わった銘柄。',
+      '<b>データ</b> — {data}'
+    ],
+    zh: [
+      '<b>五轴100分</b> — 趋势与位置 25 ＋ 相对{bench}强度 25 ＋ 成交额与资金流向 25 ＋ 动量 15 ＋ 估值 10。资金以成交额激增度(15)＋5日成交额趋势(10)替代。',
+      '<b>等级</b> — S 88+（总分88+、相对强度20+、趋势20+且多头排列全部满足）／A 70~87／B 55~69／C 55以下。相对强度≤10分最高A、0分最高B，60/120日均线下行空头排列最高A，触及布林下轨后未收阳线最高B，未形成多头排列的个股·当日大涨+7%以上最高B，盈亏比低于1.5降一档（但70分以上已受上限B限制的标的维持B）。',
+      '<b>参考价位</b> — 以日线（20/60/120日均线、布林带(20,2)、RSI(14)、ATR(14)）计算。{cur} 显示，所示%为相对支撑参考区均值的距离。',
+      '<b>估值</b> — PER·PBR与同板块平均（市值加权调和平均，成员2只以上）比较（仅1只的板块以 {peer} 替代）。亏损或未计算为5分中性。',
+      '<b>等级变动(Tier Movers)</b> — 最新收盘日(T)与上一交易日(T-1)用同一引擎计算后等级发生变化的标的。',
+      '<b>数据</b> — {data}'
+    ]
+  };
+  var RULES_GEN_MK = {
+    TW: {
+      bench: { ko: '대만 가권지수(TWII)', en: 'Taiwan Weighted Index (TWII)', ja: '台湾加権指数(TWII)', zh: '台湾加权指数(TWII)' },
+      cur: { ko: '신타이완달러(NT$) 소수 2자리', en: 'New Taiwan dollars (NT$, 2 decimals)', ja: '台湾ドル(NT$)小数2桁', zh: '新台币(NT$)两位小数' },
+      peer: { ko: '대만 전체 평균', en: 'the Taiwan universe average', ja: '台湾全体平均', zh: '台湾整体平均' },
+      data: { ko: 'Yahoo Finance chart(일봉 OHLCV)·quoteSummary(PER·PBR·시총·섹터). 대만증권거래소(TWSE, 09:00–13:30 TST) 정규장 종가 기준.', en: 'Yahoo Finance chart (daily OHLCV) and quoteSummary (PER, PBR, market cap, sector). Taiwan Stock Exchange (TWSE, 09:00–13:30 TST) regular-session close.', ja: 'Yahoo Finance chart（日足OHLCV）・quoteSummary（PER・PBR・時価総額・セクター）。台湾証券取引所（TWSE、09:00–13:30 TST）通常取引の終値基準。', zh: 'Yahoo Finance chart（日线OHLCV）与 quoteSummary（PER·PBR·市值·板块）。以台湾证券交易所（TWSE，09:00–13:30 TST）常规交易收盘价为准。' }
+    },
+    IN: {
+      bench: { ko: '니프티 50', en: 'Nifty 50', ja: 'ニフティ50', zh: 'Nifty 50' },
+      cur: { ko: '인도 루피(₹) 소수 2자리', en: 'Indian rupees (₹, 2 decimals)', ja: 'インド・ルピー(₹)小数2桁', zh: '印度卢比(₹)两位小数' },
+      peer: { ko: '인도 전체 평균', en: 'the India universe average', ja: 'インド全体平均', zh: '印度整体平均' },
+      data: { ko: 'Yahoo Finance chart(일봉 OHLCV)·quoteSummary(PER·PBR·시총·섹터). NSE 정규장(09:15–15:30 IST) 종가 기준.', en: 'Yahoo Finance chart (daily OHLCV) and quoteSummary (PER, PBR, market cap, sector). NSE regular session (09:15–15:30 IST) close.', ja: 'Yahoo Finance chart（日足OHLCV）・quoteSummary（PER・PBR・時価総額・セクター）。NSE 通常取引（09:15–15:30 IST）終値基準。', zh: 'Yahoo Finance chart（日线OHLCV）与 quoteSummary（PER·PBR·市值·板块）。以 NSE 常规交易（09:15–15:30 IST）收盘价为准。' }
+    },
+    CA: {
+      bench: { ko: 'S&P/TSX 종합', en: 'S&P/TSX Composite', ja: 'S&P/TSX 総合', zh: 'S&P/TSX 综合指数' },
+      cur: { ko: '캐나다 달러(C$) 소수 2자리', en: 'Canadian dollars (C$, 2 decimals)', ja: 'カナダドル(C$)小数2桁', zh: '加元(C$)两位小数' },
+      peer: { ko: '캐나다 전체 평균', en: 'the Canada universe average', ja: 'カナダ全体平均', zh: '加拿大整体平均' },
+      data: { ko: 'Yahoo Finance chart(일봉 OHLCV)·quoteSummary(PER·PBR·시총·섹터). 토론토증권거래소(TSX, 09:30–16:00 ET) 정규장 종가 기준.', en: 'Yahoo Finance chart (daily OHLCV) and quoteSummary (PER, PBR, market cap, sector). Toronto Stock Exchange (TSX, 09:30–16:00 ET) regular-session close.', ja: 'Yahoo Finance chart（日足OHLCV）・quoteSummary（PER・PBR・時価総額・セクター）。トロント証券取引所（TSX、09:30–16:00 ET）通常取引の終値基準。', zh: 'Yahoo Finance chart（日线OHLCV）与 quoteSummary（PER·PBR·市值·板块）。以多伦多证券交易所（TSX，09:30–16:00 ET）常规交易收盘价为准。' }
+    },
+    AU: {
+      bench: { ko: 'S&P/ASX 200', en: 'S&P/ASX 200', ja: 'S&P/ASX 200', zh: 'S&P/ASX 200' },
+      cur: { ko: '호주 달러(A$) 소수 2자리', en: 'Australian dollars (A$, 2 decimals)', ja: '豪ドル(A$)小数2桁', zh: '澳元(A$)两位小数' },
+      peer: { ko: '호주 전체 평균', en: 'the Australia universe average', ja: 'オーストラリア全体平均', zh: '澳大利亚整体平均' },
+      data: { ko: 'Yahoo Finance chart(일봉 OHLCV)·quoteSummary(PER·PBR·시총·섹터). 호주증권거래소(ASX, 10:00–16:00 AEST) 정규장 종가 기준.', en: 'Yahoo Finance chart (daily OHLCV) and quoteSummary (PER, PBR, market cap, sector). ASX regular session (10:00–16:00 AEST) close.', ja: 'Yahoo Finance chart（日足OHLCV）・quoteSummary（PER・PBR・時価総額・セクター）。ASX 通常取引（10:00–16:00 AEST）終値基準。', zh: 'Yahoo Finance chart（日线OHLCV）与 quoteSummary（PER·PBR·市值·板块）。以 ASX 常规交易（10:00–16:00 AEST）收盘价为准。' }
+    },
+    EU: {
+      bench: { ko: 'STOXX 유럽 600', en: 'STOXX Europe 600', ja: 'STOXX 欧州600', zh: 'STOXX 欧洲600' },
+      cur: { ko: '종목별 현지 통화(€·£·CHF·kr) 소수 2자리', en: 'the local currency of each listing (€, £, CHF, kr, 2 decimals)', ja: '上場市場の現地通貨（€・£・CHF・kr）小数2桁', zh: '各标的当地货币（€、£、CHF、kr）两位小数' },
+      peer: { ko: '유럽 전체 평균', en: 'the Europe universe average', ja: '欧州全体平均', zh: '欧洲整体平均' },
+      data: { ko: 'Yahoo Finance chart(일봉 OHLCV)·quoteSummary(PER·PBR·시총·섹터). 자일스트라·유로넥스트 파리·런던거래소 등 유럽 각 거래소 정규장 종가 기준이며, 거래소별 휴장일이 달라 종목마다 최신 세션 날짜를 사용.', en: 'Yahoo Finance chart (daily OHLCV) and quoteSummary (PER, PBR, market cap, sector). Regular-session closes on XETRA, Euronext Paris, London Stock Exchange and other European venues; holidays differ by exchange, so each stock uses its own latest session date.', ja: 'Yahoo Finance chart（日足OHLCV）・quoteSummary（PER・PBR・時価総額・セクター）。XETRA・ユーロネクスト・パリ・ロンドン証券取引所など欧州各取引所の通常取引終値基準。休場日は取引所ごとに異なるため、銘柄ごとに最新セッション日を使用。', zh: 'Yahoo Finance chart（日线OHLCV）与 quoteSummary（PER·PBR·市值·板块）。以 XETRA、泛欧交易所巴黎、伦敦证券交易所等欧洲各交易所常规交易收盘价为准；各交易所休市日不同，故各标的采用各自最新交易日。' }
+    },
+    ID: {
+      bench: { ko: 'IDX 종합지수(JKSE)', en: 'IDX Composite (JKSE)', ja: 'IDX 総合指数（JKSE）', zh: 'IDX 综合指数（JKSE）' },
+      cur: { ko: '인도네시아 루피(Rp) 정수·천 단위 구분', en: 'Indonesian rupiah (Rp, integer with thousands separator)', ja: 'インドネシアルピア（Rp）整数・千位区切り', zh: '印尼卢比（Rp）整数·千位分隔' },
+      peer: { ko: '인도네시아 전체 평균', en: 'the Indonesia universe average', ja: 'インドネシア全体平均', zh: '印度尼西亚整体平均' },
+      data: { ko: 'Yahoo Finance chart(일봉 OHLCV)·quoteSummary(PER·PBR·시총·섹터). 인도네시아거래소(IDX, WIB) 정규장 종가 기준.', en: 'Yahoo Finance chart (daily OHLCV) and quoteSummary (PER, PBR, market cap, sector). Indonesia Stock Exchange (IDX, WIB) regular-session close.', ja: 'Yahoo Finance chart（日足OHLCV）・quoteSummary（PER・PBR・時価総額・セクター）。インドネシア証券取引所（IDX、WIB）通常取引の終値基準。', zh: 'Yahoo Finance chart（日线OHLCV）与 quoteSummary（PER·PBR·市值·板块）。以印尼证券交易所（IDX，WIB）常规交易收盘价为准。' }
+    }
+  };
+  function genericRules() {
+    var d = RULES_GEN_MK[state.country]; if (!d) return null;
+    var tpls = RULES_GEN_TXT[state.lang] || RULES_GEN_TXT.en;
+    return tpls.map(function (tpl) {
+      return [tpl.replace(/\{(\w+)\}/g, function (m, k) { return d[k] ? (d[k][state.lang] || d[k].en) : ''; })];
+    });
+  }
   function rulesList() {
     var byMk = RULES_TEXT[state.country] || RULES_TEXT.US;
     if (state.lang === 'id' && RULES_TEXT_ID[state.country]) return RULES_TEXT_ID[state.country];
+    if (!RULES_TEXT[state.country] && genericRules()) return genericRules();
     return byMk[state.lang] || byMk.en;
   }
   var FOOT_LINKS = [['methodology', 'nav_methodology'], ['glossary', 'nav_glossary'], ['about', 'nav_about'],
@@ -2604,6 +3056,8 @@
     var sx = $('shareXBtn');
     if (sx) { var sh = shareInfo(s); sx.href = sh.intent; sx.setAttribute('aria-label', t('detail_share') + ' — ' + nm(s)); }
     var dl = $('detailLang'); if (dl) { var dlv = (state.lang === 'zh' && useHant()) ? 'zh-hant' : state.lang; if (dl.tagName === 'SELECT') dl.value = dlv; else dl.textContent = LANG_NAME[state.lang] || state.lang; }
+    var dstar = $('detailStar');
+    if (dstar) { var won = isWatched(s.market_key, s.ticker); dstar.setAttribute('aria-pressed', won ? 'true' : 'false'); dstar.textContent = won ? '★' : '☆'; dstar.setAttribute('aria-label', t('watch') + ' — ' + nm(s)); dstar.title = t('watch'); }
     renderCommunity();
   }
   function parseHash() {
@@ -4151,23 +4605,45 @@
   function initToolbarCompact() {
     var tb = document.querySelector('.toolbar'); if (!tb) return;
     var lastY = window.pageYOffset || document.documentElement.scrollTop || 0;
-    var ticking = false;
+    var ticking = false, lockUntil = 0;
     function update() {
       ticking = false;
       var y = window.pageYOffset || document.documentElement.scrollTop || 0;
       if (state.detail) { tb.classList.remove('compact'); lastY = y; return; }
-      if (y > 120 && y > lastY + 2) tb.classList.add('compact');
-      else if (y < 80 || y < lastY - 6) tb.classList.remove('compact');
+      var now = Date.now();
+      /* 툴바 높이가 바뀌면 브라우저 스크롤 앵커링이 scrollY를 보정하며 scroll 이벤트를 다시 보낸다 —
+         그 이벤트로 바로 되돌리지 않도록 잠시 잠그어 접힘/펼침 깜박임(무한 토글)을 막는다. */
+      if (now < lockUntil) { lastY = y; return; }
+      if (y > 120 && y > lastY + 2) { if (!tb.classList.contains('compact')) lockUntil = now + 280; tb.classList.add('compact'); }
+      else if (y < 80 || y < lastY - 6) { if (tb.classList.contains('compact')) lockUntil = now + 280; tb.classList.remove('compact'); }
       lastY = y;
     }
     window.addEventListener('scroll', function () { if (ticking) return; ticking = true; requestAnimationFrame(update); }, { passive: true });
     var sb = $('search');
     if (sb) sb.addEventListener('focus', function () { tb.classList.remove('compact'); });
   }
-  function renderAll() { renderHeader(); renderChips(); renderMovers(); renderBoard(); renderRules(); if (visCache) renderVisitors(visCache.today, visCache.total, visCache.local); }
+  function renderAll() { renderHeader(); renderSortSwitch(); renderChips(); renderMovers(); renderBoard(); renderRules(); syncViewMode(); if (visCache) renderVisitors(visCache.today, visCache.total, visCache.local); }
+  /* PWA: manifest 링크는 HTML에 있고, 여기서는 서비스 워커만 등록한다(사이트 호스팅에서만, 미니앱 제외). */
+  function initPWA() {
+    try {
+      if (isMiniHost()) return;
+      if (!('serviceWorker' in navigator)) return;
+      var secure = location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+      if (!secure) return;
+      var reg = function () { navigator.serviceWorker.register('/sw.js').catch(function () {}); };
+      if (document.readyState === 'complete') reg(); else window.addEventListener('load', reg);
+    } catch (e) {}
+  }
   function bindStatic() {
-    $('search').addEventListener('input', function (e) { state.q = e.target.value || ''; $('searchClear').classList.toggle('show', !!state.q); renderChips(); renderBoard(); });
-    $('searchClear').addEventListener('click', function () { state.q = ''; $('search').value = ''; $('searchClear').classList.remove('show'); renderChips(); renderBoard(); $('search').focus(); });
+    $('search').addEventListener('input', function (e) {
+      state.q = e.target.value || '';
+      $('searchClear').classList.toggle('show', !!state.q);
+      if (state.q.trim()) { if (state.watchOnly) state.watchOnly = false; enterSearch(); }
+      else { state.viewList = null; state.viewLoading = false; renderChips(); renderBoard(); syncViewMode(); }
+    });
+    $('searchClear').addEventListener('click', function () { state.q = ''; $('search').value = ''; $('searchClear').classList.remove('show'); state.viewList = null; state.viewLoading = false; renderChips(); renderBoard(); syncViewMode(); $('search').focus(); });
+    var dstar0 = $('detailStar');
+    if (dstar0) dstar0.addEventListener('click', function () { if (state.detail) toggleWatch(state.detail.mk, state.detail.ticker); });
     $('backBtn').addEventListener('click', function () { closeDetail(false); });
     $('saveBtn').addEventListener('click', exportPNG);
     $('motionBtn').addEventListener('click', exportMotionCard);
@@ -4201,7 +4677,10 @@
     document.addEventListener('click', function (e) {
       var btn = e.target.closest ? e.target.closest('[data-close]') : null;
       if (btn) { hideModal(btn.getAttribute('data-close')); if (btn.getAttribute('data-close') === 'loginModal') comm.pending = null; return; }
-      var mv = e.target.closest ? e.target.closest('.mchip, .mover, .tile') : null;
+      /* ☆/★ 토글 — 타일/행 열기로 번지지 않게 먼저 가로챈다 */
+      var star = e.target.closest ? e.target.closest('.tile-star, .srow-star') : null;
+      if (star) { e.stopPropagation(); toggleWatch(star.getAttribute('data-mk'), star.getAttribute('data-ticker')); return; }
+      var mv = e.target.closest ? e.target.closest('.mchip, .mover, .tile, .srow') : null;
       if (mv) { openDetail(mv.getAttribute('data-mk'), mv.getAttribute('data-ticker'), false); return; }
       if (e.target.classList && e.target.classList.contains('modal')) {
         hideModal(e.target.id);
@@ -4245,6 +4724,10 @@
       else if (state.detail) closeDetail(true);
     });
     document.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') {
+        var card = e.target && e.target.closest ? e.target.closest('.tile, .srow') : null;
+        if (card && !(e.target.closest && e.target.closest('.tile-star, .srow-star'))) { e.preventDefault(); openDetail(card.getAttribute('data-mk'), card.getAttribute('data-ticker'), false); return; }
+      }
       if (e.key !== 'Escape') return;
       if (!$('infoModal').hidden) { hideModal('infoModal'); return; }
       if (!$('loginModal').hidden) { hideModal('loginModal'); comm.pending = null; return; }
@@ -4255,6 +4738,7 @@
   }
   function init() {
     bindStatic();
+    initPWA();
     var q = parseQuery();
     function ready(cb) {
       if (marketLoaded(state.country)) { cb(); return; }

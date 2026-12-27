@@ -38,6 +38,7 @@
 <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
 <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
 <link rel="stylesheet" href="../assets/site.css">
 <script src="../assets/site.js" defer></script>
 </head>
@@ -83,19 +84,19 @@
     <table>
       <thead><tr><th>구분</th><th>수집 항목</th><th>수집 시점</th></tr></thead>
       <tbody>
-        <tr><td><b>간편로그인</b></td><td>닉네임, 선택한 로그인 제공자(X·구글·카카오·네이버 구분), 만 14세 이상·약관 동의 기록</td><td>커뮤니티 투표·댓글 참여 시 이용자가 직접 입력</td></tr>
+        <tr><td><b>간편로그인</b></td><td>닉네임, 선택한 로그인 제공자(X·구글·애플, 한국어 화면은 카카오·네이버 추가), 만 14세 이상·약관 동의 기록</td><td>커뮤니티 투표·댓글 참여 시 이용자가 직접 입력</td></tr>
         <tr><td><b>커뮤니티 활동</b></td><td>종목별 동의·비동의 투표, 댓글 내용, 작성 시각, 닉네임</td><td>투표·댓글 등록 시</td></tr>
         <tr><td><b>자동 수집 정보</b></td><td>접속 IP(방문자 집계 목적, 일부 가림 처리 가능), 브라우저·기기 정보, 방문 일시, 방문 페이지, 쿠키·로컬 저장소 값</td><td>서비스 접속 시 자동 생성</td></tr>
         <tr><td><b>제3자 광고·통계</b></td><td>Google AdSense 등 제3자 사업자가 쿠키·광고 식별자를 통해 수집하는 광고 노출·클릭·기기 정보 (해당 사업자 방침에 따름)</td><td>광고 게재·페이지 방문 시</td></tr>
       </tbody>
     </table>
   </div>
-  <div class="callout info"><b>간편로그인 안내</b> — 간편로그인은 Stocktier Global 커뮤니티 계정으로, 닉네임과 참여 기록(투표·댓글)이 서버(Cloudflare D1)에 저장되어 모든 방문자에게 표시됩니다. 실제 X·구글·카카오·네이버 계정의 비밀번호나 계정 정보를 요구하거나 연동하지 않습니다. 입력하신 닉네임은 투표·댓글 표시에만 사용됩니다.</div>
+  <div class="callout info"><b>간편로그인 안내</b> — 간편로그인은 Stocktier Global 커뮤니티 계정으로, 닉네임과 참여 기록(투표·댓글)이 서버(Cloudflare D1)에 저장되어 모든 방문자에게 표시됩니다. 실제 X·구글·카카오·네이버·애플 계정의 비밀번호나 계정 정보를 요구하거나 연동하지 않습니다. 입력하신 닉네임은 투표·댓글 표시에만 사용됩니다.</div>
 
   <h2>2. 개인정보의 수집·이용 목적</h2>
   <ul>
     <li><b>커뮤니티 기능 제공</b> — 종목별 투표·댓글 작성 및 표시, 부정 참여·도배·욕설 등 방지.</li>
-    <li><b>서비스 운영·개선</b> — 방문자 수 집계(오늘·누적), 페이지 이용 통계 분석, 오류 대응 및 데이터 품질 개선.</li>
+    <li><b>서비스 운영·개선</b> — 방문 통계 집계(오늘·누적, 화면에는 공개하지 않음), 페이지 이용 통계 분석, 오류 대응 및 데이터 품질 개선.</li>
     <li><b>서비스 안내</b> — 약관·정책 변경, 서비스 중단 등 중요한 사항의 고지.</li>
     <li><b>광고 게재</b> — Google AdSense 등 제3자 광고를 통한 무료 서비스 운영 재원 확보(맞춤형 광고는 이용자 설정으로 거부 가능).</li>
   </ul>
@@ -109,14 +110,15 @@
   </ul>
 
   <h2>4. 쿠키 · 로컬 저장소 및 방문자 통계</h2>
-  <p>서비스는 이용 편의와 통계를 위해 브라우저의 <b>쿠키(cookie)</b>, <b>로컬 저장소(localStorage)</b>, <b>세션 저장소(sessionStorage)</b>를 사용합니다.</p>
+  <p>서비스는 이용 편의와 통계를 위해 브라우저의 <b>쿠키(cookie)</b>, <b>로컬 저장소(localStorage)</b>, <b>세션 저장소(sessionStorage)</b>를 사용합니다. 또한 오프라인·고속 표시를 위해 서비스 워커(브라우저 캐시)에 페이지와 종목 데이터를 저장할 수 있으며, 이 캐시는 언제든 브라우저에서 삭제할 수 있습니다.</p>
   <div class="table-wrap">
     <table>
       <thead><tr><th>항목</th><th>목적</th><th>비고</th></tr></thead>
       <tbody>
-        <tr><td>언어·시장 설정, 화면 상태</td><td>선택한 언어(KO/EN/JA/ZH), 시장(US/KR/JP/HK), 펼침 상태 유지</td><td>기기 로컬·세션 저장소</td></tr>
+        <tr><td>언어·시장 설정, 화면 상태</td><td>선택한 언어(KO/EN/JA/ZH/ID), 시장(10개 시장 중 선택), 펼침 상태·정렬 방식 유지</td><td>기기 로컬·세션 저장소</td></tr>
+        <tr><td>관심종목 목록</td><td>종목 카드의 ☆로 저장한 종목을 기기에 보관</td><td>기기 로컬 저장소에만 저장, 서버 전송 없음</td></tr>
         <tr><td>간편로그인·투표 기록</td><td>닉네임과 투표 참여 상태 유지</td><td>로컬 저장소</td></tr>
-        <tr><td>방문자 수 집계</td><td>오늘 방문자·누적 방문자 통계</td><td>서버 집계 또는 기기 내 집계, 개인 식별 정보와 결합하지 않음</td></tr>
+        <tr><td>방문 통계 집계</td><td>중복 방문을 제외한 오늘·누적 방문 통계(화면에 공개 표시하지 않음)</td><td>서버 집계 또는 기기 내 집계, 개인 식별 정보와 결합하지 않음</td></tr>
         <tr><td>광고 쿠키</td><td>Google AdSense 광고 게재·빈도 제한·맞춤형 광고</td><td>Google 등 제3자 사업자 정책에 따름</td></tr>
       </tbody>
     </table>
@@ -182,19 +184,19 @@
     <table>
       <thead><tr><th>Category</th><th>Items</th><th>When</th></tr></thead>
       <tbody>
-        <tr><td><b>Quick sign-in</b></td><td>Nickname, chosen sign-in provider type (X / Google / Kakao / Naver), age-14+ and terms consent record</td><td>Entered by you when joining votes or comments</td></tr>
+        <tr><td><b>Quick sign-in</b></td><td>Nickname, chosen sign-in provider type (X / Google / Apple; Kakao and Naver on the Korean screen), age-14+ and terms consent record</td><td>Entered by you when joining votes or comments</td></tr>
         <tr><td><b>Community activity</b></td><td>Agree/disagree votes per stock, comment text, timestamp, nickname</td><td>When you vote or post a comment</td></tr>
         <tr><td><b>Automatic data</b></td><td>Access IP (for visitor counts, may be partially masked), browser/device information, visit time, pages viewed, cookies and local storage values</td><td>Automatically on access</td></tr>
         <tr><td><b>Third-party ads / analytics</b></td><td>Ad impression, click and device information collected via cookies and ad identifiers by third parties such as Google AdSense (governed by their own policies)</td><td>When ads are shown and pages are visited</td></tr>
       </tbody>
     </table>
   </div>
-  <div class="callout info"><b>About quick sign-in</b> — quick sign-in creates a Stocktier Global community account: your nickname and activity (votes and comments) are stored on the server (Cloudflare D1) and shown to all visitors. It never asks for or connects to real X, Google, Kakao or Naver credentials. Your nickname is used only to label votes and comments.</div>
+  <div class="callout info"><b>About quick sign-in</b> — quick sign-in creates a Stocktier Global community account: your nickname and activity (votes and comments) are stored on the server (Cloudflare D1) and shown to all visitors. It never asks for or connects to real X, Google, Kakao, Naver or Apple credentials. Your nickname is used only to label votes and comments.</div>
 
   <h2>2. How we use information</h2>
   <ul>
     <li><b>Community features</b> — posting and showing votes and comments; preventing abuse, spam and offensive content.</li>
-    <li><b>Operating and improving the Service</b> — visitor counts (today / total), usage statistics, error handling and data quality.</li>
+    <li><b>Operating and improving the Service</b> — visitor statistics (today / total, not shown publicly), usage statistics, error handling and data quality.</li>
     <li><b>Service notices</b> — important changes to terms, policies or availability.</li>
     <li><b>Advertising</b> — funding the free Service through third-party ads such as Google AdSense (personalised ads can be turned off in your settings).</li>
   </ul>
@@ -208,14 +210,15 @@
   </ul>
 
   <h2>4. Cookies, local storage and visitor counts</h2>
-  <p>The Service uses browser <b>cookies</b>, <b>localStorage</b> and <b>sessionStorage</b> for convenience and statistics.</p>
+  <p>The Service uses browser <b>cookies</b>, <b>localStorage</b> and <b>sessionStorage</b> for convenience and statistics. A service worker (browser cache) may also store pages and market data for fast and offline display; this cache can be cleared in your browser at any time.</p>
   <div class="table-wrap">
     <table>
       <thead><tr><th>Item</th><th>Purpose</th><th>Notes</th></tr></thead>
       <tbody>
-        <tr><td>Language / market / view state</td><td>Remembering language (KO/EN/JA/ZH), market (US/KR/JP/HK) and expanded state</td><td>Device local / session storage</td></tr>
+        <tr><td>Language / market / view state</td><td>Remembering language (KO/EN/JA/ZH/ID), chosen market (1 of 10), expanded state and sort order</td><td>Device local / session storage</td></tr>
+        <tr><td>Watchlist</td><td>Stocks saved with ☆ on stock cards, kept on your device</td><td>Device local storage only — never sent to the server</td></tr>
         <tr><td>Quick sign-in / vote record</td><td>Remembering nickname and vote participation</td><td>Local storage</td></tr>
-        <tr><td>Visitor counting</td><td>Today / total visitor statistics</td><td>Server- or device-side count, not combined with identifiable data</td></tr>
+        <tr><td>Visitor counting</td><td>Today / total visitor statistics excluding repeat visits (not shown publicly)</td><td>Server- or device-side count, not combined with identifiable data</td></tr>
         <tr><td>Advertising cookies</td><td>Google AdSense delivery, frequency capping, personalised ads</td><td>Governed by Google and other third-party policies</td></tr>
       </tbody>
     </table>
@@ -288,7 +291,7 @@
     <li>訪問統計は目的に必要な期間のみ保存し、個人を識別できる形で長期保管しません。</li>
   </ul>
   <h2>Cookie・統計・広告</h2>
-  <p>サービスは利便性と統計のため Cookie・localStorage・sessionStorage と Google Analytics 4 を使用し、Google AdSense 等の第三者広告を掲載します。利用者はブラウザ設定や同意設定から Cookie やパーソナライズ広告を拒否できます。</p>
+  <p>サービスは利便性と統計のため Cookie・localStorage・sessionStorage と Google Analytics 4 を使用し、Google AdSense 等の第三者広告を掲載します。利用者はブラウザ設定や同意設定から Cookie やパーソナライズ広告を拒否できます。ウォッチリスト（☆で保存した銘柄）は端末のローカルストレージにのみ保存され、サーバーには送信されません。</p>
   <h2>利用者の権利・お問い合わせ</h2>
   <p>利用者は自身の情報の閲覧・訂正・削除・処理停止を求めることができ、アカウント削除の申請も可能です。お問い合わせは <a href="https://x.com/Stocktierglobal" target="_blank" rel="noopener noreferrer">X @Stocktierglobal</a> まで。施行日 2026年12月26日。</p>
   <p class="quiet">法的な全文（韓国語・英語）は本ページの下の KO / EN 版をご覧ください。</p>
@@ -315,7 +318,7 @@
     <li>访问统计仅在必要期间保存，不以可识别个人身份的形式长期保存。</li>
   </ul>
   <h2>Cookie·统计·广告</h2>
-  <p>本服务为便利与统计使用 Cookie、localStorage、sessionStorage 及 Google Analytics 4，并展示 Google AdSense 等第三方广告。用户可在浏览器或同意设置中拒绝 Cookie 或个性化广告。</p>
+  <p>本服务为便利与统计使用 Cookie、localStorage、sessionStorage 及 Google Analytics 4，并展示 Google AdSense 等第三方广告。用户可在浏览器或同意设置中拒绝 Cookie 或个性化广告。自选列表（以 ☆ 保存的标的）仅保存在设备的本地存储中，不会发送到服务器。</p>
   <h2>用户权利与联系</h2>
   <p>用户可要求查阅、更正、删除、停止处理自己的信息，也可申请删除账号。联系请通过 <a href="https://x.com/Stocktierglobal" target="_blank" rel="noopener noreferrer">X @Stocktierglobal</a>。施行日 2026年12月26日。</p>
   <p class="quiet">完整法律文本（韩文·英文）请见本页 KO / EN 版。</p>

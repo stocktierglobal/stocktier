@@ -23,6 +23,10 @@
 <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
 <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Stocktier">
 <meta name="description" content="Stocktier Global (stocktierglobal.com) — daily S·A·B·C quantitative tier board for __ST_TOTAL__ stocks across 10 markets: US __ST_US__, KR __ST_KR__, JP __ST_JP__, HK/China __ST_HK__, TW __ST_TW__, IN __ST_IN__, CA __ST_CA__, AU __ST_AU__, EU __ST_EU__ and ID __ST_ID__. Support, resistance, exit levels and key points in EN · KO · JA · ZH · ID.">
 <title>Stocktier Global — Daily Quant Stock Tiers</title>
 <link rel="canonical" href="https://stocktierglobal.com/">
@@ -154,7 +158,16 @@
   .index-box .ix-name { font-size: 11.5px; color: var(--quiet); font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .index-box .ix-close { font-size: 17px; font-weight: 800; letter-spacing: -0.02em; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .index-box .ix-chg { font-size: 11.5px; font-weight: 800; white-space: nowrap; letter-spacing: -0.01em; overflow: hidden; text-overflow: ellipsis; }
-  .asof-line { display: flex; align-items: center; gap: 7px; margin-top: 6px; font-size: 11.5px; color: var(--quiet); flex-wrap: wrap; }
+  .asof-line { display: flex; align-items: center; gap: 4px 7px; margin-top: 6px; font-size: 11.5px; color: var(--quiet); flex-wrap: wrap; }
+  .asof-next { display: inline-flex; align-items: center; gap: 4px; font-weight: 600; color: var(--quiet); }
+  .asof-next::before { content: "⟳"; color: var(--brand); font-size: 11px; line-height: 1; }
+  /* 5초 가치 제안 + 1줄 면책 (헤더 하단, 컴팩트) */
+  .valueprop { margin: 8px 2px 0; }
+  .valueprop .vp-main { display: block; font-size: 12.5px; font-weight: 800; color: var(--text-2); line-height: 1.45; letter-spacing: -.01em; }
+  .valueprop .vp-disc { display: block; margin-top: 1px; font-size: 10.5px; color: var(--faint); line-height: 1.4; }
+  /* C등급이 많은 이유 1줄 안내 */
+  .dist-note { margin: -2px 2px 9px; font-size: 11.5px; color: var(--quiet); line-height: 1.5; }
+  .dist-note b { color: var(--brand); font-weight: 800; }
   .asof-badge { display: inline-flex; align-items: center; gap: 6px; padding: 3px 9px; border-radius: 999px; background: var(--panel); border: 1px solid var(--line); font-weight: 700; color: var(--text-2); }
   .asof-badge .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--brand); box-shadow: 0 0 8px rgba(250, 204, 21, .85); }
 
@@ -177,6 +190,7 @@
   .search-wrap svg { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); width: 18px; height: 18px; color: var(--faint); pointer-events: none; }
   #search { width: 100%; height: 42px; padding: 0 44px 0 40px; background: var(--panel); border: 1px solid var(--line); border-radius: 11px; font-size: 16px; color: var(--text); appearance: none; }
   #search::placeholder { color: var(--faint); }
+  #search::-webkit-search-cancel-button, #search::-webkit-search-decoration { -webkit-appearance: none; appearance: none; display: none; }
   #search:focus { border-color: rgba(250, 204, 21, .55); outline: none; box-shadow: 0 0 0 3px rgba(250, 204, 21, .12); }
   .search-clear { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); width: 36px; height: 36px; border-radius: 999px; display: none; align-items: center; justify-content: center; color: var(--quiet); font-size: 17px; }
   .search-clear.show { display: flex; }
@@ -186,6 +200,9 @@
   .chip .n { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 11px; }
   .chip .dot { width: 7px; height: 7px; border-radius: 50%; }
   .chip[aria-pressed="true"] { border-color: var(--brand); color: var(--brand); background: rgba(250, 204, 21, .08); }
+  .chip.watch { border-color: rgba(250, 204, 21, .35); color: var(--text-2); }
+  .chip.watch .star { font-size: 12px; line-height: 1; }
+  .chip.watch[aria-pressed="true"] { border-color: var(--brand); color: var(--brand); background: rgba(250, 204, 21, .12); }
   .chip.g-S .dot { background: var(--g-S); } .chip.g-S[aria-pressed="true"] { border-color: var(--g-S); color: var(--g-S); background: var(--g-S-tint); }
   .chip.g-A .dot { background: var(--g-A); } .chip.g-A[aria-pressed="true"] { border-color: var(--g-A); color: var(--g-A); background: var(--g-A-tint); }
   .chip.g-B .dot { background: var(--g-B); } .chip.g-B[aria-pressed="true"] { border-color: var(--g-B); color: var(--g-B); background: var(--g-B-tint); }
@@ -221,7 +238,11 @@
   .movers-empty { padding: 14px; border: 1px dashed var(--line-strong); border-radius: 13px; color: var(--quiet); font-size: 13.5px; text-align: center; margin-bottom: 16px; }
 
   /* ---------- Board ---------- */
-  .result-line { font-size: 12.5px; color: var(--quiet); margin: 2px 2px 10px; display: flex; justify-content: space-between; gap: 10px; }
+  .result-line { font-size: 12.5px; color: var(--quiet); margin: 2px 2px 10px; display: flex; justify-content: space-between; align-items: center; gap: 6px 10px; flex-wrap: wrap; }
+  .sort-switch { display: inline-flex; align-items: center; gap: 2px; padding: 2px; background: var(--panel); border: 1px solid var(--line); border-radius: 999px; flex: 0 0 auto; margin-left: auto; }
+  .sort-btn { height: 26px; padding: 0 8px; border-radius: 999px; font-size: 11px; font-weight: 800; color: var(--quiet); white-space: nowrap; letter-spacing: -.01em; transition: background .12s, color .12s; }
+  .sort-btn:hover, .sort-btn:focus-visible { color: var(--text); }
+  .sort-btn[aria-pressed="true"] { background: var(--brand); color: var(--brand-ink); }
   .tier { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); margin-bottom: 12px; overflow: hidden; box-shadow: var(--shadow); }
   .tier-head { width: 100%; display: flex; align-items: center; gap: 11px; padding: 11px 13px; text-align: left; min-height: 56px; }
   .grade-badge { flex: 0 0 auto; width: 40px; height: 40px; border-radius: 11px; display: inline-flex; align-items: center; justify-content: center; font-size: 21px; font-weight: 900; border: 1px solid transparent; }
@@ -239,14 +260,19 @@
   .tier-body { padding: 2px 10px 12px; border-top: 1px solid var(--line); }
   .tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; padding-top: 10px; }
   .tile {
-    position: relative; text-align: left; min-height: 86px; padding: 9px 10px 8px;
+    position: relative; text-align: left; min-height: 86px; padding: 9px 10px 8px; cursor: pointer;
     border-radius: 12px; border: 1px solid var(--line); background: var(--panel-2);
     display: flex; flex-direction: column; gap: 2px; transition: transform .08s ease, border-color .12s;
   }
   .tile:active { transform: scale(.985); }
   .tile.S { border-color: var(--g-S-line); } .tile.A { border-color: var(--g-A-line); }
   .tile.B { border-color: var(--g-B-line); } .tile.C { border-color: var(--g-C-line); }
-  .tile-top { display: flex; align-items: baseline; gap: 6px; min-width: 0; }
+  .tile-top { display: flex; align-items: baseline; gap: 6px; min-width: 0; padding-right: 24px; }
+  /* 관심종목 ☆/★ 토글 — 44px 탭 영역(우상단), 타일 열기와 분리 */
+  .tile-star { position: absolute; top: 0; right: 0; width: 44px; height: 44px; z-index: 2; display: inline-flex; align-items: flex-start; justify-content: flex-end; padding: 7px 9px 0 0; border-radius: 12px; font-size: 17px; line-height: 1; color: var(--faint); transition: color .12s, transform .08s; }
+  .tile-star:hover, .tile-star:focus-visible { color: var(--brand); }
+  .tile-star:active { transform: scale(.88); }
+  .tile-star.on { color: var(--brand); text-shadow: 0 0 10px rgba(250, 204, 21, .45); }
   .tile-name { font-size: 14px; font-weight: 800; letter-spacing: -0.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; flex: 1 1 auto; }
   .tile-score { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 13px; font-weight: 800; color: var(--text); flex: 0 0 auto; }
   .tile-gate { flex: 0 0 auto; display: inline-flex; align-items: center; align-self: center; height: 16px; padding: 0 5px; border-radius: 999px; font-size: 9.5px; font-weight: 900; letter-spacing: -0.01em; line-height: 1; white-space: nowrap; color: #FFC46B; background: rgba(255, 150, 40, .18); border: 1px solid rgba(255, 170, 70, .5); }
@@ -259,11 +285,37 @@
   .tile-bot { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; margin-top: auto; }
   .tile-price { font-size: 13.5px; font-weight: 700; color: var(--text-2); white-space: nowrap; }
   .tile-chg { font-size: 12.5px; font-weight: 800; white-space: nowrap; }
-  .tile-mv { position: absolute; top: 8px; right: 8px; display: none; }
-  .tile.moved .tile-mv { display: inline-flex; align-items: center; gap: 3px; font-size: 10.5px; font-weight: 800; padding: 1px 5px; border-radius: 6px; }
+  .tile-mv { display: none; flex: 0 0 auto; align-items: center; gap: 3px; font-size: 10px; font-weight: 800; padding: 0 5px; height: 16px; border-radius: 6px; }
+  .tile.moved .tile-mv { display: inline-flex; }
   .tile.moved .tile-mv.up { background: color-mix(in srgb, var(--up) 16%, transparent); color: var(--up); }
   .tile.moved .tile-mv.down { background: color-mix(in srgb, var(--down) 16%, transparent); color: var(--down); }
-  .tile.moved .tile-top { padding-right: 42px; }
+
+  /* ---------- 검색 · 관심종목 결과 리스트 (전 시장 통합) ---------- */
+  body.list-mode #distBar, body.list-mode #cNote, body.list-mode #moversSection { display: none; }
+  body.list-mode main { padding-top: 10px; }
+  .stock-list { display: flex; flex-direction: column; gap: 6px; }
+  .srow { position: relative; display: flex; align-items: center; gap: 7px; min-height: 56px; padding: 7px 2px 7px 10px; border-radius: 12px; border: 1px solid var(--line); background: var(--panel); text-align: left; cursor: pointer; transition: border-color .12s; }
+  .srow:hover, .srow:focus-visible { border-color: rgba(250, 204, 21, .5); }
+  .srow:active { transform: scale(.995); }
+  .srow-flag { flex: 0 0 auto; width: 22px; text-align: center; font-size: 17px; line-height: 1; }
+  .srow-main { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+  .srow-name { font-size: 14px; font-weight: 800; letter-spacing: -.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .srow-meta { display: flex; align-items: center; gap: 5px; font-size: 11px; color: var(--quiet); white-space: nowrap; overflow: hidden; }
+  .srow-meta .tk { font-family: "JetBrains Mono", ui-monospace, monospace; }
+  .srow-meta .mk { padding: 0 5px; border-radius: 5px; background: var(--panel-3); font-size: 10px; font-weight: 700; color: var(--text-2); }
+  .srow-meta .srow-px { color: var(--text-2); font-weight: 700; }
+  .srow-grade { flex: 0 0 auto; width: 28px; height: 28px; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 900; border: 1px solid transparent; }
+  .srow-grade.S { color: var(--g-S); background: var(--g-S-tint); border-color: var(--g-S-line); }
+  .srow-grade.A { color: var(--g-A); background: var(--g-A-tint); border-color: var(--g-A-line); }
+  .srow-grade.B { color: var(--g-B); background: var(--g-B-tint); border-color: var(--g-B-line); }
+  .srow-grade.C { color: var(--g-C); background: var(--g-C-tint); border-color: var(--g-C-line); }
+  .srow-num { flex: 0 0 auto; min-width: 50px; display: flex; flex-direction: column; align-items: flex-end; line-height: 1.2; }
+  .srow-num b { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 14px; font-weight: 800; }
+  .srow-num small { font-size: 11.5px; font-weight: 800; }
+  .srow-star { flex: 0 0 auto; width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center; border-radius: 10px; font-size: 17px; line-height: 1; color: var(--faint); transition: color .12s, transform .08s; }
+  .srow-star:hover, .srow-star:focus-visible { color: var(--brand); }
+  .srow-star:active { transform: scale(.88); }
+  .srow-star.on { color: var(--brand); text-shadow: 0 0 10px rgba(250, 204, 21, .45); }
   .tier-empty { padding: 14px 4px 6px; color: var(--quiet); font-size: 13.5px; line-height: 1.6; }
   .tier-empty b { color: var(--text); }
   /* 0종목 등급 섹션: 기본은 초슬림 1줄 접힘, 헤더를 누르면 빈 안내문 펼침 */
@@ -314,6 +366,10 @@
   .save-btn:active { transform: scale(.98); }
   .save-btn svg { width: 17px; height: 17px; }
   .back { height: 42px; }
+  .detail-star { flex: 0 0 auto; width: 44px; height: 42px; border-radius: 11px; border: 1px solid var(--line-strong); background: var(--panel); font-size: 19px; line-height: 1; color: var(--quiet); display: inline-flex; align-items: center; justify-content: center; transition: color .12s, border-color .12s, background .12s, transform .08s; }
+  .detail-star:hover, .detail-star:focus-visible { color: var(--brand); border-color: rgba(250, 204, 21, .55); }
+  .detail-star:active { transform: scale(.93); }
+  .detail-star[aria-pressed="true"] { color: var(--brand); border-color: var(--brand); background: rgba(250, 204, 21, .10); }
   .save-hint { font-size: 11.5px; color: var(--faint); text-align: right; margin: -6px 4px 10px; }
   .motion-btn { margin-left: 0; height: 42px; padding: 0 14px; border-radius: 11px; background: linear-gradient(180deg, #2A2F3D 0%, #1A1D27 100%); color: #F8FAFC; border: 1px solid rgba(250, 204, 21, .55); font-size: 13.5px; font-weight: 900; display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; box-shadow: 0 6px 18px rgba(0, 0, 0, .28); }
   .motion-btn .mt-ico { font-size: 15px; line-height: 1; }
@@ -620,14 +676,15 @@
       <div class="country-switch" id="countrySwitch" role="group" aria-label="Country / Market"></div>
     </div>
     <div class="index-bar" id="indexBar" aria-label="Market indices"></div>
-    <div class="asof-line"><span class="asof-badge"><span class="dot"></span><span id="asOf"></span></span><span id="asOfNote"></span></div>
+    <div class="asof-line"><span class="asof-badge"><span class="dot"></span><span id="asOf"></span></span><span id="asOfNote"></span><span class="asof-next" id="nextUpdate"></span></div>
+    <p class="valueprop"><span class="vp-main" id="valueProp"></span><span class="vp-disc" id="vpDisc"></span></p>
   </header>
 
   <div class="toolbar">
     <div class="toolbar-inner">
       <div class="search-wrap">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-        <input id="search" type="search" inputmode="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="종목명 또는 티커 검색" aria-label="종목명 또는 티커 검색">
+        <input id="search" type="search" inputmode="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="10개 시장 검색: 종목명 또는 티커" aria-label="10개 시장 검색: 종목명 또는 티커">
         <button class="search-clear" id="searchClear" type="button" aria-label="검색어 지우기">✕</button>
       </div>
       <div class="chips" id="gradeChips" role="group" aria-label="티어 필터"></div>
@@ -636,15 +693,17 @@
 
   <main>
     <div class="dist dist-strip" id="distBar" aria-label="등급 분포"></div>
+    <div class="dist-note" id="cNote"></div>
     <section id="moversSection" aria-label="등급 변동"></section>
-    <div class="result-line"><span id="resultLine"></span><span id="sortLine"></span></div>
+    <div class="result-line"><span id="resultLine"></span><div class="sort-switch" id="sortSwitch" role="group"></div></div>
     <div id="board"></div>
   </main>
 
   <section class="rules" id="rules" aria-label="산정 기준"></section>
 
   <footer class="foot">
-    <div class="visitors" id="visitors" aria-live="polite"></div>
+    <!-- 공개 방문자 수 뱃지는 UI에서 숨김 — /api/stats 집계는 renderVisitors가 계속 호출 -->
+    <div class="visitors" id="visitors" aria-live="polite" hidden></div>
     <nav class="foot-nav" id="footNav" aria-label="사이트 안내"></nav>
     <p class="disclaimer" id="footDisclaimer"></p>
   </footer>
@@ -666,6 +725,7 @@
         <option value="zh-hant">繁體中文</option>
         <option value="id">Bahasa Indonesia</option>
       </select>
+      <button class="detail-star" id="detailStar" type="button" aria-pressed="false" aria-label="관심종목">☆</button>
       <button class="save-btn" id="saveBtn" type="button">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 19h16"/></svg>
         <span id="saveLabel">스코어카드 PNG 저장</span>
