@@ -88,15 +88,15 @@
   .tr-panel-head h3 { margin: 0; font-size: 15px; font-weight: 800; letter-spacing: -0.01em; }
   .tr-bars { display: flex; flex-direction: column; gap: 1px; }
 
-  .tr-crow { display: grid; grid-template-columns: 114px minmax(0, 1fr); align-items: center; gap: 4px 10px; width: 100%; margin: 0; padding: 8px 6px; border: 1px solid transparent; border-radius: 10px; background: none; color: var(--text); text-align: left; font: inherit; cursor: pointer; transition: background .12s, border-color .12s; }
+  .tr-crow { display: grid; grid-template-columns: 168px minmax(0, 1fr); align-items: center; gap: 4px 10px; width: 100%; margin: 0; padding: 8px 6px; border: 1px solid transparent; border-radius: 10px; background: none; color: var(--text); text-align: left; font: inherit; cursor: pointer; transition: background .12s, border-color .12s; }
   .tr-crow:hover { background: var(--panel-2); }
   .tr-crow.on { background: rgba(250, 204, 21, .08); border-color: rgba(250, 204, 21, .42); }
   .tr-crow:focus-visible { outline: 2px solid var(--brand); outline-offset: 1px; }
-  .tr-crow-id { display: flex; align-items: center; gap: 6px; min-width: 0; }
+  .tr-crow-id { display: flex; align-items: center; gap: 5px; min-width: 0; }
   .tr-crow-id .flag { display: inline-flex; flex: 0 0 auto; }
   .tr-crow-id .flag-ic { width: 20px; height: 14px; display: block; border-radius: 2px; box-shadow: 0 0 0 1px rgba(255,255,255,.14); }
-  .tr-crow-name { font-size: 12.5px; font-weight: 800; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
-  .tr-crow-n { font-size: 10.5px; color: var(--faint); font-weight: 700; margin-left: auto; white-space: nowrap; }
+  .tr-crow-name { flex: 1 1 auto; font-size: 12px; font-weight: 800; color: var(--text); white-space: normal; overflow-wrap: anywhere; line-height: 1.25; min-width: 0; }
+  .tr-crow-n { flex: 0 0 auto; font-size: 10.5px; color: var(--faint); font-weight: 700; white-space: nowrap; text-align: right; }
   .tr-crow-bars { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
 
   .tr-gbadge { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; width: 24px; height: 24px; border-radius: 7px; font-size: 13px; font-weight: 900; line-height: 1; border: 1px solid transparent; }
