@@ -605,11 +605,89 @@
   }
 
   /* ================= state ================= */
-  /* Default first screen: US market + language in this priority:
-     1) ?lang= URL query   2) header choice the user saved (localStorage 'stg_lang')
-     3) browser navigator.languages   4) EN fallback.
-     브라우저 언어 자동 감지는 localStorage('stg_lang')에 쓰지 않는다 — 언어 버튼을 직접 누른 선택(setLang)만 저장한다. */
+  /* Default first screen: market + language.
+     Market priority: 1) ?market= URL query (init) 2) user's saved market (localStorage 'stg_market', legacy 'stg_country')
+     3) Cloudflare GeoIP country (<meta name="cf-country"> injected by worker.js on /) 4) browser navigator.languages
+     5) device timezone 6) US fallback. 자동 감지는 저장하지 않는다 — 시장 탭을 직접 누른 선택만 저장한다.
+     Language priority: 1) ?lang= URL query 2) saved localStorage 'stg_lang' 3) browser navigator.languages 4) EN fallback.
+     브라우저 언어 자동 감지도 localStorage('stg_lang')에 쓰지 않는다 — 언어 버튼을 직접 누른 선택(setLang)만 저장한다. */
   var DEFAULT_LOCALE = { country: 'US', lang: 'en' };
+  var MARKET_BY_CC = { US: 'US', KR: 'KR', JP: 'JP', HK: 'HK', TW: 'TW', IN: 'IN', CA: 'CA', AU: 'AU', ID: 'ID' };
+  var EU_CC = ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','GB','CH','NO'];
+  function marketForCountry(cc) {
+    var c = String(cc || '').toUpperCase();
+    if (!/^[A-Z]{2}$/.test(c)) return '';
+    if (MARKET_BY_CC[c]) return MARKET_BY_CC[c];
+    if (EU_CC.indexOf(c) >= 0) return 'EU';
+    return '';
+  }
+  function detectGeoMarket() {
+    var cc = '';
+    try {
+      var meta = document.querySelector('meta[name="cf-country"]');
+      if (meta) cc = meta.getAttribute('content') || '';
+      if (!cc) { var ck = /(?:^|;\s*)st_cc=([A-Za-z]{2})/.exec(document.cookie || ''); if (ck) cc = ck[1]; }
+    } catch (e) {}
+    return marketForCountry(cc);
+  }
+  var EU_LANGS = { de:1, fr:1, nl:1, da:1, sv:1, it:1, es:1, pt:1, pl:1, cs:1, sk:1, hu:1, ro:1, bg:1, hr:1, sl:1, lt:1, lv:1, et:1, fi:1, el:1, ga:1, mt:1, lb:1, no:1, is:1 };
+  var IN_LANGS = { hi:1, ta:1, te:1, mr:1, bn:1, gu:1, kn:1, ml:1, pa:1, ur:1 };
+  function marketForLocale(raw) {
+    var tag = String(raw || '').toLowerCase().replace(/_/g, '-');
+    if (!tag) return '';
+    var parts = tag.split('-'), pri = parts[0], reg = parts[1] || '';
+    if (pri === 'ko') return 'KR';
+    if (pri === 'ja') return 'JP';
+    if (pri === 'id' || pri === 'in') return 'ID';
+    if (pri === 'zh') {
+      if (reg === 'tw' || reg === 'hant') return 'TW';
+      return 'HK';   /* zh-HK / zh-MO / zh-CN / zh-SG / zh-Hans → CN/HK 시장 */
+    }
+    if (pri === 'fr' && reg === 'ca') return 'CA';
+    if (IN_LANGS[pri]) return 'IN';
+    /* 스페인어·포르투갈어권 미주 국가는 EU 로 단정하지 않고 불명확 처리(시간대·기본값으로 폴백) */
+    if (pri === 'es' && /^(mx|ar|co|cl|pe|ve|ec|gt|cu|bo|do|hn|py|sv|ni|cr|pa|uy|pr)$/.test(reg)) return '';
+    if (pri === 'pt' && reg === 'br') return '';
+    if (pri === 'en') {
+      if (reg === 'au') return 'AU';
+      if (reg === 'ca') return 'CA';
+      if (reg === 'in') return 'IN';
+      if (reg === 'gb' || reg === 'ie') return 'EU';
+      if (reg === 'hk') return 'HK';
+      if (reg === 'sg') return '';
+      return 'US';
+    }
+    if (EU_LANGS[pri]) return 'EU';
+    return '';
+  }
+  function detectBrowserMarket() {
+    var list = [];
+    try {
+      if (navigator.languages && navigator.languages.length) list = Array.prototype.slice.call(navigator.languages);
+      else if (navigator.language) list = [navigator.language];
+    } catch (e) {}
+    for (var i = 0; i < list.length; i++) {
+      var mk = marketForLocale(list[i]);
+      if (mk) return mk;
+    }
+    return '';
+  }
+  function detectTimezoneMarket() {
+    var tz = '';
+    try { tz = (typeof Intl !== 'undefined' && Intl.DateTimeFormat) ? (Intl.DateTimeFormat().resolvedOptions().timeZone || '') : ''; } catch (e) {}
+    if (!tz) return '';
+    if (/^Australia\//.test(tz)) return 'AU';
+    if (tz === 'Asia/Seoul') return 'KR';
+    if (tz === 'Asia/Tokyo') return 'JP';
+    if (/^Asia\/(Hong_Kong|Macau)$/.test(tz)) return 'HK';
+    if (tz === 'Asia/Taipei') return 'TW';
+    if (/^Asia\/(Kolkata|Calcutta)$/.test(tz)) return 'IN';
+    if (/^Asia\/(Jakarta|Pontianak|Makassar|Jayapura)$/.test(tz)) return 'ID';
+    if (/^(Europe\/|Atlantic\/(Canary|Faroe|Madeira|Reykjavik)|Africa\/Ceuta)/.test(tz)) return 'EU';
+    if (/^America\/(Toronto|Vancouver|Edmonton|Winnipeg|Halifax|St_Johns|Regina|Moncton|Blanc-Sablon|Goose_Bay|Iqaluit|Coral_Harbour|Atikokan|Thunder_Bay|Nipigon|Rainy_River|Resolute|Rankin_Inlet|Cambridge_Bay|Yellowknife|Inuvik|Dawson_Creek|Creston|Fort_Nelson|Whitehorse)/.test(tz)) return 'CA';
+    if (/^(America\/|Pacific\/|US\/)/.test(tz)) return 'US';
+    return '';
+  }
   function detectBrowserLocale() {
     var list = [];
     try {
@@ -628,11 +706,13 @@
     }
     return { lang: DEFAULT_LOCALE.lang, hant: false };
   }
-  var sCountry = store.get('stg_country');
+  var sMarket = store.get('stg_market') || store.get('stg_country');
   var sLang = store.get('stg_lang');
   var browserLoc = detectBrowserLocale();
   var hasSavedLang = LANGS.indexOf(sLang) >= 0;
-  var initCountry = (sCountry && ORDER.indexOf(sCountry) >= 0) ? sCountry : (ORDER.indexOf(DEFAULT_LOCALE.country) >= 0 ? DEFAULT_LOCALE.country : ORDER[0]);
+  var autoMarket = detectGeoMarket() || detectBrowserMarket() || detectTimezoneMarket() || DEFAULT_LOCALE.country;
+  if (ORDER.indexOf(autoMarket) < 0) autoMarket = ORDER.indexOf(DEFAULT_LOCALE.country) >= 0 ? DEFAULT_LOCALE.country : ORDER[0];
+  var initCountry = (sMarket && ORDER.indexOf(sMarket) >= 0) ? sMarket : autoMarket;
   var initLang = hasSavedLang ? sLang : (LANGS.indexOf(browserLoc.lang) >= 0 ? browserLoc.lang : DEFAULT_LOCALE.lang);
   autoHant = !!browserLoc.hant;
   var state = {
@@ -897,15 +977,32 @@
   }
   /* 시장 선택 10개 전부 노출: 첫 번째는 US, 나머지는 화면 표시 라벨 알파벳순(AU · CA · CN/HK · EU · ID · IN · JP · KR · TW) */
   var COUNTRY_ORDER = ['US', 'AU', 'CA', 'HK', 'EU', 'ID', 'IN', 'JP', 'KR', 'TW'];
-  var FLAGS = { US: '🇺🇸', KR: '🇰🇷', JP: '🇯🇵', HK: '🇭🇰', TW: '🇹🇼', IN: '🇮🇳', CA: '🇨🇦', AU: '🇦🇺', EU: '🇪🇺', ID: '🇮🇩' };
+  /* 시장 국기 아이콘 — Windows PC Chrome/Edge 의 Segoe UI Emoji 는 국가 국기 이모지(지역 표시 문자 2글자)를 'US' 두 글자로
+     깨뜨려 표시하므로 OS 폰트에 기대지 않는 24×16 인라인 SVG 로 그린다. */
+  var FLAG_SVG = {
+    US: '<svg class="flag-ic" viewBox="0 0 24 16" aria-hidden="true" focusable="false"><rect width="24" height="16" fill="#b31942"/><rect y="1.23" width="24" height="1.23" fill="#fff"/><rect y="3.69" width="24" height="1.23" fill="#fff"/><rect y="6.15" width="24" height="1.23" fill="#fff"/><rect y="8.62" width="24" height="1.23" fill="#fff"/><rect y="11.08" width="24" height="1.23" fill="#fff"/><rect y="13.54" width="24" height="1.23" fill="#fff"/><rect width="9.6" height="8.62" fill="#0a3161"/><g fill="#fff"><circle cx="0.95" cy="1.05" r=".42"/><circle cx="2.37" cy="1.05" r=".42"/><circle cx="3.79" cy="1.05" r=".42"/><circle cx="5.21" cy="1.05" r=".42"/><circle cx="6.63" cy="1.05" r=".42"/><circle cx="8.05" cy="1.05" r=".42"/><circle cx="1.66" cy="2.35" r=".42"/><circle cx="3.08" cy="2.35" r=".42"/><circle cx="4.50" cy="2.35" r=".42"/><circle cx="5.92" cy="2.35" r=".42"/><circle cx="7.34" cy="2.35" r=".42"/><circle cx="0.95" cy="3.65" r=".42"/><circle cx="2.37" cy="3.65" r=".42"/><circle cx="3.79" cy="3.65" r=".42"/><circle cx="5.21" cy="3.65" r=".42"/><circle cx="6.63" cy="3.65" r=".42"/><circle cx="8.05" cy="3.65" r=".42"/><circle cx="1.66" cy="4.95" r=".42"/><circle cx="3.08" cy="4.95" r=".42"/><circle cx="4.50" cy="4.95" r=".42"/><circle cx="5.92" cy="4.95" r=".42"/><circle cx="7.34" cy="4.95" r=".42"/><circle cx="0.95" cy="6.25" r=".42"/><circle cx="2.37" cy="6.25" r=".42"/><circle cx="3.79" cy="6.25" r=".42"/><circle cx="5.21" cy="6.25" r=".42"/><circle cx="6.63" cy="6.25" r=".42"/><circle cx="8.05" cy="6.25" r=".42"/></g></svg>',
+    KR: '<svg class="flag-ic" viewBox="0 0 24 16" aria-hidden="true" focusable="false"><g transform="translate(12 8) scale(.16667)"><path fill="#fff" d="M-72-48v96H72v-96z"/><g stroke="#000" stroke-width="4"><path transform="rotate(33.69006752598)" d="M-50-12v24m6 0v-24m6 0v24m76 0V1m0-2v-11m6 0v11m0 2v11m6 0V1m0-2v-11"/><path transform="rotate(-33.69006752598)" d="M-50-12v24m6 0V1m0-2v-11m6 0v24m76 0V1m0-2v-11m6 0v24m6 0V1m0-2v-11"/></g><g transform="rotate(33.69006752598)"><path fill="#cd2e3a" d="M12 0a18 18 0 11-36 0 24 24 0 1148 0"/><path fill="#0047a0" d="M-24 0a24 24 0 1048 0A12 12 0 100 0a12 12 0 11-24 0"/></g></g></svg>',
+    JP: '<svg class="flag-ic" viewBox="0 0 24 16" aria-hidden="true" focusable="false"><rect width="24" height="16" fill="#fff"/><circle cx="12" cy="8" r="4.8" fill="#bc002d"/></svg>',
+    HK: '<svg class="flag-ic" viewBox="0 0 24 16" aria-hidden="true" focusable="false"><rect width="24" height="16" fill="#ee1c25"/><g transform="scale(.026667)" fill="#fff"><path transform="rotate(0 450 300)" d="M493 125a28 28 0 0 0-15 42 45 45 0 0 1-20 66 39 39 0 0 0-11 64 68 68 0 0 1-17-94 16 16 0 0 1-1-1 70 70 0 0 0 17 96 90 90 0 0 1 47-173"/><path transform="rotate(0 450 300)" d="M452 181l-28 12 29 6-20-23 3 30"/><path transform="rotate(72 450 300)" d="M493 125a28 28 0 0 0-15 42 45 45 0 0 1-20 66 39 39 0 0 0-11 64 68 68 0 0 1-17-94 16 16 0 0 1-1-1 70 70 0 0 0 17 96 90 90 0 0 1 47-173"/><path transform="rotate(72 450 300)" d="M452 181l-28 12 29 6-20-23 3 30"/><path transform="rotate(144 450 300)" d="M493 125a28 28 0 0 0-15 42 45 45 0 0 1-20 66 39 39 0 0 0-11 64 68 68 0 0 1-17-94 16 16 0 0 1-1-1 70 70 0 0 0 17 96 90 90 0 0 1 47-173"/><path transform="rotate(144 450 300)" d="M452 181l-28 12 29 6-20-23 3 30"/><path transform="rotate(216 450 300)" d="M493 125a28 28 0 0 0-15 42 45 45 0 0 1-20 66 39 39 0 0 0-11 64 68 68 0 0 1-17-94 16 16 0 0 1-1-1 70 70 0 0 0 17 96 90 90 0 0 1 47-173"/><path transform="rotate(216 450 300)" d="M452 181l-28 12 29 6-20-23 3 30"/><path transform="rotate(288 450 300)" d="M493 125a28 28 0 0 0-15 42 45 45 0 0 1-20 66 39 39 0 0 0-11 64 68 68 0 0 1-17-94 16 16 0 0 1-1-1 70 70 0 0 0 17 96 90 90 0 0 1 47-173"/><path transform="rotate(288 450 300)" d="M452 181l-28 12 29 6-20-23 3 30"/></g></svg>',
+    TW: '<svg class="flag-ic" viewBox="0 0 24 16" aria-hidden="true" focusable="false"><g transform="scale(.2)"><rect width="120" height="80" fill="#fe0000"/><rect width="60" height="40" fill="#000094"/><g fill="#fff"><path d="M30 5l4 15-4 15-4-15zM15 20l15 4 15-4-15-4z"/><path transform="rotate(30 30 20)" d="M30 5l4 15-4 15-4-15zM15 20l15 4 15-4-15-4z"/><path transform="rotate(60 30 20)" d="M30 5l4 15-4 15-4-15zM15 20l15 4 15-4-15-4z"/></g><circle cx="30" cy="20" r="8" fill="#fff" stroke="#000094"/></g></svg>',
+    IN: '<svg class="flag-ic" viewBox="0 0 24 16" aria-hidden="true" focusable="false"><rect width="24" height="16" fill="#fff"/><rect width="24" height="5.33" fill="#ff6820"/><rect y="10.67" width="24" height="5.33" fill="#046a38"/><circle cx="12" cy="8" r="2.45" fill="#07038d"/><circle cx="12" cy="8" r="2.12" fill="#fff"/><g stroke="#07038d" stroke-width=".2"><line x1="12.45" y1="8.00" x2="14.05" y2="8.00"/><line x1="12.43" y1="8.12" x2="13.98" y2="8.53"/><line x1="12.39" y1="8.22" x2="13.78" y2="9.03"/><line x1="12.32" y1="8.32" x2="13.45" y2="9.45"/><line x1="12.22" y1="8.39" x2="13.03" y2="9.78"/><line x1="12.12" y1="8.43" x2="12.53" y2="9.98"/><line x1="12.00" y1="8.45" x2="12.00" y2="10.05"/><line x1="11.88" y1="8.43" x2="11.47" y2="9.98"/><line x1="11.78" y1="8.39" x2="10.98" y2="9.78"/><line x1="11.68" y1="8.32" x2="10.55" y2="9.45"/><line x1="11.61" y1="8.22" x2="10.22" y2="9.03"/><line x1="11.57" y1="8.12" x2="10.02" y2="8.53"/><line x1="11.55" y1="8.00" x2="9.95" y2="8.00"/><line x1="11.57" y1="7.88" x2="10.02" y2="7.47"/><line x1="11.61" y1="7.78" x2="10.22" y2="6.97"/><line x1="11.68" y1="7.68" x2="10.55" y2="6.55"/><line x1="11.78" y1="7.61" x2="10.97" y2="6.22"/><line x1="11.88" y1="7.57" x2="11.47" y2="6.02"/><line x1="12.00" y1="7.55" x2="12.00" y2="5.95"/><line x1="12.12" y1="7.57" x2="12.53" y2="6.02"/><line x1="12.22" y1="7.61" x2="13.03" y2="6.22"/><line x1="12.32" y1="7.68" x2="13.45" y2="6.55"/><line x1="12.39" y1="7.77" x2="13.78" y2="6.97"/><line x1="12.43" y1="7.88" x2="13.98" y2="7.47"/></g><circle cx="12" cy="8" r=".42" fill="#07038d"/></svg>',
+    CA: '<svg class="flag-ic" viewBox="0 0 24 16" aria-hidden="true" focusable="false"><rect width="24" height="16" fill="#d52b1e"/><g transform="scale(.0025)"><path fill="#fff" d="m2400 0h4800v4800h-4800zm2490 4430-45-863a95 95 0 0 1 111-98l859 151-116-320a65 65 0 0 1 20-73l941-762-212-99a65 65 0 0 1-34-79l186-572-542 115a65 65 0 0 1-73-38l-105-247-423 454a65 65 0 0 1-111-57l204-1052-327 189a65 65 0 0 1-91-27l-332-652-332 652a65 65 0 0 1-91 27l-327-189 204 1052a65 65 0 0 1-111 57l-423-454-105 247a65 65 0 0 1-73 38l-542-115 186 572a65 65 0 0 1-34 79l-212 99 941 762a65 65 0 0 1 20 73l-116 320 859-151a95 95 0 0 1 111 98l-45 863z"/></g></svg>',
+    AU: '<svg class="flag-ic" viewBox="0 0 24 16" aria-hidden="true" focusable="false"><rect width="24" height="16" fill="#00008b"/><svg x="0" y="0" width="12" height="8" viewBox="0 0 12 8"><rect width="12" height="8" fill="#00008b"/><path d="M0 0L12 8M12 0L0 8" stroke="#fff" stroke-width="1.7"/><path d="M0 0L12 8M12 0L0 8" stroke="#cf142b" stroke-width=".8"/><path d="M6 0V8M0 4H12" stroke="#fff" stroke-width="2.6"/><path d="M6 0V8M0 4H12" stroke="#cf142b" stroke-width="1.4"/></svg><g fill="#fff"><path d="M6.00 10.25L6.36 11.36L7.45 10.95L6.80 11.92L7.80 12.51L6.64 12.61L6.80 13.77L6.00 12.92L5.20 13.77L5.36 12.61L4.20 12.51L5.20 11.92L4.55 10.95L5.64 11.36Z"/><path d="M18.00 12.34L18.16 12.86L18.67 12.66L18.37 13.12L18.84 13.39L18.30 13.44L18.37 13.97L18.00 13.58L17.63 13.97L17.70 13.44L17.16 13.39L17.63 13.12L17.33 12.66L17.84 12.86Z"/><path d="M15.00 6.14L15.16 6.66L15.67 6.46L15.37 6.92L15.84 7.19L15.30 7.24L15.37 7.77L15.00 7.38L14.63 7.77L14.70 7.24L14.16 7.19L14.63 6.92L14.33 6.46L14.84 6.66Z"/><path d="M18.00 1.84L18.16 2.36L18.67 2.16L18.37 2.62L18.84 2.89L18.30 2.94L18.37 3.47L18.00 3.08L17.63 3.47L17.70 2.94L17.16 2.89L17.63 2.62L17.33 2.16L17.84 2.36Z"/><path d="M20.65 5.04L20.81 5.56L21.32 5.36L21.02 5.82L21.49 6.09L20.95 6.14L21.02 6.67L20.65 6.28L20.28 6.67L20.35 6.14L19.81 6.09L20.28 5.82L19.98 5.36L20.49 5.56Z"/><path d="M19.20 8.13L19.34 8.46L19.69 8.49L19.42 8.72L19.51 9.07L19.20 8.88L18.89 9.07L18.98 8.72L18.71 8.49L19.06 8.46Z"/></g></svg>',
+    EU: '<svg class="flag-ic" viewBox="0 0 24 16" aria-hidden="true" focusable="false"><rect width="24" height="16" fill="#003399"/><g fill="#ffcc00"><path transform="rotate(0 12 8)" d="M12.00 1.50L12.25 2.21L13.00 2.23L12.40 2.68L12.62 3.40L12.00 2.97L11.38 3.40L11.60 2.68L11.00 2.23L11.75 2.21Z"/><path transform="rotate(30 12 8)" d="M12.00 1.50L12.25 2.21L13.00 2.23L12.40 2.68L12.62 3.40L12.00 2.97L11.38 3.40L11.60 2.68L11.00 2.23L11.75 2.21Z"/><path transform="rotate(60 12 8)" d="M12.00 1.50L12.25 2.21L13.00 2.23L12.40 2.68L12.62 3.40L12.00 2.97L11.38 3.40L11.60 2.68L11.00 2.23L11.75 2.21Z"/><path transform="rotate(90 12 8)" d="M12.00 1.50L12.25 2.21L13.00 2.23L12.40 2.68L12.62 3.40L12.00 2.97L11.38 3.40L11.60 2.68L11.00 2.23L11.75 2.21Z"/><path transform="rotate(120 12 8)" d="M12.00 1.50L12.25 2.21L13.00 2.23L12.40 2.68L12.62 3.40L12.00 2.97L11.38 3.40L11.60 2.68L11.00 2.23L11.75 2.21Z"/><path transform="rotate(150 12 8)" d="M12.00 1.50L12.25 2.21L13.00 2.23L12.40 2.68L12.62 3.40L12.00 2.97L11.38 3.40L11.60 2.68L11.00 2.23L11.75 2.21Z"/><path transform="rotate(180 12 8)" d="M12.00 1.50L12.25 2.21L13.00 2.23L12.40 2.68L12.62 3.40L12.00 2.97L11.38 3.40L11.60 2.68L11.00 2.23L11.75 2.21Z"/><path transform="rotate(210 12 8)" d="M12.00 1.50L12.25 2.21L13.00 2.23L12.40 2.68L12.62 3.40L12.00 2.97L11.38 3.40L11.60 2.68L11.00 2.23L11.75 2.21Z"/><path transform="rotate(240 12 8)" d="M12.00 1.50L12.25 2.21L13.00 2.23L12.40 2.68L12.62 3.40L12.00 2.97L11.38 3.40L11.60 2.68L11.00 2.23L11.75 2.21Z"/><path transform="rotate(270 12 8)" d="M12.00 1.50L12.25 2.21L13.00 2.23L12.40 2.68L12.62 3.40L12.00 2.97L11.38 3.40L11.60 2.68L11.00 2.23L11.75 2.21Z"/><path transform="rotate(300 12 8)" d="M12.00 1.50L12.25 2.21L13.00 2.23L12.40 2.68L12.62 3.40L12.00 2.97L11.38 3.40L11.60 2.68L11.00 2.23L11.75 2.21Z"/><path transform="rotate(330 12 8)" d="M12.00 1.50L12.25 2.21L13.00 2.23L12.40 2.68L12.62 3.40L12.00 2.97L11.38 3.40L11.60 2.68L11.00 2.23L11.75 2.21Z"/></g></svg>',
+    ID: '<svg class="flag-ic" viewBox="0 0 24 16" aria-hidden="true" focusable="false"><rect width="24" height="16" fill="#fff"/><rect width="24" height="8" fill="#e70011"/></svg>'
+  };
   var COUNTRY_TAG = { US: 'US', KR: 'KR', JP: 'JP', HK: 'CN/HK', TW: 'TW', IN: 'IN', CA: 'CA', AU: 'AU', EU: 'EU', ID: 'ID' };
+  /* 시장 탭을 직접 누른 선택만 저장한다(자동 감지는 저장하지 않음). 기존 키 stg_country 와 새 키 stg_market 을 함께 유지. */
+  function saveMarket(k) { store.set('stg_market', k); store.set('stg_country', k); }
+  function clearSavedMarket() { try { localStorage.removeItem('stg_market'); localStorage.removeItem('stg_country'); } catch (e) {} }
   function selectCountry(k) {
-    if (state.country === k) return;
+    if (state.country === k) { saveMarket(k); return; }
     var prev = state.country;
+    var prevSaved = store.get('stg_market') || store.get('stg_country') || '';
     state.country = k; state.q = '';
     state.watchOnly = false; state.viewList = null; state.viewLoading = false;
     $('search').value = ''; $('searchClear').classList.remove('show');
-    store.set('stg_country', k);
+    saveMarket(k);
     if (marketLoaded(k)) { renderAll(); return; }
     /* lazy 빌드: 헤더·등급 분포는 바로 전환하고, 보드는 시장 JSON을 받아올 때까지 로딩 안내 */
     renderHeader(); renderChips(); renderLoading();
@@ -914,7 +1011,8 @@
       renderAll();
     }).catch(function () {
       if (state.country !== k) return;
-      state.country = prev; store.set('stg_country', prev);
+      state.country = prev;
+      if (prevSaved) saveMarket(prevSaved); else clearSavedMarket();
       renderAll(); toast(t('err_network'));
     });
   }
@@ -936,7 +1034,7 @@
       b.setAttribute('aria-pressed', state.country === k ? 'true' : 'false');
       b.setAttribute('aria-label', langField(m, 'name') || k);
       b.title = langField(m, 'name') || k;
-      b.innerHTML = '<span class="flag" aria-hidden="true">' + (FLAGS[k] || '') + '</span>' + esc(COUNTRY_TAG[k] || k);
+      b.innerHTML = '<span class="flag" aria-hidden="true">' + (FLAG_SVG[k] || '') + '</span>' + esc(COUNTRY_TAG[k] || k);
       b.addEventListener('click', function () { selectCountry(k); });
       cs.appendChild(b);
     });
@@ -1273,7 +1371,7 @@
   function rowHTML(s) {
     var mk = s.market_key, on = isWatched(mk, s.ticker), wk = wkey(mk, s.ticker);
     return '<div class="srow" role="listitem" tabindex="0" data-mk="' + esc(mk) + '" data-ticker="' + esc(s.ticker) + '" aria-label="' + esc(nm(s) + ' ' + s.grade + ' ' + fmtScore(s.score)) + '">' +
-      '<span class="srow-flag" aria-hidden="true">' + (FLAGS[mk] || '') + '</span>' +
+      '<span class="srow-flag" aria-hidden="true">' + (FLAG_SVG[mk] || '') + '</span>' +
       '<span class="srow-main"><span class="srow-name">' + esc(nm(s)) + '</span>' +
       '<span class="srow-meta"><span class="mk">' + esc(COUNTRY_TAG[mk] || mk) + '</span><span class="tk">' + esc(s.ticker) + '</span><span class="srow-px mono">' + price(s.close, s.currency) + '</span></span></span>' +
       '<span class="srow-grade ' + s.grade + '">' + s.grade + '</span>' +
@@ -3966,7 +4064,6 @@
       renderHeader(); renderChips(); renderLoading();
       ensureMarket(state.country).then(cb).catch(function () {
         state.country = ORDER.indexOf('US') >= 0 ? 'US' : ORDER[0];
-        store.set('stg_country', state.country);
         if (marketLoaded(state.country)) cb();
         else { renderHeader(); renderChips(); renderLoading(); toast(t('err_network')); }
       });
@@ -3975,7 +4072,8 @@
       /* ?lang= 는 이 페이지에만 적용하고 저장하지 않는다 — 저장은 언어 버튼을 직접 눌렀을 때(setLang)만 */
       if (q.lang) state.lang = q.lang;
       if (q.hant) store.set('stg_hant', q.hant);
-      if (q.mk) { state.country = q.mk; state.q = ''; store.set('stg_country', q.mk); }
+      /* ?market= 는 이 페이지에만 적용하고 저장하지 않는다 — 저장은 시장 탭을 직접 눌렀을 때(selectCountry)만 */
+      if (q.mk) { state.country = q.mk; state.q = ''; }
       ready(function () {
         renderAll();
         initStats();

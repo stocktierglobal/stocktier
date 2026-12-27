@@ -1296,11 +1296,17 @@ def validate_site(data, pages, sitemap_urls):
     mini_full_ok = bool(md and not md.get("lazy") and set((md.get("markets") or {}).keys()) >= all_mk)
     foot_ok = ('id="footNav"' in site_txt and "renderFootNav" in site_txt and "parseQuery" in site_txt
                and 'name="st-runtime" content="site"' in site_txt and site_lazy_ok
-               and all(f"FLAGS" in site_txt and x in site_txt for x in ("CN/HK", "DEFAULT_LOCALE", "LANGS")))
+               and all(x in site_txt for x in ("FLAG_SVG", "flag-ic", "cf-country", "CN/HK", "DEFAULT_LOCALE", "LANGS")))
     mini_ok = ('name="st-runtime" content="mini"' in mini_txt and "openSiteInfo" in mini_txt
                and 'id="footNav"' in mini_txt and mini_full_ok)
     add("메인 사이트 푸터 내비 · query 진입 · 초기 시장 인라인(경량 lazy 빌드)", foot_ok,
         f"footNav · renderFootNav · parseQuery · st-runtime=site · lazy={bool(sd and sd.get('lazy'))} · 인라인 시장 {list((sd or {}).get('markets', {}).keys())} · index.html {len(site_txt) / 1048576:.2f} MB")
+    # 시장 국기: Windows PC 에서 깨지는 국기 이모지 대신 10개 시장 전부 인라인 SVG(flag-ic) 로 그린다
+    flag_emojis = re.findall(r"[\U0001F1E6-\U0001F1FF]{2}", site_txt)
+    flag_mkts = [k for k in (all_mk | {"US", "KR", "JP", "HK", "TW", "IN", "CA", "AU", "EU", "ID"}) if ("    " + k + ": '<svg class=\"flag-ic\"") in site_txt]
+    flag_ok = bool("flag-ic" in site_txt and "cf-country" in site_txt and not flag_emojis and len(flag_mkts) >= 10)
+    add("시장 국기 SVG 아이콘 10종 · 자동 시장 선택 메타(cf-country) · 국기 이모지 0", flag_ok,
+        f"flag-ic {site_txt.count('flag-ic')}개 · 시장별 SVG {len(flag_mkts)}종 · 국기 이모지 {len(flag_emojis)}개 · cf-country {'OK' if 'cf-country' in site_txt else '없음'}")
     site_pwa = ('<link rel="manifest" href="/manifest.webmanifest">' in site_txt
                 and 'id="valueProp"' in site_txt and 'id="sortSwitch"' in site_txt and 'id="detailStar"' in site_txt
                 and 'id="nextUpdate"' in site_txt and 'tile-star' in site_txt and 'sw.js' in site_txt)

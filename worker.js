@@ -27,6 +27,22 @@ const COMMENT_PAGE = 80;
 const COOKIE_NAME = 'st_uid';
 const COOKIE_MAX_AGE = 60 * 60 * 24 * 365; // 1 year
 
+/* ---------------- first-visit market geo hint ---------------- */
+/* Worker runs first on / and /index.html (wrangler.jsonc run_worker_first) and adds
+   <meta name="cf-country" content="KR"> from request.cf.country so the board's inline script can
+   auto-select the visitor's market on the very first paint (no extra request). Unmapped countries are
+   omitted here and the client falls back to navigator.languages → timezone → US. */
+const MARKET_BY_CC = { US: 'US', KR: 'KR', JP: 'JP', HK: 'HK', TW: 'TW', IN: 'IN', CA: 'CA', AU: 'AU', ID: 'ID' };
+const EU_CC = ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','GB','CH','NO'];
+
+function marketForCountry(cc) {
+  const c = String(cc || '').toUpperCase();
+  if (!/^[A-Z]{2}$/.test(c)) return '';
+  if (MARKET_BY_CC[c]) return MARKET_BY_CC[c];
+  if (EU_CC.indexOf(c) >= 0) return 'EU';
+  return '';
+}
+
 const SCHEMA = [
   `CREATE TABLE IF NOT EXISTS visitors (
      uid TEXT NOT NULL,
@@ -387,7 +403,25 @@ export default {
       return handleApi(request, env);
     }
     if (env && env.ASSETS && typeof env.ASSETS.fetch === 'function') {
-      return env.ASSETS.fetch(request);
+      const res = await env.ASSETS.fetch(request);
+      try {
+        const isDoc = request.method === 'GET' && (url.pathname === '/' || url.pathname === '/index.html');
+        const ct = res.headers.get('Content-Type') || '';
+        const cc = request.cf && typeof request.cf.country === 'string' ? request.cf.country.toUpperCase() : '';
+        if (isDoc && res.status === 200 && ct.indexOf('text/html') >= 0 && marketForCountry(cc)
+            && typeof HTMLRewriter !== 'undefined') {
+          const headers = new Headers(res.headers);
+          headers.set('Cache-Control', 'private, max-age=0, must-revalidate');
+          headers.delete('Content-Length');
+          headers.delete('cf-cache-status');
+          return new HTMLRewriter()
+            .on('head', { element(el) { el.append('<meta name="cf-country" content="' + cc + '">', { html: true }); } })
+            .transform(new Response(res.body, { status: res.status, statusText: res.statusText, headers }));
+        }
+      } catch (e) {
+        console.error('[geo_hint]', e && e.stack ? e.stack : String(e));
+      }
+      return res;
     }
     return new Response('Not found', { status: 404 });
   }

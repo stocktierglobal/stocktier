@@ -133,17 +133,18 @@
   .country-switch button { padding: 0 3px; font-size: 10px; }
   .lang-switch button { min-width: 30px; padding: 0 5px; font-size: 11px; }
   .country-switch button[aria-pressed="true"], .lang-switch button[aria-pressed="true"] { background: var(--brand); color: var(--brand-ink); }
-  .country-switch .flag { font-size: 11px; line-height: 1; }
+  /* 시장 국기 SVG 아이콘 — Windows PC 는 국기 이모지를 'US' 두 글자로 깨뜨려 표시하므로 인라인 SVG 로 그린다 */
+  .flag-ic { display: inline-block; width: 18px; height: 12px; border-radius: 2px; flex-shrink: 0; vertical-align: -1px; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12); overflow: hidden; }
+  .country-switch .flag { display: inline-flex; align-items: center; line-height: 1; }
   @media (max-width: 479px) {
     .top-row2 { gap: 4px; margin-top: 6px; }
-    .country-switch .flag { font-size: 10px; }
     /* 등급 분포 스트립: 1행 라벨+수치 / 2행 전체폭 막대 */
     .dist-strip .dist-cnts { margin-left: auto; }
     .dist-strip .dist-bar { order: 3; flex: 1 0 100%; }
   }
   @media (max-width: 359px) {
     .country-switch button { font-size: 9px; padding: 0 1px; }
-    .country-switch .flag { font-size: 9px; }
+    .country-switch .flag-ic { width: 16px; height: 10.67px; }
     .lang-switch button { min-width: 26px; padding: 0 3px; font-size: 10px; }
   }
 
@@ -297,7 +298,8 @@
   .srow { position: relative; display: flex; align-items: center; gap: 7px; min-height: 56px; padding: 7px 2px 7px 10px; border-radius: 12px; border: 1px solid var(--line); background: var(--panel); text-align: left; cursor: pointer; transition: border-color .12s; }
   .srow:hover, .srow:focus-visible { border-color: rgba(250, 204, 21, .5); }
   .srow:active { transform: scale(.995); }
-  .srow-flag { flex: 0 0 auto; width: 22px; text-align: center; font-size: 17px; line-height: 1; }
+  .srow-flag { flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; width: 22px; line-height: 1; }
+  .srow-flag .flag-ic { width: 20px; height: 13.33px; vertical-align: 0; }
   .srow-main { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
   .srow-name { font-size: 14px; font-weight: 800; letter-spacing: -.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .srow-meta { display: flex; align-items: center; gap: 5px; font-size: 11px; color: var(--quiet); white-space: nowrap; overflow: hidden; }
@@ -650,7 +652,7 @@
     .country-switch button, .lang-switch button { height: 32px; padding: 0 8px; font-size: 12.5px; }
     .country-switch button { padding: 0 6px; }
     .lang-switch button { min-width: 40px; padding: 0 9px; }
-    .country-switch .flag { font-size: 13px; }
+    .country-switch .flag-ic { width: 18px; height: 12px; }
     .top-row2 { margin-top: 10px; gap: 8px; }
     .index-bar.n1 { grid-template-columns: repeat(1, minmax(0, 320px)); }
   }
