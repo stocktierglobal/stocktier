@@ -3185,6 +3185,20 @@
         if (audioCtx.state === 'suspended' && audioCtx.resume) { try { audioCtx.resume(); } catch (e2) {} }
         var dest = audioCtx.createMediaStreamDestination();
         scheduleFanfare(audioCtx, dest, MOTION.fadeEnd + 0.24 * (1 / MOTION.vScale));
+        /* 오디오 트랙 무음 공백 방지: 팡파레가 끝난 뒤(2.95~7.45s 유지 구간)에도 목적지가 활성 상태를 유지하도록
+           거의 들리지 않는(0.0001) 연속 오실레이터를 전체 길이+0.5s 동안 연결해 둔다.
+           (Android Chrome MP4 먹서는 활성 오디오 소스가 끊기면 ~3s 부근에서 녹화를 멈추는 경우가 있음) */
+        try {
+          var keepGain = audioCtx.createGain();
+          keepGain.gain.value = 0.0001;
+          var keepOsc = audioCtx.createOscillator();
+          keepOsc.type = 'sine';
+          keepOsc.frequency.value = 440;
+          keepOsc.connect(keepGain); keepGain.connect(dest);
+          var keepT0 = audioCtx.currentTime;
+          keepOsc.start(keepT0);
+          keepOsc.stop(keepT0 + MOTION.total + 0.5);
+        } catch (eKeep) {}
         audioTracks = dest.stream.getAudioTracks();
         for (var ai = 0; ai < audioTracks.length; ai++) stream.addTrack(audioTracks[ai]);
       }
@@ -3226,24 +3240,39 @@
       motionBtnReset();
     };
 
-    rec.start(100);
+    rec.start(250);
     function nowMs() { return (window.performance && performance.now) ? performance.now() : Date.now(); }
     var t0 = nowMs();
     var frame = 0, FPS = 30, INTERVAL = 1000 / FPS, TOTAL_MS = MOTION.total * 1000;
+    /* 1x1 픽셀 깜빡임: 정지 구간(2.95~7.45s)에도 매 프레임이 이전 프레임과 달라지게 해
+       Android 하드웨어 avc1 인코더/captureStream 이 동일 프레임을 건너뛰거나 녹화를 줄이지 않게 한다. */
+    function markFrameDistinct() {
+      try {
+        ctx.fillStyle = (frame & 1) ? 'rgba(0,0,0,0.015)' : 'rgba(255,255,255,0.015)';
+        ctx.fillRect(0, 0, 1, 1);
+      } catch (ePx) {}
+    }
     function tick() {
       if (motionRec !== rec) return;
       var elapsed = nowMs() - t0;
       var tt = Math.min(elapsed / 1000, MOTION.total);
       try { drawMotionFrame(ctx, s, tt); } catch (e6) {}
+      markFrameDistinct();
       if (manualFrames && vtrack) { try { vtrack.requestFrame(); } catch (e9) {} }
       var pct = Math.min(100, Math.floor(elapsed / TOTAL_MS * 100));
       if (lab) lab.textContent = t('motion_btn') + ' ' + pct + '%';
       if (elapsed < TOTAL_MS) {
         frame++;
-        var wait = frame * INTERVAL - (nowMs() - t0);
-        setTimeout(tick, wait > 1 ? wait : 1);
+        /* 프레임을 놓치거나(탭 스로틀) 그리기가 조금 느려도 다음 슬롯(30fps 경계)에 맞춰 이어간다.
+           wait 는 항상 [1, INTERVAL] 범위로 제한해 타이머가 0/음수로 폭주하거나 멈추지 않게 한다. */
+        var nextAt = (Math.floor(elapsed / INTERVAL) + 1) * INTERVAL;
+        var wait = nextAt - (nowMs() - t0);
+        if (!(wait >= 1)) wait = 1;
+        else if (wait > INTERVAL) wait = INTERVAL;
+        setTimeout(tick, wait);
       } else {
         try { drawMotionFrame(ctx, s, MOTION.total); } catch (e7) {}
+        markFrameDistinct();
         if (manualFrames && vtrack) { try { vtrack.requestFrame(); } catch (e9b) {} }
         if (lab) lab.textContent = t('motion_btn') + ' 100%';
         setTimeout(function () {
