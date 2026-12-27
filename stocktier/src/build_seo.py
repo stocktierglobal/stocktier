@@ -41,6 +41,8 @@ GUIDE_TITLES = {
     "terms": "이용약관",
     "disclaimer": "투자 유의·면책",
 }
+CHARTTIER_PATH = "/charttier/"
+CHARTTIER_URL = DOMAIN + CHARTTIER_PATH
 GUIDE_TITLES_EN = {
     "methodology": "Methodology",
     "glossary": "Glossary",
@@ -452,6 +454,7 @@ def footer_html(prefix):
         spans = "".join(f'<span data-lang="{lg}">{e(label(slug, lg))}</span>' for lg in LANGS4)
         parts.append(f'<a href="{prefix}{href}">{spans}</a>')
     nav = '<span class="dot">·</span>'.join(parts)
+    nav += f'<span class="dot">·</span><a href="{prefix}charttier/">🎮 ChartTier</a>'
     nav += '<span class="dot">·</span><a href="https://x.com/Stocktierglobal" target="_blank" rel="noopener noreferrer">𝕏 @Stocktierglobal</a>'
     discs = "".join(f'<span data-lang="{lg}">{e(UI[lg]["foot_disc"])}</span>' for lg in LANGS4)
     return f'''<footer class="site-foot">
@@ -913,6 +916,7 @@ def build_sitemap(pages):
     for slug in GUIDE_SLUGS:
         priority = "0.5" if slug in ("methodology", "glossary", "about") else "0.3"
         entries.append((f"{DOMAIN}/{slug}/", home_lastmod, "monthly", priority))
+    entries.append((CHARTTIER_URL, home_lastmod, "weekly", "0.9"))
     for p in sorted(pages, key=lambda x: x["url"]):
         entries.append((p["url"], p.get("lastmod") or home_lastmod, "daily", "0.7"))
     lines = ['<?xml version="1.0" encoding="UTF-8"?>',
@@ -1174,16 +1178,16 @@ def validate_site(data, pages, sitemap_urls):
             tree = ET.parse(sm_path)
             ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
             locs = [x.text for x in tree.getroot().findall("s:url/s:loc", ns)]
-            expected = [DOMAIN + "/"] + [f"{DOMAIN}/{slug}/" for slug in GUIDE_SLUGS] + [p["canonical"] for p in pages]
+            expected = [DOMAIN + "/"] + [f"{DOMAIN}/{slug}/" for slug in GUIDE_SLUGS] + [CHARTTIER_URL] + [p["canonical"] for p in pages]
             missing = [u for u in expected if u not in locs]
             missing_files = [u for u in locs if not os.path.exists(_url_to_file(u))]
             sm_ok = len(locs) == len(expected) and not missing and not missing_files and len(set(locs)) == len(locs)
-            sm_detail = f"{len(locs)} URL (홈 1 + 가이드 {len(GUIDE_SLUGS)} + 종목 {len(pages)})" + \
+            sm_detail = f"{len(locs)} URL (홈 1 + 가이드 {len(GUIDE_SLUGS)} + ChartTier 1 + 종목 {len(pages)})" + \
                         (f" · 누락 {len(missing)}" if missing else "") + \
                         (f" · 파일 없음 {missing_files[:3]}" if missing_files else "")
         except Exception as ex:  # noqa
             sm_detail = f"파싱 오류: {ex}"
-    add(f"sitemap.xml ({1 + len(GUIDE_SLUGS) + len(pages)} URL · 파일 존재)", sm_ok, sm_detail)
+    add(f"sitemap.xml ({1 + len(GUIDE_SLUGS) + 1 + len(pages)} URL · 파일 존재)", sm_ok, sm_detail)
 
     rb_path = os.path.join(SITE, "robots.txt")
     rb_txt = open(rb_path, encoding="utf-8").read() if os.path.exists(rb_path) else ""
@@ -1235,6 +1239,24 @@ def validate_site(data, pages, sitemap_urls):
         except Exception as ex:  # noqa
             si_detail = f"파싱 오류: {ex}"
     add("전 시장 통합검색 인덱스 data/search_index.json", si_ok, si_detail)
+
+    # 3-3) ChartTier — 공개 웹 게임 페이지 (/charttier/)
+    ct_path = os.path.join(SITE, "charttier", "index.html")
+    ct_ok, ct_detail = False, "charttier/index.html 없음"
+    if os.path.exists(ct_path):
+        ct_txt, ct_c = _parse_html(ct_path)
+        ct_metas = {m.get("name") or m.get("property"): (m.get("content") or "") for m in ct_c.metas if m.get("name") or m.get("property")}
+        ct_canon = next((v for t, a, v in ct_c.links if t == "link" and a == "href" and v.startswith("https://")), "")
+        ct_mf = any(t == "link" and a == "href" and v == "/manifest.webmanifest" for t, a, v in ct_c.links)
+        ct_ga = has_single_ga4(ct_txt)
+        ct_ads = has_single_adsense(ct_txt)
+        ct_ok = bool(ct_canon == CHARTTIER_URL and ct_metas.get("og:url") == CHARTTIER_URL
+                     and ct_metas.get("og:title") and ct_metas.get("description") and ct_mf
+                     and ct_ga and ct_ads and 'id="quizData"' in ct_txt and "__chartTierTest" in ct_txt
+                     and 'chartSnap' not in ct_txt)
+        ct_detail = (f"{os.path.getsize(ct_path) / 1048576:.2f} MB · canonical/OG {ct_canon == CHARTTIER_URL} · manifest {ct_mf} · "
+                     f"GA4 {ct_ga} · AdSense {ct_ads} · quizData {('id=\"quizData\"' in ct_txt)}")
+    add("ChartTier 페이지 /charttier/ (canonical·OG·manifest·GA4·AdSense)", ct_ok, ct_detail)
 
     # 4) 깨진 내부 링크 (전체 종목 + 가이드 6 페이지)
     broken = []

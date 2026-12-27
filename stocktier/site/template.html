@@ -2444,6 +2444,7 @@
       if (i) html += '<span class="fn-dot" aria-hidden="true">·</span>';
       html += '<a href="' + l[0] + '/?lang=' + state.lang + (useHant() ? '&hant=1' : '') + '" data-foot="' + l[0] + '">' + esc(t(l[1])) + '</a>';
     });
+    html += '<span class="fn-dot" aria-hidden="true">·</span><a class="fn-charttier" href="' + SITE_ORIGIN + 'charttier/?lang=' + state.lang + (useHant() ? '&hant=1' : '') + '">🎮 ChartTier</a>';
     html += '<span class="fn-dot" aria-hidden="true">·</span><a class="fn-x" href="https://x.com/Stocktierglobal" target="_blank" rel="noopener noreferrer" aria-label="' + esc(t('x_follow')) + '"><span aria-hidden="true">𝕏</span> @Stocktierglobal</a>';
     el.innerHTML = html;
   }
