@@ -106,7 +106,7 @@
       info_open: '{name} 웹사이트에서 열기',
       info_note: '새 창으로 웹사이트의 같은 페이지가 열립니다. 지금 보던 앱 화면은 그대로 유지됩니다.',
       close_word: '종가', exch_time: '거래소 시간대: ', boll_word: '볼린저', verdict_word: '판정: ', peer_word: '업종', vs_peer_word: '대비', div_yield_word: '배당수익률', industry_word: '업종', rsi_ob: '과열 경계', rsi_os: '과매도', rsi_neutral: '중립권', sessions_word: '거래일', flow_both_days: '동반', flow_single_days: '단독', flow_foreign_streak: '외국인 연속 순매수 ', png_prev_close: '전일 종가 ', png_axes: '축별 점수', png_points: '핵심 투자 포인트',
-      x_country: '국가·시장', x_lang: '언어', x_indices: '시장 지수', x_group_filter: '시장·그룹 필터', x_grade_filter: '티어 필터', x_rules: '산정 기준', x_foot_nav: '사이트 안내', x_detail: '종목 상세', x_back: '티어보드로 돌아가기', x_card: '퀀트 스코어카드', x_basis: '산출 근거', x_providers: '로그인 제공자', x_close: '닫기'
+      x_country: '국가·시장', x_lang: '언어', x_indices: '시장 지수', x_grade_filter: '티어 필터', x_rules: '산정 기준', x_foot_nav: '사이트 안내', x_detail: '종목 상세', x_back: '티어보드로 돌아가기', x_card: '퀀트 스코어카드', x_basis: '산출 근거', x_providers: '로그인 제공자', x_close: '닫기'
     },
     en: {
       tagline: 'Global quantitative tier board',
@@ -190,7 +190,7 @@
       info_open: 'Open {name} on the website',
       info_note: 'Opens the same page of the website in a new window. Your current app screen stays as it is.',
       close_word: 'close', exch_time: 'Exchange time: ', boll_word: 'Bollinger', verdict_word: 'Verdict: ', peer_word: 'peer', vs_peer_word: 'vs', div_yield_word: 'Dividend yield', industry_word: 'industry', rsi_ob: 'overbought watch', rsi_os: 'oversold', rsi_neutral: 'neutral zone', sessions_word: 'sessions', flow_both_days: 'both', flow_single_days: 'single', flow_foreign_streak: 'foreign streak ', png_prev_close: 'Prev close ', png_axes: 'AXIS SCORES', png_points: 'KEY POINTS',
-      x_country: 'Country / Market', x_lang: 'Language', x_indices: 'Market indices', x_group_filter: 'Market & group filter', x_grade_filter: 'Tier filter', x_rules: 'Scoring rules', x_foot_nav: 'Site guides', x_detail: 'Stock detail', x_back: 'Back to tier board', x_card: 'Quant scorecard', x_basis: 'Calculation basis', x_providers: 'Sign-in provider', x_close: 'Close'
+      x_country: 'Country / Market', x_lang: 'Language', x_indices: 'Market indices', x_grade_filter: 'Tier filter', x_rules: 'Scoring rules', x_foot_nav: 'Site guides', x_detail: 'Stock detail', x_back: 'Back to tier board', x_card: 'Quant scorecard', x_basis: 'Calculation basis', x_providers: 'Sign-in provider', x_close: 'Close'
     },
     ja: {
       tagline: 'グローバル定量ティアボード',
@@ -274,7 +274,7 @@
       info_open: '{name} をウェブサイトで開く',
       info_note: '新しいウィンドウでウェブサイトの同じページが開きます。ご覧中のアプリ画面はそのまま保持されます。',
       close_word: '終値', exch_time: '取引所時間帯：', boll_word: 'ボリンジャー', verdict_word: '判定：', peer_word: '平均', vs_peer_word: '比', div_yield_word: '配当利回り', industry_word: '業種', rsi_ob: '過熱警戒', rsi_os: '売られ過ぎ', rsi_neutral: '中立圏', sessions_word: '営業日', flow_both_days: '同時', flow_single_days: '単独', flow_foreign_streak: '外国人連続純買い ', png_prev_close: '前日終値 ', png_axes: 'AXIS SCORES', png_points: '主要ポイント',
-      x_country: '国・市場', x_lang: '言語', x_indices: '市場指数', x_group_filter: '市場・グループ絞り込み', x_grade_filter: '評価フィルター', x_rules: '算出基準', x_foot_nav: 'サイト案内', x_detail: '銘柄詳細', x_back: 'ティアボードに戻る', x_card: 'クオントスコアカード', x_basis: '算出根拠', x_providers: 'ログイン提供元', x_close: '閉じる'
+      x_country: '国・市場', x_lang: '言語', x_indices: '市場指数', x_grade_filter: '評価フィルター', x_rules: '算出基準', x_foot_nav: 'サイト案内', x_detail: '銘柄詳細', x_back: 'ティアボードに戻る', x_card: 'クオントスコアカード', x_basis: '算出根拠', x_providers: 'ログイン提供元', x_close: '閉じる'
     },
     zh: {
       tagline: '全球量化分级看板',
@@ -358,7 +358,7 @@
       info_open: '在网站打开 {name}',
       info_note: '将在新窗口打开网站的同一页面，当前应用画面保持不变。',
       close_word: '收盘', exch_time: '交易所时区：', boll_word: '布林带', verdict_word: '判定：', peer_word: '平均', vs_peer_word: '较', div_yield_word: '股息率', industry_word: '行业', rsi_ob: '超买警戒', rsi_os: '超卖', rsi_neutral: '中性区间', sessions_word: '个交易日', flow_both_days: '同步', flow_single_days: '单边', flow_foreign_streak: '外资连续净买入 ', png_prev_close: '前收盘 ', png_axes: 'AXIS SCORES', png_points: '核心看点',
-      x_country: '国家·市场', x_lang: '语言', x_indices: '市场指数', x_group_filter: '市场·分组筛选', x_grade_filter: '等级筛选', x_rules: '计算规则', x_foot_nav: '网站指南', x_detail: '标的详情', x_back: '返回分级看板', x_card: '量化评分卡', x_basis: '计算依据', x_providers: '登录提供方', x_close: '关闭'
+      x_country: '国家·市场', x_lang: '语言', x_indices: '市场指数', x_grade_filter: '等级筛选', x_rules: '计算规则', x_foot_nav: '网站指南', x_detail: '标的详情', x_back: '返回分级看板', x_card: '量化评分卡', x_basis: '计算依据', x_providers: '登录提供方', x_close: '关闭'
     },
     id: {
       tagline: 'Papan tieri kuantitatif global',
@@ -442,7 +442,7 @@
       info_open: 'Buka {name} di situs web',
       info_note: 'Membuka halaman yang sama di situs web pada jendela baru. Layar aplikasi Anda tetap seperti saat ini.',
       close_word: 'tutup', exch_time: 'Waktu bursa: ', boll_word: 'Bollinger', verdict_word: 'Putusan: ', peer_word: 'sebanding', vs_peer_word: 'vs', div_yield_word: 'Imbal hasil dividen', industry_word: 'industri', rsi_ob: 'waspada overbought', rsi_os: 'oversold', rsi_neutral: 'zona netral', sessions_word: 'sesi', flow_both_days: 'gabungan', flow_single_days: 'tunggal', flow_foreign_streak: 'asing beli bersih ', png_prev_close: 'Penutupan sblm ', png_axes: 'SKOR SUMBU', png_points: 'POIN KUNCI',
-      x_country: 'Negara / Pasar', x_lang: 'Bahasa', x_indices: 'Indeks pasar', x_group_filter: 'Filter pasar & grup', x_grade_filter: 'Filter tieri', x_rules: 'Aturan penilaian', x_foot_nav: 'Panduan situs', x_detail: 'Detail saham', x_back: 'Kembali ke papan tieri', x_card: 'Kartu skor kuantitatif', x_basis: 'Dasar perhitungan', x_providers: 'Penyedia masuk', x_close: 'Tutup'
+      x_country: 'Negara / Pasar', x_lang: 'Bahasa', x_indices: 'Indeks pasar', x_grade_filter: 'Filter tieri', x_rules: 'Aturan penilaian', x_foot_nav: 'Panduan situs', x_detail: 'Detail saham', x_back: 'Kembali ke papan tieri', x_card: 'Kartu skor kuantitatif', x_basis: 'Dasar perhitungan', x_providers: 'Penyedia masuk', x_close: 'Tutup'
     }
   };
 
@@ -485,7 +485,7 @@
   var state = {
     country: initCountry,
     lang: initLang,
-    group: 'ALL', grade: 'ALL', q: '',
+    grade: 'ALL', q: '',
     open: { S: true, A: true, B: false, C: false },
     emptyOpen: {},
     detail: null
@@ -729,7 +729,7 @@
   var COUNTRY_TAG = { US: 'US', KR: 'KR', JP: 'JP', HK: 'CN/HK', TW: 'TW', IN: 'IN', CA: 'CA', AU: 'AU', EU: 'EU', ID: 'ID' };
   function selectCountry(k) {
     if (state.country === k) return;
-    state.country = k; state.group = 'ALL'; state.q = '';
+    state.country = k; state.q = '';
     $('search').value = ''; $('searchClear').classList.remove('show');
     store.set('stg_country', k);
     renderAll();
@@ -780,7 +780,7 @@
   function applyAria() {
     function set(id, key) { var el = $(id); if (el) el.setAttribute('aria-label', t(key)); }
     set('countrySwitch', 'x_country'); set('langSwitch', 'x_lang'); set('indexBar', 'x_indices');
-    set('searchClear', 'search_clear'); set('groupTabs', 'x_group_filter'); set('gradeChips', 'x_grade_filter');
+    set('searchClear', 'search_clear'); set('gradeChips', 'x_grade_filter');
     set('moversSection', 'movers_title'); set('rules', 'x_rules'); set('footNav', 'x_foot_nav');
     set('detail', 'x_detail'); set('backBtn', 'x_back'); set('card', 'x_card'); set('verdict', 'verdict_title');
     set('community', 'community_title'); set('basisModal', 'x_basis'); set('infoModal', 'x_foot_nav');
@@ -806,31 +806,12 @@
     db.innerHTML = '<span class="dist-lab">' + esc(t('dist_label')) + '</span><span class="dist-bar" aria-hidden="true">' + bar + '</span><span class="dist-cnts">' + cnts + '</span>';
   }
 
-  function groupDefs() {
-    var m = curMeta();
-    var list = [{ key: 'ALL', label: t('all') }];
-    (m.groups || []).forEach(function (g) { list.push({ key: g.key, label: langField(g, 'name') || g.name }); });
-    return list;
-  }
-  function groupKey(s) { return state.country === 'KR' ? s.market : s.group; }
+  /* 업종·시장(KOSPI/KOSDAQ)·ETF 카테고리 탭은 제거 — 등급(S/A/B/C) 필터만 사용한다. 전 시장을 항상 전체(all)로 조회. */
   function searchList() {
     var q = state.q.trim().toLowerCase();
     return curStocks().filter(function (s) {
-      if (state.group !== 'ALL' && groupKey(s) !== state.group) return false;
       if (q && (String(nm(s)).toLowerCase().indexOf(q) < 0) && String(s.name || '').toLowerCase().indexOf(q) < 0 && String(s.ticker).toLowerCase().indexOf(q) < 0) return false;
       return true;
-    });
-  }
-  function renderTabs() {
-    var wrap = $('groupTabs'); wrap.innerHTML = '';
-    var all = curStocks();
-    groupDefs().forEach(function (d) {
-      var n = d.key === 'ALL' ? all.length : all.filter(function (s) { return groupKey(s) === d.key; }).length;
-      var b = document.createElement('button'); b.type = 'button';
-      b.setAttribute('aria-pressed', state.group === d.key ? 'true' : 'false');
-      b.innerHTML = esc(d.label) + ' <span class="n">' + n + '</span>';
-      b.addEventListener('click', function () { state.group = d.key; renderTabs(); renderChips(); renderBoard(); });
-      wrap.appendChild(b);
     });
   }
   function renderChips() {
@@ -2294,7 +2275,7 @@
   }
 
   /* ================= events / init ================= */
-  function renderAll() { renderHeader(); renderTabs(); renderChips(); renderMovers(); renderBoard(); renderRules(); if (visCache) renderVisitors(visCache.today, visCache.total, visCache.local); }
+  function renderAll() { renderHeader(); renderChips(); renderMovers(); renderBoard(); renderRules(); if (visCache) renderVisitors(visCache.today, visCache.total, visCache.local); }
   function bindStatic() {
     $('search').addEventListener('input', function (e) { state.q = e.target.value || ''; $('searchClear').classList.toggle('show', !!state.q); renderChips(); renderBoard(); });
     $('searchClear').addEventListener('click', function () { state.q = ''; $('search').value = ''; $('searchClear').classList.remove('show'); renderChips(); renderBoard(); $('search').focus(); });
@@ -2381,7 +2362,7 @@
     var q = parseQuery();
     if (q) {
       if (q.lang) { state.lang = q.lang; store.set('stg_lang', q.lang); }
-      if (q.mk) { state.country = q.mk; state.group = 'ALL'; state.q = ''; store.set('stg_country', q.mk); }
+      if (q.mk) { state.country = q.mk; state.q = ''; store.set('stg_country', q.mk); }
       renderAll();
       initStats();
       if (q.mk && q.ticker) openDetail(q.mk, q.ticker, true);

@@ -96,7 +96,7 @@
   .app { max-width: 1180px; margin: 0 auto; padding: 0 16px calc(36px + env(safe-area-inset-bottom)); }
 
   /* ---------- Header (2-row, OKX-style global bar) ---------- */
-  .top { padding: 11px 0 6px; }
+  .top { padding: 11px 0 2px; }
   .top-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: nowrap; min-height: 30px; }
   .top-row2 { display: flex; align-items: center; gap: 6px; margin-top: 8px; min-width: 0; }
   .brand { display: flex; align-items: center; gap: 6px; min-width: 0; flex: 0 1 auto; }
@@ -151,13 +151,13 @@
   .index-box .ix-name { font-size: 11.5px; color: var(--quiet); font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .index-box .ix-close { font-size: 17px; font-weight: 800; letter-spacing: -0.02em; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .index-box .ix-chg { font-size: 11.5px; font-weight: 800; white-space: nowrap; letter-spacing: -0.01em; overflow: hidden; text-overflow: ellipsis; }
-  .asof-line { display: flex; align-items: center; gap: 7px; margin-top: 7px; font-size: 11.5px; color: var(--quiet); flex-wrap: wrap; }
+  .asof-line { display: flex; align-items: center; gap: 7px; margin-top: 6px; font-size: 11.5px; color: var(--quiet); flex-wrap: wrap; }
   .asof-badge { display: inline-flex; align-items: center; gap: 6px; padding: 3px 9px; border-radius: 999px; background: var(--panel); border: 1px solid var(--line); font-weight: 700; color: var(--text-2); }
   .asof-badge .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--brand); box-shadow: 0 0 8px rgba(250, 204, 21, .85); }
 
   /* ---------- Toolbar ---------- */
-  .toolbar { position: sticky; top: 0; z-index: 30; margin: 6px -16px 0; padding: 8px 16px; background: color-mix(in srgb, var(--ground) 90%, transparent); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
-  .toolbar-inner { max-width: 1180px; margin: 0 auto; display: flex; flex-direction: column; gap: 8px; }
+  .toolbar { position: sticky; top: 0; z-index: 30; margin: 0 -16px; padding: 8px 16px; background: color-mix(in srgb, var(--ground) 90%, transparent); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+  .toolbar-inner { max-width: 1180px; margin: 0 auto; display: flex; flex-direction: column; gap: 7px; }
   .search-wrap { position: relative; }
   .search-wrap svg { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); width: 18px; height: 18px; color: var(--faint); pointer-events: none; }
   #search { width: 100%; height: 42px; padding: 0 44px 0 40px; background: var(--panel); border: 1px solid var(--line); border-radius: 11px; font-size: 16px; color: var(--text); appearance: none; }
@@ -165,12 +165,6 @@
   #search:focus { border-color: rgba(250, 204, 21, .55); outline: none; box-shadow: 0 0 0 3px rgba(250, 204, 21, .12); }
   .search-clear { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); width: 36px; height: 36px; border-radius: 999px; display: none; align-items: center; justify-content: center; color: var(--quiet); font-size: 17px; }
   .search-clear.show { display: flex; }
-  .seg-row { display: flex; gap: 8px; align-items: center; }
-  .seg-scroll { display: flex; gap: 3px; background: var(--panel); border: 1px solid var(--line); border-radius: 11px; padding: 3px; overflow-x: auto; scrollbar-width: none; max-width: 100%; }
-  .seg-scroll::-webkit-scrollbar { display: none; }
-  .seg-scroll button { flex: 0 0 auto; height: 34px; padding: 0 11px; border-radius: 8px; font-size: 13px; font-weight: 800; color: var(--quiet); display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; transition: background .12s, color .12s; }
-  .seg-scroll button[aria-pressed="true"] { background: var(--brand); color: var(--brand-ink); }
-  .seg-scroll .n { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 11px; opacity: .72; }
   .chips { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 1px; scrollbar-width: none; }
   .chips::-webkit-scrollbar { display: none; }
   .chip { flex: 0 0 auto; height: 32px; padding: 0 11px; border-radius: 999px; border: 1px solid var(--line); background: var(--panel); font-size: 13px; font-weight: 800; color: var(--quiet); display: inline-flex; align-items: center; gap: 5px; }
@@ -612,7 +606,6 @@
         <input id="search" type="search" inputmode="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="종목명 또는 티커 검색" aria-label="종목명 또는 티커 검색">
         <button class="search-clear" id="searchClear" type="button" aria-label="검색어 지우기">✕</button>
       </div>
-      <div class="seg-row"><div class="seg-scroll" id="groupTabs" role="group" aria-label="시장·그룹 필터"></div></div>
       <div class="chips" id="gradeChips" role="group" aria-label="티어 필터"></div>
     </div>
   </div>
