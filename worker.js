@@ -375,6 +375,7 @@ async function handleApi(request, env) {
 
     return fail('not_found', 'Not found', 404);
   } catch (err) {
+    console.error('[api_error]', path, err && err.stack ? err.stack : String(err));
     return reply({ ok: false, error: 'server_error', message: 'Server error' }, 500);
   }
 }
