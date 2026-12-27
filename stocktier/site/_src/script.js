@@ -56,7 +56,7 @@
       search_clear: '검색어 지우기',
       movers_title: '등급 변동', movers_sub: '전일 종가(T-1) 대비 등급이 바뀐 종목', movers_short: 'T-1 대비', movers_empty: '전일 대비 등급이 바뀐 종목이 없습니다.',
       movers_up: '상향', movers_down: '하향',
-      result_all: '전체 {n}종목', result_shown: '{n}종목 표시', sort: '점수 높은 순',
+      result_all: '전체 {n}종목', result_shown: '{n}종목 표시', sort: '시가총액 높은 순',
       no_result: '검색 결과가 없어요. 종목명이나 티커를 확인해 주세요.',
       tier_S_desc: '추세·수급·상대강도가 모두 정렬된 지표 최상위 구간',
       tier_A_desc: '중기 흐름과 탄력이 양호한 구간 (눌림 확인 포함)',
@@ -140,7 +140,7 @@
       search_clear: 'Clear search',
       movers_title: 'Tier Movers', movers_sub: 'Grade changes vs previous close (T-1)', movers_short: 'vs T-1', movers_empty: 'No grade changes vs the previous session.',
       movers_up: 'Upgrades', movers_down: 'Downgrades',
-      result_all: 'All {n} instruments', result_shown: 'Showing {n}', sort: 'Sorted by score',
+      result_all: 'All {n} instruments', result_shown: 'Showing {n}', sort: 'Sorted by market cap',
       no_result: 'No matches. Check the name or ticker.',
       tier_S_desc: 'Top-tier setup with trend, volume & flow and relative strength aligned',
       tier_A_desc: 'Favorable mid-term trend and momentum (pullback confirmed)',
@@ -224,7 +224,7 @@
       search_clear: '検索語をクリア',
       movers_title: '格付変動', movers_sub: '前日終値(T-1)比で格付が変わった銘柄', movers_short: 'T-1比', movers_empty: '前日比で格付が変わった銘柄はありません。',
       movers_up: '格上げ', movers_down: '格下げ',
-      result_all: '全{n}銘柄', result_shown: '{n}銘柄を表示', sort: 'スコア順',
+      result_all: '全{n}銘柄', result_shown: '{n}銘柄を表示', sort: '時価総額順',
       no_result: '検索結果がありません。銘柄名またはティッカーを確認してください。',
       tier_S_desc: 'トレンド・需給・相対強度が揃った指標最上位の局面',
       tier_A_desc: '中期の流れと勢いが良好な局面（押し目確認を含む）',
@@ -308,7 +308,7 @@
       search_clear: '清除搜索词',
       movers_title: '等级变动', movers_sub: '较前收盘(T-1)等级发生变化的标的', movers_short: '较T-1', movers_empty: '较前一交易日没有等级发生变化的标的。',
       movers_up: '上调', movers_down: '下调',
-      result_all: '共{n}只标的', result_shown: '显示 {n} 只', sort: '按分数排序',
+      result_all: '共{n}只标的', result_shown: '显示 {n} 只', sort: '按总市值排序',
       no_result: '没有搜索结果。请检查名称或代码。',
       tier_S_desc: '趋势、资金与相对强度齐备的指标最强区间',
       tier_A_desc: '中期走势与动能良好（含回调确认）',
@@ -392,7 +392,7 @@
       search_clear: 'Hapus pencarian',
       movers_title: 'Pergeseran Tieri', movers_sub: 'Perubahan peringkat vs penutupan sebelumnya (T-1)', movers_short: 'vs T-1', movers_empty: 'Tidak ada perubahan peringkat vs sesi sebelumnya.',
       movers_up: 'Naik', movers_down: 'Turun',
-      result_all: 'Semua {n} instrumen', result_shown: 'Menampilkan {n}', sort: 'Urut skor tertinggi',
+      result_all: 'Semua {n} instrumen', result_shown: 'Menampilkan {n}', sort: 'Urut kap. pasar tertinggi',
       no_result: 'Tidak ada hasil. Periksa nama atau ticker.',
       tier_S_desc: 'Kondisi teratas dengan tren, arus volume, dan kekuatan relatif sejajar',
       tier_A_desc: 'Tren jangka menengah dan momentum baik (pullback terkonfirmasi)',
@@ -719,7 +719,7 @@
     country: initCountry,
     lang: initLang,
     grade: 'ALL', q: '',
-    sort: (store.get('stg_sort') === 'chg' || store.get('stg_sort') === 'cap') ? store.get('stg_sort') : 'score',
+    sort: (store.get('stg_sort') === 'chg' || store.get('stg_sort') === 'score') ? store.get('stg_sort') : 'cap',
     watchOnly: false, viewList: null, viewLoading: false,
     open: { S: true, A: true, B: false, C: false },
     emptyOpen: {},
@@ -1192,10 +1192,10 @@
     return IDX.filter(function (e) { return !!WATCH[wkey(e.market_key, e.ticker)]; });
   }
 
-  /* ================= sort switcher (Score / Change % / Market cap) ================= */
+  /* ================= sort switcher (Market cap / Score / Change %) ================= */
   function numOr(v, d) { var n = Number(v); return isFinite(n) ? n : d; }
   function sortItems(list) {
-    var k = state.sort || 'score';
+    var k = state.sort || 'cap';
     return list.slice().sort(function (a, b) {
       if (k === 'chg') return (numOr(b.change_pct, -1e9) - numOr(a.change_pct, -1e9)) || (numOr(b.score, 0) - numOr(a.score, 0)) || ((b.market_cap || 0) - (a.market_cap || 0));
       if (k === 'cap') return ((b.market_cap || 0) - (a.market_cap || 0)) || (numOr(b.score, 0) - numOr(a.score, 0)) || (a.ticker < b.ticker ? -1 : 1);
@@ -1206,7 +1206,7 @@
     var el = $('sortSwitch'); if (!el) return;
     el.innerHTML = '';
     el.setAttribute('aria-label', t('x_sort'));
-    [{ k: 'score', key: 'sort_score' }, { k: 'chg', key: 'sort_chg' }, { k: 'cap', key: 'sort_cap' }].forEach(function (o) {
+    [{ k: 'cap', key: 'sort_cap' }, { k: 'score', key: 'sort_score' }, { k: 'chg', key: 'sort_chg' }].forEach(function (o) {
       var b = document.createElement('button'); b.type = 'button'; b.className = 'sort-btn';
       b.setAttribute('data-sort', o.k);
       b.setAttribute('aria-pressed', state.sort === o.k ? 'true' : 'false');

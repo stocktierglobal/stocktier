@@ -432,6 +432,7 @@ RULES = [
     (r"^Upper Bollinger band$", "ボリンジャー上バンド基準", "布林上轨基准"),
     (r"^Bollinger midline$", "ボリンジャー中心線基準", "布林中轨基准"),
     (r"^60-day MA$", "60日線基準", "60日均线基准"),
+    (r"^Min \+([\d.]+)% target$", "最低+{1}%目標", "最低+{1}%目标"),
     # --- 가치 비교 라벨 ---
     (r"^PER/PBR not applied \(ETF\)$", "個別株PER/PBR非適用（ETF）", "个股PER/PBR不适用（ETF）"),
     (r"^Initial risk/reward ([\d.]+) < ([\d.]+) — grade capped at B, so B is kept \(no cascade downgrade\)$",

@@ -395,7 +395,7 @@ def build_kr(cfg, market_cfg):
         bench_names = market_cfg.get("benchmarks", {})
         bn = bench_names.get(bench, {"name": bench, "name_ko": bench})
         scored = scoring.score_market("stock", bars, index_by_date[bench], cfg,
-                                      kr={"integration": integration, "industry": industry, "basic": basic})
+                                      kr={"integration": integration, "industry": industry, "basic": basic}, decimals=0)
 
         # T-1(직전 거래일) 평가 — 같은 엔진. 수급은 최근 스냅샷에서 당일을 제외한 4거래일 기준
         prev_scored = None
@@ -404,7 +404,7 @@ def build_kr(cfg, market_cfg):
             deal = integration.get("dealTrendInfos") or []
             integration_prev["dealTrendInfos"] = deal[1:6]
             prev_scored = scoring.score_market("stock", bars[:-1], index_by_date[bench], cfg,
-                                               kr={"integration": integration_prev, "industry": industry, "basic": basic})
+                                               kr={"integration": integration_prev, "industry": industry, "basic": basic}, decimals=0)
 
         en_name = names_en.get(ticker, r["name"])
         meta = {
@@ -538,10 +538,10 @@ def build_overseas(cfg, market_cfg, key):
         bench_name = (bn.get("name_ko") or bn.get("name") or bench, bn.get("name") or bn.get("name_en") or bench)
         us_ctx = {"fundamentals": fund, "peers": peers, "sector": fund.get("sector"),
                   "benchmark_name": bench_name, "region": (rko, ren)}
-        scored = scoring.score_market(kind, bars, index_by_date[bench], cfg, us=us_ctx)
+        scored = scoring.score_market(kind, bars, index_by_date[bench], cfg, us=us_ctx, decimals=stock_dec)
         prev_scored = None
         if len(bars) >= 22:
-            prev_scored = scoring.score_market(kind, bars[:-1], index_by_date[bench], cfg, us=us_ctx)
+            prev_scored = scoring.score_market(kind, bars[:-1], index_by_date[bench], cfg, us=us_ctx, decimals=stock_dec)
         vol_today = int(bars[-1].get("accumulatedTradingVolume") or 0)
         tv_today = float(bars[-1]["closePrice"]) * vol_today
         kind_label = scoring_kind_label(kind, key)
@@ -829,6 +829,37 @@ def run_check(out, cfg, market_cfg, market_key):
     add("70점 이상 종목 최소 B 유지(B상한 연쇄 강등 방지)", not bad_cascade,
         f"70점 이상 {n_high}종목 중 B {n_cap_b} · C {len(bad_cascade)}" +
         (f", 이상: {bad_cascade[:5]}" if bad_cascade else ""))
+
+    # 10) 지지대 폭 ATR 연동 상한(2.0~3.5%) 준수 — 가격 최소 단위 반올림 여유 포함
+    over_band = []
+    widths = []
+    for s in stocks:
+        lv = s["levels"]
+        ind = s["indicators"]
+        close = s["close"] or 0
+        atr = ind.get("atr") or close * 0.02
+        band = min(0.035, max(0.02, (atr / close) * 0.8)) * 100.0 if close else 0.0
+        smin, smax = lv.get("support_min") or 0, lv.get("support_max") or 0
+        dec = s.get("decimals") or 0
+        unit = 1.0 if not dec else 10 ** (-dec)
+        tol = (100.0 * unit / smin + 0.02) if smin > 0 else 0.0
+        width = (smax / smin - 1.0) * 100.0 if smin > 0 else 0.0
+        widths.append(width)
+        if smin > smax or smin <= 0 or width > band + tol:
+            over_band.append(s["ticker"])
+    add("지지대 폭 ATR 연동 상한(2.0~3.5%) 준수", not over_band,
+        f"{len(stocks)}종목 · 최대 폭 {max(widths) if widths else 0:.2f}%" +
+        (f", 이상: {over_band[:5]}" if over_band else ""))
+
+    # 11) 최소 익절 거리(+3.0%)·손익비 1.0 확보
+    bad_dist = [s["ticker"] for s in stocks
+                if (s["levels"].get("pct_to_resistance_from_close") or 0) < 3.0 - 1e-9
+                or (s["levels"].get("risk_reward") or 0) < 1.0 - 1e-9]
+    min_gain = min((s["levels"].get("pct_to_resistance_from_close") or 0) for s in stocks) if stocks else 0
+    min_rr_v = min((s["levels"].get("risk_reward") or 0) for s in stocks) if stocks else 0
+    add("최소 익절 거리(+3.0%)·손익비 1.0 확보", not bad_dist,
+        f"최소 현재가 대비 {min_gain:+.2f}% · 최소 손익비 {min_rr_v:.2f}" +
+        (f", 이상: {bad_dist[:5]}" if bad_dist else ""))
 
     if market_key == "US":
         lev = [s for s in stocks if s["kind"] in ("lev", "inv")]

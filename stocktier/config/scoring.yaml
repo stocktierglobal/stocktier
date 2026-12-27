@@ -189,6 +189,10 @@ gates:
 
 levels:
   support_pullback_atr: 0.8   # Supmin = max(BBmid, 현재가 - 0.8×ATR14)
+  support_band_min: 0.02      # 지지대 폭 하한 (ATR 기반 밴드: 최소 +2.0%)
+  support_band_max: 0.035     # 지지대 폭 상한 (ATR 기반 밴드: 최대 +3.5%)
+  support_band_atr_mult: 0.8  # band_pct = clamp(0.8 × ATR/close, 2.0%, 3.5%)
+  resistance_min_gain_pct: 0.03  # 최소 익졸 거리: 저항선은 현재가 대비 +3.0% 이상
   exit_atr_mult: 1.0          # 이탈 = min(Supmin, BBlower) - 1.0×ATR14
   exit_clamp_min: -0.08       # 지지 평균 대비 -8%
   exit_clamp_max: -0.04       # 지지 평균 대비 -4%

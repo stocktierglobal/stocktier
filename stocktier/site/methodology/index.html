@@ -238,16 +238,18 @@
   <p>참고선은 최근 일봉과 이동평균·볼린저밴드·ATR(14)로 기계적으로 산출합니다. 어떤 선을 왜 그 가격에 그렸는지 카드에서 함께 보여 주며, 카드의 <b>큰 %는 현재가(종가) 대비</b> 거리입니다. 지지 참고대 평균 대비 거리와 손익비는 카드 아래 보조 문구에 함께 표시합니다.</p>
 
   <h3>지지 참고대 (Support zone)</h3>
-  <div class="formula">현재가 ≥ 20일선일 때
-  지지 상단 = min(현재가, 5일선)
+  <div class="formula">밴드 폭 = clamp(0.8 × ATR(14) ÷ 현재가, 2.0%, 3.5%)
+
+현재가 ≥ 20일선일 때
   지지 하단 = max(볼린저 중심선, 현재가 − 0.8 × ATR(14))
+  지지 상단 = min(현재가, 5일선, 지지 하단 × (1 + 밴드 폭))
 
 현재가 &lt; 20일선일 때
-  지지 상단 = 현재가
   지지 하단 = max(볼린저 하단, 최근 20일 최저가)
+  지지 상단 = 지지 하단 × (1 + 밴드 폭)   ← 현재가를 상단으로 잡지 않음
 
 지지 평균 = (지지 하단 + 지지 상단) ÷ 2</div>
-  <p class="table-note">지지 하단이 지지 상단보다 높게 계산되면 하단을 상단으로 맞춥니다. 당일 +7% 이상 급등 종목은 지지 상단을 5일선 이하로 고정해 과도한 추격을 경계합니다.</p>
+  <p class="table-note">지지 참고대 폭은 종목 변동성(14일 ATR 비율)에 연동해 <b>최소 2.0% ~ 최대 3.5%</b>로 제한합니다. 현재가가 20일선 아래일 때도 오늘 종가를 상단으로 잡지 않아, 진짜 하단 지지 구간까지 내려왔을 때만 지지대 안에 들어옵니다. 지지 하단이 지지 상단보다 높게 계산되면 하단을 상단으로 맞춥니다. 당일 +7% 이상 급등 종목은 지지 상단을 5일선 이하로 고정해 과도한 추격을 경계합니다.</p>
 
   <h3>하방 이탈 참고선 (Exit line)</h3>
   <div class="formula">원시 이탈가 = min(지지 하단, 볼린저 하단) − 1.0 × ATR(14)
@@ -257,6 +259,7 @@
 
   <h3>상단 저항 참고선 (Resistance line)</h3>
   <div class="formula">R = 지지 평균 − 이탈 참고선
+최소 저항 하한 = max(현재가 × 1.03, 지지 평균 + 1.0 × R)
 
 S · A 등급
   저항 = min(지지 평균 + 2.0 × R, max(볼린저 상단, 60일 고점))
@@ -264,10 +267,10 @@ S · A 등급
   → 단, 그 상한이 지지 평균 + 1.5R 미만이면(고점 부근·저변동성) 1.5R 목표를 사용해 손익비 1.5를 확보
 
 B · C 등급
-  저항 = min(지지 평균 + 1.5 × R, 현재가 위에 있는 가장 가까운 볼린저 중심선 또는 60일선)
-  → 위 둘 다 현재가 아래면 1.5R 목표를 그대로 사용
+  저항 = min(지지 평균 + 1.5 × R, 최소 저항 하한을 넘는 볼린저 중심선 또는 60일선 중 현재가 위의 가까운 선)
+  → 최소 저항 하한에 못 미치는 선(예: 현재가 +0.05%인 20일선)은 건너뛰고, 후보가 없으면 1.5R 목표를 사용
 
-공통: 저항이 현재가 이하로 나오면 max(1.5R 목표, 현재가 × 1.02)로 보정</div>
+공통: 위 결과가 최소 저항 하한보다 낮으면(현재가 대비 +3% 미만 또는 손익비 1.0 미만) 그 하한까지 상향</div>
 
   <h3>손익비 (Risk-Reward Ratio)</h3>
   <div class="formula">1차 손익비 = (상단 저항 − 지지 평균) ÷ (지지 평균 − 이탈 참고선)
@@ -518,16 +521,18 @@ B · C 등급
   <p>Reference lines are computed mechanically from daily bars, moving averages, Bollinger Bands and ATR(14). The large percentages on the card are measured <b>from the current price (close)</b>; the distance from the support-zone average and the risk/reward are shown in the note below the levels.</p>
 
   <h3>Support zone</h3>
-  <div class="formula">When close ≥ 20-day MA
-  support top    = min(close, 5-day MA)
+  <div class="formula">band width = clamp(0.8 × ATR(14) ÷ close, 2.0%, 3.5%)
+
+When close ≥ 20-day MA
   support bottom = max(Bollinger midline, close − 0.8 × ATR(14))
+  support top    = min(close, 5-day MA, support bottom × (1 + band width))
 
 When close &lt; 20-day MA
-  support top    = close
   support bottom = max(Bollinger lower band, 20-day low)
+  support top    = support bottom × (1 + band width)   ← close is no longer the top
 
 support average = (support bottom + support top) ÷ 2</div>
-  <p class="table-note">If the bottom exceeds the top, the bottom is clipped to the top. On a +7% surge day the support top is capped at the 5-day MA to discourage chasing.</p>
+  <p class="table-note">The support-zone width is tied to each stock's volatility (14-day ATR ratio) and limited to <b>2.0%–3.5%</b>. When price is below its 20-day MA the close is no longer used as the top, so a stock only enters the zone after actually falling to its lower support. If the bottom exceeds the top, the bottom is clipped to the top. On a +7% surge day the support top is capped at the 5-day MA to discourage chasing.</p>
 
   <h3>Downside exit line</h3>
   <div class="formula">raw exit     = min(support bottom, Bollinger lower band) − 1.0 × ATR(14)
@@ -537,6 +542,7 @@ exit line     = support average × (1 + exit distance)</div>
 
   <h3>Upside resistance line</h3>
   <div class="formula">R = support average − exit line
+minimum resistance floor = max(close × 1.03, support average + 1.0 × R)
 
 Grade S · A
   resistance = min(support average + 2.0 × R, max(Bollinger upper band, 60-day high))
@@ -544,10 +550,10 @@ Grade S · A
   → however, if that cap is below support average + 1.5R (near highs / low volatility), the 1.5R target is used so R/R stays at 1.5
 
 Grade B · C
-  resistance = min(support average + 1.5 × R, nearest of Bollinger midline / 60-day MA above price)
-  → if neither is above price, the 1.5R target is used
+  resistance = min(support average + 1.5 × R, nearest Bollinger midline or 60-day MA above price that clears the floor)
+  → lines below the floor (e.g. a 20-day MA just +0.05% above price) are skipped; if none remains, the 1.5R target is used
 
-Common: if resistance ≤ price → max(1.5R target, price × 1.02)</div>
+Common: if the result is below the floor (under +3% from close or R/R below 1.0) it is raised to the floor</div>
 
   <h3>Risk-reward ratio</h3>
   <div class="formula">Initial R/R        = (resistance − support average) ÷ (support average − exit line)
@@ -660,8 +666,8 @@ R/R from the close = (resistance − close) ÷ (close − exit line)</div>
   </ul>
   <h2>参考価格帯（サポート・レジスタンス・離脱）</h2>
   <ul>
-    <li><b>サポート参考帯</b> — 20日線・ボリンジャー中心線・ATR などを組み合わせた支持帯。</li>
-    <li><b>上値抵抗参考線</b> — S・A は 2R とボリンジャー上バンド／60日高値の小さい方（最低 1.5R）、B・C は 1.5R と中心線／60日線の小さい方。</li>
+    <li><b>サポート参考帯</b> — 20日線・ボリンジャー中心線・ATR などを組み合わせた支持帯。帯の幅は ATR(14) 連動で 2.0〜3.5% に制限し、20日線割れ時は終値を上端にせず安値側の支持から上へ幅を取ります。</li>
+    <li><b>上値抵抗参考線</b> — S・A は 2R とボリンジャー上バンド／60日高値の小さい方（最低 1.5R）、B・C は 1.5R と中心線／60日線の小さい方。現在値比 +3% 未満または R/R 1.0 未満ならその線は飛ばし、最低でも現在値 +3%（R/R 1.0 以上）まで引き上げます。</li>
     <li><b>下値離脱参考線</b> — サポート下抜け時の目安（サポート平均比 −4%〜−8% にクランプ）。</li>
     <li><b>リスクリワード</b> =（上値抵抗 − サポート平均）÷（サポート平均 − 下値離脱）。</li>
   </ul>
@@ -695,8 +701,8 @@ R/R from the close = (resistance − close) ÷ (close − exit line)</div>
   </ul>
   <h2>参考价位（支撑·阻力·离场）</h2>
   <ul>
-    <li><b>支撑参考区</b> — 结合 20 日均线、布林中轨、ATR 等得到的支撑区间。</li>
-    <li><b>上方阻力参考线</b> — S·A 取 2R 与布林上轨／60日高点的较小值（最低 1.5R）；B·C 取 1.5R 与中轨／60日均线的较小值。</li>
+    <li><b>支撑参考区</b> — 结合 20 日均线、布林中轨、ATR 等得到的支撑区间。区间宽度随 ATR(14) 联动，限制在 2.0~3.5%；跌破 20 日均线时不再把收盘价作为上沿，而是从下方支撑向上取宽度。</li>
+    <li><b>上方阻力参考线</b> — S·A 取 2R 与布林上轨／60日高点的较小值（最低 1.5R）；B·C 取 1.5R 与中轨／60日均线的较小值。若较现价不足 +3% 或盈亏比低于 1.0，则跳过该线，至少上调至现价 +3%（盈亏比 1.0 以上）。</li>
     <li><b>下行离场参考线</b> — 跌破支撑时的参考价位（较支撑均值 −4%~−8% 封顶）。</li>
     <li><b>盈亏比</b> =（上方阻力 − 支撑均值）÷（支撑均值 − 下行离场）。</li>
   </ul>

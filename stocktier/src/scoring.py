@@ -14,6 +14,8 @@
 """
 from __future__ import annotations
 
+import math
+
 GRADE_RANK = {"S": 3, "A": 2, "B": 1, "C": 0}
 RANK_GRADE = {3: "S", 2: "A", 1: "B", 0: "C"}
 
@@ -579,9 +581,27 @@ def score_value_us(fund, peers, sector_en, cfg, region=("미국", "US")):
 # --------------------------------------------------------------------------
 # 참고 가격대 (v5 5장 / v6 4장)
 # --------------------------------------------------------------------------
-def compute_levels(ind, grade, cfg, surge=False, leveraged=False):
+def round_price(v, decimals=0):
+    """통화 소수 자리에 맞춘 가격 반올림 (KRW·JPY·IDR 0자리, 그 외 2자리)."""
+    dec = int(decimals or 0)
+    if dec > 0:
+        return round(float(v), dec)
+    return int(round(float(v)))
+
+
+def _ceil_price(v, decimals=0):
+    """최소 거리·하한 보장용 올림 (소수 자리 유지)."""
+    dec = int(decimals or 0)
+    if dec > 0:
+        q = 10 ** dec
+        return math.ceil(float(v) * q - 1e-9) / q
+    return math.ceil(float(v) - 1e-9)
+
+
+def compute_levels(ind, grade, cfg, surge=False, leveraged=False, decimals=None):
     lv = cfg["levels"]
     close = ind["close"]
+    dec = int(decimals or 0)
     atr = ind["atr"] or (close * 0.02)
     ma5, ma20, ma60 = ind["ma5"], ind["ma20"], ind["ma60"]
     bbm, bbu, bbl = ind["bb_mid"], ind["bb_upper"], ind["bb_lower"]
@@ -595,16 +615,31 @@ def compute_levels(ind, grade, cfg, surge=False, leveraged=False):
     if bbl is None:
         bbl = min(ind["low20"] or close, close)
 
+    # 지지대 폭을 종목 변동성(14일 ATR 비율)에 연동: 0.8×ATR/close, 최소 2.0% ~ 최대 3.5%
+    band_min = lv.get("support_band_min", 0.02)
+    band_max = lv.get("support_band_max", 0.035)
+    band_mult = lv.get("support_band_atr_mult", 0.8)
+    atr_pct = (atr / close) if close else 0.02
+    band_pct = min(band_max, max(band_min, atr_pct * band_mult))
+
     if close >= ma20:
+        sup_min = max(bbm, close - lv["support_pullback_atr"] * atr)
         sup_max = min(close, ma5 if ma5 is not None else close)
         if surge:
             sup_max = min(ma5 if ma5 is not None else close, close)
-        sup_min = max(bbm, close - lv["support_pullback_atr"] * atr)
+        # 지지대 폭이 band_pct를 넘지 않도록 상한을 둔다 (round_price 규칙 준수)
+        sup_max = min(sup_max, round_price(sup_min * (1.0 + band_pct), dec))
+        sup_max = max(sup_max, round_price(sup_min, dec))
         support_basis, support_basis_en = "20일선·볼린저 중심선 인근", "Near 20-day MA / Bollinger midline"
     else:
-        sup_max = close
+        # 20일선 아래: 현재가(close)를 상단으로 잡지 않고 하단 지지(볼린저 하단·20일 저점) 대비 +band_pct 폭만 잡는다
         sup_min = max(bbl, low20 if low20 is not None else close)
+        sup_max = max(round_price(sup_min * (1.0 + band_pct), dec), round_price(sup_min, dec))
         support_basis, support_basis_en = "최근 20일 최저가·볼린저 하단 인근", "Near 20-day low / lower Bollinger band"
+    if sup_min > sup_max:
+        sup_min = sup_max
+    sup_min = round_price(sup_min, dec)
+    sup_max = round_price(sup_max, dec)
     if sup_min > sup_max:
         sup_min = sup_max
     sup_avg = (sup_min + sup_max) / 2.0
@@ -616,6 +651,12 @@ def compute_levels(ind, grade, cfg, surge=False, leveraged=False):
     exit_capped = raw_pct < clamp_min
     exit_price = sup_avg * (1.0 + pct)
     R = sup_avg - exit_price
+
+    # 최소 익절 거리 보장: 현재가 대비 +3.0% 이상 & 지지 평균 기준 손익비 1.0 이상
+    min_gain_pct = float(lv.get("resistance_min_gain_pct", 0.03))
+    floor_res = _ceil_price(max(close * (1.0 + min_gain_pct), sup_avg + 1.0 * R), dec)
+    floor_basis = f"최소 +{min_gain_pct * 100:g}% 목표"
+    floor_basis_en = f"Min +{min_gain_pct * 100:g}% target"
 
     if grade in ("S", "A"):
         cap_val = max(bbu, high60 if high60 is not None else bbu)
@@ -632,8 +673,14 @@ def compute_levels(ind, grade, cfg, surge=False, leveraged=False):
         else:
             # 60일 전고점·볼린저 상단이 1.5R도 안 될 만큼 가깝다(고점 부근·저변동성) → 1.5R 목표 사용
             resistance, res_basis, res_basis_en = min_target, f"{lv.get('resistance_sa_min_r', 1.5):.1f}R 목표", f"{lv.get('resistance_sa_min_r', 1.5):.1f}R target"
+        if resistance < floor_res:
+            if min_target >= floor_res:
+                resistance, res_basis, res_basis_en = min_target, f"{lv.get('resistance_sa_min_r', 1.5):.1f}R 목표", f"{lv.get('resistance_sa_min_r', 1.5):.1f}R target"
+            else:
+                resistance, res_basis, res_basis_en = floor_res, floor_basis, floor_basis_en
     else:
-        cands = [x for x in (bbm, ma60) if x is not None and x > close]
+        # 최소 익절 거리(floor_res)에 못 미치는 20일선·60일선은 건너뛴다 (예: 현재가 +0.05%인 20일선)
+        cands = [x for x in (bbm, ma60) if x is not None and x >= floor_res]
         target_raw = sup_avg + lv["resistance_bc_r"] * R
         if cands:
             cap_val = min(cands)
@@ -644,35 +691,38 @@ def compute_levels(ind, grade, cfg, surge=False, leveraged=False):
                 resistance, res_basis, res_basis_en = target_raw, f"{lv['resistance_bc_r']:.1f}R 목표", f"{lv['resistance_bc_r']:.1f}R target"
         else:
             resistance, res_basis, res_basis_en = target_raw, f"{lv['resistance_bc_r']:.1f}R 목표", f"{lv['resistance_bc_r']:.1f}R target"
+        if resistance < floor_res:
+            resistance, res_basis, res_basis_en = floor_res, floor_basis, floor_basis_en
     if resistance <= close:
-        resistance = max(target_raw, close * 1.02)
-        res_basis, res_basis_en = f"{lv['resistance_bc_r']:.1f}R 목표", f"{lv['resistance_bc_r']:.1f}R target"
+        resistance = max(floor_res, close * (1.0 + min_gain_pct))
+        res_basis, res_basis_en = floor_basis, floor_basis_en
 
     pct_to_res = (resistance / sup_avg - 1.0) * 100.0
     pct_to_exit = (exit_price / sup_avg - 1.0) * 100.0
     rr = (resistance - sup_avg) / (sup_avg - exit_price) if sup_avg > exit_price else -1.0
     # 화면에 표시되는 반올림 가격 기준(현재가 대비 거리·현재가 기준 손익비) — 표시 가격과 %가 서로 맞도록
-    res_out, exit_out = round(resistance), round(exit_price)
+    res_out, exit_out = round_price(resistance, dec), round_price(exit_price, dec)
     rr_from_close = (res_out - close) / (close - exit_out) if close > exit_out else -1.0
     return {
-        "support_min": round(sup_min), "support_max": round(sup_max), "support_avg": round(sup_avg),
+        "support_min": round_price(sup_min, dec), "support_max": round_price(sup_max, dec), "support_avg": round_price(sup_avg, dec),
         "support_basis": support_basis, "support_basis_en": support_basis_en,
-        "resistance": round(resistance), "resistance_basis": res_basis, "resistance_basis_en": res_basis_en,
-        "exit": round(exit_price), "exit_capped": bool(exit_capped),
+        "resistance": res_out, "resistance_basis": res_basis, "resistance_basis_en": res_basis_en,
+        "exit": exit_out, "exit_capped": bool(exit_capped),
         "exit_cap_pct": round(clamp_min * 100, 1),
         "pct_to_resistance_from_support": round(pct_to_res, 1),
         "pct_to_exit_from_support": round(pct_to_exit, 1),
         "pct_to_resistance_from_close": round((res_out / close - 1) * 100, 2),
         "pct_to_exit_from_close": round((exit_out / close - 1) * 100, 2),
         "risk_reward": round(rr, 2), "risk_reward_from_close": round(rr_from_close, 2),
-        "R": round(R, 1),
+        "R": round(R, dec if dec else 1),
+        "support_band_pct": round(band_pct * 100, 2),
     }
 
 
 # --------------------------------------------------------------------------
 # 종합 평가 (모델 공통)
 # --------------------------------------------------------------------------
-def score_market(kind, bars, index_by_date, cfg, kr=None, us=None):
+def score_market(kind, bars, index_by_date, cfg, kr=None, us=None, decimals=None):
     """종합 평가.
 
     kind: "stock" | "etf" | "lev" | "inv"
@@ -820,7 +870,7 @@ def score_market(kind, bars, index_by_date, cfg, kr=None, us=None):
     # 6) 참고 가격대 + 손익비 제한 (surge 는 1-c 게이트에서 산출)
     #    단, 점수 기준 S·A(70점 이상)인데 위 방어 게이트 상한(정배열 미충족·당일 급등 등)으로
     #    B까지 내려온 종목은 손익비 미달로 C까지 연쇄 강등하지 않고 B에서 정지한다.
-    levels = compute_levels(ind, grade, cfg, surge=surge, leveraged=leveraged)
+    levels = compute_levels(ind, grade, cfg, surge=surge, leveraged=leveraged, decimals=decimals)
     if levels["risk_reward"] < gates["min_rr"]:
         if score_grade in ("S", "A") and grade == "B":
             notes.append(f"1차 손익비 {levels['risk_reward']:.2f} < {gates['min_rr']} — 등급 상한(B) 적용 종목이므로 B 유지(연쇄 강등 없음)")
@@ -831,7 +881,7 @@ def score_market(kind, bars, index_by_date, cfg, kr=None, us=None):
                 notes.append(f"1차 손익비 {levels['risk_reward']:.2f} < {gates['min_rr']} → 1단계 강등({grade}→{new_grade})")
                 notes_en.append(f"Initial risk/reward {levels['risk_reward']:.2f} < {gates['min_rr']} → downgraded one step ({grade}→{new_grade})")
             grade = new_grade
-            levels = compute_levels(ind, grade, cfg, surge=surge, leveraged=leveraged)
+            levels = compute_levels(ind, grade, cfg, surge=surge, leveraged=leveraged, decimals=decimals)
 
     # 안내 문구(고정 고지)
     notices, notices_en = [], []

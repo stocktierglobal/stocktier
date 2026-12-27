@@ -210,6 +210,7 @@ ID_TEMPLATES = [
     "Basis pita atas Bollinger",
     "Basis garis tengah Bollinger",
     "Basis MA 60 hari",
+    "Target minimal +{1}%",
     "PER/PBR tidak berlaku (ETF)",
     "Risk/reward awal {1} < {2} — peringkat dibatasi B, tetap B (tanpa penurunan berantai)",
 ]
