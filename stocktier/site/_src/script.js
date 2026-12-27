@@ -124,7 +124,7 @@
       card_disclaimer: '본 카드는 공개 시세 기반 정량 계산 참고치이며 매매 추천·투자 자문이 아닙니다. 최종 판단과 책임은 투자자 본인에게 있습니다.',
       foot_extra: '등급 변동(Tier Movers)은 최신 종가일(T)과 직전 거래일(T-1)을 같은 엔진으로 계산한 결과입니다.',
       foot_nav_title: 'STOCKTIER 안내',
-      nav_methodology: '산출 방법론', nav_glossary: '지표 용어사전', nav_about: '소개', nav_privacy: '개인정보처리방침', nav_terms: '이용약관', nav_disclaimer: '투자 유의·면책',
+      nav_board: '티어보드', nav_track_record: '성적표', nav_methodology: '산출 방법론', nav_glossary: '지표 용어사전', nav_about: '소개', nav_privacy: '개인정보처리방침', nav_terms: '이용약관', nav_disclaimer: '투자 유의·면책',
       info_lead: '{name} 페이지는 Stocktier Global 웹사이트(stocktierglobal.com)에서 확인하실 수 있어요. 티어보드 앱에서는 요약만 제공합니다.',
       info_open: '{name} 웹사이트에서 열기',
       info_note: '새 창으로 웹사이트의 같은 페이지가 열립니다. 지금 보던 앱 화면은 그대로 유지됩니다.',
@@ -208,7 +208,7 @@
       card_disclaimer: 'Quantitative reference from public market data, not investment advice or a recommendation. Final decisions rest with the investor.',
       foot_extra: 'Tier Movers compares the latest close (T) with the previous session (T-1) using the same engine.',
       foot_nav_title: 'STOCKTIER GUIDES',
-      nav_methodology: 'Methodology', nav_glossary: 'Glossary', nav_about: 'About', nav_privacy: 'Privacy', nav_terms: 'Terms', nav_disclaimer: 'Disclaimer',
+      nav_board: 'Tier board', nav_track_record: 'Track Record', nav_methodology: 'Methodology', nav_glossary: 'Glossary', nav_about: 'About', nav_privacy: 'Privacy', nav_terms: 'Terms', nav_disclaimer: 'Disclaimer',
       info_lead: 'The {name} page is available on the Stocktier Global website (stocktierglobal.com). The tier-board app shows only the summary.',
       info_open: 'Open {name} on the website',
       info_note: 'Opens the same page of the website in a new window. Your current app screen stays as it is.',
@@ -292,7 +292,7 @@
       card_disclaimer: '本カードは公開相場に基づく定量的な計算の参考値であり、売買推奨・投資助言ではありません。最終判断と責任は投資家ご本人にあります。',
       foot_extra: '格付変動(Tier Movers)は最新終値日(T)と前営業日(T-1)を同じエンジンで計算した結果です。',
       foot_nav_title: 'STOCKTIER 案内',
-      nav_methodology: '算出方法', nav_glossary: '指標用語集', nav_about: '紹介', nav_privacy: 'プライバシーポリシー', nav_terms: '利用規約', nav_disclaimer: '投資上の注意・免責',
+      nav_board: 'ティアボード', nav_track_record: '実績', nav_methodology: '算出方法', nav_glossary: '指標用語集', nav_about: '紹介', nav_privacy: 'プライバシーポリシー', nav_terms: '利用規約', nav_disclaimer: '投資上の注意・免責',
       info_lead: '{name} ページは Stocktier Global ウェブサイト(stocktierglobal.com)でご覧いただけます。ティアボードアプリでは要約のみを提供します。',
       info_open: '{name} をウェブサイトで開く',
       info_note: '新しいウィンドウでウェブサイトの同じページが開きます。ご覧中のアプリ画面はそのまま保持されます。',
@@ -376,7 +376,7 @@
       card_disclaimer: '本卡片为基于公开行情的量化计算参考值，不构成买卖推荐或投资建议。最终判断与责任由投资者本人承担。',
       foot_extra: '等级变动(Tier Movers)为最新收盘日(T)与上一交易日(T-1)用同一引擎计算的结果。',
       foot_nav_title: 'STOCKTIER 指南',
-      nav_methodology: '计算方法', nav_glossary: '指标词典', nav_about: '关于', nav_privacy: '隐私政策', nav_terms: '服务条款', nav_disclaimer: '投资提示·免责声明',
+      nav_board: '分级看板', nav_track_record: '战绩', nav_methodology: '计算方法', nav_glossary: '指标词典', nav_about: '关于', nav_privacy: '隐私政策', nav_terms: '服务条款', nav_disclaimer: '投资提示·免责声明',
       info_lead: '{name} 页面可在 Stocktier Global 网站(stocktierglobal.com)查看。分级看板应用仅提供摘要。',
       info_open: '在网站打开 {name}',
       info_note: '将在新窗口打开网站的同一页面，当前应用画面保持不变。',
@@ -460,7 +460,7 @@
       card_disclaimer: 'Referensi kuantitatif dari data pasar publik, bukan nasihat investasi atau rekomendasi. Keputusan akhir ada pada investor.',
       foot_extra: 'Pergeseran Tieri membandingkan penutupan terbaru (T) dengan sesi sebelumnya (T-1) memakai mesin yang sama.',
       foot_nav_title: 'PANDUAN STOCKTIER',
-      nav_methodology: 'Metodologi', nav_glossary: 'Glosarium', nav_about: 'Tentang', nav_privacy: 'Privasi', nav_terms: 'Ketentuan', nav_disclaimer: 'Penafian',
+      nav_board: 'Papan Tieri', nav_track_record: 'Rekam Jejak', nav_methodology: 'Metodologi', nav_glossary: 'Glosarium', nav_about: 'Tentang', nav_privacy: 'Privasi', nav_terms: 'Ketentuan', nav_disclaimer: 'Penafian',
       info_lead: 'Halaman {name} tersedia di situs Stocktier Global (stocktierglobal.com). Aplikasi papan tieri hanya menampilkan ringkasan.',
       info_open: 'Buka {name} di situs web',
       info_note: 'Membuka halaman yang sama di situs web pada jendela baru. Layar aplikasi Anda tetap seperti saat ini.',
@@ -1747,13 +1747,31 @@
     if (!RULES_TEXT[state.country] && genericRules()) return genericRules();
     return byMk[state.lang] || byMk.en;
   }
-  var FOOT_LINKS = [['methodology', 'nav_methodology'], ['glossary', 'nav_glossary'], ['about', 'nav_about'],
+  var FOOT_LINKS = [['track-record', 'nav_track_record'], ['methodology', 'nav_methodology'], ['glossary', 'nav_glossary'], ['about', 'nav_about'],
     ['privacy', 'nav_privacy'], ['terms', 'nav_terms'], ['disclaimer', 'nav_disclaimer']];
   var SITE_ORIGIN = 'https://stocktierglobal.com/';
   function isMiniHost() {
     var m = document.querySelector ? document.querySelector('meta[name="st-runtime"]') : null;
     if (m && m.getAttribute('content') === 'mini') return true;
     return /\/mini-apps\//.test(location.pathname || '');
+  }
+  function renderTopNav() {
+    var el = $('mainNav'); if (!el) return;
+    var mini = isMiniHost();
+    var q = '?lang=' + state.lang + (useHant() ? '&hant=1' : '');
+    var items = [
+      { key: 'nav_board', href: mini ? '#' : 'index.html', cur: true },
+      { key: 'nav_track_record', href: 'track-record/' + q, foot: 'track-record' },
+      { key: 'nav_methodology', href: 'methodology/' + q, foot: 'methodology' },
+      { key: 'nav_glossary', href: 'glossary/' + q, foot: 'glossary' },
+      { key: 'nav_about', href: 'about/' + q, foot: 'about' }
+    ];
+    var html = '';
+    for (var i = 0; i < items.length; i++) {
+      var it = items[i];
+      html += '<a href="' + esc(it.href) + '"' + (it.cur ? ' aria-current="page"' : '') + (it.foot ? ' data-foot="' + it.foot + '"' : '') + '>' + esc(t(it.key)) + '</a>';
+    }
+    el.innerHTML = html;
   }
   function renderFootNav() {
     var el = $('footNav'); if (!el) return;
@@ -1781,6 +1799,7 @@
       '<p style="margin:8px 0 0">' + esc(langField(m, 'data_note')) + '</p>' +
       (extra ? '<p style="margin:6px 0 0">' + esc(extra) + '</p>' : '');
     $('footDisclaimer').textContent = langField(META, 'disclaimer') + ' · ' + t('foot_extra') + ' · Stocktier Global · stocktierglobal.com';
+    renderTopNav();
     renderFootNav();
   }
 
@@ -3984,6 +4003,15 @@
       var slug = a.getAttribute('data-foot');
       var key = 'nav_' + slug;
       openSiteInfo(slug, t(key));
+    });
+    var tnEl = $('mainNav');
+    if (tnEl) tnEl.addEventListener('click', function (e) {
+      var a = e.target.closest ? e.target.closest('a[data-foot]') : null;
+      if (!a) return;
+      if (!isMiniHost()) return;
+      e.preventDefault();
+      var slug = a.getAttribute('data-foot');
+      openSiteInfo(slug, t('nav_' + slug));
     });
     $('basisBtn').addEventListener('click', function () {
       if (!state.detail) return;

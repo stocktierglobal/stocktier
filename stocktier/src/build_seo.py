@@ -43,6 +43,15 @@ GUIDE_TITLES = {
 }
 CHARTTIER_PATH = "/charttier/"
 CHARTTIER_URL = DOMAIN + CHARTTIER_PATH
+TRACK_RECORD_PATH = "/track-record/"
+TRACK_RECORD_URL = DOMAIN + TRACK_RECORD_PATH
+TRACK_RECORD_LABELS = {
+    "ko": "성적표",
+    "en": "Track Record",
+    "ja": "実績",
+    "zh": "战绩",
+    "id": "Rekam Jejak",
+}
 GUIDE_TITLES_EN = {
     "methodology": "Methodology",
     "glossary": "Glossary",
@@ -404,11 +413,17 @@ def ui(mk, lang):
     return d
 
 
+def _track_record_spans():
+    return "".join(f'<span data-lang="{lg}">{e(TRACK_RECORD_LABELS[lg])}</span>' for lg in ("ko", "en", "ja", "zh", "id"))
+
+
 def header_html(prefix, active=None):
     def nav(slug, href):
         cur = ' aria-current="page"' if active == slug else ""
         spans = "".join(f'<span data-lang="{lg}">{e(ui("KR", lg)["nav_" + slug])}</span>' for lg in LANGS4)
         return f'<a href="{href}"{cur}>{spans}</a>'
+    tr_cur = ' aria-current="page"' if active == "track-record" else ""
+    tr_link = f'<a href="{prefix}track-record/" class="has-id"{tr_cur}>{_track_record_spans()}</a>'
     return f'''<header class="site-head">
   <div class="wrap head-row">
     <a class="brand" href="{prefix}index.html" aria-label="Stocktier Global 홈" data-aria-ko="Stocktier Global 홈" data-aria-en="Stocktier Global home">
@@ -417,6 +432,7 @@ def header_html(prefix, active=None):
     </a>
     <nav class="site-nav" aria-label="Site menu" data-aria-ko="사이트 메뉴" data-aria-en="Site menu">
       {nav("board", prefix + "index.html")}
+      {tr_link}
       {nav("methodology", prefix + "methodology/")}
       {nav("glossary", prefix + "glossary/")}
       {nav("about", prefix + "about/")}
@@ -434,13 +450,15 @@ def header_html(prefix, active=None):
 
 
 def footer_html(prefix):
-    links = [("index.html", "board")]
+    links = [("index.html", "board"), ("track-record/", "track-record")]
     for slug in GUIDE_SLUGS:
         links.append((slug + "/", slug))
 
     def label(slug, lg):
         if slug == "board":
             return ui("KR", lg)["nav_board"]
+        if slug == "track-record":
+            return TRACK_RECORD_LABELS[lg]
         if lg == "ko":
             return GUIDE_TITLES[slug]
         if lg == "en":
@@ -451,8 +469,10 @@ def footer_html(prefix):
 
     parts = []
     for href, slug in links:
-        spans = "".join(f'<span data-lang="{lg}">{e(label(slug, lg))}</span>' for lg in LANGS4)
-        parts.append(f'<a href="{prefix}{href}">{spans}</a>')
+        lgs = ("ko", "en", "ja", "zh", "id") if slug == "track-record" else LANGS4
+        spans = "".join(f'<span data-lang="{lg}">{e(label(slug, lg))}</span>' for lg in lgs)
+        cls = ' class="has-id"' if slug == "track-record" else ""
+        parts.append(f'<a href="{prefix}{href}"{cls}>{spans}</a>')
     nav = '<span class="dot">·</span>'.join(parts)
     nav += f'<span class="dot">·</span><a href="{prefix}charttier/">🎮 ChartTier</a>'
     nav += '<span class="dot">·</span><a href="https://x.com/Stocktierglobal" target="_blank" rel="noopener noreferrer">𝕏 @Stocktierglobal</a>'
@@ -917,6 +937,7 @@ def build_sitemap(pages):
         priority = "0.5" if slug in ("methodology", "glossary", "about") else "0.3"
         entries.append((f"{DOMAIN}/{slug}/", home_lastmod, "monthly", priority))
     entries.append((CHARTTIER_URL, home_lastmod, "weekly", "0.9"))
+    entries.append((TRACK_RECORD_URL, home_lastmod, "daily", "0.9"))
     for p in sorted(pages, key=lambda x: x["url"]):
         entries.append((p["url"], p.get("lastmod") or home_lastmod, "daily", "0.7"))
     lines = ['<?xml version="1.0" encoding="UTF-8"?>',
@@ -1178,16 +1199,16 @@ def validate_site(data, pages, sitemap_urls):
             tree = ET.parse(sm_path)
             ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
             locs = [x.text for x in tree.getroot().findall("s:url/s:loc", ns)]
-            expected = [DOMAIN + "/"] + [f"{DOMAIN}/{slug}/" for slug in GUIDE_SLUGS] + [CHARTTIER_URL] + [p["canonical"] for p in pages]
+            expected = [DOMAIN + "/"] + [f"{DOMAIN}/{slug}/" for slug in GUIDE_SLUGS] + [CHARTTIER_URL] + [TRACK_RECORD_URL] + [p["canonical"] for p in pages]
             missing = [u for u in expected if u not in locs]
             missing_files = [u for u in locs if not os.path.exists(_url_to_file(u))]
             sm_ok = len(locs) == len(expected) and not missing and not missing_files and len(set(locs)) == len(locs)
-            sm_detail = f"{len(locs)} URL (홈 1 + 가이드 {len(GUIDE_SLUGS)} + ChartTier 1 + 종목 {len(pages)})" + \
+            sm_detail = f"{len(locs)} URL (홈 1 + 가이드 {len(GUIDE_SLUGS)} + ChartTier 1 + Track Record 1 + 종목 {len(pages)})" + \
                         (f" · 누락 {len(missing)}" if missing else "") + \
                         (f" · 파일 없음 {missing_files[:3]}" if missing_files else "")
         except Exception as ex:  # noqa
             sm_detail = f"파싱 오류: {ex}"
-    add(f"sitemap.xml ({1 + len(GUIDE_SLUGS) + 1 + len(pages)} URL · 파일 존재)", sm_ok, sm_detail)
+    add(f"sitemap.xml ({1 + len(GUIDE_SLUGS) + 1 + 1 + len(pages)} URL · 파일 존재)", sm_ok, sm_detail)
 
     rb_path = os.path.join(SITE, "robots.txt")
     rb_txt = open(rb_path, encoding="utf-8").read() if os.path.exists(rb_path) else ""
@@ -1257,6 +1278,22 @@ def validate_site(data, pages, sitemap_urls):
         ct_detail = (f"{os.path.getsize(ct_path) / 1048576:.2f} MB · canonical/OG {ct_canon == CHARTTIER_URL} · manifest {ct_mf} · "
                      f"GA4 {ct_ga} · AdSense {ct_ads} · quizData {('id=\"quizData\"' in ct_txt)}")
     add("ChartTier 페이지 /charttier/ (canonical·OG·manifest·GA4·AdSense)", ct_ok, ct_detail)
+
+    # 3-4) Track Record — 공개 검증 페이지 (/track-record/)
+    tr_path = os.path.join(SITE, "track-record", "index.html")
+    tr_ok, tr_detail = False, "track-record/index.html 없음"
+    if os.path.exists(tr_path):
+        tr_txt, tr_c = _parse_html(tr_path)
+        tr_metas = {m.get("name") or m.get("property"): (m.get("content") or "") for m in tr_c.metas if m.get("name") or m.get("property")}
+        tr_canon = next((v for t, a, v in tr_c.links if t == "link" and a == "href" and v.startswith("https://")), "")
+        tr_mf = any(t == "link" and a == "href" and v == "/manifest.webmanifest" for t, a, v in tr_c.links)
+        tr_nav = 'href="../track-record/"' in tr_txt and "data-lang=\"id\">Rekam Jejak" in tr_txt
+        tr_ok = bool(tr_canon == TRACK_RECORD_URL and tr_metas.get("og:url") == TRACK_RECORD_URL
+                     and tr_mf and has_single_ga4(tr_txt) and has_single_adsense(tr_txt) and tr_nav
+                     and all((f'data-set-lang="{lg}"' in tr_txt) for lg in ("ko", "en", "ja", "zh", "id")))
+        tr_detail = (f"{os.path.getsize(tr_path) / 1024:.0f} KB · canonical/OG {tr_canon == TRACK_RECORD_URL} · manifest {tr_mf} · "
+                     f"GA4 {has_single_ga4(tr_txt)} · AdSense {has_single_adsense(tr_txt)} · 상단 메뉴 링크 {tr_nav}")
+    add("Track Record 페이지 /track-record/ (canonical·OG·manifest·GA4·AdSense·메뉴 링크)", tr_ok, tr_detail)
 
     # 4) 깨진 내부 링크 (전체 종목 + 가이드 6 페이지)
     broken = []

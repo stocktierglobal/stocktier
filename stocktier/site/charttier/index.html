@@ -101,7 +101,10 @@
   .lang button{ min-width:31px; min-height:44px; padding:0 3px; font-size:11px; font-weight:800; color:var(--quiet); border-radius:10px; letter-spacing:.01em; }
   .lang button.on{ background:var(--gold); color:var(--gold-ink); }
   /* ---------- Stocktier Global back link (public web) ---------- */
-  .stbar{ display:flex; align-items:center; margin:-4px 0 0; }
+  .stbar{ display:flex; align-items:center; gap:2px; flex-wrap:nowrap; min-width:0; overflow-x:auto; scrollbar-width:none; margin:-4px 0 0; }
+  .stbar::-webkit-scrollbar{ display:none; }
+  .stbar .stback{ white-space:nowrap; flex:0 0 auto; }
+  .stbar .stback + .stback::before{ content:'·'; margin-right:6px; color:var(--line-strong); font-weight:600; }
   .stback{ display:inline-flex; align-items:center; min-height:36px; padding:4px 10px 4px 2px; margin-left:-2px; border-radius:999px; font-size:12px; font-weight:800; color:var(--quiet); text-decoration:none; letter-spacing:-.005em; }
   .stback:hover, .stback:focus-visible{ color:var(--gold); }
 
@@ -396,6 +399,7 @@
 <div class="app">
   <nav class="stbar" aria-label="Stocktier Global">
     <a class="stback" id="stBackLink" href="https://stocktierglobal.com/" data-i18n="backSt" data-i18n-aria="backStAria" aria-label="Back to Stocktier Global home">← Stocktier Global</a>
+    <a class="stback" id="stRecordLink" href="https://stocktierglobal.com/track-record/" data-i18n="trackRecord" data-i18n-aria="trackRecordAria" aria-label="지지선 진입 신호 포워드 테스트 성적표 보기">성적표 →</a>
   </nav>
   <header class="top">
     <div class="brand">
@@ -656,6 +660,7 @@
   <footer class="foot">
     <p id="footNote" data-i18n="helpData">데이터: Yahoo Finance 실제 과거 시세 · 학습용이며 투자 조언이 아닙니다.</p>
     <a class="stlink" id="footStLink" href="https://stocktierglobal.com/" target="_blank" rel="noopener noreferrer" data-i18n="stLink" data-i18n-aria="stLinkAria" aria-label="See today’s stock tiers on Stocktier Global (new tab)">📊 672종목 오늘의 S·A·B·C 등급 보기 → stocktierglobal.com</a>
+    <a class="stlink" id="footRecordLink" href="https://stocktierglobal.com/track-record/" target="_blank" rel="noopener noreferrer" data-i18n="trackRecordFoot" data-i18n-aria="trackRecordAria" aria-label="지지선 진입 신호 포워드 테스트 성적표 보기">📈 지지선 진입 신호 포워드 테스트 성적표 보기 → stocktierglobal.com/track-record</a>
   </footer>
 </div>
 
@@ -717,7 +722,7 @@
 /* ================= i18n ================= */
 const I18N = {
 ko: {
-  appTitle:'ChartTier', tagline:'차트티어 · 10봉 트레이딩 리플레이', backSt:'← Stocktier Global', backStAria:'스톡티어 글로벌 홈으로 돌아가기',
+  appTitle:'ChartTier', tagline:'차트티어 · 10봉 트레이딩 리플레이', backSt:'← Stocktier Global', backStAria:'스톡티어 글로벌 홈으로 돌아가기', trackRecord:'성적표 →', trackRecordAria:'지지선 진입 신호 포워드 테스트 성적표 보기', trackRecordFoot:'📈 지지선 진입 신호 포워드 테스트 성적표 보기 → stocktierglobal.com/track-record',
   statWin:'통산 승률', statPnl:'통산 누적수익률',
   modeDaily:'오늘의 도전', modePractice:'무제한 연습', qsGroup:'자산군', qsTf:'타임프레임',
   grpAll:'전체', grp_kr:'한국주식', grp_us:'미국주식', grp_cn:'중국주식', grp_jp:'일본주식', grp_crypto:'코인', grp_krfut:'한국지수선물', grp_usfut:'미국지수선물',
@@ -770,7 +775,7 @@ ko: {
   helpTierB:'10판을 모두 마치면 승수와 누적 수익률(복리)을 함께 따져 티어를 정합니다. 승리가 많아도 수익률이 기준에 못 미치면 한 단계 내려갑니다 — 8승이라도 누적 +3%면 A TIER, 8승 +5.0% 이상이면 S TIER. 카드의 계좌 수익 곡선은 1판부터 10판까지 10봉씩, 총 100봉의 매 봉 평가손익을 이어 계좌가 어떻게 변했는지 보여 줍니다. ChartTier는 종목을 S~C 티어로 평가하는 Stocktier Global과 이어지는 세계관입니다.'
 },
 en: {
-  appTitle:'ChartTier', tagline:'ChartTier · 10-bar trading replay', backSt:'← Stocktier Global', backStAria:'Back to Stocktier Global home',
+  appTitle:'ChartTier', tagline:'ChartTier · 10-bar trading replay', backSt:'← Stocktier Global', backStAria:'Back to Stocktier Global home', trackRecord:'Track Record →', trackRecordAria:'View the support-zone entry signal forward-test track record', trackRecordFoot:'📈 Support-zone entry signal forward test — Track Record → stocktierglobal.com/track-record',
   statWin:'All-Time Win', statPnl:'All-Time Return',
   modeDaily:'Daily Challenge', modePractice:'Free practice', qsGroup:'Asset', qsTf:'Timeframe',
   grpAll:'All', grp_kr:'Korea', grp_us:'US', grp_cn:'China', grp_jp:'Japan', grp_crypto:'Crypto', grp_krfut:'KOSPI fut.', grp_usfut:'US index fut.',
@@ -823,7 +828,7 @@ en: {
   helpTierB:'Finish all 10 rounds and your tier is decided by both win count and compounded cumulative return. Many wins with a low return drop you one tier — e.g. 8 wins with +3% cumulative still lands in A TIER, while 8 wins with +5.0% or more is S TIER. The account equity curve on the card tracks the mark-to-market account value across up to 100 bars (10 rounds × 10 bars). ChartTier shares its world with Stocktier Global, which ranks stocks from S to C.'
 },
 ja: {
-  appTitle:'ChartTier', tagline:'チャートティアー · 10本トレーディング・リプレイ', backSt:'← Stocktier Global', backStAria:'Stocktier Global のホームへ戻る',
+  appTitle:'ChartTier', tagline:'チャートティアー · 10本トレーディング・リプレイ', backSt:'← Stocktier Global', backStAria:'Stocktier Global のホームへ戻る', trackRecord:'実績 →', trackRecordAria:'サポート帯エントリー・シグナル フォワードテスト実績を見る', trackRecordFoot:'📈 サポート帯エントリー・シグナル フォワードテスト実績 → stocktierglobal.com/track-record',
   statWin:'通算勝率', statPnl:'通算累積リターン',
   modeDaily:'今日のチャレンジ', modePractice:'無制限練習', qsGroup:'資産', qsTf:'時間足',
   grpAll:'すべて', grp_kr:'韓国株', grp_us:'米国株', grp_cn:'中国株', grp_jp:'日本株', grp_crypto:'暗号資産', grp_krfut:'韓国指数先物', grp_usfut:'米指数先物',
@@ -876,7 +881,7 @@ ja: {
   helpTierB:'10回をすべて終えると、勝数と累計リターン（複利）の両方でティアが決まります。勝数が多くてもリターンが基準に届かなければ1段下がります — 8勝でも累計+3%ならA TIER、8勝+5.0%以上でS TIER。カードの資産曲線は1回目から10回目まで10本ずつ、計100本の各足の評価損益をつないだ口座の推移を示します。ChartTierは銘柄をS〜Cティアで評価するStocktier Globalとつながる世界観です。'
 },
 zh: {
-  appTitle:'ChartTier', tagline:'图表段位 · 10根交易回放', backSt:'← Stocktier Global', backStAria:'返回 Stocktier Global 首页',
+  appTitle:'ChartTier', tagline:'图表段位 · 10根交易回放', backSt:'← Stocktier Global', backStAria:'返回 Stocktier Global 首页', trackRecord:'战绩 →', trackRecordAria:'查看支撑区入场信号前瞻测试成绩单', trackRecordFoot:'📈 支撑区入场信号前瞻测试成绩单 → stocktierglobal.com/track-record',
   statWin:'累计胜率', statPnl:'累计收益率',
   modeDaily:'今日挑战', modePractice:'无限练习', qsGroup:'资产', qsTf:'周期',
   grpAll:'全部', grp_kr:'韩国股票', grp_us:'美国股票', grp_cn:'中国股票', grp_jp:'日本股票', grp_crypto:'加密货币', grp_krfut:'韩国指数期货', grp_usfut:'美国指数期货',

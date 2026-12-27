@@ -80,56 +80,74 @@
   .tr-toggle button[aria-pressed="true"] { background: var(--brand); color: var(--brand-ink); }
   .tr-mode-note { margin: 0 0 12px; padding: 11px 14px; font-size: 13px; }
 
-  /* ---------- charts ---------- */
-  .tr-charts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
-  @media (max-width: 900px) { .tr-charts { grid-template-columns: minmax(0, 1fr); } }
-  .tr-panel { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 12px 10px; min-width: 0; box-shadow: 0 1px 2px rgba(0,0,0,.35), 0 14px 34px rgba(0,0,0,.18); }
+  /* ---------- charts (compact: country 2-col grid + tier 1-row summary) ---------- */
+  .tr-charts { display: flex; flex-direction: column; gap: 12px; }
+  .tr-panel { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 12px 10px; min-width: 0; box-shadow: 0 1px 2px rgba(0,0,0,.35), 0 14px 34px rgba(0,0,0,.18); }
   .tr-panel-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 0 2px 8px; }
-  .tr-panel-head h3 { margin: 0; font-size: 15px; font-weight: 800; letter-spacing: -0.01em; }
-  .tr-bars { display: flex; flex-direction: column; gap: 1px; }
-
-  .tr-crow { display: grid; grid-template-columns: 168px minmax(0, 1fr); align-items: center; gap: 4px 10px; width: 100%; margin: 0; padding: 8px 6px; border: 1px solid transparent; border-radius: 10px; background: none; color: var(--text); text-align: left; font: inherit; cursor: pointer; transition: background .12s, border-color .12s; }
-  .tr-crow:hover { background: var(--panel-2); }
-  .tr-crow.on { background: rgba(250, 204, 21, .08); border-color: rgba(250, 204, 21, .42); }
-  .tr-crow:focus-visible { outline: 2px solid var(--brand); outline-offset: 1px; }
-  .tr-crow-id { display: flex; align-items: center; gap: 5px; min-width: 0; }
-  .tr-crow-id .flag { display: inline-flex; flex: 0 0 auto; }
-  .tr-crow-id .flag-ic { width: 20px; height: 14px; display: block; border-radius: 2px; box-shadow: 0 0 0 1px rgba(255,255,255,.14); }
-  .tr-crow-name { flex: 1 1 auto; font-size: 12px; font-weight: 800; color: var(--text); white-space: normal; overflow-wrap: anywhere; line-height: 1.25; min-width: 0; }
-  .tr-crow-n { flex: 0 0 auto; font-size: 10.5px; color: var(--faint); font-weight: 700; white-space: nowrap; text-align: right; }
-  .tr-crow-bars { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+  .tr-panel-head h3 { margin: 0; font-size: 14.5px; font-weight: 800; letter-spacing: -0.01em; }
 
   .tr-gbadge { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; width: 24px; height: 24px; border-radius: 7px; font-size: 13px; font-weight: 900; line-height: 1; border: 1px solid transparent; }
   .tr-gbadge.g-S { color: var(--g-S); background: var(--g-S-tint); border-color: var(--g-S-line); }
   .tr-gbadge.g-A { color: var(--g-A); background: var(--g-A-tint); border-color: var(--g-A-line); }
   .tr-gbadge.g-B { color: var(--g-B); background: var(--g-B-tint); border-color: var(--g-B-line); }
   .tr-gbadge.g-C { color: var(--g-C); background: var(--g-C-tint); border-color: var(--g-C-line); }
-  .tr-gbadge.lg { width: 28px; height: 28px; border-radius: 8px; font-size: 15px; }
+  .tr-gbadge.lg { width: 24px; height: 24px; border-radius: 6px; font-size: 12px; }
 
-  .tr-bar { display: grid; grid-template-columns: 82px minmax(0, 1fr) 58px; align-items: center; gap: 6px; font-size: 11px; min-width: 0; }
-  .tr-bar-k { color: var(--quiet); font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .tr-bar-track { position: relative; height: 10px; border-radius: 6px; background: var(--panel-2); overflow: hidden; }
-  .tr-bar-fill { position: absolute; top: 0; bottom: 0; left: 0; border-radius: 6px; }
-  .tr-bar-fill.gold { background: linear-gradient(90deg, #F59E0B, #FACC15); }
-  .tr-bar-fill.amber { background: rgba(250, 204, 21, .50); }
-  .tr-bar-fill.up { background: var(--up); }
-  .tr-bar-fill.down { background: var(--down); }
-  .tr-bar-fill.flat { background: var(--faint); }
-  .tr-bar-zero { position: absolute; left: 50%; top: 0; bottom: 0; width: 1px; background: var(--line-strong); }
-  .tr-bar-val { text-align: right; font-weight: 800; font-size: 11.5px; color: var(--text-2); white-space: nowrap; font-variant-numeric: tabular-nums; }
-  .tr-bar-val.up { color: var(--up); } .tr-bar-val.down { color: var(--down); } .tr-bar-val.flat { color: var(--faint); }
+  /* country cells — 2 per row, 5 rows */
+  .tr-mgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 6px; }
+  .tr-mcell { display: flex; flex-direction: column; gap: 3px; min-width: 0; margin: 0; padding: 7px 8px 6px; border: 1px solid transparent; border-radius: 10px; background: rgba(27, 30, 40, .5); color: var(--text); text-align: left; font: inherit; cursor: pointer; transition: background .12s, border-color .12s; }
+  .tr-mcell:hover { background: var(--panel-2); }
+  .tr-mcell.on { background: rgba(250, 204, 21, .08); border-color: rgba(250, 204, 21, .42); }
+  .tr-mcell:focus-visible { outline: 2px solid var(--brand); outline-offset: 1px; }
+  .tr-mcell-top { display: flex; align-items: center; gap: 4px; min-width: 0; }
+  .tr-mcell-top .flag { display: inline-flex; flex: 0 0 auto; }
+  .tr-mcell-top .flag-ic { width: 16px; height: 11px; display: block; border-radius: 2px; box-shadow: 0 0 0 1px rgba(255,255,255,.14); }
+  .tr-mcell-name { flex: 1 1 auto; min-width: 0; font-size: 11px; font-weight: 800; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.3; }
+  .tr-mcell-n { flex: 0 0 auto; font-size: 10px; color: var(--faint); font-weight: 700; white-space: nowrap; line-height: 1.3; font-variant-numeric: tabular-nums; }
+  .tr-mm { display: grid; grid-template-columns: 32px minmax(0, 1fr) auto; align-items: center; gap: 3px; min-width: 0; }
+  .tr-mm-k { color: var(--quiet); font-weight: 700; font-size: 9.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.25; }
+  .tr-mtrack { position: relative; height: 5px; border-radius: 4px; background: var(--panel-3); overflow: hidden; min-width: 0; }
+  .tr-mfill { position: absolute; top: 0; bottom: 0; left: 0; border-radius: 4px; }
+  .tr-mfill.gold { background: linear-gradient(90deg, #F59E0B, #FACC15); }
+  .tr-mfill.amber { background: rgba(250, 204, 21, .55); }
+  .tr-mfill.up { background: var(--up); }
+  .tr-mfill.down { background: var(--down); }
+  .tr-mfill.flat { background: var(--faint); }
+  .tr-mzero { position: absolute; left: 50%; top: 0; bottom: 0; width: 1px; background: var(--line-strong); }
+  .tr-mm-v { text-align: right; font-weight: 800; font-size: 10px; color: var(--text-2); white-space: nowrap; line-height: 1.25; font-variant-numeric: tabular-nums; }
+  .tr-mm-v.up { color: var(--up); } .tr-mm-v.down { color: var(--down); } .tr-mm-v.flat { color: var(--faint); }
+
+  /* tier cells — S · A · B · C in one row, numbers only */
+  .tr-tier-panel { padding-bottom: 12px; }
+  .tr-tierbar { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; }
+  .tr-tcell { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; min-width: 0; margin: 0; padding: 7px 3px 6px; border: 1px solid transparent; border-radius: 10px; background: rgba(27, 30, 40, .5); color: var(--text); text-align: center; font: inherit; cursor: pointer; transition: background .12s, border-color .12s; }
+  .tr-tcell:hover { background: var(--panel-2); }
+  .tr-tcell.on { background: rgba(250, 204, 21, .08); border-color: rgba(250, 204, 21, .42); }
+  .tr-tcell:focus-visible { outline: 2px solid var(--brand); outline-offset: 1px; }
+  .tr-tc-top { display: inline-flex; align-items: center; justify-content: center; gap: 4px; min-width: 0; max-width: 100%; }
+  .tr-tc-top .tr-gbadge { width: 20px; height: 20px; border-radius: 6px; font-size: 11.5px; }
+  .tr-tc-n { font-size: 10px; font-weight: 700; color: var(--faint); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .tr-tc-ret { font-size: 14px; font-weight: 900; letter-spacing: -0.01em; white-space: nowrap; line-height: 1.25; font-variant-numeric: tabular-nums; }
+  .tr-tc-ret.up { color: var(--up); } .tr-tc-ret.down { color: var(--down); } .tr-tc-ret.flat { color: var(--quiet); }
+  .tr-tc-sub { font-size: 9.5px; font-weight: 700; color: var(--quiet); white-space: nowrap; line-height: 1.2; font-variant-numeric: tabular-nums; }
+
   .tr-chart-hint { margin: 10px 2px 0; font-size: 12px; color: var(--faint); line-height: 1.55; }
-  @media (max-width: 560px) {
-    .tr-crow { grid-template-columns: minmax(0, 1fr); padding: 9px 6px; }
-    .tr-crow-id { padding-right: 2px; }
-    .tr-bar { grid-template-columns: 72px minmax(0, 1fr) 54px; }
+  @media (min-width: 720px) {
+    .tr-mcell { padding: 9px 11px 8px; }
+    .tr-mcell-name { font-size: 12px; }
+    .tr-mm { grid-template-columns: 44px minmax(0, 1fr) auto; }
+    .tr-mm-k { font-size: 10.5px; }
+    .tr-mm-v { font-size: 11.5px; }
+    .tr-tcell { padding: 9px 6px 8px; }
+    .tr-tc-ret { font-size: 16px; }
+    .tr-tc-sub { font-size: 10.5px; }
   }
 
   /* ---------- details controls ---------- */
   .tr-reset { min-height: 36px; padding: 0 12px; border: 1px solid var(--line-strong); border-radius: 999px; background: var(--panel-2); color: var(--text-2); font: inherit; font-size: 12px; font-weight: 800; cursor: pointer; }
   .tr-reset:hover { color: var(--text); border-color: rgba(250, 204, 21, .5); }
-  .tr-controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: stretch; margin-bottom: 10px; }
-  .tr-search { position: relative; flex: 1 1 280px; min-width: 0; display: flex; align-items: center; }
+  .tr-controls { display: flex; flex-wrap: nowrap; gap: 6px; align-items: stretch; margin-bottom: 10px; }
+  .tr-search { position: relative; flex: 1 1 auto; min-width: 0; display: flex; align-items: center; }
   .tr-search-ic { position: absolute; left: 12px; color: var(--faint); pointer-events: none; }
   .tr-search input { width: 100%; height: 44px; padding: 0 42px 0 38px; border: 1px solid var(--line-strong); border-radius: 12px; background: var(--panel); color: var(--text); font: inherit; font-size: 14px; font-weight: 600; outline: none; -webkit-appearance: none; appearance: none; }
   .tr-search input::placeholder { color: var(--faint); font-weight: 500; }
@@ -137,10 +155,17 @@
   .tr-search input::-webkit-search-cancel-button, .tr-search input::-webkit-search-decoration { -webkit-appearance: none; display: none; }
   .tr-search-clear { position: absolute; right: 6px; width: 32px; height: 32px; border: 0; border-radius: 50%; background: var(--panel-2); color: var(--text-2); font-size: 18px; line-height: 1; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
   .tr-search-clear:hover { color: var(--text); background: var(--panel-3); }
-  .tr-sort { display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 10px 0 12px; background: var(--panel); border: 1px solid var(--line-strong); border-radius: 12px; font-size: 12px; font-weight: 800; color: var(--quiet); white-space: nowrap; }
-  .tr-sort select { height: 100%; max-width: 190px; border: 0; background: transparent; color: var(--text); font: inherit; font-size: 13px; font-weight: 800; outline: none; cursor: pointer; }
+  .tr-sort { display: inline-flex; align-items: center; gap: 0; flex: 0 0 auto; height: 44px; padding: 0 5px 0 10px; background: var(--panel); border: 1px solid var(--line-strong); border-radius: 12px; font-size: 12px; font-weight: 800; color: var(--quiet); white-space: nowrap; min-width: 0; }
+  .tr-sort select { height: 100%; width: auto; max-width: min(48vw, 190px); border: 0; background: transparent; color: var(--text); font: inherit; font-size: 13px; font-weight: 800; outline: none; cursor: pointer; padding: 0 1px 0 0; text-overflow: ellipsis; }
   .tr-sort select option { background: var(--panel); color: var(--text); }
   .tr-sort:focus-within { border-color: var(--brand); }
+  @media (max-width: 560px) {
+    .tr-search-ic { left: 10px; width: 16px; height: 16px; }
+    .tr-search input { height: 42px; padding: 0 34px 0 33px; font-size: 13.5px; }
+    .tr-search-clear { right: 4px; width: 30px; height: 30px; font-size: 16px; }
+    .tr-sort { height: 42px; padding: 0 4px 0 9px; }
+    .tr-sort select { font-size: 12.5px; max-width: 48vw; }
+  }
 
   .tr-chips { display: flex; flex-direction: column; gap: 6px; margin-bottom: 10px; }
   .tr-chiprow { display: flex; gap: 6px; overflow-x: auto; min-width: 0; padding: 2px 1px; scrollbar-width: none; }
@@ -166,7 +191,9 @@
   .tr-card-top { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
   .tr-cname { font-size: 15px; font-weight: 800; letter-spacing: -0.01em; min-width: 0; }
   .tr-ctk { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11.5px; font-weight: 700; color: var(--quiet); background: var(--panel-2); border: 1px solid var(--line); padding: 1px 6px; border-radius: 6px; }
-  .tr-stag { margin-left: auto; font-size: 10.5px; font-weight: 900; letter-spacing: .03em; padding: 3px 8px; border-radius: 999px; line-height: 1.3; white-space: nowrap; }
+  .tr-badges { margin-left: auto; display: inline-flex; align-items: center; gap: 4px; flex: 0 0 auto; }
+  .tr-stag { font-size: 10.5px; font-weight: 900; letter-spacing: .03em; padding: 3px 8px; border-radius: 999px; line-height: 1.3; white-space: nowrap; }
+  .tr-board { font-size: 10.5px; font-weight: 900; letter-spacing: .01em; padding: 3px 7px; border-radius: 999px; line-height: 1.3; white-space: nowrap; color: var(--brand); background: rgba(250, 204, 21, .10); border: 1px solid rgba(250, 204, 21, .30); }
   .tr-stag.st-OPEN { color: var(--quiet); background: rgba(148, 163, 184, .14); }
   .tr-stag.st-WIN { color: var(--up); background: rgba(246, 70, 93, .14); }
   .tr-stag.st-LOSS { color: var(--down); background: rgba(59, 155, 255, .14); }
@@ -182,7 +209,6 @@
   .tr-cret.up { color: var(--up); } .tr-cret.down { color: var(--down); } .tr-cret.flat { color: var(--quiet); }
   .tr-clv { display: flex; flex-wrap: wrap; gap: 2px 10px; font-size: 11.5px; color: var(--quiet); line-height: 1.5; }
   .tr-clv b { color: var(--text-2); font-weight: 800; }
-  .tr-ccta { margin-top: 3px; font-size: 11.5px; font-weight: 800; color: var(--brand); }
 
   .tr-more { display: block; margin: 14px auto 0; min-height: 44px; padding: 0 20px; border: 1px solid var(--line-strong); border-radius: 999px; background: var(--panel-2); color: var(--text); font: inherit; font-size: 13px; font-weight: 800; cursor: pointer; }
   .tr-more:hover { border-color: rgba(250, 204, 21, .5); }
@@ -205,7 +231,8 @@
     </a>
     <nav class="site-nav" aria-label="사이트 메뉴">
       <a href="../index.html"><span data-lang="ko">티어보드</span><span data-lang="en">Tier board</span><span data-lang="ja">ティアボード</span><span data-lang="zh">分级看板</span></a>
-      <a href="../methodology/" aria-current="page"><span data-lang="ko">방법론</span><span data-lang="en">Methodology</span><span data-lang="ja">方法論</span><span data-lang="zh">计算方法</span></a>
+      <a href="../track-record/" class="has-id" aria-current="page"><span data-lang="ko">성적표</span><span data-lang="en">Track Record</span><span data-lang="ja">実績</span><span data-lang="zh">战绩</span><span data-lang="id">Rekam Jejak</span></a>
+      <a href="../methodology/"><span data-lang="ko">방법론</span><span data-lang="en">Methodology</span><span data-lang="ja">方法論</span><span data-lang="zh">计算方法</span></a>
       <a href="../glossary/"><span data-lang="ko">용어사전</span><span data-lang="en">Glossary</span><span data-lang="ja">用語集</span><span data-lang="zh">指标词典</span></a>
       <a href="../about/"><span data-lang="ko">소개</span><span data-lang="en">About</span><span data-lang="ja">紹介</span><span data-lang="zh">关于</span></a>
     </nav>
@@ -252,11 +279,11 @@
     <div class="tr-charts">
       <article class="tr-panel">
         <div class="tr-panel-head"><h3 id="chartByMarket"></h3></div>
-        <div class="tr-bars" id="chartMarket"></div>
+        <div class="tr-mgrid" id="chartMarket"></div>
       </article>
-      <article class="tr-panel">
+      <article class="tr-panel tr-tier-panel">
         <div class="tr-panel-head"><h3 id="chartByGrade"></h3></div>
-        <div class="tr-bars" id="chartGrade"></div>
+        <div class="tr-tierbar" id="chartGrade"></div>
       </article>
     </div>
     <p class="tr-chart-hint" id="chartHint"></p>
@@ -277,7 +304,7 @@
         <button type="button" class="tr-search-clear" id="searchClear" hidden>&times;</button>
       </div>
       <label class="tr-sort">
-        <span id="sortLabel"></span>
+        <span id="sortLabel" class="sr-only"></span>
         <select id="sortSelect">
           <option value="mcap"></option>
           <option value="ret"></option>
@@ -306,6 +333,7 @@
   <div class="wrap">
     <nav class="foot-nav" aria-label="Footer">
       <a href="../index.html"><span data-lang="ko">티어보드</span><span data-lang="en">Tier board</span><span data-lang="ja">ティアボード</span><span data-lang="zh">分级看板</span></a><span class="dot">·</span>
+      <a href="../track-record/" class="has-id"><span data-lang="ko">성적표</span><span data-lang="en">Track Record</span><span data-lang="ja">実績</span><span data-lang="zh">战绩</span><span data-lang="id">Rekam Jejak</span></a><span class="dot">·</span>
       <a href="../methodology/"><span data-lang="ko">산출 방법론</span><span data-lang="en">Methodology</span><span data-lang="ja">算出方法</span><span data-lang="zh">计算方法</span></a><span class="dot">·</span>
       <a href="../glossary/"><span data-lang="ko">지표 용어사전</span><span data-lang="en">Glossary</span><span data-lang="ja">指標用語集</span><span data-lang="zh">指标词典</span></a><span class="dot">·</span>
       <a href="../about/"><span data-lang="ko">소개</span><span data-lang="en">About</span><span data-lang="ja">紹介</span><span data-lang="zh">关于</span></a><span class="dot">·</span>
@@ -389,15 +417,16 @@
       kpiAvgClosedSub: "평균 이익 {w} · 평균 손실 {l}", kpiAvgClosedNone: "청산 신호 없음",
       kpiAvgOpenSub: "OPEN {n}건 평가손익", kpiAvgOpenNone: "진행 중 신호 없음",
       chartHeading: "국가별 · 티어별 성과",
-      chartSub: "막대 행을 누르면 아래 종목 목록이 해당 국가·등급으로 바로 필터링됩니다.",
+      chartSub: "국가 칸이나 티어 칸을 누르면 아래 종목 목록이 해당 국가·등급으로 바로 필터링됩니다.",
       modeToggleAria: "그래프 표시 기준",
       modeClosed: "청산 완료 기준", modeOpen: "진행 중(OPEN) 기준",
       closedZeroNote: "아직 청산 완료된 신호가 0건입니다. 진행 중(OPEN) 기준을 누르면 건수와 평가 수익률을 볼 수 있습니다.",
       openFallbackNote: "아직 청산 완료된 신호가 없어 진행 중(OPEN) 건수와 평가 수익률을 보여 줍니다. 청산이 발생하면 승률·청산 평균 수익률로 자동 전환됩니다.",
       chartByMarket: "국가별 (10개국)", chartByGrade: "티어별 (S · A · B · C)",
-      chartHint: "막대는 국가·티어별 승률과 평균 수익률(청산 기준)을 나타냅니다. 진행 중 기준에서는 OPEN 건수와 평가 수익률을 보여 줍니다. 수익률은 상승 빨강 · 하락 파랑입니다.",
+      chartHint: "국가 칸은 승률(또는 OPEN 건수)과 평균 수익률(또는 평가 수익률), 티어 칸은 건수·수익률·승률을 숫자로 요약합니다. 칸을 누르면 아래 목록이 해당 국가·등급으로 필터링됩니다. 수익률은 상승 빨강 · 하락 파랑입니다.",
       barWinRate: "승률", barAvgClosed: "평균 수익률", barOpenCount: "OPEN 건수", barAvgOpen: "평가 수익률",
-      rowCount: "{n}건",
+      barShortWin: "승률", barShortOpen: "OPEN", barShortRet: "수익",
+      rowCount: "{n}건", rowCountShort: "{n}건",
       detailsHeading: "종목별 세부 결과",
       detailsSub: "현재 조건: {filter} · 기본 정렬: 시가총액 큰 순",
       filterAll: "전체", filterChipsAria: "종목 필터", filterMarketAria: "국가 필터", filterGradeAria: "등급 필터", filterStatusAria: "상태 필터",
@@ -411,7 +440,7 @@
       moreBtn: "더 보기 ({n}건 남음)",
       cardEntry: "진입", cardExit: "청산", cardOpenNow: "진행 중", cardHeld: "보유 {d}일",
       cardNow: "현재", cardExitPx: "청산", cardTarget: "목표", cardExitLine: "이탈", cardSupport: "지지",
-      cardMcap: "시총 ≈{v}", cardOpenBoard: "티어보드에서 보기 →",
+      cardMcap: "시총 ≈{v}", cardOpenBoard: "티어보드에서 보기 →", cardBoard: "티어보드",
       loading: "데이터를 불러오는 중…", loadError: "데이터를 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.", retry: "다시 시도",
       rulesTitle: "계산 기준 · 유의사항",
       rules1: "<b>진입</b> — 해당 시장 종가가 지지 참고대(support_min ~ support_max) 안에 들어오면 진입 신호로 기록합니다. 진입가 = 그날 종가.",
@@ -440,15 +469,16 @@
       kpiAvgClosedSub: "Avg win {w} · avg loss {l}", kpiAvgClosedNone: "No closed signals yet",
       kpiAvgOpenSub: "OPEN {n} marked", kpiAvgOpenNone: "No open signals",
       chartHeading: "Performance by country and tier",
-      chartSub: "Click a bar row to filter the stock list below by that country or tier.",
+      chartSub: "Tap a country or tier cell to filter the stock list below by that country or tier.",
       modeToggleAria: "Chart basis",
       modeClosed: "Closed outcomes", modeOpen: "Open (OPEN) basis",
       closedZeroNote: "No closed signals yet (0). Select the Open (OPEN) basis to see open counts and evaluation returns.",
       openFallbackNote: "No closed signals yet, so open (OPEN) counts and evaluation returns are shown. Once a signal closes, the chart switches automatically to win rate and closed average return.",
       chartByMarket: "By country (10 markets)", chartByGrade: "By tier (S · A · B · C)",
-      chartHint: "Bars show win rate and average return by country and tier on the closed basis; on the open basis they show OPEN counts and evaluation returns. Returns are coloured red for gains and blue for losses.",
+      chartHint: "Country cells show win rate (or OPEN count) and average (or evaluation) return as compact bars; tier cells summarise count, return and win rate as numbers. Tap a cell to filter the list below. Returns are red for gains and blue for losses.",
       barWinRate: "Win rate", barAvgClosed: "Avg return", barOpenCount: "OPEN count", barAvgOpen: "Eval return",
-      rowCount: "{n} signals",
+      barShortWin: "Win", barShortOpen: "OPEN", barShortRet: "Return",
+      rowCount: "{n} signals", rowCountShort: "{n}",
       detailsHeading: "Per-stock results",
       detailsSub: "Current filter: {filter} · default sort: market cap, high to low",
       filterAll: "All", filterChipsAria: "Stock filters", filterMarketAria: "Country filter", filterGradeAria: "Tier filter", filterStatusAria: "Status filter",
@@ -462,7 +492,7 @@
       moreBtn: "Show more ({n} left)",
       cardEntry: "Entry", cardExit: "Exit", cardOpenNow: "Open", cardHeld: "{d}d held",
       cardNow: "now", cardExitPx: "exit", cardTarget: "Target", cardExitLine: "Exit", cardSupport: "Support",
-      cardMcap: "Mkt cap ≈{v}", cardOpenBoard: "View on tier board →",
+      cardMcap: "Mkt cap ≈{v}", cardOpenBoard: "View on tier board →", cardBoard: "Tier board",
       loading: "Loading data…", loadError: "Could not load the data. Please try again in a moment.", retry: "Retry",
       rulesTitle: "How it is calculated & notes",
       rules1: "<b>Entry</b> — when a stock's close falls inside its support zone (support_min–support_max), it is recorded as an entry signal. Entry price = that day's close.",
@@ -491,15 +521,16 @@
       kpiAvgClosedSub: "平均利益 {w} · 平均損失 {l}", kpiAvgClosedNone: "決済シグナルなし",
       kpiAvgOpenSub: "OPEN {n}件の評価損益", kpiAvgOpenNone: "進行中のシグナルなし",
       chartHeading: "国別・ティア別パフォーマンス",
-      chartSub: "棒グラフの行を押すと、下の銘柄リストがその国・ティアで絞り込まれます。",
+      chartSub: "国・ティアのセルを押すと、下の銘柄リストがその国・ティアで絞り込まれます。",
       modeToggleAria: "グラフの表示基準",
       modeClosed: "決済完了基準", modeOpen: "進行中（OPEN）基準",
       closedZeroNote: "決済完了したシグナルはまだ0件です。進行中（OPEN）基準を押すと件数と評価リターンを確認できます。",
       openFallbackNote: "決済完了したシグナルがまだないため、進行中（OPEN）の件数と評価リターンを表示しています。決済が発生すると勝率・決済平均リターンへ自動で切り替わります。",
       chartByMarket: "国別（10市場）", chartByGrade: "ティア別（S · A · B · C）",
-      chartHint: "棒は国・ティア別の勝率と平均リターン（決済基準）を表します。進行中基準では OPEN 件数と評価リターンを表示します。リターンは上昇が赤・下落が青です。",
+      chartHint: "国セルは勝率（または OPEN 件数）と平均リターン（または評価リターン）、ティアセルは件数・リターン・勝率を数値で要約します。セルを押すと下のリストが絞り込まれます。リターンは上昇が赤・下落が青です。",
       barWinRate: "勝率", barAvgClosed: "平均リターン", barOpenCount: "OPEN 件数", barAvgOpen: "評価リターン",
-      rowCount: "{n}件",
+      barShortWin: "勝率", barShortOpen: "OPEN", barShortRet: "収益",
+      rowCount: "{n}件", rowCountShort: "{n}件",
       detailsHeading: "銘柄別の詳細結果",
       detailsSub: "現在の条件：{filter} · 既定の並び：時価総額の大きい順",
       filterAll: "すべて", filterChipsAria: "銘柄フィルター", filterMarketAria: "国フィルター", filterGradeAria: "ティアフィルター", filterStatusAria: "状態フィルター",
@@ -513,7 +544,7 @@
       moreBtn: "さらに表示（残り {n}件）",
       cardEntry: "エントリー", cardExit: "決済", cardOpenNow: "進行中", cardHeld: "保有 {d}日",
       cardNow: "現在", cardExitPx: "決済", cardTarget: "目標", cardExitLine: "離脱", cardSupport: "サポート",
-      cardMcap: "時価総額 ≈{v}", cardOpenBoard: "ティアボードで見る →",
+      cardMcap: "時価総額 ≈{v}", cardOpenBoard: "ティアボードで見る →", cardBoard: "ティアボード",
       loading: "データを読み込み中…", loadError: "データを読み込めませんでした。しばらくして再試行してください。", retry: "再試行",
       rulesTitle: "算出基準・注意事項",
       rules1: "<b>エントリー</b> — その日の終値がサポート参考帯（support_min〜support_max）内に入った銘柄をエントリー・シグナルとして記録します。エントリー価格＝その日の終値。",
@@ -542,15 +573,16 @@
       kpiAvgClosedSub: "平均盈利 {w} · 平均亏损 {l}", kpiAvgClosedNone: "暂无已结算信号",
       kpiAvgOpenSub: "OPEN {n} 条浮动盈亏", kpiAvgOpenNone: "暂无进行中信号",
       chartHeading: "按国家 · 等级业绩",
-      chartSub: "点击图表行，下方个股列表会立即按该国家或等级筛选。",
+      chartSub: "点击国家或等级格子，下方个股列表会立即按该国家或等级筛选。",
       modeToggleAria: "图表显示口径",
       modeClosed: "已结算口径", modeOpen: "进行中 (OPEN) 口径",
       closedZeroNote: "已结算信号仍为 0 条。点击“进行中 (OPEN)”口径即可查看数量与评估收益率。",
       openFallbackNote: "由于暂无已结算信号，当前显示进行中 (OPEN) 数量与评估收益率。出现结算后将自动切换为胜率与结算平均收益率。",
       chartByMarket: "按国家（10个市场）", chartByGrade: "按等级（S · A · B · C）",
-      chartHint: "柱状图显示各国家 · 等级的胜率与平均收益率（已结算口径）；进行中口径下显示 OPEN 数量与评估收益率。收益率上涨为红色、下跌为蓝色。",
+      chartHint: "国家格子以紧凑条形显示胜率（或 OPEN 数量）与平均收益率（或评估收益率）；等级格子以数字概括数量、收益率与胜率。点击格子即可筛选下方列表。收益率上涨为红色、下跌为蓝色。",
       barWinRate: "胜率", barAvgClosed: "平均收益率", barOpenCount: "OPEN 数量", barAvgOpen: "评估收益率",
-      rowCount: "{n}条",
+      barShortWin: "胜率", barShortOpen: "OPEN", barShortRet: "收益",
+      rowCount: "{n}条", rowCountShort: "{n}条",
       detailsHeading: "个股明细结果",
       detailsSub: "当前条件：{filter} · 默认排序：总市值从高到低",
       filterAll: "全部", filterChipsAria: "个股筛选", filterMarketAria: "国家筛选", filterGradeAria: "等级筛选", filterStatusAria: "状态筛选",
@@ -564,7 +596,7 @@
       moreBtn: "显示更多（剩余 {n} 条）",
       cardEntry: "入场", cardExit: "离场", cardOpenNow: "进行中", cardHeld: "持有 {d}天",
       cardNow: "现价", cardExitPx: "结算", cardTarget: "目标", cardExitLine: "离场", cardSupport: "支撑",
-      cardMcap: "总市值 ≈{v}", cardOpenBoard: "在分级看板查看 →",
+      cardMcap: "总市值 ≈{v}", cardOpenBoard: "在分级看板查看 →", cardBoard: "分级看板",
       loading: "正在加载数据…", loadError: "数据加载失败，请稍后重试。", retry: "重试",
       rulesTitle: "计算规则与注意事项",
       rules1: "<b>入场</b> — 当日收盘价落入支撑参考区（support_min ~ support_max）的标的记为入场信号。入场价 = 当日收盘价。",
@@ -593,15 +625,16 @@
       kpiAvgClosedSub: "Rata-rata untung {w} · rata-rata rugi {l}", kpiAvgClosedNone: "Belum ada sinyal selesai",
       kpiAvgOpenSub: "OPEN {n} dinilai", kpiAvgOpenNone: "Tidak ada sinyal berjalan",
       chartHeading: "Kinerja per negara & tier",
-      chartSub: "Klik baris grafik untuk menyaring daftar saham di bawah berdasarkan negara atau tier tersebut.",
+      chartSub: "Ketuk sel negara atau tier untuk menyaring daftar saham di bawah berdasarkan negara atau tier tersebut.",
       modeToggleAria: "Dasar tampilan grafik",
       modeClosed: "Hasil selesai", modeOpen: "Dasar berjalan (OPEN)",
       closedZeroNote: "Belum ada sinyal yang selesai (0). Pilih dasar Berjalan (OPEN) untuk melihat jumlah dan return evaluasi.",
       openFallbackNote: "Belum ada sinyal selesai, jadi ditampilkan jumlah OPEN dan return evaluasi. Setelah ada sinyal yang selesai, grafik otomatis beralih ke rasio menang dan rata-rata return selesai.",
       chartByMarket: "Per negara (10 pasar)", chartByGrade: "Per tier (S · A · B · C)",
-      chartHint: "Batang menunjukkan rasio menang dan rata-rata return per negara dan tier pada dasar selesai; pada dasar berjalan menampilkan jumlah OPEN dan return evaluasi. Return naik berwarna merah, turun berwarna biru.",
+      chartHint: "Sel negara menampilkan rasio menang (atau jumlah OPEN) dan rata-rata (atau evaluasi) return dalam batang ringkas; sel tier merangkum jumlah, return, dan rasio menang dalam angka. Ketuk sel untuk menyaring daftar di bawah. Return naik berwarna merah, turun berwarna biru.",
       barWinRate: "Rasio menang", barAvgClosed: "Rata-rata return", barOpenCount: "Jumlah OPEN", barAvgOpen: "Return evaluasi",
-      rowCount: "{n} sinyal",
+      barShortWin: "Menang", barShortOpen: "OPEN", barShortRet: "Return",
+      rowCount: "{n} sinyal", rowCountShort: "{n}",
       detailsHeading: "Hasil per saham",
       detailsSub: "Filter saat ini: {filter} · urutan bawaan: kap. pasar dari terbesar",
       filterAll: "Semua", filterChipsAria: "Filter saham", filterMarketAria: "Filter negara", filterGradeAria: "Filter tier", filterStatusAria: "Filter status",
@@ -615,7 +648,7 @@
       moreBtn: "Tampilkan lebih banyak (sisa {n})",
       cardEntry: "Masuk", cardExit: "Keluar", cardOpenNow: "Berjalan", cardHeld: "Tahan {d} hari",
       cardNow: "kini", cardExitPx: "keluar", cardTarget: "Target", cardExitLine: "Exit", cardSupport: "Support",
-      cardMcap: "Kap. pasar ≈{v}", cardOpenBoard: "Lihat di papan tier →",
+      cardMcap: "Kap. pasar ≈{v}", cardOpenBoard: "Lihat di papan tier →", cardBoard: "Papan tier",
       loading: "Memuat data…", loadError: "Gagal memuat data. Silakan coba lagi sebentar lagi.", retry: "Coba lagi",
       rulesTitle: "Dasar perhitungan & catatan",
       rules1: "<b>Masuk</b> — saham yang harga penutupannya berada di dalam zona support (support_min–support_max) dicatat sebagai sinyal masuk. Harga masuk = harga penutupan hari itu.",
@@ -804,6 +837,21 @@
   }
 
   /* ---------------- rendering: static text ---------------- */
+  function fitSortWidth() {
+    var sel = document.getElementById("sortSelect");
+    if (!sel || !sel.options || !sel.options.length) return;
+    var opt = sel.options[sel.selectedIndex >= 0 ? sel.selectedIndex : 0];
+    var txt = opt ? opt.textContent : "";
+    var cs = null;
+    try { cs = window.getComputedStyle(sel); } catch (e) {}
+    var cv = null;
+    try { cv = document.createElement("canvas").getContext("2d"); } catch (e) {}
+    if (!cs || !cv) return;
+    cv.font = (cs.fontWeight || "800") + " " + (cs.fontSize || "13px") + " " + (cs.fontFamily || "sans-serif");
+    var w = Math.ceil(cv.measureText(txt).width) + 26;
+    var cap = Math.min(window.innerWidth * 0.56, 240);
+    sel.style.width = Math.max(64, Math.min(w, cap)) + "px";
+  }
   function renderStatic() {
     var m = META[LANG] || META.en;
     document.title = H(m.title);
@@ -830,6 +878,7 @@
       sel.options[2].textContent = t("sortEntry");
       sel.options[3].textContent = t("sortGrade");
     }
+    fitSortWidth();
     var si = document.getElementById("searchInput");
     si.setAttribute("placeholder", t("searchPh"));
     si.setAttribute("aria-label", t("searchAria"));
@@ -896,45 +945,76 @@
     var step = m > 30 ? 10 : 5;
     return Math.max(step, Math.ceil(m / step) * step);
   }
-  function rateBar(label, v) {
-    var has = v !== null && v !== undefined && !isNaN(v);
-    var w = has ? Math.max(0, Math.min(100, Number(v))) : 0;
-    return '<span class="tr-bar"><span class="tr-bar-k">' + esc(label) + '</span>' +
-      '<span class="tr-bar-track"><span class="tr-bar-fill gold" style="width:' + w.toFixed(1) + '%"></span></span>' +
-      '<span class="tr-bar-val">' + (has ? Number(v).toFixed(1) + "%" : "–") + '</span></span>';
-  }
-  function countBar(label, v, max) {
-    var has = v !== null && v !== undefined;
-    var w = has && max > 0 ? Math.max(0, Math.min(100, Number(v) / max * 100)) : 0;
-    return '<span class="tr-bar"><span class="tr-bar-k">' + esc(label) + '</span>' +
-      '<span class="tr-bar-track"><span class="tr-bar-fill amber" style="width:' + w.toFixed(1) + '%"></span></span>' +
-      '<span class="tr-bar-val">' + (has ? String(v) : "–") + '</span></span>';
-  }
-  function retBar(label, v, maxAbs) {
-    var has = v !== null && v !== undefined && !isNaN(v);
-    var n = has ? Number(v) : 0;
-    var half = maxAbs > 0 ? Math.min(50, Math.abs(n) / maxAbs * 50) : 0;
-    var style = n >= 0 ? "left:50%;width:" + half.toFixed(1) + "%" : "left:" + (50 - half).toFixed(1) + "%;width:" + half.toFixed(1) + "%";
-    var cls = retCls(n);
-    return '<span class="tr-bar"><span class="tr-bar-k">' + esc(label) + '</span>' +
-      '<span class="tr-bar-track"><span class="tr-bar-zero"></span><span class="tr-bar-fill ' + cls + '" style="' + style + '"></span></span>' +
-      '<span class="tr-bar-val ' + cls + '">' + (has ? pctStr(n) : "–") + '</span></span>';
-  }
-  function chartRow(o) {
-    return '<button type="button" class="tr-crow' + (o.active ? " on" : "") + '" data-dim="' + o.dim + '" data-v="' + esc(o.value) + '" aria-pressed="' + (o.active ? "true" : "false") + '" aria-label="' + esc(o.aria) + '">' +
-      '<span class="tr-crow-id">' + o.icon + '<span class="tr-crow-name">' + esc(o.label) + '</span><span class="tr-crow-n">' + esc(o.countTxt) + '</span></span>' +
-      '<span class="tr-crow-bars">' + o.bars + '</span>' +
-      '</button>';
-  }
   function statCells(st, mode) {
     st = st || {};
     if (mode === "open") return { a: st.open || 0, b: (st.open ? st.avg_return_open : null) };
     return { a: st.win_rate, b: st.avg_return_closed };
   }
+  function rateTxt(v) {
+    var has = v !== null && v !== undefined && !isNaN(v);
+    return has ? Number(v).toFixed(1) + "%" : "–";
+  }
+  function marketCellHtml(mk, st, aVal, retVal, maxCount, maxAbs, openMode) {
+    var label = (MARKET_LABEL[LANG] || MARKET_LABEL.en)[mk] || mk;
+    var countTxt = t("rowCount", { n: st.total || 0 });
+    var countShort = t("rowCountShort", { n: st.total || 0 });
+    var k1 = openMode ? t("barShortOpen") : t("barShortWin");
+    var k2 = t("barShortRet");
+    var bar1, val1, aria1;
+    if (openMode) {
+      var n1 = aVal || 0;
+      var w1 = maxCount > 0 ? Math.max(0, Math.min(100, n1 / maxCount * 100)) : 0;
+      bar1 = '<span class="tr-mtrack"><span class="tr-mfill amber" style="width:' + w1.toFixed(1) + '%"></span></span>';
+      val1 = '<span class="tr-mm-v">' + String(n1) + '</span>';
+      aria1 = t("barOpenCount") + " " + n1;
+    } else {
+      var hasA = aVal !== null && aVal !== undefined && !isNaN(aVal);
+      var w1c = hasA ? Math.max(0, Math.min(100, Number(aVal))) : 0;
+      bar1 = '<span class="tr-mtrack"><span class="tr-mfill gold" style="width:' + w1c.toFixed(1) + '%"></span></span>';
+      val1 = '<span class="tr-mm-v">' + rateTxt(aVal) + '</span>';
+      aria1 = t("barWinRate") + " " + rateTxt(aVal);
+    }
+    var hasR = retVal !== null && retVal !== undefined && !isNaN(retVal);
+    var rn = hasR ? Number(retVal) : 0;
+    var rcls = retCls(rn);
+    var half = maxAbs > 0 ? Math.min(50, Math.abs(rn) / maxAbs * 50) : 0;
+    var rstyle = rn >= 0 ? "left:50%;width:" + half.toFixed(1) + "%" : "left:" + (50 - half).toFixed(1) + "%;width:" + half.toFixed(1) + "%";
+    var bar2 = '<span class="tr-mtrack"><span class="tr-mzero"></span>' + (hasR ? '<span class="tr-mfill ' + rcls + '" style="' + rstyle + '"></span>' : '') + '</span>';
+    var val2 = '<span class="tr-mm-v' + (hasR ? " " + rcls : "") + '">' + (hasR ? pctStr(rn) : "–") + '</span>';
+    var aria2 = (openMode ? t("barAvgOpen") : t("barAvgClosed")) + " " + (hasR ? pctStr(rn) : "–");
+    return '<button type="button" class="tr-mcell' + (S.market === mk ? " on" : "") + '" data-dim="market" data-v="' + mk + '" aria-pressed="' + (S.market === mk ? "true" : "false") + '" aria-label="' + esc(label + " · " + countTxt + " · " + aria1 + " · " + aria2) + '">' +
+      '<span class="tr-mcell-top">' + flagHtml(mk) + '<span class="tr-mcell-name">' + esc(label) + '</span><span class="tr-mcell-n">' + esc(countShort) + '</span></span>' +
+      '<span class="tr-mm"><span class="tr-mm-k">' + esc(k1) + '</span>' + bar1 + val1 + '</span>' +
+      '<span class="tr-mm"><span class="tr-mm-k">' + esc(k2) + '</span>' + bar2 + val2 + '</span>' +
+      '</button>';
+  }
+  function tierCellHtml(g, st, retVal, winRate, openMode) {
+    var label = t("gradeN", { g: g });
+    var countTxt = t("rowCount", { n: st.total || 0 });
+    var countShort = t("rowCountShort", { n: st.total || 0 });
+    var hasR = retVal !== null && retVal !== undefined && !isNaN(retVal);
+    var rcls = hasR ? retCls(retVal) : "flat";
+    var sub, ariaSub;
+    if (openMode) {
+      var op = st.open || 0;
+      sub = "OPEN " + t("rowCountShort", { n: op });
+      ariaSub = t("barOpenCount") + " " + op;
+    } else {
+      sub = t("barShortWin") + " " + rateTxt(winRate);
+      ariaSub = t("barWinRate") + " " + rateTxt(winRate);
+    }
+    var ariaRet = (openMode ? t("barAvgOpen") : t("barAvgClosed")) + " " + (hasR ? pctStr(retVal) : "–");
+    return '<button type="button" class="tr-tcell' + (S.grade === g ? " on" : "") + '" data-dim="grade" data-v="' + g + '" aria-pressed="' + (S.grade === g ? "true" : "false") + '" aria-label="' + esc(label + " · " + countTxt + " · " + ariaSub + " · " + ariaRet) + '">' +
+      '<span class="tr-tc-top"><span class="tr-gbadge g-' + g + '">' + g + '</span><span class="tr-tc-n">' + esc(countShort) + '</span></span>' +
+      '<span class="tr-tc-ret ' + rcls + '">' + (hasR ? esc(pctStr(retVal)) : "–") + '</span>' +
+      '<span class="tr-tc-sub">' + esc(sub) + '</span>' +
+      '</button>';
+  }
   function renderCharts() {
     if (!DATA) return;
     var overall = DATA.summary.overall || {};
     var closedN = overall.closed || 0;
+    var openMode = MODE === "open";
     document.getElementById("modeToggle").innerHTML =
       '<button type="button" data-mode="closed" aria-pressed="' + (MODE === "closed" ? "true" : "false") + '">' + esc(t("modeClosed")) + '</button>' +
       '<button type="button" data-mode="open" aria-pressed="' + (MODE === "open" ? "true" : "false") + '">' + esc(t("modeOpen")) + '</button>';
@@ -946,41 +1026,17 @@
     var bm = DATA.summary.by_market || {};
     var mCells = MARKETS.map(function (mk) { return statCells(bm[mk] || {}, MODE); });
     var mMaxCount = 1, mReturns = [];
-    mCells.forEach(function (c) { if (MODE === "open") mMaxCount = Math.max(mMaxCount, c.a || 0); mReturns.push(c.b); });
+    mCells.forEach(function (c) { if (openMode) mMaxCount = Math.max(mMaxCount, c.a || 0); mReturns.push(c.b); });
     var mMaxAbs = niceAbs(mReturns);
     document.getElementById("chartMarket").innerHTML = MARKETS.map(function (mk, i) {
-      var st = bm[mk] || {};
-      var c = mCells[i];
-      var bars = MODE === "closed"
-        ? rateBar(t("barWinRate"), c.a) + retBar(t("barAvgClosed"), c.b, mMaxAbs)
-        : countBar(t("barOpenCount"), c.a, mMaxCount) + retBar(t("barAvgOpen"), c.b, mMaxAbs);
-      var label = (MARKET_LABEL[LANG] || MARKET_LABEL.en)[mk] || mk;
-      var countTxt = t("rowCount", { n: st.total || 0 });
-      return chartRow({
-        dim: "market", value: mk, active: S.market === mk,
-        icon: flagHtml(mk), label: label, countTxt: countTxt, bars: bars,
-        aria: label + " · " + countTxt
-      });
+      return marketCellHtml(mk, bm[mk] || {}, mCells[i].a, mCells[i].b, mMaxCount, mMaxAbs, openMode);
     }).join("");
 
     var bg = DATA.summary.by_grade || {};
-    var gCells = GRADES.map(function (g) { return statCells(bg[g] || {}, MODE); });
-    var gMaxCount = 1, gReturns = [];
-    gCells.forEach(function (c) { if (MODE === "open") gMaxCount = Math.max(gMaxCount, c.a || 0); gReturns.push(c.b); });
-    var gMaxAbs = niceAbs(gReturns);
-    document.getElementById("chartGrade").innerHTML = GRADES.map(function (g, i) {
+    document.getElementById("chartGrade").innerHTML = GRADES.map(function (g) {
       var st = bg[g] || {};
-      var c = gCells[i];
-      var bars = MODE === "closed"
-        ? rateBar(t("barWinRate"), c.a) + retBar(t("barAvgClosed"), c.b, gMaxAbs)
-        : countBar(t("barOpenCount"), c.a, gMaxCount) + retBar(t("barAvgOpen"), c.b, gMaxAbs);
-      var label = t("gradeN", { g: g });
-      var countTxt = t("rowCount", { n: st.total || 0 });
-      return chartRow({
-        dim: "grade", value: g, active: S.grade === g,
-        icon: '<span class="tr-gbadge g-' + g + '">' + g + '</span>', label: label, countTxt: countTxt, bars: bars,
-        aria: label + " · " + countTxt
-      });
+      var c = statCells(st, MODE);
+      return tierCellHtml(g, st, c.b, c.a, openMode);
     }).join("");
   }
 
@@ -1050,7 +1106,10 @@
         '<span class="tr-gbadge g-' + esc(s.grade) + '">' + esc(s.grade) + '</span>' +
         '<span class="tr-cname">' + esc(nm(s)) + '</span>' +
         '<span class="tr-ctk">' + esc(s.ticker) + '</span>' +
-        '<span class="tr-stag st-' + esc(s.status) + '">' + esc(s.status) + '</span>' +
+        '<span class="tr-badges">' +
+          '<span class="tr-stag st-' + esc(s.status) + '">' + esc(s.status) + '</span>' +
+          '<span class="tr-board">→ ' + esc(t("cardBoard")) + '</span>' +
+        '</span>' +
       '</span>' +
       '<span class="tr-cmeta">' + metaHtml + '</span>' +
       '<span class="tr-cpx">' +
@@ -1063,7 +1122,6 @@
         '<span>' + esc(t("cardExitLine")) + ' <b>' + esc(px(s.exit_price, s)) + '</b></span>' +
         '<span>' + esc(t("cardSupport")) + ' <b>' + esc(px(s.support_min, s)) + '~' + esc(num(s.support_max, s.decimals)) + '</b></span>' +
       '</span>' +
-      '<span class="tr-ccta">' + esc(t("cardOpenBoard")) + '</span>' +
     '</a>';
   }
   function activeFilterText() {
@@ -1181,7 +1239,7 @@
     setTimeout(function () { el.classList.remove("tr-flash"); }, 1300);
   }
   function onChartClick(e) {
-    var row = e.target.closest ? e.target.closest(".tr-crow") : null;
+    var row = e.target.closest ? e.target.closest("[data-dim][data-v]") : null;
     if (!row) return;
     var dim = row.getAttribute("data-dim"), v = row.getAttribute("data-v");
     S[dim] = (S[dim] === v) ? "ALL" : v;
@@ -1228,6 +1286,7 @@
   document.getElementById("sortSelect").addEventListener("change", function (e) {
     SORT = e.target.value;
     LIMIT = 60;
+    fitSortWidth();
     if (DATA) renderList();
   });
   document.getElementById("resetBtn").addEventListener("click", function () {
@@ -1261,6 +1320,7 @@
   collectHantNodes();
   setLang(initial, qHant, false);
   loadData();
+  try { window.addEventListener("resize", fitSortWidth); } catch (e) {}
 })();
 </script>
 </body>

@@ -57,7 +57,9 @@ html[lang="ko"] [data-lang]:not([data-lang="ko"]),
 html[lang="en"] [data-lang]:not([data-lang="en"]),
 html[lang="ja"] [data-lang]:not([data-lang="ja"]),
 html[lang="zh"] [data-lang]:not([data-lang="zh"]),
-html[lang="id"] [data-lang]:not([data-lang="en"]) { display: none !important; }
+html[lang="id"] [data-lang]:not([data-lang="en"]):not([data-lang="id"]) { display: none !important; }
+/* links that carry their own Indonesian label (data-lang="id") show it instead of the English fallback */
+html[lang="id"] .has-id [data-lang="en"] { display: none !important; }
 .lang-note { margin: 0 0 14px; padding: 10px 13px; border-radius: 12px; border: 1px solid rgba(120,180,255,.28); background: rgba(96,165,250,.09); color: #C7DEFF; font-size: 13px; line-height: 1.55; }
 .lang-switch button { min-width: 30px; padding: 0 7px; }
 /* 繁體(zh-Hant) toggle — shown only while Chinese is selected */
@@ -231,7 +233,7 @@ td.num, th.num { text-align: right; font-family: "JetBrains Mono", ui-monospace,
   .lang-switch { order: 2; margin-left: auto; }
   .site-nav { order: 3; flex: 1 0 100%; margin-left: 0; gap: 0; }
   html { scroll-padding-top: 104px; }
-  .site-nav a { padding: 6px 7px; font-size: 12.5px; }
+  .site-nav a { padding: 6px 6px; font-size: 12px; }
   .term { scroll-margin-top: 108px; }
   .site-url { display: none; }
   .grid, .grid.g3, .grid.g4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -243,6 +245,13 @@ td.num, th.num { text-align: right; font-family: "JetBrains Mono", ui-monospace,
   .lv-card .lv-k { grid-column: 1; }
   .lv-card .lv-v { grid-column: 2; grid-row: 1 / span 2; margin: 0; }
   .lv-card .lv-s { grid-column: 1; }
+}
+@media (max-width: 420px) {
+  .site-nav { gap: 0; }
+  .site-nav a { padding: 6px 5px; font-size: 11.5px; }
+}
+@media (max-width: 380px) {
+  .site-nav a { padding: 6px 4px; font-size: 11px; }
 }
 @media (max-width: 480px) {
   .wordmark .wm-main { font-size: 16px; }
