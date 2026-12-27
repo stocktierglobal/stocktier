@@ -480,11 +480,14 @@
     for (var i = 0; i < str.length; i++) { var c = str.charAt(i); out += HANT_MAP[c] || c; }
     return out;
   }
-  /* 繁體 옵션: 저장된 선택이 있으면 그 값, 없으면 중국어(zh) 화면에서 홍콩/중국(HK) 시장일 때 기본 켜짐 */
+  /* 繁體 옵션: 저장된 선택이 있으면 그 값, 없으면 브라우저가 대만·홍콩·마카오 중국어(zh-Hant)일 때(자동 감지, 저장 안 함)
+     또는 중국어(zh) 화면에서 홍콩/중국(HK) 시장일 때 기본 켜짐 */
+  var autoHant = false;
   function useHant() {
     var p = store.get('stg_hant');
     if (p === '1') return true;
     if (p === '0') return false;
+    if (autoHant && state.lang === 'zh') return true;
     return state.lang === 'zh' && state.country === 'HK';
   }
   function hant(text) { return (state.lang === 'zh' && useHant() && text != null) ? toHant(text) : text; }
@@ -602,13 +605,36 @@
   }
 
   /* ================= state ================= */
-  /* Default first screen: always US + EN (US-site concept).
-     A URL query (?market=&lang=) or a header choice the user saved (localStorage) wins over the default. */
+  /* Default first screen: US market + language in this priority:
+     1) ?lang= URL query   2) header choice the user saved (localStorage 'stg_lang')
+     3) browser navigator.languages   4) EN fallback.
+     브라우저 언어 자동 감지는 localStorage('stg_lang')에 쓰지 않는다 — 언어 버튼을 직접 누른 선택(setLang)만 저장한다. */
   var DEFAULT_LOCALE = { country: 'US', lang: 'en' };
+  function detectBrowserLocale() {
+    var list = [];
+    try {
+      if (navigator.languages && navigator.languages.length) list = Array.prototype.slice.call(navigator.languages);
+      else if (navigator.language) list = [navigator.language];
+    } catch (e) {}
+    for (var i = 0; i < list.length; i++) {
+      var tag = String(list[i] || '').toLowerCase().replace(/_/g, '-');
+      if (!tag) continue;
+      var pri = tag.split('-')[0];
+      if (pri === 'ko') return { lang: 'ko', hant: false };
+      if (pri === 'ja') return { lang: 'ja', hant: false };
+      if (pri === 'id' || pri === 'in') return { lang: 'id', hant: false };   /* 구형 Android WebView 는 인도네시아어를 in 으로 보고 */
+      if (pri === 'zh') return { lang: 'zh', hant: /^zh-(hant|tw|hk|mo)(-|$)/.test(tag) };
+      if (pri === 'en') return { lang: 'en', hant: false };
+    }
+    return { lang: DEFAULT_LOCALE.lang, hant: false };
+  }
   var sCountry = store.get('stg_country');
   var sLang = store.get('stg_lang');
+  var browserLoc = detectBrowserLocale();
+  var hasSavedLang = LANGS.indexOf(sLang) >= 0;
   var initCountry = (sCountry && ORDER.indexOf(sCountry) >= 0) ? sCountry : (ORDER.indexOf(DEFAULT_LOCALE.country) >= 0 ? DEFAULT_LOCALE.country : ORDER[0]);
-  var initLang = (LANGS.indexOf(sLang) >= 0) ? sLang : DEFAULT_LOCALE.lang;
+  var initLang = hasSavedLang ? sLang : (LANGS.indexOf(browserLoc.lang) >= 0 ? browserLoc.lang : DEFAULT_LOCALE.lang);
+  autoHant = !!browserLoc.hant;
   var state = {
     country: initCountry,
     lang: initLang,
@@ -3946,7 +3972,8 @@
       });
     }
     if (q) {
-      if (q.lang) { state.lang = q.lang; store.set('stg_lang', q.lang); }
+      /* ?lang= 는 이 페이지에만 적용하고 저장하지 않는다 — 저장은 언어 버튼을 직접 눌렀을 때(setLang)만 */
+      if (q.lang) state.lang = q.lang;
       if (q.hant) store.set('stg_hant', q.hant);
       if (q.mk) { state.country = q.mk; state.q = ''; store.set('stg_country', q.mk); }
       ready(function () {

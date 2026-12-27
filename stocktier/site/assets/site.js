@@ -24,16 +24,38 @@
   }
   function norm(l) { return LANGS.indexOf(l) >= 0 ? l : 'en'; }
   function contentLang(l) { return l === 'id' ? 'en' : l; }
+  /* First-visit browser language detection (same mapping as the main tier board script):
+     ko → ko, ja → ja, id/in → id, zh-TW/HK/MO/Hant → zh + Traditional, other zh → zh, en → en, else EN fallback. */
+  function detectBrowserLocale() {
+    var list = [];
+    try {
+      if (navigator.languages && navigator.languages.length) list = Array.prototype.slice.call(navigator.languages);
+      else if (navigator.language) list = [navigator.language];
+    } catch (e) {}
+    for (var i = 0; i < list.length; i++) {
+      var tag = String(list[i] || '').toLowerCase().replace(/_/g, '-');
+      if (!tag) continue;
+      var pri = tag.split('-')[0];
+      if (pri === 'ko') return { lang: 'ko', hant: false };
+      if (pri === 'ja') return { lang: 'ja', hant: false };
+      if (pri === 'id' || pri === 'in') return { lang: 'id', hant: false };
+      if (pri === 'zh') return { lang: 'zh', hant: /^zh-(hant|tw|hk|mo)(-|$)/.test(tag) };
+      if (pri === 'en') return { lang: 'en', hant: false };
+    }
+    return { lang: 'en', hant: false };
+  }
 
   var hantPref = null;
   try { hantPref = localStorage.getItem(HANT_KEY); } catch (e) {}
   var pathIsHk = /^\/hk\//.test(location.pathname || '');
+  var autoHant = false;  // browser zh-Hant auto-detection — never written to localStorage
   var hantOn = false;   // resolved in setLang()
   function resolveHant(lang, explicit) {
     if (explicit === '1') return true;
     if (explicit === '0') return false;
     if (hantPref === '1') return true;
     if (hantPref === '0') return false;
+    if (lang === 'zh' && autoHant) return true;
     return lang === 'zh' && pathIsHk;
   }
 
@@ -126,7 +148,7 @@
     syncAppLinks(cur, hantOn);
     syncLocalLinks(cur, hantOn);
   }
-  function setLang(lang, hantParam) {
+  function setLang(lang, hantParam, persist) {
     var l = norm(String(lang || '').toLowerCase());
     document.documentElement.lang = l;
     if (hantParam === '1' || hantParam === '0') { hantPref = hantParam; try { localStorage.setItem(HANT_KEY, hantParam); } catch (e) {} }
@@ -151,7 +173,8 @@
     applyHant();
     var hb = document.querySelectorAll('[data-set-hant]');
     for (var j = 0; j < hb.length; j++) hb[j].setAttribute('aria-pressed', hantOn ? 'true' : 'false');
-    try { localStorage.setItem(KEY, l); localStorage.removeItem(LEGACY_KEY); } catch (e) {}
+    /* Only an explicit language-button choice is saved — initial load / ?lang= / browser detection never writes stg_lang. */
+    if (persist) { try { localStorage.setItem(KEY, l); localStorage.removeItem(LEGACY_KEY); } catch (e) {} }
   }
   var initial = null, qHant = null;
   try {
@@ -162,17 +185,20 @@
     if (qh === '1' || qh === '0') qHant = qh;
   } catch (e) {}
   if (qHant) { hantPref = qHant; try { localStorage.setItem(HANT_KEY, qHant); } catch (e) {} }
+  var detected = detectBrowserLocale();
+  autoHant = !!detected.hant;
   if (!initial) { try { initial = localStorage.getItem(KEY) || localStorage.getItem(LEGACY_KEY); } catch (e) {} }
-  initial = norm(initial || 'en');
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setLang(initial, qHant); });
-  else setLang(initial, qHant);
+  if (!initial) initial = detected.lang;
+  initial = norm(initial);
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setLang(initial, qHant, false); });
+  else setLang(initial, qHant, false);
   document.addEventListener('click', function (e) {
     var b = e.target.closest ? e.target.closest('[data-set-lang]') : null;
-    if (b) { e.preventDefault(); setLang(b.getAttribute('data-set-lang')); return; }
+    if (b) { e.preventDefault(); setLang(b.getAttribute('data-set-lang'), undefined, true); return; }
     var h = e.target.closest ? e.target.closest('[data-set-hant]') : null;
     if (h) {
       e.preventDefault();
-      if (norm(document.documentElement.lang || 'en') !== 'zh') setLang('zh');
+      if (norm(document.documentElement.lang || 'en') !== 'zh') setLang('zh', undefined, true);
       setHant(!hantOn, true);
     }
   });

@@ -3099,14 +3099,32 @@ if(window.ResizeObserver){
 /* ================= init ================= */
 (function init(){
   // Public web (/charttier/) defaults follow the US-first global site: EN + 🟢🔴 (green up / red down).
-  // Language order: ?lang=en|ko|ja|zh query param > saved ChartTier choice (cq31_lang) > Stocktier site language (stg_lang) > EN.
+  // Language order: ?lang=en|ko|ja|zh query param > saved ChartTier choice (cq31_lang) > Stocktier site language (stg_lang)
+  //   > browser navigator.languages (ko* → ko, ja* → ja, zh* → zh, else EN).
+  // Browser auto-detection never writes cq31_lang — only clicking a language button persists it.
   // Fresh keys (cq31_lang / cq31_color) keep stale cq_lang / cq2_color test values from overriding them.
   ['cq_lang', 'cq2_color'].forEach(k => store.del(k));
   let qLang = '';
   try{ qLang = String(new URLSearchParams(location.search || '').get('lang') || '').toLowerCase(); }catch(e){}
+  function detectBrowserLang(){
+    let list = [];
+    try{
+      if(navigator.languages && navigator.languages.length) list = Array.prototype.slice.call(navigator.languages);
+      else if(navigator.language) list = [navigator.language];
+    }catch(e){}
+    for(let i = 0; i < list.length; i++){
+      const pri = String(list[i] || '').toLowerCase().replace(/_/g, '-').split('-')[0];
+      if(pri === 'ko') return 'ko';
+      if(pri === 'ja') return 'ja';
+      if(pri === 'zh') return 'zh';
+      if(pri === 'en') return 'en';
+    }
+    return 'en';
+  }
   const savedLang = store.get('cq31_lang', null);
   const siteLang = store.get('stg_lang', null);
-  S.lang = I18N[qLang] ? qLang : (I18N[savedLang] ? savedLang : (I18N[siteLang] ? siteLang : 'en'));
+  const detectedLang = detectBrowserLang();
+  S.lang = I18N[qLang] ? qLang : (I18N[savedLang] ? savedLang : (I18N[siteLang] ? siteLang : (I18N[detectedLang] ? detectedLang : 'en')));
   const savedColor = store.get('cq31_color', null);
   S.color = (savedColor === 'rb' || savedColor === 'gr') ? savedColor : 'gr';
   syncIndUI(); syncFilterUI();
