@@ -3186,14 +3186,14 @@
         var dest = audioCtx.createMediaStreamDestination();
         scheduleFanfare(audioCtx, dest, MOTION.fadeEnd + 0.24 * (1 / MOTION.vScale));
         /* 오디오 트랙 무음 공백 방지: 팡파레가 끝난 뒤(2.95~7.45s 유지 구간)에도 목적지가 활성 상태를 유지하도록
-           거의 들리지 않는(0.0001) 연속 오실레이터를 전체 길이+0.5s 동안 연결해 둔다.
-           (Android Chrome MP4 먹서는 활성 오디오 소스가 끊기면 ~3s 부근에서 녹화를 멈추는 경우가 있음) */
+           비가청 저주파(25Hz, 0.006 = 약 -44dB) 연속 오실레이터를 전체 길이+0.5s 동안 연결해 둔다.
+           (Android Chrome 하드웨어 AAC 인코더는 -80dB(0.0001) 같은 극저음량을 무음으로 보고 ~3.48s에서 오디오를 끊음) */
         try {
           var keepGain = audioCtx.createGain();
-          keepGain.gain.value = 0.0001;
+          keepGain.gain.value = 0.006;
           var keepOsc = audioCtx.createOscillator();
           keepOsc.type = 'sine';
-          keepOsc.frequency.value = 440;
+          keepOsc.frequency.value = 25;
           keepOsc.connect(keepGain); keepGain.connect(dest);
           var keepT0 = audioCtx.currentTime;
           keepOsc.start(keepT0);
