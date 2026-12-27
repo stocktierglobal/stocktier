@@ -487,6 +487,7 @@
     lang: initLang,
     group: 'ALL', grade: 'ALL', q: '',
     open: { S: true, A: true, B: false, C: false },
+    emptyOpen: {},
     detail: null
   };
   if (ORDER.indexOf(state.country) < 0) state.country = ORDER[0];
@@ -774,7 +775,7 @@
     var ph = $('search'); ph.placeholder = t('search_ph'); ph.setAttribute('aria-label', t('search_ph'));
     $('sortLine').textContent = t('sort');
     applyAria();
-    renderHomeLead(m);
+    renderDist(m);
   }
   function applyAria() {
     function set(id, key) { var el = $(id); if (el) el.setAttribute('aria-label', t(key)); }
@@ -787,11 +788,10 @@
     var cb = document.querySelectorAll('[data-close]');
     for (var i = 0; i < cb.length; i++) cb[i].setAttribute('aria-label', t('x_close'));
   }
-  function renderHomeLead(m) {
-    var tg = $('homeTagline'), nt = $('homeTaglineNote'), db = $('distBar');
-    if (!tg || !db) return;
-    tg.textContent = t('tagline');
-    if (nt) nt.textContent = t('tagline_note');
+  /* 오늘의 등급 분포 스트립 (등급 변동 바로 위) */
+  function renderDist(m) {
+    var db = $('distBar');
+    if (!db) return;
     var d = m.distribution || {};
     var total = 0; ['S', 'A', 'B', 'C'].forEach(function (g) { total += Number(d[g] || 0); });
     var bar = '';
@@ -915,15 +915,22 @@
       if (state.grade !== 'ALL' && state.grade !== g) return;
       var items = list.filter(function (s) { return s.grade === g; });
       items.sort(function (a, b) { return b.score - a.score || (b.market_cap || 0) - (a.market_cap || 0) || (a.ticker < b.ticker ? -1 : 1); });
-      var sec = document.createElement('section'); sec.className = 'tier'; sec.setAttribute('data-grade', g);
+      var isZero = !items.length;
+      /* 0종목 등급 섹션은 항상 기본 접힘으로 시작하고, 헤더를 누를 때만 빈 안내문을 펼친다 */
+      var isOpen = function () { return isZero ? !!state.emptyOpen[g] : !!state.open[g]; };
+      var sec = document.createElement('section'); sec.className = 'tier' + (isZero ? ' is-zero' : ''); sec.setAttribute('data-grade', g);
       var head = document.createElement('button'); head.className = 'tier-head'; head.type = 'button';
-      head.setAttribute('aria-expanded', state.open[g] ? 'true' : 'false');
+      head.setAttribute('aria-expanded', isOpen() ? 'true' : 'false');
       head.innerHTML = '<span class="grade-badge ' + g + '">' + g + '</span>' +
         '<span class="tier-title"><b>' + esc(gradeTheme(g)) + '</b><small>' + esc(t('tier_' + g + '_desc')) + '</small></span>' +
         '<span class="tier-count"><b>' + items.length + '</b> ' + t('cnt_names') + '</span>' +
         '<span class="chev" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>';
-      var body = document.createElement('div'); body.className = 'tier-body'; body.hidden = !state.open[g];
-      head.addEventListener('click', function () { state.open[g] = !state.open[g]; saveView(); head.setAttribute('aria-expanded', state.open[g] ? 'true' : 'false'); body.hidden = !state.open[g]; });
+      var body = document.createElement('div'); body.className = 'tier-body'; body.hidden = !isOpen();
+      head.addEventListener('click', function () {
+        if (isZero) state.emptyOpen[g] = !state.emptyOpen[g];
+        else { state.open[g] = !state.open[g]; saveView(); }
+        head.setAttribute('aria-expanded', isOpen() ? 'true' : 'false'); body.hidden = !isOpen();
+      });
       sec.appendChild(head);
       if (items.length) {
         var grid = document.createElement('div'); grid.className = 'tiles';
