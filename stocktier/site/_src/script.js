@@ -3145,6 +3145,84 @@
     a.hidden = false;
   }
 
+  /* Android Chrome 의 MP4 MediaRecorder 는 moov 의 mvhd/tkhd/mdhd duration 을 0 이나 녹화 초반 값(예: 2.855s)으로
+     기록해, 삼성 갤러리 등 시스템 갤러리가 7.45초 영상을 00:02 로 표시한다. 실제 미디어 조각(moof/mdat)에는 전체 길이가
+     들어 있으므로 moov 헤더의 duration 필드만 실제 길이로 채운다. 구조가 예상과 다르면 patch 를 건너뛰고 원본을 그대로 쓴다. */
+  function patchMp4Duration(buf, durationSec) {
+    var dv = new DataView(buf);
+    function u32(o) { return dv.getUint32(o, false); }
+    function u64(o) { return u32(o) * 4294967296 + u32(o + 4); }
+    function btype(o) {
+      return String.fromCharCode(dv.getUint8(o), dv.getUint8(o + 1), dv.getUint8(o + 2), dv.getUint8(o + 3));
+    }
+    function walk(start, end, fn) {
+      var o = start;
+      while (o + 8 <= end) {
+        var size = u32(o), t = btype(o + 4), hdr = 8;
+        if (size === 1) { if (o + 16 > end) return; size = u64(o + 8); hdr = 16; }
+        else if (size === 0) size = end - o;
+        if (size < hdr || o + size > end) return;
+        fn(t, o + hdr, o + size);
+        o += size;
+      }
+    }
+    function putDur(pos, ts, v1) {
+      var cur = v1 ? u64(pos) : u32(pos);
+      var exp = Math.round(durationSec * ts);
+      if (!(ts > 0) || !(exp > 0)) return;
+      if (cur < exp * 0.8) {
+        if (v1) {
+          dv.setUint32(pos, Math.floor(exp / 4294967296), false);
+          dv.setUint32(pos + 4, exp % 4294967296, false);
+        } else {
+          dv.setUint32(pos, Math.min(exp, 4294967295), false);
+        }
+      }
+    }
+    var moov = null;
+    walk(0, dv.byteLength, function (t, p, e) { if (t === 'moov' && !moov) moov = [p, e]; });
+    if (!moov) return;
+    var movieTs = 0;
+    walk(moov[0], moov[1], function (t, p, e) {
+      if (t === 'mvhd' && e - p >= 20) {
+        var v = dv.getUint8(p);
+        if (v === 1) {
+          if (e - p < 32) return;
+          movieTs = u32(p + 20);
+          putDur(p + 24, movieTs, true);
+        } else {
+          movieTs = u32(p + 12);
+          putDur(p + 16, movieTs, false);
+        }
+      }
+    });
+    if (!(movieTs > 0)) movieTs = 1000;
+    walk(moov[0], moov[1], function (t, p, e) {
+      if (t === 'mvex') {
+        /* mehd(fragment_duration)가 있으면 함께 채운다 */
+        walk(p, e, function (t2, p2, e2) {
+          if (t2 !== 'mehd' || e2 - p2 < 8) return;
+          if (dv.getUint8(p2) === 1) { if (e2 - p2 >= 12) putDur(p2 + 4, movieTs, true); }
+          else putDur(p2 + 4, movieTs, false);
+        });
+        return;
+      }
+      if (t !== 'trak') return;
+      walk(p, e, function (t2, p2, e2) {
+        if (t2 === 'tkhd' && e2 - p2 >= 24) {
+          if (dv.getUint8(p2) === 1) { if (e2 - p2 >= 36) putDur(p2 + 28, movieTs, true); }
+          else putDur(p2 + 20, movieTs, false);
+        } else if (t2 === 'mdia') {
+          walk(p2, e2, function (t3, p3, e3) {
+            if (t3 !== 'mdhd' || e3 - p3 < 20) return;
+            if (dv.getUint8(p3) === 1) { if (e3 - p3 >= 32) putDur(p3 + 24, u32(p3 + 20), true); }
+            else putDur(p3 + 16, u32(p3 + 12), false);
+          });
+        }
+      });
+    });
+  }
+
   function exportMotionCard() {
     var d = state.detail; if (!d) return;
     var s = BY[d.mk] && BY[d.mk][d.ticker]; if (!s) return;
@@ -3224,23 +3302,46 @@
     rec.ondataavailable = function (ev) { if (ev.data && ev.data.size) chunks.push(ev.data); };
     rec.onerror = function () { cleanup(); motionBtnReset(); toast(t('motion_unsupported')); };
     rec.onstop = function () {
-      try {
-        var type = (rec.mimeType || mime || 'video/webm').split(';')[0];
-        var ext = type.indexOf('mp4') >= 0 ? 'mp4' : 'webm';
-        var blob = new Blob(chunks, { type: type });
-        if (!blob.size) { cleanup(); motionBtnReset(); toast(t('err_network')); return; }
-        var url = URL.createObjectURL(blob);
-        var filename = 'StocktierGlobal_motion_' + s.ticker + '_' + s.base_date + '.' + ext;
+      var type = (rec.mimeType || mime || 'video/webm').split(';')[0];
+      var ext = type.indexOf('mp4') >= 0 ? 'mp4' : 'webm';
+      var blob = new Blob(chunks, { type: type });
+      var filename = 'StocktierGlobal_motion_' + s.ticker + '_' + s.base_date + '.' + ext;
+      function deliver(out) {
+        if (!out || !out.size) { toast(t('err_network')); return; }
+        var url = URL.createObjectURL(out);
         var a = $('downloadLink');
         a.href = url; a.download = filename; a.click();
         showMotionFile(url, filename);
         toast(t('toast_motion_saved'));
-      } catch (e5) { toast(t('err_network')); }
+      }
+      if (!blob.size) { cleanup(); motionBtnReset(); toast(t('err_network')); return; }
+      if (ext === 'mp4' && blob.arrayBuffer) {
+        try {
+          blob.arrayBuffer().then(function (ab) {
+            var out = blob;
+            try {
+              patchMp4Duration(ab, MOTION.total);
+              out = new Blob([new Uint8Array(ab)], { type: type });
+            } catch (eP) { out = blob; }
+            try { deliver(out); } catch (eD) { toast(t('err_network')); }
+            cleanup();
+            motionBtnReset();
+          }, function () {
+            try { deliver(blob); } catch (eD2) { toast(t('err_network')); }
+            cleanup();
+            motionBtnReset();
+          });
+          return;
+        } catch (eA) {}
+      }
+      try { deliver(blob); } catch (e5) { toast(t('err_network')); }
       cleanup();
       motionBtnReset();
     };
 
-    rec.start(250);
+    /* timeslice 를 넘기지 않으면 MediaRecorder 가 전체 데이터를 모아 stop 시 완전한 mp4 헤더를 쓴다.
+       (250ms timeslice 는 Android Chrome 에서 duration 이 잘린 moov 또는 조각난 mp4 를 만들었다) */
+    rec.start();
     function nowMs() { return (window.performance && performance.now) ? performance.now() : Date.now(); }
     var t0 = nowMs();
     var frame = 0, FPS = 30, INTERVAL = 1000 / FPS, TOTAL_MS = MOTION.total * 1000;
