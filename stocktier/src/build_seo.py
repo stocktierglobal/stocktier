@@ -49,11 +49,10 @@ GUIDE_TITLES_EN = {
     "terms": "Terms",
     "disclaimer": "Disclaimer",
 }
-FAVICON = ("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E"
-           "%3Crect width='24' height='24' rx='6' fill='%23FACC15'/%3E"
-           "%3Crect x='4' y='13' width='4' height='7' rx='1' fill='%230B0C10'/%3E"
-           "%3Crect x='10' y='8' width='4' height='12' rx='1' fill='%230B0C10'/%3E"
-           "%3Crect x='16' y='4' width='4' height='16' rx='1' fill='%230B0C10'/%3E%3C/svg%3E")
+FAVICON = ('<link rel="icon" href="/favicon.ico" sizes="any">\n'
+           '<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">\n'
+           '<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">\n'
+           '<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">')
 BRAND_MARK = ('<span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true">'
               '<rect x="3" y="13.5" width="4.2" height="7.5" rx="1.1" fill="#0B0C10"/>'
               '<rect x="9.9" y="8.5" width="4.2" height="12.5" rx="1.1" fill="#0B0C10"/>'
@@ -827,7 +826,7 @@ def stock_page(s, mk, meta, stocks):
 <meta name="twitter:description" content="{e(og_desc)}">
 <meta name="twitter:image" content="{e(og_image)}">
 <meta name="twitter:image:alt" content="{e(og_image_alt)}">
-<link rel="icon" href="{FAVICON}">
+{FAVICON}
 <link rel="stylesheet" href="../../assets/site.css">
 <script src="../../assets/site.js" defer></script>
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
