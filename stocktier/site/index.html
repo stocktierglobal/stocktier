@@ -1514,7 +1514,7 @@
     }
     return { lang: DEFAULT_LOCALE.lang, hant: false };
   }
-  var sMarket = store.get('stg_market') || store.get('stg_country');
+  var sMarket = String(store.get('stg_market') || store.get('stg_country') || '').toUpperCase();
   var sLang = store.get('stg_lang');
   var browserLoc = detectBrowserLocale();
   var hasSavedLang = LANGS.indexOf(sLang) >= 0;
