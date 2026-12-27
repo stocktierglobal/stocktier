@@ -2551,10 +2551,12 @@
       '<div class="basis-h">' + esc(t('basis_metrics')) + '</div><div class="kv">' + cells + '</div>';
   }
 
-  /* X 공유 루프 — 현재 언어의 정적 종목 페이지 URL + 종목명·등급·점수·지지/저항/이탈 프리필 */
+  /* X 공유 루프 — 인터랙티브 티어보드에서 해당 종목이 열리는 쿼리 URL + 종목명·등급·점수·지지/저항/이탈 프리필
+     (정적 SEO 페이지 /{market}/{ticker}/ 는 검색 크롤러용으로 그대로 두고, 공유·복사 링크만 티어보드 주소를 쓴다.
+      hant=1 은 중국어(zh) 繁體 모드가 켜져 있을 때만 붙인다.) */
   function shareInfo(s) {
     var mk = (state.detail ? state.detail.mk : state.country).toLowerCase();
-    var url = SITE_ORIGIN + mk + '/' + s.ticker + '/?lang=' + state.lang + (useHant() ? '&hant=1' : '');
+    var url = SITE_ORIGIN + '?market=' + mk + '&stock=' + encodeURIComponent(s.ticker) + '&lang=' + state.lang + ((state.lang === 'zh' && useHant()) ? '&hant=1' : '');
     var lv = s.levels, cur = s.currency;
     var sup = supportLines(lv, cur).map(function (x) { return String(x).replace(/^~/, ''); }).join(t('range_sep'));
     var text = t('share_text', {
