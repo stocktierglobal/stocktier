@@ -20,13 +20,13 @@
 <!-- ADSENSE:END -->
 <meta name="st-runtime" content="site">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%23FACC15'/%3E%3Crect x='4' y='13' width='4' height='7' rx='1' fill='%230B0C10'/%3E%3Crect x='10' y='8' width='4' height='12' rx='1' fill='%230B0C10'/%3E%3Crect x='16' y='4' width='4' height='16' rx='1' fill='%230B0C10'/%3E%3C/svg%3E">
-<meta name="description" content="Stocktier Global (stocktierglobal.com) — daily S·A·B·C quantitative tier board for 618 stocks across 10 markets: US 181, KR 80, JP 51, HK/China 50, TW 50, IN 49, CA 36, AU 36, EU 50 and ID 35. Support, resistance, exit levels and key points in EN · KO · JA · ZH · ID.">
+<meta name="description" content="Stocktier Global (stocktierglobal.com) — daily S·A·B·C quantitative tier board for __ST_TOTAL__ stocks across 10 markets: US __ST_US__, KR __ST_KR__, JP __ST_JP__, HK/China __ST_HK__, TW __ST_TW__, IN __ST_IN__, CA __ST_CA__, AU __ST_AU__, EU __ST_EU__ and ID __ST_ID__. Support, resistance, exit levels and key points in EN · KO · JA · ZH · ID.">
 <title>Stocktier Global — Daily Quant Stock Tiers</title>
 <link rel="canonical" href="https://stocktierglobal.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Stocktier Global">
 <meta property="og:title" content="Stocktier Global — Daily Quant Stock Tiers">
-<meta property="og:description" content="Daily S·A·B·C quantitative tier board for US · KR · JP · HK · TW · IN · CA · AU · EU · ID — 618 stocks scored every day with the same rules. Support, resistance and exit levels in English · 한국어 · 日本語 · 中文 · Bahasa Indonesia.">
+<meta property="og:description" content="Daily S·A·B·C quantitative tier board for US · KR · JP · HK · TW · IN · CA · AU · EU · ID — __ST_TOTAL__ stocks scored every day with the same rules. Support, resistance and exit levels in English · 한국어 · 日本語 · 中文 · Bahasa Indonesia.">
 <meta property="og:url" content="https://stocktierglobal.com/">
 <meta property="og:image" content="https://stocktierglobal.com/og-cover.png">
 <meta property="og:image:width" content="1200">
@@ -41,7 +41,7 @@
 <meta name="twitter:site" content="@Stocktierglobal">
 <meta name="twitter:creator" content="@Stocktierglobal">
 <meta name="twitter:title" content="Stocktier Global — Daily Quant Stock Tiers">
-<meta name="twitter:description" content="Daily S·A·B·C quantitative tier board for US · KR · JP · HK · TW · IN · CA · AU · EU · ID — 618 stocks scored every day. Support, resistance and exit levels in 5 languages.">
+<meta name="twitter:description" content="Daily S·A·B·C quantitative tier board for US · KR · JP · HK · TW · IN · CA · AU · EU · ID — __ST_TOTAL__ stocks scored every day. Support, resistance and exit levels in 5 languages.">
 <meta name="twitter:image" content="https://stocktierglobal.com/og-cover.png">
 <meta name="twitter:image:alt" content="Stocktier Global — daily S·A·B·C quantitative stock tier board">
 <style>
@@ -158,6 +158,18 @@
   /* ---------- Toolbar ---------- */
   .toolbar { position: sticky; top: 0; z-index: 30; margin: 0 -16px; padding: 8px 16px; background: color-mix(in srgb, var(--ground) 90%, transparent); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
   .toolbar-inner { max-width: 1180px; margin: 0 auto; display: flex; flex-direction: column; gap: 7px; }
+  /* 모바일(≤599px) 스크롤 시 1줄 컴팩트 툴바: 검색창(축소) + 등급 칩 한 줄 */
+  @media (max-width: 599px) {
+    .toolbar { transition: padding .16s ease; }
+    .toolbar.compact { padding-top: 4px; padding-bottom: 4px; }
+    .toolbar.compact .toolbar-inner { flex-direction: row; align-items: center; gap: 6px; }
+    .toolbar.compact .search-wrap { flex: 1 1 42%; min-width: 0; }
+    .toolbar.compact #search { height: 34px; font-size: 14px; padding: 0 32px 0 30px; border-radius: 999px; }
+    .toolbar.compact .search-wrap svg { left: 10px; width: 14px; height: 14px; }
+    .toolbar.compact .search-clear { width: 28px; height: 28px; font-size: 14px; right: 3px; }
+    .toolbar.compact .chips { flex: 1 1 auto; min-width: 0; padding-bottom: 0; }
+    .toolbar.compact .chip { height: 30px; padding: 0 9px; font-size: 12px; gap: 4px; }
+  }
   .search-wrap { position: relative; }
   .search-wrap svg { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); width: 18px; height: 18px; color: var(--faint); pointer-events: none; }
   #search { width: 100%; height: 42px; padding: 0 44px 0 40px; background: var(--panel); border: 1px solid var(--line); border-radius: 11px; font-size: 16px; color: var(--text); appearance: none; }
@@ -300,7 +312,14 @@
   .save-btn svg { width: 17px; height: 17px; }
   .back { height: 42px; }
   .save-hint { font-size: 11.5px; color: var(--faint); text-align: right; margin: -6px 4px 10px; }
-  .back, .save-btn { white-space: nowrap; }
+  .motion-btn { margin-left: 0; height: 42px; padding: 0 14px; border-radius: 11px; background: linear-gradient(180deg, #2A2F3D 0%, #1A1D27 100%); color: #F8FAFC; border: 1px solid rgba(250, 204, 21, .55); font-size: 13.5px; font-weight: 900; display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; box-shadow: 0 6px 18px rgba(0, 0, 0, .28); }
+  .motion-btn .mt-ico { font-size: 15px; line-height: 1; }
+  .motion-btn:active { transform: scale(.98); }
+  .motion-btn[disabled] { opacity: .8; cursor: progress; }
+  .motion-file { display: inline-block; margin-top: 6px; font-size: 12px; font-weight: 800; color: var(--brand); text-decoration: none; }
+  .back, .save-btn, .motion-btn { white-space: nowrap; }
+  .save-row { display: flex; gap: 8px; padding: 0 2px 8px; }
+  .save-row .save-btn, .save-row .motion-btn { flex: 1 1 0; justify-content: center; min-width: 0; }
   .share-row { display: flex; gap: 8px; padding: 0 2px 8px; }
   .share-x, .copy-link { flex: 1 1 0; min-width: 0; min-height: 42px; padding: 0 10px; border-radius: 11px; display: inline-flex; align-items: center; justify-content: center; gap: 7px; font-size: 13px; font-weight: 900; white-space: nowrap; cursor: pointer; text-decoration: none; }
   .share-x { background: #000; color: #fff; border: 1px solid var(--line-strong); }
@@ -313,7 +332,7 @@
     .detail-top { flex-wrap: wrap; row-gap: 6px; }
     .back { flex: 1 1 auto; min-width: 0; }
     .dlang { flex: 0 0 auto; max-width: 46%; }
-    .save-btn { flex: 1 1 100%; justify-content: center; }
+    .save-btn, .motion-btn { flex: 1 1 calc(50% - 4px); justify-content: center; min-width: 0; padding: 0 8px; font-size: 12.5px; }
   }
 
   /* ---------- Premium Scorecard ---------- */
@@ -515,11 +534,13 @@
 
   .login-lead { margin: 4px 0 12px; font-size: 13px; color: var(--quiet); }
   .providers { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .providers.three { grid-template-columns: repeat(3, 1fr); }
   .prov { min-height: 50px; border-radius: 12px; border: 1.5px solid var(--line); font-size: 13.5px; font-weight: 900; display: inline-flex; align-items: center; justify-content: center; gap: 6px; background: var(--panel-2); }
   .prov.x { background: #000; color: #fff; border-color: #3a3f4b; }
   .prov.kakao { background: #fee500; color: #3c1e1e; border-color: #fee500; }
   .prov.naver { background: #03c75a; color: #fff; border-color: #03c75a; }
   .prov.google { background: #ffffff; color: #1f1f1f; border-color: #dadce0; }
+  .prov.apple { background: #f5f5f7; color: #111; border-color: #d2d2d7; }
   .prov[aria-pressed="true"] { box-shadow: 0 0 0 3px color-mix(in srgb, var(--focus) 55%, transparent); }
   .field { margin-top: 12px; }
   .field label.fl { display: block; font-size: 12px; font-weight: 800; color: var(--quiet); margin-bottom: 5px; }
@@ -639,11 +660,16 @@
         <option value="ko">한국어</option>
         <option value="ja">日本語</option>
         <option value="zh">简体中文</option>
+        <option value="zh-hant">繁體中文</option>
         <option value="id">Bahasa Indonesia</option>
       </select>
       <button class="save-btn" id="saveBtn" type="button">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 19h16"/></svg>
         <span id="saveLabel">스코어카드 PNG 저장</span>
+      </button>
+      <button class="motion-btn" id="motionBtn" type="button">
+        <span class="mt-ico" aria-hidden="true">🎬</span>
+        <span id="motionLabel">모션 카드</span>
       </button>
     </div>
     <div class="share-row">
@@ -657,6 +683,7 @@
       </button>
     </div>
     <div class="save-hint" id="saveHint"></div>
+    <a class="motion-file" id="motionFile" download hidden></a>
     <article class="card" id="card" aria-label="퀀트 스코어카드"></article>
     <section class="panel" id="verdict" aria-label="5대 축 판정"></section>
     <button class="basis-btn" id="basisBtn" type="button"><span id="basisBtnLabel"></span><span class="arr" aria-hidden="true">→</span></button>
@@ -691,6 +718,7 @@
         <button class="prov google" type="button" data-provider="google" aria-pressed="false">G Google</button>
         <button class="prov kakao" type="button" data-provider="kakao" aria-pressed="false">💬 카카오</button>
         <button class="prov naver" type="button" data-provider="naver" aria-pressed="false">N 네이버</button>
+        <button class="prov apple" type="button" data-provider="apple" aria-pressed="false" hidden> Apple</button>
       </div>
       <div class="field">
         <label class="fl" id="nickLabel" for="loginNick"></label>

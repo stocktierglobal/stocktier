@@ -20,13 +20,13 @@
 <!-- ADSENSE:END -->
 <meta name="st-runtime" content="site">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%23FACC15'/%3E%3Crect x='4' y='13' width='4' height='7' rx='1' fill='%230B0C10'/%3E%3Crect x='10' y='8' width='4' height='12' rx='1' fill='%230B0C10'/%3E%3Crect x='16' y='4' width='4' height='16' rx='1' fill='%230B0C10'/%3E%3C/svg%3E">
-<meta name="description" content="Stocktier Global (stocktierglobal.com) — daily S·A·B·C quantitative tier board for 618 stocks across 10 markets: US 181, KR 80, JP 51, HK/China 50, TW 50, IN 49, CA 36, AU 36, EU 50 and ID 35. Support, resistance, exit levels and key points in EN · KO · JA · ZH · ID.">
+<meta name="description" content="Stocktier Global (stocktierglobal.com) — daily S·A·B·C quantitative tier board for __ST_TOTAL__ stocks across 10 markets: US __ST_US__, KR __ST_KR__, JP __ST_JP__, HK/China __ST_HK__, TW __ST_TW__, IN __ST_IN__, CA __ST_CA__, AU __ST_AU__, EU __ST_EU__ and ID __ST_ID__. Support, resistance, exit levels and key points in EN · KO · JA · ZH · ID.">
 <title>Stocktier Global — Daily Quant Stock Tiers</title>
 <link rel="canonical" href="https://stocktierglobal.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Stocktier Global">
 <meta property="og:title" content="Stocktier Global — Daily Quant Stock Tiers">
-<meta property="og:description" content="Daily S·A·B·C quantitative tier board for US · KR · JP · HK · TW · IN · CA · AU · EU · ID — 618 stocks scored every day with the same rules. Support, resistance and exit levels in English · 한국어 · 日本語 · 中文 · Bahasa Indonesia.">
+<meta property="og:description" content="Daily S·A·B·C quantitative tier board for US · KR · JP · HK · TW · IN · CA · AU · EU · ID — __ST_TOTAL__ stocks scored every day with the same rules. Support, resistance and exit levels in English · 한국어 · 日本語 · 中文 · Bahasa Indonesia.">
 <meta property="og:url" content="https://stocktierglobal.com/">
 <meta property="og:image" content="https://stocktierglobal.com/og-cover.png">
 <meta property="og:image:width" content="1200">
@@ -41,7 +41,7 @@
 <meta name="twitter:site" content="@Stocktierglobal">
 <meta name="twitter:creator" content="@Stocktierglobal">
 <meta name="twitter:title" content="Stocktier Global — Daily Quant Stock Tiers">
-<meta name="twitter:description" content="Daily S·A·B·C quantitative tier board for US · KR · JP · HK · TW · IN · CA · AU · EU · ID — 618 stocks scored every day. Support, resistance and exit levels in 5 languages.">
+<meta name="twitter:description" content="Daily S·A·B·C quantitative tier board for US · KR · JP · HK · TW · IN · CA · AU · EU · ID — __ST_TOTAL__ stocks scored every day. Support, resistance and exit levels in 5 languages.">
 <meta name="twitter:image" content="https://stocktierglobal.com/og-cover.png">
 <meta name="twitter:image:alt" content="Stocktier Global — daily S·A·B·C quantitative stock tier board">
 <style>
@@ -158,6 +158,18 @@
   /* ---------- Toolbar ---------- */
   .toolbar { position: sticky; top: 0; z-index: 30; margin: 0 -16px; padding: 8px 16px; background: color-mix(in srgb, var(--ground) 90%, transparent); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
   .toolbar-inner { max-width: 1180px; margin: 0 auto; display: flex; flex-direction: column; gap: 7px; }
+  /* 모바일(≤599px) 스크롤 시 1줄 컴팩트 툴바: 검색창(축소) + 등급 칩 한 줄 */
+  @media (max-width: 599px) {
+    .toolbar { transition: padding .16s ease; }
+    .toolbar.compact { padding-top: 4px; padding-bottom: 4px; }
+    .toolbar.compact .toolbar-inner { flex-direction: row; align-items: center; gap: 6px; }
+    .toolbar.compact .search-wrap { flex: 1 1 42%; min-width: 0; }
+    .toolbar.compact #search { height: 34px; font-size: 14px; padding: 0 32px 0 30px; border-radius: 999px; }
+    .toolbar.compact .search-wrap svg { left: 10px; width: 14px; height: 14px; }
+    .toolbar.compact .search-clear { width: 28px; height: 28px; font-size: 14px; right: 3px; }
+    .toolbar.compact .chips { flex: 1 1 auto; min-width: 0; padding-bottom: 0; }
+    .toolbar.compact .chip { height: 30px; padding: 0 9px; font-size: 12px; gap: 4px; }
+  }
   .search-wrap { position: relative; }
   .search-wrap svg { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); width: 18px; height: 18px; color: var(--faint); pointer-events: none; }
   #search { width: 100%; height: 42px; padding: 0 44px 0 40px; background: var(--panel); border: 1px solid var(--line); border-radius: 11px; font-size: 16px; color: var(--text); appearance: none; }
@@ -300,7 +312,14 @@
   .save-btn svg { width: 17px; height: 17px; }
   .back { height: 42px; }
   .save-hint { font-size: 11.5px; color: var(--faint); text-align: right; margin: -6px 4px 10px; }
-  .back, .save-btn { white-space: nowrap; }
+  .motion-btn { margin-left: 0; height: 42px; padding: 0 14px; border-radius: 11px; background: linear-gradient(180deg, #2A2F3D 0%, #1A1D27 100%); color: #F8FAFC; border: 1px solid rgba(250, 204, 21, .55); font-size: 13.5px; font-weight: 900; display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; box-shadow: 0 6px 18px rgba(0, 0, 0, .28); }
+  .motion-btn .mt-ico { font-size: 15px; line-height: 1; }
+  .motion-btn:active { transform: scale(.98); }
+  .motion-btn[disabled] { opacity: .8; cursor: progress; }
+  .motion-file { display: inline-block; margin-top: 6px; font-size: 12px; font-weight: 800; color: var(--brand); text-decoration: none; }
+  .back, .save-btn, .motion-btn { white-space: nowrap; }
+  .save-row { display: flex; gap: 8px; padding: 0 2px 8px; }
+  .save-row .save-btn, .save-row .motion-btn { flex: 1 1 0; justify-content: center; min-width: 0; }
   .share-row { display: flex; gap: 8px; padding: 0 2px 8px; }
   .share-x, .copy-link { flex: 1 1 0; min-width: 0; min-height: 42px; padding: 0 10px; border-radius: 11px; display: inline-flex; align-items: center; justify-content: center; gap: 7px; font-size: 13px; font-weight: 900; white-space: nowrap; cursor: pointer; text-decoration: none; }
   .share-x { background: #000; color: #fff; border: 1px solid var(--line-strong); }
@@ -313,7 +332,7 @@
     .detail-top { flex-wrap: wrap; row-gap: 6px; }
     .back { flex: 1 1 auto; min-width: 0; }
     .dlang { flex: 0 0 auto; max-width: 46%; }
-    .save-btn { flex: 1 1 100%; justify-content: center; }
+    .save-btn, .motion-btn { flex: 1 1 calc(50% - 4px); justify-content: center; min-width: 0; padding: 0 8px; font-size: 12.5px; }
   }
 
   /* ---------- Premium Scorecard ---------- */
@@ -515,11 +534,13 @@
 
   .login-lead { margin: 4px 0 12px; font-size: 13px; color: var(--quiet); }
   .providers { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .providers.three { grid-template-columns: repeat(3, 1fr); }
   .prov { min-height: 50px; border-radius: 12px; border: 1.5px solid var(--line); font-size: 13.5px; font-weight: 900; display: inline-flex; align-items: center; justify-content: center; gap: 6px; background: var(--panel-2); }
   .prov.x { background: #000; color: #fff; border-color: #3a3f4b; }
   .prov.kakao { background: #fee500; color: #3c1e1e; border-color: #fee500; }
   .prov.naver { background: #03c75a; color: #fff; border-color: #03c75a; }
   .prov.google { background: #ffffff; color: #1f1f1f; border-color: #dadce0; }
+  .prov.apple { background: #f5f5f7; color: #111; border-color: #d2d2d7; }
   .prov[aria-pressed="true"] { box-shadow: 0 0 0 3px color-mix(in srgb, var(--focus) 55%, transparent); }
   .field { margin-top: 12px; }
   .field label.fl { display: block; font-size: 12px; font-weight: 800; color: var(--quiet); margin-bottom: 5px; }
@@ -639,11 +660,16 @@
         <option value="ko">한국어</option>
         <option value="ja">日本語</option>
         <option value="zh">简体中文</option>
+        <option value="zh-hant">繁體中文</option>
         <option value="id">Bahasa Indonesia</option>
       </select>
       <button class="save-btn" id="saveBtn" type="button">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 19h16"/></svg>
         <span id="saveLabel">스코어카드 PNG 저장</span>
+      </button>
+      <button class="motion-btn" id="motionBtn" type="button">
+        <span class="mt-ico" aria-hidden="true">🎬</span>
+        <span id="motionLabel">모션 카드</span>
       </button>
     </div>
     <div class="share-row">
@@ -657,6 +683,7 @@
       </button>
     </div>
     <div class="save-hint" id="saveHint"></div>
+    <a class="motion-file" id="motionFile" download hidden></a>
     <article class="card" id="card" aria-label="퀀트 스코어카드"></article>
     <section class="panel" id="verdict" aria-label="5대 축 판정"></section>
     <button class="basis-btn" id="basisBtn" type="button"><span id="basisBtnLabel"></span><span class="arr" aria-hidden="true">→</span></button>
@@ -691,6 +718,7 @@
         <button class="prov google" type="button" data-provider="google" aria-pressed="false">G Google</button>
         <button class="prov kakao" type="button" data-provider="kakao" aria-pressed="false">💬 카카오</button>
         <button class="prov naver" type="button" data-provider="naver" aria-pressed="false">N 네이버</button>
+        <button class="prov apple" type="button" data-provider="apple" aria-pressed="false" hidden> Apple</button>
       </div>
       <div class="field">
         <label class="fl" id="nickLabel" for="loginNick"></label>
@@ -722,10 +750,33 @@
     document.body.innerHTML = '<p style="padding:24px;font-family:sans-serif">데이터를 불러오지 못했어요. 페이지를 새로고침해 주세요.</p>';
     return;
   }
-  var META = G.meta, MKTS = G.markets;
+  var META = G.meta, MKTS = G.markets || {};
   var ORDER = (META.market_order && META.market_order.length) ? META.market_order : Object.keys(MKTS);
+  /* 웹 빌드(lazy): 초기 시장(US)만 인라인 + meta 전체, 나머지 시장은 전환 시 data/{market}_latest.json 지연 로드.
+     미니앱 빌드(lazy 없음): 전체 시장 인라인 유지 — 오프라인에서 fetch 없이 동작. */
+  var LAZY = !!G.lazy;
+  var DATA_BASE = G.data_base || 'data/';
   var BY = {};
-  ORDER.forEach(function (k) { BY[k] = {}; (MKTS[k].stocks || []).forEach(function (s) { BY[k][s.ticker] = s; }); });
+  function indexMarket(k) {
+    BY[k] = {};
+    ((MKTS[k] && MKTS[k].stocks) || []).forEach(function (s) { BY[k][s.ticker] = s; });
+  }
+  function marketLoaded(k) { return !!(MKTS[k] && Object.prototype.toString.call(MKTS[k].stocks) === '[object Array]'); }
+  ORDER.forEach(function (k) { if (marketLoaded(k)) indexMarket(k); });
+  var marketPromises = {};
+  function ensureMarket(k) {
+    if (marketLoaded(k)) return Promise.resolve(true);
+    if (!LAZY) return Promise.resolve(false);
+    if (marketPromises[k]) return marketPromises[k];
+    marketPromises[k] = fetchT(DATA_BASE + String(k).toLowerCase() + '_latest.json', { cache: 'no-cache' }, 15000).then(function (x) {
+      var d = x && x.body;
+      if (!(x && x.status === 200 && d && Object.prototype.toString.call(d.stocks) === '[object Array]')) throw new Error('market_load_failed');
+      MKTS[k] = { indices: d.indices || [], stocks: d.stocks, tier_movers: d.tier_movers || [] };
+      indexMarket(k);
+      return true;
+    }).catch(function (e) { delete marketPromises[k]; throw e; });
+    return marketPromises[k];
+  }
 
   /* ================= storage ================= */
   var store = {
@@ -759,7 +810,7 @@
       cnt_names: '종목', score_pts: '점',
       rules_title: '어떻게 계산했나',
       visitors_today: '오늘 방문자', visitors_total: '누적 방문자', visitors_local: '이 기기에서 집계', visitors_live: '실시간 집계',
-      detail_back: '티어보드', detail_save: '스코어카드 PNG 저장', save_hint: '스코어카드를 이미지로 저장해 공유할 수 있어요 (1080×1350)',
+      detail_back: '티어보드', detail_save: '스코어카드 PNG 저장', motion_btn: '모션 카드', loading_market: '시장 데이터를 불러오는 중…', toast_motion_saved: '모션 카드를 저장했어요', motion_unsupported: '이 브라우저는 동영상 저장을 지원하지 않아요', save_hint: '스코어카드 PNG 또는 7초 모션 카드 영상(1080×1350)으로 저장해 공유할 수 있어요',
       detail_share: 'X에 공유', detail_copy: '링크 복사', range_sep: '~', share_text: '{name}({ticker}) {grade}등급 {score}점 · 지지 {sup} · 저항 {res} · 이탈 {exit}', toast_copied: '링크를 복사했어요', x_follow: 'X에서 Stocktier Global 팔로우',
       lv_support: '지지 참고대', lv_resistance: '상단 저항 참고선', lv_exit: '하방 이탈 참고선',
       lv_avg: '평균 {v}', lv_note: '현재가 대비 거리 · 지지 참고대 평균 {avg} 대비 저항 {res}·이탈 {exit} · 손익비 {rr} ({basis})',
@@ -791,7 +842,7 @@
       cmt_delete_q: '이 댓글을 삭제할까요?', cmt_edited: '(수정됨)', cmt_edit_ph: '댓글 수정 (최대 500자)',
       login_title: '간편로그인', login_lead: 'X · Google(또는 카카오·네이버)을 고르고 닉네임만 입력하면 바로 참여할 수 있어요.',
       login_nick: '닉네임', login_nick_ph: '닉네임 (1~20자)',
-      prov_x: 'X (트위터)', prov_google: '구글', prov_kakao: '카카오', prov_naver: '네이버',
+      prov_x: 'X (트위터)', prov_google: '구글', prov_kakao: '카카오', prov_naver: '네이버', prov_apple: 'Apple',
       cons_all: '만 14세 이상이며 <b>개인정보 수집·이용</b>과 <b>이용약관</b>에 모두 동의합니다 <b>(필수)</b>',
       cons_privacy_detail: '수집 항목: 닉네임, 간편로그인 제공자, 투표·댓글 참여 기록 · 수집 목적: 커뮤니티 투표·댓글 기능 제공 및 부정 참여 방지 · 보유 기간: 서비스 운영 기간 내(탈퇴 요청 시 즉시 파기) · 동의를 거부할 수 있으며, 거부 시 투표·댓글 참여가 제한됩니다.',
       cons_terms_detail: '커뮤니티에서는 매매 추천·투자 자문·시세 조종·욕설·광고성 글을 금지합니다. 작성된 댓글은 서비스 운영 목적으로 열람·보관될 수 있고, 위반 시 사전 통지 없이 삭제될 수 있습니다. 투표와 댓글은 개인의 의견이며 투자 판단의 근거가 될 수 없습니다.',
@@ -812,7 +863,7 @@
       err_cmt_forbidden: '본인 댓글만 수정·삭제할 수 있어요.',
       err_cmt_missing: '댓글을 찾을 수 없어요. 새로고침 후 다시 시도해 주세요.',
       toast_login: '{nick}님, 환영합니다',
-      prov_label_kakao: '카카오', prov_label_naver: '네이버', prov_label_google: '구글', prov_label_x: 'X (트위터)',
+      prov_label_kakao: '카카오', prov_label_naver: '네이버', prov_label_google: '구글', prov_label_x: 'X (트위터)', prov_label_apple: 'Apple',
       card_disclaimer: '본 카드는 공개 시세 기반 정량 계산 참고치이며 매매 추천·투자 자문이 아닙니다. 최종 판단과 책임은 투자자 본인에게 있습니다.',
       foot_extra: '등급 변동(Tier Movers)은 최신 종가일(T)과 직전 거래일(T-1)을 같은 엔진으로 계산한 결과입니다.',
       foot_nav_title: 'STOCKTIER 안내',
@@ -843,7 +894,7 @@
       cnt_names: 'names', score_pts: 'pts',
       rules_title: 'How it is calculated',
       visitors_today: 'Visitors today', visitors_total: 'Total visitors', visitors_local: 'counted on this device', visitors_live: 'live count',
-      detail_back: 'Tier board', detail_save: 'Save scorecard PNG', save_hint: 'Download the scorecard as an image (1080×1350)',
+      detail_back: 'Tier board', detail_save: 'Save scorecard PNG', motion_btn: 'Motion card', loading_market: 'Loading market data…', toast_motion_saved: 'Motion card saved', motion_unsupported: 'This browser cannot record video.', save_hint: 'Download the scorecard PNG or a 7-second motion card video (1080×1350)',
       detail_share: 'Share on X', detail_copy: 'Copy link', range_sep: '–', share_text: '{name} ({ticker}) · {grade} tier, {score} pts · Support {sup} · Resistance {res} · Exit {exit}', toast_copied: 'Link copied', x_follow: 'Follow Stocktier Global on X',
       lv_support: 'Support zone', lv_resistance: 'Resistance line', lv_exit: 'Downside exit line',
       lv_avg: 'Avg {v}', lv_note: 'Distance vs current price · vs support average {avg}: resistance {res}, exit {exit} · R/R {rr} ({basis})',
@@ -873,14 +924,14 @@
       cmt_loading: 'Loading…',
       cmt_edit: 'Edit', cmt_delete: 'Delete', cmt_save: 'Save', cmt_cancel: 'Cancel', cmt_confirm: 'Confirm',
       cmt_delete_q: 'Delete this comment?', cmt_edited: '(edited)', cmt_edit_ph: 'Edit comment (max 500 characters)',
-      login_title: 'Quick sign-in', login_lead: 'Pick X or Google (or Kakao · Naver), enter a nickname — that is all it takes to join.',
+      login_title: 'Quick sign-in', login_lead: 'Pick X or Google (or Apple), enter a nickname — that is all it takes to join.',
       login_nick: 'Nickname', login_nick_ph: 'Nickname (1–20 chars)',
-      prov_x: 'X', prov_google: 'Google', prov_kakao: 'Kakao', prov_naver: 'Naver',
+      prov_x: 'X', prov_google: 'Google', prov_kakao: 'Kakao', prov_naver: 'Naver', prov_apple: 'Apple',
       cons_all: 'I am 14 or older and agree to the <b>Privacy Policy</b> and <b>Terms of Service</b> <b>(required)</b>',
       cons_privacy_detail: 'Collected: nickname, sign-in provider, vote/comment activity · Purpose: community voting and comments, abuse prevention · Retention: while the service operates (deleted on request) · You may refuse, but voting and comments will be unavailable.',
       cons_terms_detail: 'The community prohibits trading recommendations, investment advice, market manipulation, abuse and spam. Comments may be stored for moderation and removed without notice for violations. Votes and comments are personal opinions, not investment advice.',
       login_submit: 'Agree and continue',
-      login_note: 'Quick sign-in creates a Stocktier Global community account: your nickname and activity are stored on the server (Cloudflare D1) and shown to all visitors. It never asks for, or signs in with, real X, Google, Kakao or Naver credentials.',
+      login_note: 'Quick sign-in creates a Stocktier Global community account: your nickname and activity are stored on the server (Cloudflare D1) and shown to all visitors. It never asks for, or signs in with, real X, Google or Apple credentials.',
       login_err: 'Sign-in failed. Please try again.',
       login_err_nick: 'Enter a nickname of 1–20 characters.',
       login_err_provider: 'Choose a sign-in provider.',
@@ -896,7 +947,7 @@
       err_cmt_forbidden: 'You can only edit or delete your own comments.',
       err_cmt_missing: 'Comment not found. Please refresh and try again.',
       toast_login: 'Welcome, {nick}',
-      prov_label_kakao: 'Kakao', prov_label_naver: 'Naver', prov_label_google: 'Google', prov_label_x: 'X',
+      prov_label_kakao: 'Kakao', prov_label_naver: 'Naver', prov_label_google: 'Google', prov_label_x: 'X', prov_label_apple: 'Apple',
       card_disclaimer: 'Quantitative reference from public market data, not investment advice or a recommendation. Final decisions rest with the investor.',
       foot_extra: 'Tier Movers compares the latest close (T) with the previous session (T-1) using the same engine.',
       foot_nav_title: 'STOCKTIER GUIDES',
@@ -927,7 +978,7 @@
       cnt_names: '銘柄', score_pts: '点',
       rules_title: '算出方法',
       visitors_today: '本日の訪問者', visitors_total: '累計訪問者', visitors_local: 'この端末で集計', visitors_live: 'リアルタイム集計',
-      detail_back: 'ティアボード', detail_save: 'スコアカードPNG保存', save_hint: 'スコアカードを画像として保存して共有できます（1080×1350）',
+      detail_back: 'ティアボード', detail_save: 'スコアカードPNG保存', motion_btn: 'モーションカード', loading_market: '市場データを読み込み中…', toast_motion_saved: 'モーションカードを保存しました', motion_unsupported: 'このブラウザは動画保存に対応していません。', save_hint: 'スコアカードPNGまたは7秒モーションカード動画（1080×1350）として保存して共有できます',
       detail_share: 'Xでシェア', detail_copy: 'リンクをコピー', range_sep: '〜', share_text: '{name}（{ticker}）{grade}評価 {score}点 · サポート {sup} · レジスタンス {res} · 離脱 {exit}', toast_copied: 'リンクをコピーしました', x_follow: 'XでStocktier Globalをフォロー',
       lv_support: 'サポート参考帯', lv_resistance: '上値抵抗参考線', lv_exit: '下値離脱参考線',
       lv_avg: '平均 {v}', lv_note: '現在値比の距離 · サポート参考帯平均 {avg} 比：レジスタンス {res}・離脱 {exit} · リスクリワード {rr}（{basis}）',
@@ -957,14 +1008,14 @@
       cmt_loading: '読み込み中…',
       cmt_edit: '編集', cmt_delete: '削除', cmt_save: '保存', cmt_cancel: 'キャンセル', cmt_confirm: '確認',
       cmt_delete_q: 'このコメントを削除しますか？', cmt_edited: '（編集済み）', cmt_edit_ph: 'コメント編集（最大500文字）',
-      login_title: '簡単ログイン', login_lead: 'X・Google（またはKakao・Naver）を選び、ニックネームを入力するだけですぐ参加できます。',
+      login_title: '簡単ログイン', login_lead: 'X・Google（またはApple）を選び、ニックネームを入力するだけですぐ参加できます。',
       login_nick: 'ニックネーム', login_nick_ph: 'ニックネーム（1〜20文字）',
-      prov_x: 'X', prov_google: 'Google', prov_kakao: 'Kakao', prov_naver: 'Naver',
+      prov_x: 'X', prov_google: 'Google', prov_kakao: 'Kakao', prov_naver: 'Naver', prov_apple: 'Apple',
       cons_all: '14歳以上で、<b>個人情報の収集・利用</b>および<b>利用規約</b>に同意します <b>（必須）</b>',
       cons_privacy_detail: '収集項目：ニックネーム、簡単ログイン提供元、投票・コメント参加記録 · 収集目的：コミュニティの投票・コメント機能の提供、不正参加の防止 · 保有期間：サービス運営期間内（退会申請時は即時破棄） · 同意を拒否できますが、拒否すると投票・コメントへの参加が制限されます。',
       cons_terms_detail: 'コミュニティでは売買推奨・投資助言・相場操縦・暴言・広告目的の投稿を禁止します。書かれたコメントはサービス運営目的で閲覧・保管されることがあり、違反時は事前の通知なく削除されることがあります。投票とコメントは個人の意見であり、投資判断の根拠にはなりません。',
       login_submit: '同意して始める',
-      login_note: '簡単ログインはStocktier Globalのコミュニティアカウントです。ニックネームと参加記録はサーバー（Cloudflare D1）に保存され、すべての訪問者に表示されます。実際のX・Google・Kakao・Naverアカウントのパスワードを求めたり、それらのアカウントでログインしたりすることはありません。',
+      login_note: '簡単ログインはStocktier Globalのコミュニティアカウントです。ニックネームと参加記録はサーバー（Cloudflare D1）に保存され、すべての訪問者に表示されます。実際のX・Google・Appleアカウントのパスワードを求めたり、それらのアカウントでログインしたりすることはありません。',
       login_err: 'ログインに失敗しました。しばらくしてからもう一度お試しください。',
       login_err_nick: 'ニックネームを1〜20文字で入力してください。',
       login_err_provider: 'ログイン提供元を選択してください。',
@@ -980,7 +1031,7 @@
       err_cmt_forbidden: 'ご本人のコメントのみ編集・削除できます。',
       err_cmt_missing: 'コメントが見つかりません。更新してもう一度お試しください。',
       toast_login: '{nick}さん、ようこそ',
-      prov_label_kakao: 'Kakao', prov_label_naver: 'Naver', prov_label_google: 'Google', prov_label_x: 'X',
+      prov_label_kakao: 'Kakao', prov_label_naver: 'Naver', prov_label_google: 'Google', prov_label_x: 'X', prov_label_apple: 'Apple',
       card_disclaimer: '本カードは公開相場に基づく定量的な計算の参考値であり、売買推奨・投資助言ではありません。最終判断と責任は投資家ご本人にあります。',
       foot_extra: '格付変動(Tier Movers)は最新終値日(T)と前営業日(T-1)を同じエンジンで計算した結果です。',
       foot_nav_title: 'STOCKTIER 案内',
@@ -1011,7 +1062,7 @@
       cnt_names: '只', score_pts: '分',
       rules_title: '如何计算',
       visitors_today: '今日访客', visitors_total: '累计访客', visitors_local: '本设备统计', visitors_live: '实时统计',
-      detail_back: '分级看板', detail_save: '保存评分卡PNG', save_hint: '可将评分卡保存为图片并分享（1080×1350）',
+      detail_back: '分级看板', detail_save: '保存评分卡PNG', motion_btn: '动态卡片', loading_market: '正在加载市场数据…', toast_motion_saved: '已保存动态卡片', motion_unsupported: '此浏览器不支持录制视频。', save_hint: '可将评分卡保存为图片或 7 秒动态卡片视频（1080×1350）并分享',
       detail_share: '分享到 X', detail_copy: '复制链接', range_sep: '~', share_text: '{name}（{ticker}）{grade}级 {score}分 · 支撑 {sup} · 阻力 {res} · 离场 {exit}', toast_copied: '已复制链接', x_follow: '在 X 关注 Stocktier Global',
       lv_support: '支撑参考区', lv_resistance: '上方阻力参考线', lv_exit: '下行离场参考线',
       lv_avg: '均值 {v}', lv_note: '相对现价的距离 · 较支撑参考区均值 {avg}：阻力 {res}·离场 {exit} · 盈亏比 {rr}（{basis}）',
@@ -1041,14 +1092,14 @@
       cmt_loading: '加载中…',
       cmt_edit: '编辑', cmt_delete: '删除', cmt_save: '保存', cmt_cancel: '取消', cmt_confirm: '确认',
       cmt_delete_q: '要删除这条评论吗？', cmt_edited: '（已编辑）', cmt_edit_ph: '编辑评论（最多500字）',
-      login_title: '简单登录', login_lead: '选择 X 或 Google（或 Kakao、Naver），输入昵称即可立即参与。',
+      login_title: '简单登录', login_lead: '选择 X 或 Google（或 Apple），输入昵称即可立即参与。',
       login_nick: '昵称', login_nick_ph: '昵称（1~20字）',
-      prov_x: 'X', prov_google: 'Google', prov_kakao: 'Kakao', prov_naver: 'Naver',
+      prov_x: 'X', prov_google: 'Google', prov_kakao: 'Kakao', prov_naver: 'Naver', prov_apple: 'Apple',
       cons_all: '我已满14周岁，并同意<b>个人信息收集与使用</b>及<b>服务条款</b> <b>（必填）</b>',
       cons_privacy_detail: '收集项目：昵称、简单登录提供方、投票·评论参与记录 · 收集目的：提供社区投票·评论功能及防止不当参与 · 保存期限：服务运营期间内（申请退出时立即销毁） · 您可以拒绝同意，但拒绝后将无法参与投票·评论。',
       cons_terms_detail: '社区禁止买卖推荐、投资建议、操纵行情、辱骂及广告内容。发表的评论可能为服务运营目的被查阅和保存，违规时可能不经通知予以删除。投票与评论仅为个人观点，不能作为投资判断依据。',
       login_submit: '同意并开始',
-      login_note: '简单登录即创建 Stocktier Global 社区账号：昵称与参与记录会保存在服务器（Cloudflare D1）并向所有访客展示。不会要求真实的 X、Google、Kakao、Naver 账号密码，也不会登录这些账号。',
+      login_note: '简单登录即创建 Stocktier Global 社区账号：昵称与参与记录会保存在服务器（Cloudflare D1）并向所有访客展示。不会要求真实的 X、Google、Apple 账号密码，也不会登录这些账号。',
       login_err: '登录失败，请稍后重试。',
       login_err_nick: '请输入1~20个字符的昵称。',
       login_err_provider: '请选择登录提供方。',
@@ -1064,7 +1115,7 @@
       err_cmt_forbidden: '只能修改或删除本人的评论。',
       err_cmt_missing: '找不到该评论。请刷新后重试。',
       toast_login: '{nick}，欢迎您',
-      prov_label_kakao: 'Kakao', prov_label_naver: 'Naver', prov_label_google: 'Google', prov_label_x: 'X',
+      prov_label_kakao: 'Kakao', prov_label_naver: 'Naver', prov_label_google: 'Google', prov_label_x: 'X', prov_label_apple: 'Apple',
       card_disclaimer: '本卡片为基于公开行情的量化计算参考值，不构成买卖推荐或投资建议。最终判断与责任由投资者本人承担。',
       foot_extra: '等级变动(Tier Movers)为最新收盘日(T)与上一交易日(T-1)用同一引擎计算的结果。',
       foot_nav_title: 'STOCKTIER 指南',
@@ -1095,7 +1146,7 @@
       cnt_names: 'saham', score_pts: 'poin',
       rules_title: 'Cara perhitungan',
       visitors_today: 'Pengunjung hari ini', visitors_total: 'Total pengunjung', visitors_local: 'dihitung di perangkat ini', visitors_live: 'hitungan langsung',
-      detail_back: 'Papan tieri', detail_save: 'Simpan PNG skor', save_hint: 'Unduh kartu skor sebagai gambar (1080×1350)',
+      detail_back: 'Papan tieri', detail_save: 'Simpan PNG skor', motion_btn: 'Kartu gerak', loading_market: 'Memuat data pasar…', toast_motion_saved: 'Kartu gerak disimpan', motion_unsupported: 'Browser ini tidak dapat merekam video.', save_hint: 'Unduh kartu skor PNG atau video kartu gerak 7 detik (1080×1350)',
       detail_share: 'Bagikan di X', detail_copy: 'Salin tautan', range_sep: '–', share_text: '{name} ({ticker}) · tieri {grade}, {score} poin · Support {sup} · Resistance {res} · Exit {exit}', toast_copied: 'Tautan disalin', x_follow: 'Ikuti Stocktier Global di X',
       lv_support: 'Zona support', lv_resistance: 'Garis resistance', lv_exit: 'Garis exit bawah',
       lv_avg: 'Rata-rata {v}', lv_note: 'Jarak vs harga saat ini · vs rata-rata support {avg}: resistance {res}, exit {exit} · R/R {rr} ({basis})',
@@ -1125,9 +1176,9 @@
       cmt_loading: 'Memuat…',
       cmt_edit: 'Ubah', cmt_delete: 'Hapus', cmt_save: 'Simpan', cmt_cancel: 'Batal', cmt_confirm: 'Konfirmasi',
       cmt_delete_q: 'Hapus komentar ini?', cmt_edited: '(diedit)', cmt_edit_ph: 'Ubah komentar (maks. 500 karakter)',
-      login_title: 'Masuk cepat', login_lead: 'Pilih X atau Google (atau Kakao · Naver), masukkan nama panggilan — selesai untuk bergabung.',
+      login_title: 'Masuk cepat', login_lead: 'Pilih X atau Google (atau Apple), masukkan nama panggilan — selesai untuk bergabung.',
       login_nick: 'Nama panggilan', login_nick_ph: 'Nama panggilan (1–20 karakter)',
-      prov_x: 'X', prov_google: 'Google', prov_kakao: 'Kakao', prov_naver: 'Naver',
+      prov_x: 'X', prov_google: 'Google', prov_kakao: 'Kakao', prov_naver: 'Naver', prov_apple: 'Apple',
       cons_all: 'Saya berusia 14 tahun ke atas dan menyetujui <b>Kebijakan Privasi</b> serta <b>Syarat Layanan</b> <b>(wajib)</b>',
       cons_privacy_detail: 'Data yang dikumpulkan: nama panggilan, penyedia masuk, aktivitas suara/komentar · Tujuan: voting dan komentar komunitas, pencegahan penyalahgunaan · Retensi: selama layanan beroperasi (dihapus atas permintaan) · Anda dapat menolak, tetapi voting dan komentar tidak tersedia.',
       cons_terms_detail: 'Komunitas melarang rekomendasi transaksi, nasihat investasi, manipulasi pasar, pelecehan, dan spam. Komentar dapat disimpan untuk moderasi dan dihapus tanpa pemberitahuan bila melanggar. Suara dan komentar adalah opini pribadi, bukan nasihat investasi.',
@@ -1148,7 +1199,7 @@
       err_cmt_forbidden: 'Anda hanya dapat mengubah atau menghapus komentar sendiri.',
       err_cmt_missing: 'Komentar tidak ditemukan. Muat ulang lalu coba lagi.',
       toast_login: 'Selamat datang, {nick}',
-      prov_label_kakao: 'Kakao', prov_label_naver: 'Naver', prov_label_google: 'Google', prov_label_x: 'X',
+      prov_label_kakao: 'Kakao', prov_label_naver: 'Naver', prov_label_google: 'Google', prov_label_x: 'X', prov_label_apple: 'Apple',
       card_disclaimer: 'Referensi kuantitatif dari data pasar publik, bukan nasihat investasi atau rekomendasi. Keputusan akhir ada pada investor.',
       foot_extra: 'Pergeseran Tieri membandingkan penutupan terbaru (T) dengan sesi sebelumnya (T-1) memakai mesin yang sama.',
       foot_nav_title: 'PANDUAN STOCKTIER',
@@ -1161,32 +1212,54 @@
     }
   };
 
+  /* 중국어 간체 → 번체(繁體) 간이 변환표 (홍콩/중국 시장용 繁체 옵션 — stocktier/src/zh_hant.py 와 같은 표) */
+  var HANT_S = '万与丑专业丛东丝丢两严丧个丰临为丽举么义乌乐乔习乡书买乱争于亏云亘亚产亩亲亵亸亿仅仆从仑仓仪们价众优伙会伛伞伟传伡伣伤伥伦伧伪伫体余佣佥侠侣侥侦侧侨侩侪侬侭俣俦俨俩俪俫俭债倾偬偻偾偿傤傥傧储傩儿兑兖党兰关兴兹养兽冁内冈册写军农冯冲决况冻净凄准凉减凑凛几凤凫凭凯凶击凿刍划刘则刚创删别刬刭刹刽刾刿剀剂剐剑剥剧劝办务劢动励劲劳势勋勚匀匦匮区医华协单卖占卢卤卧卫却卺厂厅历厉压厌厍厐厕厘厢厣厦厨厩厮县叁参叆叇双发变叙叠台叶号叹叽吁吃后吓吕吗吣吨听启吴呐呒呓呕呖呗员呙呛呜咏咙咛咝咤咨咸响哑哒哓哔哕哗哙哜哝哟唇唛唝唠唡唢唤啧啬啭啮啯啰啴啸喂喷喽喾嗫嗳嘘嘤嘱噜嚣团园囱围囵国图圆圣圹场坏块坚坛坜坝坞坟坠垄垅垆垒垦垩垫垭垯垱垲垴埘埙埚堑堕塆墙壮声壳壶壸处备复够头夸夹夺奁奂奋奖奥妆妇妈妩妪妫姗姹娄娅娆娇娈娱娲娴婳婴婵婶媪媭嫒嫔嫱嬷孙学孪宁宝实宠审宪宫宽宾寝对寻导寿将尔尘尝尧尴尸尽层屃屉届属屡屦屿岁岂岖岗岘岚岛岩岭岳岽岿峃峄峡峣峤峥峦峰崂崃崄崭嵘嵚嵝巅巩巯币帅师帏帐帘帜带帧帮帱帻帼幂干并广庄庆床庐庑库应庙庞废庼廪开异弃弑张弥弪弯弹强归当录彟彦彨彻征径徕忆忏忧忾怀态怂怃怄怅怆怜总怼怿恋恒恳恶恸恹恺恻恼恽悦悫悬悭悮悯惊惧惨惩惫惬惭惮惯愠愤愦愿慑慭懑懒懔戆戋戏戗战戬戯户扑托执扩扪扫扬扰抚抛抟抠抡抢护报担拟拢拣拥拦拧拨择挂挚挛挜挝挞挟挠挡挢挣挤挥挦捝捞损捡换捣据掳掴掷掸掺掼揽揾揿搀搁搂搄搅携摄摅摆摇摈摊撄撑撵撷撸撺擜擞攒敌敚敛敩数斋斓斗斩断无旧时旷旸昙昵昼昽显晋晒晓晔晕晖暂暧术朴机杀杂权杠条来杨杩杰极构枞枢枣枥枧枨枪枫枭柜柠柽栀栅标栈栉栊栋栌栎栏树栖栗样栾桠桡桢档桤桥桦桧桨桩桪梦梼梾梿检棁棂椁椝椟椠椢椤椫椭椮楼榄榅榇榈榉榝槚槛槟槠横樯樱橥橱橹橼檩欢欤欧歼殁殇残殒殓殚殡殴毁毂毕毙毡毵氇气氢氩氲汇汉汤汹沟没沣沤沥沦沧沨沩沪泞泪泶泷泸泺泻泼泽泾洁洒洼浃浅浆浇浈浉浊测浍济浏浐浑浒浓浔浕涂涌涚涛涝涞涟涠涡涢涣涤润涧涨涩淀渊渌渍渎渐渑渔渖渗温游湾湿溁溃溅溆溇滗滚滞滟滠满滢滤滥滦滨滩滪漤潆潇潋潍潜潴澛澜濑濒灏灭灯灵灶灾灿炀炉炖炜炝点炼炽烁烂烃烛烟烦烧烨烩烫烬热焕焖焘煴熏爱爷牍牦牵牺犊状犷犸犹狈狝狞独狭狮狯狰狱狲猃猎猕猡猪猫猬献獭玑玙玚玛玮环现玱玺珐珑珰珲琎琏琐琼瑶瑷瑸璎瓒瓮瓯电画畅畴疖疗疟疠疡疬疭疮疯疱疴痈痉痒痖痨痪痫痳痴瘅瘆瘗瘘瘪瘫瘾瘿癞癣癫皂皑皱皲盏盐监盖盗盘眍眦眬睁睐睑瞆瞒瞩矫矶矾矿砀码砖砗砚砜砺砻砾础硁硕硖硗硙硚确硵硷碍碛碜碱礼祃祎祢祯祷祸禀禄禅离秃秆种秘积称秽秾稆税稣稳穑穞穷窃窍窎窑窜窝窥窦窭竖竞笃笋笔笕笺笼笾筑筚筛筜筝筹筼签筿简箓箦箧箨箩箪箫篑篓篮篯篱簖籁籴类籼粜粝粤粪粮粽糁糇糍紧絷緼縆纟纠纡红纣纤纥约级纨纩纪纫纬纭纮纯纰纱纲纳纴纵纶纷纸纹纺纻纼纽纾线绀绁绂练组绅细织终绉绊绋绌绍绎经绐绑绒结绔绕绖绗绘给绚绛络绝绞统绠绡绢绣绤绥绦继绨绩绪绫绬续绮绯绰绱绲绳维绵绶绷绸绹绺绻综绽绾绿缀缁缂缃缄缅缆缇缈缉缊缋缌缍缎缏缐缑缒缓缔缕编缗缘缙缚缛缜缝缞缟缠缡缢缣缤缥缦缧缨缩缪缫缬缭缮缯缰缱缲缳缴缵罂网罗罚罢罴羁羟羡群翘翙翚耢耧耸耻聂聋职聍联聩聪肃肠肤肮肴肾肿胀胁胆胜胧胨胪胫胶脉脍脏脐脑脓脔脚脱脶脸腊腌腘腭腻腼腽腾膑膻臜舆舣舰舱舻艰艳艺节芈芗芜芦苁苇苈苋苌苍苎苏苧苹范茎茏茑茔茕茧荆荐荙荚荛荜荝荞荟荠荡荣荤荥荦荧荨荩荪荫荬荭荮药莅莱莲莳莴莶获莸莹莺莼萚萝萤营萦萧萨葱蒀蒇蒉蒋蒌蒏蓝蓟蓠蓣蓥蓦蔂蔷蔹蔺蔼蕰蕲蕴薮藓藴蘖虏虑虚虫虬虮虱虽虾虿蚀蚁蚂蚃蚕蚝蚬蛊蛎蛏蛮蛰蛱蛲蛳蛴蜕蜗蜡蝇蝈蝉蝎蝼蝾螀螨蟏衅衔补衬衮袄袅袆袜袭袯装裆裈裢裣裤裥褛褴襕见观觃规觅视觇览觉觊觋觌觍觎觏觐觑觞触觯訚詟誉誊讠计订讣认讥讦讧讨让讪讫讬训议讯记讱讲讳讴讵讶讷许讹论讻讼讽设访诀证诂诃评诅识诇诈诉诊诋诌词诎诏诐译诒诓诔试诖诗诘诙诚诛诜话诞诟诠诡询诣诤该详诧诨诩诪诫诬语诮误诰诱诲诳说诵诶请诸诹诺读诼诽课诿谀谁谂调谄谅谆谇谈谉谊谋谌谍谎谏谐谑谒谓谔谕谖谗谘谙谚谛谜谝谞谟谠谡谢谣谤谥谦谧谨谩谪谫谬谭谮谯谰谱谲谳谴谵谶豮贝贞负贠贡财责贤败账货质贩贪贫贬购贮贯贰贱贲贳贴贵贶贷贸费贺贻贼贽贾贿赀赁赂赃资赅赆赇赈赉赊赋赌赍赎赏赐赑赒赓赔赕赖赗赘赙赚赛赜赝赞赟赠赡赢赣赪赵赶趋趱趸跃跄跖跞践跶跷跸跹跻踊踌踪踬踯蹑蹒蹰蹿躏躜躯輼车轧轨轩轪轫转轭轮软轰轱轲轳轴轵轶轷轸轹轺轻轼载轾轿辀辁辂较辄辅辆辇辈辉辊辋辌辍辎辏辐辑辒输辔辕辖辗辘辙辚辞辟辩辫边辽达迁过迈运还这进远违连迟迩迳迹适选逊递逦逻遗遥邓邝邬邮邹邺邻郁郏郐郑郓郦郧郸酂酝酦酱酽酾酿醖采释里鉴銮錾钅钆钇针钉钊钋钌钍钎钏钐钑钒钓钔钕钖钗钘钙钚钛钜钝钞钟钠钡钢钣钤钥钦钧钨钩钪钫钬钭钮钯钰钱钲钳钴钵钶钷钸钹钺钻钼钽钾钿铀铁铂铃铄铅铆铇铈铉铊铋铌铍铎铏铐铑铒铓铔铕铖铗铘铙铚铛铜铝铞铟铠铡铢铣铤铥铦铧铨铩铪铫铬铭铮铯铰铱铲铳铴铵银铷铸铹铺铻铼铽链铿销锁锂锃锄锅锆锇锈锉锊锋锌锍锎锏锐锑锒锓锔锕锖锗锘错锚锛锜锝锞锟锠锡锢锣锤锥锦锧锨锩锪锫锬锭键锯锰锱锲锳锴锵锶锷锸锹锺锻锼锽锾锿镀镁镂镃镄镅镆镇镈镉镊镋镌镍镎镏镐镑镒镓镔镕镖镗镘镙镚镛镜镝镞镟镠镡镢镣镤镥镦镧镨镩镪镫镬镭镮镯镰镱镲镳镴镵镶长门闩闪闫闬闭问闯闰闱闲闳间闵闶闷闸闹闺闻闼闽闾闿阀阁阂阃阄阅阆阇阈阉阊阋阌阍阎阏阐阑阒阓阔阕阖阗阘阙阚阛队阳阴阵阶际陆陇陈陉陕陦陧陨险随隐隶隽难雇雏雠雳雾霁霉霡霭靓靔静靥鞑鞒鞯鞲韦韧韨韩韪韫韬韵页顶顷顸项顺须顼顽顾顿颀颁颂颃预颅领颇颈颉颊颋颌颍颎颏颐频颒颓颔颕颖颗题颙颚颛颜额颞颟颠颡颢颣颤颥颦颧风飏飐飑飒飓飔飕飖飗飘飙飚飞飨餍饣饤饥饦饧饨饩饪饫饬饭饮饯饰饱饲饳饴饵饶饷饸饹饺饻饼饽饾饿馀馁馂馃馄馅馆馇馈馉馊馋馌馍馎馏馐馑馒馓馔馕马驭驮驯驰驱驲驳驴驵驶驷驸驹驺驻驼驽驾驿骀骁骂骃骄骅骆骇骈骉骊骋验骍骎骏骐骑骒骓骔骕骖骗骘骙骚骛骜骝骞骟骠骡骢骣骤骥骦骧髅髋髌鬓鬶魇魉鱼鱽鱾鱿鲀鲁鲂鲃鲄鲅鲆鲇鲈鲉鲊鲋鲌鲍鲎鲏鲐鲑鲒鲓鲔鲕鲖鲗鲘鲙鲚鲛鲜鲝鲞鲟鲠鲡鲢鲣鲤鲥鲦鲧鲨鲩鲪鲫鲬鲭鲮鲯鲰鲱鲲鲳鲴鲵鲶鲷鲸鲹鲺鲻鲼鲽鲾鲿鳀鳁鳂鳃鳄鳅鳆鳇鳈鳉鳊鳋鳌鳍鳎鳏鳐鳑鳒鳓鳔鳕鳖鳗鳘鳙鳚鳛鳜鳝鳞鳟鳠鳡鳢鳣鳤鸟鸠鸡鸢鸣鸤鸥鸦鸧鸨鸩鸪鸫鸬鸭鸮鸯鸰鸱鸲鸳鸴鸵鸶鸷鸸鸹鸺鸻鸼鸽鸾鸿鹀鹁鹂鹃鹄鹅鹆鹇鹈鹉鹊鹋鹌鹍鹎鹏鹐鹑鹒鹓鹔鹕鹖鹗鹘鹙鹚鹛鹜鹝鹞鹟鹠鹡鹢鹣鹤鹥鹦鹧鹨鹩鹪鹫鹬鹭鹮鹯鹰鹱鹲鹳鹴鹾麦麸麹麺麽黄黉黡黩黪黾鼋鼌鼍鼗鼹齐齑齿龀龁龂龃龄龅龆龇龈龉龊龋龌龙龚龛龟鿎鿏鿒鿔鿭';
+  var HANT_T = '萬與醜專業叢東絲丟兩嚴喪個豐臨爲麗舉麼義烏樂喬習鄉書買亂爭於虧雲亙亞產畝親褻嚲億僅僕從侖倉儀們價衆優夥會傴傘偉傳俥俔傷倀倫傖僞佇體餘傭僉俠侶僥偵側僑儈儕儂儘俁儔儼倆儷倈儉債傾傯僂僨償儎儻儐儲儺兒兌兗黨蘭關興茲養獸囅內岡冊寫軍農馮衝決況凍淨悽準涼減湊凜幾鳳鳧憑凱兇擊鑿芻劃劉則剛創刪別剗剄剎劊㓨劌剴劑剮劍剝劇勸辦務勱動勵勁勞勢勳勩勻匭匱區醫華協單賣佔盧滷臥衛卻巹廠廳歷厲壓厭厙龎廁釐廂厴廈廚廄廝縣叄參靉靆雙發變敘疊臺葉號嘆嘰籲喫後嚇呂嗎唚噸聽啓吳吶嘸囈嘔嚦唄員咼嗆嗚詠嚨嚀噝吒諮鹹響啞噠嘵嗶噦譁噲嚌噥喲脣嘜嗊嘮啢嗩喚嘖嗇囀齧嘓囉嘽嘯餵噴嘍嚳囁噯噓嚶囑嚕囂團園囪圍圇國圖圓聖壙場壞塊堅壇壢壩塢墳墜壟壠壚壘墾堊墊埡墶壋塏堖塒壎堝塹墮壪牆壯聲殼壺壼處備復夠頭誇夾奪奩奐奮獎奧妝婦媽嫵嫗嬀姍奼婁婭嬈嬌孌娛媧嫺嫿嬰嬋嬸媼嬃嬡嬪嬙嬤孫學孿寧寶實寵審憲宮寬賓寢對尋導壽將爾塵嘗堯尷屍盡層屓屜屆屬屢屨嶼歲豈嶇崗峴嵐島巖嶺嶽崬巋嶨嶧峽嶢嶠崢巒峯嶗崍嶮嶄嶸嶔嶁巔鞏巰幣帥師幃帳簾幟帶幀幫幬幘幗冪幹並廣莊慶牀廬廡庫應廟龐廢廎廩開異棄弒張彌弳彎彈強歸當錄彠彥彲徹徵徑徠憶懺憂愾懷態慫憮慪悵愴憐總懟懌戀恆懇惡慟懨愷惻惱惲悅愨懸慳悞憫驚懼慘懲憊愜慚憚慣慍憤憒願懾憖懣懶懍戇戔戲戧戰戩戱戶撲託執擴捫掃揚擾撫拋摶摳掄搶護報擔擬攏揀擁攔擰撥擇掛摯攣掗撾撻挾撓擋撟掙擠揮撏挩撈損撿換搗據擄摑擲撣摻摜攬搵撳攙擱摟揯攪攜攝攄擺搖擯攤攖撐攆擷擼攛㩵擻攢敵敓斂斆數齋斕鬥斬斷無舊時曠暘曇暱晝曨顯晉曬曉曄暈暉暫曖術樸機殺雜權槓條來楊榪傑極構樅樞棗櫪梘棖槍楓梟櫃檸檉梔柵標棧櫛櫳棟櫨櫟欄樹棲慄樣欒椏橈楨檔榿橋樺檜槳樁樳夢檮棶槤檢梲欞槨槼櫝槧槶欏樿橢槮樓欖榲櫬櫚櫸樧檟檻檳櫧橫檣櫻櫫櫥櫓櫞檁歡歟歐殲歿殤殘殞殮殫殯毆毀轂畢斃氈毿氌氣氫氬氳匯漢湯洶溝沒灃漚瀝淪滄渢潙滬濘淚澩瀧瀘濼瀉潑澤涇潔灑窪浹淺漿澆湞溮濁測澮濟瀏滻渾滸濃潯濜塗湧涗濤澇淶漣潿渦溳渙滌潤澗漲澀澱淵淥漬瀆漸澠漁瀋滲溫遊灣溼濚潰濺漵漊潷滾滯灩灄滿瀅濾濫灤濱灘澦灠瀠瀟瀲濰潛瀦瀂瀾瀨瀕灝滅燈靈竈災燦煬爐燉煒熗點煉熾爍爛烴燭煙煩燒燁燴燙燼熱煥燜燾熅燻愛爺牘犛牽犧犢狀獷獁猶狽獮獰獨狹獅獪猙獄猻獫獵獼玀豬貓蝟獻獺璣璵瑒瑪瑋環現瑲璽琺瓏璫琿璡璉瑣瓊瑤璦璸瓔瓚甕甌電畫暢疇癤療瘧癘瘍癧瘲瘡瘋皰痾癰痙癢瘂癆瘓癇痲癡癉瘮瘞瘻癟癱癮癭癩癬癲皁皚皺皸盞鹽監蓋盜盤瞘眥矓睜睞瞼瞶瞞矚矯磯礬礦碭碼磚硨硯碸礪礱礫礎硜碩硤磽磑礄確磠礆礙磧磣鹼禮禡禕禰禎禱禍稟祿禪離禿稈種祕積稱穢穠穭稅穌穩穡穭窮竊竅窵窯竄窩窺竇窶豎競篤筍筆筧箋籠籩築篳篩簹箏籌篔籤篠簡籙簀篋籜籮簞簫簣簍籃籛籬籪籟糴類秈糶糲粵糞糧糉糝餱餈緊縶縕緪糹糾紆紅紂纖紇約級紈纊紀紉緯紜紘純紕紗綱納紝縱綸紛紙紋紡紵紖紐紓線紺紲紱練組紳細織終縐絆紼絀紹繹經紿綁絨結絝繞絰絎繪給絢絳絡絕絞統綆綃絹繡綌綏絛繼綈績緒綾緓續綺緋綽鞝緄繩維綿綬繃綢綯綹綣綜綻綰綠綴緇緙緗緘緬纜緹緲緝縕繢緦綞緞緶線緱縋緩締縷編緡緣縉縛縟縝縫縗縞纏縭縊縑繽縹縵縲纓縮繆繅纈繚繕繒繮繾繰繯繳纘罌網羅罰罷羆羈羥羨羣翹翽翬耮耬聳恥聶聾職聹聯聵聰肅腸膚骯餚腎腫脹脅膽勝朧腖臚脛膠脈膾髒臍腦膿臠腳脫腡臉臘醃膕齶膩靦膃騰臏羶臢輿艤艦艙艫艱豔藝節羋薌蕪蘆蓯葦藶莧萇蒼薴蘇薴蘋範莖蘢蔦塋煢繭荊薦薘莢蕘蓽萴蕎薈薺蕩榮葷滎犖熒蕁藎蓀蔭蕒葒葤藥蒞萊蓮蒔萵薟獲蕕瑩鶯蓴蘀蘿螢營縈蕭薩蔥蒕蕆蕢蔣蔞醟藍薊蘺蕷鎣驀虆薔蘞藺藹薀蘄蘊藪蘚蘊櫱虜慮虛蟲虯蟣蝨雖蝦蠆蝕蟻螞蠁蠶蠔蜆蠱蠣蟶蠻蟄蛺蟯螄蠐蛻蝸蠟蠅蟈蟬蠍螻蠑螿蟎蠨釁銜補襯袞襖嫋褘襪襲襏裝襠褌褳襝褲襉褸襤襴見觀覎規覓視覘覽覺覬覡覿覥覦覯覲覷觴觸觶誾讋譽謄訁計訂訃認譏訐訌討讓訕訖託訓議訊記訒講諱謳詎訝訥許訛論訩訟諷設訪訣證詁訶評詛識詗詐訴診詆謅詞詘詔詖譯詒誆誄試詿詩詰詼誠誅詵話誕詬詮詭詢詣諍該詳詫諢詡譸誡誣語誚誤誥誘誨誑說誦誒請諸諏諾讀諑誹課諉諛誰諗調諂諒諄誶談讅誼謀諶諜謊諫諧謔謁謂諤諭諼讒諮諳諺諦謎諞諝謨讜謖謝謠謗諡謙謐謹謾謫譾謬譚譖譙讕譜譎讞譴譫讖豶貝貞負貟貢財責賢敗賬貨質販貪貧貶購貯貫貳賤賁貰貼貴貺貸貿費賀貽賊贄賈賄貲賃賂贓資賅贐賕賑賚賒賦賭齎贖賞賜贔賙賡賠賧賴賵贅賻賺賽賾贗贊贇贈贍贏贛赬趙趕趨趲躉躍蹌蹠躒踐躂蹺蹕躚躋踴躊蹤躓躑躡蹣躕躥躪躦軀轀車軋軌軒軑軔轉軛輪軟轟軲軻轤軸軹軼軤軫轢軺輕軾載輊轎輈輇輅較輒輔輛輦輩輝輥輞輬輟輜輳輻輯轀輸轡轅轄輾轆轍轔辭闢辯辮邊遼達遷過邁運還這進遠違連遲邇逕跡適選遜遞邐邏遺遙鄧鄺鄔郵鄒鄴鄰鬱郟鄶鄭鄆酈鄖鄲酇醞醱醬釅釃釀醞採釋裏鑑鑾鏨釒釓釔針釘釗釙釕釷釺釧釤鈒釩釣鍆釹鍚釵鈃鈣鈈鈦鉅鈍鈔鍾鈉鋇鋼鈑鈐鑰欽鈞鎢鉤鈧鈁鈥鈄鈕鈀鈺錢鉦鉗鈷鉢鈳鉕鈽鈸鉞鑽鉬鉭鉀鈿鈾鐵鉑鈴鑠鉛鉚鉋鈰鉉鉈鉍鈮鈹鐸鉶銬銠鉺鋩錏銪鋮鋏鋣鐃銍鐺銅鋁銱銦鎧鍘銖銑鋌銩銛鏵銓鎩鉿銚鉻銘錚銫鉸銥鏟銃鐋銨銀銣鑄鐒鋪鋙錸鋱鏈鏗銷鎖鋰鋥鋤鍋鋯鋨鏽銼鋝鋒鋅鋶鐦鐧銳銻鋃鋟鋦錒錆鍺鍩錯錨錛錡鍀錁錕錩錫錮鑼錘錐錦鑕鍁錈鍃錇錟錠鍵鋸錳錙鍥鍈鍇鏘鍶鍔鍤鍬鍾鍛鎪鍠鍰鎄鍍鎂鏤鎡鐨鎇鏌鎮鎛鎘鑷钂鐫鎳鎿鎦鎬鎊鎰鎵鑌鎔鏢鏜鏝鏍鏰鏞鏡鏑鏃鏇鏐鐔钁鐐鏷鑥鐓鑭鐠鑹鏹鐙鑊鐳鐶鐲鐮鐿鑔鑣鑞鑱鑲長門閂閃閆閈閉問闖閏闈閒閎間閔閌悶閘鬧閨聞闥閩閭闓閥閣閡閫鬮閱閬闍閾閹閶鬩閿閽閻閼闡闌闃闠闊闋闔闐闒闕闞闤隊陽陰陣階際陸隴陳陘陝隯隉隕險隨隱隸雋難僱雛讎靂霧霽黴霢靄靚靝靜靨韃鞽韉韝韋韌韍韓韙韞韜韻頁頂頃頇項順須頊頑顧頓頎頒頌頏預顱領頗頸頡頰頲頜潁熲頦頤頻頮頹頷頴穎顆題顒顎顓顏額顳顢顛顙顥纇顫顬顰顴風颺颭颮颯颶颸颼颻飀飄飆飈飛饗饜飠飣飢飥餳飩餼飪飫飭飯飲餞飾飽飼飿飴餌饒餉餄餎餃餏餅餑餖餓餘餒餕餜餛餡館餷饋餶餿饞饁饃餺餾饈饉饅饊饌饢馬馭馱馴馳驅馹駁驢駔駛駟駙駒騶駐駝駑駕驛駘驍罵駰驕驊駱駭駢驫驪騁驗騂駸駿騏騎騍騅騌驌驂騙騭騤騷騖驁騮騫騸驃騾驄驏驟驥驦驤髏髖髕鬢鬹魘魎魚魛魢魷魨魯魴䰾魺鮁鮃鮎鱸鮋鮓鮒鮊鮑鱟鮍鮐鮭鮚鮳鮪鮞鮦鰂鮜鱠鱭鮫鮮鮺鯗鱘鯁鱺鰱鰹鯉鰣鰷鯀鯊鯇鮶鯽鯒鯖鯪鯕鯫鯡鯤鯧鯝鯢鯰鯛鯨鰺鯴鯔鱝鰈鰏鱨鯷鰮鰃鰓鱷鰍鰒鰉鰁鱂鯿鰠鰲鰭鰨鰥鰩鰟鰜鰳鰾鱈鱉鰻鰵鱅䲁鰼鱖鱔鱗鱒鱯鱤鱧鱣䲘鳥鳩雞鳶鳴鳲鷗鴉鶬鴇鴆鴣鶇鸕鴨鴞鴦鴒鴟鴝鴛鷽鴕鷥鷙鴯鴰鵂鴴鵃鴿鸞鴻鵐鵓鸝鵑鵠鵝鵒鷳鵜鵡鵲鶓鵪鵾鵯鵬鵮鶉鶊鵷鷫鶘鶡鶚鶻鶖鷀鶥鶩鷊鷂鶲鶹鶺鷁鶼鶴鷖鸚鷓鷚鷯鷦鷲鷸鷺䴉鸇鷹鸌鸏鸛鸘鹺麥麩麴麪麼黃黌黶黷黲黽黿鼂鼉鞀鼴齊齏齒齔齕齗齟齡齙齠齜齦齬齪齲齷龍龔龕龜䃮䥑鿓鎶鉨';
+  var HANT_MAP = {};
+  for (var hi = 0; hi < HANT_S.length; hi++) HANT_MAP[HANT_S.charAt(hi)] = HANT_T.charAt(hi);
+  function toHant(text) {
+    if (!text) return text;
+    var str = String(text), out = '';
+    for (var i = 0; i < str.length; i++) { var c = str.charAt(i); out += HANT_MAP[c] || c; }
+    return out;
+  }
+  /* 繁體 옵션: 저장된 선택이 있으면 그 값, 없으면 중국어(zh) 화면에서 홍콩/중국(HK) 시장일 때 기본 켜짐 */
+  function useHant() {
+    var p = store.get('stg_hant');
+    if (p === '1') return true;
+    if (p === '0') return false;
+    return state.lang === 'zh' && state.country === 'HK';
+  }
+  function hant(text) { return (state.lang === 'zh' && useHant() && text != null) ? toHant(text) : text; }
+
   function t(k, vars) {
     var s = I18N[state.lang][k];
     if (s == null) s = I18N.ko[k] || k;
-    return String(s).replace(/\{(\w+)\}/g, function (m, key) { return (vars && vars[key] != null) ? vars[key] : ''; });
+    return hant(String(s).replace(/\{(\w+)\}/g, function (m, key) { return (vars && vars[key] != null) ? vars[key] : ''; }));
   }
   var LANGS = ['en', 'ko', 'ja', 'zh', 'id'];
   var LANG_NAME = { ko: '한국어', en: 'English', ja: '日本語', zh: '简体中文', id: 'Bahasa Indonesia' };
   function L() { return state.lang === 'en'; }
   function langField(o, key) {
     if (!o) return '';
-    if (state.lang === 'ko') return o[key];
+    if (state.lang === 'ko') return hant(o[key]);
     var v = o[key + '_' + state.lang];
-    if (v != null && v !== '') return v;
-    return o[key + '_en'] || o[key] || '';
+    if (v != null && v !== '') return hant(v);
+    return hant(o[key + '_en'] || o[key] || '');
   }
   function langList(s, key) {
     var v = s[key + '_' + state.lang];
-    if (v && Object.prototype.toString.call(v) === '[object Array]') return v;
-    if (state.lang === 'ko') return s[key] || [];
-    return s[key + '_en'] || s[key] || [];
+    var arr;
+    if (v && Object.prototype.toString.call(v) === '[object Array]') arr = v;
+    else if (state.lang === 'ko') arr = s[key] || [];
+    else arr = s[key + '_en'] || s[key] || [];
+    return (state.lang === 'zh' && useHant()) ? arr.map(function (x) { return toHant(x); }) : arr;
   }
   function nmOf(x) {
     if (!x) return '';
     if (state.lang === 'ko') return x.name_ko || x.name || x.name_en || '';
     if (state.lang === 'en') return x.name_en || x.name || '';
-    return x['name_' + state.lang] || x.name_en || x.name || '';
+    return hant(x['name_' + state.lang] || x.name_en || x.name || '');
   }
 
   /* ================= state ================= */
@@ -1215,7 +1288,7 @@
 
   /* ================= helpers ================= */
   function $(id) { return document.getElementById(id); }
-  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]; }); }
+  function esc(s) { var out = String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]; }); return (state.lang === 'zh' && useHant()) ? toHant(out) : out; }
   function group3(n) { var v = Math.round(Number(n)); return String(Math.abs(v)).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
   function dec(n, d) { var v = Number(n); if (!isFinite(v)) return '-'; return v.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d }); }
   /* 통화별 표시 — 신규 6개국(TWD·INR·CAD·AUD·IDR) + 유럽 종목별 통화(EUR·GBP·CHF·DKK·SEK·NOK) */
@@ -1323,8 +1396,8 @@
   var toastTimer = null;
   function toast(msg) { var el = $('toast'); el.textContent = msg; el.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(function () { el.classList.remove('show'); }, 2200); }
   function curMeta() { return META.markets[state.country]; }
-  function curStocks() { return MKTS[state.country].stocks || []; }
-  function curMovers() { return MKTS[state.country].tier_movers || []; }
+  function curStocks() { return (MKTS[state.country] || {}).stocks || []; }
+  function curMovers() { return (MKTS[state.country] || {}).tier_movers || []; }
 
   function gradeTheme(g) { var arr = (META.markets[state.country].grade_scale || []).filter(function (x) { return x.grade === g; }); return arr.length ? (langField(arr[0], 'theme') || arr[0].theme) : ''; }
   function tvShort(f) { var x = st(f, 'tv_state'); var parts = String(x).split('— '); return parts.length > 1 ? parts[parts.length - 1] : x; }
@@ -1438,16 +1511,42 @@
     if (!$('basisModal').hidden && state.detail) { var sb = BY[state.detail.mk][state.detail.ticker]; $('basisTitle').textContent = sb.model === 'etf4' ? t('basis_title4') : t('basis_title'); $('basisBody').innerHTML = basisHTML(sb); }
     if (!$('loginModal').hidden) { renderLoginTexts(); updateLoginBtn(); }
   }
+  function applyHantChange() {
+    renderAll();
+    if (state.detail) renderDetail(BY[state.detail.mk][state.detail.ticker]);
+    if (!$('basisModal').hidden && state.detail) { var sb = BY[state.detail.mk][state.detail.ticker]; $('basisBody').innerHTML = basisHTML(sb); }
+    if (!$('loginModal').hidden) renderLoginTexts();
+  }
+  function toggleHant() {
+    store.set('stg_hant', useHant() ? '0' : '1');
+    applyHantChange();
+  }
   /* 시장 선택 10개 전부 노출: 첫 번째는 US, 나머지는 화면 표시 라벨 알파벳순(AU · CA · CN/HK · EU · ID · IN · JP · KR · TW) */
   var COUNTRY_ORDER = ['US', 'AU', 'CA', 'HK', 'EU', 'ID', 'IN', 'JP', 'KR', 'TW'];
   var FLAGS = { US: '🇺🇸', KR: '🇰🇷', JP: '🇯🇵', HK: '🇭🇰', TW: '🇹🇼', IN: '🇮🇳', CA: '🇨🇦', AU: '🇦🇺', EU: '🇪🇺', ID: '🇮🇩' };
   var COUNTRY_TAG = { US: 'US', KR: 'KR', JP: 'JP', HK: 'CN/HK', TW: 'TW', IN: 'IN', CA: 'CA', AU: 'AU', EU: 'EU', ID: 'ID' };
   function selectCountry(k) {
     if (state.country === k) return;
+    var prev = state.country;
     state.country = k; state.q = '';
     $('search').value = ''; $('searchClear').classList.remove('show');
     store.set('stg_country', k);
-    renderAll();
+    if (marketLoaded(k)) { renderAll(); return; }
+    /* lazy 빌드: 헤더·등급 분포는 바로 전환하고, 보드는 시장 JSON을 받아올 때까지 로딩 안내 */
+    renderHeader(); renderChips(); renderLoading();
+    ensureMarket(k).then(function () {
+      if (state.country !== k) return;
+      renderAll();
+    }).catch(function () {
+      if (state.country !== k) return;
+      state.country = prev; store.set('stg_country', prev);
+      renderAll(); toast(t('err_network'));
+    });
+  }
+  function renderLoading() {
+    var sec = $('moversSection'); if (sec) sec.innerHTML = '';
+    var rl = $('resultLine'); if (rl) rl.textContent = '';
+    var b = $('board'); if (b) b.innerHTML = '<div class="no-result" role="status">' + esc(t('loading_market')) + '</div>';
   }
   function renderHeader() {
     document.documentElement.lang = state.lang;
@@ -1475,7 +1574,16 @@
       b.addEventListener('click', function () { setLang(lg); });
       ls.appendChild(b);
     });
-    var m = curMeta(); var ix = MKTS[state.country].indices || [];
+    if (state.lang === 'zh') {
+      var hb = document.createElement('button');
+      hb.type = 'button'; hb.className = 'hant-btn'; hb.textContent = '繁';
+      hb.setAttribute('aria-pressed', useHant() ? 'true' : 'false');
+      hb.setAttribute('aria-label', '繁體中文'); hb.title = '繁體中文';
+      hb.style.cssText = 'min-width:30px;padding:0 5px;font-size:11px;font-weight:800;color:' + (useHant() ? 'var(--brand-ink)' : 'var(--quiet)') + ';background:' + (useHant() ? 'var(--brand)' : 'transparent') + ';border-radius:999px;height:26px;';
+      hb.addEventListener('click', function () { toggleHant(); });
+      ls.appendChild(hb);
+    }
+    var m = curMeta(); var ix = (MKTS[state.country] || {}).indices || [];
     var sub = $('brandSub');
     if (sub && m.base_date) sub.textContent = 'stocktierglobal.com · ' + String(m.base_date).slice(5) + ' ' + t('close_word');
     var bar = $('indexBar'); bar.className = 'index-bar' + (ix.length === 1 ? ' n1' : (ix.length === 2 ? ' n2' : ''));
@@ -1648,7 +1756,6 @@
   var RULES_TEXT = {
     KR: {
       ko: [
-        ['<b>유니버스</b> — 코스피 시가총액 상위 200 풀에서 거래대금 상위 50종목(우선주·스팩·관리종목·거래정지 제외) + 코스닥 거래대금 상위 30종목(상장 이력 120거래일 미만 제외). 총 80종목.'],
         ['<b>5대 영역 100점</b> — 추세·위치 25 + 지수 대비 상대강도 25 + 수급·거래량 25 + 모멘텀 15 + 가치 10.'],
         ['<b>등급</b> — S 88+ (총점 88+·상대강도 20+·추세 20+·정배열 모두 충족) / A 70~87 / B 55~69 / C 55 미만. 상대강도 10점 이하 최대 A, 0점 최대 B, 60·120일선 하락 역배열 최대 A, 볼린저 하단 터치 후 양봉 전환 없으면 최대 B, 정배열 미충족 주식·당일 +7% 급등 최대 B, 손익비 1.5 미만 1단계 강등(단, 70점 이상으로 상한 게이트 적용 시 B 유지).'],
         ['<b>가격대</b> — 최근 120거래일 일봉(20/60/120일선, 볼린저밴드(20,2), RSI(14), ATR(14))으로 산출. 표시 %는 지지 참고대 평균 대비 거리.'],
@@ -1656,7 +1763,6 @@
         ['<b>등급 변동(Tier Movers)</b> — 최신 종가일(T)과 직전 거래일(T-1)을 같은 엔진으로 계산해 등급이 바뀐 종목. T-1 수급은 최근 5거래일 스냅샷에서 당일을 제외한 4거래일, 밸류에이션은 최신 펀더멘털을 동일 적용.']
       ],
       en: [
-        ['<b>Universe</b> — KOSPI top 50 by trading value from the top-200 market-cap pool (preferred shares, SPACs, managed/halted names excluded) + KOSDAQ top 30 by trading value (listed ≥120 sessions). 80 names in total.'],
         ['<b>5-axis 100 points</b> — Trend & position 25 + Relative strength vs index 25 + Volume &amp; Flow 25 + Momentum 15 + Valuation 10.'],
         ['<b>Grades</b> — S ≥88 (total 88+, RS 20+, trend 20+, bullish alignment) / A 70–87 / B 55–69 / C &lt;55. RS ≤10 → max A, RS 0 → max B; falling 60/120-day bear alignment → max A; lower-band touch without bullish reversal → max B; stocks without bullish alignment or up ≥7% today → max B; risk/reward &lt;1.5 → one-step downgrade (a 70+ score capped at B stays at B).'],
         ['<b>Reference levels</b> — 120 sessions of daily OHLCV (20/60/120-day MAs, Bollinger 20,2, RSI 14, ATR 14). Percentages are measured against the support-zone average.'],
@@ -1664,7 +1770,6 @@
         ['<b>Tier Movers</b> — Latest close (T) and the previous session (T-1) are scored by the same engine. T-1 volume & flow uses the 4 prior sessions of the latest 5-day snapshot; valuation uses the same latest fundamentals.']
       ],
       ja: [
-        ['<b>ユニバース</b> — KOSPI時価総額上位200銘柄プールから売買代金上位50銘柄（優先株・SPAC・管理銘柄・売買停止は除外）＋KOSDAQ売買代金上位30銘柄（上場120営業日未満は除外）。計80銘柄。'],
         ['<b>5軸100点</b> — トレンド・位置 25 ＋ 指数比相対強度 25 ＋ 需給・出来高 25 ＋ モメンタム 15 ＋ バリュエーション 10。'],
         ['<b>評価</b> — S 88+（総合88+・相対強度20+・トレンド20+・順配列のすべて充足）／A 70〜87／B 55〜69／C 55未満。相対強度10点以下は上限A、0点は上限B、60・120日線下落の逆配列は上限A、下バンドタッチ後に陽線転換なしは上限B、順配列なしの個別株・当日+7%以上の急騰は上限B、リスクリワード1.5未満は1段階格下げ（ただし70点以上で上限制限の銘柄はB維持）。'],
         ['<b>参考価格帯</b> — 直近120営業日の日足（20/60/120日線、ボリンジャーバンド(20,2)、RSI(14)、ATR(14)）で算出。表示%はサポート参考帯平均比。'],
@@ -1672,7 +1777,6 @@
         ['<b>格付変動(Tier Movers)</b> — 最新終値日(T)と前営業日(T-1)を同じエンジンで計算し格付が変わった銘柄。T-1の需給は直近5営業日スナップショットから当日を除く4営業日、バリュエーションは最新ファンダメンタルを同様に適用。']
       ],
       zh: [
-        ['<b>标的范围</b> — 从KOSPI市值前200只中按成交额取前50（剔除优先股、SPAC、管理类及停牌股）＋KOSDAQ成交额前30（上市不足120个交易日剔除）。共80只。'],
         ['<b>五轴100分</b> — 趋势与位置 25 ＋ 相对指数强度 25 ＋ 资金与成交量 25 ＋ 动量 15 ＋ 估值 10。'],
         ['<b>等级</b> — S 88+（总分88+、相对强度20+、趋势20+且多头排列全部满足）／A 70~87／B 55~69／C 55以下。相对强度≤10分最高A、0分最高B，60/120日均线下行空头排列最高A，触及布林下轨后未收阳线最高B，未形成多头排列的个股·当日大涨+7%以上最高B，盈亏比低于1.5降一档（但70分以上已受上限B限制的标的维持B）。'],
         ['<b>参考价位</b> — 以近120个交易日日线（20/60/120日均线、布林带(20,2)、RSI(14)、ATR(14)）计算。所示%为相对支撑参考区均值的距离。'],
@@ -1682,7 +1786,6 @@
     },
     US: {
       ko: [
-        ['<b>유니버스</b> — v6 5장 미국 181종목/ETF: 지수·배당·섹터·채권·커버드콜 ETF 23 + 레버리지·인버스 ETF 6 + AI·반도체·메모리·파운드리·소프트웨어 41 + 빅테크·플랫폼·고변동 성장주 61 + 균형형 섹터 주도주 50.'],
         ['<b>5대 영역 100점(개별주)</b> — 추세 25 + 지수 대비 상대강도 25 + 거래대금·자금유입 25 + 모멘텀 15 + 가치 10. 미국 주식은 일별 투자자별 수급 데이터가 제한되어 거래대금 급증도(15)+5일 거래대금 추세(10)로 대체.'],
         ['<b>ETF 4축 100점</b> — 추세·이평선 30 + 기초지수 대비 상대강도 30 + 거래대금·자금유입 25 + RSI/변동성 모멘텀 15 (ATR 6% 이상 고변동성은 모멘텀 상한 8). 개별주 PER/PBR·수급 미적용.'],
         ['<b>레버리지·인버스 ETF</b> — 최대 B등급 상한, 하방 이탈 참고선 이탈폭 상한(지지 평균 대비 −8%), 일간 수익률 감쇠 경고 표시. 인버스는 기초지수 역방향 기준.'],
@@ -1691,7 +1794,6 @@
         ['<b>데이터</b> — Yahoo Finance chart(일봉 OHLCV)·quoteSummary(PER·PBR·시총·섹터). 섹터 평균은 시총 가중 조화평균(구성 2종목 미만 섹터는 미국 전체 평균으로 대체).']
       ],
       en: [
-        ['<b>Universe</b> — v6 US 181 names: index/dividend/sector/bond/covered-call ETFs 23 + leveraged/inverse ETFs 6 + AI/semis/memory/foundry/software 41 + Big Tech/platform/high-volatility growth 61 + balanced sector leaders 50.'],
         ['<b>5-axis 100 points (stocks)</b> — Trend 25 + Relative strength vs index 25 + Volume &amp; Flow 25 + Momentum 15 + Valuation 10. US investor-level flow is limited, so trading-value surge (15) and 5-day trading-value trend (10) are used instead.'],
         ['<b>ETF 4-axis 100 points</b> — Trend/averages 30 + Relative strength vs underlying index 30 + Volume &amp; Flow 25 + RSI/volatility momentum 15 (ATR ≥6% caps momentum at 8). Company PER/PBR and investor flow are not applied.'],
         ['<b>Leveraged / inverse ETFs</b> — capped at grade B; exit-distance cap (downside exit limited to −8% below the support average); daily-reset volatility-decay warning. Inverse products are measured against the inverted underlying index.'],
@@ -1700,7 +1802,6 @@
         ['<b>Data</b> — Yahoo Finance chart (daily OHLCV) and quoteSummary (PER, PBR, market cap, sector). Sector averages are cap-weighted harmonic means; single-stock sectors fall back to the US universe average.']
       ],
       ja: [
-        ['<b>ユニバース</b> — v6 米国181銘柄/ETF：指数・配当・セクター・債券・カバードコールETF 23 ＋ レバレッジ・インバースETF 6 ＋ AI・半導体・メモリ・ファウンドリ・ソフトウェア 41 ＋ ビッグテック・プラットフォーム・高ボラ成長株 61 ＋ バランス型セクターリーダー 50。'],
         ['<b>5軸100点（個別株）</b> — トレンド 25 ＋ 指数比相対強度 25 ＋ 売買代金・資金流入 25 ＋ モメンタム 15 ＋ バリュエーション 10。米国株は投資家別の日次需給が限られるため、売買代金急増度(15)＋5日売買代金トレンド(10)で代替。'],
         ['<b>ETF 4軸100点</b> — トレンド・移動平均 30 ＋ 基礎指数比相対強度 30 ＋ 売買代金・資金流入 25 ＋ RSI/ボラティリティ・モメンタム 15（ATR 6%以上の高ボラはモメンタム上限8）。個別株PER/PBR・需給は非適用。'],
         ['<b>レバレッジ・インバースETF</b> — 上限B評価、下値離脱参考線の乖離幅上限（サポート平均比 −8%）、日次リターン減衰の警告を表示。インバースは基礎指数の逆方向基準。'],
@@ -1709,7 +1810,6 @@
         ['<b>データ</b> — Yahoo Finance chart（日足OHLCV）・quoteSummary（PER・PBR・時価総額・セクター）。セクター平均は時価総額加重調和平均（構成2銘柄未満は米国全体平均で代替）。']
       ],
       zh: [
-        ['<b>标的范围</b> — v6 美股181只/ETF：指数·红利·板块·债券·备兑ETF 23 ＋ 杠杆·反向ETF 6 ＋ AI·半导体·存储·晶圆代工·软件 41 ＋ 大型科技·平台·高波动成长股 61 ＋ 均衡型板块龙头 50。'],
         ['<b>五轴100分（个股）</b> — 趋势 25 ＋ 相对指数强度 25 ＋ 成交额与资金流向 25 ＋ 动量 15 ＋ 估值 10。美股缺少每日投资者分类数据，改用成交额激增度(15)＋5日成交额趋势(10)替代。'],
         ['<b>ETF 四轴100分</b> — 趋势·均线 30 ＋ 相对基础指数强度 30 ＋ 成交额与资金流向 25 ＋ RSI/波动动量 15（ATR≥6%时动量上限8）。不适用个股PER/PBR与资金分类。'],
         ['<b>杠杆·反向ETF</b> — 最高B级，适用下行离场参考线跌幅上限（支撑均值下方−8%），并显示每日收益损耗警示。反向产品以基础指数反向为基准。'],
@@ -1720,7 +1820,6 @@
     },
     JP: {
       ko: [
-        ['<b>유니버스</b> — 도쿄증권거래소 대표 대형주 51종목: 반도체·전자·IT·통신 21 + 자동차·중공업·소재·에너지 8 + 금융·상사·부동산 10 + 소비재·헬스케어·엔터 12. Yahoo Finance 1년 일봉(최신 거래일이 닛케이 225와 일치)과 펀더멘털 조회가 안정적인 종목만 편입.'],
         ['<b>5대 영역 100점</b> — 추세·위치 25 + 닛케이 225 대비 상대강도 25 + 거래대금·자금유입 25 + 모멘텀 15 + 가치 10. 일본 주식은 일별 투자자별 수급 데이터가 제한되어 거래대금 급증도(15)+5일 거래대금 추세(10)로 대체.'],
         ['<b>등급</b> — S 88+ (총점 88+·상대강도 20+·추세 20+·정배열 모두 충족) / A 70~87 / B 55~69 / C 55 미만. 상대강도 10점 이하 최대 A, 0점 최대 B, 60·120일선 하락 역배열 최대 A, 볼린저 하단 터치 후 양봉 전환 없으면 최대 B, 정배열 미충족 주식·당일 +7% 급등 최대 B, 손익비 1.5 미만 1단계 강등(단, 70점 이상으로 상한 게이트 적용 시 B 유지).'],
         ['<b>가격대</b> — 최근 일봉(20/60/120일선, 볼린저밴드(20,2), RSI(14), ATR(14))으로 산출. 엔화(¥) 정수 표시, 표시 %는 지지 참고대 평균 대비 거리.'],
@@ -1729,7 +1828,6 @@
         ['<b>데이터</b> — Yahoo Finance chart(일봉 OHLCV)·quoteSummary(PER·PBR·시총·섹터). 도쿄 정규장(09:00–15:30 JST) 종가 기준.']
       ],
       en: [
-        ['<b>Universe</b> — 51 Tokyo Stock Exchange large caps: semiconductors/electronics/IT/telecom 21 + autos/heavy industry/materials/energy 8 + finance/trading houses/real estate 10 + consumer/healthcare/entertainment 12. Only names with a complete Yahoo Finance 1-year daily history (latest session matches the Nikkei 225) and stable fundamentals are included.'],
         ['<b>5-axis 100 points</b> — Trend & position 25 + Relative strength vs Nikkei 225 25 + Volume &amp; Flow 25 + Momentum 15 + Valuation 10. Japanese investor-level flow is limited, so trading-value surge (15) and 5-day trading-value trend (10) are used instead.'],
         ['<b>Grades</b> — S ≥88 (total 88+, RS 20+, trend 20+, bullish alignment) / A 70–87 / B 55–69 / C &lt;55. RS ≤10 → max A, RS 0 → max B; falling 60/120-day bear alignment → max A; lower-band touch without bullish reversal → max B; stocks without bullish alignment or up ≥7% today → max B; risk/reward &lt;1.5 → one-step downgrade (a 70+ score capped at B stays at B).'],
         ['<b>Reference levels</b> — daily OHLCV (20/60/120-day MAs, Bollinger 20,2, RSI 14, ATR 14). Prices are shown in yen (¥, integer); percentages are measured against the support-zone average.'],
@@ -1738,7 +1836,6 @@
         ['<b>Data</b> — Yahoo Finance chart (daily OHLCV) and quoteSummary (PER, PBR, market cap, sector). Tokyo regular session (09:00–15:30 JST) close.']
       ],
       ja: [
-        ['<b>ユニバース</b> — 東京証券取引所の代表的な大型株51銘柄：半導体・電子・IT・通信 21 ＋ 自動車・重工業・素材・エネルギー 8 ＋ 金融・商社・不動産 10 ＋ 消費財・ヘルスケア・エンタメ 12。Yahoo Financeの1年日足（最新取引日が日経平均と一致）とファンダメンタル取得が安定した銘柄のみ採用。'],
         ['<b>5軸100点</b> — トレンド・位置 25 ＋ 日経平均比相対強度 25 ＋ 売買代金・資金流入 25 ＋ モメンタム 15 ＋ バリュエーション 10。日本株は投資家別の日次需給が限られるため、売買代金急増度(15)＋5日売買代金トレンド(10)で代替。'],
         ['<b>評価</b> — S 88+（総合88+・相対強度20+・トレンド20+・順配列のすべて充足）／A 70〜87／B 55〜69／C 55未満。相対強度10点以下は上限A、0点は上限B、60・120日線下落の逆配列は上限A、下バンドタッチ後に陽線転換なしは上限B、順配列なしの個別株・当日+7%以上の急騰は上限B、リスクリワード1.5未満は1段階格下げ（ただし70点以上で上限制限の銘柄はB維持）。'],
         ['<b>参考価格帯</b> — 日足（20/60/120日線、ボリンジャーバンド(20,2)、RSI(14)、ATR(14)）で算出。円（¥）整数表示、表示%はサポート参考帯平均比。'],
@@ -1747,7 +1844,6 @@
         ['<b>データ</b> — Yahoo Finance chart（日足OHLCV）・quoteSummary（PER・PBR・時価総額・セクター）。東京通常取引（09:00–15:30 JST）終値基準。']
       ],
       zh: [
-        ['<b>标的范围</b> — 东京证券交易所代表大型股51只：半导体·电子·IT·通信 21 ＋ 汽车·重工业·材料·能源 8 ＋ 金融·商社·房地产 10 ＋ 消费·医疗健康·娱乐 12。仅收录 Yahoo Finance 1年日线完整（最新交易日与日经225一致）且基本面数据稳定的标的。'],
         ['<b>五轴100分</b> — 趋势与位置 25 ＋ 相对日经225强度 25 ＋ 成交额与资金流向 25 ＋ 动量 15 ＋ 估值 10。日本股票缺少每日投资者分类数据，改用成交额激增度(15)＋5日成交额趋势(10)替代。'],
         ['<b>等级</b> — S 88+（总分88+、相对强度20+、趋势20+且多头排列全部满足）／A 70~87／B 55~69／C 55以下。相对强度≤10分最高A、0分最高B，60/120日均线下行空头排列最高A，触及布林下轨后未收阳线最高B，未形成多头排列的个股·当日大涨+7%以上最高B，盈亏比低于1.5降一档（但70分以上已受上限B限制的标的维持B）。'],
         ['<b>参考价位</b> — 以日线（20/60/120日均线、布林带(20,2)、RSI(14)、ATR(14)）计算。以日元(¥)整数显示，所示%为相对支撑参考区均值的距离。'],
@@ -1758,7 +1854,6 @@
     },
     HK: {
       ko: [
-        ['<b>유니버스</b> — 홍콩증권거래소 대표 중국·홍콩 대형주 50종목: 인터넷·플랫폼·게임 11 + 반도체·하드웨어·전기차 11 + 금융·보험 10 + 통신·에너지·소재·부동산 8 + 소비재·헬스케어 10. 1년 일봉(최신 거래일이 항셍지수와 일치)과 펀더멘털 조회가 안정적인 종목만 편입(상장 120거래일 미만·ETF 제외).'],
         ['<b>5대 영역 100점</b> — 추세·위치 25 + 항셍지수 대비 상대강도 25 + 거래대금·자금유입 25 + 모멘텀 15 + 가치 10. 수급은 거래대금 급증도(15)+5일 거래대금 추세(10)로 대체.'],
         ['<b>등급</b> — S 88+ (총점 88+·상대강도 20+·추세 20+·정배열 모두 충족) / A 70~87 / B 55~69 / C 55 미만. 상대강도 10점 이하 최대 A, 0점 최대 B, 60·120일선 하락 역배열 최대 A, 볼린저 하단 터치 후 양봉 전환 없으면 최대 B, 정배열 미충족 주식·당일 +7% 급등 최대 B, 손익비 1.5 미만 1단계 강등(단, 70점 이상으로 상한 게이트 적용 시 B 유지).'],
         ['<b>가격대</b> — 최근 일봉(20/60/120일선, 볼린저밴드(20,2), RSI(14), ATR(14))으로 산출. 홍콩달러(HK$) 소수 2자리 표시. 반일 거래일(크리스마스 이브 오전장 등)은 거래량을 정규장 기준으로 환산.'],
@@ -1767,7 +1862,6 @@
         ['<b>데이터</b> — Yahoo Finance chart(일봉 OHLCV)·quoteSummary(PER·PBR·시총·섹터). 홍콩 정규장(HKT) 종가 기준.']
       ],
       en: [
-        ['<b>Universe</b> — 50 Hong Kong / China large caps on HKEX: internet/platform/gaming 11 + semiconductors/hardware/EV 11 + finance/insurance 10 + telecom/energy/materials/property 8 + consumer/healthcare 10. Only names with a complete Yahoo Finance 1-year daily history (latest session matches the Hang Seng Index) and stable fundamentals (listed ≥120 sessions; ETFs excluded).'],
         ['<b>5-axis 100 points</b> — Trend & position 25 + Relative strength vs Hang Seng Index 25 + Volume &amp; Flow 25 + Momentum 15 + Valuation 10. Volume &amp; Flow is proxied by trading-value surge (15) and 5-day trading-value trend (10).'],
         ['<b>Grades</b> — S ≥88 (total 88+, RS 20+, trend 20+, bullish alignment) / A 70–87 / B 55–69 / C &lt;55. RS ≤10 → max A, RS 0 → max B; falling 60/120-day bear alignment → max A; lower-band touch without bullish reversal → max B; stocks without bullish alignment or up ≥7% today → max B; risk/reward &lt;1.5 → one-step downgrade (a 70+ score capped at B stays at B).'],
         ['<b>Reference levels</b> — daily OHLCV (20/60/120-day MAs, Bollinger 20,2, RSI 14, ATR 14). Prices in Hong Kong dollars (HK$, 2 decimals). Volumes on half-day sessions (e.g. Christmas Eve morning) are normalised to a full session.'],
@@ -1776,7 +1870,6 @@
         ['<b>Data</b> — Yahoo Finance chart (daily OHLCV) and quoteSummary (PER, PBR, market cap, sector). Hong Kong regular session (HKT) close.']
       ],
       ja: [
-        ['<b>ユニバース</b> — 香港証券取引所の中国・香港大型株50銘柄：インターネット・プラットフォーム・ゲーム 11 ＋ 半導体・ハードウェア・EV 11 ＋ 金融・保険 10 ＋ 通信・エネルギー・素材・不動産 8 ＋ 消費財・ヘルスケア 10。1年日足（最新取引日がハンセン指数と一致）とファンダメンタル取得が安定した銘柄のみ採用（上場120営業日未満・ETFは除外）。'],
         ['<b>5軸100点</b> — トレンド・位置 25 ＋ ハンセン指数比相対強度 25 ＋ 売買代金・資金流入 25 ＋ モメンタム 15 ＋ バリュエーション 10。需給は売買代金急増度(15)＋5日売買代金トレンド(10)で代替。'],
         ['<b>評価</b> — S 88+（総合88+・相対強度20+・トレンド20+・順配列のすべて充足）／A 70〜87／B 55〜69／C 55未満。相対強度10点以下は上限A、0点は上限B、60・120日線下落の逆配列は上限A、下バンドタッチ後に陽線転換なしは上限B、順配列なしの個別株・当日+7%以上の急騰は上限B、リスクリワード1.5未満は1段階格下げ（ただし70点以上で上限制限の銘柄はB維持）。'],
         ['<b>参考価格帯</b> — 日足（20/60/120日線、ボリンジャーバンド(20,2)、RSI(14)、ATR(14)）で算出。香港ドル（HK$）小数2桁表示。半日取引日（クリスマスイブ午前など）は出来高を通常取引日ベースに換算。'],
@@ -1785,7 +1878,6 @@
         ['<b>データ</b> — Yahoo Finance chart（日足OHLCV）・quoteSummary（PER・PBR・時価総額・セクター）。香港通常取引（HKT）終値基準。']
       ],
       zh: [
-        ['<b>标的范围</b> — 香港交易所中国·香港代表大型股50只：互联网·平台·游戏 11 ＋ 半导体·硬件·电动车 11 ＋ 金融·保险 10 ＋ 通信·能源·材料·房地产 8 ＋ 消费·医疗健康 10。仅收录1年日线完整（最新交易日与恒生指数一致）且基本面数据稳定的标的（上市不足120个交易日及ETF除外）。'],
         ['<b>五轴100分</b> — 趋势与位置 25 ＋ 相对恒生指数强度 25 ＋ 成交额与资金流向 25 ＋ 动量 15 ＋ 估值 10。资金以成交额激增度(15)＋5日成交额趋势(10)替代。'],
         ['<b>等级</b> — S 88+（总分88+、相对强度20+、趋势20+且多头排列全部满足）／A 70~87／B 55~69／C 55以下。相对强度≤10分最高A、0分最高B，60/120日均线下行空头排列最高A，触及布林下轨后未收阳线最高B，未形成多头排列的个股·当日大涨+7%以上最高B，盈亏比低于1.5降一档（但70分以上已受上限B限制的标的维持B）。'],
         ['<b>参考价位</b> — 以日线（20/60/120日均线、布林带(20,2)、RSI(14)、ATR(14)）计算。以港币(HK$)两位小数显示。半日市（如平安夜上午）成交量已按全日基准换算。'],
@@ -1797,7 +1889,6 @@
   };
   var RULES_TEXT_ID = {
     KR: [
-      ['<b>Universe</b> — 50 saham KOSPI dengan nilai transaksi terbesar dari kumpulan 200 kapitalisasi terbesar (saham preferen, SPAC, saham pengawasan/halt dikecualikan) + 30 saham KOSDAQ menurut nilai transaksi (tercatat ≥120 sesi). Total 80 saham.'],
       ['<b>5 sumbu 100 poin</b> — Tren & posisi 25 + Kekuatan relatif vs indeks 25 + Arus & volume 25 + Momentum 15 + Valuasi 10.'],
       ['<b>Peringkat</b> — S ≥88 (total 88+, RS 20+, tren 20+, susunan naik) / A 70–87 / B 55–69 / C &lt;55. RS ≤10 → maks A, RS 0 → maks B; susunan bearish MA 60/120 hari menurun → maks A; menyentuh pita bawah tanpa pembalikan bullish → maks B; saham tanpa susunan naik atau melonjak ≥7% hari ini → maks B; risk/reward &lt;1.5 → turun satu tingkat (skor 70+ yang dibatasi di B tetap B).'],
       ['<b>Level referensi</b> — 120 sesi OHLCV harian (MA 20/60/120 hari, Bollinger 20,2, RSI 14, ATR 14). Persentase diukur terhadap rata-rata zona support.'],
@@ -1805,7 +1896,6 @@
       ['<b>Pergeseran Tieri</b> — Penutupan terbaru (T) dan sesi sebelumnya (T-1) dinilai dengan mesin yang sama.'],
     ],
     US: [
-      ['<b>Universe</b> — v6 AS 181 saham/ETF: ETF indeks·dividen·sektor·obligasi·covered-call 23 + ETF leveraged·inverse 6 + AI·semikonduktor·memori·foundry·software 41 + Big Tech·platform·pertumbuhan volatil tinggi 61 + pemimpin sektor seimbang 50.'],
       ['<b>5 sumbu 100 poin (saham)</b> — Tren 25 + Kekuatan relatif vs indeks 25 + Volume &amp; Arus 25 + Momentum 15 + Valuasi 10. Data arus per investor di AS terbatas, sehingga dipakai lonjakan nilai transaksi (15) + tren nilai transaksi 5 hari (10).'],
       ['<b>ETF 4 sumbu 100 poin</b> — Tren·MA 30 + Kekuatan relatif vs indeks dasar 30 + Volume &amp; Arus 25 + momentum RSI/volatilitas 15 (ATR ≥6% membatasi momentum di 8).'],
       ['<b>ETF leveraged/inverse</b> — maksimal peringkat B, batas jarak exit (tidak lebih dari −8% di bawah rata-rata support), peringatan peluruhan volatilitas harian.'],
@@ -1814,7 +1904,6 @@
       ['<b>Data</b> — Yahoo Finance chart (OHLCV harian) dan quoteSummary (PER, PBR, kapitalisasi, sektor). Rata-rata sektor: harmonik tertimbang kapitalisasi.'],
     ],
     JP: [
-      ['<b>Universe</b> — 51 saham besar Bursa Tokyo: semikonduktor·elektronik·IT·telekomunikasi 21 + otomotif·industri berat·material·energi 8 + keuangan·perdagangan umum·properti 10 + konsumen·kesehatan·hiburan 12. Hanya yang riwayat 1 tahun lengkap (sesi terbaru sama dengan Nikkei 225) dan fundamental stabil.'],
       ['<b>5 sumbu 100 poin</b> — Tren & posisi 25 + Kekuatan relatif vs Nikkei 225 25 + Volume &amp; Arus 25 + Momentum 15 + Valuasi 10. Data arus per investor terbatas → lonjakan nilai transaksi (15) + tren nilai transaksi 5 hari (10).'],
       ['<b>Peringkat</b> — S ≥88 / A 70–87 / B 55–69 / C &lt;55; RS ≤10 maks A, RS 0 maks B; susunan bearish MA 60/120 menurun maks A; sentuh pita bawah tanpa candle bullish maks B; tanpa susunan naik atau melonjak ≥7% hari ini maks B; risk/reward &lt;1.5 turun satu tingkat (skor 70+ yang dibatasi di B tetap B).'],
       ['<b>Level referensi</b> — OHLCV harian (MA 20/60/120 hari, Bollinger 20,2, RSI 14, ATR 14). Harga dalam yen (¥) bilangan bulat; persentase terhadap rata-rata support.'],
@@ -1823,7 +1912,6 @@
       ['<b>Data</b> — Yahoo Finance chart &amp; quoteSummary; sesi reguler Tokyo (09:00–15:30 JST) pada penutupan.'],
     ],
     HK: [
-      ['<b>Universe</b> — 50 saham besar Hong Kong/Tiongkok di HKEX: internet·platform·gim 11 + semikonduktor·perangkat keras·EV 11 + keuangan·asuransi 10 + telekomunikasi·energi·material·properti 8 + konsumen·kesehatan 10. Hanya yang riwayat 1 tahun lengkap (sesi terbaru sama dengan Hang Seng Index) dan fundamental stabil (≥120 sesi; ETF dikecualikan).'],
       ['<b>5 sumbu 100 poin</b> — Tren & posisi 25 + Kekuatan relatif vs Hang Seng 25 + Volume &amp; Arus 25 + Momentum 15 + Valuasi 10. Arus diproksi dengan lonjakan nilai transaksi (15) + tren 5 hari (10).'],
       ['<b>Peringkat</b> — S ≥88 / A 70–87 / B 55–69 / C &lt;55; gerbang RS, susunan bearish, pita bawah, tanpa susunan naik (maks B), lonjakan harian (maks B), dan risk/reward sama seperti di atas.'],
       ['<b>Level referensi</b> — OHLCV harian (MA 20/60/120, Bollinger 20,2, RSI 14, ATR 14). Harga dalam dolar Hong Kong (HK$, 2 desimal). Volume sesi setengah hari dinormalisasi ke sesi penuh.'],
@@ -1832,7 +1920,6 @@
       ['<b>Data</b> — Yahoo Finance chart &amp; quoteSummary; sesi reguler Hong Kong (HKT) pada penutupan.'],
     ],
     TW: [
-      ['<b>Universe</b> — 50 saham besar Bursa Taiwan (TWSE): semikonduktor·elektronik·AI 20 + keuangan·asuransi 14 + industri·material·energi·konsumen 13 + telekomunikasi 3. Hanya yang riwayat 1 tahun lengkap (sesi terbaru sama dengan indeks Taiwan Weighted) dan fundamental stabil.'],
       ['<b>5 sumbu 100 poin</b> — Tren & posisi 25 + Kekuatan relatif vs indeks Taiwan Weighted (TWII) 25 + Volume &amp; Arus 25 + Momentum 15 + Valuasi 10. Arus memakai nilai transaksi dan tren nilai transaksi 5 hari.'],
       ['<b>Peringkat</b> — S ≥88 / A 70–87 / B 55–69 / C &lt;55; gerbang RS, susunan bearish, pita bawah, tanpa susunan naik (maks B), lonjakan harian (maks B), dan risk/reward sama seperti di atas.'],
       ['<b>Level referensi</b> — OHLCV harian (MA 20/60/120, Bollinger 20,2, RSI 14, ATR 14). Harga dalam dolar Taiwan Baru (NT$, 2 desimal).'],
@@ -1841,7 +1928,6 @@
       ['<b>Data</b> — Yahoo Finance chart &amp; quoteSummary; sesi reguler TWSE (09:00–13:30 TST) pada penutupan.'],
     ],
     IN: [
-      ['<b>Universe</b> — 49 saham besar Bursa Nasional India (NSE): IT·software 6 + bank·NBFC·asuransi 12 + energi·material·industri 14 + konsumen·otomotif·telekomunikasi 13 + farmasi·kesehatan·infrastruktur 4. Hanya yang riwayat 1 tahun lengkap (sesi terbaru sama dengan Nifty 50) dan fundamental stabil.'],
       ['<b>5 sumbu 100 poin</b> — Tren & posisi 25 + Kekuatan relatif vs Nifty 50 25 + Volume &amp; Arus 25 + Momentum 15 + Valuasi 10. Arus memakai nilai transaksi dan tren nilai transaksi 5 hari.'],
       ['<b>Peringkat</b> — S ≥88 / A 70–87 / B 55–69 / C &lt;55; gerbang RS, susunan bearish, pita bawah, tanpa susunan naik (maks B), lonjakan harian (maks B), dan risk/reward sama seperti di atas.'],
       ['<b>Level referensi</b> — OHLCV harian (MA 20/60/120, Bollinger 20,2, RSI 14, ATR 14). Harga dalam rupee India (₹, 2 desimal).'],
@@ -1850,7 +1936,6 @@
       ['<b>Data</b> — Yahoo Finance chart &amp; quoteSummary; sesi reguler NSE (09:15–15:30 IST) pada penutupan.'],
     ],
     CA: [
-      ['<b>Universe</b> — 36 saham besar Bursa Toronto (TSX): bank·asuransi·manajemen aset 10 + energi·pipeline 7 + software·layanan informasi 4 + perkeretaapian·pertambangan·industri 8 + telekomunikasi·ritel·konsumen 7. Hanya yang riwayat 1 tahun lengkap (sesi terbaru sama dengan S&amp;P/TSX Composite) dan fundamental stabil.'],
       ['<b>5 sumbu 100 poin</b> — Tren & posisi 25 + Kekuatan relatif vs S&amp;P/TSX Composite 25 + Volume &amp; Arus 25 + Momentum 15 + Valuasi 10. Arus memakai nilai transaksi dan tren nilai transaksi 5 hari.'],
       ['<b>Peringkat</b> — S ≥88 / A 70–87 / B 55–69 / C &lt;55; gerbang RS, susunan bearish, pita bawah, tanpa susunan naik (maks B), lonjakan harian (maks B), dan risk/reward sama seperti di atas.'],
       ['<b>Level referensi</b> — OHLCV harian (MA 20/60/120, Bollinger 20,2, RSI 14, ATR 14). Harga dalam dolar Kanada (C$, 2 desimal).'],
@@ -1859,7 +1944,6 @@
       ['<b>Data</b> — Yahoo Finance chart &amp; quoteSummary; sesi reguler TSX (ET) pada penutupan.'],
     ],
     AU: [
-      ['<b>Universe</b> — 36 saham besar Bursa Australia (ASX): pertambangan·energi 7 + bank·asuransi·bursa 8 + kesehatan 6 + telekomunikasi·software·media 8 + ritel·infrastruktur·industri 7. Hanya yang riwayat 1 tahun lengkap (sesi terbaru sama dengan S&amp;P/ASX 200) dan fundamental stabil.'],
       ['<b>5 sumbu 100 poin</b> — Tren & posisi 25 + Kekuatan relatif vs S&amp;P/ASX 200 25 + Volume &amp; Arus 25 + Momentum 15 + Valuasi 10. Arus memakai nilai transaksi dan tren nilai transaksi 5 hari.'],
       ['<b>Peringkat</b> — S ≥88 / A 70–87 / B 55–69 / C &lt;55; gerbang RS, susunan bearish, pita bawah, tanpa susunan naik (maks B), lonjakan harian (maks B), dan risk/reward sama seperti di atas.'],
       ['<b>Level referensi</b> — OHLCV harian (MA 20/60/120, Bollinger 20,2, RSI 14, ATR 14). Harga dalam dolar Australia (A$, 2 desimal).'],
@@ -1868,7 +1952,6 @@
       ['<b>Data</b> — Yahoo Finance chart &amp; quoteSummary; sesi reguler ASX (AEST) pada penutupan.'],
     ],
     EU: [
-      ['<b>Universe</b> — 50 saham besar 6 bursa Eropa (Amsterdam·Paris·Frankfurt·London·Zurich·Kopenhagen): teknologi·industri 11 + barang mewah·konsumen 10 + keuangan·asuransi 10 + kesehatan·farmasi 7 + energi·material·utilitas 8 + telekomunikasi·barang konsumsi 4. Hanya yang riwayat 1 tahun lengkap dan fundamental stabil.'],
       ['<b>5 sumbu 100 poin</b> — Tren & posisi 25 + Kekuatan relatif vs STOXX Europe 600 25 + Volume &amp; Arus 25 + Momentum 15 + Valuasi 10. Arus memakai nilai transaksi dan tren nilai transaksi 5 hari.'],
       ['<b>Peringkat</b> — S ≥88 / A 70–87 / B 55–69 / C &lt;55; gerbang RS, susunan bearish, pita bawah, tanpa susunan naik (maks B), lonjakan harian (maks B), dan risk/reward sama seperti di atas.'],
       ['<b>Level referensi</b> — OHLCV harian (MA 20/60/120, Bollinger 20,2, RSI 14, ATR 14). Harga dalam mata uang lokal masing-masing saham (€, £, CHF, kr); saham London dikonversi dari pence (GBp) ke pound (£).'],
@@ -1878,7 +1961,6 @@
       ['<b>Data</b> — Yahoo Finance chart &amp; quoteSummary.'],
     ],
     ID: [
-      ['<b>Universe</b> — 35 saham besar Bursa Efek Indonesia (IDX): bank·keuangan syariah 6 + telekomunikasi·digital 5 + energi·pertambangan·kimia 10 + konsumen·kesehatan 10 + industri·infrastruktur 4. Hanya yang riwayat 1 tahun lengkap (sesi terbaru sama dengan IDX Composite) dan fundamental stabil.'],
       ['<b>5 sumbu 100 poin</b> — Tren & posisi 25 + Kekuatan relatif vs IDX Composite (JKSE) 25 + Volume &amp; Arus 25 + Momentum 15 + Valuasi 10. Arus memakai nilai transaksi dan tren nilai transaksi 5 hari.'],
       ['<b>Peringkat</b> — S ≥88 / A 70–87 / B 55–69 / C &lt;55; gerbang RS, susunan bearish, pita bawah, tanpa susunan naik (maks B), lonjakan harian (maks B), dan risk/reward sama seperti di atas.'],
       ['<b>Level referensi</b> — OHLCV harian (MA 20/60/120, Bollinger 20,2, RSI 14, ATR 14). Harga dalam rupiah (Rp) dengan pemisah ribuan, bilangan bulat.'],
@@ -1905,7 +1987,7 @@
     var html = '<span class="fn-title">' + esc(t('foot_nav_title')) + '</span>';
     FOOT_LINKS.forEach(function (l, i) {
       if (i) html += '<span class="fn-dot" aria-hidden="true">·</span>';
-      html += '<a href="' + l[0] + '/?lang=' + state.lang + '" data-foot="' + l[0] + '">' + esc(t(l[1])) + '</a>';
+      html += '<a href="' + l[0] + '/?lang=' + state.lang + (useHant() ? '&hant=1' : '') + '" data-foot="' + l[0] + '">' + esc(t(l[1])) + '</a>';
     });
     html += '<span class="fn-dot" aria-hidden="true">·</span><a class="fn-x" href="https://x.com/Stocktierglobal" target="_blank" rel="noopener noreferrer" aria-label="' + esc(t('x_follow')) + '"><span aria-hidden="true">𝕏</span> @Stocktierglobal</a>';
     el.innerHTML = html;
@@ -1913,13 +1995,13 @@
   function openSiteInfo(slug, label) {
     $('infoTitle').textContent = label;
     $('infoBody').innerHTML = '<p class="info-lead">' + esc(t('info_lead', { name: label })) + '</p>' +
-      '<a class="info-link" href="' + SITE_ORIGIN + slug + '/?lang=' + state.lang + '" target="_blank" rel="noopener noreferrer">' + esc(t('info_open', { name: label })) + ' ↗</a>' +
+      '<a class="info-link" href="' + SITE_ORIGIN + slug + '/?lang=' + state.lang + (useHant() ? '&hant=1' : '') + '" target="_blank" rel="noopener noreferrer">' + esc(t('info_open', { name: label })) + ' ↗</a>' +
       '<p class="info-note">' + esc(t('info_note')) + '</p>';
     showModal('infoModal');
   }
   function renderRules() {
     var m = curMeta();
-    var items = rulesList().map(function (r) { return '<li>' + r[0] + '</li>'; }).join('');
+    var items = rulesList().map(function (r) { return '<li>' + ((state.lang === 'zh' && useHant()) ? toHant(r[0]) : r[0]) + '</li>'; }).join('');
     var extra = m.leverage_warning ? langField(m, 'leverage_warning') : '';
     $('rules').innerHTML = '<h2>' + esc(t('rules_title')) + '</h2><ul>' + items + '</ul>' +
       '<p style="margin:8px 0 0">' + esc(langField(m, 'data_note')) + '</p>' +
@@ -2177,7 +2259,7 @@
 
     var cmts = d.comments || [];
     var listHTML = cmts.length ? '<ul class="cmt-list">' + cmts.map(function (c) {
-      var pv = { x: t('prov_label_x'), google: t('prov_label_google'), kakao: t('prov_label_kakao'), naver: t('prov_label_naver') }[c.provider] || c.provider;
+      var pv = { x: t('prov_label_x'), google: t('prov_label_google'), kakao: t('prov_label_kakao'), naver: t('prov_label_naver'), apple: t('prov_label_apple') }[c.provider] || c.provider;
       var mine = isMineCmt(c);
       var editing = comm.editing && String(comm.editing.id) === String(c.id);
       var deleting = comm.deleting != null && String(comm.deleting) === String(c.id);
@@ -2472,7 +2554,7 @@
   /* X 공유 루프 — 현재 언어의 정적 종목 페이지 URL + 종목명·등급·점수·지지/저항/이탈 프리필 */
   function shareInfo(s) {
     var mk = (state.detail ? state.detail.mk : state.country).toLowerCase();
-    var url = SITE_ORIGIN + mk + '/' + s.ticker + '/?lang=' + state.lang;
+    var url = SITE_ORIGIN + mk + '/' + s.ticker + '/?lang=' + state.lang + (useHant() ? '&hant=1' : '');
     var lv = s.levels, cur = s.currency;
     var sup = supportLines(lv, cur).map(function (x) { return String(x).replace(/^~/, ''); }).join(t('range_sep'));
     var text = t('share_text', {
@@ -2510,11 +2592,13 @@
     $('backLabel').textContent = t('detail_back');
     $('saveLabel').textContent = t('detail_save');
     $('saveHint').textContent = t('save_hint');
+    if ($('motionLabel') && !motionRec) $('motionLabel').textContent = t('motion_btn');
+    var mf = $('motionFile'); if (mf) { mf.hidden = true; }
     $('shareXLabel').textContent = t('detail_share');
     $('copyLinkLabel').textContent = t('detail_copy');
     var sx = $('shareXBtn');
     if (sx) { var sh = shareInfo(s); sx.href = sh.intent; sx.setAttribute('aria-label', t('detail_share') + ' — ' + nm(s)); }
-    var dl = $('detailLang'); if (dl) { if (dl.tagName === 'SELECT') dl.value = state.lang; else dl.textContent = LANG_NAME[state.lang] || state.lang; }
+    var dl = $('detailLang'); if (dl) { var dlv = (state.lang === 'zh' && useHant()) ? 'zh-hant' : state.lang; if (dl.tagName === 'SELECT') dl.value = dlv; else dl.textContent = LANG_NAME[state.lang] || state.lang; }
     renderCommunity();
   }
   function parseHash() {
@@ -2540,12 +2624,19 @@
       res = {};
       if (mk && ORDER.indexOf(mk) >= 0) res.mk = mk;
       if (lg && LANGS.indexOf(lg) >= 0) res.lang = lg;
-      if (res.mk && tkRaw) { var tk = resolveTicker(res.mk, tkRaw); if (tk) res.ticker = tk; }
-      if (!res.mk && !res.lang && !res.ticker) res = null;
+      var ht = sp.get('hant');
+      if (ht === '1' || ht === '0') res.hant = ht;
+      if (res.mk && tkRaw) { var tk = resolveTicker(res.mk, tkRaw); if (tk) res.ticker = tk; else res.tickerRaw = tkRaw; }
+      if (!res.mk && !res.lang && !res.hant && !res.ticker && !res.tickerRaw) res = null;
     } catch (e) { res = null; }
     return res;
   }
   function openDetail(mk, ticker, initial) {
+    if (!marketLoaded(mk)) {
+      ensureMarket(mk).then(function () { openDetail(mk, ticker, initial); }).catch(function () { toast(t('err_network')); });
+      return;
+    }
+    ticker = resolveTicker(mk, ticker) || ticker;
     var s = BY[mk] && BY[mk][ticker]; if (!s) return;
     state.detail = { mk: mk, ticker: ticker };
     comm.data = null; comm.pending = null; comm.key = mk + ':' + ticker;
@@ -2578,12 +2669,24 @@
     $('consentDetail').textContent = t('cons_privacy_detail') + ' ' + t('cons_terms_detail');
     $('loginSubmit').textContent = t('login_submit');
     $('loginNote').textContent = t('login_note');
-    var icons = { x: '𝕏 ', google: 'G ', kakao: '💬 ', naver: 'N ' };
+    /* 간편로그인 제공자 분기: 한국어 화면은 X·Google·Kakao·Naver 4개, 해외 언어(EN·JA·ZH·ID)는 X·Google·Apple 3개 */
+    var icons = { x: '𝕏 ', google: 'G ', kakao: '💬 ', naver: 'N ', apple: '🍎 ' };
+    var koProv = state.lang === 'ko';
     var pv = document.querySelectorAll('#providers .prov');
     for (var i = 0; i < pv.length; i++) {
       var p = pv[i].getAttribute('data-provider');
+      var show = koProv ? (p !== 'apple') : (p !== 'kakao' && p !== 'naver');
+      pv[i].hidden = !show;
       pv[i].textContent = (icons[p] || '') + t('prov_label_' + p);
+      if (!show) pv[i].setAttribute('aria-pressed', 'false');
     }
+    var pvWrap = $('providers');
+    if (pvWrap) pvWrap.classList.toggle('three', !koProv);
+    if (loginState.provider) {
+      var cur = document.querySelector('#providers .prov[data-provider="' + loginState.provider + '"]');
+      if (!cur || cur.hidden) loginState.provider = null;
+    }
+    /* 선택된 제공자가 숨겨진 경우(언어 전환 등) 선택 해제 */
   }
   function updateLoginBtn() {
     var nick = $('loginNick').value.trim();
@@ -2971,10 +3074,929 @@
     var wb = ctx.measureText('STOCKTIER').width;
     ctx.fillStyle = '#FACC15'; ctx.fillText('GLOBAL', PAD + wb + 8, H - 24);
     var wg = ctx.measureText('GLOBAL').width;
-    ctx.fillStyle = '#64748B'; ctx.fillText(' · stocktierglobal.com', PAD + wb + wg + 8, H - 24);
+    ctx.fillStyle = '#64748B'; ctx.fillText(' · stocktierglobal.com · X @Stocktierglobal', PAD + wb + wg + 8, H - 24);
     ctx.fillStyle = '#64748B'; ctx.textAlign = 'right'; ctx.fillText(t('as_of') + ' ' + s.base_date, W - PAD, H - 24);
     ctx.textAlign = 'left';
   }
+  /* ================= Motion tier card (Canvas 1080×1350, 30fps, MediaRecorder) =================
+     타임라인 (SNS 무한 루프 대응, 약 7.45초):
+       0.00–0.30s  커버 프레임 (완성 카드)
+       0.30–0.45s  암전 (0.15s, #090A0D 페이드)
+       0.45–2.95s  모션 (2.5s) — 둥근 티어색 테두리 + 빛 확산 + 배지 임팩트 + 게이지 + 지지/저항/이탈 + 5축 + 핵심 요약
+       2.95–7.45s  완성 카드 홀드 (4.5s, 잔광·불티만 천천히 유지)
+     모션 구간의 안무 시간 tv는 v4 모션 카드의 3.5s 타임라인을 2.5s에 맞춰 1.4배 압축해 사용한다. */
+  var MOTION = { coverEnd: 0.30, fadeEnd: 0.45, animEnd: 2.95, total: 7.45, vScale: 1.4, coverTv: 2.8, holdRate: 0.6 };
+  var MOTION_FX = null;
+  var motionRec = null;
+  var motionFileUrl = null;
+
+  function mClamp(x, a, b) { if (a == null) a = 0; if (b == null) b = 1; return Math.max(a, Math.min(b, x)); }
+  function mLerp(a, b, p) { return a + (b - a) * p; }
+  function mEaseOutCubic(p) { p = mClamp(p); return 1 - Math.pow(1 - p, 3); }
+  function mEaseInOut(p) { p = mClamp(p); return p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2; }
+  function mEaseOutExpo(p) { p = mClamp(p); return p >= 1 ? 1 : 1 - Math.pow(2, -10 * p); }
+  function mRnd(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; var t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+
+  function motionTheme(grade) {
+    var T = {
+      S: { p: '250,204,21', l: '253,224,71', xl: '254,240,138', pale: '254,249,195', d: '245,158,11', deep: '217,119,6', deep2: '180,83,9', ray0: '255,250,220', ray1: '254,240,138', bloom0: '255,253,235', core1: '255,250,220' },
+      A: { p: '52,211,153', l: '110,231,183', xl: '167,243,208', pale: '217,252,236', d: '16,185,129', deep: '14,159,110', deep2: '5,150,105', ray0: '210,255,238', ray1: '190,250,225', bloom0: '235,255,246', core1: '225,255,242' },
+      B: { p: '96,165,250', l: '147,197,253', xl: '191,219,254', pale: '219,234,254', d: '59,130,246', deep: '37,99,235', deep2: '29,78,216', ray0: '219,234,254', ray1: '191,219,254', bloom0: '239,246,255', core1: '225,240,255' },
+      C: { p: '251,113,133', l: '254,205,211', xl: '254,228,230', pale: '255,241,242', d: '244,63,94', deep: '225,29,72', deep2: '190,18,60', ray0: '255,228,230', ray1: '254,205,211', bloom0: '255,241,242', core1: '255,228,230' }
+    };
+    return T[grade] || T.A;
+  }
+
+  function motionFXData() {
+    if (MOTION_FX) return MOTION_FX;
+    var rnd = mRnd(20261227), i;
+    var rays = [], minors = [], sparks = [], embers = [];
+    for (i = 0; i < 15; i++) rays.push({ a: (i / 15) * Math.PI * 2 + (rnd() - .5) * 0.22, w: 0.020 + rnd() * 0.034, al: 0.42 + rnd() * 0.52, len: 0.70 + rnd() * 0.30, col: rnd() < 0.44 ? 'gold' : (rnd() < 0.26 ? 'white' : 'tier') });
+    for (i = 0; i < 44; i++) minors.push({ a: rnd() * Math.PI * 2, w: 0.0035 + rnd() * 0.0075, al: 0.18 + rnd() * 0.35, len: 0.42 + rnd() * 0.52, col: rnd() < 0.44 ? 'gold' : 'tier' });
+    for (i = 0; i < 36; i++) sparks.push({ a: rnd() * Math.PI * 2, sp: 150 + rnd() * 330, sz: 1.8 + rnd() * 3.8, delay: 0.25 + rnd() * 0.20, life: 0.50 + rnd() * 0.55, ck: rnd() < 0.38 ? 0 : (rnd() < 0.3 ? 1 : 2) });
+    for (i = 0; i < 20; i++) embers.push({ a: rnd() * Math.PI * 2, r: 110 + rnd() * 360, sz: 1.2 + rnd() * 2.4, rise: 6 + rnd() * 16, ph: rnd() * Math.PI * 2, sp: 1.1 + rnd() * 1.7, dir: rnd() < .5 ? 1 : -1, al: 0.35 + rnd() * 0.5, ck: rnd() < .4 ? 0 : (rnd() < .5 ? 1 : 2) });
+    MOTION_FX = { rays: rays, minors: minors, sparks: sparks, embers: embers };
+    return MOTION_FX;
+  }
+
+  function mRadial(ctx, cx, cy, r, stops) {
+    var g = ctx.createRadialGradient(cx, cy, 0, cx, cy, Math.max(1, r));
+    for (var i = 0; i < stops.length; i++) g.addColorStop(stops[i][0], stops[i][1]);
+    return g;
+  }
+
+  function drawMotionBurst(ctx, t, th, CX, CY) {
+    if (t < 0.02) return;
+    var fx = motionFXData();
+    ctx.save();
+    ctx.globalCompositeOperation = 'lighter';
+    var out = mEaseOutExpo(mClamp((t - 0.03) / 0.50));
+    var fin = mClamp((t - 0.03) / 0.10);
+    var base = t < 0.55 ? 1 : (t < 1.10 ? mLerp(1, 0.56, mEaseInOut((t - 0.55) / 0.55)) : mLerp(0.56, 0.46, mClamp((t - 1.10) / 0.8)));
+    var breathe = t > 1.10 ? 1 + 0.11 * Math.sin((t - 1.10) * 2.2) : 1;
+    var alpha = fin * base * breathe;
+    var rot = 0.24 * mEaseOutCubic(mClamp(t / 0.85)) + 0.05 * t;
+    var rOut = 70 + 700 * out;
+    var GRAD = {
+      tier: [[0, 'rgba(' + th.ray0 + ',0)'], [0.055, 'rgba(' + th.ray1 + ',.88)'], [0.17, 'rgba(' + th.p + ',.60)'], [0.44, 'rgba(' + th.d + ',.22)'], [0.76, 'rgba(' + th.deep2 + ',.055)'], [1, 'rgba(' + th.deep2 + ',0)']],
+      gold: [[0, 'rgba(255,250,220,0)'], [0.055, 'rgba(254,240,138,.92)'], [0.17, 'rgba(250,204,21,.66)'], [0.46, 'rgba(245,158,11,.25)'], [0.80, 'rgba(245,158,11,.055)'], [1, 'rgba(245,158,11,0)']],
+      white: [[0, 'rgba(255,255,255,0)'], [0.07, 'rgba(255,255,255,.92)'], [0.20, 'rgba(' + th.ray0 + ',.42)'], [0.56, 'rgba(' + th.xl + ',.09)'], [1, 'rgba(' + th.xl + ',0)']]
+    };
+    var grads = { tier: mRadial(ctx, CX, CY, rOut, GRAD.tier), gold: mRadial(ctx, CX, CY, rOut, GRAD.gold), white: mRadial(ctx, CX, CY, rOut, GRAD.white) };
+    var i, r;
+    ctx.save(); ctx.translate(CX, CY); ctx.rotate(-rot * 0.55 + 0.55); ctx.translate(-CX, -CY);
+    for (i = 0; i < fx.minors.length; i++) {
+      r = fx.minors[i]; ctx.globalAlpha = mClamp(alpha * r.al); ctx.fillStyle = grads[r.col];
+      ctx.beginPath(); ctx.moveTo(CX, CY); ctx.arc(CX, CY, rOut * r.len, r.a - r.w, r.a + r.w); ctx.closePath(); ctx.fill();
+    }
+    ctx.restore();
+    ctx.save(); ctx.translate(CX, CY); ctx.rotate(rot); ctx.translate(-CX, -CY);
+    for (i = 0; i < fx.rays.length; i++) {
+      r = fx.rays[i]; ctx.globalAlpha = mClamp(alpha * r.al); ctx.fillStyle = grads[r.col];
+      ctx.beginPath(); ctx.moveTo(CX, CY); ctx.arc(CX, CY, rOut * r.len, r.a - r.w, r.a + r.w); ctx.closePath(); ctx.fill();
+    }
+    ctx.restore();
+    ctx.globalAlpha = 1;
+    /* gold halo + tier bloom */
+    var blR = 430 * (0.22 + 0.95 * out);
+    ctx.globalAlpha = mClamp(alpha * 0.80);
+    ctx.fillStyle = mRadial(ctx, CX - 80, CY + 50, blR * 1.35, [[0, 'rgba(250,204,21,.50)'], [0.35, 'rgba(245,158,11,.20)'], [0.72, 'rgba(217,119,6,.05)'], [1, 'rgba(217,119,6,0)']]);
+    ctx.beginPath(); ctx.arc(CX - 80, CY + 50, blR * 1.35, 0, Math.PI * 2); ctx.fill();
+    ctx.globalAlpha = mClamp(alpha * 0.95);
+    ctx.fillStyle = mRadial(ctx, CX, CY, blR, [[0, 'rgba(' + th.bloom0 + ',.95)'], [0.16, 'rgba(' + th.xl + ',.62)'], [0.40, 'rgba(' + th.p + ',.34)'], [0.72, 'rgba(' + th.d + ',.08)'], [1, 'rgba(' + th.d + ',0)']]);
+    ctx.beginPath(); ctx.arc(CX, CY, blR, 0, Math.PI * 2); ctx.fill();
+    /* white core flash */
+    var coreA = mClamp((t - 0.24) / 0.07) * (t < 0.42 ? 1 : 1 - mEaseInOut(mClamp((t - 0.42) / 0.55)));
+    if (coreA > 0) {
+      var cr = 150 * (0.35 + 0.85 * out);
+      ctx.globalAlpha = mClamp(coreA * 0.9);
+      ctx.fillStyle = mRadial(ctx, CX, CY, cr, [[0, 'rgba(255,255,255,.98)'], [0.35, 'rgba(' + th.core1 + ',.62)'], [1, 'rgba(' + th.xl + ',0)']]);
+      ctx.beginPath(); ctx.arc(CX, CY, cr, 0, Math.PI * 2); ctx.fill();
+    }
+    /* anamorphic flares */
+    var fp = mClamp((t - 0.22) / 0.70);
+    if (fp > 0 && fp < 1) {
+      var fa = Math.sin(Math.PI * fp);
+      var fLen = (0.25 + 0.75 * mEaseOutExpo(mClamp((t - 0.22) / 0.30))) * 560;
+      ctx.save(); ctx.translate(CX, CY); ctx.scale(1, 0.055);
+      ctx.globalAlpha = mClamp(fa * 0.95);
+      ctx.fillStyle = mRadial(ctx, 0, 0, fLen, [[0, 'rgba(255,255,255,.95)'], [0.22, 'rgba(' + th.ray1 + ',.60)'], [0.55, 'rgba(' + th.p + ',.18)'], [1, 'rgba(' + th.p + ',0)']]);
+      ctx.beginPath(); ctx.arc(0, 0, fLen, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+      ctx.save(); ctx.translate(CX, CY); ctx.scale(0.036, 1);
+      ctx.globalAlpha = mClamp(fa * 0.72);
+      ctx.fillStyle = mRadial(ctx, 0, 0, 330, [[0, 'rgba(255,255,255,.92)'], [0.28, 'rgba(254,240,138,.50)'], [0.65, 'rgba(250,204,21,.12)'], [1, 'rgba(250,204,21,0)']]);
+      ctx.beginPath(); ctx.arc(0, 0, 330, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+    }
+    ctx.globalAlpha = 1;
+    /* impact rings */
+    function ring(t0, dur, r0, r1, col, lw, op) {
+      var p = mClamp((t - t0) / dur);
+      if (p <= 0 || p >= 1) return;
+      var rr0 = mLerp(r0, r1, mEaseOutCubic(p));
+      ctx.globalAlpha = Math.pow(1 - p, 2) * op;
+      ctx.strokeStyle = col; ctx.lineWidth = lw * (1 - p) + 1.2;
+      ctx.beginPath(); ctx.arc(CX, CY, rr0, 0, Math.PI * 2); ctx.stroke();
+    }
+    ring(0.26, 0.58, 96, 400, 'rgba(' + th.ray1 + ',1)', 6, 0.95);
+    ring(0.34, 0.62, 80, 450, 'rgba(250,204,21,1)', 4, 0.60);
+    ring(0.26, 0.34, 70, 210, 'rgba(255,255,255,1)', 10, 0.75);
+    ctx.globalAlpha = 1;
+    /* sparks */
+    for (i = 0; i < fx.sparks.length; i++) {
+      var sk = fx.sparks[i];
+      var sp = (t - sk.delay) / sk.life;
+      if (sp <= 0 || sp >= 1) continue;
+      var d = 34 + sk.sp * mEaseOutCubic(sp);
+      var sx = CX + Math.cos(sk.a) * d, sy = CY + Math.sin(sk.a) * d * 0.86;
+      var scol = sk.ck === 0 ? 'rgba(253,224,71,' : (sk.ck === 1 ? 'rgba(255,255,255,' : 'rgba(' + th.l + ',');
+      var ska = Math.pow(1 - sp, 1.6) * 0.95;
+      var skr = sk.sz * (1 - 0.4 * sp);
+      ctx.globalAlpha = ska * 0.28; ctx.fillStyle = scol + '0.9)';
+      ctx.beginPath(); ctx.arc(sx, sy, skr * 2.8, 0, Math.PI * 2); ctx.fill();
+      ctx.globalAlpha = ska; ctx.fillStyle = scol + '0.95)';
+      ctx.beginPath(); ctx.arc(sx, sy, skr, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+    /* slow embers during hold */
+    var eA = mClamp((t - 0.95) / 0.75);
+    if (eA > 0) {
+      for (i = 0; i < fx.embers.length; i++) {
+        var em = fx.embers[i];
+        var ang = em.a + 0.06 * t * em.dir;
+        var rad = em.r + 14 * Math.sin(t * 0.6 + em.ph);
+        var ex = CX + Math.cos(ang) * rad;
+        var ey = CY + Math.sin(ang) * rad * 0.9 - (t - 0.95) * em.rise;
+        if (ey < -10 || ey > 1360) continue;
+        var tw = 0.30 + 0.70 * Math.pow(0.5 + 0.5 * Math.sin(t * em.sp + em.ph), 2);
+        var ecol = em.ck === 0 ? 'rgba(253,224,71,' : (em.ck === 1 ? 'rgba(255,255,255,' : 'rgba(' + th.l + ',');
+        var ema = mClamp(eA * em.al * tw * 0.85);
+        ctx.globalAlpha = ema * 0.25; ctx.fillStyle = ecol + '0.85)';
+        ctx.beginPath(); ctx.arc(ex, ey, em.sz * 2.6, 0, Math.PI * 2); ctx.fill();
+        ctx.globalAlpha = ema; ctx.fillStyle = ecol + '0.95)';
+        ctx.beginPath(); ctx.arc(ex, ey, em.sz, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+    }
+    ctx.restore();
+  }
+
+  /* 안무 시간(tv) 계산: 커버 → 암전 → 모션(2.5s) → 완성 홀드(4.5s) */
+  function motionClock(t) {
+    t = Math.max(0, Math.min(MOTION.total, t));
+    if (t < MOTION.coverEnd) return { tv: MOTION.coverTv, veil: 0 };
+    if (t < MOTION.fadeEnd) {
+      var p = mClamp((t - MOTION.coverEnd) / (MOTION.fadeEnd - MOTION.coverEnd));
+      return { tv: MOTION.coverTv, veil: p * p * (3 - 2 * p) };
+    }
+    if (t < MOTION.animEnd) return { tv: (t - MOTION.fadeEnd) * MOTION.vScale, veil: 0 };
+    return { tv: 3.5 + (t - MOTION.animEnd) * MOTION.holdRate, veil: 0 };
+  }
+
+  /* 한 프레임 그리기 — s: 종목 데이터, nowT: 0..7.45초 (i18n 함수 t() 와 이름 충돌을 피해 nowT 로 둔다) */
+  function drawMotionFrame(ctx, s, nowT) {
+    var W = 1080, H = 1350, PAD = 56;
+    var clk = motionClock(nowT), tv = clk.tv, veil = clk.veil;
+    var g = GC[s.grade], th = motionTheme(s.grade), lv = s.levels, ind = s.indicators, cur = s.currency;
+    var lg = state.lang;
+    var innerW = W - PAD * 2;
+    var footTop = H - 104;
+
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over'; ctx.shadowBlur = 0; ctx.shadowColor = 'transparent';
+    ctx.clearRect(0, 0, W, H);
+    ctx.fillStyle = '#090A0D'; ctx.fillRect(0, 0, W, H);
+
+    /* ---------- content strings (drawScorecard 와 동일 규칙) ---------- */
+    var nameTxt = nm(s);
+    var themeTxt = langField(s, 'theme') || s.theme || '';
+    var pills = [];
+    if (secNm(s)) pills.push([secNm(s), '#c9dbec', 'rgba(255,255,255,.08)', 'rgba(255,255,255,.22)']);
+    pills.push([themeTxt, g.c, 'rgba(255,255,255,.06)', g.c]);
+    gateBadges(s).forEach(function (b) { pills.push([b.detail, '#FFD08A', 'rgba(255,140,30,.22)', 'rgba(255,175,70,.8)']); });
+    if (s.flags.leveraged) pills.push([s.kind === 'inv' ? t('card_inv') : t('card_lev'), '#ffd08a', 'rgba(255,170,60,.16)', 'rgba(255,190,100,.6)']);
+    if (s.flags.new_listing) pills.push([t('card_new', { n: s.history_days }), '#b9d8ff', 'rgba(96,165,250,.15)', 'rgba(120,180,255,.6)']);
+    if (s.prev && s.prev.grade !== s.grade) pills.push([t('card_prev') + ' ' + s.prev.grade + ' → ' + s.grade, gRank(s.grade) > gRank(s.prev.grade) ? '#ff9aa3' : '#9cc2ff', 'rgba(255,255,255,.07)', 'rgba(255,255,255,.25)']);
+
+    var singleSup = isSingleSupport(lv);
+    var boxes = [
+      { label: t('lv_support'), lines: supportLines(lv, cur), sub: singleSup ? '' : t('lv_avg', { v: price(lv.support_avg, cur) }), color: '#b9cbe0' },
+      { label: t('lv_resistance'), lines: [price(lv.resistance, cur)], sub: pctClose(lv.pct_to_resistance_from_close), color: '#4fe0ab' },
+      { label: t('lv_exit'), lines: [price(lv.exit, cur)], sub: pctClose(lv.pct_to_exit_from_close), color: '#ff8b98' }
+    ];
+    var noteTxt = t('lv_note', { avg: price(lv.support_avg, cur), res: pct1(lv.pct_to_resistance_from_support), exit: pct1(lv.pct_to_exit_from_support), rr: lv.risk_reward.toFixed(2), basis: langField(lv, 'resistance_basis') });
+    var notices = langList(s, 'notices').slice(0, 3);
+    var keys = axisKeys(s);
+    var phraseSet = s.phrases[state.lang] || s.phrases.ko;
+    var pointDefs = [];
+    ['trend', 'flow', 'value', 'indicators'].forEach(function (pk) { if (phraseSet[pk]) pointDefs.push(phraseSet[pk]); });
+
+    function metrics(mt, ex) {
+      ex = ex || {};
+      function I(a, b) { return Math.round(a + (b - a) * mt); }
+      function F(a, b) { return a + (b - a) * mt; }
+      return {
+        bs: I(164, 152), by: 104, bRad: I(32, 30), gradeFs: I(116, 108), tierFs: I(15, 14), tierGap: 5,
+        GR: I(78, 68), ring: I(17, 15), scoreFs: I(52, 44), capFs: I(18, 16), asOfFs: I(23, 20), asOfPad: I(34, 30),
+        railGap: I(24, 20),
+        nameFs: I(64, 58), pillFs: I(20, 19), pillH: I(38, 36), pillStep: I(44, 42), pillY: I(194, 192),
+        priceFs: I(58, 52), chgFs: I(27, 25), prevFs: I(21, 20), priceGap: I(58, 54), prevGap: I(32, 30), topPad: I(64, 58),
+        boxH: I(152, 138), boxGap: I(18, 16), boxRad: 18,
+        lvLabelFs: I(20, 19), lvValueFs: I(33, 30), lvSubFs: I(20, 19),
+        noteFs: I(20, 19),
+        noticeFs: F(19, 17.5), noticeLh: I(24, 22), noticePad: 16, noticeGap: I(6, 5) + (ex.gN || 0),
+        axisHeadFs: I(18, 17), rowH: I(48, 42), axisLabelFs: I(23, 21), barH: I(16, 14), axisScoreFs: I(22, 20),
+        pointFs: F(23, 20.5), pointLh: F(31, 27.5), pointTagGap: 12,
+        g1: I(26, 14) + (ex.g1 || 0), g2: I(26, 20) + (ex.g2 || 0), gNN: I(10, 6) + (ex.gNN || 0),
+        g3: I(34, 16) + (ex.g3 || 0), g3b: I(12, 8) + (ex.g3b || 0),
+        g4: I(30, 14) + (ex.g4 || 0), g4b: I(12, 8) + (ex.g4b || 0), gItem: I(14, 6) + (ex.gItem || 0)
+      };
+    }
+    function layout(m, clampToFoot) {
+      var p = { m: m };
+      p.gaugeOuter = m.GR + m.ring / 2;
+      p.cx = W - PAD - p.gaugeOuter;
+      p.rx = p.cx - p.gaugeOuter - m.railGap - m.bs;
+      p.lw = p.rx - PAD - 28;
+      p.asOfY = m.by + m.bs + m.asOfPad;
+      p.nameSize = fitFont(ctx, nameTxt, '900', m.nameFs, FONT, p.lw);
+      ctx.font = '800 ' + m.pillFs + 'px ' + FONT;
+      p.pillPad = Math.max(12, Math.round(m.pillFs * 0.65));
+      var px = PAD, py = m.pillY, rowsN = 1, pillPos = [];
+      pills.forEach(function (pl) {
+        var w = ctx.measureText(pl[0]).width + p.pillPad * 2;
+        if (px + w > PAD + p.lw && px > PAD) { px = PAD; py += m.pillStep; rowsN += 1; }
+        pillPos.push({ x: px, y: py, w: w, p: pl });
+        px += w + 8;
+      });
+      p.pillPos = pillPos; p.pillRows = rowsN;
+      p.pillsBottom = m.pillY + (rowsN - 1) * m.pillStep + m.pillH;
+      p.priceY = Math.round(p.pillsBottom + m.priceGap);
+      p.prevY = Math.round(p.priceY + m.prevGap);
+      p.topEnd = Math.round(Math.max(p.priceY + m.topPad, p.asOfY + 14));
+      p.boxY = p.topEnd + Math.round(m.g1);
+      p.boxBottom = p.boxY + m.boxH;
+      p.boxW = (innerW - m.boxGap * 2) / 3;
+      p.lvGeom = boxes.map(function (b) {
+        var labelY = p.boxY + Math.round(m.boxH * 0.25);
+        if (b.lines.length > 1) return { labelY: labelY, valueYs: [p.boxY + Math.round(m.boxH * 0.47), p.boxY + Math.round(m.boxH * 0.675)], subY: p.boxY + Math.round(m.boxH * 0.86) };
+        return { labelY: labelY, valueYs: [p.boxY + Math.round(m.boxH * 0.555)], subY: p.boxY + Math.round(m.boxH * 0.79) };
+      });
+      p.lvValueSizes = boxes.map(function (b) { return b.lines.map(function (ln) { return fitFont(ctx, ln, '900', m.lvValueFs, FONT, p.boxW - 24); }); });
+      p.noteY = p.boxBottom + Math.round(m.g2);
+      p.noteSize = fitFont(ctx, noteTxt, '600', m.noteFs, FONT, innerW);
+      var yc = p.noteY + Math.round(m.noteFs * 0.34);
+      p.noticesBlk = [];
+      if (notices.length) {
+        yc += Math.round(m.gNN);
+        ctx.font = '600 ' + m.noticeFs + 'px ' + FONT;
+        notices.forEach(function (n, ni) {
+          var lines = wrapLines(ctx, n, innerW - 40);
+          var h = Math.round(lines.length * m.noticeLh + m.noticePad);
+          p.noticesBlk.push({ y: yc, h: h, lines: lines });
+          yc += h + (ni < notices.length - 1 ? m.noticeGap : 0);
+        });
+      }
+      p.axisHeadY = Math.round(yc + m.g3);
+      p.rowsTop = Math.round(p.axisHeadY + m.g3b);
+      p.axesBottom = p.rowsTop + keys.length * m.rowH;
+      p.pointsHeadY = Math.round(p.axesBottom + m.g4);
+      var y = Math.round(p.pointsHeadY + m.g4b);
+      p.pointsTop = y;
+      p.points = [];
+      for (var i = 0; i < pointDefs.length; i++) {
+        var ph = pointDefs[i];
+        ctx.font = '900 ' + m.pointFs + 'px ' + FONT;
+        var tagW = ctx.measureText(ph.tag).width + m.pointTagGap;
+        ctx.font = '500 ' + m.pointFs + 'px ' + FONT;
+        var lines = wrapLines(ctx, ph.text, innerW - tagW);
+        if (lines.length > 5) { lines = lines.slice(0, 5); lines[4] = lines[4].replace(/\s*\S$/, '') + '…'; }
+        if (clampToFoot) {
+          var room = Math.floor((footTop - 8 - (y + m.pointFs)) / m.pointLh) + 1;
+          if (room < 1) break;
+          if (lines.length > room) { lines = lines.slice(0, room); lines[room - 1] = lines[room - 1].replace(/\s*\S$/, '') + '…'; }
+        }
+        p.points.push({ tag: ph.tag, tagW: tagW, lines: lines, y: y });
+        y = Math.round(y + lines.length * m.pointLh + m.gItem);
+      }
+      var lastPt = p.points[p.points.length - 1];
+      if (lastPt) p.bottom = Math.round(lastPt.y + (lastPt.lines.length - 1) * m.pointLh + m.pointFs * 1.22);
+      else p.bottom = Math.round(p.pointsHeadY + m.axisHeadFs);
+      return p;
+    }
+    function spreadExtras(slack) {
+      var nN = notices.length, nI = pointDefs.length;
+      var capMap = { g1: 22, g2: 8, gNN: nN > 0 ? 12 : 0, gN: nN > 1 ? 5 * (nN - 1) : 0, g3: 28, g3b: 8, g4: 28, g4b: 10, gItem: nI > 1 ? 10 * (nI - 1) : 0 };
+      var ex = {}, rem = slack, open = Object.keys(capMap).filter(function (k) { return capMap[k] > 0; });
+      for (var it = 0; it < 5 && rem > 0.5 && open.length; it++) {
+        var capSum = 0;
+        open.forEach(function (k) { capSum += capMap[k] - (ex[k] || 0); });
+        if (capSum <= 0.5) break;
+        var add = Math.min(rem, capSum), ratio = add / capSum;
+        open.forEach(function (k) { ex[k] = (ex[k] || 0) + (capMap[k] - (ex[k] || 0)) * ratio; });
+        rem -= add;
+        open = open.filter(function (k) { return (ex[k] || 0) < capMap[k] - 0.5; });
+      }
+      return { g1: ex.g1 || 0, g2: ex.g2 || 0, gNN: ex.gNN || 0, gN: (nN > 1 && ex.gN) ? ex.gN / (nN - 1) : 0, g3: ex.g3 || 0, g3b: ex.g3b || 0, g4: ex.g4 || 0, g4b: ex.g4b || 0, gItem: (nI > 1 && ex.gItem) ? ex.gItem / (nI - 1) : 0 };
+    }
+
+    var TARGET_END = 44, MIN_END = 30;
+    var plan = layout(metrics(0, null));
+    if (plan.bottom <= footTop - TARGET_END) {
+      var slack = (footTop - TARGET_END) - plan.bottom;
+      if (slack > 1) plan = layout(metrics(0, spreadExtras(slack)));
+    } else if (plan.bottom > footTop - MIN_END) {
+      for (var tt = 0.02; tt <= 1.0001; tt += 0.02) {
+        var ptl = layout(metrics(tt, null));
+        plan = ptl;
+        if (ptl.bottom <= footTop - MIN_END) break;
+      }
+    }
+    if (plan.bottom > footTop - 6) plan = layout(plan.m, true);
+    var m = plan.m;
+
+    /* ---------- silhouette clip ---------- */
+    ctx.save();
+    rr(ctx, 0, 0, W, H, 36); ctx.clip();
+
+    /* ---------- 1) background (lifts in first 0.16s of motion) ---------- */
+    var bgA = mEaseOutCubic(mClamp(tv / 0.16));
+    if (bgA > 0) {
+      ctx.save(); ctx.globalAlpha = bgA;
+      var bg = ctx.createLinearGradient(0, 0, W, H);
+      bg.addColorStop(0, '#171A22'); bg.addColorStop(.5, '#0F1116'); bg.addColorStop(1, '#090A0D');
+      ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+      var rg = ctx.createRadialGradient(W * 0.83, H * 0.13, 20, W * 0.83, H * 0.13, 640);
+      rg.addColorStop(0, g.glow); rg.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = rg; ctx.fillRect(0, 0, W, H);
+      ctx.restore();
+    }
+    var gridA = mClamp(tv / 0.35);
+    if (gridA > 0) {
+      ctx.save(); ctx.globalAlpha = gridA;
+      ctx.strokeStyle = 'rgba(255,255,255,.025)'; ctx.lineWidth = 1;
+      for (var gx = PAD; gx < W; gx += 64) { ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, H); ctx.stroke(); }
+      for (var gy = 0; gy < H; gy += 64) { ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(W, gy); ctx.stroke(); }
+      ctx.restore();
+    }
+    ctx.textBaseline = 'alphabetic';
+
+    /* ---------- 2) light burst behind the badge ---------- */
+    var CX = plan.rx + m.bs / 2, CY = m.by + m.bs / 2;
+    drawMotionBurst(ctx, tv, th, CX, CY);
+    var flP = mClamp((tv - 0.25) / 0.42);
+    if (flP > 0 && flP < 1) {
+      ctx.save(); ctx.globalCompositeOperation = 'lighter';
+      ctx.globalAlpha = 0.20 * Math.sin(Math.PI * flP);
+      ctx.fillStyle = 'rgb(' + th.xl + ')'; ctx.fillRect(0, 0, W, H);
+      ctx.restore();
+    }
+
+    /* ---------- 3) header ---------- */
+    var hdrE = mEaseOutCubic(mClamp((tv - 0.02) / 0.30));
+    if (hdrE > 0) {
+      ctx.save(); ctx.globalAlpha = hdrE; ctx.translate(0, -12 * (1 - hdrE));
+      rr(ctx, PAD, 36, 34, 34, 9); ctx.fillStyle = '#FACC15'; ctx.fill();
+      ctx.fillStyle = '#0B0C10';
+      rr(ctx, PAD + 5, 55, 5, 10, 1.5); ctx.fill(); rr(ctx, PAD + 14.5, 48, 5, 17, 1.5); ctx.fill(); rr(ctx, PAD + 24, 41, 5, 24, 1.5); ctx.fill();
+      ctx.textAlign = 'left'; ctx.fillStyle = '#F8FAFC'; ctx.font = '900 25px ' + FONT;
+      ctx.fillText('STOCKTIER', PAD + 46, 63);
+      var wStock = ctx.measureText('STOCKTIER').width;
+      ctx.fillStyle = '#FACC15'; ctx.font = '900 17px ' + MONO;
+      spaced(ctx, 'GLOBAL', PAD + 46 + wStock + 12, 62, 2.5);
+      ctx.textAlign = 'right'; ctx.fillStyle = '#94A3B8'; ctx.font = '700 22px ' + MONO;
+      ctx.fillText((s.exchange || '').toUpperCase() + ' · ' + s.ticker, W - PAD, 63);
+      ctx.restore();
+    }
+    var lineE = mEaseOutCubic(mClamp((tv - 0.10) / 0.45));
+    if (lineE > 0) {
+      ctx.save(); ctx.globalAlpha = lineE;
+      ctx.strokeStyle = 'rgba(255,255,255,.10)'; ctx.lineWidth = 2;
+      var midX = W / 2, hw = (innerW / 2) * lineE;
+      ctx.beginPath(); ctx.moveTo(midX - hw, 88); ctx.lineTo(midX + hw, 88); ctx.stroke();
+      ctx.restore();
+    }
+
+    /* ---------- 4) right rail: grade badge ---------- */
+    var BT0 = 0.24;
+    var badgeOp = mClamp((tv - BT0) / 0.055);
+    if (badgeOp > 0) {
+      var bs = m.bs, bx = plan.rx, by = m.by;
+      var e0 = mEaseOutExpo(mClamp((tv - BT0) / 0.32));
+      var bScale = mLerp(2.7, 1, e0);
+      var bRot = mLerp(-9, 0, e0);
+      var wob = mClamp((tv - (BT0 + 0.32)) / 0.30);
+      if (wob > 0 && wob < 1) bScale += 0.022 * Math.sin(Math.PI * wob);
+      var gl = 0;
+      if (tv >= BT0) {
+        var up = mEaseOutCubic(mClamp((tv - BT0) / 0.12));
+        var dn = 1 - 0.52 * mEaseInOut(mClamp((tv - (BT0 + 0.32)) / 0.60));
+        gl = up * dn + 0.09 * Math.sin((tv - 1.10) * 2.2) * mClamp((tv - 1.10) / 0.6);
+      }
+      var bcx = bx + bs / 2, bcy = by + bs / 2;
+      ctx.save();
+      ctx.globalAlpha = badgeOp;
+      ctx.translate(bcx, bcy); ctx.rotate(bRot * Math.PI / 180); ctx.scale(bScale, bScale); ctx.translate(-bcx, -bcy);
+      var haloR = bs * (0.96 + 0.30 * gl);
+      var haloG = ctx.createRadialGradient(bcx, bcy, bs * 0.30, bcx, bcy, haloR);
+      haloG.addColorStop(0, 'rgba(' + th.p + ',' + (0.30 + 0.38 * gl).toFixed(3) + ')');
+      haloG.addColorStop(0.62, 'rgba(' + th.p + ',' + (0.12 + 0.22 * gl).toFixed(3) + ')');
+      haloG.addColorStop(1, 'rgba(' + th.p + ',0)');
+      ctx.fillStyle = haloG; ctx.beginPath(); ctx.arc(bcx, bcy, haloR, 0, Math.PI * 2); ctx.fill();
+      rr(ctx, bx, by, bs, bs, m.bRad); ctx.fillStyle = '#12141A'; ctx.fill();
+      var bgr = ctx.createLinearGradient(bx, by, bx + bs, by + bs);
+      bgr.addColorStop(0, '#2A2E3A'); bgr.addColorStop(.55, '#1B1E28'); bgr.addColorStop(1, '#12141A');
+      rr(ctx, bx, by, bs, bs, m.bRad); ctx.fillStyle = bgr; ctx.fill();
+      var hgr = ctx.createRadialGradient(bx + bs * 0.3, by + bs * 0.02, 4, bx + bs * 0.3, by + bs * 0.02, bs * 0.95);
+      hgr.addColorStop(0, 'rgba(255,255,255,.18)'); hgr.addColorStop(.42, 'rgba(255,255,255,.03)'); hgr.addColorStop(1, 'rgba(0,0,0,0)');
+      rr(ctx, bx, by, bs, bs, m.bRad); ctx.fillStyle = hgr; ctx.fill();
+      rr(ctx, bx + 2, by + 2, bs - 4, bs - 4, m.bRad - 2); ctx.strokeStyle = g.c; ctx.lineWidth = 3.2; ctx.stroke();
+      var lgrad = ctx.createLinearGradient(0, by + 16, 0, by + bs - 18);
+      lgrad.addColorStop(0, '#ffffff'); lgrad.addColorStop(.36, g.b); lgrad.addColorStop(.72, g.c); lgrad.addColorStop(1, g.d);
+      var lSc = mLerp(1.35, 1, mEaseOutExpo(mClamp((tv - (BT0 + 0.02)) / 0.36)));
+      ctx.save(); ctx.textAlign = 'center'; ctx.font = '900 ' + m.gradeFs + 'px ' + FONT;
+      ctx.fillStyle = 'rgba(' + th.p + ',' + (0.22 + 0.22 * gl).toFixed(3) + ')';
+      ctx.translate(bx + bs / 2, by + bs - Math.round(bs * 0.21)); ctx.scale(lSc, lSc);
+      ctx.fillText(s.grade, -3, 3); ctx.fillText(s.grade, 3, -2); ctx.fillText(s.grade, 0, -4);
+      ctx.fillStyle = lgrad; ctx.fillText(s.grade, 0, 0); ctx.restore();
+      ctx.textAlign = 'center'; ctx.fillStyle = g.c; ctx.font = '800 ' + m.tierFs + 'px ' + MONO;
+      spaced(ctx, 'TIER', bx + bs / 2 - Math.round(m.tierFs * 1.35), by + bs - Math.round(bs * 0.08), m.tierGap);
+      /* metallic diagonal shimmer (0.50–0.86 + faint echo 2.38–2.80) */
+      var shx = null, sho = 0;
+      var sp1 = mClamp((tv - 0.50) / 0.36);
+      if (sp1 > 0 && sp1 < 1) { shx = mLerp(-170, 300, mEaseInOut(sp1)); sho = 1; }
+      var sp2 = mClamp((tv - 2.38) / 0.42);
+      if (sp2 > 0 && sp2 < 1) { shx = mLerp(-170, 300, mEaseInOut(sp2)); sho = 0.34; }
+      if (shx !== null) {
+        ctx.save(); rr(ctx, bx + 2, by + 2, bs - 4, bs - 4, m.bRad - 2); ctx.clip();
+        ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = sho;
+        var sx0 = bx + shx;
+        var shg = ctx.createLinearGradient(sx0 - 46, by, sx0 + 46, by + bs);
+        shg.addColorStop(0, 'rgba(255,255,255,0)'); shg.addColorStop(.5, 'rgba(255,255,255,.85)'); shg.addColorStop(1, 'rgba(255,255,255,0)');
+        ctx.fillStyle = shg;
+        ctx.beginPath(); ctx.moveTo(sx0 - 46, by); ctx.lineTo(sx0 + 14, by); ctx.lineTo(sx0 - 30, by + bs); ctx.lineTo(sx0 - 90, by + bs); ctx.closePath(); ctx.fill();
+        ctx.restore();
+      }
+      ctx.restore();
+    }
+
+    /* ---------- 5) gauge ---------- */
+    var ga = mEaseOutCubic(mClamp((tv - 0.52) / 0.34));
+    if (ga > 0) {
+      var cxg = plan.cx, cyg = m.by + m.bs / 2, GR = m.GR;
+      var gp = mEaseOutCubic(mClamp((tv - 0.92) / 0.90));
+      var frac = Math.max(0, Math.min(100, s.score)) / 100 * gp;
+      var pp = mClamp((tv - 1.82) / 0.40);
+      var gPulse = (pp > 0 && pp < 1) ? Math.sin(Math.PI * pp) : 0;
+      ctx.save(); ctx.globalAlpha = ga;
+      ctx.translate(cxg, cyg); ctx.scale(0.86 + 0.14 * ga, 0.86 + 0.14 * ga); ctx.translate(-cxg, -cyg);
+      ctx.lineWidth = m.ring; ctx.lineCap = 'butt'; ctx.strokeStyle = 'rgba(255,255,255,.12)';
+      ctx.beginPath(); ctx.arc(cxg, cyg, GR, 0, Math.PI * 2); ctx.stroke();
+      if (frac > 0) {
+        ctx.save(); ctx.lineCap = 'round';
+        ctx.globalAlpha = ga * (0.16 + 0.28 * gPulse); ctx.strokeStyle = 'rgb(' + th.p + ')'; ctx.lineWidth = m.ring + 14 + 10 * gPulse;
+        ctx.beginPath(); ctx.arc(cxg, cyg, GR, -Math.PI / 2, -Math.PI / 2 + frac * Math.PI * 2); ctx.stroke();
+        ctx.globalAlpha = ga; ctx.strokeStyle = g.c; ctx.lineWidth = m.ring;
+        ctx.beginPath(); ctx.arc(cxg, cyg, GR, -Math.PI / 2, -Math.PI / 2 + frac * Math.PI * 2); ctx.stroke();
+        ctx.restore();
+        var ang = -Math.PI / 2 + frac * Math.PI * 2;
+        ctx.save(); ctx.globalAlpha = ga * Math.min(1, gp * 8);
+        ctx.fillStyle = g.b; ctx.beginPath(); ctx.arc(cxg + GR * Math.cos(ang), cyg + GR * Math.sin(ang), 6.5, 0, Math.PI * 2); ctx.fill();
+        ctx.restore();
+      }
+      var scoreY = cyg + Math.round(m.scoreFs * 0.21);
+      var shownTxt = gp >= 1 ? fmtScore(s.score) : String(Math.round(s.score * gp));
+      ctx.textAlign = 'center'; ctx.font = '800 ' + m.scoreFs + 'px ' + MONO;
+      if (gPulse > 0) { ctx.fillStyle = 'rgba(' + th.xl + ',' + (0.55 * gPulse).toFixed(3) + ')'; ctx.fillText(shownTxt, cxg - 2, scoreY + 2); ctx.fillText(shownTxt, cxg + 2, scoreY - 2); }
+      ctx.fillStyle = '#ffffff';
+      ctx.fillText(shownTxt, cxg, scoreY);
+      ctx.fillStyle = '#94A3B8'; ctx.font = '700 ' + m.capFs + 'px ' + MONO; ctx.fillText('/ 100', cxg, scoreY + Math.round(m.capFs * 1.3));
+      ctx.restore();
+    }
+    var asOfE = mEaseOutCubic(mClamp((tv - 0.80) / 0.30));
+    if (asOfE > 0) {
+      ctx.save(); ctx.globalAlpha = asOfE; ctx.translate(0, 8 * (1 - asOfE));
+      ctx.textAlign = 'right'; ctx.fillStyle = '#94A3B8'; ctx.font = '700 ' + m.asOfFs + 'px ' + MONO;
+      ctx.fillText(t('as_of') + ' ' + s.base_date, W - PAD, plan.asOfY);
+      ctx.restore();
+    }
+
+    /* ---------- 6) left column: name / pills / price ---------- */
+    var nameE = mEaseOutCubic(mClamp((tv - 0.05) / 0.36));
+    if (nameE > 0) {
+      ctx.save(); ctx.globalAlpha = nameE; ctx.translate(0, 26 * (1 - nameE));
+      ctx.textAlign = 'left'; ctx.fillStyle = '#F8FAFC';
+      ctx.font = '900 ' + plan.nameSize + 'px ' + FONT; ctx.fillText(nameTxt, PAD, 172);
+      ctx.restore();
+    }
+    var pillE = mEaseOutCubic(mClamp((tv - 0.19) / 0.32));
+    if (pillE > 0) {
+      ctx.save(); ctx.globalAlpha = pillE; ctx.translate(0, 14 * (1 - pillE));
+      plan.pillPos.forEach(function (q) { drawPill(ctx, q.x, q.y, q.p[0], q.p[1], q.p[2], q.p[3], m.pillFs, m.pillH, plan.pillPad); });
+      ctx.restore();
+    }
+    var priceE = mEaseOutCubic(mClamp((tv - 0.30) / 0.34));
+    if (priceE > 0) {
+      ctx.save(); ctx.globalAlpha = priceE; ctx.translate(0, 20 * (1 - priceE));
+      ctx.textAlign = 'left'; ctx.fillStyle = '#ffffff';
+      var priceTxt = price(s.close, cur);
+      ctx.font = '900 ' + m.priceFs + 'px ' + MONO; ctx.fillText(priceTxt, PAD, plan.priceY);
+      var pw = ctx.measureText(priceTxt).width;
+      ctx.font = '800 ' + m.chgFs + 'px ' + FONT; ctx.fillStyle = s.change_pct > 0 ? '#F6465D' : (s.change_pct < 0 ? '#4DA3FF' : '#94A3B8');
+      ctx.fillText(arrow(s.change_pct) + ' ' + pct(s.change_pct), PAD + pw + 14, plan.priceY - Math.round(m.priceFs * 0.06));
+      ctx.restore();
+    }
+    var prevE = mEaseOutCubic(mClamp((tv - 0.37) / 0.30));
+    if (prevE > 0) {
+      ctx.save(); ctx.globalAlpha = prevE; ctx.translate(0, 12 * (1 - prevE));
+      ctx.textAlign = 'left'; ctx.fillStyle = '#94A3B8'; ctx.font = '600 ' + m.prevFs + 'px ' + FONT;
+      ctx.fillText(t('png_prev_close') + price(s.prev_close, cur) + ' (' + signedMoney(s.change, cur) + ')', PAD, plan.prevY);
+      ctx.restore();
+    }
+    var heroE = mEaseOutCubic(mClamp((tv - 0.48) / 0.50));
+    if (heroE > 0) {
+      ctx.save(); ctx.globalAlpha = heroE;
+      ctx.strokeStyle = 'rgba(255,255,255,.10)'; ctx.lineWidth = 2;
+      var hmid = W / 2, hhw = (innerW / 2) * heroE;
+      ctx.beginPath(); ctx.moveTo(hmid - hhw, plan.topEnd); ctx.lineTo(hmid + hhw, plan.topEnd); ctx.stroke();
+      ctx.restore();
+    }
+
+    /* ---------- 7) levels (지지·저항·이탈) ---------- */
+    boxes.forEach(function (b, i) {
+      var t0 = 1.08 + i * 0.11;
+      var e = mEaseOutCubic(mClamp((tv - t0) / 0.36));
+      if (e <= 0) return;
+      var x = PAD + i * (plan.boxW + m.boxGap);
+      ctx.save(); ctx.globalAlpha = e;
+      var cxb = x + plan.boxW / 2, cyb = plan.boxY + m.boxH / 2;
+      ctx.translate(cxb, cyb); ctx.scale(0.95 + 0.05 * e, 0.95 + 0.05 * e); ctx.translate(0, (1 - e) * 28); ctx.translate(-cxb, -cyb);
+      rr(ctx, x, plan.boxY, plan.boxW, m.boxH, m.boxRad); ctx.fillStyle = 'rgba(255,255,255,.04)'; ctx.fill();
+      ctx.strokeStyle = 'rgba(255,255,255,.09)'; ctx.lineWidth = 1.6; ctx.stroke();
+      ctx.textAlign = 'center';
+      var geo = plan.lvGeom[i];
+      ctx.fillStyle = '#94A3B8'; ctx.font = '700 ' + m.lvLabelFs + 'px ' + FONT; ctx.fillText(b.label, cxb, geo.labelY);
+      var vp = mEaseOutCubic(mClamp((tv - (t0 + 0.08)) / 0.30));
+      var vsp = mClamp((tv - (t0 + 0.38)) / 0.30);
+      ctx.save(); ctx.globalAlpha = e * mClamp(vp * 1.6);
+      b.lines.forEach(function (ln, li) {
+        ctx.font = '900 ' + plan.lvValueSizes[i][li] + 'px ' + FONT;
+        if (vsp > 0 && vsp < 1) { ctx.fillStyle = 'rgba(' + th.xl + ',' + (0.55 * Math.sin(Math.PI * vsp)).toFixed(3) + ')'; ctx.fillText(ln, cxb, geo.valueYs[li] + (1 - vp) * 10); }
+        ctx.fillStyle = '#ffffff';
+        ctx.fillText(ln, cxb, geo.valueYs[li] + (1 - vp) * 10);
+      });
+      ctx.restore();
+      if (b.sub) { ctx.globalAlpha = e * mClamp(vp * 1.4); ctx.fillStyle = b.color; ctx.font = '800 ' + m.lvSubFs + 'px ' + FONT; ctx.fillText(b.sub, cxb, geo.subY); }
+      ctx.restore();
+    });
+    var noteE = mEaseOutCubic(mClamp((tv - 1.30) / 0.30));
+    if (noteE > 0) {
+      ctx.save(); ctx.globalAlpha = noteE; ctx.translate(0, 8 * (1 - noteE));
+      ctx.textAlign = 'left'; ctx.fillStyle = '#94A3B8'; ctx.font = '600 ' + plan.noteSize + 'px ' + FONT;
+      ctx.fillText(noteTxt, PAD, plan.noteY);
+      ctx.restore();
+    }
+
+    /* ---------- 8) notices ---------- */
+    plan.noticesBlk.forEach(function (nb, ni) {
+      var ne = mEaseOutCubic(mClamp((tv - (1.36 + ni * 0.05)) / 0.28));
+      if (ne <= 0) return;
+      ctx.save(); ctx.globalAlpha = ne; ctx.translate(0, 8 * (1 - ne));
+      rr(ctx, PAD, nb.y, innerW, nb.h, 12);
+      ctx.fillStyle = s.flags.leveraged ? 'rgba(255,170,60,.14)' : 'rgba(96,165,250,.12)'; ctx.fill();
+      ctx.strokeStyle = s.flags.leveraged ? 'rgba(255,190,100,.4)' : 'rgba(120,180,255,.32)'; ctx.lineWidth = 1.4; ctx.stroke();
+      ctx.textAlign = 'left';
+      ctx.fillStyle = s.flags.leveraged ? '#ffd79a' : '#bcd9ff'; ctx.font = '600 ' + m.noticeFs + 'px ' + FONT;
+      for (var li = 0; li < nb.lines.length; li++) ctx.fillText(nb.lines[li], PAD + 20, nb.y + m.noticeLh + li * m.noticeLh);
+      ctx.restore();
+    });
+
+    /* ---------- 9) axes ---------- */
+    var ahE = mEaseOutCubic(mClamp((tv - 1.42) / 0.22));
+    if (ahE > 0) {
+      ctx.save(); ctx.globalAlpha = ahE; ctx.translate(0, 10 * (1 - ahE));
+      ctx.textAlign = 'left'; ctx.fillStyle = '#94A3B8'; ctx.font = '800 ' + m.axisHeadFs + 'px ' + MONO;
+      spaced(ctx, t('png_axes'), PAD, plan.axisHeadY, 2);
+      ctx.restore();
+    }
+    keys.forEach(function (k, i) {
+      var rt0 = 1.46 + i * 0.05;
+      var re = mEaseOutCubic(mClamp((tv - rt0) / 0.22));
+      if (re <= 0) return;
+      var ry = plan.rowsTop + i * m.rowH;
+      var val = s.breakdown[k], max = s.breakdown_max[k];
+      var bt0 = 1.52 + i * 0.095;
+      var bp = mEaseOutCubic(mClamp((tv - bt0) / 0.32));
+      ctx.save(); ctx.globalAlpha = re; ctx.translate((1 - re) * -20, 0);
+      ctx.textAlign = 'left'; ctx.fillStyle = '#CBD5E1'; ctx.font = '700 ' + m.axisLabelFs + 'px ' + FONT;
+      ctx.fillText(axisName(k, s), PAD, ry + Math.round(m.rowH * 0.645));
+      var tx = PAD + 236, tw = innerW - 236 - 104;
+      var barY = ry + (m.rowH - m.barH) / 2;
+      rr(ctx, tx, barY, tw, m.barH, m.barH / 2); ctx.fillStyle = 'rgba(255,255,255,.08)'; ctx.fill();
+      if (max > 0 && val > 0 && bp > 0.001) {
+        var fw = Math.max(m.barH / 2, tw * Math.min(1, val / max) * bp);
+        var fg2 = ctx.createLinearGradient(tx, 0, tx + fw, 0); fg2.addColorStop(0, g.c); fg2.addColorStop(1, '#ffffff');
+        var fp2 = mClamp((tv - (bt0 + 0.32)) / 0.30);
+        var glow = (tv >= bt0 + 0.32 && fp2 < 1) ? Math.sin(Math.PI * fp2) : 0;
+        ctx.save();
+        if (glow > 0) { ctx.globalAlpha = re * 0.55 * glow; rr(ctx, tx, barY - 4, fw, m.barH + 8, (m.barH + 8) / 2); ctx.fillStyle = 'rgb(' + th.l + ')'; ctx.fill(); ctx.globalAlpha = re; }
+        rr(ctx, tx, barY, fw, m.barH, m.barH / 2); ctx.fillStyle = fg2; ctx.fill();
+        ctx.restore();
+      }
+      var shown = bp >= 1 ? fmtScore(val) : String(Math.round(val * bp));
+      ctx.textAlign = 'right'; ctx.fillStyle = '#CBD5E1'; ctx.font = '700 ' + m.axisScoreFs + 'px ' + MONO;
+      ctx.fillText(shown + '/' + max, W - PAD, ry + Math.round(m.rowH * 0.645));
+      ctx.restore();
+    });
+
+    /* ---------- 10) key points ---------- */
+    var phE = mEaseOutCubic(mClamp((tv - 1.76) / 0.22));
+    if (phE > 0) {
+      ctx.save(); ctx.globalAlpha = phE; ctx.translate(0, 8 * (1 - phE));
+      ctx.textAlign = 'left'; ctx.fillStyle = '#94A3B8'; ctx.font = '800 ' + m.axisHeadFs + 'px ' + MONO;
+      spaced(ctx, t('png_points'), PAD, plan.pointsHeadY, 2);
+      ctx.restore();
+    }
+    plan.points.forEach(function (pt, i) {
+      var pe = mEaseOutCubic(mClamp((tv - (1.84 + i * 0.05)) / 0.22));
+      if (pe <= 0) return;
+      ctx.save(); ctx.globalAlpha = pe; ctx.translate((1 - pe) * -14, 0);
+      ctx.textAlign = 'left';
+      ctx.font = '900 ' + m.pointFs + 'px ' + FONT; ctx.fillStyle = g.c;
+      ctx.fillText(pt.tag, PAD, pt.y + m.pointFs);
+      ctx.fillStyle = '#E2E8F0'; ctx.font = '500 ' + m.pointFs + 'px ' + FONT;
+      for (var li = 0; li < pt.lines.length; li++) ctx.fillText(pt.lines[li], PAD + pt.tagW, pt.y + m.pointFs + li * m.pointLh);
+      ctx.restore();
+    });
+
+    /* ---------- 11) footer ---------- */
+    var flE = mEaseOutCubic(mClamp((tv - 1.96) / 0.24));
+    if (flE > 0) {
+      ctx.save(); ctx.globalAlpha = flE;
+      ctx.strokeStyle = 'rgba(255,255,255,.10)'; ctx.lineWidth = 1.6;
+      var fmid = W / 2, fhw = (innerW / 2) * flE;
+      ctx.beginPath(); ctx.moveTo(fmid - fhw, footTop + 2); ctx.lineTo(fmid + fhw, footTop + 2); ctx.stroke();
+      ctx.restore();
+    }
+    var fE = mEaseOutCubic(mClamp((tv - 2.02) / 0.28));
+    if (fE > 0) {
+      ctx.save(); ctx.globalAlpha = fE; ctx.translate(0, 10 * (1 - fE));
+      ctx.textAlign = 'left'; ctx.fillStyle = '#94A3B8'; ctx.font = '500 17px ' + FONT;
+      var disc = wrapLines(ctx, t('card_disclaimer'), innerW);
+      disc.slice(0, 2).forEach(function (ln, i) { ctx.fillText(ln, PAD, footTop + 28 + i * 22); });
+      ctx.font = '800 16px ' + MONO;
+      ctx.textAlign = 'left'; ctx.fillStyle = '#F8FAFC'; ctx.fillText('STOCKTIER', PAD, H - 24);
+      var wb = ctx.measureText('STOCKTIER').width;
+      ctx.fillStyle = '#FACC15'; ctx.fillText('GLOBAL', PAD + wb + 8, H - 24);
+      var wg = ctx.measureText('GLOBAL').width;
+      ctx.fillStyle = '#64748B'; ctx.fillText(' · stocktierglobal.com · X @Stocktierglobal', PAD + wb + wg + 8, H - 24);
+      ctx.fillStyle = '#64748B'; ctx.textAlign = 'right'; ctx.fillText(t('as_of') + ' ' + s.base_date, W - PAD, H - 24);
+      ctx.textAlign = 'left';
+      ctx.restore();
+    }
+
+    /* ---------- 12) tier-colour rounded frame (12px rim, radius 36) ---------- */
+    var tfIn = mEaseOutCubic(mClamp((tv - 0.01) / 0.21));
+    if (tfIn > 0) {
+      var tfSc = 1 + 0.032 * (1 - mEaseOutCubic(mClamp((tv - 0.01) / 0.26)));
+      var tfHit = 0;
+      if (tv >= 0.24) tfHit = mClamp((tv - 0.24) / 0.05) * Math.exp(-(tv - 0.24) * 3.4);
+      var tfEchoP = mClamp((tv - 1.82) / 0.40);
+      var tfEcho = (tfEchoP > 0 && tfEchoP < 1) ? Math.sin(Math.PI * tfEchoP) : 0;
+      var tfBr = (0.5 + 0.5 * Math.sin((tv - 1.10) * 2.2)) * mClamp((tv - 1.10) / 0.7);
+      var bloomA = mClamp(0.26 + 0.58 * tfHit + 0.20 * tfEcho + 0.07 * tfBr) * tfIn;
+      var sheenA = mClamp(0.95 * tfHit + 0.30 * tfEcho) * tfIn;
+      var rimA = mClamp(0.30 + 0.60 * tfHit + 0.26 * tfEcho + 0.09 * tfBr) * tfIn;
+      ctx.save();
+      var tfGrad = ctx.createLinearGradient(0, 0, W, H);
+      tfGrad.addColorStop(0, 'rgb(' + th.xl + ')'); tfGrad.addColorStop(0.10, 'rgb(' + th.p + ')');
+      tfGrad.addColorStop(0.25, 'rgb(' + th.l + ')'); tfGrad.addColorStop(0.45, 'rgb(' + th.p + ')');
+      tfGrad.addColorStop(0.58, 'rgb(' + th.xl + ')'); tfGrad.addColorStop(0.74, 'rgb(' + th.p + ')');
+      tfGrad.addColorStop(0.90, 'rgb(' + th.d + ')'); tfGrad.addColorStop(1, 'rgb(' + th.xl + ')');
+      ctx.translate(W / 2, H / 2); ctx.scale(tfSc, tfSc); ctx.translate(-W / 2, -H / 2);
+      /* bloom (soft glow around the rim — layered strokes, no shadowBlur for smooth 30fps) */
+      ctx.save(); ctx.strokeStyle = 'rgb(' + th.p + ')';
+      var bl1 = [[44, 0.09], [30, 0.15], [20, 0.22]];
+      for (var bi = 0; bi < bl1.length; bi++) {
+        ctx.globalAlpha = mClamp(bloomA * bl1[bi][1] * 2.4);
+        rr(ctx, 6, 6, W - 12, H - 12, 30); ctx.lineWidth = bl1[bi][0]; ctx.stroke();
+      }
+      ctx.restore();
+      /* rim */
+      ctx.save(); ctx.globalAlpha = rimA;
+      rr(ctx, 6, 6, W - 12, H - 12, 30); ctx.strokeStyle = tfGrad; ctx.lineWidth = 12; ctx.stroke();
+      ctx.restore();
+      /* sheen sweep */
+      if (sheenA > 0.01) {
+        ctx.save(); ctx.globalAlpha = sheenA;
+        var sg = ctx.createLinearGradient(0, 0, W, H);
+        sg.addColorStop(0, 'rgba(255,255,255,.85)'); sg.addColorStop(0.22, 'rgba(255,255,255,.18)');
+        sg.addColorStop(0.48, 'rgba(255,255,255,0)'); sg.addColorStop(0.74, 'rgba(255,255,255,.16)'); sg.addColorStop(1, 'rgba(255,255,255,.75)');
+        rr(ctx, 6, 6, W - 12, H - 12, 30); ctx.strokeStyle = sg; ctx.lineWidth = 12; ctx.stroke();
+        ctx.restore();
+      }
+      /* inner hairlines + outer bevel */
+      ctx.save(); ctx.globalAlpha = rimA * 0.85;
+      rr(ctx, 12.75, 12.75, W - 25.5, H - 25.5, 23.25); ctx.strokeStyle = 'rgba(0,0,0,.6)'; ctx.lineWidth = 1.5; ctx.stroke();
+      rr(ctx, 17, 17, W - 34, H - 34, 20); ctx.strokeStyle = 'rgba(255,255,255,.10)'; ctx.lineWidth = 1.2; ctx.stroke();
+      ctx.restore();
+      ctx.save(); ctx.globalAlpha = rimA * 0.55;
+      var bv = ctx.createLinearGradient(0, 0, 0, H);
+      bv.addColorStop(0, 'rgba(255,255,255,.70)'); bv.addColorStop(0.5, 'rgba(255,255,255,.10)'); bv.addColorStop(1, 'rgba(255,255,255,.42)');
+      rr(ctx, 0.75, 0.75, W - 1.5, H - 1.5, 35.25); ctx.strokeStyle = bv; ctx.lineWidth = 1.5; ctx.stroke();
+      ctx.restore();
+      ctx.restore();
+    }
+
+    /* ---------- 13) blackout veil (0.30–0.45s) ---------- */
+    if (veil > 0) {
+      ctx.save(); ctx.globalAlpha = 1; ctx.fillStyle = 'rgba(9,10,13,' + veil.toFixed(4) + ')';
+      ctx.fillRect(0, 0, W, H); ctx.restore();
+    }
+    ctx.restore(); /* end silhouette clip */
+  }
+
+  /* 테스트·검증용 훅 (읽기 전용) */
+  window.__stMotionFrame = drawMotionFrame;
+  window.__stMotionClock = motionClock;
+
+  /* Web Audio 레전더리 팡파레 (배지 임팩트 시점에 맞춰 짧게) — 실패하면 조용히 무음 폴백 */
+  function scheduleFanfare(ac, dest, delay) {
+    var t0 = ac.currentTime + delay;
+    var master = ac.createGain();
+    master.gain.value = 0.0;
+    master.connect(dest);
+    master.gain.setValueAtTime(0.0001, t0);
+    master.gain.exponentialRampToValueAtTime(0.22, t0 + 0.03);
+    master.gain.exponentialRampToValueAtTime(0.16, t0 + 0.55);
+    master.gain.exponentialRampToValueAtTime(0.0001, t0 + 1.5);
+    /* soft sub boom */
+    var boom = ac.createOscillator(); boom.type = 'sine';
+    boom.frequency.setValueAtTime(110, t0); boom.frequency.exponentialRampToValueAtTime(42, t0 + 0.45);
+    var bg = ac.createGain(); bg.gain.setValueAtTime(0.0001, t0); bg.gain.exponentialRampToValueAtTime(0.7, t0 + 0.02); bg.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.6);
+    boom.connect(bg); bg.connect(master); boom.start(t0); boom.stop(t0 + 0.65);
+    /* shimmering fanfare notes (E major arpeggio + top chord) */
+    var notes = [659.25, 830.61, 987.77, 1318.51, 1661.22];
+    notes.forEach(function (f, i) {
+      var st = t0 + 0.04 + i * 0.085;
+      var o1 = ac.createOscillator(); o1.type = 'triangle'; o1.frequency.setValueAtTime(f, st);
+      var o2 = ac.createOscillator(); o2.type = 'sine'; o2.frequency.setValueAtTime(f * 2, st);
+      var ng = ac.createGain();
+      ng.gain.setValueAtTime(0.0001, st);
+      ng.gain.exponentialRampToValueAtTime(0.42 / (1 + i * 0.25), st + 0.015);
+      ng.gain.exponentialRampToValueAtTime(0.0001, st + 0.9 + i * 0.08);
+      o1.connect(ng); o2.connect(ng); ng.connect(master);
+      o1.start(st); o1.stop(st + 1.1); o2.start(st); o2.stop(st + 1.1);
+    });
+    /* sparkle noise tail */
+    try {
+      var len = Math.floor(ac.sampleRate * 0.5);
+      var buf = ac.createBuffer(1, len, ac.sampleRate);
+      var ch = buf.getChannelData(0);
+      for (var i = 0; i < len; i++) ch[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 3);
+      var src = ac.createBufferSource(); src.buffer = buf;
+      var bp = ac.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 5200; bp.Q.value = 0.8;
+      var ng2 = ac.createGain(); ng2.gain.value = 0.10;
+      src.connect(bp); bp.connect(ng2); ng2.connect(master);
+      src.start(t0 + 0.18);
+    } catch (e) {}
+  }
+
+  function pickMotionMime() {
+    if (!window.MediaRecorder || !MediaRecorder.isTypeSupported) return '';
+    var list = [
+      'video/mp4;codecs=avc1.640028,mp4a.40.2', 'video/mp4;codecs=avc1.42E01E,mp4a.40.2',
+      'video/mp4;codecs=avc1,mp4a.40.2', 'video/mp4',
+      'video/webm;codecs=vp9,opus', 'video/webm;codecs=vp8,opus', 'video/webm;codecs=vp9', 'video/webm;codecs=vp8', 'video/webm'
+    ];
+    for (var i = 0; i < list.length; i++) { try { if (MediaRecorder.isTypeSupported(list[i])) return list[i]; } catch (e) {} }
+    return '';
+  }
+
+  function motionBtnReset() {
+    var b = $('motionBtn'), l = $('motionLabel');
+    if (b) { b.disabled = false; }
+    if (l) l.textContent = t('motion_btn');
+  }
+  function showMotionFile(url, filename) {
+    var a = $('motionFile'); if (!a) return;
+    if (motionFileUrl && motionFileUrl !== url) { try { URL.revokeObjectURL(motionFileUrl); } catch (e) {} }
+    motionFileUrl = url;
+    a.href = url; a.download = filename;
+    a.textContent = '⬇ ' + t('toast_motion_saved');
+    a.hidden = false;
+  }
+
+  function exportMotionCard() {
+    var d = state.detail; if (!d) return;
+    var s = BY[d.mk] && BY[d.mk][d.ticker]; if (!s) return;
+    if (motionRec) return;
+    var btn = $('motionBtn'), lab = $('motionLabel');
+    if (!window.MediaRecorder || !HTMLCanvasElement.prototype.captureStream) { toast(t('motion_unsupported')); return; }
+    var mime = pickMotionMime();
+    if (!mime) { toast(t('motion_unsupported')); return; }
+
+    var canvas = document.createElement('canvas');
+    canvas.width = 1080; canvas.height = 1350;
+    canvas.style.cssText = 'position:fixed;left:-2000px;top:0;width:1080px;height:1350px;opacity:0;pointer-events:none';
+    document.body.appendChild(canvas);
+    var ctx = canvas.getContext('2d');
+    drawMotionFrame(ctx, s, 0);
+
+    /* 수동 프레임 캡처(requestFrame)를 지원하면 captureStream(0) + 우리 타이머(30fps)로 프레임을 정확히 보낸다.
+       (일부 환경에서 requestAnimationFrame 이 인코더 부하로 느려지는 것을 피하고 30fps 를 유지) */
+    var stream = null, vtrack = null, manualFrames = false;
+    try {
+      var s1 = canvas.captureStream(30);
+      var t1 = s1.getVideoTracks()[0];
+      if (t1 && typeof t1.requestFrame === 'function') {
+        try { t1.stop(); } catch (e0) {}
+        stream = canvas.captureStream(0); vtrack = stream.getVideoTracks()[0]; manualFrames = true;
+      } else { stream = s1; vtrack = t1; }
+    } catch (eS) {
+      try { stream = canvas.captureStream(30); } catch (eS2) {
+        try { if (canvas.parentNode) canvas.parentNode.removeChild(canvas); } catch (eS3) {}
+        toast(t('motion_unsupported')); return;
+      }
+    }
+    var audioCtx = null, audioTracks = [];
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (AC) {
+        audioCtx = new AC();
+        if (audioCtx.state === 'suspended' && audioCtx.resume) { try { audioCtx.resume(); } catch (e2) {} }
+        var dest = audioCtx.createMediaStreamDestination();
+        scheduleFanfare(audioCtx, dest, MOTION.fadeEnd + 0.24 * (1 / MOTION.vScale));
+        audioTracks = dest.stream.getAudioTracks();
+        for (var ai = 0; ai < audioTracks.length; ai++) stream.addTrack(audioTracks[ai]);
+      }
+    } catch (e) { audioCtx = null; }
+
+    var chunks = [];
+    var rec;
+    try {
+      rec = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 6000000, audioBitsPerSecond: 128000 });
+    } catch (e3) {
+      try { rec = new MediaRecorder(stream); mime = rec.mimeType || 'video/webm'; } catch (e4) {
+        cleanup(); toast(t('motion_unsupported')); return;
+      }
+    }
+    motionRec = rec;
+    if (btn) btn.disabled = true;
+    function cleanup() {
+      motionRec = null;
+      try { if (audioCtx && audioCtx.close) audioCtx.close(); } catch (e) {}
+      try { for (var i = 0; i < stream.getTracks().length; i++) stream.getTracks()[i].stop(); } catch (e) {}
+      try { if (canvas.parentNode) canvas.parentNode.removeChild(canvas); } catch (e) {}
+    }
+    rec.ondataavailable = function (ev) { if (ev.data && ev.data.size) chunks.push(ev.data); };
+    rec.onerror = function () { cleanup(); motionBtnReset(); toast(t('motion_unsupported')); };
+    rec.onstop = function () {
+      try {
+        var type = (rec.mimeType || mime || 'video/webm').split(';')[0];
+        var ext = type.indexOf('mp4') >= 0 ? 'mp4' : 'webm';
+        var blob = new Blob(chunks, { type: type });
+        if (!blob.size) { cleanup(); motionBtnReset(); toast(t('err_network')); return; }
+        var url = URL.createObjectURL(blob);
+        var filename = 'StocktierGlobal_motion_' + s.ticker + '_' + s.base_date + '.' + ext;
+        var a = $('downloadLink');
+        a.href = url; a.download = filename; a.click();
+        showMotionFile(url, filename);
+        toast(t('toast_motion_saved'));
+      } catch (e5) { toast(t('err_network')); }
+      cleanup();
+      motionBtnReset();
+    };
+
+    rec.start(100);
+    function nowMs() { return (window.performance && performance.now) ? performance.now() : Date.now(); }
+    var t0 = nowMs();
+    var frame = 0, FPS = 30, INTERVAL = 1000 / FPS, TOTAL_MS = MOTION.total * 1000;
+    function tick() {
+      if (motionRec !== rec) return;
+      var elapsed = nowMs() - t0;
+      var tt = Math.min(elapsed / 1000, MOTION.total);
+      try { drawMotionFrame(ctx, s, tt); } catch (e6) {}
+      if (manualFrames && vtrack) { try { vtrack.requestFrame(); } catch (e9) {} }
+      var pct = Math.min(100, Math.floor(elapsed / TOTAL_MS * 100));
+      if (lab) lab.textContent = t('motion_btn') + ' ' + pct + '%';
+      if (elapsed < TOTAL_MS) {
+        frame++;
+        var wait = frame * INTERVAL - (nowMs() - t0);
+        setTimeout(tick, wait > 1 ? wait : 1);
+      } else {
+        try { drawMotionFrame(ctx, s, MOTION.total); } catch (e7) {}
+        if (manualFrames && vtrack) { try { vtrack.requestFrame(); } catch (e9b) {} }
+        if (lab) lab.textContent = t('motion_btn') + ' 100%';
+        setTimeout(function () {
+          try { if (rec.state !== 'inactive') rec.stop(); else cleanup(); } catch (e8) { cleanup(); motionBtnReset(); }
+        }, 80);
+      }
+    }
+    tick();
+  }
+
   function exportPNG() {
     var d = state.detail; if (!d) return;
     var s = BY[d.mk][d.ticker]; if (!s) return;
@@ -2990,15 +4012,39 @@
   }
 
   /* ================= events / init ================= */
+  /* 모바일 스크롤 시 툴바 1줄 컴팩트 모드 — 내리면 접힘, 맨 위·위로 스크롤·검색 포커스 시 펼침 */
+  function initToolbarCompact() {
+    var tb = document.querySelector('.toolbar'); if (!tb) return;
+    var lastY = window.pageYOffset || document.documentElement.scrollTop || 0;
+    var ticking = false;
+    function update() {
+      ticking = false;
+      var y = window.pageYOffset || document.documentElement.scrollTop || 0;
+      if (state.detail) { tb.classList.remove('compact'); lastY = y; return; }
+      if (y > 120 && y > lastY + 2) tb.classList.add('compact');
+      else if (y < 80 || y < lastY - 6) tb.classList.remove('compact');
+      lastY = y;
+    }
+    window.addEventListener('scroll', function () { if (ticking) return; ticking = true; requestAnimationFrame(update); }, { passive: true });
+    var sb = $('search');
+    if (sb) sb.addEventListener('focus', function () { tb.classList.remove('compact'); });
+  }
   function renderAll() { renderHeader(); renderChips(); renderMovers(); renderBoard(); renderRules(); if (visCache) renderVisitors(visCache.today, visCache.total, visCache.local); }
   function bindStatic() {
     $('search').addEventListener('input', function (e) { state.q = e.target.value || ''; $('searchClear').classList.toggle('show', !!state.q); renderChips(); renderBoard(); });
     $('searchClear').addEventListener('click', function () { state.q = ''; $('search').value = ''; $('searchClear').classList.remove('show'); renderChips(); renderBoard(); $('search').focus(); });
     $('backBtn').addEventListener('click', function () { closeDetail(false); });
     $('saveBtn').addEventListener('click', exportPNG);
+    $('motionBtn').addEventListener('click', exportMotionCard);
+    initToolbarCompact();
     var copyBtn = $('copyLinkBtn');
     if (copyBtn) copyBtn.addEventListener('click', copyShareLink);
-    $('detailLang').addEventListener('change', function (e) { setLang(e.target.value); });
+    $('detailLang').addEventListener('change', function (e) {
+      var v = e.target.value;
+      if (v === 'zh-hant') { store.set('stg_hant', '1'); if (state.lang === 'zh') applyHantChange(); else setLang('zh'); }
+      else if (v === 'zh') { store.set('stg_hant', '0'); if (state.lang === 'zh') applyHantChange(); else setLang('zh'); }
+      else setLang(v);
+    });
     var fnEl = $('footNav');
     if (fnEl) fnEl.addEventListener('click', function (e) {
       var a = e.target.closest ? e.target.closest('a[data-foot]') : null;
@@ -3075,18 +4121,33 @@
   function init() {
     bindStatic();
     var q = parseQuery();
+    function ready(cb) {
+      if (marketLoaded(state.country)) { cb(); return; }
+      renderHeader(); renderChips(); renderLoading();
+      ensureMarket(state.country).then(cb).catch(function () {
+        state.country = ORDER.indexOf('US') >= 0 ? 'US' : ORDER[0];
+        store.set('stg_country', state.country);
+        if (marketLoaded(state.country)) cb();
+        else { renderHeader(); renderChips(); renderLoading(); toast(t('err_network')); }
+      });
+    }
     if (q) {
       if (q.lang) { state.lang = q.lang; store.set('stg_lang', q.lang); }
+      if (q.hant) store.set('stg_hant', q.hant);
       if (q.mk) { state.country = q.mk; state.q = ''; store.set('stg_country', q.mk); }
-      renderAll();
-      initStats();
-      if (q.mk && q.ticker) openDetail(q.mk, q.ticker, true);
+      ready(function () {
+        renderAll();
+        initStats();
+        if (q.mk && (q.ticker || q.tickerRaw)) openDetail(q.mk, q.ticker || q.tickerRaw, true);
+      });
       return;
     }
-    renderAll();
-    initStats();
-    var h = parseHash();
-    if (h) openDetail(h.mk, h.ticker, true);
+    ready(function () {
+      renderAll();
+      initStats();
+      var hp = /stock=(KR|US|JP|HK|TW|IN|CA|AU|EU|ID):([0-9A-Za-z.\-]+)/.exec(location.hash || '');
+      if (hp) openDetail(hp[1], hp[2], true);
+    });
   }
   init();
 })();

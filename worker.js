@@ -16,7 +16,7 @@
  * The D1 schema is created on the first API request (ensureSchema), so no manual SQL is needed.
  */
 
-const PROVIDERS = ['x', 'google', 'kakao', 'naver'];
+const PROVIDERS = ['x', 'google', 'kakao', 'naver', 'apple'];
 const MARKETS = ['kr', 'us', 'jp', 'hk', 'tw', 'in', 'ca', 'au', 'eu', 'id'];
 const TICKER_RE = /^[0-9A-Za-z.\-]{1,20}$/;
 const MAX_COMMENT = 500;

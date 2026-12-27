@@ -18,8 +18,8 @@
 <!-- ADSENSE:START -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5013525445530690" crossorigin="anonymous"></script>
 <!-- ADSENSE:END -->
-<title data-ko="주식 퀀트 지표 용어사전 — 이동평균 정배열·볼린저밴드·RSI·ATR·손익비·변동성 감쇠 | Stocktier Global" data-en="Quant Indicator Glossary | Stocktier Global">Quant Indicator Glossary | Stocktier Global</title>
-<meta name="description" content="Quant indicators on the Stocktier Global scorecard explained as definition, formula, how the service uses it and a numeric example: MA alignment, Bollinger Bands (20,2), RSI (14), ATR (14), relative strength, PER, PBR, risk/reward, volatility decay and more." data-ko="이동평균선 정배열·역배열, 볼린저밴드(20,2), RSI(14), ATR(14), 지수 대비 상대강도(RS), PER·PBR 밸류에이션, 손익비(Risk-Reward Ratio), 변동성 감쇠(Volatility Decay) 등 Stocktier Global이 쓰는 주식 퀀트 지표를 공식과 예시로 설명하는 용어사전." data-en="Quant indicators on the Stocktier Global scorecard explained as definition, formula, how the service uses it and a numeric example: MA alignment, Bollinger Bands (20,2), RSI (14), ATR (14), relative strength, PER, PBR, risk/reward, volatility decay and more.">
+<title data-ko="주식 퀀트 지표 용어사전 — 이동평균 정배열·볼린저밴드·RSI·ATR·손익비·변동성 감쇠 | Stocktier Global" data-en="Quant Indicator Glossary | Stocktier Global" data-ja="指標用語集 | Stocktier Global" data-zh="指标词典 | Stocktier Global">Quant Indicator Glossary | Stocktier Global</title>
+<meta name="description" content="Quant indicators on the Stocktier Global scorecard explained as definition, formula, how the service uses it and a numeric example: MA alignment, Bollinger Bands (20,2), RSI (14), ATR (14), relative strength, PER, PBR, risk/reward, volatility decay and more." data-ko="이동평균선 정배열·역배열, 볼린저밴드(20,2), RSI(14), ATR(14), 지수 대비 상대강도(RS), PER·PBR 밸류에이션, 손익비(Risk-Reward Ratio), 변동성 감쇠(Volatility Decay) 등 Stocktier Global이 쓰는 주식 퀀트 지표를 공식과 예시로 설명하는 용어사전." data-en="Quant indicators on the Stocktier Global scorecard explained as definition, formula, how the service uses it and a numeric example: MA alignment, Bollinger Bands (20,2), RSI (14), ATR (14), relative strength, PER, PBR, risk/reward, volatility decay and more." data-ja="Stocktier Global が使う定量指標（移動平均配列、ボリンジャーバンド、RSI、ATR、相対強度、PER・PBR、リスクリワード、ボラティリティ減衰など）を日本語で解説します。" data-zh="Stocktier Global 使用的量化指标（均线排列、布林带、RSI、ATR、相对强度、PER·PBR、盈亏比、波动衰减等）中文词典。">
 <link rel="canonical" href="https://stocktierglobal.com/glossary/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Stocktier Global">
@@ -50,16 +50,17 @@
       <span class="brand-text"><span class="wordmark"><span class="wm-main">STOCKTIER</span><span class="wm-global">GLOBAL</span></span><span class="site-url">stocktierglobal.com</span></span>
     </a>
     <nav class="site-nav" aria-label="사이트 메뉴">
-      <a href="../index.html"><span data-lang="ko">티어보드</span><span data-lang="en">Tier board</span></a>
-      <a href="../methodology/"><span data-lang="ko">방법론</span><span data-lang="en">Methodology</span></a>
-      <a href="../glossary/" aria-current="page"><span data-lang="ko">용어사전</span><span data-lang="en">Glossary</span></a>
-      <a href="../about/"><span data-lang="ko">소개</span><span data-lang="en">About</span></a>
+      <a href="../index.html"><span data-lang="ko">티어보드</span><span data-lang="en">Tier board</span><span data-lang="ja">ティアボード</span><span data-lang="zh">分级看板</span></a>
+      <a href="../methodology/"><span data-lang="ko">방법론</span><span data-lang="en">Methodology</span><span data-lang="ja">方法論</span><span data-lang="zh">计算方法</span></a>
+      <a href="../glossary/" aria-current="page"><span data-lang="ko">용어사전</span><span data-lang="en">Glossary</span><span data-lang="ja">用語集</span><span data-lang="zh">指标词典</span></a>
+      <a href="../about/"><span data-lang="ko">소개</span><span data-lang="en">About</span><span data-lang="ja">紹介</span><span data-lang="zh">关于</span></a>
     </nav>
     <div class="lang-switch" role="group" aria-label="Language">
       <button type="button" data-set-lang="en" aria-pressed="true">EN</button>
       <button type="button" data-set-lang="ko" aria-pressed="false">KO</button>
       <button type="button" data-set-lang="ja" aria-pressed="false">JA</button>
       <button type="button" data-set-lang="zh" aria-pressed="false">ZH</button>
+      <button type="button" class="hant-btn" data-set-hant="1" aria-pressed="false" title="繁體中文">繁</button>
       <button type="button" data-set-lang="id" aria-pressed="false">ID</button>
     </div>
   </div>
@@ -266,7 +267,7 @@ R(1단위 위험) = 지지 평균 − 하방 이탈
     <p>게이트의 예: S등급은 총점 88+ · 상대강도 20+ · 추세 20+ · 정배열을 모두 충족해야 하고, 일반 주식은 정배열이 아니면 최대 B, 당일 +7% 이상 급등하면 최대 B입니다. 1차 손익비가 1.5 미만이면 한 단계 강등(단, 70점 이상으로 B 상한이 걸린 종목은 B 유지), 레버리지·인버스 ETF는 최대 B입니다. 전체 규칙은 <a href="../methodology/#grades">등급 컷과 게이트</a>를 참고하세요.</p>
   </article>
 
-  <div class="callout brand"><b>더 읽어보기</b> — 5대 영역 배점과 참고선 산식 전체는 <a href="../methodology/">지표 산출 가이드 &amp; 스코어링 방법론</a>, 서비스 소개와 데이터 출처는 <a href="../about/">소개</a> 페이지에 있습니다.</div>
+  <div class="callout brand"><b>더 읽어보기</b> — 5대 영역 배점과 참고선 산식 전체는 <a href="../methodology/">지표 산출 가이드 &amp; 스코어링 방법론<span data-lang="ja">方法論</span><span data-lang="zh">计算方法</span></a>, 서비스 소개와 데이터 출처는 <a href="../about/">소개<span data-lang="ja">紹介</span><span data-lang="zh">关于</span></a> 페이지에 있습니다.</div>
 </div>
 
 <!-- ============================== EN ============================== -->
@@ -454,7 +455,62 @@ resistance (S·A) = min(support avg + 2R, max(Bollinger upper, 60-day high))</di
     <p>Gate examples: S requires total 88+, RS 20+, trend 20+ and bullish alignment; a regular stock without bullish alignment is capped at B, and a stock surging +7% or more on the day is capped at B; an initial R/R below 1.5 downgrades one step (a 70+ score capped at B stays at B); leveraged/inverse ETFs are capped at B. See <a href="../methodology/#en-grades">grade cut-offs and gates</a> for the full list.</p>
   </article>
 
-  <div class="callout brand"><b>Read next</b> — the full axis weights and level formulas are on the <a href="../methodology/">Scoring Methodology page</a>; service coverage and data sources are on <a href="../about/">About</a>.</div>
+  <div class="callout brand"><b>Read next</b> — the full axis weights and level formulas are on the <a href="../methodology/">Scoring Methodology page<span data-lang="ja">方法論</span><span data-lang="zh">计算方法</span></a>; service coverage and data sources are on <a href="../about/">About<span data-lang="ja">紹介</span><span data-lang="zh">关于</span></a>.</div>
+</div>
+
+
+<div data-lang="ja">
+  <div class="page-hero">
+    <span class="eyebrow">Glossary</span>
+    <h1>指標用語集</h1>
+    <p class="lead">Stocktier Global のスコアとスコアカードに使う定量指標の日本語サマリーです。詳しい説明と例は英語・韓国語版をご覧ください。</p>
+  </div>
+  <div class="table-wrap"><table>
+    <thead><tr><th>用語</th><th>意味</th></tr></thead>
+    <tbody>
+      <tr><td><b>移動平均線の順配列 / 逆配列</b></td><td>短期線が長期線の上に揃い上向きなら順配列、下に揃い下向きなら逆配列。順配列は S・A 評価の前提条件。</td></tr>
+      <tr><td><b>ボリンジャーバンド (20, 2)</b></td><td>20日移動平均 ±2σ。価格がバンド内のどこにあるか、バンドが拡大しているかを見る。</td></tr>
+      <tr><td><b>RSI (14)</b></td><td>0〜100 の過熱・売られ過ぎ指標。50〜68 が健全、70 以上は過熱警戒、30 以下は売られ過ぎ。</td></tr>
+      <tr><td><b>ATR (14)</b></td><td>平均的な値幅（ボラティリティ）。サポート・離脱線の算出に使う。</td></tr>
+      <tr><td><b>指数比相対強度（RS）</b></td><td>10日・20日の超過リターン平均（対ベンチマーク指数）。</td></tr>
+      <tr><td><b>PER / PBR</b></td><td>株価収益率 / 株価純資産倍率。業種・セクター平均（時価総額加重調和平均）と比較する。</td></tr>
+      <tr><td><b>リスクリワード（R/R）</b></td><td>（上値抵抗 − サポート平均）÷（サポート平均 − 下値離脱）。1.5 未満は 1 段階格下げ。</td></tr>
+      <tr><td><b>ボラティリティ減衰</b></td><td>レバレッジ・インバース ETF が日次リセットで長期保有時に価値が減衰する現象。</td></tr>
+      <tr><td><b>売買代金・出来高比率</b></td><td>当日の売買代金・出来高 ÷ 20日平均。140% 以上＋陽線で高評価。</td></tr>
+      <tr><td><b>需給（外国人・機関の純買い）</b></td><td>韓国株の直近5営業日における外国人・機関の純買い日数。</td></tr>
+      <tr><td><b>サポート・レジスタンス・下値離脱参考線</b></td><td>移動平均・ボリンジャーバンド・ATR から算出する参考価格帯。</td></tr>
+      <tr><td><b>時価総額加重調和平均</b></td><td>ピア平均 PER・PBR の算出方法。時価総額で加重した調和平均。</td></tr>
+      <tr><td><b>評価（S・A・B・C）とゲート</b></td><td>100点満点の配点と、上限ルール（順配列なし・当日急騰・RS・レバレッジなど）。</td></tr>
+    </tbody>
+  </table></div>
+  <p class="quiet">算式と例は <a href="../methodology/">方法論</a> の英語版・韓国語版を参照してください。</p>
+</div>
+
+<div data-lang="zh">
+  <div class="page-hero">
+    <span class="eyebrow">Glossary</span>
+    <h1>指标词典</h1>
+    <p class="lead">Stocktier Global 评分和评分卡所用定量指标的中文摘要。详细解释与示例请见英文·韩文版。</p>
+  </div>
+  <div class="table-wrap"><table>
+    <thead><tr><th>术语</th><th>含义</th></tr></thead>
+    <tbody>
+      <tr><td><b>均线多头 / 空头排列</b></td><td>短期均线位于长期均线之上且向上为多头排列，反之向下为空头排列。多头排列是 S·A 等级的前提。</td></tr>
+      <tr><td><b>布林带 (20, 2)</b></td><td>20 日均线 ±2σ，观察价格在带内的位置以及带宽扩张或收缩。</td></tr>
+      <tr><td><b>RSI (14)</b></td><td>0~100 的超买超卖指标。50~68 为健康区间，70 以上为过热警戒，30 以下为超卖。</td></tr>
+      <tr><td><b>ATR (14)</b></td><td>平均波动幅度，用于计算支撑与离场线。</td></tr>
+      <tr><td><b>相对指数强度（RS）</b></td><td>10 日、20 日超额收益的平均值（相对基准指数）。</td></tr>
+      <tr><td><b>PER / PBR</b></td><td>市盈率 / 市净率，与行业·板块平均（市值加权调和平均）比较。</td></tr>
+      <tr><td><b>盈亏比（R/R）</b></td><td>（上方阻力 − 支撑均值）÷（支撑均值 − 下行离场）。低于 1.5 降一档。</td></tr>
+      <tr><td><b>波动衰减</b></td><td>杠杆·反向 ETF 每日重置导致长期持有时价值损耗的现象。</td></tr>
+      <tr><td><b>成交额·成交量比率</b></td><td>当日成交额或成交量 ÷ 20 日平均。140% 以上且收阳线得高分。</td></tr>
+      <tr><td><b>资金（外资·机构净买入）</b></td><td>韩国股票近 5 个交易日外资与机构净买入天数。</td></tr>
+      <tr><td><b>支撑·阻力·下行离场参考线</b></td><td>由均线、布林带、ATR 计算得到的参考价位。</td></tr>
+      <tr><td><b>市值加权调和平均</b></td><td>同行平均 PER·PBR 的计算方法，按市值加权的调和平均。</td></tr>
+      <tr><td><b>等级（S·A·B·C）与门槛</b></td><td>100 分制配比及上限规则（无多头排列、当日大涨、RS、杠杆等）。</td></tr>
+    </tbody>
+  </table></div>
+  <p class="quiet">公式与示例请参阅<a href="../methodology/">方法论</a>的英文版与韩文版。</p>
 </div>
 
 </main>
@@ -462,16 +518,16 @@ resistance (S·A) = min(support avg + 2R, max(Bollinger upper, 60-day high))</di
 <footer class="site-foot">
   <div class="wrap">
     <nav class="foot-nav" aria-label="Footer">
-      <a href="../index.html"><span data-lang="ko">티어보드</span><span data-lang="en">Tier board</span></a><span class="dot">·</span>
-      <a href="../methodology/"><span data-lang="ko">산출 방법론</span><span data-lang="en">Methodology</span></a><span class="dot">·</span>
-      <a href="../glossary/"><span data-lang="ko">지표 용어사전</span><span data-lang="en">Glossary</span></a><span class="dot">·</span>
-      <a href="../about/"><span data-lang="ko">소개</span><span data-lang="en">About</span></a><span class="dot">·</span>
-      <a href="../privacy/"><span data-lang="ko">개인정보처리방침</span><span data-lang="en">Privacy</span></a><span class="dot">·</span>
-      <a href="../terms/"><span data-lang="ko">이용약관</span><span data-lang="en">Terms</span></a><span class="dot">·</span>
-      <a href="../disclaimer/"><span data-lang="ko">투자 유의·면책</span><span data-lang="en">Disclaimer</span></a><span class="dot">·</span>
+      <a href="../index.html"><span data-lang="ko">티어보드</span><span data-lang="en">Tier board</span><span data-lang="ja">ティアボード</span><span data-lang="zh">分级看板</span></a><span class="dot">·</span>
+      <a href="../methodology/"><span data-lang="ko">산출 방법론</span><span data-lang="en">Methodology</span><span data-lang="ja">算出方法</span><span data-lang="zh">计算方法</span></a><span class="dot">·</span>
+      <a href="../glossary/"><span data-lang="ko">지표 용어사전</span><span data-lang="en">Glossary</span><span data-lang="ja">指標用語集</span><span data-lang="zh">指标词典</span></a><span class="dot">·</span>
+      <a href="../about/"><span data-lang="ko">소개</span><span data-lang="en">About</span><span data-lang="ja">紹介</span><span data-lang="zh">关于</span></a><span class="dot">·</span>
+      <a href="../privacy/"><span data-lang="ko">개인정보처리방침</span><span data-lang="en">Privacy</span><span data-lang="ja">プライバシーポリシー</span><span data-lang="zh">隐私政策</span></a><span class="dot">·</span>
+      <a href="../terms/"><span data-lang="ko">이용약관</span><span data-lang="en">Terms</span><span data-lang="ja">利用規約</span><span data-lang="zh">服务条款</span></a><span class="dot">·</span>
+      <a href="../disclaimer/"><span data-lang="ko">투자 유의·면책</span><span data-lang="en">Disclaimer</span><span data-lang="ja">投資上の注意・免責</span><span data-lang="zh">投资提示·免责声明</span></a><span class="dot">·</span>
       <a href="https://x.com/Stocktierglobal" target="_blank" rel="noopener noreferrer">𝕏 @Stocktierglobal</a>
     </nav>
-    <p class="foot-disc"><span data-lang="ko">본 페이지는 공개 시세 기반 정량 계산 참고치이며 매매 추천·투자 자문이 아닙니다. 최종 판단과 책임은 투자자 본인에게 있습니다.</span><span data-lang="en">Reference figures are quantitative calculations from public market data, not investment advice or a recommendation. Final decisions and responsibility rest with the investor.</span></p>
+    <p class="foot-disc"><span data-lang="ko">본 페이지는 공개 시세 기반 정량 계산 참고치이며 매매 추천·투자 자문이 아닙니다. 최종 판단과 책임은 투자자 본인에게 있습니다.</span><span data-lang="en">Reference figures are quantitative calculations from public market data, not investment advice or a recommendation. Final decisions and responsibility rest with the investor.</span><span data-lang="ja">本ページは公開相場に基づく定量的な計算の参考値であり、売買推奨・投資助言ではありません。最終判断と責任は投資家ご本人にあります。</span><span data-lang="zh">本页面为基于公开行情的量化计算参考值，不构成买卖推荐或投资建议。最终判断与责任由投资者本人承担。</span></p>
     <div class="foot-copy"><span>© 2026 Stocktier Global · stocktierglobal.com</span></div>
   </div>
 </footer>
