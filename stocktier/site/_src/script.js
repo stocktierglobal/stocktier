@@ -64,7 +64,7 @@
       tier_C_desc: '추세 약세·거래 관심 감소 구간',
       tier_S_empty: '오늘은 S등급 종목이 없어요. S등급은 v8 TrendFlow 점수가 이 시장의 고정 경계(한국 78.69점 · 그 외 73.88점) 이상이어야 합니다. 상위 등급에서 후보를 확인해 보세요.',
       tier_empty: '조건에 맞는 {g}등급 종목이 없어요.',
-      cnt_names: '종목', score_pts: '점',
+      cnt_names: '종목', score_pts: '점', idx_trend_grade: '추세 등급',
       rules_title: '어떻게 계산했나',
       visitors_today: '오늘 방문자', visitors_total: '누적 방문자', visitors_local: '이 기기에서 집계', visitors_live: '실시간 집계',
       detail_back: '티어보드', detail_save: '스코어카드 PNG 저장', motion_btn: '모션 카드', loading_market: '시장 데이터를 불러오는 중…', toast_motion_saved: '모션 카드를 저장했어요', motion_unsupported: '이 브라우저는 동영상 저장을 지원하지 않아요', save_hint: '스코어카드 PNG 또는 7초 모션 카드 영상(1080×1350)으로 저장해 공유할 수 있어요',
@@ -154,7 +154,7 @@
       tier_C_desc: 'Weak trend, fading volume interest',
       tier_S_empty: 'No S-tier names today. S requires a v8 TrendFlow score at or above this market\'s fixed floor (Korea 78.69, other markets 73.88). Check the top tiers below.',
       tier_empty: 'No {g}-tier instruments match the filter.',
-      cnt_names: 'names', score_pts: 'pts',
+      cnt_names: 'names', score_pts: 'pts', idx_trend_grade: 'Trend grade',
       rules_title: 'How it is calculated',
       visitors_today: 'Visitors today', visitors_total: 'Total visitors', visitors_local: 'counted on this device', visitors_live: 'live count',
       detail_back: 'Tier board', detail_save: 'Save scorecard PNG', motion_btn: 'Motion card', loading_market: 'Loading market data…', toast_motion_saved: 'Motion card saved', motion_unsupported: 'This browser cannot record video.', save_hint: 'Download the scorecard PNG or a 7-second motion card video (1080×1350)',
@@ -244,7 +244,7 @@
       tier_C_desc: 'トレンドが弱く、出来高の関心も低下した局面',
       tier_S_empty: '本日はS評価の銘柄がありません。S評価は v8 TrendFlow スコアが市場別の固定境界（韓国 78.69・その他 73.88）以上である必要があります。上位の評価から候補を確認してください。',
       tier_empty: '条件に合う{g}評価の銘柄がありません。',
-      cnt_names: '銘柄', score_pts: '点',
+      cnt_names: '銘柄', score_pts: '点', idx_trend_grade: 'トレンド評価',
       rules_title: '算出方法',
       visitors_today: '本日の訪問者', visitors_total: '累計訪問者', visitors_local: 'この端末で集計', visitors_live: 'リアルタイム集計',
       detail_back: 'ティアボード', detail_save: 'スコアカードPNG保存', motion_btn: 'モーションカード', loading_market: '市場データを読み込み中…', toast_motion_saved: 'モーションカードを保存しました', motion_unsupported: 'このブラウザは動画保存に対応していません。', save_hint: 'スコアカードPNGまたは7秒モーションカード動画（1080×1350）として保存して共有できます',
@@ -334,7 +334,7 @@
       tier_C_desc: '趋势偏弱、成交量关注度下降的区间',
       tier_S_empty: '今日没有S级标的。S级需要 v8 TrendFlow 评分达到该市场的固定门槛（韩国 78.69 · 其他 73.88）以上。请查看上位等级中的候选。',
       tier_empty: '没有符合筛选条件的{g}级标的。',
-      cnt_names: '只', score_pts: '分',
+      cnt_names: '只', score_pts: '分', idx_trend_grade: '趋势等级',
       rules_title: '如何计算',
       visitors_today: '今日访客', visitors_total: '累计访客', visitors_local: '本设备统计', visitors_live: '实时统计',
       detail_back: '分级看板', detail_save: '保存评分卡PNG', motion_btn: '动态卡片', loading_market: '正在加载市场数据…', toast_motion_saved: '已保存动态卡片', motion_unsupported: '此浏览器不支持录制视频。', save_hint: '可将评分卡保存为图片或 7 秒动态卡片视频（1080×1350）并分享',
@@ -424,7 +424,7 @@
       tier_C_desc: 'Tren lemah, minat volume menurun',
       tier_S_empty: 'Tidak ada saham tieri S hari ini. Tieri S memerlukan skor v8 TrendFlow ≥ batas tetap pasar ini (Korea 78.69, pasar lain 73.88). Lihat tieri di bawah.',
       tier_empty: 'Tidak ada instrumen tieri {g} yang cocok dengan filter.',
-      cnt_names: 'saham', score_pts: 'poin',
+      cnt_names: 'saham', score_pts: 'poin', idx_trend_grade: 'Peringkat tren',
       rules_title: 'Cara perhitungan',
       visitors_today: 'Pengunjung hari ini', visitors_total: 'Total pengunjung', visitors_local: 'dihitung di perangkat ini', visitors_live: 'hitungan langsung',
       detail_back: 'Papan tieri', detail_save: 'Simpan PNG skor', motion_btn: 'Kartu gerak', loading_market: 'Memuat data pasar…', toast_motion_saved: 'Kartu gerak disimpan', motion_unsupported: 'Browser ini tidak dapat merekam video.', save_hint: 'Unduh kartu skor PNG atau video kartu gerak 7 detik (1080×1350)',
@@ -1167,7 +1167,13 @@
     var bar = $('indexBar'); bar.className = 'index-bar' + (ix.length === 1 ? ' n1' : (ix.length === 2 ? ' n2' : ''));
     bar.innerHTML = ix.map(function (i) {
       var n = langField(i, 'name') || i.name;
-      return '<div class="index-box"><span class="ix-name">' + esc(n) + '</span>' +
+      var g = (i.grade === 'S' || i.grade === 'A' || i.grade === 'B' || i.grade === 'C') ? i.grade : null;
+      var gb = '';
+      if (g) {
+        var tip = (i.score != null ? dec(i.score, 1) + t('score_pts') : '') + (i.score != null ? ' · ' : '') + t('idx_trend_grade');
+        gb = '<span class="ix-grade ' + g + '" title="' + esc(tip) + '" aria-label="' + esc(tip) + '">' + g + '</span>';
+      }
+      return '<div class="index-box"><span class="ix-name-row"><span class="ix-name">' + esc(n) + '</span>' + gb + '</span>' +
         '<span class="ix-close mono">' + dec(i.close, 2) + '</span>' +
         '<span class="ix-chg ' + cls(i.change_pct) + '">' + arrow(i.change_pct) + ' ' + dec(i.change, Math.abs(i.change) >= 100 ? 0 : 2) + ' (' + pct(i.change_pct) + ')</span></div>';
     }).join('');

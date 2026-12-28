@@ -303,7 +303,8 @@ def main():
             if args.limit and done >= args.limit:
                 print("  (limit reached)")
                 return
-            d = fetch_chart(sym)
+            # 지수(^)는 v8 추세 등급의 200일선·250일 고저 범위(pos250)를 온전히 계산하도록 15개월 일봉을 수집한다.
+            d = fetch_chart(sym, "15mo" if sym.startswith("^") else "1y")
             if d is not None:
                 json.dump(d, open(cpath, "w", encoding="utf-8"), ensure_ascii=False)
                 done += 1

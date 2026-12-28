@@ -801,6 +801,108 @@ def v8_score_calc(feats, cfg, group="default"):
     return {"score": score, "base": base, "penalty": penalty, "zbar": zbar, "z": zs, "subs": subs}
 
 
+# --------------------------------------------------------------------------
+# 지수 추세 등급 (v8 추세 3지표) — 10개국 모든 지수 공통
+#   일본·홍콩·대만·인도·유럽·호주·인니 지수는 Yahoo 거래량이 0으로 오므로
+#   거래량 3지표(vr5·tvt·dayvol)를 제외한 추세 3지표(abv200·pos250·a50)만 사용한다.
+#   z_stats·등급 경계는 v8.z_stats.default / v8.thresholds.default (73.88 / 64.77 / 33.73).
+#   ※ 종목 카운트·트래커에는 포함하지 않는다(지수 전용).
+# --------------------------------------------------------------------------
+V8_INDEX_FEATURES = ("abv200", "pos250", "a50")
+
+
+def v8_index_features(bars):
+    """지수 일봉 → v8 추세 3지표(abv200, pos250, a50).
+
+    bars: [{'localDate','openPrice','highPrice','lowPrice','closePrice',...}, ...] 오래된→최신.
+    유럽 일부 지수(STOXX 600·Euro Stoxx 50)는 종가만 주고 고가·저가가 0이므로
+    그런 봉은 고가·저가를 종가로 대체한다.
+    """
+    closes = [float(b["closePrice"]) for b in bars]
+    highs, lows = [], []
+    for b in bars:
+        c = float(b["closePrice"])
+        h = float(b.get("highPrice") or 0.0)
+        l = float(b.get("lowPrice") or 0.0)
+        if h <= 0 or h < c:
+            h = c
+        if l <= 0 or l > c:
+            l = c
+        highs.append(h)
+        lows.append(l)
+    n = len(closes)
+    close = closes[-1]
+    ma50 = (sum(closes[-50:]) / 50.0) if n >= 50 else None
+    ma200 = (sum(closes[-200:]) / 200.0) if n >= 200 else None
+    f = {}
+    f["abv200"] = 1.0 if (ma200 is not None and close > ma200) else 0.0
+    f["a50"] = 1.0 if (ma50 is not None and ma200 is not None and ma50 > ma200) else 0.0
+    w = min(n, 250)
+    if w >= 20:
+        hh = max(highs[-w:])
+        ll = min(lows[-w:])
+        f["pos250"] = ((close - ll) / (hh - ll) * 100.0) if hh > ll else 50.0
+        low250, high250 = ll, hh
+    else:
+        f["pos250"] = None
+        low250 = high250 = None
+    extra = {"ma50": ma50, "ma200": ma200, "low250": low250, "high250": high250, "w250": w, "n": n}
+    return f, extra
+
+
+def v8_index_score_calc(feats, cfg):
+    """지수 추세 등급 — 추세 3지표 z-표준화(clip ±2.5) → 100*sigmoid(2.2*zbar) − 8*penalty.
+    zbar = sum(z)/3 · penalty = 8 when (종가 <= 200일선 and 30 <= pos250 < 60).
+    등급 경계는 v8.thresholds.default (10개국 지수 공통)."""
+    v8 = cfg["v8"]
+    stats = v8["z_stats"]["default"]
+    k = float(v8.get("k", 2.2))
+    clip = float(v8.get("clip", 2.5))
+    penalty_pts = float(v8.get("penalty", 8.0))
+    zs, zsum = {}, 0.0
+    for ft in V8_INDEX_FEATURES:
+        x = feats.get(ft)
+        mu, sd = stats[ft]
+        try:
+            xv = float(x) if x is not None else None
+        except (TypeError, ValueError):
+            xv = None
+        if xv is None or not math.isfinite(xv) or not sd:
+            zs[ft] = None
+            continue
+        z = max(-clip, min(clip, (xv - float(mu)) / float(sd)))
+        zs[ft] = z
+        zsum += z
+    zbar = zsum / float(len(V8_INDEX_FEATURES))
+    base = 100.0 / (1.0 + math.exp(-(zbar * k)))
+    pos = feats.get("pos250")
+    lo = float(v8.get("penalty_pos250_min", 30.0))
+    hi = float(v8.get("penalty_pos250_max", 60.0))
+    penalty = penalty_pts if (feats.get("abv200") == 0.0 and pos is not None and lo <= pos < hi) else 0.0
+    score = max(0.0, min(100.0, base - penalty))
+    th = v8["thresholds"]["default"]
+    grade = "S" if score >= th["S"] else "A" if score >= th["A"] else "B" if score >= th["B"] else "C"
+    return {"score": score, "base": base, "penalty": penalty, "zbar": zbar, "z": zs,
+            "grade": grade, "thresholds": {"S": th["S"], "A": th["A"], "B": th["B"]}}
+
+
+def v8_index_score(bars, cfg):
+    """지수 일봉 → indices 항목에 저장할 추세 점수·등급·3지표 묶음."""
+    feats, extra = v8_index_features(bars)
+    calc = v8_index_score_calc(feats, cfg)
+    pos = feats.get("pos250")
+    return {
+        "score": round(calc["score"], 1), "grade": calc["grade"],
+        "abv200": int(feats["abv200"]), "a50": int(feats["a50"]),
+        "pos250": round(pos, 2) if pos is not None else None,
+        "ma50": round(extra["ma50"], 2) if extra["ma50"] is not None else None,
+        "ma200": round(extra["ma200"], 2) if extra["ma200"] is not None else None,
+        "zbar": round(calc["zbar"], 3), "penalty": calc["penalty"],
+        "z": {k: (round(v, 3) if v is not None else None) for k, v in calc["z"].items()},
+        "history_days": extra["n"],
+    }
+
+
 def compute_levels_v8(ind, cfg, decimals=None):
     """v8 가격 기준: 목표 = 종가 * 1.10 · 이탈 = 종가 * 0.90 · 손익비 1.00.
     지지 참고대(support_min/max/avg)는 5일·20일선 기반 산식을 참고용으로 유지한다."""

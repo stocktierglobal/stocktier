@@ -364,6 +364,21 @@ def finalize_market(stocks, indices, meta, market_cfg, cfg):
 
 
 # --------------------------------------------------------------------------
+# 지수 추세 등급 (v8 추세 3지표 · 10개국 공통 — 종목 카운트·트래커 미포함)
+# --------------------------------------------------------------------------
+def _apply_index_trend(idx_obj, bars, cfg):
+    """indices 항목에 v8 추세 3지표(abv200·pos250·a50) 점수·등급을 채운다."""
+    t = scoring.v8_index_score(bars, cfg)
+    idx_obj.update({
+        "score": t["score"], "grade": t["grade"],
+        "abv200": t["abv200"], "a50": t["a50"], "pos250": t["pos250"],
+        "trend": {"zbar": t["zbar"], "penalty": t["penalty"], "z": t["z"],
+                   "ma50": t["ma50"], "ma200": t["ma200"], "history_days": t["history_days"]},
+    })
+    return idx_obj
+
+
+# --------------------------------------------------------------------------
 # KR
 # --------------------------------------------------------------------------
 def build_kr(cfg, market_cfg):
@@ -377,13 +392,14 @@ def build_kr(cfg, market_cfg):
         closes = [float(b["closePrice"]) for b in bars]
         index_by_date[ix["code"]] = {b["localDate"]: float(b["closePrice"]) for b in bars}
         close, prev = closes[-1], closes[-2]
-        indices_out.append({
+        index_obj = {
             "code": ix["code"], "key": ix["code"], "name": ix.get("name_ko") or ix["name"],
             "name_ko": ix.get("name_ko") or ix["name"], "name_en": ix.get("name_en") or ix["name"],
             "close": round(close, 2), "change": round(close - prev, 2),
             "change_pct": round((close / prev - 1) * 100, 2) if prev else 0.0,
             "date": fmt_date(bars[-1]["localDate"]), "currency": "KRW",
-        })
+        }
+        indices_out.append(_apply_index_trend(index_obj, bars, cfg))
 
     stocks = []
     for r in rows:
@@ -494,7 +510,7 @@ def build_overseas(cfg, market_cfg, key):
         closes = [float(b["closePrice"]) for b in bars]
         index_by_date[ix["code"]] = {b["localDate"]: float(b["closePrice"]) for b in bars}
         close, prev = closes[-1], closes[-2]
-        indices_out.append({
+        index_obj = {
             "code": ix["code"], "key": ix.get("key", code),
             "name": ix.get("name_ko") or ix["name"], "name_ko": ix.get("name_ko") or ix["name"],
             "name_en": ix.get("name_en") or ix["name"],
@@ -503,7 +519,8 @@ def build_overseas(cfg, market_cfg, key):
             "close": round(close, 2), "change": round(close - prev, 2),
             "change_pct": round((close / prev - 1) * 100, 2) if prev else 0.0,
             "date": fmt_date(bars[-1]["localDate"]), "currency": currency,
-        })
+        }
+        indices_out.append(_apply_index_trend(index_obj, bars, cfg))
     # 벤치마크 지수 일봉 (^NDX, ^SOX, ^HSCE 등 indices 밖 벤치마크 포함)
     for code in bench_cfg:
         if code in index_by_date:
@@ -865,6 +882,23 @@ def run_check(out, cfg, market_cfg, market_key):
         f"{len(stocks)}종목 · 최대 폭 {max(widths) if widths else 0:.2f}%" +
         (f", 이상: {over_band[:5]}" if over_band else ""))
 
+    # 10-1) 지수 추세 등급 — 10개국 지수 v8 추세 3지표(abv200·pos250·a50) 재계산 일치·기본 경계
+    bad_ix = []
+    for i in out["indices"]:
+        try:
+            calc = scoring.v8_index_score_calc({k: i.get(k) for k in scoring.V8_INDEX_FEATURES}, cfg)
+            exp_score = round(calc["score"], 1)
+        except Exception:
+            bad_ix.append(i.get("code"))
+            continue
+        if (i.get("score") is None or i.get("grade") not in "SABC"
+                or abs(float(i["score"]) - exp_score) > 0.101 or i["grade"] != calc["grade"]
+                or i.get("abv200") is None or i.get("a50") is None or i.get("pos250") is None):
+            bad_ix.append(i.get("code"))
+    add("지수 추세 등급(3지표 v8 재계산 일치·기본 경계)", not bad_ix,
+        f"{len(out['indices'])}개 지수 " + ", ".join(f"{i.get('key') or i.get('code')} {i.get('grade')}({i.get('score')})" for i in out["indices"])
+        + (f", 이상: {bad_ix}" if bad_ix else ""))
+
     # 11) 최소 익절 거리(+3.0%)·손익비 1.0 확보
     bad_dist = [s["ticker"] for s in stocks
                 if (s["levels"].get("pct_to_resistance_from_close") or 0) < 3.0 - 1e-9
@@ -934,7 +968,7 @@ def print_summary(out, market_key):
     m = out["meta"]
     print(f"\n[{SERVICE}] {m['name']} · {m['base_label']} · {m['count']}종목")
     for ix in out["indices"]:
-        print(f"  {ix['name']}: {ix['close']:,.2f} ({ix['change_pct']:+.2f}%)")
+        print(f"  {ix['name']}: {ix['close']:,.2f} ({ix['change_pct']:+.2f}%)  [{ix.get('grade', '-')} {ix.get('score', '-')}점 · 200일선 {ix.get('abv200', '-')} · 범위 {ix.get('pos250', '-')} · 50>200 {ix.get('a50', '-')}]")
     d = m["distribution"]
     print(f"  등급 분포: S {d['S']} · A {d['A']} · B {d['B']} · C {d['C']}")
     print("\n  상위 15종목:")
