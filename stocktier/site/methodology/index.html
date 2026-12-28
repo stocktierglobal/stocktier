@@ -144,8 +144,8 @@ v8 점수  = clamp(기본점수 − 페널티, 0, 100)</div>
 보조 점수 = (상대강도 RS + 모멘텀 MOM + 가치 VAL) ÷ 3
   RS  = clamp(50 + (10일·20일 지수 대비 평균 초과수익 %p) × 5, 0, 100)
   MOM = clamp(RSI(14), 0, 100)
-  VAL = clamp((1.5 − rel) × 100, 0, 100) · rel = (PER÷업종PER + PBR÷업종PBR) ÷ 2
-        ETF · 적자 · 비교 데이터 없음 → 50 중립</div>
+  VAL = clamp((2.2 − rel) × 50, 15, 95) · rel = (PER÷업종PER + PBR÷업종PBR) ÷ 2
+        rel 0.5→85 · 1.0→60 · 1.5→35 · 1.9 이상→15 하한(고평가 프리미엄주도 0점 방지) · ETF · 적자 · 비교 데이터 없음 → 50 중립</div>
 
   <h2 id="grades">2. 등급 경계와 백테스트 검증 근거</h2>
   <div class="table-wrap">
@@ -289,8 +289,8 @@ v8 score = clamp(base − penalty, 0, 100)</div>
 Aux score   = (RS + MOM + VAL) ÷ 3
   RS  = clamp(50 + (average 10d/20d excess return vs index, %p) × 5, 0, 100)
   MOM = clamp(RSI(14), 0, 100)
-  VAL = clamp((1.5 − rel) × 100, 0, 100) · rel = (PER÷industry PER + PBR÷industry PBR) ÷ 2
-        ETF · loss-making · no comparison data → neutral 50</div>
+  VAL = clamp((2.2 − rel) × 50, 15, 95) · rel = (PER÷industry PER + PBR÷industry PBR) ÷ 2
+        rel 0.5→85 · 1.0→60 · 1.5→35 · ≥1.9→floor 15 (premium stocks never hit 0) · ETF · loss-making · no comparison data → neutral 50</div>
 
   <h2 id="en-grades">2. Grade cut-offs &amp; backtest evidence</h2>
   <div class="table-wrap">
@@ -402,8 +402,8 @@ v8 スコア = clamp(基本点 − ペナルティ, 0, 100)</div>
 補助スコア = (相対強度 RS + モメンタム MOM + バリュエーション VAL) ÷ 3
   RS  = clamp(50 + (10日・20日の指数比 平均超過収益 %p) × 5, 0, 100)
   MOM = clamp(RSI(14), 0, 100)
-  VAL = clamp((1.5 − rel) × 100, 0, 100) · rel = (PER÷業種PER + PBR÷業種PBR) ÷ 2
-        ETF・赤字・比較データなし → 50 中立</div>
+  VAL = clamp((2.2 − rel) × 50, 15, 95) · rel = (PER÷業種PER + PBR÷業種PBR) ÷ 2
+        rel 0.5→85 · 1.0→60 · 1.5→35 · 1.9 以上→下限 15（高評価プレミアム株でも 0 点にしない）· ETF・赤字・比較データなし → 50 中立</div>
 
   <h2 id="ja-grades">2. 評価境界とバックテスト根拠</h2>
   <div class="table-wrap"><table>
@@ -485,8 +485,8 @@ v8 评分 = clamp(基础分 − 罚分, 0, 100)</div>
 辅助评分 = (相对强度 RS + 动量 MOM + 估值 VAL) ÷ 3
   RS  = clamp(50 + (10日·20日较指数平均超额收益 %p) × 5, 0, 100)
   MOM = clamp(RSI(14), 0, 100)
-  VAL = clamp((1.5 − rel) × 100, 0, 100) · rel = (PER÷行业PER + PBR÷行业PBR) ÷ 2
-        ETF·亏损·无对比数据 → 50 中性</div>
+  VAL = clamp((2.2 − rel) × 50, 15, 95) · rel = (PER÷行业PER + PBR÷行业PBR) ÷ 2
+        rel 0.5→85 · 1.0→60 · 1.5→35 · 1.9 以上→下限 15（高估值溢价股也不打 0 分）· ETF·亏损·无对比数据 → 50 中性</div>
 
   <h2 id="zh-grades">2. 等级门槛与回测依据</h2>
   <div class="table-wrap"><table>
@@ -568,8 +568,8 @@ skor v8 = clamp(skor dasar − penalti, 0, 100)</div>
 Skor tambahan = (RS + MOM + VAL) ÷ 3
   RS  = clamp(50 + (rata-rata imbal lebih 10h/20h vs indeks, %p) × 5, 0, 100)
   MOM = clamp(RSI(14), 0, 100)
-  VAL = clamp((1.5 − rel) × 100, 0, 100) · rel = (PER÷PER industri + PBR÷PBR industri) ÷ 2
-        ETF · rugi · tanpa data pembanding → netral 50</div>
+  VAL = clamp((2.2 − rel) × 50, 15, 95) · rel = (PER÷PER industri + PBR÷PBR industri) ÷ 2
+        rel 0.5→85 · 1.0→60 · 1.5→35 · ≥1.9→batas bawah 15 (saham premium tidak pernah 0) · ETF · rugi · tanpa data pembanding → netral 50</div>
 
   <h2 id="id-grades">2. Batas peringkat &amp; bukti backtest</h2>
   <div class="table-wrap"><table>

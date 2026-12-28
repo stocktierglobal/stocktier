@@ -895,7 +895,8 @@ def v8_aux_scores(rs_d, mom_d, val_d, kind, cfg):
 
     · rs_score  = clamp(50 + (ex10 + ex20)/2 × 5, 0, 100)   — 지수 대비 10·20일 평균 초과수익(%p)
     · mom_score = clamp(RSI(14), 0, 100)                      — 미산출 시 50 중립
-    · val_score = clamp((1.5 − rel) × 100, 0, 100)            — rel = (PER/업종PER + PBR/업종PBR)/2
+    · val_score = clamp((2.2 − rel) × 50, 15, 95)             — rel = (PER/업종PER + PBR/업종PBR)/2
+                  (rel 0.5→85 · 1.0→60 · 1.5→35 · 1.9 이상→하한 15 · 100 미만)
                   ETF · 적자 · 비교 데이터 없음 → 50 중립
     · aux_score = (rs_score + mom_score + val_score) / 3
     """
@@ -910,9 +911,11 @@ def v8_aux_scores(rs_d, mom_d, val_d, kind, cfg):
     if kind != "stock" or rel is None:
         val_score = float(a.get("val_neutral", 50.0))
     else:
-        pivot = float(a.get("val_pivot", 1.5))
-        scale = float(a.get("val_scale", 100.0))
-        val_score = _clamp((pivot - float(rel)) * scale, 0.0, 100.0)
+        pivot = float(a.get("val_pivot", 2.2))
+        scale = float(a.get("val_scale", 50.0))
+        val_lo = float(a.get("val_min", 15.0))
+        val_hi = float(a.get("val_max", 95.0))
+        val_score = _clamp((pivot - float(rel)) * scale, val_lo, val_hi)
     aux = (rs_score + mom_score + val_score) / 3.0
     return {"rs": round(rs_score, 2), "mom": round(mom_score, 2), "val": round(val_score, 2), "aux": round(aux, 2)}
 

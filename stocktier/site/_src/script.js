@@ -72,7 +72,7 @@
       lv_support: '지지 참고대', lv_resistance: '상단 저항 참고선', lv_exit: '하방 이탈 참고선',
       lv_avg: '평균 {v}', lv_note: '현재가 대비 거리 · 지지 참고대 평균 {avg} 대비 저항 {res}·이탈 {exit} · 손익비 {rr} ({basis})',
       sec_axes5: 'TrendFlow 6대 지표 점수', sec_axes4: '4대 축 점수', sec_points: '핵심 투자 포인트',
-      sec_unified: '5대 통합 점수 (95:5 가중)',
+      sec_unified: '5대 통합 점수',
       u_trend: '장기 추세 위치', u_trend_sub: '200일선 · 250일 위치 · 50>200',
       u_flow: '거래량·대금 흐름', u_flow_sub: '5/20일 거래량 · 거래대금 추세 · 당일 거래량',
       u_rs: '상대강도 (지수 대비)', u_rs_sub: '지수 대비 {v} · 10일 {a} · 20일 {b}',
@@ -135,7 +135,7 @@
       info_lead: '{name} 페이지는 Stocktier Global 웹사이트(stocktierglobal.com)에서 확인하실 수 있어요. 티어보드 앱에서는 요약만 제공합니다.',
       info_open: '{name} 웹사이트에서 열기',
       info_note: '새 창으로 웹사이트의 같은 페이지가 열립니다. 지금 보던 앱 화면은 그대로 유지됩니다.',
-      close_word: '종가', exch_time: '거래소 시간대: ', boll_word: '볼린저', verdict_word: '판정: ', peer_word: '업종', vs_peer_word: '대비', div_yield_word: '배당수익률', industry_word: '업종', rsi_ob: '과열 경계', rsi_os: '과매도', rsi_neutral: '중립권', sessions_word: '거래일', flow_both_days: '동반', flow_single_days: '단독', flow_foreign_streak: '외국인 연속 순매수 ', png_prev_close: '전일 종가 ', png_unified: '5대 통합 점수 · 95:5 가중', png_points: '핵심 투자 포인트',
+      close_word: '종가', exch_time: '거래소 시간대: ', boll_word: '볼린저', verdict_word: '판정: ', peer_word: '업종', vs_peer_word: '대비', div_yield_word: '배당수익률', industry_word: '업종', rsi_ob: '과열 경계', rsi_os: '과매도', rsi_neutral: '중립권', sessions_word: '거래일', flow_both_days: '동반', flow_single_days: '단독', flow_foreign_streak: '외국인 연속 순매수 ', png_prev_close: '전일 종가 ', png_unified: '5대 통합 점수', png_points: '핵심 투자 포인트',
       x_country: '국가·시장', x_lang: '언어', x_indices: '시장 지수', x_grade_filter: '티어 필터', x_rules: '산정 기준', x_foot_nav: '사이트 안내', x_detail: '종목 상세', x_back: '티어보드로 돌아가기', x_card: '퀀트 스코어카드', x_basis: '산출 근거', x_providers: '로그인 제공자', x_close: '닫기'
     },
     en: {
@@ -163,7 +163,7 @@
       lv_support: 'Support zone', lv_resistance: 'Resistance line', lv_exit: 'Downside exit line',
       lv_avg: 'Avg {v}', lv_note: 'Distance vs current price · vs support average {avg}: resistance {res}, exit {exit} · R/R {rr} ({basis})',
       sec_axes5: '6 TRENDFLOW FEATURE SCORES', sec_axes4: '4-AXIS SCORES', sec_points: 'KEY POINTS',
-      sec_unified: '5 UNIFIED SCORES (95:5 WEIGHTS)',
+      sec_unified: '5 UNIFIED SCORES',
       u_trend: 'Long-term trend position', u_trend_sub: '200D MA · 250D range position · 50>200',
       u_flow: 'Volume & value flow', u_flow_sub: '5d/20d volume · trading-value trend · today volume',
       u_rs: 'Relative strength (vs index)', u_rs_sub: '{v} vs index · 10d {a} · 20d {b}',
@@ -226,7 +226,7 @@
       info_lead: 'The {name} page is available on the Stocktier Global website (stocktierglobal.com). The tier-board app shows only the summary.',
       info_open: 'Open {name} on the website',
       info_note: 'Opens the same page of the website in a new window. Your current app screen stays as it is.',
-      close_word: 'close', exch_time: 'Exchange time: ', boll_word: 'Bollinger', verdict_word: 'Verdict: ', peer_word: 'peer', vs_peer_word: 'vs', div_yield_word: 'Dividend yield', industry_word: 'industry', rsi_ob: 'overbought watch', rsi_os: 'oversold', rsi_neutral: 'neutral zone', sessions_word: 'sessions', flow_both_days: 'both', flow_single_days: 'single', flow_foreign_streak: 'foreign streak ', png_prev_close: 'Prev close ', png_unified: '5 UNIFIED SCORES · 95:5 WEIGHTS', png_points: 'KEY POINTS',
+      close_word: 'close', exch_time: 'Exchange time: ', boll_word: 'Bollinger', verdict_word: 'Verdict: ', peer_word: 'peer', vs_peer_word: 'vs', div_yield_word: 'Dividend yield', industry_word: 'industry', rsi_ob: 'overbought watch', rsi_os: 'oversold', rsi_neutral: 'neutral zone', sessions_word: 'sessions', flow_both_days: 'both', flow_single_days: 'single', flow_foreign_streak: 'foreign streak ', png_prev_close: 'Prev close ', png_unified: '5 UNIFIED SCORES', png_points: 'KEY POINTS',
       x_country: 'Country / Market', x_lang: 'Language', x_indices: 'Market indices', x_grade_filter: 'Tier filter', x_rules: 'Scoring rules', x_foot_nav: 'Site guides', x_detail: 'Stock detail', x_back: 'Back to tier board', x_card: 'Quant scorecard', x_basis: 'Calculation basis', x_providers: 'Sign-in provider', x_close: 'Close'
     },
     ja: {
@@ -254,7 +254,7 @@
       lv_support: 'サポート参考帯', lv_resistance: '上値抵抗参考線', lv_exit: '下値離脱参考線',
       lv_avg: '平均 {v}', lv_note: '現在値比の距離 · サポート参考帯平均 {avg} 比：レジスタンス {res}・離脱 {exit} · リスクリワード {rr}（{basis}）',
       sec_axes5: 'TrendFlow 6ファクタースコア', sec_axes4: '4軸スコア', sec_points: '主要ポイント',
-      sec_unified: '5大統合スコア（95:5 加重）',
+      sec_unified: '5大統合スコア',
       u_trend: '長期トレンド位置', u_trend_sub: '200日線・250日位置・50>200',
       u_flow: '出来高・売買代金の流れ', u_flow_sub: '5/20日出来高・売買代金トレンド・当日出来高',
       u_rs: '相対強度（指数比）', u_rs_sub: '指数比 {v} · 10日 {a} · 20日 {b}',
@@ -317,7 +317,7 @@
       info_lead: '{name} ページは Stocktier Global ウェブサイト(stocktierglobal.com)でご覧いただけます。ティアボードアプリでは要約のみを提供します。',
       info_open: '{name} をウェブサイトで開く',
       info_note: '新しいウィンドウでウェブサイトの同じページが開きます。ご覧中のアプリ画面はそのまま保持されます。',
-      close_word: '終値', exch_time: '取引所時間帯：', boll_word: 'ボリンジャー', verdict_word: '判定：', peer_word: '平均', vs_peer_word: '比', div_yield_word: '配当利回り', industry_word: '業種', rsi_ob: '過熱警戒', rsi_os: '売られ過ぎ', rsi_neutral: '中立圏', sessions_word: '営業日', flow_both_days: '同時', flow_single_days: '単独', flow_foreign_streak: '外国人連続純買い ', png_prev_close: '前日終値 ', png_unified: '5大統合スコア · 95:5 加重', png_points: '主要ポイント',
+      close_word: '終値', exch_time: '取引所時間帯：', boll_word: 'ボリンジャー', verdict_word: '判定：', peer_word: '平均', vs_peer_word: '比', div_yield_word: '配当利回り', industry_word: '業種', rsi_ob: '過熱警戒', rsi_os: '売られ過ぎ', rsi_neutral: '中立圏', sessions_word: '営業日', flow_both_days: '同時', flow_single_days: '単独', flow_foreign_streak: '外国人連続純買い ', png_prev_close: '前日終値 ', png_unified: '5大統合スコア', png_points: '主要ポイント',
       x_country: '国・市場', x_lang: '言語', x_indices: '市場指数', x_grade_filter: '評価フィルター', x_rules: '算出基準', x_foot_nav: 'サイト案内', x_detail: '銘柄詳細', x_back: 'ティアボードに戻る', x_card: 'クオントスコアカード', x_basis: '算出根拠', x_providers: 'ログイン提供元', x_close: '閉じる'
     },
     zh: {
@@ -345,7 +345,7 @@
       lv_support: '支撑参考区', lv_resistance: '上方阻力参考线', lv_exit: '下行离场参考线',
       lv_avg: '均值 {v}', lv_note: '相对现价的距离 · 较支撑参考区均值 {avg}：阻力 {res}·离场 {exit} · 盈亏比 {rr}（{basis}）',
       sec_axes5: 'TrendFlow 6因子评分', sec_axes4: '四轴评分', sec_points: '核心看点',
-      sec_unified: '5 大综合评分（95:5 权重）',
+      sec_unified: '5 大综合评分',
       u_trend: '长期趋势位置', u_trend_sub: '200日均线 · 250日位置 · 50>200',
       u_flow: '成交量·成交额流向', u_flow_sub: '5/20日成交量 · 成交额趋势 · 当日成交量',
       u_rs: '相对强度（vs 指数）', u_rs_sub: '较指数 {v} · 10日 {a} · 20日 {b}',
@@ -408,7 +408,7 @@
       info_lead: '{name} 页面可在 Stocktier Global 网站(stocktierglobal.com)查看。分级看板应用仅提供摘要。',
       info_open: '在网站打开 {name}',
       info_note: '将在新窗口打开网站的同一页面，当前应用画面保持不变。',
-      close_word: '收盘', exch_time: '交易所时区：', boll_word: '布林带', verdict_word: '判定：', peer_word: '平均', vs_peer_word: '较', div_yield_word: '股息率', industry_word: '行业', rsi_ob: '超买警戒', rsi_os: '超卖', rsi_neutral: '中性区间', sessions_word: '个交易日', flow_both_days: '同步', flow_single_days: '单边', flow_foreign_streak: '外资连续净买入 ', png_prev_close: '前收盘 ', png_unified: '5 大综合评分 · 95:5 权重', png_points: '核心看点',
+      close_word: '收盘', exch_time: '交易所时区：', boll_word: '布林带', verdict_word: '判定：', peer_word: '平均', vs_peer_word: '较', div_yield_word: '股息率', industry_word: '行业', rsi_ob: '超买警戒', rsi_os: '超卖', rsi_neutral: '中性区间', sessions_word: '个交易日', flow_both_days: '同步', flow_single_days: '单边', flow_foreign_streak: '外资连续净买入 ', png_prev_close: '前收盘 ', png_unified: '5 大综合评分', png_points: '核心看点',
       x_country: '国家·市场', x_lang: '语言', x_indices: '市场指数', x_grade_filter: '等级筛选', x_rules: '计算规则', x_foot_nav: '网站指南', x_detail: '标的详情', x_back: '返回分级看板', x_card: '量化评分卡', x_basis: '计算依据', x_providers: '登录提供方', x_close: '关闭'
     },
     id: {
@@ -436,7 +436,7 @@
       lv_support: 'Zona support', lv_resistance: 'Garis resistance', lv_exit: 'Garis exit bawah',
       lv_avg: 'Rata-rata {v}', lv_note: 'Jarak vs harga saat ini · vs rata-rata support {avg}: resistance {res}, exit {exit} · R/R {rr} ({basis})',
       sec_axes5: 'SKOR 6 FITUR TRENDFLOW', sec_axes4: 'SKOR 4 SUMBU', sec_points: 'POIN KUNCI',
-      sec_unified: '5 SKOR TERPADU (BOBOT 95:5)',
+      sec_unified: '5 SKOR TERPADU',
       u_trend: 'Posisi tren jangka panjang', u_trend_sub: 'MA 200 · posisi rentang 250h · 50>200',
       u_flow: 'Volume & arus nilai transaksi', u_flow_sub: 'Volume 5h/20h · tren nilai transaksi · volume hari ini',
       u_rs: 'Kekuatan relatif (vs indeks)', u_rs_sub: '{v} vs indeks · 10h {a} · 20h {b}',
@@ -499,7 +499,7 @@
       info_lead: 'Halaman {name} tersedia di situs Stocktier Global (stocktierglobal.com). Aplikasi papan tieri hanya menampilkan ringkasan.',
       info_open: 'Buka {name} di situs web',
       info_note: 'Membuka halaman yang sama di situs web pada jendela baru. Layar aplikasi Anda tetap seperti saat ini.',
-      close_word: 'tutup', exch_time: 'Waktu bursa: ', boll_word: 'Bollinger', verdict_word: 'Putusan: ', peer_word: 'sebanding', vs_peer_word: 'vs', div_yield_word: 'Imbal hasil dividen', industry_word: 'industri', rsi_ob: 'waspada overbought', rsi_os: 'oversold', rsi_neutral: 'zona netral', sessions_word: 'sesi', flow_both_days: 'gabungan', flow_single_days: 'tunggal', flow_foreign_streak: 'asing beli bersih ', png_prev_close: 'Penutupan sblm ', png_unified: '5 SKOR TERPADU · BOBOT 95:5', png_points: 'POIN KUNCI',
+      close_word: 'tutup', exch_time: 'Waktu bursa: ', boll_word: 'Bollinger', verdict_word: 'Putusan: ', peer_word: 'sebanding', vs_peer_word: 'vs', div_yield_word: 'Imbal hasil dividen', industry_word: 'industri', rsi_ob: 'waspada overbought', rsi_os: 'oversold', rsi_neutral: 'zona netral', sessions_word: 'sesi', flow_both_days: 'gabungan', flow_single_days: 'tunggal', flow_foreign_streak: 'asing beli bersih ', png_prev_close: 'Penutupan sblm ', png_unified: '5 SKOR TERPADU', png_points: 'POIN KUNCI',
       x_country: 'Negara / Pasar', x_lang: 'Bahasa', x_indices: 'Indeks pasar', x_grade_filter: 'Filter tieri', x_rules: 'Aturan penilaian', x_foot_nav: 'Panduan situs', x_detail: 'Detail saham', x_back: 'Kembali ke papan tieri', x_card: 'Kartu skor kuantitatif', x_basis: 'Dasar perhitungan', x_providers: 'Penyedia masuk', x_close: 'Tutup'
     }
   };
@@ -2298,11 +2298,6 @@
   /* ================= 5대 통합 점수 (95:5) =================
      v8 TrendFlow 95% + 보조 3축(상대강도·모멘텀·가치) 5% = 100% 통합 점수.
      카드·스코어카드 PNG에서는 5개의 같은 양식 가로 막대로만 보여 준다. */
-  function fmtWt(w) {
-    var n = Number(w);
-    if (!isFinite(n)) return '';
-    return (Math.round(n * 100) / 100).toFixed(2).replace(/\.?0+$/, '') + '%';
-  }
   function unifiedRows(s) {
     var rows = (s && s.unified) || [];
     if (!rows.length) return [];
@@ -2332,7 +2327,6 @@
     var w = Math.max(3, Math.min(100, Math.round(u.score)));
     return '<div class="ubar" data-key="' + esc(u.key) + '">' +
       '<div class="ubar-top"><span class="ubar-lab">' + esc(u.label) + '</span>' +
-      '<span class="ubar-wt">' + esc(fmtWt(u.weight)) + '</span>' +
       '<span class="ubar-num">' + fmtScore(u.score) + '</span></div>' +
       '<div class="ubar-track" role="img" aria-label="' + esc(u.label + ' ' + fmtScore(u.score) + ' / 100') + '"><span class="ubar-fill" style="width:' + w + '%"></span></div>' +
       '<div class="ubar-sub">' + esc(u.sub) + '</div>' +
@@ -2817,21 +2811,13 @@
       var labY = ry + Math.round(m.uniLabelFs * 0.86);
       ctx.save();
       ctx.globalAlpha = r.a;
-      var scoreTxt = fmtScore(u.score), wtTxt = fmtWt(u.weight);
+      var scoreTxt = fmtScore(u.score);
       ctx.font = '800 ' + m.uniScoreFs + 'px ' + MONO;
       var sw = ctx.measureText(scoreTxt).width;
-      ctx.font = '700 ' + m.uniWeightFs + 'px ' + MONO;
-      var ww = ctx.measureText(wtTxt).width;
-      var chipW = ww + 20, chipH = Math.round(m.uniWeightFs * 1.7);
-      var chipX = W - PAD - sw - 12 - chipW, chipY = labY - Math.round(chipH * 0.72);
-      rr(ctx, chipX, chipY, chipW, chipH, chipH / 2); ctx.fillStyle = 'rgba(255,255,255,.06)'; ctx.fill();
-      ctx.strokeStyle = 'rgba(255,255,255,.12)'; ctx.lineWidth = 1.2; ctx.stroke();
-      ctx.textAlign = 'center'; ctx.fillStyle = '#94A3B8'; ctx.font = '700 ' + m.uniWeightFs + 'px ' + MONO;
-      ctx.fillText(wtTxt, chipX + chipW / 2, chipY + Math.round(chipH * 0.70));
       ctx.textAlign = 'right'; ctx.fillStyle = '#F8FAFC'; ctx.font = '800 ' + m.uniScoreFs + 'px ' + MONO;
       var shown = (r.p >= 1) ? scoreTxt : String(Math.round(u.score * r.p));
       ctx.fillText(shown, W - PAD, labY);
-      var labFit = fitEllipsis(ctx, u.label, '800', m.uniLabelFs, FONT, Math.max(120, chipX - 18 - PAD));
+      var labFit = fitEllipsis(ctx, u.label, '800', m.uniLabelFs, FONT, Math.max(120, W - PAD - sw - 20 - PAD));
       ctx.textAlign = 'left'; ctx.fillStyle = '#E2E8F0'; ctx.font = '800 ' + labFit.fs + 'px ' + FONT;
       ctx.fillText(labFit.text, PAD, labY);
       var barY = ry + Math.round(m.uniLabelFs * 1.2) + 2, bh = m.uniBarH, tw = innerW;
@@ -2851,7 +2837,7 @@
     });
   }
   function drawScorecard(s) {
-    var W = 1080, H = 1350, PAD = 56;
+    var W = 1080, H = 1350, PAD = 42;
     var c = $('pngCanvas'); c.width = W; c.height = H;
     var ctx = c.getContext('2d');
     var g = GC[s.grade], lv = s.levels, ind = s.indicators, cur = s.currency, en = L(), lg = state.lang;
@@ -2910,7 +2896,7 @@
         noteFs: I(20, 19),
         noticeFs: F(19, 17.5), noticeLh: I(24, 22), noticePad: I(16, 8), noticeGap: I(6, 5) + (ex.gN || 0),
         axisHeadFs: I(18, 17),
-        uniLabelFs: I(25, 21), uniScoreFs: I(26, 22), uniWeightFs: I(17, 15), uniBarH: I(15, 12), uniSubFs: 0, uniRowH: I(64, 50),
+        uniLabelFs: I(25, 21), uniScoreFs: I(26, 22), uniBarH: I(15, 12), uniSubFs: 0, uniRowH: I(64, 50),
         pointFs: F(22, 20), pointLh: F(28, 25), pointTagGap: 12,
         g1: I(22, 8) + (ex.g1 || 0),
         g2: I(20, 10) + (ex.g2 || 0),
@@ -3403,7 +3389,7 @@
         noteFs: I(20, 19),
         noticeFs: F(19, 17.5), noticeLh: I(24, 22), noticePad: 16, noticeGap: I(6, 5) + (ex.gN || 0),
         axisHeadFs: I(18, 17),
-        uniLabelFs: I(26, 21), uniScoreFs: I(27, 22), uniWeightFs: I(17, 15), uniBarH: I(16, 13), uniSubFs: 0, uniRowH: I(70, 50),
+        uniLabelFs: I(26, 21), uniScoreFs: I(27, 22), uniBarH: I(16, 13), uniSubFs: 0, uniRowH: I(70, 50),
         pointFs: F(23, 20.5), pointLh: F(31, 27.5), pointTagGap: 12,
         g1: I(26, 14) + (ex.g1 || 0), g2: I(26, 20) + (ex.g2 || 0), gNN: I(10, 6) + (ex.gNN || 0),
         g3: I(34, 16) + (ex.g3 || 0), g3b: I(12, 8) + (ex.g3b || 0),

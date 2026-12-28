@@ -28,8 +28,10 @@ v8:
     rs_base: 50.0        # rs_score = clamp(50 + (ex10+ex20)/2 * rs_slope, 0, 100)
     rs_slope: 5.0
     mom_missing: 50.0    # mom_score = clamp(RSI(14), 0, 100); 미산출 시 50
-    val_pivot: 1.5       # val_score = clamp((val_pivot - rel) * val_scale, 0, 100); rel = (PER/업종PER + PBR/업종PBR)/2
-    val_scale: 100.0
+    val_pivot: 2.2       # val_score = clamp((val_pivot - rel) * val_scale, val_min, val_max); rel = (PER/업종PER + PBR/업종PBR)/2
+    val_scale: 50.0      #   rel 0.5→85 · 1.0→60 · 1.5→35 · 1.9 이상→15 (완만한 기울기·0점 바닥 방지)
+    val_min: 15.0        # 하한 — 대형 프리미엄주(예: AAPL rel 2.88)도 0점이 아닌 15점
+    val_max: 95.0        # 상한 — 초저평가주도 100 만점 방지
     val_neutral: 50.0    # ETF · 적자 · 미산출 → 50 중립
   z_stats:
     kr:
