@@ -56,7 +56,9 @@
       <a href="../methodology/"><span data-lang="ko">방법론</span><span data-lang="en">Methodology</span><span data-lang="ja">方法論</span><span data-lang="zh">计算方法</span></a>
       <a href="../glossary/"><span data-lang="ko">용어사전</span><span data-lang="en">Glossary</span><span data-lang="ja">用語集</span><span data-lang="zh">指标词典</span></a>
       <a href="../about/" aria-current="page"><span data-lang="ko">소개</span><span data-lang="en">About</span><span data-lang="ja">紹介</span><span data-lang="zh">关于</span></a>
-    </nav>
+    
+      <a href="../contact/" class="has-id"><span data-lang="ko">문의</span><span data-lang="en">Contact</span><span data-lang="ja">お問い合わせ</span><span data-lang="zh">联系我们</span><span data-lang="id">Kontak</span></a>
+
     <div class="lang-switch" role="group" aria-label="Language">
       <button type="button" data-set-lang="en" aria-pressed="true">EN</button>
       <button type="button" data-set-lang="ko" aria-pressed="false">KO</button>
@@ -215,7 +217,7 @@
   <h2>What you get</h2>
   <ul>
     <li><b>Global daily tier board</b> — 672 instruments across 10 markets (US 192 · KR 89 · JP 57 · HK 53 · TW 55 · IN 54 · CA 40 · AU 39 · EU 55 · ID 38) scored out of 100 into S/A/B/C tiers, plus <b>Tier Movers</b> whose grade changed versus the prior session — in English, Korean, Japanese, Chinese (Simplified &amp; Traditional) and Indonesian.</li>
-    <li><b>v8 TrendFlow scorecard</b> — six core features (above 200-day MA, 250-day range position, 50-day MA &gt; 200-day MA, 5d/20d volume ratio, 5d/20d trading-value trend, today's volume ratio) with per-feature scores and plain-language calls. Target +10% · stop −10% · max hold 60 days.</li>
+    <li><b>v8 TrendFlow scorecard</b> — six core features (above 200-day MA, 250-day range position, 50-day MA &gt; 200-day MA, 5d/20d volume ratio, 5d/20d turnover trend, today's volume ratio) with per-feature scores and plain-language calls. Target +10% · stop −10% · max hold 60 days.</li>
     <li><b>Support / resistance / exit reference lines</b> — price zones calculated from moving averages, Bollinger Bands and ATR, plus risk/reward.</li>
     <li><b>Scorecard image export</b> — save the card as a 1080×1350 PNG to keep or share.</li>
     <li><b>Community opinion</b> — agree/disagree votes and comments on each tier call. They are personal opinions, not investment advice.</li>
@@ -283,31 +285,32 @@
       <thead><tr><th>Item</th><th>Details</th></tr></thead>
       <tbody>
         <tr><td>Daily OHLCV</td><td>Korea (KR): NAVER Finance public API (daily chart) · US, JP, HK/China, TW, IN, CA, AU, EU and ID: Yahoo Finance Chart API (range=1y, daily)</td></tr>
-        <tr><td>Investor flow</td><td>Korea (KR): NAVER integration response — foreign/institutional net buying over the last 5 sessions · Other 9 markets: daily investor-level flow is limited, so trading-value surge and 5-day trading-value trend are used instead</td></tr>
-        <tr><td>Valuation</td><td>Korea (KR): NAVER PER · PBR · EPS with industry average (cap-weighted harmonic mean) · Other 9 markets: Yahoo Finance quoteSummary (PER · PBR · EPS · dividend yield · market cap · sector) with sector average (cap-weighted harmonic mean)</td></tr>
+        <tr><td>Investor flow</td><td>Korea (KR): NAVER integration response — institutional and foreign net flows over the last 5 sessions · Other 9 markets: daily investor-level flow is limited, so turnover surge and 5-day turnover trend are used instead</td></tr>
+        <tr><td>Valuation</td><td>Korea (KR): NAVER P/E · P/B · EPS with industry average (cap-weighted harmonic mean) · Other 9 markets: Yahoo Finance quoteSummary (P/E · P/B · EPS · dividend yield · market cap · sector) with sector average (cap-weighted harmonic mean)</td></tr>
         <tr><td>Indices (benchmarks)</td><td>KOSPI · KOSDAQ · S&amp;P 500 · NASDAQ · DOW · Nikkei 225 · Hang Seng · Hang Seng China Enterprises · TAIEX (TWII) · Nifty 50 · S&amp;P/TSX Composite · S&amp;P/ASX 200 · STOXX Europe 600 · Euro Stoxx 50 · FTSE 100 · IDX Composite (JKSE)</td></tr>
-        <tr><td>Update target (automatic schedule)</td><td><b>TW weekdays 15:00 KST · AU weekdays 15:10 KST · JP weekdays 16:10 KST · ID weekdays 17:00 KST · HK weekdays 17:40 KST · IN weekdays 18:00 KST · KR weekdays 18:10 KST · US Tue–Sat 07:30 KST · CA Tue–Sat 08:10 KST · EU Tue–Sat 08:20 KST</b> — all 10 markets are fetched, scored and deployed automatically by GitHub Actions schedules; on market holidays the previous close date and data are kept.</td></tr>
+        <tr><td>Update target (automatic schedule)</td><td><b>TW weekdays 15:00 KST (06:00 UTC) · AU weekdays 15:10 KST (06:10 UTC) · JP weekdays 16:10 KST (07:10 UTC) · ID weekdays 17:00 KST (08:00 UTC) · HK weekdays 17:40 KST (08:40 UTC) · IN weekdays 18:00 KST (09:00 UTC) · KR weekdays 18:10 KST (09:10 UTC) · US Tue–Sat 07:30 KST (22:30 UTC, prior day) · CA Tue–Sat 08:10 KST (23:10 UTC, prior day) · EU Tue–Sat 08:20 KST (23:20 UTC, prior day)</b> — all 10 markets are fetched, scored and deployed automatically by GitHub Actions schedules; on market holidays the previous close date and data are kept.</td></tr>
       </tbody>
     </table>
   </div>
   <div class="callout info"><b>As-of date &amp; holidays</b> — all scores use the <b>latest regular-session close</b> in each market. When there is no new session (market holiday), the previous close date and data are kept unchanged. Indicators are collected and calculated automatically from public data and may occasionally be delayed or wrong; always check official brokerage or exchange quotes before acting.</div>
 
-  <div class="callout info"><b>Overseas data &amp; Hong Kong/China scope</b> — the nine non-Korean markets (US, JP, HK, TW, IN, CA, AU, EU, ID) all use the Yahoo Finance Chart API (daily OHLCV, 1 year) and quoteSummary (PER, PBR, EPS, dividend yield, market cap, sector). <b>Hong Kong/China (HK)</b> covers 53 Hong Kong-listed Chinese companies and Hong Kong leaders (HKEX listings only — no Shanghai/Shenzhen A-shares), benchmarked to the Hang Seng Index and Hang Seng China Enterprises Index (HK close 16:00 HKT). Japan uses the Nikkei 225 (Tokyo 15:30 JST), Taiwan the TAIEX (TWII), India the Nifty 50, Canada the S&amp;P/TSX Composite, Australia the S&amp;P/ASX 200, Europe the STOXX Europe 600, Euro Stoxx 50 and FTSE 100, and Indonesia the IDX Composite (JKSE). Half-day sessions are normalised to full-session volume. All ten markets run on the same automatic scheduled update.</div>
+  <div class="callout info"><b>Overseas data &amp; Hong Kong/China scope</b> — the nine non-Korean markets (US, JP, HK, TW, IN, CA, AU, EU, ID) all use the Yahoo Finance Chart API (daily OHLCV, 1 year) and quoteSummary (P/E, P/B, EPS, dividend yield, market cap, sector). <b>Hong Kong/China (HK)</b> covers 53 Hong Kong-listed Chinese companies and Hong Kong leaders (HKEX listings only — no Shanghai/Shenzhen A-shares), benchmarked to the Hang Seng Index and Hang Seng China Enterprises Index (HK close 16:00 HKT). Japan uses the Nikkei 225 (Tokyo 15:30 JST), Taiwan the TAIEX (TWII), India the Nifty 50, Canada the S&amp;P/TSX Composite, Australia the S&amp;P/ASX 200, Europe the STOXX Europe 600, Euro Stoxx 50 and FTSE 100, and Indonesia the IDX Composite (JKSE). Half-day sessions are normalized to full-session volume. All ten markets run on the same automatic scheduled update.</div>
 
   <h2>Open methodology</h2>
   <p>Scores and grades follow documented rules, not arbitrary weights. The v8 TrendFlow six core features with the z-score formula and 8-point penalty, per-market S/A/B/C cut-offs, the +10% target / −10% stop / 60-day hold rules, support-zone formula, leverage cap and new-listing handling are all published in the <a href="../methodology/">Scoring Methodology<span data-lang="ja">方法論</span><span data-lang="zh">计算方法</span></a>, and unfamiliar terms are explained in the <a href="../glossary/">Quant Indicator Glossary<span data-lang="ja">用語集</span><span data-lang="zh">指标词典</span></a>.</p>
 
-  <h2>Operator</h2>
-  <p><b>Stocktier Global</b> is built and run by <b>Hee-Man (희맨)</b>, an individual operator who studies and records his investing journey. He shares early-morning running and investing stories on the YouTube channel “희맨” and stock analysis on his blog — this quantitative tool grew out of the same routine.</p>
+  <h2>Editorial team</h2>
+  <p><b>Stocktier Global</b> is an independent quantitative research project, founded and run by its founder-led editorial team. We build and maintain the published scoring engine, the daily data pipeline and the tier board, and we write the methodology and glossary as open documentation so that every score can be checked. No external party can influence scores, grades or published content.</p>
 
   <h2>Contact</h2>
   <ul>
-    <li><b>Stock feedback &amp; error reports</b> — leave a note in the <b>community comments</b> at the bottom of each stock's detail page. Data errors and calculation questions are handled there too.</li>
-    <li><b>Business &amp; partnerships</b> — email <a href="mailto:stocktierglobal@gmail.com"><b>stocktierglobal@gmail.com</b></a> or reach out via comments or the community tab on the operator's YouTube channel <b>“희맨 (Hee-Man)”</b>. We reply in order of receipt.</li>
+    <li><b>All enquiries</b> — visit the <a href="../contact/">Contact page</a> for the full list of channels, or email <a href="mailto:stocktierglobal@gmail.com"><b>stocktierglobal@gmail.com</b></a>.</li>
+    <li><b>Stock feedback &amp; error reports</b> — leave a note in the <b>community comments</b> at the bottom of each stock's detail page, or email us with the ticker and date. Data errors and calculation questions are handled there too.</li>
+    <li><b>Business &amp; partnerships</b> — email <a href="mailto:stocktierglobal@gmail.com"><b>stocktierglobal@gmail.com</b></a> with “Partnership” in the subject. We reply in order of receipt.</li>
     <li><b>Official X</b> — follow <a href="https://x.com/Stocktierglobal" target="_blank" rel="noopener noreferrer"><b>@Stocktierglobal</b></a> for daily tier moves and scorecards.</li>
     <li><b>Advertising</b> — this site may display third-party ads such as Google AdSense. Ads and content (scores and tiers) are operated independently; advertisers cannot influence scores or grades.</li>
   </ul>
-  <p class="quiet" style="font-size:13px">See also <a href="../terms/">Terms of Service</a>, <a href="../privacy/">Privacy Policy</a> and <a href="../disclaimer/">Investment Notice &amp; Disclaimer</a>.</p>
+  <p class="quiet" style="font-size:13px">See also <a href="../contact/">Contact</a>, <a href="../terms/">Terms of Service</a>, <a href="../privacy/">Privacy Policy</a> and <a href="../disclaimer/">Investment Notice &amp; Disclaimer</a>.</p>
 </div>
 
 
@@ -320,7 +323,7 @@
   <h2>提供するもの</h2>
   <ul>
     <li><b>グローバル・デイリーティアボード</b> — 10 市場の代表銘柄を 100 点基準で評価した S·A·B·C ティアと、前日から評価が変わった「格付変動（Tier Movers）」。</li>
-    <li><b>5軸スコアカード</b> — トレンド・位置、指数比相対強度、需給・売買代金、モメンタム、バリュエーションの領域別スコアと判定文。ETF は 4軸モデル。</li>
+    <li><b>v8 TrendFlow スコアカード</b> — 6大コアファクター（200日線の上・250日レンジ位置・50日線&gt;200日線・5日/20日出来高比・5日/20日売買代金トレンド・当日出来高比）95% ＋ 相対強度・モメンタム・バリュエーションの補助3軸 5% の統合スコアと判定文。</li>
     <li><b>サポート・レジスタンス・離脱参考線</b> — 移動平均・ボリンジャーバンド・ATR で計算した参考価格帯とリスクリワード。</li>
     <li><b>スコアカードの画像・動画保存</b> — 1080×1350 の PNG と 7 秒のモーションカード動画で保存・共有できます。</li>
     <li><b>コミュニティ</b> — 各銘柄の評価への賛否投票とコメント。個人の意見であり、投資勧誘ではありません。</li>
@@ -328,7 +331,7 @@
   <h2>カバレッジと更新</h2>
   <p>アメリカ・韓国・日本・香港/中国・台湾・インド・カナダ・オーストラリア・欧州・インドネシアの 10 市場、672 銘柄（米 192・韓 89・日 57・香港 53・台湾 55・印 54・加 40・豪 39・欧 55・インドネシア 38）を毎日更新します。香港/中国（HK）は香港取引所（HKEX）上場の中国企業と香港の代表企業が対象です（本土 A 株は含みません）。データは Yahoo Finance や公開 API の日足 OHLCV・ファンダメンタルを利用しています。</p>
   <h2>透明性とお問い合わせ</h2>
-  <p>配点・ゲート・算式はすべて<a href="../methodology/">算出方法</a>で公開しています。ご意見・お問い合わせは <a href="https://x.com/Stocktierglobal" target="_blank" rel="noopener noreferrer">X @Stocktierglobal</a> までお寄せください。</p>
+  <p>算式・等価境界・検証結果はすべて<a href="../methodology/">算出方法</a>で公開しています。ご意見・お問い合わせは<a href="../contact/">お問い合わせページ</a>または <a href="https://x.com/Stocktierglobal" target="_blank" rel="noopener noreferrer">X @Stocktierglobal</a> までお寄せください。</p>
   <p class="quiet">全文は英語・韓国語版をご覧ください。</p>
 </div>
 
@@ -341,7 +344,7 @@
   <h2>我们提供什么</h2>
   <ul>
     <li><b>全球每日分级看板</b> — 10 个市场代表标的的 100 分制 S·A·B·C 等级，以及相比前一日等级发生变化的「等级变动（Tier Movers）」。</li>
-    <li><b>五轴评分卡</b> — 趋势·位置、相对指数强度、资金·成交额、动量、估值的分项得分与判定文字。ETF 使用四轴模型。</li>
+    <li><b>v8 TrendFlow 评分卡</b> — 六大核心因子（200 日均线上方、250 日区间位置、50 日均线 &gt; 200 日均线、5日/20日成交量比、5日/20日成交额趋势、当日成交量比）95% ＋ 相对强度·动量·估值辅助三轴 5% 的综合评分与判定文字。</li>
     <li><b>支撑·阻力·离场参考线</b> — 用均线、布林带、ATR 计算的参考价位与盈亏比。</li>
     <li><b>评分卡图片与视频保存</b> — 可保存 1080×1350 PNG 与 7 秒动态卡片视频并分享。</li>
     <li><b>社区</b> — 对每只标的等级判定的同意·不同意投票与评论。属个人观点，不构成投资建议。</li>
@@ -349,7 +352,7 @@
   <h2>覆盖范围与更新</h2>
   <p>覆盖美国、韩国、日本、香港/中国、台湾、印度、加拿大、澳大利亚、欧洲、印度尼西亚 10 个市场共 672 只标的（美 192 · 韩 89 · 日 57 · 港 53 · 台 55 · 印 54 · 加 40 · 澳 39 · 欧 55 · 印尼 38），每日更新。香港/中国（HK）为在香港交易所（HKEX）上市的中国企业与香港代表公司（不含内地 A 股）。数据来自 Yahoo Finance 及公开 API 的日线 OHLCV 与基本面数据。</p>
   <h2>透明与联系</h2>
-  <p>配比、门槛与公式全部在<a href="../methodology/">计算方法</a>公开。意见与咨询请通过 <a href="https://x.com/Stocktierglobal" target="_blank" rel="noopener noreferrer">X @Stocktierglobal</a> 联系。</p>
+  <p>公式、等级门槛与回测验证全部在<a href="../methodology/">计算方法</a>公开。意见与咨询请通过<a href="../contact/">联系我们页面</a>或 <a href="https://x.com/Stocktierglobal" target="_blank" rel="noopener noreferrer">X @Stocktierglobal</a> 联系。</p>
   <p class="quiet">完整内容请见英文或韩文版。</p>
 </div>
 
@@ -363,12 +366,13 @@
       <a href="../methodology/"><span data-lang="ko">산출 방법론</span><span data-lang="en">Methodology</span><span data-lang="ja">算出方法</span><span data-lang="zh">计算方法</span></a><span class="dot">·</span>
       <a href="../glossary/"><span data-lang="ko">지표 용어사전</span><span data-lang="en">Glossary</span><span data-lang="ja">指標用語集</span><span data-lang="zh">指标词典</span></a><span class="dot">·</span>
       <a href="../about/"><span data-lang="ko">소개</span><span data-lang="en">About</span><span data-lang="ja">紹介</span><span data-lang="zh">关于</span></a><span class="dot">·</span>
+      <a href="../contact/" class="has-id"><span data-lang="ko">문의</span><span data-lang="en">Contact</span><span data-lang="ja">お問い合わせ</span><span data-lang="zh">联系我们</span><span data-lang="id">Kontak</span></a><span class="dot">·</span>
       <a href="../privacy/"><span data-lang="ko">개인정보처리방침</span><span data-lang="en">Privacy</span><span data-lang="ja">プライバシーポリシー</span><span data-lang="zh">隐私政策</span></a><span class="dot">·</span>
       <a href="../terms/"><span data-lang="ko">이용약관</span><span data-lang="en">Terms</span><span data-lang="ja">利用規約</span><span data-lang="zh">服务条款</span></a><span class="dot">·</span>
       <a href="../disclaimer/"><span data-lang="ko">투자 유의·면책</span><span data-lang="en">Disclaimer</span><span data-lang="ja">投資上の注意・免責</span><span data-lang="zh">投资提示·免责声明</span></a><span class="dot">·</span>
       <a href="../charttier/">🎮 ChartTier</a><span class="dot">·</span>
       <a href="https://x.com/Stocktierglobal" target="_blank" rel="noopener noreferrer">𝕏 @Stocktierglobal</a>
-    </nav>
+    
     <p class="foot-disc"><span data-lang="ko">본 페이지는 공개 시세 기반 정량 계산 참고치이며 매매 추천·투자 자문이 아닙니다. 최종 판단과 책임은 투자자 본인에게 있습니다.</span><span data-lang="en">Reference figures are quantitative calculations from public market data, not investment advice or a recommendation. Final decisions and responsibility rest with the investor.</span><span data-lang="ja">本ページは公開相場に基づく定量的な計算の参考値であり、売買推奨・投資助言ではありません。最終判断と責任は投資家ご本人にあります。</span><span data-lang="zh">本页面为基于公开行情的量化计算参考值，不构成买卖推荐或投资建议。最终判断与责任由投资者本人承担。</span></p>
     <div class="foot-copy"><span>© 2026 Stocktier Global · stocktierglobal.com</span></div>
   </div>

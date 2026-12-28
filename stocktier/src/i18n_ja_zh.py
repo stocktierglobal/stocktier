@@ -337,23 +337,23 @@ RULES = [
      "本日 +{1}%急騰（前日比のアウトパフォーム未確認）→ 相対強度 {2}点が上限",
      "当日大涨 +{1}%（未确认昨日超额表现）→ 相对强度上限 {2} 分"),
     # --- 수급·거래대금 ---
-    (r"^Trading value surge, bullish candle$", "売買代金急増＋陽線", "成交额激增且收阳线"),
-    (r"^Trading value surge, bearish candle \(distribution\)$",
+    (r"^Turnover surge, bullish candle$", "売買代金急増＋陽線", "成交额激增且收阳线"),
+    (r"^Turnover surge, bearish candle \(distribution\)$",
      "売買代金急増＋陰線（売り圧力）", "成交额激增且收阴线（抛压涌出）"),
-    (r"^Trading value above average$", "売買代金は平均超", "成交额高于均值"),
-    (r"^Normal trading value$", "売買代金は平常", "成交额一般"),
-    (r"^Trading value drying up \(low interest\)$", "売買代金急減（関心低下）", "成交额骤降（关注度降低）"),
-    (r"^Trading value trend unavailable \(new listing\) → neutral$",
+    (r"^Turnover above average$", "売買代金は平均超", "成交额高于均值"),
+    (r"^Normal turnover$", "売買代金は平常", "成交额一般"),
+    (r"^Turnover drying up \(low interest\)$", "売買代金急減（関心低下）", "成交额骤降（关注度降低）"),
+    (r"^Turnover trend unavailable \(new listing\) → neutral$",
      "売買代金トレンド未算出（上場初期）→ 中立", "成交额趋势无法计算（新上市）→ 中性"),
-    (r"^5-day trading value ([\d.]+)% of 20-day average — inflow$",
+    (r"^5-day turnover ([\d.]+)% of 20-day average — inflow$",
      "5日売買代金は20日平均比 {1}% — 資金流入", "5日成交额为20日均值的 {1}% — 资金流入"),
-    (r"^5-day trading value ([\d.]+)% of 20-day average — mild inflow$",
+    (r"^5-day turnover ([\d.]+)% of 20-day average — mild inflow$",
      "5日売買代金は20日平均比 {1}% — 緩やかな流入", "5日成交额为20日均值的 {1}% — 温和流入"),
-    (r"^5-day trading value ([\d.]+)% of 20-day average — neutral$",
+    (r"^5-day turnover ([\d.]+)% of 20-day average — neutral$",
      "5日売買代金は20日平均比 {1}% — 中立", "5日成交额为20日均值的 {1}% — 中性"),
-    (r"^5-day trading value ([\d.]+)% of 20-day average — outflow$",
+    (r"^5-day turnover ([\d.]+)% of 20-day average — outflow$",
      "5日売買代金は20日平均比 {1}% — 資金流出", "5日成交额为20日均值的 {1}% — 资金流出"),
-    (r"^Foreign & institutional net buying on (\d+) of 5 days$",
+    (r"^Institutional & foreign net buying on (\d+) of 5 days$",
      "外国人・機関の同時純買い {1}日", "外资与机构同步净买入 {1} 日"),
     (r"^Net buying on (\d+) of 5 days \(both (\d+)\)$",
      "純買い {1}日（同時 {2}日）", "净买入 {1} 日（同步 {2} 日）"),
@@ -378,7 +378,7 @@ RULES = [
      "ATR(14) {1}% 高ボラティリティ → モメンタム上限 {2}", "ATR(14) {1}% 高波动 → 动量上限 {2}"),
     # --- 가치 ---
     (r"^Neutral \(loss-making / not available\)$", "赤字・未算出のため中立", "亏损/未计算 中性"),
-    (r"^Neutral \(loss-making / PER n/a\)$", "赤字・PER未算出のため中立", "亏损/PER不适用 中性"),
+    (r"^Neutral \(loss-making / P/E n/a\)$", "赤字・PER未算出のため中立", "亏损/PER不适用 中性"),
     (r"^Neutral \(no comparison data\)$", "比較データなしのため中立", "无对比数据 中性"),
     (r"^Undervalued$", "割安", "低估"),
     (r"^Overvalued$", "割高", "高估"),
@@ -434,7 +434,7 @@ RULES = [
     (r"^60-day MA$", "60日線基準", "60日均线基准"),
     (r"^Min \+([\d.]+)% target$", "最低+{1}%目標", "最低+{1}%目标"),
     # --- 가치 비교 라벨 ---
-    (r"^PER/PBR not applied \(ETF\)$", "個別株PER/PBR非適用（ETF）", "个股PER/PBR不适用（ETF）"),
+    (r"^P/E / P/B not applied \(ETF\)$", "個別株PER/PBR非適用（ETF）", "个股PER/PBR不适用（ETF）"),
     (r"^Initial risk/reward ([\d.]+) < ([\d.]+) — grade capped at B, so B is kept \(no cascade downgrade\)$",
      "一次リスクリワード {1} < {2} — 評価上限（B）適用銘柄のためB維持（連鎖格下げなし）",
      "初次盈亏比 {1} < {2} — 已适用等级上限(B)的标的，维持B（不连锁降档）"),
@@ -543,7 +543,7 @@ def peer_label_tr(en_label, ko_label, region):
     if m:
         ind = m.group(1)
         return f"{KR_INDUSTRY_JA.get(ind, ind)}業種平均（時価総額上位15銘柄）", f"{KR_INDUSTRY_ZH.get(ind, ind)}行业平均（市值前15只）"
-    if en == "PER/PBR not applied (ETF)":
+    if en == "P/E / P/B not applied (ETF)":
         return "個別株PER/PBR非適用（ETF）", "个股PER/PBR不适用（ETF）"
     ja, zh = tr(en)
     if ja is not None:

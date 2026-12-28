@@ -75,10 +75,14 @@
     --g-B: #60A5FA; --g-B-bright: #BFDBFE; --g-B-tint: rgba(96, 165, 250, .12); --g-B-line: rgba(96, 165, 250, .40);
     --g-C: #FB7185; --g-C-bright: #FECDD3; --g-C-tint: rgba(251, 113, 133, .12); --g-C-line: rgba(251, 113, 133, .40);
     --up: #F6465D; --down: #3B9BFF; --flat: #94A3B8;
+    /* non-directional negative accent (disagree vote, delete, error text) — does not follow market colours */
+    --neg: #F6465D; --neg-2: #ff7a5c;
     --focus: #FACC15;
     --radius: 14px;
     --mchip-w: 69px;
   }
+  /* US / global convention for English mode: gain = green, loss = red (other languages keep gain red / loss blue). */
+  html[lang="en"] { --up: #22C55E; --down: #EF4444; }
   * { box-sizing: border-box; }
   html, body { margin: 0; padding: 0; }
   html { background: var(--ground); scroll-behavior: smooth; }
@@ -478,12 +482,12 @@
   .badge.gate.rr { color: #FFD08A; border-color: rgba(255, 160, 60, .68); background: rgba(255, 140, 30, .24); box-shadow: 0 0 12px rgba(255, 150, 50, .18); }
   .badge.gate.surge { color: #FFB77A; border-color: rgba(255, 150, 60, .45); background: rgba(255, 130, 40, .14); }
   .badge.new { color: #a9d2ff; border-color: rgba(120, 180, 255, .45); background: rgba(96, 165, 250, .14); }
-  .badge.move.up { color: #ff9aa3; border-color: rgba(255, 120, 130, .4); background: rgba(255, 100, 112, .14); }
-  .badge.move.down { color: #9cc2ff; border-color: rgba(110, 160, 255, .4); background: rgba(110, 162, 255, .14); }
+  .badge.move.up { color: var(--up); border-color: color-mix(in srgb, var(--up) 45%, transparent); background: color-mix(in srgb, var(--up) 14%, transparent); }
+  .badge.move.down { color: var(--down); border-color: color-mix(in srgb, var(--down) 45%, transparent); background: color-mix(in srgb, var(--down) 14%, transparent); }
   .card-price-row { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; margin-top: 11px; }
   .card-price { font-size: clamp(24px, 6.6vw, 32px); font-weight: 900; letter-spacing: -0.02em; color: #ffffff; }
   .card-chg { font-size: 14.5px; font-weight: 800; white-space: nowrap; }
-  .card-chg.up { color: #F6465D; } .card-chg.down { color: #4DA3FF; } .card-chg.flat { color: #94A3B8; }
+  .card-chg.up { color: var(--up); } .card-chg.down { color: var(--down); } .card-chg.flat { color: #94A3B8; }
   .card-sub { margin-top: 2px; font-size: 11.5px; color: #94A3B8; }
   .card-rail { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
   .grade-badge-lg {
@@ -585,15 +589,15 @@
   .vote-btn .vi { font-size: 18px; }
   .vote-btn b { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 14px; color: var(--quiet); }
   .vote-btn.agree[aria-pressed="true"] { border-color: var(--brand); background: color-mix(in srgb, var(--brand) 16%, transparent); color: var(--brand); }
-  .vote-btn.disagree[aria-pressed="true"] { border-color: var(--up); background: color-mix(in srgb, var(--up) 14%, transparent); color: var(--up); }
+  .vote-btn.disagree[aria-pressed="true"] { border-color: var(--neg); background: color-mix(in srgb, var(--neg) 14%, transparent); color: var(--neg); }
   .ratio-wrap { margin-top: 11px; }
   .ratio { height: 10px; border-radius: 999px; background: var(--panel-3); overflow: hidden; display: flex; }
   .ratio .agree { height: 100%; background: linear-gradient(90deg, #F59E0B, var(--brand)); transition: width .3s ease; }
-  .ratio .disagree { height: 100%; background: linear-gradient(90deg, var(--up), #ff7a5c); transition: width .3s ease; }
+  .ratio .disagree { height: 100%; background: linear-gradient(90deg, var(--neg), var(--neg-2)); transition: width .3s ease; }
   .ratio.empty .agree, .ratio.empty .disagree { background: var(--line-strong); }
   .ratio-legend { display: flex; justify-content: space-between; margin-top: 5px; font-size: 12px; color: var(--quiet); }
   .ratio-legend b { font-family: "JetBrains Mono", ui-monospace, monospace; }
-  .ratio-legend .agree b { color: var(--brand); } .ratio-legend .disagree b { color: var(--up); }
+  .ratio-legend .agree b { color: var(--brand); } .ratio-legend .disagree b { color: var(--neg); }
   .vote-meta { margin-top: 7px; font-size: 12px; color: var(--quiet); display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
   .cmt-form { display: flex; flex-direction: column; gap: 8px; margin-top: 14px; }
   .cmt-form textarea { width: 100%; min-height: 76px; resize: vertical; padding: 11px 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--panel-2); font-size: 15px; line-height: 1.5; color: var(--text); }
@@ -618,10 +622,10 @@
   .cmt-btn { min-height: 34px; padding: 0 11px; border-radius: 8px; border: 1px solid var(--line); background: var(--panel); color: var(--quiet); font-size: 12px; font-weight: 700; }
   .cmt-btn:active { transform: scale(.97); }
   .cmt-btn.save { color: var(--brand-ink); border-color: transparent; background: linear-gradient(180deg, #FDE047 0%, #FACC15 55%, #F59E0B 100%); font-weight: 900; }
-  .cmt-btn.danger { color: #ffffff; border-color: var(--up); background: var(--up); font-weight: 800; }
-  .cmt-btn.danger-ghost { color: var(--up); }
+  .cmt-btn.danger { color: #ffffff; border-color: var(--neg); background: var(--neg); font-weight: 800; }
+  .cmt-btn.danger-ghost { color: var(--neg); }
   .cmt-confirm-q { margin-right: auto; font-size: 12px; color: var(--text-2); }
-  .cmt.confirming { border-color: color-mix(in srgb, var(--up) 55%, var(--line)); }
+  .cmt.confirming { border-color: color-mix(in srgb, var(--neg) 55%, var(--line)); }
   .cmt-edit-input { width: 100%; min-height: 68px; resize: vertical; margin-top: 6px; padding: 10px 11px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); font-size: 14px; line-height: 1.5; color: var(--text); }
   .cmt-edit-input:focus { outline: none; border-color: var(--focus); box-shadow: 0 0 0 3px color-mix(in srgb, var(--focus) 20%, transparent); }
   .cmt-edit-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 6px; }
@@ -659,7 +663,7 @@
   .chk b { font-weight: 800; }
   .consent-detail { font-size: 11.5px; color: var(--quiet); background: var(--panel-2); border-radius: 10px; padding: 9px 11px; line-height: 1.55; margin: 2px 0 4px 29px; }
   .login-note { font-size: 11px; color: var(--faint); line-height: 1.5; margin: 10px 0 0; }
-  .login-err { color: var(--up); font-size: 12.5px; margin-top: 8px; min-height: 18px; }
+  .login-err { color: var(--neg); font-size: 12.5px; margin-top: 8px; min-height: 18px; }
   .login-submit { width: 100%; margin-top: 10px; min-height: 50px; }
 
   .toast { position: fixed; left: 50%; bottom: calc(26px + env(safe-area-inset-bottom)); transform: translateX(-50%) translateY(20px); background: var(--text); color: var(--ground); font-size: 13.5px; font-weight: 800; padding: 11px 18px; border-radius: 999px; opacity: 0; pointer-events: none; transition: opacity .18s, transform .18s; z-index: 95; max-width: calc(100vw - 32px); text-align: center; }
@@ -926,7 +930,7 @@
       detail_share: 'X에 공유', detail_copy: '링크 복사', range_sep: '~', share_text: '{name}({ticker}) {grade}등급 {score}점 · 지지 {sup} · 저항 {res} · 이탈 {exit}', toast_copied: '링크를 복사했어요', x_follow: 'X에서 Stocktier Global 팔로우',
       lv_support: '지지 참고대', lv_resistance: '상단 저항 참고선', lv_exit: '하방 이탈 참고선',
       lv_avg: '평균 {v}', lv_note: '현재가 대비 거리 · 지지 참고대 평균 {avg} 대비 저항 {res}·이탈 {exit} · 손익비 {rr} ({basis})',
-      sec_axes5: 'TrendFlow 6대 지표 점수', sec_axes4: '4대 축 점수', sec_points: '핵심 투자 포인트',
+      sec_axes5: 'TrendFlow 6대 지표 점수', sec_axes4: 'TrendFlow 6대 지표 점수', sec_points: '핵심 투자 포인트',
       sec_unified: '5대 통합 점수',
       u_trend: '장기 추세 위치', u_trend_sub: '200일선 · 250일 위치 · 50>200',
       u_flow: '거래량·대금 흐름', u_flow_sub: '5/20일 거래량 · 거래대금 추세 · 당일 거래량',
@@ -936,9 +940,9 @@
       u_val_etf_sub: 'ETF — PER/PBR 미적용 (중립 50)', u_na: '—',
       card_prev: '전일', card_new: '신규 상장 · {n}거래일', card_lev: '레버리지 3X', card_inv: '인버스 3X',
       tier_word: 'TIER', as_of: '기준일',
-      verdict_title: 'v8 TrendFlow 95:5 통합 판정', verdict_title4: '4대 축 판정',
-      basis_btn: '5대 통합 판정 · 산출 근거 보기', basis_btn4: '4대 축 판정 · 산출 근거 지표 보기',
-      basis_title: '5대 통합 판정 · 산출 근거 지표', basis_title4: '4대 축 판정 · 산출 근거 지표',
+      verdict_title: 'v8 TrendFlow 95:5 통합 판정', verdict_title4: 'v8 TrendFlow 95:5 통합 판정',
+      basis_btn: '5대 통합 판정 · 산출 근거 보기', basis_btn4: '5대 통합 판정 · 산출 근거 보기',
+      basis_title: '5대 통합 판정 · 산출 근거 지표', basis_title4: '5대 통합 판정 · 산출 근거 지표',
       basis_weights: '가중치 (95:5) — TrendFlow 6피처 95% (장기 추세 위치 47.5% · 거래량·대금 흐름 47.5%) + 보조 3축 5% (상대강도 1.67% · 모멘텀 1.67% · 밸류에이션 1.66%)',
       basis_judge: '5대 통합 지표별 판정', basis_metrics: '산출 근거 지표', basis_notes: '적용된 보정', basis_notices: '주의·안내',
       m_price: '현재가', m_mcap: '시가총액', m_tval: '거래대금(당일)', m_sector: '업종·섹터', m_peer_per: '비교 평균 PER', m_peer_pbr: '비교 평균 PBR',
@@ -987,7 +991,7 @@
       card_disclaimer: '본 카드는 공개 시세 기반 정량 계산 참고치이며 매매 추천·투자 자문이 아닙니다. 최종 판단과 책임은 투자자 본인에게 있습니다.',
       foot_extra: '등급 변동(Tier Movers)은 최신 종가일(T)과 직전 거래일(T-1)을 같은 엔진으로 계산한 결과입니다.',
       foot_nav_title: 'STOCKTIER 안내',
-      nav_board: '티어보드', nav_track_record: '성적표', nav_methodology: '산출 방법론', nav_glossary: '지표 용어사전', nav_about: '소개', nav_privacy: '개인정보처리방침', nav_terms: '이용약관', nav_disclaimer: '투자 유의·면책',
+      nav_board: '티어보드', nav_track_record: '성적표', nav_methodology: '산출 방법론', nav_glossary: '지표 용어사전', nav_about: '소개', nav_contact: '문의', nav_privacy: '개인정보처리방침', nav_terms: '이용약관', nav_disclaimer: '투자 유의·면책',
       info_lead: '{name} 페이지는 Stocktier Global 웹사이트(stocktierglobal.com)에서 확인하실 수 있어요. 티어보드 앱에서는 요약만 제공합니다.',
       info_open: '{name} 웹사이트에서 열기',
       info_note: '새 창으로 웹사이트의 같은 페이지가 열립니다. 지금 보던 앱 화면은 그대로 유지됩니다.',
@@ -1005,7 +1009,7 @@
       movers_up: 'Upgrades', movers_down: 'Downgrades',
       result_all: 'All {n} instruments', result_shown: 'Showing {n}', sort: 'Sorted by market cap',
       no_result: 'No matches. Check the name or ticker.',
-      tier_S_desc: 'Top-tier long-term trend position and volume / trading-value trend',
+      tier_S_desc: 'Top-tier long-term trend position and volume / turnover trend',
       tier_A_desc: 'Favorable trend and volume flow',
       tier_B_desc: 'Neutral setup — direction needs confirmation',
       tier_C_desc: 'Weak trend, fading volume interest',
@@ -1018,26 +1022,26 @@
       detail_share: 'Share on X', detail_copy: 'Copy link', range_sep: '–', share_text: '{name} ({ticker}) · {grade} tier, {score} pts · Support {sup} · Resistance {res} · Exit {exit}', toast_copied: 'Link copied', x_follow: 'Follow Stocktier Global on X',
       lv_support: 'Support zone', lv_resistance: 'Resistance line', lv_exit: 'Downside exit line',
       lv_avg: 'Avg {v}', lv_note: 'Distance vs current price · vs support average {avg}: resistance {res}, exit {exit} · R/R {rr} ({basis})',
-      sec_axes5: '6 TRENDFLOW FEATURE SCORES', sec_axes4: '4-AXIS SCORES', sec_points: 'KEY POINTS',
+      sec_axes5: '6 TRENDFLOW FEATURE SCORES', sec_axes4: '6 TRENDFLOW FEATURE SCORES', sec_points: 'KEY POINTS',
       sec_unified: '5 UNIFIED SCORES',
       u_trend: 'Long-term trend position', u_trend_sub: '200D MA · 250D range position · 50>200',
-      u_flow: 'Volume & value flow', u_flow_sub: '5d/20d volume · trading-value trend · today volume',
+      u_flow: 'Volume & value flow', u_flow_sub: '5d/20d volume · turnover trend · today\'s volume',
       u_rs: 'Relative strength (vs index)', u_rs_sub: '{v} vs index · 10d {a} · 20d {b}',
       u_mom: 'Momentum (RSI · trend)', u_mom_sub: 'RSI(14) {rsi} · 20-day return {r}',
-      u_val: 'Valuation (value)', u_val_sub: '{rel}x vs industry avg · PER {per} · PBR {pbr}',
-      u_val_etf_sub: 'ETF — PER/PBR not applied (neutral 50)', u_na: '—',
+      u_val: 'Valuation (value)', u_val_sub: '{rel}x vs industry avg · P/E {per} · P/B {pbr}',
+      u_val_etf_sub: 'ETF — P/E / P/B not applied (neutral 50)', u_na: '—',
       card_prev: 'Prev', card_new: 'NEW LISTING · {n}D', card_lev: 'LEVERAGED 3X', card_inv: 'INVERSE 3X',
       tier_word: 'TIER', as_of: 'As of',
-      verdict_title: 'v8 TrendFlow 95:5 Unified Verdict', verdict_title4: '4-Axis Verdict',
-      basis_btn: 'View 5 unified scores & calculation metrics', basis_btn4: 'View 4-axis verdict & calculation metrics',
-      basis_title: '5 Unified Verdict & Calculation Metrics', basis_title4: '4-Axis Verdict & Calculation Metrics',
+      verdict_title: 'v8 TrendFlow 95:5 Unified Verdict', verdict_title4: 'v8 TrendFlow 95:5 Unified Verdict',
+      basis_btn: 'View 5 unified scores & calculation metrics', basis_btn4: 'View 5 unified scores & calculation metrics',
+      basis_title: '5 Unified Verdict & Calculation Metrics', basis_title4: '5 Unified Verdict & Calculation Metrics',
       basis_weights: 'Weights (95:5) — TrendFlow 6 features 95% (Long-term trend position 47.5% · Volume & value flow 47.5%) + 3 auxiliary axes 5% (Relative strength 1.67% · Momentum 1.67% · Valuation 1.66%)',
       basis_judge: '5 unified score verdicts', basis_metrics: 'Calculation metrics', basis_notes: 'Adjustments applied', basis_notices: 'Notices',
-      m_price: 'Price', m_mcap: 'Market cap', m_tval: 'Trading value (today)', m_sector: 'Sector', m_peer_per: 'Peer average PER', m_peer_pbr: 'Peer average PBR',
+      m_price: 'Price', m_mcap: 'Market cap', m_tval: 'Turnover (today)', m_sector: 'Sector', m_peer_per: 'Peer average P/E', m_peer_pbr: 'Peer average P/B',
       m_rsi: 'RSI(14)', m_atr: 'ATR(14)', m_vol: 'Volume ratio', m_vol_sub: 'vs 20-day average', m_highvol: 'high volatility (≥6%)', m_dailyvol: 'daily volatility',
       m_ma5: '5-day MA', m_ma20: '20-day MA', m_ma60: '60-day MA', m_ma120: '120-day MA', m_na: 'Not available (new listing)',
       m_bb: 'Bollinger (20,2)', m_bb_mid: 'mid', m_high60: '60-day high', m_high60_sub: '{v} vs high', m_low20: '20-day low', m_high20: '20-day high',
-      m_valuation: 'PER / PBR', m_div: 'Dividend yield', m_flow: 'Investor flow (5 sessions)', m_flow_us: 'Trading-value trend', m_flow_vol: 'Trading-value ratio',
+      m_valuation: 'P/E / P/B', m_div: 'Dividend yield', m_flow: 'Investor flow (5 sessions)', m_flow_us: 'Turnover trend', m_flow_vol: 'Turnover ratio',
       m_rs: 'Excess return vs index', m_rs_20: '20-day vs {b}', m_rr: 'Risk / reward', m_rr_sub: 'support avg · resistance · exit',
       m_res_basis: 'Resistance basis', m_sup_basis: 'Support basis', m_hist: 'Trading days since listing', m_prev: 'Previous (T-1) score / tier',
       m_dist: 'Distance vs current price', m_dist_sub: 'vs support average · resistance {res} · exit {exit}', m_rr_close: 'from close {v}', lv_res_short: 'Resistance', lv_exit_short: 'Exit',
@@ -1079,7 +1083,7 @@
       card_disclaimer: 'Quantitative reference from public market data, not investment advice or a recommendation. Final decisions rest with the investor.',
       foot_extra: 'Tier Movers compares the latest close (T) with the previous session (T-1) using the same engine.',
       foot_nav_title: 'STOCKTIER GUIDES',
-      nav_board: 'Tier board', nav_track_record: 'Track Record', nav_methodology: 'Methodology', nav_glossary: 'Glossary', nav_about: 'About', nav_privacy: 'Privacy', nav_terms: 'Terms', nav_disclaimer: 'Disclaimer',
+      nav_board: 'Tier board', nav_track_record: 'Track Record', nav_methodology: 'Methodology', nav_glossary: 'Glossary', nav_about: 'About', nav_contact: 'Contact', nav_privacy: 'Privacy', nav_terms: 'Terms', nav_disclaimer: 'Disclaimer',
       info_lead: 'The {name} page is available on the Stocktier Global website (stocktierglobal.com). The tier-board app shows only the summary.',
       info_open: 'Open {name} on the website',
       info_note: 'Opens the same page of the website in a new window. Your current app screen stays as it is.',
@@ -1110,7 +1114,7 @@
       detail_share: 'Xでシェア', detail_copy: 'リンクをコピー', range_sep: '〜', share_text: '{name}（{ticker}）{grade}評価 {score}点 · サポート {sup} · レジスタンス {res} · 離脱 {exit}', toast_copied: 'リンクをコピーしました', x_follow: 'XでStocktier Globalをフォロー',
       lv_support: 'サポート参考帯', lv_resistance: '上値抵抗参考線', lv_exit: '下値離脱参考線',
       lv_avg: '平均 {v}', lv_note: '現在値比の距離 · サポート参考帯平均 {avg} 比：レジスタンス {res}・離脱 {exit} · リスクリワード {rr}（{basis}）',
-      sec_axes5: 'TrendFlow 6ファクタースコア', sec_axes4: '4軸スコア', sec_points: '主要ポイント',
+      sec_axes5: 'TrendFlow 6ファクタースコア', sec_axes4: 'TrendFlow 6ファクタースコア', sec_points: '主要ポイント',
       sec_unified: '5大統合スコア',
       u_trend: '長期トレンド位置', u_trend_sub: '200日線・250日位置・50>200',
       u_flow: '出来高・売買代金の流れ', u_flow_sub: '5/20日出来高・売買代金トレンド・当日出来高',
@@ -1120,9 +1124,9 @@
       u_val_etf_sub: 'ETF — PER/PBR 非適用（中立 50）', u_na: '—',
       card_prev: '前日', card_new: '新規上場 · {n}営業日', card_lev: 'レバレッジ 3X', card_inv: 'インバース 3X',
       tier_word: 'TIER', as_of: '基準日',
-      verdict_title: 'v8 TrendFlow 95:5 統合判定', verdict_title4: '4軸判定',
-      basis_btn: '5大統合判定・算出根拠を見る', basis_btn4: '4軸判定・算出根拠指標を見る',
-      basis_title: '5大統合判定・算出根拠指標', basis_title4: '4軸判定・算出根拠指標',
+      verdict_title: 'v8 TrendFlow 95:5 統合判定', verdict_title4: 'v8 TrendFlow 95:5 統合判定',
+      basis_btn: '5大統合判定・算出根拠を見る', basis_btn4: '5大統合判定・算出根拠を見る',
+      basis_title: '5大統合判定・算出根拠指標', basis_title4: '5大統合判定・算出根拠指標',
       basis_weights: '加重（95:5）— TrendFlow 6ファクター 95%（長期トレンド位置 47.5%・出来高・売買代金の流れ 47.5%）+ 補助3軸 5%（相対強度 1.67%・モメンタム 1.67%・バリュエーション 1.66%）',
       basis_judge: '5大統合指標別の判定', basis_metrics: '算出根拠指標', basis_notes: '適用された補正', basis_notices: '注意・ご案内',
       m_price: '現在値', m_mcap: '時価総額', m_tval: '売買代金（当日）', m_sector: '業種・セクター', m_peer_per: '比較平均PER', m_peer_pbr: '比較平均PBR',
@@ -1171,7 +1175,7 @@
       card_disclaimer: '本カードは公開相場に基づく定量的な計算の参考値であり、売買推奨・投資助言ではありません。最終判断と責任は投資家ご本人にあります。',
       foot_extra: '格付変動(Tier Movers)は最新終値日(T)と前営業日(T-1)を同じエンジンで計算した結果です。',
       foot_nav_title: 'STOCKTIER 案内',
-      nav_board: 'ティアボード', nav_track_record: '実績', nav_methodology: '算出方法', nav_glossary: '指標用語集', nav_about: '紹介', nav_privacy: 'プライバシーポリシー', nav_terms: '利用規約', nav_disclaimer: '投資上の注意・免責',
+      nav_board: 'ティアボード', nav_track_record: '実績', nav_methodology: '算出方法', nav_glossary: '指標用語集', nav_about: '紹介', nav_contact: 'お問い合わせ', nav_privacy: 'プライバシーポリシー', nav_terms: '利用規約', nav_disclaimer: '投資上の注意・免責',
       info_lead: '{name} ページは Stocktier Global ウェブサイト(stocktierglobal.com)でご覧いただけます。ティアボードアプリでは要約のみを提供します。',
       info_open: '{name} をウェブサイトで開く',
       info_note: '新しいウィンドウでウェブサイトの同じページが開きます。ご覧中のアプリ画面はそのまま保持されます。',
@@ -1202,7 +1206,7 @@
       detail_share: '分享到 X', detail_copy: '复制链接', range_sep: '~', share_text: '{name}（{ticker}）{grade}级 {score}分 · 支撑 {sup} · 阻力 {res} · 离场 {exit}', toast_copied: '已复制链接', x_follow: '在 X 关注 Stocktier Global',
       lv_support: '支撑参考区', lv_resistance: '上方阻力参考线', lv_exit: '下行离场参考线',
       lv_avg: '均值 {v}', lv_note: '相对现价的距离 · 较支撑参考区均值 {avg}：阻力 {res}·离场 {exit} · 盈亏比 {rr}（{basis}）',
-      sec_axes5: 'TrendFlow 6因子评分', sec_axes4: '四轴评分', sec_points: '核心看点',
+      sec_axes5: 'TrendFlow 6因子评分', sec_axes4: 'TrendFlow 6因子评分', sec_points: '核心看点',
       sec_unified: '5 大综合评分',
       u_trend: '长期趋势位置', u_trend_sub: '200日均线 · 250日位置 · 50>200',
       u_flow: '成交量·成交额流向', u_flow_sub: '5/20日成交量 · 成交额趋势 · 当日成交量',
@@ -1212,9 +1216,9 @@
       u_val_etf_sub: 'ETF — 不适用 PER/PBR（中性 50）', u_na: '—',
       card_prev: '昨日', card_new: '新上市 · {n}个交易日', card_lev: '杠杆 3X', card_inv: '反向 3X',
       tier_word: 'TIER', as_of: '基准日',
-      verdict_title: 'v8 TrendFlow 95:5 综合判定', verdict_title4: '四轴判定',
-      basis_btn: '查看 5 大综合判定与计算依据', basis_btn4: '查看四轴判定与计算依据指标',
-      basis_title: '5 大综合判定与计算依据指标', basis_title4: '四轴判定与计算依据指标',
+      verdict_title: 'v8 TrendFlow 95:5 综合判定', verdict_title4: 'v8 TrendFlow 95:5 综合判定',
+      basis_btn: '查看 5 大综合判定与计算依据', basis_btn4: '查看 5 大综合判定与计算依据',
+      basis_title: '5 大综合判定与计算依据指标', basis_title4: '5 大综合判定与计算依据指标',
       basis_weights: '权重（95:5）— TrendFlow 6 因子 95%（长期趋势位置 47.5%·成交量·成交额流向 47.5%）+ 辅助三轴 5%（相对强度 1.67%·动量 1.67%·估值 1.66%）',
       basis_judge: '5 大综合指标判定', basis_metrics: '计算依据指标', basis_notes: '已适用的修正', basis_notices: '提示与注意',
       m_price: '现价', m_mcap: '总市值', m_tval: '成交额（当日）', m_sector: '行业·板块', m_peer_per: '对比平均PER', m_peer_pbr: '对比平均PBR',
@@ -1263,7 +1267,7 @@
       card_disclaimer: '本卡片为基于公开行情的量化计算参考值，不构成买卖推荐或投资建议。最终判断与责任由投资者本人承担。',
       foot_extra: '等级变动(Tier Movers)为最新收盘日(T)与上一交易日(T-1)用同一引擎计算的结果。',
       foot_nav_title: 'STOCKTIER 指南',
-      nav_board: '分级看板', nav_track_record: '战绩', nav_methodology: '计算方法', nav_glossary: '指标词典', nav_about: '关于', nav_privacy: '隐私政策', nav_terms: '服务条款', nav_disclaimer: '投资提示·免责声明',
+      nav_board: '分级看板', nav_track_record: '战绩', nav_methodology: '计算方法', nav_glossary: '指标词典', nav_about: '关于', nav_contact: '联系我们', nav_privacy: '隐私政策', nav_terms: '服务条款', nav_disclaimer: '投资提示·免责声明',
       info_lead: '{name} 页面可在 Stocktier Global 网站(stocktierglobal.com)查看。分级看板应用仅提供摘要。',
       info_open: '在网站打开 {name}',
       info_note: '将在新窗口打开网站的同一页面，当前应用画面保持不变。',
@@ -1294,7 +1298,7 @@
       detail_share: 'Bagikan di X', detail_copy: 'Salin tautan', range_sep: '–', share_text: '{name} ({ticker}) · tieri {grade}, {score} poin · Support {sup} · Resistance {res} · Exit {exit}', toast_copied: 'Tautan disalin', x_follow: 'Ikuti Stocktier Global di X',
       lv_support: 'Zona support', lv_resistance: 'Garis resistance', lv_exit: 'Garis exit bawah',
       lv_avg: 'Rata-rata {v}', lv_note: 'Jarak vs harga saat ini · vs rata-rata support {avg}: resistance {res}, exit {exit} · R/R {rr} ({basis})',
-      sec_axes5: 'SKOR 6 FITUR TRENDFLOW', sec_axes4: 'SKOR 4 SUMBU', sec_points: 'POIN KUNCI',
+      sec_axes5: 'SKOR 6 FITUR TRENDFLOW', sec_axes4: 'SKOR 6 FITUR TRENDFLOW', sec_points: 'POIN KUNCI',
       sec_unified: '5 SKOR TERPADU',
       u_trend: 'Posisi tren jangka panjang', u_trend_sub: 'MA 200 · posisi rentang 250h · 50>200',
       u_flow: 'Volume & arus nilai transaksi', u_flow_sub: 'Volume 5h/20h · tren nilai transaksi · volume hari ini',
@@ -1304,9 +1308,9 @@
       u_val_etf_sub: 'ETF — PER/PBR tidak berlaku (netral 50)', u_na: '—',
       card_prev: 'Sblm', card_new: 'IPO BARU · {n}H', card_lev: 'LEVERAGED 3X', card_inv: 'INVERSE 3X',
       tier_word: 'TIER', as_of: 'Per',
-      verdict_title: 'Putusan Terpadu v8 TrendFlow 95:5', verdict_title4: 'Putusan 4 Sumbu',
-      basis_btn: 'Lihat 5 skor terpadu & metrik perhitungan', basis_btn4: 'Lihat putusan 4 sumbu & metrik perhitungan',
-      basis_title: '5 Putusan Terpadu & Metrik Perhitungan', basis_title4: 'Putusan 4 Sumbu & Metrik Perhitungan',
+      verdict_title: 'Putusan Terpadu v8 TrendFlow 95:5', verdict_title4: 'Putusan Terpadu v8 TrendFlow 95:5',
+      basis_btn: 'Lihat 5 skor terpadu & metrik perhitungan', basis_btn4: 'Lihat 5 skor terpadu & metrik perhitungan',
+      basis_title: '5 Putusan Terpadu & Metrik Perhitungan', basis_title4: '5 Putusan Terpadu & Metrik Perhitungan',
       basis_weights: 'Bobot (95:5) — 6 fitur TrendFlow 95% (Posisi tren jangka panjang 47.5% · Volume & arus nilai transaksi 47.5%) + 3 sumbu tambahan 5% (Kekuatan relatif 1.67% · Momentum 1.67% · Valuasi 1.66%)',
       basis_judge: 'Putusan 5 indikator terpadu', basis_metrics: 'Metrik perhitungan', basis_notes: 'Penyesuaian yang diterapkan', basis_notices: 'Pemberitahuan',
       m_price: 'Harga', m_mcap: 'Kapitalisasi pasar', m_tval: 'Nilai transaksi (hari ini)', m_sector: 'Sektor', m_peer_per: 'PER rata-rata sebanding', m_peer_pbr: 'PBR rata-rata sebanding',
@@ -1355,7 +1359,7 @@
       card_disclaimer: 'Referensi kuantitatif dari data pasar publik, bukan nasihat investasi atau rekomendasi. Keputusan akhir ada pada investor.',
       foot_extra: 'Pergeseran Tieri membandingkan penutupan terbaru (T) dengan sesi sebelumnya (T-1) memakai mesin yang sama.',
       foot_nav_title: 'PANDUAN STOCKTIER',
-      nav_board: 'Papan Tieri', nav_track_record: 'Rekam Jejak', nav_methodology: 'Metodologi', nav_glossary: 'Glosarium', nav_about: 'Tentang', nav_privacy: 'Privasi', nav_terms: 'Ketentuan', nav_disclaimer: 'Penafian',
+      nav_board: 'Papan Tieri', nav_track_record: 'Rekam Jejak', nav_methodology: 'Metodologi', nav_glossary: 'Glosarium', nav_about: 'Tentang', nav_contact: 'Kontak', nav_privacy: 'Privasi', nav_terms: 'Ketentuan', nav_disclaimer: 'Penafian',
       info_lead: 'Halaman {name} tersedia di situs Stocktier Global (stocktierglobal.com). Aplikasi papan tieri hanya menampilkan ringkasan.',
       info_open: 'Buka {name} di situs web',
       info_note: 'Membuka halaman yang sama di situs web pada jendela baru. Layar aplikasi Anda tetap seperti saat ini.',
@@ -1412,7 +1416,7 @@
     en: {
       vp: '{n} stocks · {m} markets — one 100-point rule set, rescored daily. Free, no sign-up.',
       vp_disc: 'Quantitative reference from public market data — not investment advice or a recommendation.',
-      c_note: 'Many C grades is normal — tiers use fixed score cut-offs per market, so only names above the cut-off reach A or S.',
+      c_note: 'Many C grades are normal — tiers use fixed score cut-offs per market, so only names above the cut-off reach A or S.',
       next_update: 'Next update', your_time: 'your time',
       sort_score: 'Score', sort_chg: 'Change %', sort_cap: 'Market cap', x_sort: 'Sort',
       watch: 'Watchlist', watch_add: 'Add to watchlist', watch_remove: 'Remove from watchlist',
@@ -1476,6 +1480,8 @@
   var LANGS = ['en', 'ko', 'ja', 'zh', 'id'];
   var LANG_NAME = { ko: '한국어', en: 'English', ja: '日本語', zh: '简体中文', id: 'Bahasa Indonesia' };
   function L() { return state.lang === 'en'; }
+  /* EN mode uses the US convention (gain green / loss red); other languages keep gain red / loss blue. */
+  function chgColors() { return state.lang === 'en' ? { up: '#22C55E', down: '#EF4444', flat: '#94A3B8' } : { up: '#F6465D', down: '#4DA3FF', flat: '#94A3B8' }; }
   function langField(o, key) {
     if (!o) return '';
     if (state.lang === 'ko') return hant(o[key]);
@@ -1760,8 +1766,8 @@
   var V8_AXIS_L = {
     ko: { abv200: '200일선 위', pos250: '250일 범위 위치', a50: '50일선 > 200일선', vr5: '5/20일 거래량 비율', tvt: '5/20일 거래대금 추세', dayvol: '당일 거래량 비율',
       s_abv200: '200일선', s_pos250: '250일 위치', s_a50: '50>200', s_vr5: '거래량', s_tvt: '거래대금', s_dayvol: '당일 거래량' },
-    en: { abv200: 'Above 200-day MA', pos250: '250-day range position', a50: '50-day MA > 200-day MA', vr5: '5d/20d volume ratio', tvt: '5d/20d trading-value trend', dayvol: "Today's volume ratio",
-      s_abv200: '200D MA', s_pos250: '250D pos', s_a50: '50>200', s_vr5: 'Volume', s_tvt: 'Trading value', s_dayvol: 'Today vol' },
+    en: { abv200: 'Above 200-day MA', pos250: '250-day range position', a50: '50-day MA > 200-day MA', vr5: '5d/20d volume ratio', tvt: '5d/20d turnover trend', dayvol: "Today's volume ratio",
+      s_abv200: '200D MA', s_pos250: '250D pos', s_a50: '50>200', s_vr5: 'Volume', s_tvt: 'Turnover', s_dayvol: 'Today vol' },
     ja: { abv200: '200日線の上', pos250: '250日レンジ内位置', a50: '50日線 > 200日線', vr5: '5/20日出来高比', tvt: '5/20日売買代金トレンド', dayvol: '当日出来高比',
       s_abv200: '200日線', s_pos250: '250日位置', s_a50: '50>200', s_vr5: '出来高', s_tvt: '売買代金', s_dayvol: '当日出来高' },
     zh: { abv200: '200日均线上方', pos250: '250日区间内位置', a50: '50日均线 > 200日均线', vr5: '5/20日成交量比', tvt: '5/20日成交额趋势', dayvol: '当日成交量比',
@@ -1841,7 +1847,7 @@
       if (lg === 'ja') return '5日平均売買代金 ÷ 直前20日平均 = ' + n(f.tvt, 2) + zt(z.tvt);
       if (lg === 'zh') return '5日平均成交额 ÷ 前20日平均 = ' + n(f.tvt, 2) + zt(z.tvt);
       if (lg === 'id') return 'Rata-rata nilai transaksi 5 hari ÷ 20 hari sebelumnya = ' + n(f.tvt, 2) + zt(z.tvt);
-      return '5-day avg trading value ÷ prior 20-day avg = ' + n(f.tvt, 2) + zt(z.tvt);
+      return '5-day avg turnover ÷ prior 20-day avg = ' + n(f.tvt, 2) + zt(z.tvt);
     }
     if (lg === 'ko') return '당일 거래량 ÷ 직전 20일 평균 거래량 = ' + n(f.dayvol, 2) + zt(z.dayvol);
     if (lg === 'ja') return '当日出来高 ÷ 直前20日平均出来高 = ' + n(f.dayvol, 2) + zt(z.dayvol);
@@ -2043,7 +2049,7 @@
         '<span class="ix-chg ' + cls(i.change_pct) + '">' + arrow(i.change_pct) + ' ' + dec(i.change, Math.abs(i.change) >= 100 ? 0 : 2) + ' (' + pct(i.change_pct) + ')</span></div>';
     }).join('');
     $('asOf').textContent = langField(m, 'base_label') || m.base_label;
-    $('asOfNote').textContent = t('exch_time') + (m.timezone || '');
+    $('asOfNote').textContent = t('exch_time') + (state.lang === 'en' ? (TZ_LABEL[m.timezone] || m.timezone || '') : (m.timezone || ''));
     var nu = $('nextUpdate'); if (nu) nu.textContent = nextUpdateText(state.country, m);
     var vp = $('valueProp'); if (vp) vp.textContent = t('vp', { n: totalStockCount(), m: ORDER.length });
     var vpd = $('vpDisc'); if (vpd) vpd.textContent = t('vp_disc');
@@ -2055,6 +2061,7 @@
   /* 시장별 자동 갱신 cron (UTC, 월~금) — .github/workflows/update-stocktier.yml 과 동일 */
   var SCHED_UTC = { TW: [6, 0], AU: [6, 10], JP: [7, 10], ID: [8, 0], HK: [8, 40], IN: [9, 0], KR: [9, 10], US: [22, 30], CA: [23, 10], EU: [23, 20] };
   var LOC_TAG = { ko: 'ko-KR', en: 'en-US', ja: 'ja-JP', zh: 'zh-CN', id: 'id-ID' };
+  var TZ_LABEL = { 'Asia/Seoul': 'KST (UTC+9)', 'America/New_York': 'ET (UTC−5/−4)', 'America/Toronto': 'ET (UTC−5/−4)', 'Asia/Tokyo': 'JST (UTC+9)', 'Asia/Hong_Kong': 'HKT (UTC+8)', 'Asia/Taipei': 'TST (UTC+8)', 'Asia/Kolkata': 'IST (UTC+5:30)', 'Australia/Sydney': 'AEST/AEDT (UTC+10/+11)', 'Europe/Berlin': 'CET/CEST (UTC+1/+2)', 'Asia/Jakarta': 'WIB (UTC+7)' };
   function totalStockCount() {
     var n = 0; ORDER.forEach(function (k) { n += Number(((META.markets || {})[k] || {}).count || 0); });
     if (!n) ORDER.forEach(function (k) { n += ((MKTS[k] || {}).stocks || []).length; });
@@ -2421,335 +2428,39 @@
   }
 
   /* ================= rules / footer ================= */
-  var RULES_TEXT = {
-    KR: {
-      ko: [
-        ['<b>5대 영역 100점</b> — 추세·위치 25 + 지수 대비 상대강도 25 + 수급·거래량 25 + 모멘텀 15 + 가치 10.'],
-        ['<b>등급</b> — S 88+ (총점 88+·상대강도 20+·추세 20+·정배열 모두 충족) / A 70~87 / B 55~69 / C 55 미만. 상대강도 10점 이하 최대 A, 0점 최대 B, 60·120일선 하락 역배열 최대 A, 볼린저 하단 터치 후 양봉 전환 없으면 최대 B, 정배열 미충족 주식·당일 +7% 급등 최대 B, 손익비 1.5 미만 1단계 강등(단, 70점 이상으로 상한 게이트 적용 시 B 유지).'],
-        ['<b>가격대</b> — 최근 120거래일 일봉(20/60/120일선, 볼린저밴드(20,2), RSI(14), ATR(14))으로 산출. 표시 %는 지지 참고대 평균 대비 거리.'],
-        ['<b>수급·가치</b> — 최근 5거래일(KRX 정규장) 외국인·기관 순매수 일수. PER·PBR은 업종 평균(시총 상위 15종목 시총 가중 조화평균)과 비교, 적자·미산출은 5점 중립.'],
-        ['<b>등급 변동(Tier Movers)</b> — 최신 종가일(T)과 직전 거래일(T-1)을 같은 엔진으로 계산해 등급이 바뀐 종목. T-1 수급은 최근 5거래일 스냅샷에서 당일을 제외한 4거래일, 밸류에이션은 최신 펀더멘털을 동일 적용.']
-      ],
-      en: [
-        ['<b>5-axis 100 points</b> — Trend & position 25 + Relative strength vs index 25 + Volume &amp; Flow 25 + Momentum 15 + Valuation 10.'],
-        ['<b>Grades</b> — S ≥88 (total 88+, RS 20+, trend 20+, bullish alignment) / A 70–87 / B 55–69 / C &lt;55. RS ≤10 → max A, RS 0 → max B; falling 60/120-day bear alignment → max A; lower-band touch without bullish reversal → max B; stocks without bullish alignment or up ≥7% today → max B; risk/reward &lt;1.5 → one-step downgrade (a 70+ score capped at B stays at B).'],
-        ['<b>Reference levels</b> — 120 sessions of daily OHLCV (20/60/120-day MAs, Bollinger 20,2, RSI 14, ATR 14). Percentages are measured against the support-zone average.'],
-        ['<b>Volume &amp; Flow / Valuation</b> — Foreign & institutional net buying over the last 5 KRX sessions; PER·PBR compared with the industry average (top-15 by market cap, cap-weighted harmonic mean); loss-making or missing → neutral 5 pts.'],
-        ['<b>Tier Movers</b> — Latest close (T) and the previous session (T-1) are scored by the same engine. T-1 volume & flow uses the 4 prior sessions of the latest 5-day snapshot; valuation uses the same latest fundamentals.']
-      ],
-      ja: [
-        ['<b>5軸100点</b> — トレンド・位置 25 ＋ 指数比相対強度 25 ＋ 需給・出来高 25 ＋ モメンタム 15 ＋ バリュエーション 10。'],
-        ['<b>評価</b> — S 88+（総合88+・相対強度20+・トレンド20+・順配列のすべて充足）／A 70〜87／B 55〜69／C 55未満。相対強度10点以下は上限A、0点は上限B、60・120日線下落の逆配列は上限A、下バンドタッチ後に陽線転換なしは上限B、順配列なしの個別株・当日+7%以上の急騰は上限B、リスクリワード1.5未満は1段階格下げ（ただし70点以上で上限制限の銘柄はB維持）。'],
-        ['<b>参考価格帯</b> — 直近120営業日の日足（20/60/120日線、ボリンジャーバンド(20,2)、RSI(14)、ATR(14)）で算出。表示%はサポート参考帯平均比。'],
-        ['<b>需給・バリュエーション</b> — 直近5営業日（KRX通常取引）の外国人・機関の純買い日数。PER・PBRは業種平均（時価総額上位15銘柄の時価総額加重調和平均）と比較、赤字・未算出は5点中立。'],
-        ['<b>格付変動(Tier Movers)</b> — 最新終値日(T)と前営業日(T-1)を同じエンジンで計算し格付が変わった銘柄。T-1の需給は直近5営業日スナップショットから当日を除く4営業日、バリュエーションは最新ファンダメンタルを同様に適用。']
-      ],
-      zh: [
-        ['<b>五轴100分</b> — 趋势与位置 25 ＋ 相对指数强度 25 ＋ 资金与成交量 25 ＋ 动量 15 ＋ 估值 10。'],
-        ['<b>等级</b> — S 88+（总分88+、相对强度20+、趋势20+且多头排列全部满足）／A 70~87／B 55~69／C 55以下。相对强度≤10分最高A、0分最高B，60/120日均线下行空头排列最高A，触及布林下轨后未收阳线最高B，未形成多头排列的个股·当日大涨+7%以上最高B，盈亏比低于1.5降一档（但70分以上已受上限B限制的标的维持B）。'],
-        ['<b>参考价位</b> — 以近120个交易日日线（20/60/120日均线、布林带(20,2)、RSI(14)、ATR(14)）计算。所示%为相对支撑参考区均值的距离。'],
-        ['<b>资金与估值</b> — 近5个交易日（KRX常规交易）外资与机构净买入天数。PER·PBR与行业平均（市值前15只的市值加权调和平均）比较，亏损或未计算为5分中性。'],
-        ['<b>等级变动(Tier Movers)</b> — 最新收盘日(T)与上一交易日(T-1)用同一引擎计算后等级发生变化的标的。']
-      ]
-    },
-    US: {
-      ko: [
-        ['<b>5대 영역 100점(개별주)</b> — 추세 25 + 지수 대비 상대강도 25 + 거래대금·자금유입 25 + 모멘텀 15 + 가치 10. 미국 주식은 일별 투자자별 수급 데이터가 제한되어 거래대금 급증도(15)+5일 거래대금 추세(10)로 대체.'],
-        ['<b>ETF 4축 100점</b> — 추세·이평선 30 + 기초지수 대비 상대강도 30 + 거래대금·자금유입 25 + RSI/변동성 모멘텀 15 (ATR 6% 이상 고변동성은 모멘텀 상한 8). 개별주 PER/PBR·수급 미적용.'],
-        ['<b>레버리지·인버스 ETF</b> — 최대 B등급 상한, 하방 이탈 참고선 이탈폭 상한(지지 평균 대비 −8%), 일간 수익률 감쇠 경고 표시. 인버스는 기초지수 역방향 기준.'],
-        ['<b>신규 상장</b> — 상장 이력 120거래일 미만(ANT 25일, SKHY 118일)은 60·120일선 등 장기 지표를 누락 처리하고 가용 단기 지표로 환산하거나 중립(50% 수준) 처리, 카드에 안내 문구 표시.'],
-        ['<b>등급 변동(Tier Movers)</b> — 최신 종가일(T)과 직전 거래일(T-1)을 같은 엔진으로 계산. 조기 폐장일(정규장 3.5시간 등)은 거래량을 6.5시간 기준으로 환산해 보정.'],
-        ['<b>데이터</b> — Yahoo Finance chart(일봉 OHLCV)·quoteSummary(PER·PBR·시총·섹터). 섹터 평균은 시총 가중 조화평균(구성 2종목 미만 섹터는 미국 전체 평균으로 대체).']
-      ],
-      en: [
-        ['<b>5-axis 100 points (stocks)</b> — Trend 25 + Relative strength vs index 25 + Volume &amp; Flow 25 + Momentum 15 + Valuation 10. US investor-level flow is limited, so trading-value surge (15) and 5-day trading-value trend (10) are used instead.'],
-        ['<b>ETF 4-axis 100 points</b> — Trend/averages 30 + Relative strength vs underlying index 30 + Volume &amp; Flow 25 + RSI/volatility momentum 15 (ATR ≥6% caps momentum at 8). Company PER/PBR and investor flow are not applied.'],
-        ['<b>Leveraged / inverse ETFs</b> — capped at grade B; exit-distance cap (downside exit limited to −8% below the support average); daily-reset volatility-decay warning. Inverse products are measured against the inverted underlying index.'],
-        ['<b>New listings</b> — under 120 sessions (ANT 25, SKHY 118): 60/120-day MAs are left out without error and replaced by available short-term measures or neutral (50%); the card shows a notice.'],
-        ['<b>Tier Movers</b> — latest close (T) and previous session (T-1) scored by the same engine. Early-close sessions (e.g. 3.5 trading hours) have volume normalised to a 6.5-hour session.'],
-        ['<b>Data</b> — Yahoo Finance chart (daily OHLCV) and quoteSummary (PER, PBR, market cap, sector). Sector averages are cap-weighted harmonic means; single-stock sectors fall back to the US universe average.']
-      ],
-      ja: [
-        ['<b>5軸100点（個別株）</b> — トレンド 25 ＋ 指数比相対強度 25 ＋ 売買代金・資金流入 25 ＋ モメンタム 15 ＋ バリュエーション 10。米国株は投資家別の日次需給が限られるため、売買代金急増度(15)＋5日売買代金トレンド(10)で代替。'],
-        ['<b>ETF 4軸100点</b> — トレンド・移動平均 30 ＋ 基礎指数比相対強度 30 ＋ 売買代金・資金流入 25 ＋ RSI/ボラティリティ・モメンタム 15（ATR 6%以上の高ボラはモメンタム上限8）。個別株PER/PBR・需給は非適用。'],
-        ['<b>レバレッジ・インバースETF</b> — 上限B評価、下値離脱参考線の乖離幅上限（サポート平均比 −8%）、日次リターン減衰の警告を表示。インバースは基礎指数の逆方向基準。'],
-        ['<b>新規上場</b> — 上場120営業日未満（ANT 25日、SKHY 118日）は60・120日線などの長期指標を欠損処理し、利用可能な短期指標で換算または中立（50%水準）として処理、カードに案内を表示。'],
-        ['<b>格付変動(Tier Movers)</b> — 最新終値日(T)と前営業日(T-1)を同じエンジンで計算。短縮取引日（通常取引3.5時間など）は出来高を6.5時間基準に換算して補正。'],
-        ['<b>データ</b> — Yahoo Finance chart（日足OHLCV）・quoteSummary（PER・PBR・時価総額・セクター）。セクター平均は時価総額加重調和平均（構成2銘柄未満は米国全体平均で代替）。']
-      ],
-      zh: [
-        ['<b>五轴100分（个股）</b> — 趋势 25 ＋ 相对指数强度 25 ＋ 成交额与资金流向 25 ＋ 动量 15 ＋ 估值 10。美股缺少每日投资者分类数据，改用成交额激增度(15)＋5日成交额趋势(10)替代。'],
-        ['<b>ETF 四轴100分</b> — 趋势·均线 30 ＋ 相对基础指数强度 30 ＋ 成交额与资金流向 25 ＋ RSI/波动动量 15（ATR≥6%时动量上限8）。不适用个股PER/PBR与资金分类。'],
-        ['<b>杠杆·反向ETF</b> — 最高B级，适用下行离场参考线跌幅上限（支撑均值下方−8%），并显示每日收益损耗警示。反向产品以基础指数反向为基准。'],
-        ['<b>新上市</b> — 上市不足120个交易日（ANT 25日、SKHY 118日）的60/120日均线等长期指标按缺失处理，以可用短期指标折算或按中性（50%水平）处理，并在卡片提示。'],
-        ['<b>等级变动(Tier Movers)</b> — 最新收盘日(T)与上一交易日(T-1)用同一引擎计算。半日市（如3.5小时交易）成交量按6.5小时基准换算修正。'],
-        ['<b>数据</b> — Yahoo Finance chart（日线OHLCV）与 quoteSummary（PER·PBR·市值·板块）。板块平均为市值加权调和平均（板块仅1只时以美股全体平均替代）。']
-      ]
-    },
-    JP: {
-      ko: [
-        ['<b>5대 영역 100점</b> — 추세·위치 25 + 닛케이 225 대비 상대강도 25 + 거래대금·자금유입 25 + 모멘텀 15 + 가치 10. 일본 주식은 일별 투자자별 수급 데이터가 제한되어 거래대금 급증도(15)+5일 거래대금 추세(10)로 대체.'],
-        ['<b>등급</b> — S 88+ (총점 88+·상대강도 20+·추세 20+·정배열 모두 충족) / A 70~87 / B 55~69 / C 55 미만. 상대강도 10점 이하 최대 A, 0점 최대 B, 60·120일선 하락 역배열 최대 A, 볼린저 하단 터치 후 양봉 전환 없으면 최대 B, 정배열 미충족 주식·당일 +7% 급등 최대 B, 손익비 1.5 미만 1단계 강등(단, 70점 이상으로 상한 게이트 적용 시 B 유지).'],
-        ['<b>가격대</b> — 최근 일봉(20/60/120일선, 볼린저밴드(20,2), RSI(14), ATR(14))으로 산출. 엔화(¥) 정수 표시, 표시 %는 지지 참고대 평균 대비 거리.'],
-        ['<b>가치</b> — PER·PBR을 같은 섹터 평균(시총 가중 조화평균, 구성 2종목 이상)과 비교(구성 1종목 섹터는 일본 전체 평균). 적자·미산출은 5점 중립.'],
-        ['<b>등급 변동(Tier Movers)</b> — 최신 종가일(T)과 직전 거래일(T-1)을 같은 엔진으로 계산해 등급이 바뀐 종목. 전일(T-1)은 최신 봉을 제외한 전일까지의 시계열로 산출.'],
-        ['<b>데이터</b> — Yahoo Finance chart(일봉 OHLCV)·quoteSummary(PER·PBR·시총·섹터). 도쿄 정규장(09:00–15:30 JST) 종가 기준.']
-      ],
-      en: [
-        ['<b>5-axis 100 points</b> — Trend & position 25 + Relative strength vs Nikkei 225 25 + Volume &amp; Flow 25 + Momentum 15 + Valuation 10. Japanese investor-level flow is limited, so trading-value surge (15) and 5-day trading-value trend (10) are used instead.'],
-        ['<b>Grades</b> — S ≥88 (total 88+, RS 20+, trend 20+, bullish alignment) / A 70–87 / B 55–69 / C &lt;55. RS ≤10 → max A, RS 0 → max B; falling 60/120-day bear alignment → max A; lower-band touch without bullish reversal → max B; stocks without bullish alignment or up ≥7% today → max B; risk/reward &lt;1.5 → one-step downgrade (a 70+ score capped at B stays at B).'],
-        ['<b>Reference levels</b> — daily OHLCV (20/60/120-day MAs, Bollinger 20,2, RSI 14, ATR 14). Prices are shown in yen (¥, integer); percentages are measured against the support-zone average.'],
-        ['<b>Valuation</b> — PER·PBR compared with the sector average (cap-weighted harmonic mean, 2+ members; single-stock sectors use the Japan universe average). Loss-making or missing → neutral 5 pts.'],
-        ['<b>Tier Movers</b> — latest close (T) and previous session (T-1) scored by the same engine; T-1 uses the series up to the prior session.'],
-        ['<b>Data</b> — Yahoo Finance chart (daily OHLCV) and quoteSummary (PER, PBR, market cap, sector). Tokyo regular session (09:00–15:30 JST) close.']
-      ],
-      ja: [
-        ['<b>5軸100点</b> — トレンド・位置 25 ＋ 日経平均比相対強度 25 ＋ 売買代金・資金流入 25 ＋ モメンタム 15 ＋ バリュエーション 10。日本株は投資家別の日次需給が限られるため、売買代金急増度(15)＋5日売買代金トレンド(10)で代替。'],
-        ['<b>評価</b> — S 88+（総合88+・相対強度20+・トレンド20+・順配列のすべて充足）／A 70〜87／B 55〜69／C 55未満。相対強度10点以下は上限A、0点は上限B、60・120日線下落の逆配列は上限A、下バンドタッチ後に陽線転換なしは上限B、順配列なしの個別株・当日+7%以上の急騰は上限B、リスクリワード1.5未満は1段階格下げ（ただし70点以上で上限制限の銘柄はB維持）。'],
-        ['<b>参考価格帯</b> — 日足（20/60/120日線、ボリンジャーバンド(20,2)、RSI(14)、ATR(14)）で算出。円（¥）整数表示、表示%はサポート参考帯平均比。'],
-        ['<b>バリュエーション</b> — PER・PBRを同一セクター平均（時価総額加重調和平均、構成2銘柄以上）と比較（構成1銘柄セクターは日本全体平均）。赤字・未算出は5点中立。'],
-        ['<b>格付変動(Tier Movers)</b> — 最新終値日(T)と前営業日(T-1)を同じエンジンで計算し格付が変わった銘柄。T-1は最新日を除いた前日までの系列で算出。'],
-        ['<b>データ</b> — Yahoo Finance chart（日足OHLCV）・quoteSummary（PER・PBR・時価総額・セクター）。東京通常取引（09:00–15:30 JST）終値基準。']
-      ],
-      zh: [
-        ['<b>五轴100分</b> — 趋势与位置 25 ＋ 相对日经225强度 25 ＋ 成交额与资金流向 25 ＋ 动量 15 ＋ 估值 10。日本股票缺少每日投资者分类数据，改用成交额激增度(15)＋5日成交额趋势(10)替代。'],
-        ['<b>等级</b> — S 88+（总分88+、相对强度20+、趋势20+且多头排列全部满足）／A 70~87／B 55~69／C 55以下。相对强度≤10分最高A、0分最高B，60/120日均线下行空头排列最高A，触及布林下轨后未收阳线最高B，未形成多头排列的个股·当日大涨+7%以上最高B，盈亏比低于1.5降一档（但70分以上已受上限B限制的标的维持B）。'],
-        ['<b>参考价位</b> — 以日线（20/60/120日均线、布林带(20,2)、RSI(14)、ATR(14)）计算。以日元(¥)整数显示，所示%为相对支撑参考区均值的距离。'],
-        ['<b>估值</b> — PER·PBR与同板块平均（市值加权调和平均，成员2只以上）比较（仅1只的板块以日本全体平均替代）。亏损或未计算为5分中性。'],
-        ['<b>等级变动(Tier Movers)</b> — 最新收盘日(T)与上一交易日(T-1)用同一引擎计算后等级发生变化的标的。'],
-        ['<b>数据</b> — Yahoo Finance chart（日线OHLCV）与 quoteSummary（PER·PBR·市值·板块）。以东京常规交易（09:00–15:30 JST）收盘价为准。']
-      ]
-    },
-    HK: {
-      ko: [
-        ['<b>5대 영역 100점</b> — 추세·위치 25 + 항셍지수 대비 상대강도 25 + 거래대금·자금유입 25 + 모멘텀 15 + 가치 10. 수급은 거래대금 급증도(15)+5일 거래대금 추세(10)로 대체.'],
-        ['<b>등급</b> — S 88+ (총점 88+·상대강도 20+·추세 20+·정배열 모두 충족) / A 70~87 / B 55~69 / C 55 미만. 상대강도 10점 이하 최대 A, 0점 최대 B, 60·120일선 하락 역배열 최대 A, 볼린저 하단 터치 후 양봉 전환 없으면 최대 B, 정배열 미충족 주식·당일 +7% 급등 최대 B, 손익비 1.5 미만 1단계 강등(단, 70점 이상으로 상한 게이트 적용 시 B 유지).'],
-        ['<b>가격대</b> — 최근 일봉(20/60/120일선, 볼린저밴드(20,2), RSI(14), ATR(14))으로 산출. 홍콩달러(HK$) 소수 2자리 표시. 반일 거래일(크리스마스 이브 오전장 등)은 거래량을 정규장 기준으로 환산.'],
-        ['<b>가치</b> — PER·PBR을 같은 섹터 평균(시총 가중 조화평균, 구성 2종목 이상)과 비교(구성 1종목 섹터는 홍콩/중국 전체 평균). 적자·미산출은 5점 중립.'],
-        ['<b>등급 변동(Tier Movers)</b> — 최신 종가일(T)과 직전 거래일(T-1)을 같은 엔진으로 계산해 등급이 바뀐 종목.'],
-        ['<b>데이터</b> — Yahoo Finance chart(일봉 OHLCV)·quoteSummary(PER·PBR·시총·섹터). 홍콩 정규장(HKT) 종가 기준.']
-      ],
-      en: [
-        ['<b>5-axis 100 points</b> — Trend & position 25 + Relative strength vs Hang Seng Index 25 + Volume &amp; Flow 25 + Momentum 15 + Valuation 10. Volume &amp; Flow is proxied by trading-value surge (15) and 5-day trading-value trend (10).'],
-        ['<b>Grades</b> — S ≥88 (total 88+, RS 20+, trend 20+, bullish alignment) / A 70–87 / B 55–69 / C &lt;55. RS ≤10 → max A, RS 0 → max B; falling 60/120-day bear alignment → max A; lower-band touch without bullish reversal → max B; stocks without bullish alignment or up ≥7% today → max B; risk/reward &lt;1.5 → one-step downgrade (a 70+ score capped at B stays at B).'],
-        ['<b>Reference levels</b> — daily OHLCV (20/60/120-day MAs, Bollinger 20,2, RSI 14, ATR 14). Prices in Hong Kong dollars (HK$, 2 decimals). Volumes on half-day sessions (e.g. Christmas Eve morning) are normalised to a full session.'],
-        ['<b>Valuation</b> — PER·PBR compared with the sector average (cap-weighted harmonic mean, 2+ members; single-stock sectors use the HK/China universe average). Loss-making or missing → neutral 5 pts.'],
-        ['<b>Tier Movers</b> — latest close (T) and previous session (T-1) scored by the same engine.'],
-        ['<b>Data</b> — Yahoo Finance chart (daily OHLCV) and quoteSummary (PER, PBR, market cap, sector). Hong Kong regular session (HKT) close.']
-      ],
-      ja: [
-        ['<b>5軸100点</b> — トレンド・位置 25 ＋ ハンセン指数比相対強度 25 ＋ 売買代金・資金流入 25 ＋ モメンタム 15 ＋ バリュエーション 10。需給は売買代金急増度(15)＋5日売買代金トレンド(10)で代替。'],
-        ['<b>評価</b> — S 88+（総合88+・相対強度20+・トレンド20+・順配列のすべて充足）／A 70〜87／B 55〜69／C 55未満。相対強度10点以下は上限A、0点は上限B、60・120日線下落の逆配列は上限A、下バンドタッチ後に陽線転換なしは上限B、順配列なしの個別株・当日+7%以上の急騰は上限B、リスクリワード1.5未満は1段階格下げ（ただし70点以上で上限制限の銘柄はB維持）。'],
-        ['<b>参考価格帯</b> — 日足（20/60/120日線、ボリンジャーバンド(20,2)、RSI(14)、ATR(14)）で算出。香港ドル（HK$）小数2桁表示。半日取引日（クリスマスイブ午前など）は出来高を通常取引日ベースに換算。'],
-        ['<b>バリュエーション</b> — PER・PBRを同一セクター平均（時価総額加重調和平均、構成2銘柄以上）と比較（構成1銘柄セクターは香港・中国全体平均）。赤字・未算出は5点中立。'],
-        ['<b>格付変動(Tier Movers)</b> — 最新終値日(T)と前営業日(T-1)を同じエンジンで計算し格付が変わった銘柄。'],
-        ['<b>データ</b> — Yahoo Finance chart（日足OHLCV）・quoteSummary（PER・PBR・時価総額・セクター）。香港通常取引（HKT）終値基準。']
-      ],
-      zh: [
-        ['<b>五轴100分</b> — 趋势与位置 25 ＋ 相对恒生指数强度 25 ＋ 成交额与资金流向 25 ＋ 动量 15 ＋ 估值 10。资金以成交额激增度(15)＋5日成交额趋势(10)替代。'],
-        ['<b>等级</b> — S 88+（总分88+、相对强度20+、趋势20+且多头排列全部满足）／A 70~87／B 55~69／C 55以下。相对强度≤10分最高A、0分最高B，60/120日均线下行空头排列最高A，触及布林下轨后未收阳线最高B，未形成多头排列的个股·当日大涨+7%以上最高B，盈亏比低于1.5降一档（但70分以上已受上限B限制的标的维持B）。'],
-        ['<b>参考价位</b> — 以日线（20/60/120日均线、布林带(20,2)、RSI(14)、ATR(14)）计算。以港币(HK$)两位小数显示。半日市（如平安夜上午）成交量已按全日基准换算。'],
-        ['<b>估值</b> — PER·PBR与同板块平均（市值加权调和平均，成员2只以上）比较（仅1只的板块以香港/中国全体平均替代）。亏损或未计算为5分中性。'],
-        ['<b>等级变动(Tier Movers)</b> — 最新收盘日(T)与上一交易日(T-1)用同一引擎计算后等级发生变化的标的。'],
-        ['<b>数据</b> — Yahoo Finance chart（日线OHLCV）与 quoteSummary（PER·PBR·市值·板块）。以香港常规交易（HKT）收盘价为准。']
-      ]
-    }
-  };
-  var RULES_TEXT_ID = {
-    KR: [
-      ['<b>5 sumbu 100 poin</b> — Tren & posisi 25 + Kekuatan relatif vs indeks 25 + Arus & volume 25 + Momentum 15 + Valuasi 10.'],
-      ['<b>Peringkat</b> — S ≥88 (total 88+, RS 20+, tren 20+, susunan naik) / A 70–87 / B 55–69 / C &lt;55. RS ≤10 → maks A, RS 0 → maks B; susunan bearish MA 60/120 hari menurun → maks A; menyentuh pita bawah tanpa pembalikan bullish → maks B; saham tanpa susunan naik atau melonjak ≥7% hari ini → maks B; risk/reward &lt;1.5 → turun satu tingkat (skor 70+ yang dibatasi di B tetap B).'],
-      ['<b>Level referensi</b> — 120 sesi OHLCV harian (MA 20/60/120 hari, Bollinger 20,2, RSI 14, ATR 14). Persentase diukur terhadap rata-rata zona support.'],
-      ['<b>Arus & valuasi</b> — Beli bersih asing & institusi pada 5 sesi KRX terakhir. PER·PBR dibanding rata-rata industri (15 saham kapitalisasi teratas, rata-rata harmonik tertimbang kapitalisasi); merugi/tidak tersedia → netral 5 poin.'],
-      ['<b>Pergeseran Tieri</b> — Penutupan terbaru (T) dan sesi sebelumnya (T-1) dinilai dengan mesin yang sama.'],
-    ],
-    US: [
-      ['<b>5 sumbu 100 poin (saham)</b> — Tren 25 + Kekuatan relatif vs indeks 25 + Volume &amp; Arus 25 + Momentum 15 + Valuasi 10. Data arus per investor di AS terbatas, sehingga dipakai lonjakan nilai transaksi (15) + tren nilai transaksi 5 hari (10).'],
-      ['<b>ETF 4 sumbu 100 poin</b> — Tren·MA 30 + Kekuatan relatif vs indeks dasar 30 + Volume &amp; Arus 25 + momentum RSI/volatilitas 15 (ATR ≥6% membatasi momentum di 8).'],
-      ['<b>ETF leveraged/inverse</b> — maksimal peringkat B, batas jarak exit (tidak lebih dari −8% di bawah rata-rata support), peringatan peluruhan volatilitas harian.'],
-      ['<b>IPO baru</b> — kurang dari 120 sesi (ANT 25, SKHY 118): MA 60/120 hari tidak tersedia dan diganti ukuran jangka pendek yang tersedia atau netral (50%); kartu menampilkan pemberitahuan.'],
-      ['<b>Pergeseran Tieri</b> — Penutupan terbaru (T) dan sesi sebelumnya (T-1) dinilai mesin yang sama. Sesi tutup lebih awal volume dinormalisasi ke sesi 6,5 jam.'],
-      ['<b>Data</b> — Yahoo Finance chart (OHLCV harian) dan quoteSummary (PER, PBR, kapitalisasi, sektor). Rata-rata sektor: harmonik tertimbang kapitalisasi.'],
-    ],
-    JP: [
-      ['<b>5 sumbu 100 poin</b> — Tren & posisi 25 + Kekuatan relatif vs Nikkei 225 25 + Volume &amp; Arus 25 + Momentum 15 + Valuasi 10. Data arus per investor terbatas → lonjakan nilai transaksi (15) + tren nilai transaksi 5 hari (10).'],
-      ['<b>Peringkat</b> — S ≥88 / A 70–87 / B 55–69 / C &lt;55; RS ≤10 maks A, RS 0 maks B; susunan bearish MA 60/120 menurun maks A; sentuh pita bawah tanpa candle bullish maks B; tanpa susunan naik atau melonjak ≥7% hari ini maks B; risk/reward &lt;1.5 turun satu tingkat (skor 70+ yang dibatasi di B tetap B).'],
-      ['<b>Level referensi</b> — OHLCV harian (MA 20/60/120 hari, Bollinger 20,2, RSI 14, ATR 14). Harga dalam yen (¥) bilangan bulat; persentase terhadap rata-rata support.'],
-      ['<b>Valuasi</b> — PER·PBR dibanding rata-rata sektor (harmonik tertimbang kapitalisasi, ≥2 saham; sektor 1 saham memakai rata-rata Jepang). Merugi/tidak tersedia → netral 5 poin.'],
-      ['<b>Pergeseran Tieri</b> — T dan T-1 dinilai mesin yang sama; T-1 memakai seri hingga sesi sebelumnya.'],
-      ['<b>Data</b> — Yahoo Finance chart &amp; quoteSummary; sesi reguler Tokyo (09:00–15:30 JST) pada penutupan.'],
-    ],
-    HK: [
-      ['<b>5 sumbu 100 poin</b> — Tren & posisi 25 + Kekuatan relatif vs Hang Seng 25 + Volume &amp; Arus 25 + Momentum 15 + Valuasi 10. Arus diproksi dengan lonjakan nilai transaksi (15) + tren 5 hari (10).'],
-      ['<b>Peringkat</b> — S ≥88 / A 70–87 / B 55–69 / C &lt;55; gerbang RS, susunan bearish, pita bawah, tanpa susunan naik (maks B), lonjakan harian (maks B), dan risk/reward sama seperti di atas.'],
-      ['<b>Level referensi</b> — OHLCV harian (MA 20/60/120, Bollinger 20,2, RSI 14, ATR 14). Harga dalam dolar Hong Kong (HK$, 2 desimal). Volume sesi setengah hari dinormalisasi ke sesi penuh.'],
-      ['<b>Valuasi</b> — PER·PBR vs rata-rata sektor (harmonik tertimbang kapitalisasi, ≥2 saham; sektor 1 saham memakai rata-rata HK/Tiongkok). Merugi/tidak tersedia → netral 5 poin.'],
-      ['<b>Pergeseran Tieri</b> — T dan T-1 dinilai mesin yang sama.'],
-      ['<b>Data</b> — Yahoo Finance chart &amp; quoteSummary; sesi reguler Hong Kong (HKT) pada penutupan.'],
-    ],
-    TW: [
-      ['<b>5 sumbu 100 poin</b> — Tren & posisi 25 + Kekuatan relatif vs indeks Taiwan Weighted (TWII) 25 + Volume &amp; Arus 25 + Momentum 15 + Valuasi 10. Arus memakai nilai transaksi dan tren nilai transaksi 5 hari.'],
-      ['<b>Peringkat</b> — S ≥88 / A 70–87 / B 55–69 / C &lt;55; gerbang RS, susunan bearish, pita bawah, tanpa susunan naik (maks B), lonjakan harian (maks B), dan risk/reward sama seperti di atas.'],
-      ['<b>Level referensi</b> — OHLCV harian (MA 20/60/120, Bollinger 20,2, RSI 14, ATR 14). Harga dalam dolar Taiwan Baru (NT$, 2 desimal).'],
-      ['<b>Valuasi</b> — PER·PBR vs rata-rata sektor (harmonik tertimbang kapitalisasi, ≥2 saham; sektor 1 saham memakai rata-rata Taiwan). Merugi/tidak tersedia → netral 5 poin.'],
-      ['<b>Pergeseran Tieri</b> — T dan T-1 dinilai mesin yang sama.'],
-      ['<b>Data</b> — Yahoo Finance chart &amp; quoteSummary; sesi reguler TWSE (09:00–13:30 TST) pada penutupan.'],
-    ],
-    IN: [
-      ['<b>5 sumbu 100 poin</b> — Tren & posisi 25 + Kekuatan relatif vs Nifty 50 25 + Volume &amp; Arus 25 + Momentum 15 + Valuasi 10. Arus memakai nilai transaksi dan tren nilai transaksi 5 hari.'],
-      ['<b>Peringkat</b> — S ≥88 / A 70–87 / B 55–69 / C &lt;55; gerbang RS, susunan bearish, pita bawah, tanpa susunan naik (maks B), lonjakan harian (maks B), dan risk/reward sama seperti di atas.'],
-      ['<b>Level referensi</b> — OHLCV harian (MA 20/60/120, Bollinger 20,2, RSI 14, ATR 14). Harga dalam rupee India (₹, 2 desimal).'],
-      ['<b>Valuasi</b> — PER·PBR vs rata-rata sektor (harmonik tertimbang kapitalisasi, ≥2 saham; sektor 1 saham memakai rata-rata India). Merugi/tidak tersedia → netral 5 poin.'],
-      ['<b>Pergeseran Tieri</b> — T dan T-1 dinilai mesin yang sama.'],
-      ['<b>Data</b> — Yahoo Finance chart &amp; quoteSummary; sesi reguler NSE (09:15–15:30 IST) pada penutupan.'],
-    ],
-    CA: [
-      ['<b>5 sumbu 100 poin</b> — Tren & posisi 25 + Kekuatan relatif vs S&amp;P/TSX Composite 25 + Volume &amp; Arus 25 + Momentum 15 + Valuasi 10. Arus memakai nilai transaksi dan tren nilai transaksi 5 hari.'],
-      ['<b>Peringkat</b> — S ≥88 / A 70–87 / B 55–69 / C &lt;55; gerbang RS, susunan bearish, pita bawah, tanpa susunan naik (maks B), lonjakan harian (maks B), dan risk/reward sama seperti di atas.'],
-      ['<b>Level referensi</b> — OHLCV harian (MA 20/60/120, Bollinger 20,2, RSI 14, ATR 14). Harga dalam dolar Kanada (C$, 2 desimal).'],
-      ['<b>Valuasi</b> — PER·PBR vs rata-rata sektor (harmonik tertimbang kapitalisasi, ≥2 saham; sektor 1 saham memakai rata-rata Kanada). Merugi/tidak tersedia → netral 5 poin.'],
-      ['<b>Pergeseran Tieri</b> — T dan T-1 dinilai mesin yang sama.'],
-      ['<b>Data</b> — Yahoo Finance chart &amp; quoteSummary; sesi reguler TSX (ET) pada penutupan.'],
-    ],
-    AU: [
-      ['<b>5 sumbu 100 poin</b> — Tren & posisi 25 + Kekuatan relatif vs S&amp;P/ASX 200 25 + Volume &amp; Arus 25 + Momentum 15 + Valuasi 10. Arus memakai nilai transaksi dan tren nilai transaksi 5 hari.'],
-      ['<b>Peringkat</b> — S ≥88 / A 70–87 / B 55–69 / C &lt;55; gerbang RS, susunan bearish, pita bawah, tanpa susunan naik (maks B), lonjakan harian (maks B), dan risk/reward sama seperti di atas.'],
-      ['<b>Level referensi</b> — OHLCV harian (MA 20/60/120, Bollinger 20,2, RSI 14, ATR 14). Harga dalam dolar Australia (A$, 2 desimal).'],
-      ['<b>Valuasi</b> — PER·PBR vs rata-rata sektor (harmonik tertimbang kapitalisasi, ≥2 saham; sektor 1 saham memakai rata-rata Australia). Merugi/tidak tersedia → netral 5 poin.'],
-      ['<b>Pergeseran Tieri</b> — T dan T-1 dinilai mesin yang sama.'],
-      ['<b>Data</b> — Yahoo Finance chart &amp; quoteSummary; sesi reguler ASX (AEST) pada penutupan.'],
-    ],
-    EU: [
-      ['<b>5 sumbu 100 poin</b> — Tren & posisi 25 + Kekuatan relatif vs STOXX Europe 600 25 + Volume &amp; Arus 25 + Momentum 15 + Valuasi 10. Arus memakai nilai transaksi dan tren nilai transaksi 5 hari.'],
-      ['<b>Peringkat</b> — S ≥88 / A 70–87 / B 55–69 / C &lt;55; gerbang RS, susunan bearish, pita bawah, tanpa susunan naik (maks B), lonjakan harian (maks B), dan risk/reward sama seperti di atas.'],
-      ['<b>Level referensi</b> — OHLCV harian (MA 20/60/120, Bollinger 20,2, RSI 14, ATR 14). Harga dalam mata uang lokal masing-masing saham (€, £, CHF, kr); saham London dikonversi dari pence (GBp) ke pound (£).'],
-      ['<b>Kalender bursa</b> — Hari libur tiap bursa berbeda, jadi kartu saham memakai tanggal sesi terbaru bursanya masing-masing.'],
-      ['<b>Valuasi</b> — PER·PBR vs rata-rata sektor (harmonik tertimbang kapitalisasi, ≥2 saham; sektor 1 saham memakai rata-rata Eropa). Merugi/tidak tersedia → netral 5 poin.'],
-      ['<b>Pergeseran Tieri</b> — T dan T-1 dinilai mesin yang sama.'],
-      ['<b>Data</b> — Yahoo Finance chart &amp; quoteSummary.'],
-    ],
-    ID: [
-      ['<b>5 sumbu 100 poin</b> — Tren & posisi 25 + Kekuatan relatif vs IDX Composite (JKSE) 25 + Volume &amp; Arus 25 + Momentum 15 + Valuasi 10. Arus memakai nilai transaksi dan tren nilai transaksi 5 hari.'],
-      ['<b>Peringkat</b> — S ≥88 / A 70–87 / B 55–69 / C &lt;55; gerbang RS, susunan bearish, pita bawah, tanpa susunan naik (maks B), lonjakan harian (maks B), dan risk/reward sama seperti di atas.'],
-      ['<b>Level referensi</b> — OHLCV harian (MA 20/60/120, Bollinger 20,2, RSI 14, ATR 14). Harga dalam rupiah (Rp) dengan pemisah ribuan, bilangan bulat.'],
-      ['<b>Valuasi</b> — PER·PBR vs rata-rata sektor (harmonik tertimbang kapitalisasi, ≥2 saham; sektor 1 saham memakai rata-rata Indonesia). Merugi/tidak tersedia → netral 5 poin.'],
-      ['<b>Pergeseran Tieri</b> — T dan T-1 dinilai mesin yang sama.'],
-      ['<b>Data</b> — Yahoo Finance chart &amp; quoteSummary; sesi reguler IDX (WIB) pada penutupan.'],
-    ],
-  };
-  /* TW·IN·CA·AU·EU·ID — ID 제외 언어는 공통 템플릿 + 시장별 벤치마크·통화·세션으로 규칙 문구를 생성 */
-  var RULES_GEN_TXT = {
-    ko: [
-      '<b>5대 영역 100점</b> — 추세·위치 25 + {bench} 대비 상대강도 25 + 거래대금·자금유입 25 + 모멘텀 15 + 가치 10. 수급은 거래대금 급증도(15)+5일 거래대금 추세(10)로 대체.',
-      '<b>등급</b> — S 88+ (총점 88+·상대강도 20+·추세 20+·정배열 모두 충족) / A 70~87 / B 55~69 / C 55 미만. 상대강도 10점 이하 최대 A, 0점 최대 B, 60·120일선 하락 역배열 최대 A, 볼린저 하단 터치 후 양봉 전환 없으면 최대 B, 정배열 미충족 주식·당일 +7% 급등 최대 B, 손익비 1.5 미만 1단계 강등(단, 70점 이상으로 상한 게이트 적용 시 B 유지).',
-      '<b>가격대</b> — 최근 일봉(20/60/120일선, 볼린저밴드(20,2), RSI(14), ATR(14))으로 산출. {cur} 표시, 표시 %는 지지 참고대 평균 대비 거리.',
-      '<b>가치</b> — PER·PBR을 같은 섹터 평균(시총 가중 조화평균, 구성 2종목 이상)과 비교(구성 1종목 섹터는 {peer}). 적자·미산출은 5점 중립.',
-      '<b>등급 변동(Tier Movers)</b> — 최신 종가일(T)과 직전 거래일(T-1)을 같은 엔진으로 계산해 등급이 바뀐 종목.',
-      '<b>데이터</b> — {data}'
-    ],
-    en: [
-      '<b>5-axis 100 points</b> — Trend & position 25 + Relative strength vs {bench} 25 + Volume &amp; Flow 25 + Momentum 15 + Valuation 10. Volume &amp; Flow is proxied by trading-value surge (15) and 5-day trading-value trend (10).',
-      '<b>Grades</b> — S ≥88 (total 88+, RS 20+, trend 20+, bullish alignment) / A 70–87 / B 55–69 / C &lt;55. RS ≤10 → max A, RS 0 → max B; falling 60/120-day bear alignment → max A; lower-band touch without bullish reversal → max B; stocks without bullish alignment or up ≥7% today → max B; risk/reward &lt;1.5 → one-step downgrade (a 70+ score capped at B stays at B).',
-      '<b>Reference levels</b> — daily OHLCV (20/60/120-day MAs, Bollinger 20,2, RSI 14, ATR 14). Prices in {cur}; percentages are measured against the support-zone average.',
-      '<b>Valuation</b> — PER·PBR compared with the sector average (cap-weighted harmonic mean, 2+ members; single-stock sectors use {peer}). Loss-making or missing → neutral 5 pts.',
-      '<b>Tier Movers</b> — latest close (T) and previous session (T-1) scored by the same engine.',
-      '<b>Data</b> — {data}'
-    ],
-    ja: [
-      '<b>5軸100点</b> — トレンド・位置 25 ＋ {bench} 比相対強度 25 ＋ 売買代金・資金流入 25 ＋ モメンタム 15 ＋ バリュエーション 10。需給は売買代金急増度(15)＋5日売買代金トレンド(10)で代替。',
-      '<b>評価</b> — S 88+（総合88+・相対強度20+・トレンド20+・順配列のすべて充足）／A 70〜87／B 55〜69／C 55未満。相対強度10点以下は上限A、0点は上限B、60・120日線下落の逆配列は上限A、下バンドタッチ後に陽線転換なしは上限B、順配列なしの個別株・当日+7%以上の急騰は上限B、リスクリワード1.5未満は1段階格下げ（ただし70点以上で上限制限の銘柄はB維持）。',
-      '<b>参考価格帯</b> — 日足（20/60/120日線、ボリンジャーバンド(20,2)、RSI(14)、ATR(14)）で算出。{cur} 表示、表示%はサポート参考帯平均比。',
-      '<b>バリュエーション</b> — PER・PBRを同一セクター平均（時価総額加重調和平均、構成2銘柄以上）と比較（構成1銘柄セクターは {peer}）。赤字・未算出は5点中立。',
-      '<b>格付変動(Tier Movers)</b> — 最新終値日(T)と前営業日(T-1)を同じエンジンで計算し格付が変わった銘柄。',
-      '<b>データ</b> — {data}'
-    ],
-    zh: [
-      '<b>五轴100分</b> — 趋势与位置 25 ＋ 相对{bench}强度 25 ＋ 成交额与资金流向 25 ＋ 动量 15 ＋ 估值 10。资金以成交额激增度(15)＋5日成交额趋势(10)替代。',
-      '<b>等级</b> — S 88+（总分88+、相对强度20+、趋势20+且多头排列全部满足）／A 70~87／B 55~69／C 55以下。相对强度≤10分最高A、0分最高B，60/120日均线下行空头排列最高A，触及布林下轨后未收阳线最高B，未形成多头排列的个股·当日大涨+7%以上最高B，盈亏比低于1.5降一档（但70分以上已受上限B限制的标的维持B）。',
-      '<b>参考价位</b> — 以日线（20/60/120日均线、布林带(20,2)、RSI(14)、ATR(14)）计算。{cur} 显示，所示%为相对支撑参考区均值的距离。',
-      '<b>估值</b> — PER·PBR与同板块平均（市值加权调和平均，成员2只以上）比较（仅1只的板块以 {peer} 替代）。亏损或未计算为5分中性。',
-      '<b>等级变动(Tier Movers)</b> — 最新收盘日(T)与上一交易日(T-1)用同一引擎计算后等级发生变化的标的。',
-      '<b>数据</b> — {data}'
-    ]
-  };
-  var RULES_GEN_MK = {
-    TW: {
-      bench: { ko: '대만 가권지수(TWII)', en: 'Taiwan Weighted Index (TWII)', ja: '台湾加権指数(TWII)', zh: '台湾加权指数(TWII)' },
-      cur: { ko: '신타이완달러(NT$) 소수 2자리', en: 'New Taiwan dollars (NT$, 2 decimals)', ja: '台湾ドル(NT$)小数2桁', zh: '新台币(NT$)两位小数' },
-      peer: { ko: '대만 전체 평균', en: 'the Taiwan universe average', ja: '台湾全体平均', zh: '台湾整体平均' },
-      data: { ko: 'Yahoo Finance chart(일봉 OHLCV)·quoteSummary(PER·PBR·시총·섹터). 대만증권거래소(TWSE, 09:00–13:30 TST) 정규장 종가 기준.', en: 'Yahoo Finance chart (daily OHLCV) and quoteSummary (PER, PBR, market cap, sector). Taiwan Stock Exchange (TWSE, 09:00–13:30 TST) regular-session close.', ja: 'Yahoo Finance chart（日足OHLCV）・quoteSummary（PER・PBR・時価総額・セクター）。台湾証券取引所（TWSE、09:00–13:30 TST）通常取引の終値基準。', zh: 'Yahoo Finance chart（日线OHLCV）与 quoteSummary（PER·PBR·市值·板块）。以台湾证券交易所（TWSE，09:00–13:30 TST）常规交易收盘价为准。' }
-    },
-    IN: {
-      bench: { ko: '니프티 50', en: 'Nifty 50', ja: 'ニフティ50', zh: 'Nifty 50' },
-      cur: { ko: '인도 루피(₹) 소수 2자리', en: 'Indian rupees (₹, 2 decimals)', ja: 'インド・ルピー(₹)小数2桁', zh: '印度卢比(₹)两位小数' },
-      peer: { ko: '인도 전체 평균', en: 'the India universe average', ja: 'インド全体平均', zh: '印度整体平均' },
-      data: { ko: 'Yahoo Finance chart(일봉 OHLCV)·quoteSummary(PER·PBR·시총·섹터). NSE 정규장(09:15–15:30 IST) 종가 기준.', en: 'Yahoo Finance chart (daily OHLCV) and quoteSummary (PER, PBR, market cap, sector). NSE regular session (09:15–15:30 IST) close.', ja: 'Yahoo Finance chart（日足OHLCV）・quoteSummary（PER・PBR・時価総額・セクター）。NSE 通常取引（09:15–15:30 IST）終値基準。', zh: 'Yahoo Finance chart（日线OHLCV）与 quoteSummary（PER·PBR·市值·板块）。以 NSE 常规交易（09:15–15:30 IST）收盘价为准。' }
-    },
-    CA: {
-      bench: { ko: 'S&P/TSX 종합', en: 'S&P/TSX Composite', ja: 'S&P/TSX 総合', zh: 'S&P/TSX 综合指数' },
-      cur: { ko: '캐나다 달러(C$) 소수 2자리', en: 'Canadian dollars (C$, 2 decimals)', ja: 'カナダドル(C$)小数2桁', zh: '加元(C$)两位小数' },
-      peer: { ko: '캐나다 전체 평균', en: 'the Canada universe average', ja: 'カナダ全体平均', zh: '加拿大整体平均' },
-      data: { ko: 'Yahoo Finance chart(일봉 OHLCV)·quoteSummary(PER·PBR·시총·섹터). 토론토증권거래소(TSX, 09:30–16:00 ET) 정규장 종가 기준.', en: 'Yahoo Finance chart (daily OHLCV) and quoteSummary (PER, PBR, market cap, sector). Toronto Stock Exchange (TSX, 09:30–16:00 ET) regular-session close.', ja: 'Yahoo Finance chart（日足OHLCV）・quoteSummary（PER・PBR・時価総額・セクター）。トロント証券取引所（TSX、09:30–16:00 ET）通常取引の終値基準。', zh: 'Yahoo Finance chart（日线OHLCV）与 quoteSummary（PER·PBR·市值·板块）。以多伦多证券交易所（TSX，09:30–16:00 ET）常规交易收盘价为准。' }
-    },
-    AU: {
-      bench: { ko: 'S&P/ASX 200', en: 'S&P/ASX 200', ja: 'S&P/ASX 200', zh: 'S&P/ASX 200' },
-      cur: { ko: '호주 달러(A$) 소수 2자리', en: 'Australian dollars (A$, 2 decimals)', ja: '豪ドル(A$)小数2桁', zh: '澳元(A$)两位小数' },
-      peer: { ko: '호주 전체 평균', en: 'the Australia universe average', ja: 'オーストラリア全体平均', zh: '澳大利亚整体平均' },
-      data: { ko: 'Yahoo Finance chart(일봉 OHLCV)·quoteSummary(PER·PBR·시총·섹터). 호주증권거래소(ASX, 10:00–16:00 AEST) 정규장 종가 기준.', en: 'Yahoo Finance chart (daily OHLCV) and quoteSummary (PER, PBR, market cap, sector). ASX regular session (10:00–16:00 AEST) close.', ja: 'Yahoo Finance chart（日足OHLCV）・quoteSummary（PER・PBR・時価総額・セクター）。ASX 通常取引（10:00–16:00 AEST）終値基準。', zh: 'Yahoo Finance chart（日线OHLCV）与 quoteSummary（PER·PBR·市值·板块）。以 ASX 常规交易（10:00–16:00 AEST）收盘价为准。' }
-    },
-    EU: {
-      bench: { ko: 'STOXX 유럽 600', en: 'STOXX Europe 600', ja: 'STOXX 欧州600', zh: 'STOXX 欧洲600' },
-      cur: { ko: '종목별 현지 통화(€·£·CHF·kr) 소수 2자리', en: 'the local currency of each listing (€, £, CHF, kr, 2 decimals)', ja: '上場市場の現地通貨（€・£・CHF・kr）小数2桁', zh: '各标的当地货币（€、£、CHF、kr）两位小数' },
-      peer: { ko: '유럽 전체 평균', en: 'the Europe universe average', ja: '欧州全体平均', zh: '欧洲整体平均' },
-      data: { ko: 'Yahoo Finance chart(일봉 OHLCV)·quoteSummary(PER·PBR·시총·섹터). 자일스트라·유로넥스트 파리·런던거래소 등 유럽 각 거래소 정규장 종가 기준이며, 거래소별 휴장일이 달라 종목마다 최신 세션 날짜를 사용.', en: 'Yahoo Finance chart (daily OHLCV) and quoteSummary (PER, PBR, market cap, sector). Regular-session closes on XETRA, Euronext Paris, London Stock Exchange and other European venues; holidays differ by exchange, so each stock uses its own latest session date.', ja: 'Yahoo Finance chart（日足OHLCV）・quoteSummary（PER・PBR・時価総額・セクター）。XETRA・ユーロネクスト・パリ・ロンドン証券取引所など欧州各取引所の通常取引終値基準。休場日は取引所ごとに異なるため、銘柄ごとに最新セッション日を使用。', zh: 'Yahoo Finance chart（日线OHLCV）与 quoteSummary（PER·PBR·市值·板块）。以 XETRA、泛欧交易所巴黎、伦敦证券交易所等欧洲各交易所常规交易收盘价为准；各交易所休市日不同，故各标的采用各自最新交易日。' }
-    },
-    ID: {
-      bench: { ko: 'IDX 종합지수(JKSE)', en: 'IDX Composite (JKSE)', ja: 'IDX 総合指数（JKSE）', zh: 'IDX 综合指数（JKSE）' },
-      cur: { ko: '인도네시아 루피(Rp) 정수·천 단위 구분', en: 'Indonesian rupiah (Rp, integer with thousands separator)', ja: 'インドネシアルピア（Rp）整数・千位区切り', zh: '印尼卢比（Rp）整数·千位分隔' },
-      peer: { ko: '인도네시아 전체 평균', en: 'the Indonesia universe average', ja: 'インドネシア全体平均', zh: '印度尼西亚整体平均' },
-      data: { ko: 'Yahoo Finance chart(일봉 OHLCV)·quoteSummary(PER·PBR·시총·섹터). 인도네시아거래소(IDX, WIB) 정규장 종가 기준.', en: 'Yahoo Finance chart (daily OHLCV) and quoteSummary (PER, PBR, market cap, sector). Indonesia Stock Exchange (IDX, WIB) regular-session close.', ja: 'Yahoo Finance chart（日足OHLCV）・quoteSummary（PER・PBR・時価総額・セクター）。インドネシア証券取引所（IDX、WIB）通常取引の終値基準。', zh: 'Yahoo Finance chart（日线OHLCV）与 quoteSummary（PER·PBR·市值·板块）。以印尼证券交易所（IDX，WIB）常规交易收盘价为准。' }
-    }
-  };
-  function genericRules() {
-    var d = RULES_GEN_MK[state.country]; if (!d) return null;
-    var tpls = RULES_GEN_TXT[state.lang] || RULES_GEN_TXT.en;
-    return tpls.map(function (tpl) {
-      return [tpl.replace(/\{(\w+)\}/g, function (m, k) { return d[k] ? (d[k][state.lang] || d[k].en) : ''; })];
-    });
-  }
   var V8_RULES = {
     ko: [
       ['<b>v8 TrendFlow 95:5 통합 100점</b> — <b>TrendFlow 95%</b>(6대 핵심 지표: ① 200일선 위 ② 250일 고저 범위 내 위치 ③ 50일선 &gt; 200일선 ④ 5일/20일 거래량 비율 ⑤ 5일/20일 거래대금 추세 ⑥ 당일 거래량 비율의 z-표준화 평균을 100 × sigmoid(2.2 × z_bar)로 변환, 200일선 아래 + 250일 범위 30~60% 구간에 −8점 페널티) + <b>보조 5%</b>(상대강도 RS·모멘텀 RSI·가치 PER/PBR 3축 평균 0~100). 카드의 5대 통합 가로 막대는 장기 추세 위치 47.5% · 거래량·대금 흐름 47.5% · 상대강도 1.67% · 모멘텀 1.67% · 밸류에이션 1.66%입니다.'],
       ['<b>등급</b> — 한국 S ≥ 77.62 / A ≥ 51.46 / B ≥ 32.04, 그 외 9개 시장 S ≥ 73.22 / A ≥ 64.32 / B ≥ 34.15, 그 미만 C. 경계는 학습 구간 분위수 15/35/65%로 고정해 Out-of-Sample 검증(한국 5년 2022~2026 · 미국 10년 2017~2026)했습니다.'],
-      ['<b>목표 · 손절 · 보유</b> — 목표 = 종가 × 1.10 (+10%) · 손절 = 종가 × 0.90 (−10%) · 최대 보유 60일 · 손익비 1.00. 지지 참고대는 5일·20일선 기반 밴드로 참고 표시하며, 종가가 밴드 안에 들어오면 트래커 진입 신호로 기록합니다.'],
+      ['<b>목표 · 손절 · 보유</b> — 목표 = 종가 × 1.10 (+10%) · 손절 = 종가 × 0.90 (−10%) · 최대 보유 60일 · 손익비 1.00. 지지 참고대는 5일·20일선 기반 밴드로 참고 표시하며, 종가가 밴드 안에 들어오면 공개 정량 참고 연구(Support-Zone Study)의 관찰 건으로 기록합니다. 매매 신호가 아닌 참고 기록입니다.'],
       ['<b>ETF · 신규 상장</b> — ETF·레버리지도 같은 6개 지표로 계산하며, 레버리지·인버스 ETF는 최대 B등급·변동성 감쇠 경고를 적용합니다. 상장 120거래일 미만 종목은 결측 지표를 중립(0)으로 처리하고 “상장 초기” 안내를 표시합니다.'],
       ['<b>등급 변동(Tier Movers) · 5대 통합 점수</b> — 최신 종가일(T)과 직전 거래일(T-1)을 같은 v8 95:5 엔진으로 계산해 등급이 바뀐 종목을 기록합니다. 카드의 5대 통합 가로 막대(장기 추세 위치·거래량·대금 흐름·상대강도·모멘텀·밸류에이션)가 모두 100% 총점에 반영되며, 지지 참고대만 점수에 포함되지 않는 참고 정보입니다.']
     ],
     en: [
-      ['<b>v8 TrendFlow 95:5 unified 100 points</b> — <b>TrendFlow 95%</b> (six core features: ① above 200-day MA ② position in the 250-day high–low range ③ 50-day MA &gt; 200-day MA ④ 5d/20d volume ratio ⑤ 5d/20d trading-value trend ⑥ today\'s volume ratio; z-score mean mapped to 100 × sigmoid(2.2 × z_bar), −8 penalty below the 200-day MA in the 30–60% zone of the 250-day range) + <b>5% auxiliary</b> (average of relative strength RS, momentum RSI and valuation PER/PBR, 0–100). The five unified bars are Long-term trend position 47.5% · Volume &amp; value flow 47.5% · Relative strength 1.67% · Momentum 1.67% · Valuation 1.66%.'],
+      ['<b>v8 TrendFlow 95:5 unified 100 points</b> — <b>TrendFlow 95%</b> (six core features: ① above 200-day MA ② position in the 250-day high–low range ③ 50-day MA &gt; 200-day MA ④ 5d/20d volume ratio ⑤ 5d/20d turnover trend ⑥ today\'s volume ratio; z-score mean mapped to 100 × sigmoid(2.2 × z_bar), −8 penalty below the 200-day MA in the 30–60% zone of the 250-day range) + <b>5% auxiliary</b> (average of relative strength RS, momentum RSI and valuation P/E / P/B, 0–100). The five unified bars are Long-term trend position 47.5% · Volume &amp; value flow 47.5% · Relative strength 1.67% · Momentum 1.67% · Valuation 1.66%.'],
       ['<b>Grades</b> — Korea S ≥ 77.62 / A ≥ 51.46 / B ≥ 32.04; other nine markets S ≥ 73.22 / A ≥ 64.32 / B ≥ 34.15; below that C. Cut-offs are the training 15/35/65th percentiles, frozen and verified out-of-sample (Korea 5y 2022–2026, US 10y 2017–2026).'],
-      ['<b>Target · stop · hold</b> — target = close × 1.10 (+10%) · stop = close × 0.90 (−10%) · max hold 60 days · reward/risk 1.00. The support zone is a 5-day/20-day MA band shown for reference; a close inside the band is recorded as a tracker entry signal.'],
+      ['<b>Target · stop · hold</b> — target = close × 1.10 (+10%) · stop = close × 0.90 (−10%) · max hold 60 days · reward/risk 1.00. The support zone is a 5-day/20-day MA band shown for reference; a close inside the band is recorded as a public Support-Zone Study observation (reference only, not a trading signal).'],
       ['<b>ETFs · new listings</b> — ETFs and leveraged products use the same six features; leveraged/inverse ETFs are capped at grade B with a volatility-decay warning. Stocks listed under 120 sessions have missing features treated as neutral (0) and show a “new listing” notice.'],
       ['<b>Tier Movers · 5 unified scores</b> — latest close (T) and prior session (T-1) scored by the same v8 95:5 engine. All five unified bars (long-term trend position, volume &amp; value flow, relative strength, momentum, valuation) enter the 100-point total; only the support zone stays reference information outside the score.']
     ],
     ja: [
       ['<b>v8 TrendFlow 95:5 統合 100点</b> — <b>TrendFlow 95%</b>（6つの主要ファクター：① 200日線の上 ② 250日高安レンジ内の位置 ③ 50日線 &gt; 200日線 ④ 5日/20日出来高比 ⑤ 5日/20日売買代金トレンド ⑥ 当日出来高比。z標準化平均を 100 × sigmoid(2.2 × z_bar) に変換し、200日線の下＋250日レンジ30〜60%の位置に −8点ペナルティ）＋ <b>補助 5%</b>（相対強度 RS・モメンタム RSI・バリュエーション PER/PBR の3軸平均 0〜100）。カードの5大統合バーは長期トレンド位置 47.5%・出来高・売買代金の流れ 47.5%・相対強度 1.67%・モメンタム 1.67%・バリュエーション 1.66% です。'],
       ['<b>評価</b> — 韓国 S ≥ 77.62 / A ≥ 51.46 / B ≥ 32.04、その他9市場 S ≥ 73.22 / A ≥ 64.32 / B ≥ 34.15、それ未満 C。境界は学習区間の分位15/35/65%で固定し、アウト・オブ・サンプルで検証（韓国5年 2022〜2026・米国10年 2017〜2026）。'],
-      ['<b>目標・損切り・保有</b> — 目標＝終値×1.10（+10%）・損切り＝終値×0.90（−10%）・最大保有60日・リスクリワード1.00。サポート参考帯は5日・20日線ベースの帯として参考表示し、終値が帯内に入るとトラッカーにエントリー・シグナルとして記録されます。'],
+      ['<b>目標・損切り・保有</b> — 目標＝終値×1.10（+10%）・損切り＝終値×0.90（−10%）・最大保有60日・リスクリワード1.00。サポート参考帯は5日・20日線ベースの帯として参考表示し、終値が帯内に入ると公開クオンツ研究（Support-Zone Study）の観察記録として残します（売買シグナルではありません）。'],
       ['<b>ETF・新規上場</b> — ETF・レバレッジも同じ6ファクターで採点し、レバレッジ・インバースETFは最大B評価・ボラティリティ減衰警告を適用。上場120営業日未満は欠損ファクターを中立（0）とし「上場初期」の案内を表示します。'],
       ['<b>格付変動(Tier Movers)・5大統合スコア</b> — 最新終値日(T)と前営業日(T-1)を同じv8 95:5エンジンで計算。カードの5大統合バー（長期トレンド位置・出来高・売買代金の流れ・相対強度・モメンタム・バリュエーション）はすべて100点の総合点に反映され、サポート参考帯のみスコア対象外の参考情報です。']
     ],
     zh: [
       ['<b>v8 TrendFlow 95:5 综合 100 分</b> — <b>TrendFlow 95%</b>（6 大核心因子：① 200 日均线上方 ② 250 日高低区间内位置 ③ 50 日均线 &gt; 200 日均线 ④ 5日/20日成交量比 ⑤ 5日/20日成交额趋势 ⑥ 当日成交量比；z 标准化均值经 100 × sigmoid(2.2 × z_bar) 映射，在“200 日均线下方且 250 日位置 30~60%”时扣 −8 分）＋ <b>辅助 5%</b>（相对强度 RS·动量 RSI·估值 PER/PBR 三轴均值 0~100）。卡片的 5 大统一条形为长期趋势位置 47.5%·成交量·成交额流向 47.5%·相对强度 1.67%·动量 1.67%·估值 1.66%。'],
       ['<b>等级</b> — 韩国 S ≥ 77.62 / A ≥ 51.46 / B ≥ 32.04；其余 9 个市场 S ≥ 73.22 / A ≥ 64.32 / B ≥ 34.15；其下为 C。门槛为训练区间 15/35/65 分位，固定后在样本外验证（韩国 5 年 2022~2026 · 美国 10 年 2017~2026）。'],
-      ['<b>目标·止损·持有</b> — 目标 = 收盘 × 1.10（+10%）· 止损 = 收盘 × 0.90（−10%）· 最长持有 60 天 · 盈亏比 1.00。支撑参考区为 5 日/20 日均线区间供参考，收盘落入区间内即记为追踪器入场信号。'],
+      ['<b>目标·止损·持有</b> — 目标 = 收盘 × 1.10（+10%）· 止损 = 收盘 × 0.90（−10%）· 最长持有 60 天 · 盈亏比 1.00。支撑参考区为 5 日/20 日均线区间供参考，收盘落入区间内即记为公开量化研究（Support-Zone Study）的观察记录，并非买卖信号。'],
       ['<b>ETF·新上市</b> — ETF·杠杆产品同样以 6 个因子评分；杠杆/反向 ETF 最高 B 级并附波动损耗警示。上市不足 120 个交易日时缺失因子按中性（0）处理并显示“上市初期”提示。'],
       ['<b>等级变动(Tier Movers)·5 大综合评分</b> — 最新收盘日(T)与上一交易日(T-1)用同一 v8 95:5 引擎计算。卡片的 5 大统一条形（长期趋势位置·成交量·成交额流向·相对强度·动量·估值）全部计入 100 分总分，仅支撑参考区为不计分的参考信息。']
     ],
     id: [
       ['<b>v8 TrendFlow 95:5 terpadu 100 poin</b> — <b>TrendFlow 95%</b> (6 fitur inti: ① di atas MA 200 hari ② posisi dalam rentang 250 hari ③ MA 50 &gt; MA 200 ④ rasio volume 5/20 hari ⑤ tren nilai transaksi 5/20 hari ⑥ rasio volume hari ini; rata-rata z dipetakan ke 100 × sigmoid(2.2 × z_bar), penalti −8 saat harga di bawah MA 200 dan di zona 30–60% rentang 250 hari) + <b>5% tambahan</b> (rata-rata kekuatan relatif RS, momentum RSI, valuasi PER/PBR 0–100). Lima batang terpadu: posisi tren jangka panjang 47.5% · volume &amp; arus nilai transaksi 47.5% · kekuatan relatif 1.67% · momentum 1.67% · valuasi 1.66%.'],
       ['<b>Peringkat</b> — Korea S ≥ 77.62 / A ≥ 51.46 / B ≥ 32.04; sembilan pasar lain S ≥ 73.22 / A ≥ 64.32 / B ≥ 34.15; di bawahnya C. Batas adalah persentil 15/35/65 periode latih yang dibekukan lalu diuji out-of-sample (Korea 5 tahun 2022–2026, AS 10 tahun 2017–2026).'],
-      ['<b>Target · stop · hold</b> — target = penutupan × 1.10 (+10%) · stop = penutupan × 0.90 (−10%) · maksimal 60 hari · R/R 1.00. Zona support adalah pita MA 5/20 hari untuk referensi; penutupan di dalam pita dicatat sebagai sinyal masuk tracker.'],
+      ['<b>Target · stop · hold</b> — target = penutupan × 1.10 (+10%) · stop = penutupan × 0.90 (−10%) · maksimal 60 hari · R/R 1.00. Zona support adalah pita MA 5/20 hari untuk referensi; penutupan di dalam pita dicatat sebagai observasi studi kuantitatif publik (Support-Zone Study), bukan sinyal trading.'],
       ['<b>ETF · IPO baru</b> — ETF dan produk leverage memakai 6 fitur yang sama; ETF leverage/inverse dibatasi peringkat B dengan peringatan peluruhan volatilitas. IPO < 120 sesi: fitur hilang dianggap netral (0) dan menampilkan info “IPO baru”.'],
       ['<b>Tier Movers · 5 skor terpadu</b> — penutupan terbaru (T) dan sesi sebelumnya (T-1) dihitung dengan mesin v8 95:5 yang sama. Kelima batang terpadu (posisi tren jangka panjang · volume &amp; arus nilai transaksi · kekuatan relatif · momentum · valuasi) masuk ke total 100 poin; hanya zona support yang tetap referensi di luar skor.']
     ]
@@ -2757,7 +2468,7 @@
   function rulesList() {
     return V8_RULES[state.lang] || V8_RULES.en;
   }
-  var FOOT_LINKS = [['track-record', 'nav_track_record'], ['methodology', 'nav_methodology'], ['glossary', 'nav_glossary'], ['about', 'nav_about'],
+  var FOOT_LINKS = [['track-record', 'nav_track_record'], ['methodology', 'nav_methodology'], ['glossary', 'nav_glossary'], ['about', 'nav_about'], ['contact', 'nav_contact'],
     ['privacy', 'nav_privacy'], ['terms', 'nav_terms'], ['disclaimer', 'nav_disclaimer']];
   var SITE_ORIGIN = 'https://stocktierglobal.com/';
   function isMiniHost() {
@@ -2774,7 +2485,8 @@
       { key: 'nav_track_record', href: 'track-record/' + q, foot: 'track-record' },
       { key: 'nav_methodology', href: 'methodology/' + q, foot: 'methodology' },
       { key: 'nav_glossary', href: 'glossary/' + q, foot: 'glossary' },
-      { key: 'nav_about', href: 'about/' + q, foot: 'about' }
+      { key: 'nav_about', href: 'about/' + q, foot: 'about' },
+      { key: 'nav_contact', href: 'contact/' + q, foot: 'contact' }
     ];
     var html = '';
     for (var i = 0; i < items.length; i++) {
@@ -3293,14 +3005,14 @@
         if (lg === 'ja') return '直近5営業日の外国人・機関純買い：同時 ' + f.both_buy_days + '日・単独 ' + f.single_buy_days + '日（外国人連続純買い ' + f.foreign_consec_buy + '日）· 出来高は20日平均比 ' + f.volume_ratio_pct + '%（' + st(f, 'volume_state') + '）';
         if (lg === 'zh') return '近5个交易日外资与机构净买入：同步 ' + f.both_buy_days + '日·单边 ' + f.single_buy_days + '日（外资连续净买入 ' + f.foreign_consec_buy + '日）· 成交量为20日平均的 ' + f.volume_ratio_pct + '%（' + st(f, 'volume_state') + '）';
         if (lg === 'id') return 'Beli bersih asing & institusi 5 sesi terakhir: gabungan ' + f.both_buy_days + 'h · tunggal ' + f.single_buy_days + 'h (asing beruntun ' + f.foreign_consec_buy + 'h) · Volume ' + f.volume_ratio_pct + '% rata-rata 20 hari (' + st(f, 'volume_state') + ')';
-        return 'Last 5 sessions foreign & institutional net buying: both ' + f.both_buy_days + 'd · single ' + f.single_buy_days + 'd (foreign streak ' + f.foreign_consec_buy + 'd) · Volume ' + f.volume_ratio_pct + '% of 20-day avg (' + st(f, 'volume_state') + ')';
+        return 'Last 5 sessions — institutional & foreign flows: both ' + f.both_buy_days + 'd · single ' + f.single_buy_days + 'd (foreign streak ' + f.foreign_consec_buy + 'd) · Volume ' + f.volume_ratio_pct + '% of 20-day avg (' + st(f, 'volume_state') + ')';
       }
       var s1;
       if (lg === 'ko') s1 = '거래대금 20일 평균 대비 ' + f.volume_ratio_pct + '% (' + st(f, 'volume_state') + ')';
       else if (lg === 'ja') s1 = '売買代金は20日平均比 ' + f.volume_ratio_pct + '%（' + st(f, 'volume_state') + '）';
       else if (lg === 'zh') s1 = '成交额为20日平均的 ' + f.volume_ratio_pct + '%（' + st(f, 'volume_state') + '）';
       else if (lg === 'id') s1 = 'Nilai transaksi ' + f.volume_ratio_pct + '% dari rata-rata 20 hari (' + st(f, 'volume_state') + ')';
-      else s1 = 'Trading value ' + f.volume_ratio_pct + '% of 20-day avg (' + st(f, 'volume_state') + ')';
+      else s1 = 'Turnover ' + f.volume_ratio_pct + '% of 20-day avg (' + st(f, 'volume_state') + ')';
       var s2;
       if (f.tv_trend_ratio_pct != null) {
         if (lg === 'ko') s2 = ' · 5일 거래대금 추세 ' + f.tv_trend_ratio_pct + '% (' + tvShort(f) + ')';
@@ -3319,7 +3031,7 @@
     if (s.model === 'etf4') return st(v, 'value_state');
     var parts = [t('verdict_word') + st(v, 'value_state')];
     if (v.per != null) {
-      var perTxt = 'PER ' + v.per.toFixed(2) + 'x';
+      var perTxt = (lg === 'en' ? 'P/E ' : 'PER ') + v.per.toFixed(2) + 'x';
       if (v.industry_per && v.industry_per > 0) {
         var pctv = Math.round((v.per / v.industry_per - 1) * 100);
         var sv = (pctv > 0 ? '+' : '') + pctv + '%';
@@ -3332,7 +3044,7 @@
       parts.push(perTxt);
     }
     if (v.pbr != null) {
-      var pbrTxt = 'PBR ' + v.pbr.toFixed(2) + 'x';
+      var pbrTxt = (lg === 'en' ? 'P/B ' : 'PBR ') + v.pbr.toFixed(2) + 'x';
       if (v.industry_pbr && v.industry_pbr > 0) {
         if (lg === 'ko') pbrTxt += ' (업종 평균 ' + v.industry_pbr.toFixed(2) + '배)';
         else if (lg === 'ja') pbrTxt += '（平均 ' + v.industry_pbr.toFixed(2) + '倍）';
@@ -3726,7 +3438,7 @@
     });
     if (s.flags.leveraged) pills.push([s.kind === 'inv' ? t('card_inv') : t('card_lev'), '#ffd08a', 'rgba(255,170,60,.16)', 'rgba(255,190,100,.6)']);
     if (s.flags.new_listing) pills.push([t('card_new', { n: s.history_days }), '#b9d8ff', 'rgba(96,165,250,.15)', 'rgba(120,180,255,.6)']);
-    if (s.prev && s.prev.grade !== s.grade) pills.push([t('card_prev') + ' ' + s.prev.grade + ' → ' + s.grade, gRank(s.grade) > gRank(s.prev.grade) ? '#ff9aa3' : '#9cc2ff', 'rgba(255,255,255,.07)', 'rgba(255,255,255,.25)']);
+    if (s.prev && s.prev.grade !== s.grade) pills.push([t('card_prev') + ' ' + s.prev.grade + ' → ' + s.grade, gRank(s.grade) > gRank(s.prev.grade) ? (L() ? '#86EFAC' : '#ff9aa3') : (L() ? '#FCA5A5' : '#9cc2ff'), 'rgba(255,255,255,.07)', 'rgba(255,255,255,.25)']);
 
     var singleSup = isSingleSupport(lv);
     var boxes = [
@@ -3957,7 +3669,7 @@
     var priceTxt = price(s.close, cur);
     ctx.font = '900 ' + m.priceFs + 'px ' + MONO; ctx.fillText(priceTxt, lx, plan.priceY);
     var pw = ctx.measureText(priceTxt).width;
-    ctx.font = '800 ' + m.chgFs + 'px ' + FONT; ctx.fillStyle = s.change_pct > 0 ? '#F6465D' : (s.change_pct < 0 ? '#4DA3FF' : '#94A3B8');
+    ctx.font = '800 ' + m.chgFs + 'px ' + FONT; ctx.fillStyle = s.change_pct > 0 ? chgColors().up : (s.change_pct < 0 ? chgColors().down : chgColors().flat);
     ctx.fillText(arrow(s.change_pct) + ' ' + pct(s.change_pct), lx + pw + 14, plan.priceY - Math.round(m.priceFs * 0.06));
     ctx.fillStyle = '#94A3B8'; ctx.font = '600 ' + m.prevFs + 'px ' + FONT;
     ctx.fillText(t('png_prev_close') + price(s.prev_close, cur) + ' (' + signedMoney(s.change, cur) + ')', lx, plan.prevY);
@@ -4220,7 +3932,7 @@
     gateBadges(s).forEach(function (b) { pills.push([b.detail, '#FFD08A', 'rgba(255,140,30,.22)', 'rgba(255,175,70,.8)']); });
     if (s.flags.leveraged) pills.push([s.kind === 'inv' ? t('card_inv') : t('card_lev'), '#ffd08a', 'rgba(255,170,60,.16)', 'rgba(255,190,100,.6)']);
     if (s.flags.new_listing) pills.push([t('card_new', { n: s.history_days }), '#b9d8ff', 'rgba(96,165,250,.15)', 'rgba(120,180,255,.6)']);
-    if (s.prev && s.prev.grade !== s.grade) pills.push([t('card_prev') + ' ' + s.prev.grade + ' → ' + s.grade, gRank(s.grade) > gRank(s.prev.grade) ? '#ff9aa3' : '#9cc2ff', 'rgba(255,255,255,.07)', 'rgba(255,255,255,.25)']);
+    if (s.prev && s.prev.grade !== s.grade) pills.push([t('card_prev') + ' ' + s.prev.grade + ' → ' + s.grade, gRank(s.grade) > gRank(s.prev.grade) ? (L() ? '#86EFAC' : '#ff9aa3') : (L() ? '#FCA5A5' : '#9cc2ff'), 'rgba(255,255,255,.07)', 'rgba(255,255,255,.25)']);
 
     var singleSup = isSingleSupport(lv);
     var boxes = [
@@ -4547,7 +4259,7 @@
       var priceTxt = price(s.close, cur);
       ctx.font = '900 ' + m.priceFs + 'px ' + MONO; ctx.fillText(priceTxt, PAD, plan.priceY);
       var pw = ctx.measureText(priceTxt).width;
-      ctx.font = '800 ' + m.chgFs + 'px ' + FONT; ctx.fillStyle = s.change_pct > 0 ? '#F6465D' : (s.change_pct < 0 ? '#4DA3FF' : '#94A3B8');
+      ctx.font = '800 ' + m.chgFs + 'px ' + FONT; ctx.fillStyle = s.change_pct > 0 ? chgColors().up : (s.change_pct < 0 ? chgColors().down : chgColors().flat);
       ctx.fillText(arrow(s.change_pct) + ' ' + pct(s.change_pct), PAD + pw + 14, plan.priceY - Math.round(m.priceFs * 0.06));
       ctx.restore();
     }

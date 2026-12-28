@@ -321,7 +321,7 @@ def flow_phrase(ind, scored):
         vs_ja, vs_zh = _tr(d["volume_state_en"])
         vs_id = _tr_id(d["volume_state_en"])
         parts_ko = [f"거래대금 20일 평균 대비 {vr:.0f}% ({d['volume_state']})"]
-        parts_en = [f"Trading value {vr:.0f}% of 20-day average ({d['volume_state_en']})"]
+        parts_en = [f"Turnover {vr:.0f}% of 20-day average ({d['volume_state_en']})"]
         parts_ja = [f"売買代金は20日平均比 {vr:.0f}%・{vs_ja}"]
         parts_zh = [f"成交额为20日平均的 {vr:.0f}%・{vs_zh}"]
         parts_id = [f"Nilai transaksi {vr:.0f}% dari rata-rata 20 hari ({vs_id})"]
@@ -392,12 +392,12 @@ def value_phrase(ind, scored, model="five", region="KR"):
 
     if per is None or per <= 0:
         if v.get("eps") is not None and v["eps"] <= 0:
-            return _b("적자 구간, PER 산출 제한 · 가치 5점 중립", "Loss-making — PER not applicable; valuation neutral (5 pts)",
-                      "赤字局面のためPER算出制限 · バリュエーション5点は中立", "亏损区间，PER无法计算 · 估值5分中性",
-                      "Merugi — PER tidak berlaku; valuasi netral (5 poin)")
-        return _b("밸류에이션 데이터 부족 · 가치 5점 중립", "Valuation data unavailable — neutral (5 pts)",
-                  "バリュエーションデータ不足 · バリュエーション5点は中立", "估值数据不足 · 估值5分中性",
-                  "Data valuasi tidak tersedia — netral (5 poin)")
+            return _b("적자 구간, PER 산출 제한 · 가치 50 중립", "Loss-making — P/E not applicable; valuation neutral (50)",
+                      "赤字局面のためPER算出制限 · バリュエーション50は中立", "亏损区间，PER无法计算 · 估值50中性",
+                      "Merugi — PER tidak berlaku; valuasi netral (50 poin)")
+        return _b("밸류에이션 데이터 부족 · 가치 50 중립", "Valuation data unavailable — neutral (50)",
+                  "バリュエーションデータ不足 · バリュエーション50は中立", "估值数据不足 · 估值50中性",
+                  "Data valuasi tidak tersedia — netral (50 poin)")
 
     def seg_ko(label, val, ind_val, rel):
         if rel is None or not ind_val:
@@ -451,14 +451,14 @@ def value_phrase(ind, scored, model="five", region="KR"):
 
     if pbr is None or pbr <= 0:
         return _b(seg_ko("PER", per, ind_per, rel_per) + " · PBR 미산출",
-                  seg_en("PER", per, ind_per, rel_per) + " · PBR n/a",
+                  seg_en("P/E", per, ind_per, rel_per) + " · P/B n/a",
                   seg_ja("PER", per, ind_per, rel_per) + " · PBR未算出",
                   seg_zh("PER", per, ind_per, rel_per) + " · PBR未计算",
                   seg_id("PER", per, ind_per, rel_per) + " · PBR n/a")
     dev_per = abs((rel_per or 1) - 1)
     dev_pbr = abs((rel_pbr or 1) - 1)
     pk = seg_ko("PER", per, ind_per, rel_per) if dev_per >= dev_pbr else seg_ko("PBR", pbr, ind_pbr, rel_pbr)
-    pe = seg_en("PER", per, ind_per, rel_per) if dev_per >= dev_pbr else seg_en("PBR", pbr, ind_pbr, rel_pbr)
+    pe = seg_en("P/E", per, ind_per, rel_per) if dev_per >= dev_pbr else seg_en("P/B", pbr, ind_pbr, rel_pbr)
     pj = seg_ja("PER", per, ind_per, rel_per) if dev_per >= dev_pbr else seg_ja("PBR", pbr, ind_pbr, rel_pbr)
     pz = seg_zh("PER", per, ind_per, rel_per) if dev_per >= dev_pbr else seg_zh("PBR", pbr, ind_pbr, rel_pbr)
     pi = seg_id("PER", per, ind_per, rel_per) if dev_per >= dev_pbr else seg_id("PBR", pbr, ind_pbr, rel_pbr)
@@ -471,7 +471,7 @@ def value_phrase(ind, scored, model="five", region="KR"):
         id_parts.append(f"imbal hasil dividen {divy:.2f}%")
     elif dev_per >= 0.05 or dev_pbr >= 0.05:
         ko_parts.append(seg_ko("PBR", pbr, ind_pbr, rel_pbr) if dev_per >= dev_pbr else seg_ko("PER", per, ind_per, rel_per))
-        en_parts.append(seg_en("PBR", pbr, ind_pbr, rel_pbr) if dev_per >= dev_pbr else seg_en("PER", per, ind_per, rel_per))
+        en_parts.append(seg_en("P/B", pbr, ind_pbr, rel_pbr) if dev_per >= dev_pbr else seg_en("P/E", per, ind_per, rel_per))
         ja_parts.append(seg_ja("PBR", pbr, ind_pbr, rel_pbr) if dev_per >= dev_pbr else seg_ja("PER", per, ind_per, rel_per))
         zh_parts.append(seg_zh("PBR", pbr, ind_pbr, rel_pbr) if dev_per >= dev_pbr else seg_zh("PER", per, ind_per, rel_per))
         id_parts.append(seg_id("PBR", pbr, ind_pbr, rel_pbr) if dev_per >= dev_pbr else seg_id("PER", per, ind_per, rel_per))
@@ -614,7 +614,7 @@ def v8_flow_phrase(f):
     vr, tv, dv = f.get("vr5"), f.get("tvt"), f.get("dayvol")
     a, b, c = _v8_num(vr), _v8_num(tv), _v8_num(dv)
     ko = f"5일/20일 거래량 비율 {a} · 5일/20일 거래대금 추세 {b} · 당일 거래량 비율 {c}"
-    en = f"5d/20d volume ratio {a} · 5d/20d trading-value trend {b} · today's volume ratio {c}"
+    en = f"5d/20d volume ratio {a} · 5d/20d turnover trend {b} · today's volume ratio {c}"
     ja = f"5日/20日出来高比 {a} · 5日/20日売買代金トレンド {b} · 当日出来高比 {c}"
     zh = f"5日/20日成交量比 {a} · 5日/20日成交额趋势 {b} · 当日成交量比 {c}"
     idt = f"rasio volume 5h/20h {a} · tren nilai transaksi 5h/20h {b} · rasio volume hari ini {c}"

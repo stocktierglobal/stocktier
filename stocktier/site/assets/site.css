@@ -24,6 +24,10 @@
   --maxw: 920px;
   --wide: 1040px;
 }
+
+/* US / global convention for English mode: gain = green, loss = red.
+   Other language modes keep the East-Asian convention (gain red, loss blue). */
+html[lang="en"] { --up: #22C55E; --down: #EF4444; }
 * { box-sizing: border-box; }
 html, body { margin: 0; padding: 0; }
 html { background: var(--ground); scroll-behavior: smooth; scroll-padding-top: 76px; }

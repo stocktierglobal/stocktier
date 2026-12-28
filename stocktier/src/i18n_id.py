@@ -316,7 +316,7 @@ def peer_label_tr_id(en_label, ko_label, region):
     m = re.match(r"^(.+) universe average$", en)
     if m:
         return f"rata-rata seluruh pasar {rl}"
-    if en == "PER/PBR not applied (ETF)":
+    if en == "P/E / P/B not applied (ETF)":
         return "PER/PBR tidak berlaku (ETF)"
     v = tr_id(en)
     if v is not None:

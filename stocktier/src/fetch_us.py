@@ -544,7 +544,7 @@ def main():
                 reasons.append("레버리지" if r["kind"] == "lev" else "인버스")
                 reasons.append("최대 B등급 상한·이탈폭 상한·일간 수익률 감쇠 경고 적용")
             elif r["kind"] == "etf":
-                reasons.append("일반 ETF 4축 배점(추세 30·상대강도 30·거래대금 25·모멘텀 15), 개별주 PER/PBR 미적용")
+                reasons.append("일반 ETF v8 TrendFlow 95:5(6대 핵심 지표), 개별주 P/E·P/B는 점수 미반영")
             if not reasons:
                 continue
             bn = bench_names.get(r["benchmark"], {}).get("name", r["benchmark"])

@@ -52,42 +52,42 @@ groups:
   name_ja: テクノロジー・資本財
   name_zh: 科技·工业
   expect: 13
-  rule: 기술·산업재 13종목 — 반도체 장비·산업 자동화·항공우주·방산 대표주 · 5축 100점, 거래대금·자금유입 25점
+  rule: 기술·산업재 13종목 — 반도체 장비·산업 자동화·항공우주·방산 대표주 · v8 TrendFlow 95:5 통합 점수
 - key: luxury
   name: 명품·소비재
   name_en: Luxury · Consumer
   name_ja: ラグジュアリー・消費財
   name_zh: 奢侈品·消费
   expect: 12
-  rule: 명품·소비재 12종목 — 명품·화장품·식음료·자동차 대표주 · 5축 100점, 거래대금·자금유입 25점
+  rule: 명품·소비재 12종목 — 명품·화장품·식음료·자동차 대표주 · v8 TrendFlow 95:5 통합 점수
 - key: finance
   name: 금융·보험
   name_en: Finance · Insurance
   name_ja: 金融・保険
   name_zh: 金融·保险
   expect: 10
-  rule: 금융·보험 10종목 — 보험·은행·거래소 대표주 · 5축 100점, 거래대금·자금유입 25점
+  rule: 금융·보험 10종목 — 보험·은행·거래소 대표주 · v8 TrendFlow 95:5 통합 점수
 - key: health
   name: 헬스케어·제약
   name_en: Healthcare · Pharma
   name_ja: ヘルスケア・医薬
   name_zh: 医疗健康·医药
   expect: 7
-  rule: 헬스케어·제약 7종목 — 제약·비만약·CDMO 대표주 · 5축 100점, 거래대금·자금유입 25점
+  rule: 헬스케어·제약 7종목 — 제약·비만약·CDMO 대표주 · v8 TrendFlow 95:5 통합 점수
 - key: energy
   name: 에너지·소재·유틸리티
   name_en: Energy · Materials · Utilities
   name_ja: エネルギー・素材・公益
   name_zh: 能源·材料·公用事业
   expect: 9
-  rule: 에너지·소재·유틸리티 9종목 — 석유화학·산업가스·건축소재·발전 대표주 · 5축 100점, 거래대금·자금유입 25점
+  rule: 에너지·소재·유틸리티 9종목 — 석유화학·산업가스·건축소재·발전 대표주 · v8 TrendFlow 95:5 통합 점수
 - key: telecom
   name: 통신·생활용품
   name_en: Telecom · Consumer Staples
   name_ja: 通信・生活必需品
   name_zh: 通信·生活必需品
   expect: 4
-  rule: 통신·생활용품 4종목 — 통신·생활용품·담배 대표주 · 5축 100점, 거래대금·자금유입 25점
+  rule: 통신·생활용품 4종목 — 통신·생활용품·담배 대표주 · v8 TrendFlow 95:5 통합 점수
 universe:
 - market: EU
   file: config/universe/eu.csv

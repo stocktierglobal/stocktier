@@ -56,7 +56,9 @@
       <a href="../methodology/"><span data-lang="ko">방법론</span><span data-lang="en">Methodology</span><span data-lang="ja">方法論</span><span data-lang="zh">计算方法</span></a>
       <a href="../glossary/"><span data-lang="ko">용어사전</span><span data-lang="en">Glossary</span><span data-lang="ja">用語集</span><span data-lang="zh">指标词典</span></a>
       <a href="../about/"><span data-lang="ko">소개</span><span data-lang="en">About</span><span data-lang="ja">紹介</span><span data-lang="zh">关于</span></a>
-    </nav>
+    
+      <a href="../contact/" class="has-id"><span data-lang="ko">문의</span><span data-lang="en">Contact</span><span data-lang="ja">お問い合わせ</span><span data-lang="zh">联系我们</span><span data-lang="id">Kontak</span></a>
+
     <div class="lang-switch" role="group" aria-label="Language">
       <button type="button" data-set-lang="en" aria-pressed="true">EN</button>
       <button type="button" data-set-lang="ko" aria-pressed="false">KO</button>
@@ -84,7 +86,7 @@
   <h2>1. 정보의 성격과 한계</h2>
   <ul>
     <li>Stocktier Global의 티어(S·A·B·C), 100점 점수, 축별 판정, 핵심 포인트, 지지·저항·이탈 참고선, 손익비는 <b>정해진 산식에 따른 기계적 계산 결과</b>입니다.</li>
-    <li>산식은 추세·위치 25점, 지수 대비 상대강도 25점, 수급·거래량 25점, 모멘텀 15점, 가치 10점(ETF는 4축)을 합산하고 게이트·방어 규칙을 적용합니다. 자세한 내용은 <a href="../methodology/">산출 방법론<span data-lang="ja">方法論</span><span data-lang="zh">计算方法</span></a>에 공개되어 있습니다.</li>
+    <li>산식은 <b>v8-trendflow-1.1 95:5 통합 점수</b>입니다. TrendFlow 6대 핵심 지표(200일선 위 · 250일 고저 범위 위치 · 50일선 &gt; 200일선 · 5일/20일 거래량 비율 · 5일/20일 거래대금 추세 · 당일 거래량 비율)가 95%를, 지수 대비 상대강도 · 모멘텀(RSI) · 밸류에이션(PER·PBR) 보조 3축이 5%를 차지합니다. 등급은 시장별 고정 점수 경계(한국 77.62/51.46/32.04 · 그 외 9개 시장 73.22/64.32/34.15)로 정하며, 레버리지·인버스 ETF만 최대 B등급 상한을 적용합니다. 목표 +10% · 손절 −10% · 최대 보유 60일 기준이며, 자세한 내용은 <a href="../methodology/">산출 방법론<span data-lang="ja">方法論</span><span data-lang="zh">计算方法</span></a>에 공개되어 있습니다.</li>
     <li>점수가 높다는 것은 특정 시점의 가격·거래량·밸류에이션 상태가 정량 기준에 부합한다는 의미일 뿐, <b>매수·매도를 권유하는 것이 아니며 수익을 보장하지 않습니다.</b></li>
     <li>정량 지표는 본질적으로 <b>후행성</b>이 있어, 시장 급변·뉴스·공시·정책 변화를 실시간으로 반영하지 못할 수 있습니다.</li>
   </ul>
@@ -164,7 +166,7 @@
   <h2>1. Nature and limits of the information</h2>
   <ul>
     <li>Tiers (S/A/B/C), the 100-point score, axis verdicts, key points, support/resistance/exit lines and risk/reward figures are <b>mechanical results of a published formula</b>.</li>
-    <li>The formula sums trend &amp; position 25, relative strength vs index 25, volume &amp; flow 25, momentum 15 and valuation 10 (four axes for ETFs), then applies gates and guardrails. The full rules are published in the <a href="../methodology/">Methodology<span data-lang="ja">方法論</span><span data-lang="zh">计算方法</span></a>.</li>
+    <li>The formula is the <b>v8-trendflow-1.1 95:5 unified score</b>: six TrendFlow core features (above 200-day MA · 250-day range position · 50-day MA &gt; 200-day MA · 5d/20d volume ratio · 5d/20d turnover trend · today's volume ratio) carry 95%, and three auxiliary axes (relative strength vs index · momentum (RSI) · valuation (P/E, P/B)) carry 5%. Grades come from fixed per-market score cut-offs (Korea 77.62 / 51.46 / 32.04 · other nine markets 73.22 / 64.32 / 34.15); only leveraged/inverse ETFs are capped at grade B. Target +10% · stop −10% · maximum hold 60 days. The full rules are published in the <a href="../methodology/">Methodology<span data-lang="ja">方法論</span><span data-lang="zh">计算方法</span></a>.</li>
     <li>A high score only means the price, volume and valuation state matched the quantitative criteria at that moment. It is <b>not a solicitation to buy or sell and does not guarantee returns</b>.</li>
     <li>Quantitative indicators are inherently <b>backward-looking</b> and may not capture sudden market moves, news, disclosures or policy changes in real time.</li>
   </ul>
@@ -172,33 +174,33 @@
   <h2>2. Data sources and updates</h2>
   <div class="table-wrap">
     <table>
-      <thead><tr><td><b>Korea (KR)</b></td><td>NAVER Finance public API — daily OHLCV, foreign/institutional/retail net buying over 5 sessions, PER · PBR · EPS, industry data, KOSPI · KOSDAQ indices</td><td>Weekdays (Mon–Fri) 18:10 KST</td></tr>
-        <tr><td><b>United States (US)</b></td><td>Yahoo Finance Chart API (daily OHLCV), quoteSummary (PER · PBR · EPS · dividend yield · market cap · sector), major index daily closes</td><td>Tue–Sat 07:30 KST</td></tr>
-        <tr><td><b>Japan (JP)</b></td><td>Yahoo Finance Chart API (daily OHLCV), quoteSummary (PER · PBR · EPS · dividend yield · market cap · sector), Nikkei 225 daily closes</td><td>Weekdays (Mon–Fri) 16:10 KST</td></tr>
-        <tr><td><b>Hong Kong / China (HK)</b></td><td>Hong Kong-listed Chinese &amp; Hong Kong leaders (HKEX) — Yahoo Finance Chart API (daily OHLCV), quoteSummary (PER · PBR · EPS · dividend yield · market cap · sector), Hang Seng Index and Hang Seng China Enterprises Index daily closes</td><td>Weekdays (Mon–Fri) 17:40 KST</td></tr>
-        <tr><td><b>Taiwan (TW)</b></td><td>Yahoo Finance Chart API (daily OHLCV), quoteSummary, TAIEX (TWII) daily closes</td><td>Weekdays (Mon–Fri) 15:00 KST</td></tr>
-        <tr><td><b>India (IN)</b></td><td>Yahoo Finance Chart API (daily OHLCV), quoteSummary, Nifty 50 daily closes</td><td>Weekdays (Mon–Fri) 18:00 KST</td></tr>
-        <tr><td><b>Canada (CA)</b></td><td>Yahoo Finance Chart API (daily OHLCV), quoteSummary, S&amp;P/TSX Composite daily closes</td><td>Tue–Sat 08:10 KST</td></tr>
-        <tr><td><b>Australia (AU)</b></td><td>Yahoo Finance Chart API (daily OHLCV), quoteSummary, S&amp;P/ASX 200 daily closes</td><td>Weekdays (Mon–Fri) 15:10 KST</td></tr>
-        <tr><td><b>Europe (EU)</b></td><td>Yahoo Finance Chart API (daily OHLCV), quoteSummary, STOXX Europe 600 · Euro Stoxx 50 · FTSE 100 daily closes</td><td>Tue–Sat 08:20 KST</td></tr>
-        <tr><td><b>Indonesia (ID)</b></td><td>Yahoo Finance Chart API (daily OHLCV), quoteSummary, IDX Composite (JKSE) daily closes</td><td>Weekdays (Mon–Fri) 17:00 KST</td></tr>
+      <thead><tr><td><b>Korea (KR)</b></td><td>NAVER Finance public API — daily OHLCV, institutional, foreign and retail net flows over 5 sessions, P/E · P/B · EPS, industry data, KOSPI · KOSDAQ indices</td><td>Weekdays (Mon–Fri) 18:10 KST (09:10 UTC)</td></tr>
+        <tr><td><b>United States (US)</b></td><td>Yahoo Finance Chart API (daily OHLCV), quoteSummary (P/E · P/B · EPS · dividend yield · market cap · sector), major index daily closes</td><td>Tue–Sat 07:30 KST (22:30 UTC, prior day)</td></tr>
+        <tr><td><b>Japan (JP)</b></td><td>Yahoo Finance Chart API (daily OHLCV), quoteSummary (P/E · P/B · EPS · dividend yield · market cap · sector), Nikkei 225 daily closes</td><td>Weekdays (Mon–Fri) 16:10 KST (07:10 UTC)</td></tr>
+        <tr><td><b>Hong Kong / China (HK)</b></td><td>Hong Kong-listed Chinese &amp; Hong Kong leaders (HKEX) — Yahoo Finance Chart API (daily OHLCV), quoteSummary (P/E · P/B · EPS · dividend yield · market cap · sector), Hang Seng Index and Hang Seng China Enterprises Index daily closes</td><td>Weekdays (Mon–Fri) 17:40 KST (08:40 UTC)</td></tr>
+        <tr><td><b>Taiwan (TW)</b></td><td>Yahoo Finance Chart API (daily OHLCV), quoteSummary, TAIEX (TWII) daily closes</td><td>Weekdays (Mon–Fri) 15:00 KST (06:00 UTC)</td></tr>
+        <tr><td><b>India (IN)</b></td><td>Yahoo Finance Chart API (daily OHLCV), quoteSummary, Nifty 50 daily closes</td><td>Weekdays (Mon–Fri) 18:00 KST (09:00 UTC)</td></tr>
+        <tr><td><b>Canada (CA)</b></td><td>Yahoo Finance Chart API (daily OHLCV), quoteSummary, S&amp;P/TSX Composite daily closes</td><td>Tue–Sat 08:10 KST (23:10 UTC, prior day)</td></tr>
+        <tr><td><b>Australia (AU)</b></td><td>Yahoo Finance Chart API (daily OHLCV), quoteSummary, S&amp;P/ASX 200 daily closes</td><td>Weekdays (Mon–Fri) 15:10 KST (06:10 UTC)</td></tr>
+        <tr><td><b>Europe (EU)</b></td><td>Yahoo Finance Chart API (daily OHLCV), quoteSummary, STOXX Europe 600 · Euro Stoxx 50 · FTSE 100 daily closes</td><td>Tue–Sat 08:20 KST (23:20 UTC, prior day)</td></tr>
+        <tr><td><b>Indonesia (ID)</b></td><td>Yahoo Finance Chart API (daily OHLCV), quoteSummary, IDX Composite (JKSE) daily closes</td><td>Weekdays (Mon–Fri) 17:00 KST (08:00 UTC)</td></tr>
       </tbody>
     </table>
   </div>
   <ul>
     <li>Data is collected and calculated automatically, so <b>delays, omissions, errors or temporary gaps</b> can occur.</li>
     <li>The as-of date follows the latest regular-session close in each market; on market holidays the previous close date and data are kept.</li>
-    <li>On US early-close days, volume is normalised to a 6.5-hour session; extended-hours trading is not reflected.</li>
+    <li>On US early-close days, volume is normalized to a 6.5-hour session; extended-hours trading is not reflected.</li>
     <li>Before making any decision, always check <b>official quotes and disclosures</b> from your broker or the exchange.</li>
   </ul>
 
   <h2>3. Notes on interpreting indicators</h2>
   <h3>Moving averages, Bollinger Bands, RSI, ATR</h3>
   <p>Technical indicators are statistical summaries of past prices. The same reading can mean different things across market regimes, industries and instruments, and signals can conflict.</p>
-  <h3>Investor flow and trading value</h3>
-  <p>Korean flow uses a five-session snapshot; US, Japanese and Hong Kong/China stocks use trading value and fund-flow trend because daily investor-level flow is limited. Neither predicts future buying or selling.</p>
-  <h3>Valuation (PER · PBR)</h3>
-  <p>Industry and sector averages are cap-weighted harmonic means; loss-making or unavailable values are treated as neutral. Accounting standards, one-off items and growth stage can change what PER and PBR mean.</p>
+  <h3>Investor flow and turnover</h3>
+  <p>Korean flow uses a five-session snapshot; US, Japanese and Hong Kong/China stocks use turnover and fund-flow trend because daily investor-level flow is limited. Neither predicts future buying or selling.</p>
+  <h3>Valuation (P/E · P/B)</h3>
+  <p>Industry and sector averages are cap-weighted harmonic means; loss-making or unavailable values are treated as neutral. Accounting standards, one-off items and growth stage can change what P/E and P/B mean.</p>
   <h3>Support, resistance, exit lines and risk/reward</h3>
   <p>Reference lines are price zones derived from moving averages, Bollinger Bands and ATR — there is no guarantee support or resistance will hold. The exit distance is clamped to −4% to −8% below the support average, which may differ from the actual range; a notice is shown when this applies.</p>
 
@@ -238,7 +240,7 @@
     <p class="lead">Stocktier Global が提供するすべての点数・評価・参考線・解説文は、公開相場と開示情報を使った定量的な計算の参考値です。売買推薦・投資助言・収益保証ではなく、投資判断と結果の責任は投資家ご本人にあります。</p>
   </div>
   <ul>
-    <li><b>情報の性質</b> — 評価は定められた算式（5軸 100点＋ゲート）による機械的計算結果で、将来の収益を保証しません。定量指標は本質的に遅行的で、急変・ニュース・開示をリアルタイムに反映できないことがあります。</li>
+    <li><b>情報の性質</b> — 評価は v8 TrendFlow 95:5 の統合スコア（6大コアファクター 95% ＋ 補助3軸 5%）を市場別の固定境界で分けたもので、将来の収益を保証しません。定量指標は本質的に遅行的で、急変・ニュース・開示をリアルタイムに反映できないことがあります。</li>
     <li><b>データの出典と更新</b> — 各市場の終値後に公開 API・Yahoo Finance の日足 OHLCV とファンダメンタルで更新します。遅延・欠損・誤りが生じることがあり、休場日は直近の終値日を維持します。投資判断の前に証券会社や取引所の公式相場・開示をご確認ください。</li>
     <li><b>指標の解釈</b> — 移動平均・ボリンジャーバンド・RSI・ATR・需給・売買代金・PER/PBR は各々の限界を持ちます。単一の指標や点数だけで判断しないでください。</li>
     <li><b>レバレッジ・インバース ETF</b> — 日次リセットによるボラティリティ減衰のリスクがあり、長期保有に適さない場合があります。評価は最大 B に制限されます。</li>
@@ -256,7 +258,7 @@
     <p class="lead">Stocktier Global 提供的所有分数、等级、参考线与解说文字均为基于公开行情与披露信息的量化计算参考值，不构成买卖推荐、投资建议或收益保证，投资判断与结果由投资者本人负责。</p>
   </div>
   <ul>
-    <li><b>信息性质</b> — 等级是依据既定公式（五轴100分＋门槛）的机械计算结果，不保证未来收益。量化指标具有滞后性，可能无法及时反映市场突变、新闻与公告。</li>
+    <li><b>信息性质</b> — 等级依据 v8 TrendFlow 95:5 综合评分（六大核心因子 95% ＋ 辅助三轴 5%）按市场固定门槛划分，为机械计算结果，不保证未来收益。量化指标具有滞后性，可能无法及时反映市场突变、新闻与公告。</li>
     <li><b>数据来源与更新</b> — 在每个市场收盘后使用公开 API 与 Yahoo Finance 的日线 OHLCV 及基本面数据更新，可能出现延迟、缺失或错误；休市日维持最近收盘日数据。投资决策前请以券商或交易所的官方行情与公告为准。</li>
     <li><b>指标解读</b> — 均线、布林带、RSI、ATR、资金、成交额与 PER/PBR 各有局限，请勿仅凭单一指标或分数判断。</li>
     <li><b>杠杆·反向 ETF</b> — 存在每日重置造成的波动衰减风险，可能不适合长期持有，其等级最高为 B。</li>
@@ -277,12 +279,13 @@
       <a href="../methodology/"><span data-lang="ko">산출 방법론</span><span data-lang="en">Methodology</span><span data-lang="ja">算出方法</span><span data-lang="zh">计算方法</span></a><span class="dot">·</span>
       <a href="../glossary/"><span data-lang="ko">지표 용어사전</span><span data-lang="en">Glossary</span><span data-lang="ja">指標用語集</span><span data-lang="zh">指标词典</span></a><span class="dot">·</span>
       <a href="../about/"><span data-lang="ko">소개</span><span data-lang="en">About</span><span data-lang="ja">紹介</span><span data-lang="zh">关于</span></a><span class="dot">·</span>
+      <a href="../contact/" class="has-id"><span data-lang="ko">문의</span><span data-lang="en">Contact</span><span data-lang="ja">お問い合わせ</span><span data-lang="zh">联系我们</span><span data-lang="id">Kontak</span></a><span class="dot">·</span>
       <a href="../privacy/"><span data-lang="ko">개인정보처리방침</span><span data-lang="en">Privacy</span><span data-lang="ja">プライバシーポリシー</span><span data-lang="zh">隐私政策</span></a><span class="dot">·</span>
       <a href="../terms/"><span data-lang="ko">이용약관</span><span data-lang="en">Terms</span><span data-lang="ja">利用規約</span><span data-lang="zh">服务条款</span></a><span class="dot">·</span>
       <a href="../disclaimer/"><span data-lang="ko">투자 유의·면책</span><span data-lang="en">Disclaimer</span><span data-lang="ja">投資上の注意・免責</span><span data-lang="zh">投资提示·免责声明</span></a><span class="dot">·</span>
       <a href="../charttier/">🎮 ChartTier</a><span class="dot">·</span>
       <a href="https://x.com/Stocktierglobal" target="_blank" rel="noopener noreferrer">𝕏 @Stocktierglobal</a>
-    </nav>
+    
     <p class="foot-disc"><span data-lang="ko">본 페이지는 공개 시세 기반 정량 계산 참고치이며 매매 추천·투자 자문이 아닙니다. 최종 판단과 책임은 투자자 본인에게 있습니다.</span><span data-lang="en">Reference figures are quantitative calculations from public market data, not investment advice or a recommendation. Final decisions and responsibility rest with the investor.</span><span data-lang="ja">本ページは公開相場に基づく定量的な計算の参考値であり、売買推奨・投資助言ではありません。最終判断と責任は投資家ご本人にあります。</span><span data-lang="zh">本页面为基于公开行情的量化计算参考值，不构成买卖推荐或投资建议。最终判断与责任由投资者本人承担。</span></p>
     <div class="foot-copy"><span>© 2026 Stocktier Global · stocktierglobal.com</span></div>
   </div>

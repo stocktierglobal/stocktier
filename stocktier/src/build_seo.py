@@ -32,11 +32,12 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = os.path.join(ROOT, "site")
 DATA_JSON = os.path.join(SITE, "data", "global_latest.json")
 DOMAIN = "https://stocktierglobal.com"
-GUIDE_SLUGS = ["methodology", "glossary", "about", "privacy", "terms", "disclaimer"]
+GUIDE_SLUGS = ["methodology", "glossary", "about", "contact", "privacy", "terms", "disclaimer"]
 GUIDE_TITLES = {
     "methodology": "산출 방법론",
     "glossary": "지표 용어사전",
     "about": "소개",
+    "contact": "문의",
     "privacy": "개인정보처리방침",
     "terms": "이용약관",
     "disclaimer": "투자 유의·면책",
@@ -56,10 +57,12 @@ GUIDE_TITLES_EN = {
     "methodology": "Methodology",
     "glossary": "Glossary",
     "about": "About",
+    "contact": "Contact",
     "privacy": "Privacy",
     "terms": "Terms",
     "disclaimer": "Disclaimer",
 }
+CONTACT_LABELS = {"ko": "문의", "en": "Contact", "ja": "お問い合わせ", "zh": "联系我们", "id": "Kontak"}
 FAVICON = ('<link rel="icon" href="/favicon.ico" sizes="any">\n'
            '<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">\n'
            '<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">\n'
@@ -368,8 +371,8 @@ UI = {
     },
 }
 
-GUIDE_TITLES_JA = {"methodology": "算出方法", "glossary": "指標用語集", "about": "紹介", "privacy": "プライバシーポリシー", "terms": "利用規約", "disclaimer": "投資上の注意・免責"}
-GUIDE_TITLES_ZH = {"methodology": "计算方法", "glossary": "指标词典", "about": "关于", "privacy": "隐私政策", "terms": "服务条款", "disclaimer": "投资提示·免责声明"}
+GUIDE_TITLES_JA = {"methodology": "算出方法", "glossary": "指標用語集", "about": "紹介", "contact": "お問い合わせ", "privacy": "プライバシーポリシー", "terms": "利用規約", "disclaimer": "投資上の注意・免責"}
+GUIDE_TITLES_ZH = {"methodology": "计算方法", "glossary": "指标词典", "about": "关于", "contact": "联系我们", "privacy": "隐私政策", "terms": "服务条款", "disclaimer": "投资提示·免责声明"}
 
 
 def z(text, mk):
@@ -417,6 +420,11 @@ def _track_record_spans():
     return "".join(f'<span data-lang="{lg}">{e(TRACK_RECORD_LABELS[lg])}</span>' for lg in ("ko", "en", "ja", "zh", "id"))
 
 
+def contact_link(prefix):
+    spans = "".join(f'<span data-lang="{lg}">{e(CONTACT_LABELS[lg])}</span>' for lg in ("ko", "en", "ja", "zh", "id"))
+    return f'<a href="{prefix}contact/" class="has-id">{spans}</a>'
+
+
 def header_html(prefix, active=None):
     def nav(slug, href):
         cur = ' aria-current="page"' if active == slug else ""
@@ -437,6 +445,7 @@ def header_html(prefix, active=None):
       {nav("methodology", prefix + "methodology/")}
       {nav("glossary", prefix + "glossary/")}
       {nav("about", prefix + "about/")}
+      {contact_link(prefix)}
     </nav>
     <div class="lang-switch" role="group" aria-label="Language">
       <button type="button" data-set-lang="en" aria-pressed="true">EN</button>
@@ -460,6 +469,8 @@ def footer_html(prefix):
             return ui("KR", lg)["nav_board"]
         if slug == "track-record":
             return TRACK_RECORD_LABELS[lg]
+        if slug == "contact":
+            return CONTACT_LABELS[lg]
         if lg == "ko":
             return GUIDE_TITLES[slug]
         if lg == "en":
@@ -470,9 +481,9 @@ def footer_html(prefix):
 
     parts = []
     for href, slug in links:
-        lgs = ("ko", "en", "ja", "zh", "id") if slug == "track-record" else LANGS4
+        lgs = ("ko", "en", "ja", "zh", "id") if slug in ("track-record", "contact") else LANGS4
         spans = "".join(f'<span data-lang="{lg}">{e(label(slug, lg))}</span>' for lg in lgs)
-        cls = ' class="has-id"' if slug == "track-record" else ""
+        cls = ' class="has-id"' if slug in ("track-record", "contact") else ""
         parts.append(f'<a href="{prefix}{href}"{cls}>{spans}</a>')
     nav = '<span class="dot">·</span>'.join(parts)
     nav += f'<span class="dot">·</span><a href="{prefix}charttier/">🎮 ChartTier</a>'
@@ -550,7 +561,7 @@ V8_LABELS = {
     "pos250": ("250일 범위 위치", "250-day range position", "250日レンジ内位置", "250日区间内位置"),
     "a50": ("50일선 > 200일선", "50-day MA > 200-day MA", "50日線 > 200日線", "50日均线 > 200日均线"),
     "vr5": ("5/20일 거래량 비율", "5d/20d volume ratio", "5/20日出来高比", "5/20日成交量比"),
-    "tvt": ("5/20일 거래대금 추세", "5d/20d trading-value trend", "5/20日売買代金トレンド", "5/20日成交额趋势"),
+    "tvt": ("5/20일 거래대금 추세", "5d/20d turnover trend", "5/20日売買代金トレンド", "5/20日成交额趋势"),
     "dayvol": ("당일 거래량 비율", "Today's volume ratio", "当日出来高比", "当日成交量比"),
 }
 V8_ORDER = ("abv200", "pos250", "a50", "vr5", "tvt", "dayvol")
@@ -994,7 +1005,7 @@ def build_sitemap(pages):
     home_lastmod = max([v for v in lastmod_by_url.values() if v] or [""]) if lastmod_by_url else ""
     entries.append((DOMAIN + "/", home_lastmod, "daily", "1.0"))
     for slug in GUIDE_SLUGS:
-        priority = "0.5" if slug in ("methodology", "glossary", "about") else "0.3"
+        priority = "0.5" if slug in ("methodology", "glossary", "about", "contact") else "0.3"
         entries.append((f"{DOMAIN}/{slug}/", home_lastmod, "monthly", priority))
     entries.append((CHARTTIER_URL, home_lastmod, "weekly", "0.9"))
     entries.append((TRACK_RECORD_URL, home_lastmod, "daily", "0.9"))
@@ -1244,11 +1255,11 @@ def validate_site(data, pages, sitemap_urls):
         lang4 = all(f'data-set-lang="{lg}"' in txt for lg in ("ko", "en", "ja", "zh", "id"))
         if not (c.titles and metas.get("description") and c.has_ko and c.has_en and c.has_ja and c.has_zh and lang4 and f"https://stocktierglobal.com/{slug}/" in txt):
             missing_guides.append(slug)
-    add("가이드·정책 페이지 6개 (한·영·일·중 본문/요약 + 5개 언어 스위치)", not missing_guides,
-        "methodology · glossary · about · privacy · terms · disclaimer" if not missing_guides else f"누락/불완비: {missing_guides}")
-    add("GA4 태그 삽입(가이드·정책 6페이지)", not bad_ga_guides,
+    add(f"가이드·정책 페이지 {len(GUIDE_SLUGS)}개 (한·영·일·중 본문/요약 + 5개 언어 스위치)", not missing_guides,
+        "methodology · glossary · about · contact · privacy · terms · disclaimer" if not missing_guides else f"누락/불완비: {missing_guides}")
+    add(f"GA4 태그 삽입(가이드·정책 {len(GUIDE_SLUGS)}페이지)", not bad_ga_guides,
         f"{len(GUIDE_SLUGS) - len(bad_ga_guides)}/{len(GUIDE_SLUGS)} 페이지에 블록 정확히 1개" + (f", 이상 {bad_ga_guides}" if bad_ga_guides else ""))
-    add("AdSense 스크립트 삽입(가이드·정책 6페이지)", not bad_ads_guides,
+    add(f"AdSense 스크립트 삽입(가이드·정책 {len(GUIDE_SLUGS)}페이지)", not bad_ads_guides,
         f"{len(GUIDE_SLUGS) - len(bad_ads_guides)}/{len(GUIDE_SLUGS)} 페이지에 블록 정확히 1개" + (f", 이상 {bad_ads_guides}" if bad_ads_guides else ""))
 
     # 3) sitemap
@@ -1306,7 +1317,7 @@ def validate_site(data, pages, sitemap_urls):
     no_mf = [slug for slug in GUIDE_SLUGS
              if os.path.exists(os.path.join(SITE, slug, "index.html"))
              and '<link rel="manifest" href="/manifest.webmanifest">' not in open(os.path.join(SITE, slug, "index.html"), encoding="utf-8").read()]
-    add("PWA manifest 링크(가이드·정책 6페이지)", not no_mf,
+    add(f"PWA manifest 링크(가이드·정책 {len(GUIDE_SLUGS)}페이지)", not no_mf,
         f"{len(GUIDE_SLUGS) - len(no_mf)}/{len(GUIDE_SLUGS)} 링크됨" + (f", 누락 {no_mf}" if no_mf else ""))
     si_path = os.path.join(SITE, "data", "search_index.json")
     si_ok, si_detail = False, "data/search_index.json 없음"
@@ -1355,7 +1366,7 @@ def validate_site(data, pages, sitemap_urls):
                      f"GA4 {has_single_ga4(tr_txt)} · AdSense {has_single_adsense(tr_txt)} · 상단 메뉴 링크 {tr_nav}")
     add("Track Record 페이지 /track-record/ (canonical·OG·manifest·GA4·AdSense·메뉴 링크)", tr_ok, tr_detail)
 
-    # 4) 깨진 내부 링크 (전체 종목 + 가이드 6 페이지)
+    # 4) 깨진 내부 링크 (전체 종목 + 가이드·정책 페이지)
     broken = []
     page_files = [p["path"] for p in pages] + [os.path.join(SITE, s, "index.html") for s in GUIDE_SLUGS]
     checked = 0

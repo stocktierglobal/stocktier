@@ -314,7 +314,7 @@ def score_flow_kr(ind, integration, cfg):
             break
 
     if both >= f["both_buy_days"]:
-        supply, sstate, sstate_en = f["both_buy_score"], f"외인·기관 동반 순매수 {both}일", f"Foreign & institutional net buying on {both} of 5 days"
+        supply, sstate, sstate_en = f["both_buy_score"], f"외인·기관 동반 순매수 {both}일", f"Institutional & foreign net buying on {both} of 5 days"
     elif both + solo >= f["both_buy_days"]:
         supply, sstate, sstate_en = f["single_buy_score"], f"순매수 {both + solo}일(동반 {both}일)", f"Net buying on {both + solo} of 5 days (both {both})"
     else:
@@ -363,28 +363,28 @@ def score_flow_volume(ind, cfg, model="five"):
     bull = ind["close"] > ind["open"]
     if ratio >= f["volume_surge_ratio"]:
         if bull:
-            vol_score, vstate, vstate_en = f["volume_surge_bull_score"], "거래대금 급증 양봉", "Trading value surge, bullish candle"
+            vol_score, vstate, vstate_en = f["volume_surge_bull_score"], "거래대금 급증 양봉", "Turnover surge, bullish candle"
         else:
-            vol_score, vstate, vstate_en = f["volume_surge_bear_score"], "거래대금 급증 음봉(매물 출회)", "Trading value surge, bearish candle (distribution)"
+            vol_score, vstate, vstate_en = f["volume_surge_bear_score"], "거래대금 급증 음봉(매물 출회)", "Turnover surge, bearish candle (distribution)"
     elif ratio >= f["volume_high_ratio"]:
-        vol_score, vstate, vstate_en = f["volume_high_score"], "거래대금 증가", "Trading value above average"
+        vol_score, vstate, vstate_en = f["volume_high_score"], "거래대금 증가", "Turnover above average"
     elif ratio >= f["volume_mid_ratio"]:
-        vol_score, vstate, vstate_en = f["volume_mid_score"], "보통 거래대금", "Normal trading value"
+        vol_score, vstate, vstate_en = f["volume_mid_score"], "보통 거래대금", "Normal turnover"
     else:
-        vol_score, vstate, vstate_en = f["volume_dry_score"], "거래대금 급감(관심 감소)", "Trading value drying up (low interest)"
+        vol_score, vstate, vstate_en = f["volume_dry_score"], "거래대금 급감(관심 감소)", "Turnover drying up (low interest)"
 
     tvt = trading_value_trend(ind)
     if tvt is None:
         tv_score = round(f["tv_strong_score"] * 0.5)
-        tvs, tvs_en = "거래대금 추세 미산출(상장 초기) → 중립", "Trading-value trend unavailable (new listing) → neutral"
+        tvs, tvs_en = "거래대금 추세 미산출(상장 초기) → 중립", "Turnover trend unavailable (new listing) → neutral"
     elif tvt >= f["tv_strong_ratio"]:
-        tv_score, tvs, tvs_en = f["tv_strong_score"], f"5일 거래대금 20일 평균 대비 {tvt * 100:.0f}% — 자금 유입", f"5-day trading value {tvt * 100:.0f}% of 20-day average — inflow"
+        tv_score, tvs, tvs_en = f["tv_strong_score"], f"5일 거래대금 20일 평균 대비 {tvt * 100:.0f}% — 자금 유입", f"5-day turnover {tvt * 100:.0f}% of 20-day average — inflow"
     elif tvt >= f["tv_mid_ratio"]:
-        tv_score, tvs, tvs_en = f["tv_mid_score"], f"5일 거래대금 20일 평균 대비 {tvt * 100:.0f}% — 완만한 유입", f"5-day trading value {tvt * 100:.0f}% of 20-day average — mild inflow"
+        tv_score, tvs, tvs_en = f["tv_mid_score"], f"5일 거래대금 20일 평균 대비 {tvt * 100:.0f}% — 완만한 유입", f"5-day turnover {tvt * 100:.0f}% of 20-day average — mild inflow"
     elif tvt >= f["tv_weak_ratio"]:
-        tv_score, tvs, tvs_en = f["tv_weak_score"], f"5일 거래대금 20일 평균 대비 {tvt * 100:.0f}% — 중립", f"5-day trading value {tvt * 100:.0f}% of 20-day average — neutral"
+        tv_score, tvs, tvs_en = f["tv_weak_score"], f"5일 거래대금 20일 평균 대비 {tvt * 100:.0f}% — 중립", f"5-day turnover {tvt * 100:.0f}% of 20-day average — neutral"
     else:
-        tv_score, tvs, tvs_en = 0, f"5일 거래대금 20일 평균 대비 {tvt * 100:.0f}% — 자금 이탈", f"5-day trading value {tvt * 100:.0f}% of 20-day average — outflow"
+        tv_score, tvs, tvs_en = 0, f"5일 거래대금 20일 평균 대비 {tvt * 100:.0f}% — 자금 이탈", f"5-day turnover {tvt * 100:.0f}% of 20-day average — outflow"
 
     detail = {
         "model": "volume",
@@ -480,7 +480,7 @@ def score_value(per, pbr, eps, divy, cns_per, ind_per, ind_pbr, cfg, peer_label,
         else:
             score, state, state_en = v["fair"], "보통", "Fair"
     if per is None or per <= 0:
-        state_en = "Neutral (loss-making / PER n/a)" if state.startswith("적자") else state_en
+        state_en = "Neutral (loss-making / P/E n/a)" if state.startswith("적자") else state_en
 
     detail = {"per": per, "pbr": pbr, "eps": eps, "div_yield": divy, "cns_per": cns_per,
               "industry_per": ind_per, "industry_pbr": ind_pbr,
@@ -1032,7 +1032,7 @@ def score_market(kind, bars, index_by_date, cfg, kr=None, us=None, decimals=None
         val_score, val_d = 0, {
             "per": None, "pbr": None, "eps": None, "div_yield": None, "cns_per": None,
             "industry_per": None, "industry_pbr": None,
-            "peer_label": "개별주 PER/PBR 미적용(ETF)", "peer_label_en": "PER/PBR not applied (ETF)",
+            "peer_label": "개별주 PER/PBR 미적용(ETF)", "peer_label_en": "P/E / P/B not applied (ETF)",
             "basis": "etf", "rel_per": None, "rel_pbr": None, "rel": None,
             "state": "ETF — 개별 기업 실적이 아닌 지수·바스켓 지표 기준", "state_en": "ETF — index/basket indicators, not company earnings",
         }

@@ -38,35 +38,35 @@ groups:
   name_ja: 銀行・保険・資産運用
   name_zh: 银行·保险·资产管理
   expect: 10
-  rule: 은행·보험·자산운용 10종목 — 5대 은행·생명보험·자산운용 대표주 · 5축 100점, 거래대금·자금유입 25점
+  rule: 은행·보험·자산운용 10종목 — 5대 은행·생명보험·자산운용 대표주 · v8 TrendFlow 95:5 통합 점수
 - key: energy
   name: 에너지·파이프라인
   name_en: Energy · Pipelines
   name_ja: エネルギー・パイプライン
   name_zh: 能源·管道
   expect: 8
-  rule: 에너지·파이프라인 8종목 — 석유·가스 생산·파이프라인 대표주 · 5축 100점, 거래대금·자금유입 25점
+  rule: 에너지·파이프라인 8종목 — 석유·가스 생산·파이프라인 대표주 · v8 TrendFlow 95:5 통합 점수
 - key: tech
   name: 소프트웨어·정보서비스
   name_en: Software · Information Services
   name_ja: ソフトウェア・情報サービス
   name_zh: 软件·信息服务
   expect: 5
-  rule: 소프트웨어·정보서비스 5종목 — 이커머스·소프트웨어·IT 서비스 대표주 · 5축 100점, 거래대금·자금유입 25점
+  rule: 소프트웨어·정보서비스 5종목 — 이커머스·소프트웨어·IT 서비스 대표주 · v8 TrendFlow 95:5 통합 점수
 - key: industry
   name: 철도·광업·산업재
   name_en: Rail · Mining · Industrials
   name_ja: 鉄道・鉱業・資本財
   name_zh: 铁路·矿业·工业
   expect: 10
-  rule: 철도·광업·산업재 10종목 — 철도·귀금속·비료·자동차부품 대표주 · 5축 100점, 거래대금·자금유입 25점
+  rule: 철도·광업·산업재 10종목 — 철도·귀금속·비료·자동차부품 대표주 · v8 TrendFlow 95:5 통합 점수
 - key: consumer
   name: 통신·유통·소비재
   name_en: Telecom · Retail · Consumer
   name_ja: 通信・小売・消費財
   name_zh: 通信·零售·消费
   expect: 7
-  rule: 통신·유통·소비재 7종목 — 통신·식품유통·외식·항공 대표주 · 5축 100점, 거래대금·자금유입 25점
+  rule: 통신·유통·소비재 7종목 — 통신·식품유통·외식·항공 대표주 · v8 TrendFlow 95:5 통합 점수
 universe:
 - market: CA
   file: config/universe/ca.csv

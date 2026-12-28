@@ -38,35 +38,35 @@ groups:
   name_ja: 鉱業・エネルギー
   name_zh: 矿业·能源
   expect: 8
-  rule: 광업·에너지 8종목 — 철광석·LNG·리튬 대표주 · 5축 100점, 거래대금·자금유입 25점
+  rule: 광업·에너지 8종목 — 철광석·LNG·리튬 대표주 · v8 TrendFlow 95:5 통합 점수
 - key: finance
   name: 은행·보험·거래소
   name_en: Banks · Insurance · Exchange
   name_ja: 銀行・保険・取引所
   name_zh: 银行·保险·交易所
   expect: 9
-  rule: 은행·보험·거래소 9종목 — 4대 은행·투자은행·보험·거래소 대표주 · 5축 100점, 거래대금·자금유입 25점
+  rule: 은행·보험·거래소 9종목 — 4대 은행·투자은행·보험·거래소 대표주 · v8 TrendFlow 95:5 통합 점수
 - key: healthcare
   name: 헬스케어
   name_en: Healthcare
   name_ja: ヘルスケア
   name_zh: 医疗健康
   expect: 6
-  rule: 헬스케어 6종목 — 혈장·의료기기·병원·진단 대표주 · 5축 100점, 거래대금·자금유입 25점
+  rule: 헬스케어 6종목 — 혈장·의료기기·병원·진단 대표주 · v8 TrendFlow 95:5 통합 점수
 - key: tech
   name: 통신·소프트웨어·미디어
   name_en: Telecom · Software · Media
   name_ja: 通信・ソフト・メディア
   name_zh: 通信·软件·媒体
   expect: 8
-  rule: 통신·소프트웨어·미디어 8종목 — 통신·소프트웨어·포털·게임 대표주 · 5축 100점, 거래대금·자금유입 25점
+  rule: 통신·소프트웨어·미디어 8종목 — 통신·소프트웨어·포털·게임 대표주 · v8 TrendFlow 95:5 통합 점수
 - key: industry
   name: 소비유통·인프라·산업재
   name_en: Retail · Infrastructure · Industrials
   name_ja: 小売・インフラ・資本財
   name_zh: 零售·基础设施·工业
   expect: 8
-  rule: 소비유통·인프라·산업재 8종목 — 소매·유료도로·물류·에너지 인프라 대표주 · 5축 100점, 거래대금·자금유입 25점
+  rule: 소비유통·인프라·산업재 8종목 — 소매·유료도로·물류·에너지 인프라 대표주 · v8 TrendFlow 95:5 통합 점수
 universe:
 - market: AU
   file: config/universe/au.csv

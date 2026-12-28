@@ -44,35 +44,35 @@ groups:
     name_ja: インターネット・プラットフォーム・ゲーム
     name_zh: 互联网·平台·游戏
     expect: 11
-    rule: "이커머스·플랫폼·게임·AI 대표주 11종목 — 5축 100점, 거래대금·자금유입 25점"
+    rule: "이커머스·플랫폼·게임·AI 대표주 11종목 — v8 TrendFlow 95:5 통합 점수"
   - key: tech
     name: 반도체·하드웨어·전기차
     name_en: Semiconductors · Hardware · EV
     name_ja: 半導体・ハードウェア・EV
     name_zh: 半导体·硬件·电动车
     expect: 11
-    rule: "파운드리·전자부품·스마트폰·전기차·배터리 대표주 11종목 — 5축 100점, 거래대금·자금유입 25점"
+    rule: "파운드리·전자부품·스마트폰·전기차·배터리 대표주 11종목 — v8 TrendFlow 95:5 통합 점수"
   - key: finance
     name: 금융·보험
     name_en: Finance · Insurance
     name_ja: 金融・保険
     name_zh: 金融·保险
     expect: 10
-    rule: "은행·보험·증권·거래소 대표주 10종목 — 5축 100점, 거래대금·자금유입 25점"
+    rule: "은행·보험·증권·거래소 대표주 10종목 — v8 TrendFlow 95:5 통합 점수"
   - key: energy
     name: 통신·에너지·소재·부동산
     name_en: Telecom · Energy · Materials · Property
     name_ja: 通信・エネルギー・素材・不動産
     name_zh: 通信·能源·材料·房地产
     expect: 8
-    rule: "이동통신·석유·석탄·금광·부동산·REIT 대표주 8종목 — 5축 100점, 거래대금·자금유입 25점"
+    rule: "이동통신·석유·석탄·금광·부동산·REIT 대표주 8종목 — v8 TrendFlow 95:5 통합 점수"
   - key: consumer
     name: 소비재·헬스케어
     name_en: Consumer · Healthcare
     name_ja: 消費財・ヘルスケア
     name_zh: 消费·医疗健康
     expect: 13
-    rule: "스포츠·식음료·유제품·외식·가전·바이오·CDMO 대표주 13종목 — 5축 100점, 거래대금·자금유입 25점"
+    rule: "스포츠·식음료·유제품·외식·가전·바이오·CDMO 대표주 13종목 — v8 TrendFlow 95:5 통합 점수"
 universe:
   - market: HK
     file: config/universe/hk.csv
