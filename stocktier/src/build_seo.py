@@ -278,7 +278,7 @@ LANGS4 = ("ko", "en", "ja", "zh")
 # 정적 페이지 4개 언어 공통 UI 문구 (ko / en / ja / zh)
 UI = {
     "ko": {
-        "nav_board": "티어보드", "nav_methodology": "방법론", "nav_glossary": "용어사전", "nav_about": "소개",
+        "nav_board": "티어보드", "nav_guides": "가이드", "nav_methodology": "방법론", "nav_glossary": "용어사전", "nav_about": "소개",
         "anchor_home": "Stocktier Global 홈", "anchor_menu": "사이트 메뉴",
         "foot_disc": "본 페이지는 공개 시세 기반 정량 계산 참고치이며 매매 추천·투자 자문이 아닙니다. 최종 판단과 책임은 투자자 본인에게 있습니다.",
         "h_levels": "지지 · 저항 · 이탈 참고선", "lv_support": "지지 참고대", "lv_resistance": "상단 저항 참고선", "lv_exit": "하방 이탈 참고선",
@@ -290,7 +290,7 @@ UI = {
         "cta_open": "티어보드에서 {name} 스코어카드 열기 →", "cta_board": "{market} 전체 티어보드 보기", "cta_method": "산출 방법론 보기",
         "noscript": "버튼으로 이동하려면 브라우저에서 JavaScript를 허용해 주세요. 주소창에 stocktierglobal.com/?market={dir}&amp;stock={ticker} 를 입력해도 됩니다.",
         "h_related": "{market} 같은 시장 종목",
-        "quiet": "이 페이지는 {date} 정규장 종가 기준 자동 생성된 정적 요약입니다. 점수·등급은 정량 참고치이며 매매 추천·투자 자문이 아닙니다. 용어가 낯설다면 <a href=\"../../glossary/\">지표 용어사전</a>을, 전체 규칙은 <a href=\"../../methodology/\">산출 방법론</a>을 참고하세요.",
+        "quiet": "이 페이지의 수치는 {date} 정규장 종가 기준입니다. 점수·등급은 정량 참고치이며 매매 추천·투자 자문이 아닙니다. 용어가 낯설다면 <a href=\"../../glossary/\">지표 용어사전</a>을, 전체 규칙은 <a href=\"../../methodology/\">산출 방법론</a>을 참고하세요.",
         "rank": "시장 내 {rank}/{count}위 · 벤치마크 {bench}",
         "notices_b": "투자 유의 안내", "gates_b": "적용된 게이트·보정",
         "lev": "레버리지·인버스 · 최대 B", "new": "신규 상장 결측 보정",
@@ -301,7 +301,7 @@ UI = {
         "og_alt": "Stocktier Global 스코어카드",
     },
     "en": {
-        "nav_board": "Tier board", "nav_methodology": "Methodology", "nav_glossary": "Glossary", "nav_about": "About",
+        "nav_board": "Tier board", "nav_guides": "Guides", "nav_methodology": "Methodology", "nav_glossary": "Glossary", "nav_about": "About",
         "anchor_home": "Stocktier Global home", "anchor_menu": "Site menu",
         "foot_disc": "Reference figures are quantitative calculations from public market data, not investment advice or a recommendation. Final decisions and responsibility rest with the investor.",
         "h_levels": "Support · Resistance · Exit", "lv_support": "Support zone", "lv_resistance": "Resistance line", "lv_exit": "Downside exit line",
@@ -313,7 +313,7 @@ UI = {
         "cta_open": "Open the {name} scorecard in the tier board →", "cta_board": "Full {market} tier board", "cta_method": "Scoring methodology",
         "noscript": "Enable JavaScript to use the buttons, or open stocktierglobal.com/?market={dir}&amp;stock={ticker} directly.",
         "h_related": "More {market} names",
-        "quiet": "This is an automatically generated static summary as of the {date} regular close. Scores and tiers are quantitative reference figures, not investment advice. See the <a href=\"../../glossary/\">glossary</a> and <a href=\"../../methodology/\">methodology</a> for details.",
+        "quiet": "Figures shown are as of the {date} regular close. Scores and tiers are quantitative reference figures, not investment advice. See the <a href=\"../../glossary/\">glossary</a> and <a href=\"../../methodology/\">methodology</a> for details.",
         "rank": "rank {rank} of {count} · benchmark {bench}",
         "notices_b": "Notices", "gates_b": "Gates &amp; adjustments applied",
         "lev": "Leveraged / inverse · cap B", "new": "New listing adjusted",
@@ -324,7 +324,7 @@ UI = {
         "og_alt": "Stocktier Global scorecard",
     },
     "ja": {
-        "nav_board": "ティアボード", "nav_methodology": "方法論", "nav_glossary": "用語集", "nav_about": "紹介",
+        "nav_board": "ティアボード", "nav_guides": "ガイド", "nav_methodology": "方法論", "nav_glossary": "用語集", "nav_about": "紹介",
         "anchor_home": "Stocktier Global ホーム", "anchor_menu": "サイトメニュー",
         "foot_disc": "本ページは公開相場に基づく定量的な計算の参考値であり、売買推奨・投資助言ではありません。最終判断と責任は投資家ご本人にあります。",
         "h_levels": "サポート・レジスタンス・離脱参考線", "lv_support": "サポート参考帯", "lv_resistance": "上値抵抗参考線", "lv_exit": "下値離脱参考線",
@@ -336,7 +336,7 @@ UI = {
         "cta_open": "ティアボードで {name} のスコアカードを開く →", "cta_board": "{market} 全体ティアボードを見る", "cta_method": "算出方法を見る",
         "noscript": "ボタンを使うにはブラウザで JavaScript を有効にするか、stocktierglobal.com/?market={dir}&amp;stock={ticker} を直接開いてください。",
         "h_related": "{market} 同市場の銘柄",
-        "quiet": "このページは {date} 通常取引の終値基準で自動生成された静的まとめです。スコア・評価は定量的な参考値であり、売買推奨・投資助言ではありません。用語は<a href=\"../../glossary/\">指標用語集</a>、全ルールは<a href=\"../../methodology/\">算出方法</a>をご覧ください。",
+        "quiet": "このページの数値は {date} 通常取引の終値基準です。スコア・評価は定量的な参考値であり、売買推奨・投資助言ではありません。用語は<a href=\"../../glossary/\">指標用語集</a>、全ルールは<a href=\"../../methodology/\">算出方法</a>をご覧ください。",
         "rank": "市場内 {rank}/{count}位 · ベンチマーク {bench}",
         "notices_b": "投資上の注意", "gates_b": "適用されたゲート・補正",
         "lev": "レバレッジ・インバース · 最大 B", "new": "新規上場 欠損補正",
@@ -347,7 +347,7 @@ UI = {
         "og_alt": "Stocktier Global スコアカード",
     },
     "zh": {
-        "nav_board": "分级看板", "nav_methodology": "计算方法", "nav_glossary": "指标词典", "nav_about": "关于",
+        "nav_board": "分级看板", "nav_guides": "研究指南", "nav_methodology": "计算方法", "nav_glossary": "指标词典", "nav_about": "关于",
         "anchor_home": "Stocktier Global 首页", "anchor_menu": "网站菜单",
         "foot_disc": "本页面为基于公开行情的量化计算参考值，不构成买卖推荐或投资建议。最终判断与责任由投资者本人承担。",
         "h_levels": "支撑 · 阻力 · 离场参考线", "lv_support": "支撑参考区", "lv_resistance": "上方阻力参考线", "lv_exit": "下行离场参考线",
@@ -359,7 +359,7 @@ UI = {
         "cta_open": "在分级看板打开 {name} 评分卡 →", "cta_board": "查看 {market} 全部看板", "cta_method": "查看计算方法",
         "noscript": "如需使用按钮，请在浏览器中允许 JavaScript，或直接打开 stocktierglobal.com/?market={dir}&amp;stock={ticker}。",
         "h_related": "{market} 同市场标的",
-        "quiet": "本页面为 {date} 常规交易收盘基准自动生成的静态摘要。评分与等级为量化参考值，不构成买卖推荐或投资建议。术语请见<a href=\"../../glossary/\">指标词典</a>，完整规则请见<a href=\"../../methodology/\">计算方法</a>。",
+        "quiet": "本页数值以 {date} 常规交易收盘价为基准。评分与等级为量化参考值，不构成买卖推荐或投资建议。术语请见<a href=\"../../glossary/\">指标词典</a>，完整规则请见<a href=\"../../methodology/\">计算方法</a>。",
         "rank": "市场排名 {rank}/{count} · 基准 {bench}",
         "notices_b": "提示与注意", "gates_b": "已适用的门槛与修正",
         "lev": "杠杆·反向 · 最高 B", "new": "新上市 缺失修正",
@@ -372,6 +372,55 @@ UI = {
 }
 
 GUIDE_TITLES_JA = {"methodology": "算出方法", "glossary": "指標用語集", "about": "紹介", "contact": "お問い合わせ", "privacy": "プライバシーポリシー", "terms": "利用規約", "disclaimer": "投資上の注意・免責"}
+
+
+# ---------------------------------------------------------------------------
+# 주요 종목 고유 기업·산업 해설 (data/company_profiles.json)
+# ---------------------------------------------------------------------------
+PROFILES_JSON = os.path.join(ROOT, "data", "company_profiles.json")
+
+
+def _load_company_profiles():
+    try:
+        with open(PROFILES_JSON, encoding="utf-8") as f:
+            return (json.load(f) or {}).get("profiles") or {}
+    except Exception:
+        return {}
+
+
+COMPANY_PROFILES = _load_company_profiles()
+PROFILE_UI = {
+    "h": ("기업·산업 맥락", "Company & Fundamental Context", "企業・産業の文脈", "公司与行业背景"),
+    "k1": ("사업 구조 · 수익원", "Business structure & revenue", "事業構造・収益源", "业务结构与收入来源"),
+    "k2": ("최근 실적 · 산업 맥락", "Recent results & industry context", "直近の業績・産業の文脈", "近期业绩与行业背景"),
+    "k3": ("스톡티어에서 주목할 점", "What to watch in the Stocktier score", "Stocktier スコアで注目する点", "在 Stocktier 评分中关注什么"),
+    "note": ("12월 기준 편집 해설 — 기업의 정성적 배경 설명이며 투자 자문이 아닙니다.",
+             "Editorial context as of December 2026 — qualitative company background, not investment advice.",
+             "2026年12月時点の編集解説 — 企業の定性的な背景説明であり投資助言ではありません。",
+             "2026年12月编辑背景 — 公司定性背景介绍，不构成投资建议。"),
+}
+
+
+def profile_html(s, mk):
+    """종목 상세의 고유 기업·산업 해설 섹션. 프로필이 없으면 빈 문자열."""
+    p = COMPANY_PROFILES.get(s.get("ticker"))
+    if not p:
+        return ""
+    def spans(key, attr="data-lang"):
+        out = []
+        for i, lg in enumerate(LANGS4):
+            val = p.get(f"{key}_{lg}") or p.get(f"{key}_en") or ""
+            if lg == "zh":
+                val = z(val, mk)
+            out.append(f'<span {attr}="{lg}">{e(val)}</span>')
+        return "".join(out)
+    def heading(key):
+        return "".join(f'<span data-lang="{lg}">{e(z(PROFILE_UI[key][i], mk))}</span>' for i, lg in enumerate(LANGS4))
+    rows = "".join(
+        f'<div class="profile-row"><span class="pr-k">{heading(rk)}</span><p class="pr-t">{spans(ck)}</p></div>'
+        for rk, ck in (("k1", "biz"), ("k2", "ctx"), ("k3", "watch")))
+    return (f'<h2 id="company-context">{heading("h")}</h2>\n  <div class="profile-box">{rows}</div>\n'
+            f'  <p class="quiet" style="font-size:12px;margin-top:8px">{heading("note")}</p>')
 GUIDE_TITLES_ZH = {"methodology": "计算方法", "glossary": "指标词典", "about": "关于", "contact": "联系我们", "privacy": "隐私政策", "terms": "服务条款", "disclaimer": "投资提示·免责声明"}
 
 
@@ -442,6 +491,7 @@ def header_html(prefix, active=None):
     <nav class="site-nav" aria-label="Site menu" data-aria-ko="사이트 메뉴" data-aria-en="Site menu">
       {nav("board", prefix + "index.html")}
       {tr_link}
+      {nav("guides", prefix + "guides/")}
       {nav("methodology", prefix + "methodology/")}
       {nav("glossary", prefix + "glossary/")}
       {nav("about", prefix + "about/")}
@@ -460,7 +510,7 @@ def header_html(prefix, active=None):
 
 
 def footer_html(prefix):
-    links = [("index.html", "board"), ("track-record/", "track-record")]
+    links = [("index.html", "board"), ("track-record/", "track-record"), ("guides/", "guides")]
     for slug in GUIDE_SLUGS:
         links.append((slug + "/", slug))
 
@@ -469,6 +519,8 @@ def footer_html(prefix):
             return ui("KR", lg)["nav_board"]
         if slug == "track-record":
             return TRACK_RECORD_LABELS[lg]
+        if slug == "guides":
+            return ui("KR", lg)["nav_guides"]
         if slug == "contact":
             return CONTACT_LABELS[lg]
         if lg == "ko":
@@ -965,6 +1017,7 @@ def stock_page(s, mk, meta, stocks):
 
   <h2>{h2({lg: hd[lg]["h_points"] for lg in LANGS4})}</h2>
   {points_html(s, mk)}
+  {profile_html(s, mk)}
 
   <div class="cta-box">
     <a class="btn primary" href="{detail_url}">
@@ -996,8 +1049,8 @@ def stock_page(s, mk, meta, stocks):
     }
 
 
-def build_sitemap(pages):
-    """홈 1 + 가이드 6 + 종목 N(동적) URL."""
+def build_sitemap(pages, guide_urls=None):
+    """홈 1 + 가이드/정책 7 + Guides 허브·아티클 + 종목 N(동적) URL."""
     lastmod_by_url = {}
     for p in pages:
         lastmod_by_url[p["url"]] = p.get("lastmod") or ""
@@ -1009,6 +1062,8 @@ def build_sitemap(pages):
         entries.append((f"{DOMAIN}/{slug}/", home_lastmod, "monthly", priority))
     entries.append((CHARTTIER_URL, home_lastmod, "weekly", "0.9"))
     entries.append((TRACK_RECORD_URL, home_lastmod, "daily", "0.9"))
+    for gu in (guide_urls or []):
+        entries.append((gu, home_lastmod, "monthly", "0.8" if gu.endswith("/guides/") else "0.75"))
     for p in sorted(pages, key=lambda x: x["url"]):
         entries.append((p["url"], p.get("lastmod") or home_lastmod, "daily", "0.7"))
     lines = ['<?xml version="1.0" encoding="UTF-8"?>',
@@ -1049,12 +1104,17 @@ def build(global_json_path=None):
         counts[mk] = len(mk_pages)
         pages.extend(mk_pages)
 
+    # 심층 가이드 허브(/guides/) + 아티클 페이지 생성
+    import build_guides
+    guide_res = build_guides.build()
+    guide_urls = [guide_res["hub"]["url"]] + [a["url"] for a in guide_res["articles"]]
+
     for pg in pages:
         os.makedirs(os.path.dirname(pg["path"]), exist_ok=True)
         with open(pg["path"], "w", encoding="utf-8") as f:
             f.write(pg["html"])
 
-    sitemap_xml, sitemap_urls = build_sitemap(pages)
+    sitemap_xml, sitemap_urls = build_sitemap(pages, guide_urls)
     with open(os.path.join(SITE, "sitemap.xml"), "w", encoding="utf-8") as f:
         f.write(sitemap_xml)
     robots = "User-agent: *\nAllow: /\n\nSitemap: https://stocktierglobal.com/sitemap.xml\n"
@@ -1063,8 +1123,8 @@ def build(global_json_path=None):
     with open(os.path.join(SITE, "ads.txt"), "w", encoding="utf-8") as f:
         f.write(ADS_TXT_BLOCK)
 
-    print(f"  SEO: 종목 페이지 {len(pages)}개 (" + " · ".join(f"{mk} {counts.get(mk, 0)}" for mk in order if mk in counts) + f") · sitemap {len(sitemap_urls)} URL · robots.txt · ads.txt")
-    ok, checks = validate_site(data, pages, sitemap_urls)
+    print(f"  SEO: 종목 페이지 {len(pages)}개 (" + " · ".join(f"{mk} {counts.get(mk, 0)}" for mk in order if mk in counts) + f") · guides {len(guide_urls)} URL · sitemap {len(sitemap_urls)} URL · robots.txt · ads.txt")
+    ok, checks = validate_site(data, pages, sitemap_urls, guide_res)
     print("\n=== SEO 정적 페이지 검증 ===")
     for name, passed, detail in checks:
         print(f"  [{'PASS' if passed else 'FAIL'}] {name}: {detail}")
@@ -1162,9 +1222,12 @@ def _check_local_link(page_dir, href):
     return target
 
 
-def validate_site(data, pages, sitemap_urls):
+def validate_site(data, pages, sitemap_urls, guide_res=None):
     checks = []
     ok_all = True
+    guide_pages = (guide_res or {}).get("articles") or []
+    guide_hub = (guide_res or {}).get("hub") or {}
+    guide_urls = ([guide_hub["url"]] if guide_hub else []) + [a["url"] for a in guide_pages]
 
     def add(name, ok, detail):
         nonlocal ok_all
@@ -1270,16 +1333,16 @@ def validate_site(data, pages, sitemap_urls):
             tree = ET.parse(sm_path)
             ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
             locs = [x.text for x in tree.getroot().findall("s:url/s:loc", ns)]
-            expected = [DOMAIN + "/"] + [f"{DOMAIN}/{slug}/" for slug in GUIDE_SLUGS] + [CHARTTIER_URL] + [TRACK_RECORD_URL] + [p["canonical"] for p in pages]
+            expected = [DOMAIN + "/"] + [f"{DOMAIN}/{slug}/" for slug in GUIDE_SLUGS] + [CHARTTIER_URL] + [TRACK_RECORD_URL] + guide_urls + [p["canonical"] for p in pages]
             missing = [u for u in expected if u not in locs]
             missing_files = [u for u in locs if not os.path.exists(_url_to_file(u))]
             sm_ok = len(locs) == len(expected) and not missing and not missing_files and len(set(locs)) == len(locs)
-            sm_detail = f"{len(locs)} URL (홈 1 + 가이드 {len(GUIDE_SLUGS)} + ChartTier 1 + Track Record 1 + 종목 {len(pages)})" + \
+            sm_detail = f"{len(locs)} URL (홈 1 + 가이드 {len(GUIDE_SLUGS)} + ChartTier 1 + Track Record 1 + Guides {len(guide_urls)} + 종목 {len(pages)})" + \
                         (f" · 누락 {len(missing)}" if missing else "") + \
                         (f" · 파일 없음 {missing_files[:3]}" if missing_files else "")
         except Exception as ex:  # noqa
             sm_detail = f"파싱 오류: {ex}"
-    add(f"sitemap.xml ({1 + len(GUIDE_SLUGS) + 1 + 1 + len(pages)} URL · 파일 존재)", sm_ok, sm_detail)
+    add(f"sitemap.xml ({1 + len(GUIDE_SLUGS) + 1 + 1 + len(guide_urls) + len(pages)} URL · 파일 존재)", sm_ok, sm_detail)
 
     rb_path = os.path.join(SITE, "robots.txt")
     rb_txt = open(rb_path, encoding="utf-8").read() if os.path.exists(rb_path) else ""
@@ -1366,9 +1429,45 @@ def validate_site(data, pages, sitemap_urls):
                      f"GA4 {has_single_ga4(tr_txt)} · AdSense {has_single_adsense(tr_txt)} · 상단 메뉴 링크 {tr_nav}")
     add("Track Record 페이지 /track-record/ (canonical·OG·manifest·GA4·AdSense·메뉴 링크)", tr_ok, tr_detail)
 
+    # 3-5) 심층 에디토리얼 가이드 /guides/ 허브 + 아티클 10편+
+    g_ok = bool(guide_hub) and len(guide_pages) >= 10
+    g_bad = []
+    g_titles = set()
+    g_word_min = 10 ** 9
+    for g in ([guide_hub] if guide_hub else []) + guide_pages:
+        gp = g["path"]
+        if not os.path.exists(gp):
+            g_bad.append((g["url"], "missing"))
+            continue
+        gt, gc = _parse_html(gp)
+        gm = {m.get("name") or m.get("property"): (m.get("content") or "") for m in gc.metas if m.get("name") or m.get("property")}
+        gcanon = next((v for t, a, v in gc.links if t == "link" and a == "href" and v.startswith("https://") and v.endswith("/")), "")
+        gmf = any(t == "link" and a == "href" and v == "/manifest.webmanifest" for t, a, v in gc.links)
+        if (gcanon != g["url"] or gm.get("og:url") != g["url"] or not gm.get("description") or len(gm.get("description", "")) < 60
+                or not gm.get("og:title") or not gmf or not has_single_ga4(gt) or not has_single_adsense(gt)
+                or not all(f'data-set-lang="{lg}"' in gt for lg in ("en", "ko", "ja", "zh", "id"))
+                or 'guides/" aria-current="page"' not in gt):
+            g_bad.append((g["url"], "meta/tags"))
+        if g["url"] in g_titles:
+            g_bad.append((g["url"], "dup"))
+        g_titles.add(g["url"])
+        # 본문 단어 수: 영어 기사(guide_en) — 허브는 제외하고 아티클만
+        if g is not guide_hub:
+            em = re.search(r'<article class="guide-body guide-en" data-lang="en">(.*?)</article>', gt, re.S)
+            km = re.search(r'<article class="guide-body guide-ko" data-lang="ko">(.*?)</article>', gt, re.S)
+            for label, body in (("en", em.group(1) if em else ""), ("ko", km.group(1) if km else "")):
+                words = len(re.sub(r"<[^>]+>", " ", body).split())
+                if label == "en":
+                    g_word_min = min(g_word_min, words)
+                if words < (800 if label == "en" else 500):
+                    g_bad.append((g["url"], f"{label} words {words}"))
+    add("심층 가이드 /guides/ 허브 + 아티클 " + str(len(guide_pages)) + "편 (en 800단어+ · ko 본문 · canonical·OG·manifest·GA4·AdSense)", g_ok and not g_bad,
+        f"허브 1 + 아티클 {len(guide_pages)}편 · 최소 영문 단어수 {g_word_min if guide_pages else 0}" + (f" · 이상 {g_bad[:4]}" if g_bad else ""))
+
     # 4) 깨진 내부 링크 (전체 종목 + 가이드·정책 페이지)
     broken = []
-    page_files = [p["path"] for p in pages] + [os.path.join(SITE, s, "index.html") for s in GUIDE_SLUGS]
+    page_files = [p["path"] for p in pages] + [os.path.join(SITE, s, "index.html") for s in GUIDE_SLUGS] + \
+        ([guide_hub["path"]] if guide_hub else []) + [a["path"] for a in guide_pages]
     checked = 0
     for pf in page_files:
         if not os.path.exists(pf):

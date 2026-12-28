@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#090A0D">
+<!-- GA4:START -->
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-6FMZCMGSNY"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-6FMZCMGSNY');
+</script>
+<!-- GA4:END -->
+<!-- ADSENSE:START -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5013525445530690" crossorigin="anonymous"></script>
+<!-- ADSENSE:END -->
+<title data-ko="TrendFlow 점수의 95%를 추세 위치와 거래량·거래대금이 차지하는 이유 | Stocktier Global" data-en="Why Trend Position + Volume/Turnover Drive 95% of TrendFlow | Stocktier Global" data-ja="TrendFlow スコアの95%をトレンド位置と出来高・売買代金が占める理由 | Stocktier Global" data-zh="为何趋势位置与成交量/成交额决定 TrendFlow 的 95% | Stocktier Global">Why Trend Position + Volume/Turnover Drive 95% of TrendFlow | Stocktier Global</title>
+<meta name="description" content="A walk through the six TrendFlow features — 200-day MA, 250-day range position, 50&gt;200, 5d/20d volume ratio, turnover trend and today&#x27;s volume — and the sigmoid that maps them to a score." data-ko="6개 TrendFlow 피처(200일선, 250일 범위 위치, 50&amp;gt;200, 5/20일 거래량 비율, 거래대금 추세, 당일 거래량)와 이를 점수로 바꾸는 시그모이드를 풀어 씁니다." data-en="A walk through the six TrendFlow features — 200-day MA, 250-day range position, 50&gt;200, 5d/20d volume ratio, turnover trend and today&#x27;s volume — and the sigmoid that maps them to a score." data-ja="TrendFlow の6ファクター（200日線、250日レンジ位置、50&gt;200、5/20日出来高比、売買代金トレンド、当日出来高）とスコア化の仕組み。" data-zh="解析 TrendFlow 六大因子（200日均线、250日区间位置、50&gt;200、5/20日成交量比、成交额趋势、当日成交量）及其评分映射。">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://stocktierglobal.com/guides/200-day-moving-average-and-volume/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Stocktier Global">
+<meta property="og:title" content="Why Trend Position + Volume/Turnover Drive 95% of TrendFlow">
+<meta property="og:description" content="A walk through the six TrendFlow features — 200-day MA, 250-day range position, 50&gt;200, 5d/20d volume ratio, turnover trend and today&#x27;s volume — and the sigmoid that maps them to a score.">
+<meta property="og:url" content="https://stocktierglobal.com/guides/200-day-moving-average-and-volume/">
+<meta property="article:published_time" content="2026-12-28">
+<meta property="article:modified_time" content="2026-12-28">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:image" content="https://stocktierglobal.com/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@Stocktierglobal">
+<meta name="twitter:title" content="Why Trend Position + Volume/Turnover Drive 95% of TrendFlow">
+<meta name="twitter:description" content="A walk through the six TrendFlow features — 200-day MA, 250-day range position, 50&gt;200, 5d/20d volume ratio, turnover trend and today&#x27;s volume — and the sigmoid that maps them to a score.">
+<meta name="twitter:image" content="https://stocktierglobal.com/og-cover.png">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="../../assets/site.css">
+<script src="../../assets/site.js" defer></script>
+<style>
+/* Guide pages: the article body exists in full in English + Korean. Japanese, Chinese and Indonesian
+   show the English body (with a one-line localized notice) instead of an empty page. */
+html[lang="ja"] .guide-en[data-lang="en"],
+html[lang="zh"] .guide-en[data-lang="en"],
+html[lang="id"] .guide-en[data-lang="en"] { display: block !important; }
+html[lang="ja"] .g-note[data-lang="ja"],
+html[lang="zh"] .g-note[data-lang="zh"],
+html[lang="id"] .g-note[data-lang="id"] { display: block; }
+.g-note { display: none; margin: 0 0 14px; padding: 9px 12px; border-radius: 11px; border: 1px solid rgba(120,180,255,.28); background: rgba(96,165,250,.09); color: #C7DEFF; font-size: 12.5px; line-height: 1.5; }
+.guide-body h2 { font-size: clamp(19px, 3vw, 24px); }
+.guide-body h3 { color: var(--brand); }
+.guide-body p, .guide-body li { font-size: 15.5px; line-height: 1.78; }
+.guide-body ul, .guide-body ol { margin-bottom: 14px; }
+.guide-body .callout { font-size: 14px; }
+.guide-body blockquote { margin: 14px 0; padding: 10px 14px; border-left: 3px solid var(--brand); background: var(--panel); border-radius: 0 12px 12px 0; color: var(--text-2); font-size: 14.5px; }
+.guide-body hr { margin: 26px 0; }
+.guide-hub { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 16px; }
+@media (max-width: 640px) { .guide-hub { grid-template-columns: 1fr; } }
+.gcard { display: flex; flex-direction: column; gap: 6px; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 15px 16px 14px; text-decoration: none; color: inherit; transition: border-color .12s, transform .08s; }
+.gcard:hover { border-color: rgba(250, 204, 21, .55); text-decoration: none; transform: translateY(-1px); }
+.gcard .g-eyebrow { font-size: 10.5px; font-weight: 800; letter-spacing: .12em; color: var(--brand); text-transform: uppercase; }
+.gcard .g-title { font-size: 16.5px; font-weight: 900; line-height: 1.35; color: var(--text); }
+.gcard .g-ex { font-size: 13px; color: var(--quiet); line-height: 1.6; }
+.gcard .g-meta { margin-top: auto; font-size: 11.5px; color: var(--faint); }
+.rel-guides { display: grid; gap: 8px; margin-top: 10px; }
+.rel-guides a { display: block; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 11px 13px; text-decoration: none; color: var(--text); font-weight: 800; font-size: 14px; line-height: 1.45; }
+.rel-guides a:hover { border-color: rgba(250, 204, 21, .55); }
+.rel-guides a small { display: block; margin-top: 2px; font-size: 11.5px; font-weight: 600; color: var(--faint); }
+.profile-box { display: grid; gap: 8px; margin-top: 4px; }
+.profile-row { background: var(--panel); border: 1px solid var(--line); border-radius: 13px; padding: 12px 14px; }
+.profile-row .pr-k { display: block; font-size: 11px; font-weight: 800; letter-spacing: .08em; color: var(--brand); text-transform: uppercase; margin-bottom: 4px; }
+.profile-row .pr-t { font-size: 14px; line-height: 1.68; color: var(--text-2); margin: 0; }
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Why Trend Position + Volume/Turnover Drive 95% of TrendFlow", "description": "A walk through the six TrendFlow features — 200-day MA, 250-day range position, 50>200, 5d/20d volume ratio, turnover trend and today's volume — and the sigmoid that maps them to a score.", "inLanguage": ["en", "ko"], "datePublished": "2026-12-28", "dateModified": "2026-12-28", "author": {"@type": "Organization", "name": "Stocktier Global", "url": "https://stocktierglobal.com/about/"}, "publisher": {"@type": "Organization", "name": "Stocktier Global", "url": "https://stocktierglobal.com/", "logo": {"@type": "ImageObject", "url": "https://stocktierglobal.com/favicon-512x512.png"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://stocktierglobal.com/guides/200-day-moving-average-and-volume/"}, "about": {"@type": "Thing", "name": "v8 TrendFlow 95:5 score composition"}, "isPartOf": {"@type": "CollectionPage", "name": "Stocktier Global Guides", "url": "https://stocktierglobal.com/guides/"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Stocktier Global", "item": "https://stocktierglobal.com/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://stocktierglobal.com/guides/"}, {"@type": "ListItem", "position": 3, "name": "Why Trend Position + Volume/Turnover Drive 95% of TrendFlow", "item": "https://stocktierglobal.com/guides/200-day-moving-average-and-volume/"}]}</script>
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap head-row">
+    <a class="brand" href="../../index.html" aria-label="Stocktier Global 홈" data-aria-ko="Stocktier Global 홈" data-aria-en="Stocktier Global home">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="13.5" width="4.2" height="7.5" rx="1.1" fill="#0B0C10"/><rect x="9.9" y="8.5" width="4.2" height="12.5" rx="1.1" fill="#0B0C10"/><rect x="16.8" y="3" width="4.2" height="18" rx="1.1" fill="#0B0C10"/></svg></span>
+      <span class="brand-text"><span class="wordmark"><span class="wm-main">STOCKTIER</span><span class="wm-global">GLOBAL</span></span><span class="site-url">stocktierglobal.com</span></span>
+    </a>
+    <nav class="site-nav" aria-label="Site menu" data-aria-ko="사이트 메뉴" data-aria-en="Site menu">
+      <a href="../../index.html"><span data-lang="ko">티어보드</span><span data-lang="en">Tier board</span><span data-lang="ja">ティアボード</span><span data-lang="zh">分级看板</span></a>
+      <a href="../../track-record/" class="has-id tr-live"><span data-lang="ko">성적표</span><span data-lang="en">Track Record</span><span data-lang="ja">実績</span><span data-lang="zh">战绩</span><span data-lang="id">Rekam Jejak</span><span class="tr-live-badge" aria-hidden="true"><i></i>LIVE</span></a>
+      <a href="../../guides/" aria-current="page"><span data-lang="ko">가이드</span><span data-lang="en">Guides</span><span data-lang="ja">ガイド</span><span data-lang="zh">研究指南</span></a>
+      <a href="../../methodology/"><span data-lang="ko">방법론</span><span data-lang="en">Methodology</span><span data-lang="ja">方法論</span><span data-lang="zh">计算方法</span></a>
+      <a href="../../glossary/"><span data-lang="ko">용어사전</span><span data-lang="en">Glossary</span><span data-lang="ja">用語集</span><span data-lang="zh">指标词典</span></a>
+      <a href="../../about/"><span data-lang="ko">소개</span><span data-lang="en">About</span><span data-lang="ja">紹介</span><span data-lang="zh">关于</span></a>
+      <a href="../../contact/" class="has-id"><span data-lang="ko">문의</span><span data-lang="en">Contact</span><span data-lang="ja">お問い合わせ</span><span data-lang="zh">联系我们</span><span data-lang="id">Kontak</span></a>
+    </nav>
+    <div class="lang-switch" role="group" aria-label="Language">
+      <button type="button" data-set-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-set-lang="ko" aria-pressed="false">KO</button>
+      <button type="button" data-set-lang="ja" aria-pressed="false">JA</button>
+      <button type="button" data-set-lang="zh" aria-pressed="false">ZH</button>
+      <button type="button" class="hant-btn" data-set-hant="1" aria-pressed="false" title="繁體中文">繁</button>
+      <button type="button" data-set-lang="id" aria-pressed="false">ID</button>
+    </div>
+  </div>
+</header>
+<main class="wrap narrow">
+  <nav class="crumb" aria-label="Breadcrumb">
+    <a href="../../index.html">Stocktier Global</a><span aria-hidden="true">/</span>
+    <a href="../"><span data-lang="ko">가이드</span><span data-lang="en">Guides</span><span data-lang="ja">ガイド</span><span data-lang="zh">研究指南</span></a><span aria-hidden="true">/</span>
+    <span><span data-lang="ko">TrendFlow 95%를 차지하는 추세·거래량</span><span data-lang="en">Why Trend Position + Volume Drive 95% of TrendFlow</span><span data-lang="ja">Why Trend Position + Volume Drive 95% of TrendFlow</span><span data-lang="zh">Why Trend Position + Volume Drive 95% of TrendFlow</span></span>
+  </nav>
+
+  <div class="page-hero">
+    <span class="eyebrow">Score engine</span>
+    <h1><span data-lang="ko">TrendFlow 점수의 95%를 추세 위치와 거래량·거래대금이 차지하는 이유</span><span data-lang="en">Why Trend Position + Volume/Turnover Drive 95% of TrendFlow</span><span data-lang="ja">TrendFlow スコアの95%をトレンド位置と出来高・売買代金が占める理由</span><span data-lang="zh">为何趋势位置与成交量/成交额决定 TrendFlow 的 95%</span></h1>
+    <p class="lead"><span data-lang="ko">6개 TrendFlow 피처(200일선, 250일 범위 위치, 50&amp;gt;200, 5/20일 거래량 비율, 거래대금 추세, 당일 거래량)와 이를 점수로 바꾸는 시그모이드를 풀어 씁니다.</span><span data-lang="en">A walk through the six TrendFlow features — 200-day MA, 250-day range position, 50&gt;200, 5d/20d volume ratio, turnover trend and today&#x27;s volume — and the sigmoid that maps them to a score.</span><span data-lang="ja">TrendFlow の6ファクター（200日線、250日レンジ位置、50&gt;200、5/20日出来高比、売買代金トレンド、当日出来高）とスコア化の仕組み。</span><span data-lang="zh">解析 TrendFlow 六大因子（200日均线、250日区间位置、50&gt;200、5/20日成交量比、成交额趋势、当日成交量）及其评分映射。</span></p>
+    <div class="meta-line">
+      <span><b><span data-lang="ko">최신 업데이트</span><span data-lang="en">Last updated</span><span data-lang="ja">最終更新</span><span data-lang="zh">最近更新</span></b> 2026-12-28</span>
+      <span><b><span data-lang="ko">읽는 시간</span><span data-lang="en">Read time</span><span data-lang="ja">読了時間</span><span data-lang="zh">阅读时间</span></b> 9 <span data-lang="ko">분</span><span data-lang="en">min</span><span data-lang="ja">分</span><span data-lang="zh">分钟</span></span>
+      <span class="mono">Score engine</span>
+    </div>
+  </div>
+
+  <p class="g-note" data-lang="ja">このガイドの全文は英語で表示されています（韓国語版は KO ボタンで切替）。</p>
+  <p class="g-note" data-lang="zh">本指南全文以英文显示（韩语版可通过 KO 按钮切换）。</p>
+  <p class="g-note" data-lang="id">Teks lengkap panduan ini ditampilkan dalam bahasa Inggris (versi Korea tersedia lewat tombol KO).</p>
+
+  <article class="guide-body guide-en" data-lang="en">
+
+<p>Stocktier Global's headline score is called <b>v8 TrendFlow 95:5</b>. The name is literal: 95% of the score comes from TrendFlow, which averages six features describing long-term trend position and volume/turnover behaviour, and 5% comes from a separate auxiliary score built from relative strength, momentum and valuation. This guide explains each of the six features, how they are combined, and why such a lopsided weighting was chosen over the more balanced models that look better on paper.</p>
+
+<h2>The six features</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Feature</th><th>Calculation</th><th>What it captures</th></tr></thead>
+<tbody>
+<tr><td><b>Above 200-day MA</b></td><td>1 if close &gt; 200-day SMA, else 0</td><td>Whether the long-term trend is up at all</td></tr>
+<tr><td><b>250-day range position</b></td><td>(close − 250-day low) ÷ (250-day high − 250-day low) × 100</td><td>Where price sits inside the past year's range</td></tr>
+<tr><td><b>50-day MA &gt; 200-day MA</b></td><td>1 if the 50-day SMA is above the 200-day SMA, else 0</td><td>Medium-term trend confirming the long-term one</td></tr>
+<tr><td><b>5d/20d volume ratio</b></td><td>5-day average volume ÷ 20-day average volume (including today)</td><td>Whether trading activity is picking up or fading</td></tr>
+<tr><td><b>5d/20d turnover trend</b></td><td>Last 5-day average turnover ÷ prior 20-day average turnover</td><td>Money flow, weighted by price — volume alone can flatter cheap stocks</td></tr>
+<tr><td><b>Today's volume ratio</b></td><td>Today's volume ÷ prior 20-day average volume</td><td>Same-day participation spike or apathy</td></tr>
+</tbody></table></div>
+<p>Three features measure the same underlying idea — a durable uptrend — from three angles: the binary hurdle (above the 200-day), the continuous position (where in the 250-day range), and the crossover state (50-day above 200-day). Three more measure participation from volume and turnover. Nothing here uses revenue, earnings estimates, news or valuation. That is deliberate: the score is a trend-and-participation instrument, not a fundamental quality score.</p>
+
+<h2>Standardize, average, sigmoid</h2>
+<p>Raw features live on different scales, so each is standardized against means and standard deviations frozen from the training cross-section: Korea uses Korean statistics, and the other nine markets share the US statistics.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Feature</th><th class="num">Korea mean μ</th><th class="num">Korea σ</th><th class="num">Other 9 μ</th><th class="num">Other 9 σ</th></tr></thead>
+<tbody>
+<tr><td>Above 200-day MA</td><td class="num">0.3544</td><td class="num">0.4783</td><td class="num">0.5694</td><td class="num">0.4952</td></tr>
+<tr><td>250-day range position (%)</td><td class="num">35.28</td><td class="num">25.45</td><td class="num">55.13</td><td class="num">30.65</td></tr>
+<tr><td>50-day MA &gt; 200-day MA</td><td class="num">0.4299</td><td class="num">0.4951</td><td class="num">0.6240</td><td class="num">0.4844</td></tr>
+<tr><td>5d/20d volume ratio</td><td class="num">0.9207</td><td class="num">0.3505</td><td class="num">0.9982</td><td class="num">0.3047</td></tr>
+<tr><td>5d/20d turnover trend</td><td class="num">0.9581</td><td class="num">1.7881</td><td class="num">1.0618</td><td class="num">3.9045</td></tr>
+<tr><td>Today's volume ratio</td><td class="num">0.8585</td><td class="num">1.2815</td><td class="num">1.0286</td><td class="num">3.8058</td></tr>
+</tbody></table></div>
+<p class="table-note">Frozen training windows: Korea 2022–2024, other nine markets 2017–2023. For ETFs and instruments without a 200-day history the missing feature is treated as z = 0.</p>
+<p>Each z-score is clipped to ±2.5 so one extreme day cannot dominate, then averaged: <code>z̄ = (z₁ + z₂ + z₃ + z₄ + z₅ + z₆) ÷ 6</code>. The TrendFlow score is <code>100 × sigmoid(2.2 × z̄)</code>: a stock at the training-average trend state scores about 50, one a standard deviation above averages around 77, and one below averages in the 20s. One adjustment is applied after the sigmoid: an <b>8-point penalty</b> when the close is at or below the 200-day MA <i>and</i> the 250-day range position sits between 30% and 60%. That is the "stuck in the middle, below the long-term line" zone — neither a clear base nor a clear uptrend — and the penalty pushes it down without treating it as a downtrend.</p>
+
+<h2>Why 95:5, not a "balanced" model</h2>
+<p>An obvious instinct is to give fundamental and momentum signals more room — 90:10, for instance. That was tested. In the US training window, a 90:10 blend <b>inverted the S &gt; A ordering</b>: top-tier names stopped outperforming the next tier. The 95:5 split is the highest auxiliary weight at which the tier ordering held in training, and it was then confirmed unchanged on the test windows. The lesson generalizes: extra inputs only help if they add information the core features do not already contain. Momentum and relative strength overlap heavily with a trend-and-volume score, and valuation is slow-moving; giving them 10% added noise rather than signal.</p>
+
+<h2>Worked example: two megacaps, one day</h2>
+<p>At the 2026-12-24 close, Microsoft (MSFT) scored <b>B 62.2</b>. Its trend bar — the average contribution of the three trend features — was 74.4 and its flow bar 46.2. NVIDIA (NVDA) scored <b>C 20.2</b>, with a trend bar of 6.6 and a flow bar of 43.2. The flow bars are close; the difference is entirely the trend block. NVIDIA's card read: below the 200-day MA, 50-day MA below 200-day MA, and price at 19% of its 250-day range. Note that the 8-point penalty only applies in the 30–60% zone — at 19% the stock is in a clear low-range state and is simply scored low by the continuous features rather than penalized.</p>
+
+<h2>What the 95% does and does not see</h2>
+<ul>
+<li><b>It sees</b> the long-term direction of price, where price sits within a year's range, and whether money is actually flowing in through volume and turnover.</li>
+<li><b>It does not see</b> earnings quality, balance-sheet risk, news events, upcoming earnings dates, dividends or your own portfolio. Those arrive only through the 5% valuation/RS/momentum guardrail, and only softly.</li>
+<li><b>Turnover matters as much as volume</b> because for many Asian markets, and for low-priced shares anywhere, raw share volume inflates without money actually increasing. Turnover = volume × price, so a 5-day turnover trend catches flow that a volume ratio misses.</li>
+</ul>
+
+<div class="callout info"><b>Check it on the card.</b> Every stock page shows the five unified bars — long-term trend position (47.5%), volume and value flow (47.5%), relative strength (1.67%), momentum (1.67%) and valuation (1.66%) — so you can see exactly where a stock's score came from.</div>
+
+<p>Continue with <a href="../atr-support-band-explained/">how the ATR-linked support band turns volatility into price levels</a>, or see the full formulas on the <a href="../../methodology/">Methodology</a> page. For how these weights were validated, read <a href="../avoiding-overfitting-in-stock-scoring/">out-of-sample testing explained</a>.</p>
+
+  </article>
+  <article class="guide-body guide-ko" data-lang="ko">
+
+<p>스톡티어 글로벌의 대표 점수는 <b>v8 TrendFlow 95:5</b>입니다. 이름 그대로입니다. 점수의 95%는 장기 추세 위치와 거래량·거래대금 흐름을 나타내는 6개 피처를 평균한 TrendFlow에서 나오고, 5%는 상대강도·모멘텀·가치로 만든 별도의 보조 점수에서 나옵니다. 이 글은 6개 피처와 결합 방식, 그리고 종이 위에서 더 좋아 보이는 "균형 잡힌" 모델 대신 이렇게 치우친 가중치를 고른 이유를 설명합니다.</p>
+
+<h2>여섯 개의 피처</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>피처</th><th>계산</th><th>포착하는 것</th></tr></thead>
+<tbody>
+<tr><td><b>200일선 위 여부</b></td><td>종가 &gt; 200일 SMA면 1, 아니면 0</td><td>장기 추세가 상승인지 자체</td></tr>
+<tr><td><b>250일 범위 내 위치</b></td><td>(종가 − 250일 최저) ÷ (250일 최고 − 250일 최저) × 100</td><td>1년 범위 안에서 가격이 어디인지</td></tr>
+<tr><td><b>50일선 &gt; 200일선</b></td><td>50일 SMA가 200일 SMA 위면 1</td><td>중기 추세가 장기 추세를 확인하는지</td></tr>
+<tr><td><b>5/20일 거래량 비율</b></td><td>5일 평균 거래량 ÷ 20일 평균 거래량(당일 포함)</td><td>거래 참여가 늘고 있는지 꺼지고 있는지</td></tr>
+<tr><td><b>5/20일 거래대금 추세</b></td><td>최근 5일 평균 거래대금 ÷ 이전 20일 평균 거래대금</td><td>가격을 곱한 자금 흐름 — 거래량만 보면 저가주가 과대평가됨</td></tr>
+<tr><td><b>당일 거래량 비율</b></td><td>당일 거래량 ÷ 이전 20일 평균 거래량</td><td>당일 참여 급증 또는 무관심</td></tr>
+</tbody></table></div>
+<p>셋은 같은 생각 — 지속되는 상승 추세 — 을 세 각도에서 봅니다: 이분법 관문(200일선 위), 연속적 위치(250일 범위 내), 배열 상태(50일선&gt;200일선). 나머지 셋은 거래량과 거래대금으로 참여도를 봅니다. 매출, 이익 추정, 뉴스, 밸류에이션은 전혀 쓰지 않습니다. 의도된 설계입니다. 이 점수는 추세·참여도 도구이며 펀더멘털 품질 점수가 아닙니다.</p>
+
+<h2>표준화 → 평균 → 시그모이드</h2>
+<p>원시 피처는 단위가 달라 각각 학습 교차표의 평균·표준편차로 표준화합니다. 한국은 한국 통계량, 나머지 9개 시장은 미국 통계량을 함께 씁니다.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>피처</th><th class="num">한국 μ</th><th class="num">한국 σ</th><th class="num">기타 9개 μ</th><th class="num">기타 9개 σ</th></tr></thead>
+<tbody>
+<tr><td>200일선 위</td><td class="num">0.3544</td><td class="num">0.4783</td><td class="num">0.5694</td><td class="num">0.4952</td></tr>
+<tr><td>250일 범위 위치(%)</td><td class="num">35.28</td><td class="num">25.45</td><td class="num">55.13</td><td class="num">30.65</td></tr>
+<tr><td>50일선 &gt; 200일선</td><td class="num">0.4299</td><td class="num">0.4951</td><td class="num">0.6240</td><td class="num">0.4844</td></tr>
+<tr><td>5/20일 거래량 비율</td><td class="num">0.9207</td><td class="num">0.3505</td><td class="num">0.9982</td><td class="num">0.3047</td></tr>
+<tr><td>5/20일 거래대금 추세</td><td class="num">0.9581</td><td class="num">1.7881</td><td class="num">1.0618</td><td class="num">3.9045</td></tr>
+<tr><td>당일 거래량 비율</td><td class="num">0.8585</td><td class="num">1.2815</td><td class="num">1.0286</td><td class="num">3.8058</td></tr>
+</tbody></table></div>
+<p class="table-note">고정 학습 구간: 한국 2022~2024년, 나머지 9개 시장 2017~2023년. 200일 이력이 없는 ETF 등은 결측 피처를 z=0으로 처리합니다.</p>
+<p>각 z점수는 ±2.5로 잘라 하루의 극단값이 지배하지 못하게 한 뒤 평균냅니다: <code>z̄ = (z₁+…+z₆) ÷ 6</code>. TrendFlow 점수는 <code>100 × sigmoid(2.2 × z̄)</code>입니다. 학습 평균 수준의 종목은 약 50점, 1표준편차 위는 약 77점, 아래는 20점대가 됩니다. 시그모이드 뒤에 한 가지 보정이 있습니다. 종가가 200일선 이하이면서 250일 범위 위치가 30~60% 사이일 때 <b>8점 감점</b>입니다. 이 구간은 "장기선 아래에서 중간에 끼인" 상태로, 명확한 바닥도 명확한 상승도 아닙니다.</p>
+
+<h2>왜 95:5인가 — "균형 잡힌" 모델이 아니라</h2>
+<p>펀더멘털·모멘텀에 더 많은 비중을 주고 싶은 유혹이 자연스럽습니다(예: 90:10). 검증해 봤습니다. 미국 학습 구간에서 90:10 혼합은 <b>S &gt; A 순서를 뒤집었습니다</b>. 최상위 등급이 다음 등급을 앞서지 못하게 된 것입니다. 95:5는 학습 구간에서 등급 서열이 유지되는 가장 높은 보조 가중치였고, 그대로 검증 구간에서 확인됐습니다. 교훈은 일반적입니다. 추가 입력은 핵심 피처가 담지 못한 정보를 줄 때만 도움이 됩니다. 모멘텀·상대강도는 추세·거래량 점수와 많이 겹치고, 가치는 천천히 움직입니다. 10%를 주면 신호가 아니라 잡음이 늘어납니다.</p>
+
+<h2>예시: 같은 날 두 대형주</h2>
+<p>2026-12-24 종가 기준 마이크로소프트(MSFT)는 <b>B 62.2점</b>. 추세 바(추세 3개 피처의 평균 기여)는 74.4, 수급 바는 46.2였습니다. 엔비디아(NVDA)는 <b>C 20.2점</b>, 추세 바 6.6, 수급 바 43.2였습니다. 수급 바는 비슷하고 차이는 전부 추세 블록입니다. 엔비디아 카드에는 200일선 아래, 50일선 &lt; 200일선, 250일 범위 19% 위치가 적혀 있었습니다. 8점 감점은 30~60% 구간에만 적용된다는 점도 눈여겨보세요. 19%는 명확한 저구간 상태이므로 감점이 아니라 연속 피처에서 낮은 점수를 받습니다.</p>
+
+<h2>95%가 보는 것과 못 보는 것</h2>
+<ul>
+<li><b>본다</b> — 가격의 장기 방향, 1년 범위 안의 위치, 거래량·거래대금으로 실제 돈이 들어오는지.</li>
+<li><b>못 본다</b> — 이익의 질, 재무 위험, 뉴스, 실적 발표일, 배당, 여러분의 포트폴리오. 이들은 5% 가치·상대강도·모멘텀 가드레일을 통해서만, 그것도 약하게 반영됩니다.</li>
+<li><b>거래대금이 거래량만큼 중요한 이유</b> — 아시아 여러 시장과 저가주에서는 거래량(주식 수)만 부풀어도 실제 자금은 늘지 않습니다. 거래대금 = 거래량 × 가격이므로 5일 거래대금 추세가 거래량 비율이 놓치는 흐름을 잡습니다.</li>
+</ul>
+
+<div class="callout info"><b>카드에서 확인하세요.</b> 모든 종목 페이지에 5개 통합 바 — 장기 추세 위치(47.5%), 거래량·대금 흐름(47.5%), 상대강도(1.67%), 모멘텀(1.67%), 가치(1.66%) — 가 표시되어 점수가 어디서 왔는지 바로 볼 수 있습니다.</div>
+
+<p>이어서 <a href="../atr-support-band-explained/">ATR 연동 지지 밴드가 변동성을 가격으로 바꾸는 방식</a>을 보거나, 전체 수식은 <a href="../../methodology/">산출 방법론</a>에서 확인하세요. 가중치 검증 과정은 <a href="../avoiding-overfitting-in-stock-scoring/">아웃오브샘플 검증 해설</a>에 있습니다.</p>
+
+  </article>
+
+  <div class="callout" style="margin-top:22px"><span data-lang="ko">이 가이드는 공개 시세 기반 정량 계산과 검증 방법을 설명하는 교육·정보 목적의 자료이며 매매 추천·투자 자문이 아닙니다.</span><span data-lang="en">This guide explains the quantitative calculation and validation behind Stocktier Global for educational and informational purposes. It is not investment advice or a recommendation to buy or sell any security.</span><span data-lang="ja">本ガイドは Stocktier Global の定量的な算出・検証方法を説明する教育・情報目的の資料であり、売買推奨・投資助言ではありません。</span><span data-lang="zh">本指南用于说明 Stocktier Global 的量化计算方法与验证过程，仅供教育与信息参考，不构成买卖推荐或投资建议。</span></div>
+
+  <h2><span data-lang="ko">함께 보면 좋은 가이드</span><span data-lang="en">Related guides</span><span data-lang="ja">関連ガイド</span><span data-lang="zh">相关指南</span></h2>
+  <div class="rel-guides"><a href="../how-to-read-quant-tiers/"><span data-lang="en">How to Read S, A, B, and C Quant Tiers (Why C Grades Are the Baseline)</span><span data-lang="ko">S·A·B·C 정량 등급 읽는 법 — C등급은 왜 기준선인가</span><span data-lang="ja">How to Read S, A, B, and C Quant Tiers (Why C Grades Are the Baseline)</span><span data-lang="zh">How to Read S, A, B, and C Quant Tiers (Why C Grades Are the Baseline)</span><small>Tier basics · 8 min</small></a><a href="../relative-strength-momentum-valuation/"><span data-lang="en">The 5% Auxiliary Layer: Relative Strength, Momentum, and Valuation Guardrails</span><span data-lang="ko">5% 보조 레이어 — 상대강도·모멘텀·가치는 가드레일로 어떻게 작동하는가</span><span data-lang="ja">The 5% Auxiliary Layer: Relative Strength, Momentum, and Valuation Guardrails</span><span data-lang="zh">The 5% Auxiliary Layer: Relative Strength, Momentum, and Valuation Guardrails</span><small>Score engine · 8 min</small></a><a href="../avoiding-overfitting-in-stock-scoring/"><span data-lang="en">Out-of-Sample Testing Explained: Guarding Against Curve-Fitting in Stock Models</span><span data-lang="ko">아웃오브샘플 검증 해설 — 종목 모델의 곡선 맞추기(과최적화)를 막는 방법</span><span data-lang="ja">Out-of-Sample Testing Explained: Guarding Against Curve-Fitting in Stock Models</span><span data-lang="zh">Out-of-Sample Testing Explained: Guarding Against Curve-Fitting in Stock Models</span><small>Method · 9 min</small></a></div>
+
+  <div class="cta-box">
+    <div class="btn-row">
+      <a class="btn ghost" href="../"><span data-lang="ko">전체 가이드 보기</span><span data-lang="en">All guides</span><span data-lang="ja">すべてのガイド</span><span data-lang="zh">全部指南</span></a>
+      <a class="btn ghost" href="../../methodology/"><span data-lang="ko">산출 방법론</span><span data-lang="en">Methodology</span><span data-lang="ja">算出方法</span><span data-lang="zh">计算方法</span></a>
+      <a class="btn ghost" href="../../track-record/"><span data-lang="ko">공개 성적표</span><span data-lang="en">Public Track Record</span><span data-lang="ja">公開実績</span><span data-lang="zh">公开成绩单</span></a>
+    </div>
+  </div>
+  <p class="quiet" style="font-size:12.5px;margin-top:18px">
+    <a href="../how-to-read-quant-tiers/">← How to Read S, A, B, and C Quant Tiers (Why C Grades Are the Baseline)</a> · <a href="../atr-support-band-explained/">How ATR-Linked Support Bands Adapt to High vs. Low Volatility Stocks →</a>
+  </p>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <nav class="foot-nav" aria-label="Footer">
+      <a href="../../index.html"><span data-lang="ko">티어보드</span><span data-lang="en">Tier board</span><span data-lang="ja">ティアボード</span><span data-lang="zh">分级看板</span></a><span class="dot">·</span><a href="../../track-record/" class="has-id"><span data-lang="ko">성적표</span><span data-lang="en">Track Record</span><span data-lang="ja">実績</span><span data-lang="zh">战绩</span><span data-lang="id">Rekam Jejak</span></a><span class="dot">·</span><a href="../../guides/"><span data-lang="ko">가이드</span><span data-lang="en">Guides</span><span data-lang="ja">ガイド</span><span data-lang="zh">研究指南</span></a><span class="dot">·</span><a href="../../methodology/"><span data-lang="ko">산출 방법론</span><span data-lang="en">Methodology</span><span data-lang="ja">算出方法</span><span data-lang="zh">计算方法</span></a><span class="dot">·</span><a href="../../glossary/"><span data-lang="ko">지표 용어사전</span><span data-lang="en">Glossary</span><span data-lang="ja">指標用語集</span><span data-lang="zh">指标词典</span></a><span class="dot">·</span><a href="../../about/"><span data-lang="ko">소개</span><span data-lang="en">About</span><span data-lang="ja">紹介</span><span data-lang="zh">关于</span></a><span class="dot">·</span><a href="../../contact/" class="has-id"><span data-lang="ko">문의</span><span data-lang="en">Contact</span><span data-lang="ja">お問い合わせ</span><span data-lang="zh">联系我们</span><span data-lang="id">Kontak</span></a><span class="dot">·</span><a href="../../privacy/"><span data-lang="ko">개인정보처리방침</span><span data-lang="en">Privacy</span><span data-lang="ja">プライバシーポリシー</span><span data-lang="zh">隐私政策</span></a><span class="dot">·</span><a href="../../terms/"><span data-lang="ko">이용약관</span><span data-lang="en">Terms</span><span data-lang="ja">利用規約</span><span data-lang="zh">服务条款</span></a><span class="dot">·</span><a href="../../disclaimer/"><span data-lang="ko">투자 유의·면책</span><span data-lang="en">Disclaimer</span><span data-lang="ja">投資上の注意・免責</span><span data-lang="zh">投资提示·免责声明</span></a><span class="dot">·</span><a href="../../charttier/">🎮 ChartTier</a><span class="dot">·</span><a href="https://x.com/Stocktierglobal" target="_blank" rel="noopener noreferrer">𝕏 @Stocktierglobal</a>
+    </nav>
+    <p class="foot-disc"><span data-lang="ko">본 페이지는 공개 시세 기반 정량 계산 참고치이며 매매 추천·투자 자문이 아닙니다. 최종 판단과 책임은 투자자 본인에게 있습니다.</span><span data-lang="en">Reference figures are quantitative calculations from public market data, not investment advice or a recommendation. Final decisions and responsibility rest with the investor.</span><span data-lang="ja">本ページは公開相場に基づく定量的な計算の参考値であり、売買推奨・投資助言ではありません。最終判断と責任は投資家ご本人にあります。</span><span data-lang="zh">本页面为基于公开行情的量化计算参考值，不构成买卖推荐或投资建议。最终判断与责任由投资者本人承担。</span></p>
+    <div class="foot-copy"><span>© 2026 Stocktier Global · stocktierglobal.com</span></div>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,412 @@
+{
+  "version": 1,
+  "updated": "2026-12-28",
+  "note": "Editorial company & fundamental context for key US and Korean stocks. Qualitative structural descriptions; not investment advice. Written as of December 2026.",
+  "profiles": {
+    "NVDA": {
+      "name_en": "NVIDIA",
+      "biz_en": "NVIDIA designs graphics and accelerated-computing chips. Data-center GPUs and networking — built on the CUDA software stack — generate the large majority of revenue today, alongside gaming GeForce GPUs, professional visualization and automotive chips.",
+      "biz_ko": "엔비디아는 그래픽·가속컴퓨팅 칩을 설계합니다. CUDA 소프트웨어 생태계 위에 구축된 데이터센터 GPU와 네트워킹이 현재 매출의 대부분을 차지하며, 게이밍 GeForce GPU, 전문 시각화, 자동차용 칩이 뒤를 받칩니다.",
+      "ctx_en": "Its growth has been driven by the build-out of AI data centers, where demand for accelerators, high-bandwidth networking and rack-scale systems runs far ahead of supply at times. The flip side is a highly cyclical commodity-like purchasing cycle with large order swings from a handful of hyperscale customers, and the stock carries one of the highest volatilities among US megacaps.",
+      "ctx_ko": "성장 동력은 AI 데이터센터 구축입니다. 가속기·고대역폭 네트워킹·랙 단위 시스템 수요가 공급을 앞서는 국면이 이어져 왔습니다. 반대편에는 소수 하이퍼스케일 고객의 대규모 발주 변동에 따른 강한 사이클이 있으며, 주가는 미국 대형주 가운데 변동성이 가장 큰 축에 속합니다.",
+      "watch_en": "With a 14-day ATR around 6%, NVIDIA routinely hits the 3.5% cap on its ATR-linked support band, so its zones are wide and the risk/reward from support is correspondingly tighter. Its tier is highly sensitive to the 200-day MA and 250-day range features — a pullback below the long-term line moves the score by tens of points.",
+      "watch_ko": "14일 ATR이 약 6%여서 ATR 연동 지지 밴드는 대체로 3.5% 상한에 걸립니다. 지지대가 넓은 만큼 지지 기준 손익비는 더 타이트합니다. 등급은 200일선·250일 범위 피처에 매우 민감해 장기선 아래로 조정이 오면 점수가 수십 점 단위로 움직입니다."
+    },
+    "AAPL": {
+      "name_en": "Apple",
+      "biz_en": "Apple sells iPhone, which remains its largest revenue line, together with Mac, iPad and wearables (Watch, AirPods). Its Services segment — App Store, iCloud, Apple Music, advertising and payments — grows steadily and carries much higher margins than hardware.",
+      "biz_ko": "애플은 여전히 최대 매출인 아이폰과 함께 Mac, 아이패드, 웨어러블(워치·에어팟)을 판매합니다. 서비스 부문(App Store, iCloud, Apple Music, 광고, 결제)은 꾸준히 성장하며 하드웨어보다 훨씬 높은 마진을 냅니다.",
+      "ctx_en": "Apple's story in recent years has been margin mix (Services share) and a massive buyback programme that keeps per-share earnings growing faster than total profit. Revenue growth is steady rather than explosive, with China demand, iPhone replacement cycles and services regulation as the main swing factors, and the stock typically has a low-to-moderate beta.",
+      "ctx_ko": "최근 몇 년의 핵심은 서비스 비중 확대에 따른 마진 개선과 대규모 자사주 매입으로, 순이익 증가율이 총이익 성장률을 앞서게 만듭니다. 매출 성장은 폭발적이라기보다 완만하며, 중국 수요·아이폰 교체 주기·서비스 규제가 주요 변수이고 주가는 대체로 베타가 낮은 편입니다.",
+      "watch_en": "Apple usually sits in a mid-volatility register (ATR in the 2% range), so its support band is often close to the 2.0% floor. Because trend features carry 95% of the score, a strong Services narrative does not lift the tier unless price is above its 200-day MA with turnover confirming.",
+      "watch_ko": "애플은 보통 중저 변동성 구간(ATR 2%대)에 있어 지지 밴드가 2.0% 하한에 가깝게 형성되는 경우가 많습니다. 점수의 95%가 추세 피처이므로 서비스 스토리가 좋아도 가격이 200일선 위에 있고 거래대금이 받쳐 주지 않으면 등급은 오르지 않습니다."
+    },
+    "MSFT": {
+      "name_en": "Microsoft",
+      "biz_en": "Microsoft's revenue comes from Azure cloud infrastructure and AI services, Microsoft 365 subscriptions (Office, Teams), Windows, Dynamics and LinkedIn advertising, and gaming (Xbox, including Activision Blizzard). Commercial subscriptions and cloud make up the bulk of operating profit.",
+      "biz_ko": "마이크로소프트의 매출은 Azure 클라우드·AI 서비스, Microsoft 365 구독(Office·Teams), Windows, Dynamics·LinkedIn 광고, 게이밍(Xbox, 액티비전 블리자드 포함)에서 나옵니다. 상업용 구독과 클라우드가 영업이익의 대부분을 차지합니다.",
+      "ctx_en": "Azure has been the growth engine, with generative-AI workloads and the Copilot product family layered onto existing enterprise contracts — a distribution advantage few competitors can match. The offset is heavy capital spending on data centers that depresses free cash flow growth in expansion years, and antitrust scrutiny of the bundling model.",
+      "ctx_ko": "성장 엔진은 Azure이며, 생성형 AI 워크로드와 Copilot 제품군을 기존 기업 계약 위에 얹는 유통 우위가 경쟁사가 따라오기 어려운 강점입니다. 대신 확장기에는 데이터센터 설비투자가 커서 잉여현금흐름 증가가 눌리고, 번들 판매에 대한 규제 시선이 부담입니다.",
+      "watch_en": "A classic high-quality, moderate-volatility compounder: its support band sits in the middle of the 2.0–3.5% clamp and its flow bar is usually the swing factor. Read the five unified bars — a high trend bar with a weak flow bar means the stock is rising without turnover confirmation.",
+      "watch_ko": "변동성이 중간 정도인 대표적 우량 복리주입니다. 지지 밴드는 2.0~3.5% 제한의 중간에 위치하고 수급 바가 등급 변동의 주요 변수입니다. 5개 통합 바를 보세요. 추세 바는 높은데 수급 바가 약하면 거래대금 확인 없이 오르는 국면입니다."
+    },
+    "AMZN": {
+      "name_en": "Amazon",
+      "biz_en": "Amazon operates AWS cloud computing, the largest online retail marketplace, Prime subscriptions, advertising and a vast logistics network. AWS and advertising supply most of operating income, while retail runs on thin margins and is reinvested in fulfilment.",
+      "biz_ko": "아마존은 AWS 클라우드, 대형 온라인 리테일 마켓플레이스, Prime 구독, 광고, 대규모 물류망을 운영합니다. 영업이익의 대부분은 AWS와 광고에서 나오고, 리테일은 얇은 마진으로 물류에 재투자됩니다.",
+      "ctx_en": "The company has shifted from growth-at-all-costs to margin discipline: regional fulfilment networks, robotics in warehouses and advertising scale have lifted retail profitability. AWS growth re-accelerated with AI infrastructure demand, though capex for data centers has risen sharply and competes with share buybacks for cash.",
+      "ctx_ko": "성장 우선에서 마진 규율로 무게중심이 옮겨졌습니다. 지역별 물류망, 창고 로봇, 광고 규모 확대가 리테일 수익성을 끌어올렸습니다. AWS는 AI 인프라 수요로 성장이 다시 가속됐지만 데이터센터 설비투자가 크게 늘어 자사주 매입과 현금을 다툽니다.",
+      "watch_en": "Amazon's ATR is usually mid-range, so its band width is set by the formula rather than a clamp. It has tended to score well on trend features when AWS narratives dominate, and to fall sharply in flow bars during retail-heavy seasonal quarters — compare the tier with the turnover trend feature.",
+      "watch_ko": "ATR이 보통 중간 구간이어서 밴드 폭은 제한값보다 공식에 따라 결정되는 편입니다. AWS 스토리가 부각될 때 추세 피처 점수가 높게 나오는 경향이 있고, 리테일 비수기 분기에는 거래대금 추세 피처가 약해집니다. 등급을 거래대금 추세와 함께 비교해 보세요."
+    },
+    "GOOGL": {
+      "name_en": "Alphabet",
+      "biz_en": "Alphabet earns most of its revenue from Google Search and YouTube advertising, with Google Cloud as the third large segment and Android, Play, hardware and Waymo (Other Bets) rounding it out. Advertising is a high-margin cash machine that funds cloud and AI investment.",
+      "biz_ko": "알파벳 매출의 대부분은 구글 검색·유튜브 광고에서 나오며, 구글 클라우드가 세 번째 큰 부문이고 Android·Play·하드웨어·웨이모(기타 베팅)가 뒤를 잇습니다. 광고는 고마진 현금창출원으로 클라우드·AI 투자를 뒷받침합니다.",
+      "ctx_en": "The market debate centres on whether AI chat assistants erode search queries or whether Google's own models, distribution and data keep it ahead; cloud profitability and Gemini adoption have been the positives. Regulatory cases around search distribution and advertising technology remain an unresolved overhang.",
+      "ctx_ko": "시장의 핵심 논쟁은 AI 챗봇이 검색 쿼리를 잠식할지, 아니면 구글의 자체 모델·유통·데이터가 우위를 지킬지입니다. 클라우드 수익성과 제미나이 확산은 긍정 요인이고, 검색 유통·광고 기술 관련 규제 소송은 아직 해소되지 않은 부담입니다.",
+      "watch_en": "Alphabet has a large market value and usually moderate ATR, putting its band near the formula value (2–3%). Its regulatory headlines cause single-day gaps — watch for the daily surge flag and for scores swinging on the 250-day range position.",
+      "watch_ko": "시가총액이 크고 대체로 ATR이 중간이어서 지지 밴드는 공식 값(2~3%) 근처입니다. 규제 헤드라인에 하루 갭이 나는 일이 잦으므로 당일 급등·급락 플래그와 250일 범위 위치에 따른 점수 변화를 눈여겨보세요."
+    },
+    "META": {
+      "name_en": "Meta Platforms",
+      "biz_en": "Meta sells advertising across Facebook, Instagram, WhatsApp and Messenger, which is virtually all of its revenue, and reports Reality Labs (VR headsets, AI glasses) as a loss-making segment. Advertising pricing and impression growth across billions of users drive the business.",
+      "biz_ko": "메타는 페이스북·인스타그램·왓츠앱·메신저 광고가 사실상 전 매출이며, 리얼리티 랩스(VR 헤드셋·AI 안경)는 적자 부문으로 보고합니다. 수십억 사용자 기반의 광고 단가와 노출 증가가 사업을 이끕니다.",
+      "ctx_en": "Revenue growth has been re-accelerated by AI-driven ad ranking and recommendation improvements, while spending on data-center infrastructure and Reality Labs keeps expense growth high. The stock is a high-beta megacap: it can move sharply on capex guidance and on regulatory news in Europe or the US.",
+      "ctx_ko": "AI 기반 광고 랭킹·추천 개선으로 매출 성장이 다시 가속됐지만, 데이터센터 인프라와 리얼리티 랩스 지출로 비용 증가가 큽니다. 대형주 중 베타가 높아 설비투자 가이던스와 미국·유럽 규제 뉴스에 크게 출렁입니다.",
+      "watch_en": "ATR is usually above 2.5%, so its band moves between the formula value and the 3.5% cap. Meta's trend bar can flip from strong to weak in a quarter as price crosses its 200-day MA — the Tier Movers list is a useful place to catch those transitions.",
+      "watch_ko": "ATR이 보통 2.5%를 웃돌아 지지 밴드가 공식 값과 3.5% 상한 사이를 오갑니다. 가격이 200일선을 넘나들며 추세 바가 분기마다 크게 바뀔 수 있으므로, Tier Movers에서 이런 전환을 잡는 것이 유용합니다."
+    },
+    "TSLA": {
+      "name_en": "Tesla",
+      "biz_en": "Tesla makes electric vehicles (Model 3/Y, S/X, Cybertruck) and sells energy storage and solar products. Automotive sales dominate revenue, while energy generation and storage has grown quickly and software/FSD features are an optional paid layer.",
+      "biz_ko": "테슬라는 전기차(모델 3·Y, S·X, 사이버트럭)를 만들고 에너지 저장·태양광 제품을 판매합니다. 자동차 매출이 대부분이며 에너지 저장 부문이 빠르게 성장했고, FSD 등 소프트웨어 기능은 유료 옵션입니다.",
+      "ctx_en": "Growth has slowed from the early hyper-growth years as EV competition intensified and average selling prices fell; margins depend heavily on manufacturing cost per vehicle and regional mix. Much of the equity story now rests on autonomous driving, robotaxi and robotics optionality, which keeps valuation high relative to auto peers and the stock very volatile.",
+      "ctx_ko": "EV 경쟁 심화와 판매단가 하락으로 초기 고성장에서 성장세가 둔화됐고, 마진은 차량당 제조원가와 지역 믹스에 크게 좌우됩니다. 현재 주가 스토리의 상당 부분이 자율주행·로보택시·로봇 옵션 가치에 기대어 있어, 자동차 동종 대비 밸류에이션이 높고 변동성도 매우 큽니다.",
+      "watch_en": "With ATR frequently above 4%, Tesla's support band is almost always at the 3.5% cap, and its score swings widely on a single earnings-week move. The 8-point penalty zone (below the 200-day MA, 30–60% of the 250-day range) is a state the stock passes through often.",
+      "watch_ko": "ATR이 4%를 넘는 날이 많아 지지 밴드가 대체로 3.5% 상한에 붙어 있고, 실적 주간 하루 움직임에 점수가 크게 출렁입니다. 8점 감점 구간(200일선 아래 + 250일 범위 30~60%)을 자주 통과하는 종목입니다."
+    },
+    "AVGO": {
+      "name_en": "Broadcom",
+      "biz_en": "Broadcom supplies custom AI accelerators and networking chips for hyperscalers, broadband and wireless connectivity chips, and infrastructure software (including VMware). Semiconductor solutions remain the largest revenue pool, with software a fast-growing, high-margin second leg.",
+      "biz_ko": "브로드컴은 하이퍼스케일 고객용 맞춤형 AI 가속기·네트워킹 칩, 브로드밴드·무선 연결 칩, 인프라 소프트웨어(VMware 포함)를 공급합니다. 반도체가 매출의 최대 축이며 소프트웨어는 고마진의 빠른 성장 축입니다.",
+      "ctx_en": "Custom AI silicon (ASICs) and Ethernet networking for large cloud customers have become the main growth story, and VMware has lifted software margins. It is a serial acquirer with substantial debt and a dividend growth record, so acquisition integration and customer concentration are the key risks.",
+      "ctx_ko": "대형 클라우드 고객용 맞춤형 AI 칩(ASIC)과 이더넷 네트워킹이 핵심 성장 스토리가 됐고, VMware 인수로 소프트웨어 마진이 올라갔습니다. 꾸준한 인수합병 기업으로 부채가 상당하고 배당 성장 이력이 있어, 인수 통합과 고객 집중도가 주요 리스크입니다.",
+      "watch_en": "High volatility (ATR around 3–5%) pushes its band toward the cap; its valuation starts with a premium multiple versus the Technology sector average, so the VAL gauge often reads below 50 even when the trend is strong.",
+      "watch_ko": "변동성이 커(ATR 3~5%) 지지 밴드가 상한 쪽으로 갑니다. 기술 섹터 평균 대비 프리미엄 배수에서 출발하므로 추세가 강해도 가치 게이지가 50 아래로 읽히는 경우가 많습니다."
+    },
+    "TSM": {
+      "name_en": "TSMC",
+      "biz_en": "Taiwan Semiconductor Manufacturing is the world's largest pure-play foundry: it manufactures advanced logic chips for fabless designers such as Apple, NVIDIA and AMD. Advanced nodes (7nm and below), high-performance computing and advanced packaging generate most of revenue.",
+      "biz_ko": "TSMC는 세계 최대 파운드리로, 애플·엔비디아·AMD 같은 팹리스 설계사 대신 첨단 로직 칩을 생산합니다. 7nm 이하 첨단 공정과 고성능 컴퓨팅, 첨단 패키징이 매출의 대부분을 차지합니다.",
+      "ctx_en": "Demand for AI accelerators and smartphones keeps leading-edge capacity tight, and TSMC's process leadership gives it pricing power. Geographic concentration in Taiwan is the structural risk that investors price in, alongside heavy capital expenditure for new fabs in the US, Japan and Europe.",
+      "ctx_ko": "AI 가속기와 스마트폰 수요로 최첨단 공정 생산능력이 빠듯하며, 공정 기술 리더십이 가격 결정력을 줍니다. 대만 집중이라는 지정학적 리스크가 구조적 부담이고, 미국·일본·유럽 신규 팹 건설을 위한 대규모 설비투자도 부담입니다.",
+      "watch_en": "Taiwan's benchmark is the Taiwan Weighted Index, which is itself dominated by TSMC — so its relative strength gauge is measured against a benchmark that tracks it. Expect moderate-high ATR (3–5%) and bands near the 3.5% cap.",
+      "watch_ko": "대만 시장의 벤치마크인 가권지수는 TSMC 비중이 매우 커서 상대강도 게이지가 사실상 자기 자신을 따라가는 지수와 비교됩니다. ATR은 중상(3~5%) 수준이고 지지 밴드는 3.5% 상한 근처가 많습니다."
+    },
+    "LLY": {
+      "name_en": "Eli Lilly",
+      "biz_en": "Eli Lilly develops medicines in diabetes and obesity (incretin GLP-1/GIP drugs such as tirzepatide), oncology, immunology and neuroscience. The diabetes and obesity franchise is now the largest revenue driver by a wide margin.",
+      "biz_ko": "일라이 릴리는 당뇨·비만(티르제파타이드 등 GLP-1/GIP 계열), 종양, 면역, 신경과학 의약품을 개발합니다. 당뇨·비만 포트폴리오가 압도적으로 큰 매출 축입니다.",
+      "ctx_en": "Obesity drugs have created one of the strongest growth curves in large pharma, and Lilly has expanded manufacturing capacity to meet demand. The risks are pricing pressure, competition from rival incretins and oral formulations, reimbursement rules, and clinical trial readouts — while the valuation sits well above the healthcare sector average.",
+      "ctx_ko": "비만 치료제는 대형 제약사 가운데 가장 강력한 성장 곡선 중 하나를 만들었고, 릴리는 수요에 맞춰 생산능력을 늘려 왔습니다. 리스크는 약가 압력, 경쟁 인크레틴·경구제, 급여 규정, 임상 결과이며 밸류에이션은 헬스케어 섹터 평균을 크게 웃돕니다.",
+      "watch_en": "On the 2026-12-24 close, Lilly's P/B of 29.9 against a healthcare peer average of 6.8 pushed the valuation gauge to its 15-point floor; its trend bar was 85.8, so the total was still A 67.4. The valuation guardrail is capped at 5% by design — a strong trend is not sunk by a high multiple.",
+      "watch_ko": "2026-12-24 종가 기준 P/B 29.9가 헬스케어 동종 평균 6.8의 4배를 넘어 가치 게이지가 하한 15점에 걸렸지만, 추세 바가 85.8이어서 최종점수는 A 67.4였습니다. 가치는 설계상 5%로 제한되므로 높은 배수만으로 강한 추세가 가라앉지는 않습니다."
+    },
+    "JPM": {
+      "name_en": "JPMorgan Chase",
+      "biz_en": "JPMorgan Chase is the largest US bank by assets, spanning consumer banking (deposits, cards, mortgages), the corporate and investment bank (trading, advisory, lending), commercial banking, and asset and wealth management. Net interest income and fees both matter.",
+      "biz_ko": "JPMorgan은 자산 기준 미국 최대 은행으로, 소비자 금융(예금·카드·모기지), 기업·투자은행(트레이딩·자문·대출), 상업은행, 자산·자산관리로 이뤄집니다. 순이자수익과 수수료 수익이 모두 중요합니다.",
+      "ctx_en": "Bank earnings move with interest rates, the yield curve, loan losses and capital-markets activity. JPMorgan's scale, fortress balance sheet and steady dividend and buyback policy make it the sector bellwether; the main risks are credit cycle deterioration and tighter capital and liquidity rules.",
+      "ctx_ko": "은행 실적은 금리, 수익률 곡선, 대손, 자본시장 활동과 함께 움직입니다. JPMorgan은 규모와 탄탄한 재무, 꾸준한 배당·자사주 매입 정책으로 은행 섹터의 대표주이며, 주요 리스크는 신용 사이클 악화와 자본·유동성 규제 강화입니다.",
+      "watch_en": "Banks usually have low ATR and modest volume relative to megacap tech, so support bands often sit near the 2.0% floor. The valuation gauge compares JPMorgan with financial peers, where P/B around 1.5–2× is normal — a low P/E versus technology is not read as 'cheap'.",
+      "watch_ko": "은행주는 보통 ATR이 낮고 대형 기술주 대비 거래량이 적어 지지 밴드가 2.0% 하한 근처에 자주 놓입니다. 가치 게이지는 금융 동종과 비교하며, 이 업종에서 P/B 1.5~2배는 정상이므로 기술주 대비 낮은 P/E가 '저렴'으로 읽히지 않습니다."
+    },
+    "V": {
+      "name_en": "Visa",
+      "biz_en": "Visa operates the world's largest electronic payments network: it earns service, data-processing and international-transaction fees on cards bearing its brand without issuing credit itself. Cross-border travel spending and new payment flows are the growth areas.",
+      "biz_ko": "비자는 세계 최대 전자결제 네트워크를 운영합니다. 신용을 직접 발급하지 않고 브랜드 카드 거래에서 서비스·데이터처리·국제결제 수수료를 얻습니다. 해외여행 소비와 신규 결제 흐름이 성장 영역입니다.",
+      "ctx_en": "Visa is a high-margin, asset-light toll road: revenue grows with consumer spending and card penetration, and operating margins are among the highest in financials. Threats include regulatory caps on interchange, alternative payment rails and digital wallets, and economic slowdowns that reduce spending volumes.",
+      "ctx_ko": "비자는 자산이 가볍고 마진이 높은 통행료 사업입니다. 매출은 소비 지출과 카드 침투율을 따라 늘고 영업이익률은 금융주 가운데 최상위입니다. 위협은 가맹점 수수료(인터체인지) 규제, 대체 결제망·디지털 지갑, 소비 둔화입니다.",
+      "watch_en": "Low volatility (ATR around 1.5–2%) means the support band is at or near the 2.0% floor. Visa's P/E trades at a premium to the Financial Services sector average, so its valuation gauge is often moderate despite high margins.",
+      "watch_ko": "변동성이 낮아(ATR 1.5~2%) 지지 밴드가 2.0% 하한에 붙어 있습니다. P/E가 금융 섹터 평균보다 높아 마진이 좋은데도 가치 게이지는 중간 수준인 경우가 많습니다."
+    },
+    "UNH": {
+      "name_en": "UnitedHealth Group",
+      "biz_en": "UnitedHealth operates health insurance (UnitedHealthcare: employer, Medicare Advantage, Medicaid) and Optum, which provides health services, pharmacy benefits and data analytics. Optum has been the faster-growing, higher-margin side.",
+      "biz_ko": "유나이티드헬스는 건강보험(유나이티드헬스케어: 고용주·메디케어 어드밴티지·메디케이드)과 헬스서비스·약제급여·데이터 분석을 제공하는 옵텀을 운영합니다. 옵텀이 더 빠르게 성장하고 마진도 높습니다.",
+      "ctx_en": "Medical cost ratio trends, Medicare Advantage rate updates and policy changes are what move UnitedHealth's results, and in recent years the company has faced rising costs in government programmes as well as scrutiny of its practices. It remains the largest US health insurer by revenue, but its earnings visibility has been lower than its long-run average.",
+      "ctx_ko": "의료비율 추이, 메디케어 어드밴티지 단가 갱신, 정책 변화가 실적을 좌우하며, 최근 몇 년간 정부 사업 비용 상승과 각종 규제 조사로 이익 가시성이 장기 평균보다 낮아졌습니다. 매출 기준으로는 여전히 미국 최대 건강보험사입니다.",
+      "watch_en": "Healthcare insurers are structurally moderate-to-low volatility, so bands sit at 2–3%. A negative headline can push price under the 200-day MA and into the 8-point penalty zone quickly — check whether a weak tier reflects the sector trend or a single event.",
+      "watch_ko": "건강보험사는 구조적으로 중저 변동성이라 밴드가 2~3%에 머뭅니다. 악재가 나오면 가격이 200일선 아래로 밀리며 8점 감점 구간에 빠르게 들어갈 수 있으니, 낮은 등급이 섹터 추세인지 단일 이벤트인지 구분해 보세요."
+    },
+    "XOM": {
+      "name_en": "Exxon Mobil",
+      "biz_en": "Exxon Mobil produces oil and natural gas (upstream), refines and sells fuels and lubricants (product solutions) and makes chemicals. Upstream earnings move most with crude and gas prices; downstream and chemicals smooth the cycle somewhat.",
+      "biz_ko": "엑슨모빌은 석유·가스 생산(업스트림), 연료·윤활유 정제·판매(프로덕트 솔루션), 화학을 운영합니다. 업스트림 이익이 유가·가스 가격에 가장 민감하고, 다운스트림·화학이 사이클을 다소 완화합니다.",
+      "ctx_en": "The investment case combines low-cost oil and gas assets — including Guyana and the Permian basin, plus LNG — with disciplined capital spending and a strong dividend and buyback. Its results are cyclical and tied to commodity prices, so the stock follows energy prices and geopolitical supply news more than company-specific stories.",
+      "ctx_ko": "가이아나·퍼미안, LNG 등 저비용 유가스 자산과 절제된 설비투자, 두터운 배당·자사주 매입이 투자 포인트입니다. 실적은 사이클적이며 원자재 가격에 연동되므로 기업 개별 뉴스보다 에너지 가격과 지정학적 공급 뉴스를 따라갑니다.",
+      "watch_en": "Energy stocks typically have moderate ATR and their tier swings with the oil cycle rather than company news. Because upstream earnings are commodity-linked, a low P/E on the valuation gauge often appears near the top of the cycle rather than as true cheapness.",
+      "watch_ko": "에너지주는 보통 ATR이 중간 수준이고 등급이 기업 뉴스보다 유가 사이클을 따라 움직입니다. 업스트림 이익이 원자재에 연동되므로 사이클 정점에서 낮은 P/E는 진짜 저평가보다 사이클 신호일 수 있습니다."
+    },
+    "COST": {
+      "name_en": "Costco Wholesale",
+      "biz_en": "Costco runs membership warehouse clubs. Product sales run on very thin gross margins; the membership fees (Gold Star and Executive) generate most of operating profit. The business is built on high inventory turnover and bulk purchasing power.",
+      "biz_ko": "코스트코는 회원제 창고형 매장을 운영합니다. 상품 판매의 매출총이익률은 매우 얇고, 골드스타·이그제큐티브 회비가 영업이익의 대부분을 만듭니다. 높은 재고 회전율과 대량 구매력이 사업의 기반입니다.",
+      "ctx_en": "Costco's results are unusually steady — comparable sales and membership renewals are the key metrics, and the stock typically trades at a premium valuation because of that stability. Growth comes from new warehouses, e-commerce and membership fee adjustments rather than price increases.",
+      "ctx_ko": "코스트코 실적은 유난히 안정적입니다. 동일 매장 매출과 회원 갱신율이 핵심 지표이고, 그 안정성 때문에 높은 밸류에이션에 거래되는 편입니다. 성장은 가격 인상보다 신규 매장, 전자상거래, 회비 조정에서 나옵니다.",
+      "watch_en": "Very low volatility (ATR around 1–1.5%) pins the support band at the 2.0% floor, and its strong 200-day trend features can produce high scores while the valuation gauge stays below 50 due to the premium multiple.",
+      "watch_ko": "변동성이 매우 낮아(ATR 1~1.5%) 지지 밴드가 2.0% 하한에 고정됩니다. 강한 200일 추세 피처로 점수는 높게 나오지만, 프리미엄 배수 때문에 가치 게이지는 50 아래에 머무를 수 있습니다."
+    },
+    "NFLX": {
+      "name_en": "Netflix",
+      "biz_en": "Netflix sells streaming subscriptions across four regions and has added an advertising-supported tier and games. Revenue comes from subscription fees and, increasingly, advertising; content spending is the largest cost item.",
+      "biz_ko": "넷플릭스는 4개 지역에서 스트리밍 구독을 판매하고 광고 요금제와 게임을 추가했습니다. 매출은 구독료와 점점 커지는 광고에서 나오며, 콘텐츠 지출이 가장 큰 비용 항목입니다.",
+      "ctx_en": "After a slowdown, Netflix re-accelerated growth through password-sharing monetisation, the ad tier and price increases, while free cash flow has become more reliable than during the content build-out. Competition from other platforms and the cost of live sports and original content remain the main pressures.",
+      "ctx_ko": "성장 둔화 이후 계정 공유 유료화, 광고 요금제, 요금 인상으로 성장이 다시 가속됐고 잉여현금흐름이 콘텐츠 확장기보다 안정됐습니다. 다른 플랫폼과의 경쟁, 스포츠 중계권·오리지널 콘텐츠 비용이 주요 부담입니다.",
+      "watch_en": "Netflix is high-beta with ATR often above 3%, so its band frequently sits near the 3.5% cap and its score reacts strongly to earnings-week gaps. Compare its valuation gauge against the Communication Services peers, where it usually trades at a premium.",
+      "watch_ko": "넷플릭스는 베타가 높아 ATR이 3%를 넘는 날이 많고 지지 밴드가 3.5% 상한 근처에 자주 위치하며, 실적 주간 갭에 점수가 크게 반응합니다. 가치 게이지는 커뮤니케이션 서비스 동종 대비 프리미엄에 거래되는 경우가 많습니다."
+    },
+    "AMD": {
+      "name_en": "AMD",
+      "biz_en": "AMD designs server and PC processors (EPYC, Ryzen), data-center and gaming GPUs (Instinct, Radeon), and adaptive/embedded chips from its Xilinx acquisition. Data-center CPUs and AI accelerators are now the main growth engines.",
+      "biz_ko": "AMD는 서버·PC 프로세서(EPYC, 라이젠), 데이터센터·게이밍 GPU(인스팅트, 라데온), 자일링스 인수로 확보한 적응형·임베디드 칩을 설계합니다. 현재 성장 엔진은 데이터센터 CPU와 AI 가속기입니다.",
+      "ctx_en": "AMD has gained server CPU share against Intel and is scaling its AI accelerator business as the second source for large cloud customers. It remains smaller than the market leader in AI GPUs, and its results are sensitive to the pace of hyperscaler spending and competition on price and software ecosystem.",
+      "ctx_ko": "AMD는 인텔을 상대로 서버 CPU 점유율을 늘렸고, 대형 클라우드 고객의 두 번째 공급원으로 AI 가속기 사업을 확장하고 있습니다. AI GPU 시장에서는 여전히 선두보다 작고, 하이퍼스케일 지출 속도와 가격·소프트웨어 생태계 경쟁에 실적이 민감합니다.",
+      "watch_en": "High volatility (ATR 4–6%) keeps its band near the cap; the 200-day MA and range position features dominate its score. Its valuation gauge usually reads below 50 versus Technology peers during strong growth phases.",
+      "watch_ko": "변동성이 커(ATR 4~6%) 지지 밴드가 상한에 가깝고, 점수는 200일선·범위 위치 피처가 좌우합니다. 강한 성장 국면에는 기술 동종 대비 가치 게이지가 50 아래로 읽힙니다."
+    },
+    "MU": {
+      "name_en": "Micron Technology",
+      "biz_en": "Micron makes DRAM and NAND flash memory for data centers (high-bandwidth memory), PCs, mobile and automotive. Memory is a commodity business where prices are set by supply and demand across the industry, and earnings swing with the cycle.",
+      "biz_ko": "마이크론은 데이터센터(고대역폭 메모리), PC, 모바일, 자동차용 DRAM·낸드 플래시를 생산합니다. 메모리는 업계 전반의 수급이 가격을 정하는 상품 사업이며 이익이 사이클과 함께 크게 출렁입니다.",
+      "ctx_en": "AI servers have increased demand for high-bandwidth memory and lifted memory pricing after a severe downcycle, driving a sharp earnings recovery. Because memory makers all add capacity at the same time, the cycle can turn quickly: the stock is one of the highest-beta large caps and closely tied to capital spending by hyperscalers.",
+      "ctx_ko": "AI 서버가 고대역폭 메모리 수요를 키우며 심한 불황 이후 메모리 가격을 끌어올려 이익이 급격히 회복됐습니다. 메모리 업체들이 비슷한 시기에 증설하므로 사이클이 빠르게 꺾일 수 있고, 주가는 대형주 중 베타가 가장 높은 축이며 하이퍼스케일 설비투자에 밀접히 연동됩니다.",
+      "watch_en": "A recent C 20.8 point reading for Micron at the 2026-12-24 close shows how fast a high-volatility memory name can fall to the bottom of its range: its trend bar was weak and its band sat at the 3.5% cap. Watch the turnover trend and 250-day range features — they turn first at cycle peaks.",
+      "watch_ko": "2026-12-24 종가 기준 마이크론이 C 20.8점을 기록한 사례는 변동성이 큰 메모리주가 얼마나 빨리 범위 하단으로 내려갈 수 있는지 보여 줍니다. 추세 바가 약했고 지지 밴드는 3.5% 상한이었습니다. 거래대금 추세와 250일 범위 피처가 사이클 정점에서 먼저 꺾입니다."
+    },
+    "PLTR": {
+      "name_en": "Palantir Technologies",
+      "biz_en": "Palantir sells data and AI software platforms — Foundry for commercial customers, Gotham for government and defense, and AIP for deploying generative AI on top of both. Revenue is a mix of long-term government contracts and a fast-growing US commercial business.",
+      "biz_ko": "팔란티어는 데이터·AI 소프트웨어 플랫폼을 판매합니다. 상업용 고객을 위한 Foundry, 정부·국방용 Gotham, 여기에 생성형 AI를 얹는 AIP가 있습니다. 매출은 장기 정부 계약과 빠르게 성장하는 미국 상업 부문의 혼합입니다.",
+      "ctx_en": "US commercial customer growth and large AI deals have driven revenue acceleration and the first sustained profits, while the multiple has expanded far beyond software peers. Government contract timing, customer concentration and the very high valuation relative to its sector are the main risks.",
+      "ctx_ko": "미국 상업 고객 증가와 대형 AI 계약이 매출 가속과 첫 지속 흑자를 이끌었지만, 밸류에이션은 소프트웨어 동종을 크게 뛰어넘어 확장됐습니다. 정부 계약 타이밍, 고객 집중도, 업종 대비 매우 높은 밸류에이션이 주요 리스크입니다.",
+      "watch_en": "Palantir's valuation gauge sits at or near the 15-point floor almost permanently; its score therefore comes almost entirely from the 95% TrendFlow block. Its ATR is high and gaps are common, so check the daily surge flag and the 200-day MA position before reading anything into an S or A.",
+      "watch_ko": "가치 게이지가 거의 항상 하한 15점 부근에 머뭅니다. 따라서 점수는 사실상 95% TrendFlow 블록에서만 나옵니다. ATR이 높고 갭이 잦은 편이어서, S·A등급을 해석하기 전에 당일 급등 플래그와 200일선 위치를 확인하세요."
+    },
+    "BRK-B": {
+      "name_en": "Berkshire Hathaway",
+      "biz_en": "Berkshire Hathaway owns insurance operations (GEICO, reinsurance), the BNSF railroad, Berkshire Hathaway Energy, manufacturing and retail businesses, and a very large equity portfolio including Apple. Insurance float and the cash pile are central to its model.",
+      "biz_ko": "버크셔 해서웨이는 보험(GEICO, 재보험), BNSF 철도, 버크셔 해서웨이 에너지, 제조·소매 사업과 애플을 포함한 대규모 주식 포트폴리오를 보유합니다. 보험 부동자금(플로트)과 현금이 모델의 중심입니다.",
+      "ctx_en": "With no dividend and modest buybacks, Berkshire is valued on book value growth and operating earnings; its low-beta, diversified structure makes it a defensive holding. Large cash reserves give it option value in sell-offs but dilute returns during strong bull markets, and succession is an ongoing theme.",
+      "ctx_ko": "배당이 없고 자사주 매입이 완만해 장부가치 성장과 영업이익으로 평가받습니다. 베타가 낮고 분산된 구조로 방어적 성격이며, 큰 현금은 급락장에서 옵션 가치가 있지만 강세장에서는 수익률을 희석합니다. 승계 이슈가 늘 따라다닙니다.",
+      "watch_en": "Berkshire's ATR is low (often around 1–1.5%), so its support band sits at the 2.0% floor. Its valuation gauge compares P/B with the Financial Services sector average — Berkshire's ~1.5× P/B looks moderate within that peer group.",
+      "watch_ko": "ATR이 낮아(보통 1~1.5%) 지지 밴드가 2.0% 하한에 위치합니다. 가치 게이지는 P/B를 금융 섹터 평균과 비교하는데, 버크셔의 약 1.5배 P/B는 그 동종 집단 안에서 중간 수준으로 읽힙니다."
+    },
+    "ORCL": {
+      "name_en": "Oracle",
+      "biz_en": "Oracle sells database and enterprise applications software, now largely by subscription, and cloud infrastructure (OCI). Cloud infrastructure and AI-related contracts have become the fastest-growing part of the business and its main order backlog.",
+      "biz_ko": "오라클은 대부분 구독 방식으로 전환한 데이터베이스·기업용 애플리케이션 소프트웨어와 클라우드 인프라(OCI)를 판매합니다. 클라우드 인프라와 AI 계약이 가장 빠르게 성장하며 수주 잔고의 핵심입니다.",
+      "ctx_en": "Oracle's cloud infrastructure business has grown very quickly by signing large AI training contracts, which is exciting but requires enormous capital expenditure and carries customer-concentration risk. Its legacy database and applications business generates steady cash to fund that build-out.",
+      "ctx_ko": "오라클은 대형 AI 학습 계약을 잇달아 따내며 클라우드 인프라가 매우 빠르게 성장했지만, 그만큼 막대한 설비투자가 필요하고 고객 집중 리스크가 있습니다. 기존 데이터베이스·애플리케이션 사업이 그 투자를 받쳐 줄 꾸준한 현금을 만듭니다.",
+      "watch_en": "Oracle's volatility has increased as its cloud story expanded, pushing its band toward the cap in busy stretches. Its backlog announcements cause sharp single-day gaps — watch the daily surge flag and whether the trend stays above the 200-day MA.",
+      "watch_ko": "클라우드 스토리가 커지며 변동성이 높아져 바쁜 시기에는 밴드가 상한 쪽으로 갑니다. 대형 수주 발표는 하루 갭을 만들기 쉬우니 당일 급등 플래그와 200일선 위 추세 유지 여부를 보세요."
+    },
+    "WMT": {
+      "name_en": "Walmart",
+      "biz_en": "Walmart is the world's largest retailer by revenue, operating supercenters, Sam's Club and a growing e-commerce and marketplace business. Retail sales are thin-margin; advertising, marketplace fees and membership services are the higher-margin growth engines.",
+      "biz_ko": "월마트는 매출 기준 세계 최대 소매업체로, 슈퍼센터·샘스클럽·커지고 있는 전자상거래·마켓플레이스를 운영합니다. 소매 판매는 얇은 마진이고 광고·마켓플레이스 수수료·멤버십 서비스가 고마진 성장 엔진입니다.",
+      "ctx_en": "Walmart has combined defensive grocery scale with e-commerce and advertising growth, and its results are relatively resilient in slowdowns. Valuation has expanded as investors treat it as both a defensive staple and an ad/e-commerce story, leaving less room for disappointment.",
+      "ctx_ko": "월마트는 방어적인 식료품 규모와 전자상거래·광고 성장을 결합했고 경기 둔화에 상대적으로 강합니다. 방어적 필수소비재이자 광고·전자상거래 스토리로 평가받으며 밸류에이션이 확장돼 실망 여지가 줄어든 상태입니다.",
+      "watch_en": "Low volatility keeps the support band near the 2.0% floor. With modest volume and a steady uptrend, its tier is usually driven by the 200-day and 50/200 features — it rarely sees the extreme readings of the 250-day range position.",
+      "watch_ko": "변동성이 낮아 지지 밴드가 2.0% 하한 근처입니다. 거래량이 완만하고 추세가 꾸준하므로 등급은 대개 200일선·50/200일선 피처가 결정하며, 250일 범위 위치의 극단값은 드뭅니다."
+    },
+    "KO": {
+      "name_en": "Coca-Cola",
+      "biz_en": "Coca-Cola sells concentrate and syrup to bottling partners, who produce and distribute finished drinks; the company also owns or licenses a portfolio of sparkling, water, juice and coffee brands. Its revenue model is asset-light and royalty-like.",
+      "biz_ko": "코카콜라는 병입 파트너에게 원액·시럽을 판매하고 파트너가 완제품을 생산·유통합니다. 탄산·생수·주스·커피 브랜드 포트폴리오를 보유하거나 라이선스합니다. 자산이 가볍고 로열티에 가까운 수익 구조입니다.",
+      "ctx_en": "Coca-Cola is a staple defensive holding with pricing power and a long dividend-growth history; growth comes from emerging markets, packaging mix and price increases. Currency effects and health-driven shifts in beverage demand are the main swing factors.",
+      "ctx_ko": "코카콜라는 가격 결정력과 오랜 배당 성장 이력을 가진 방어적 필수소비재입니다. 성장은 신흥 시장, 포장 믹스, 가격 인상에서 나오며, 환율 효과와 건강 트렌드에 따른 음료 수요 변화가 주요 변수입니다.",
+      "watch_en": "With ATR around 1%, Coca-Cola's band is pinned at the 2.0% floor and it almost never carries the daily surge flag. Its valuation gauge is compared with Consumer Defensive peers, where a premium multiple is the norm for brand owners.",
+      "watch_ko": "ATR이 1% 안팎이어서 지지 밴드가 2.0% 하한에 고정되고 당일 급등 플래그는 거의 붙지 않습니다. 가치 게이지는 필수소비재 동종과 비교하며, 이 업종에서는 브랜드 기업의 프리미엄 배수가 일반적입니다."
+    },
+    "ASML": {
+      "name_en": "ASML",
+      "biz_en": "ASML supplies the lithography machines that semiconductor fabs use to print circuit patterns, and it is the only maker of extreme-ultraviolet (EUV) systems. Revenue comes from system sales plus a growing installed-base service and upgrade business.",
+      "biz_ko": "ASML은 반도체 팹이 회로 패턴을 새기는 데 쓰는 노광 장비를 공급하며, 극자외선(EUV) 시스템을 만드는 유일한 회사입니다. 매출은 장비 판매와 설치 기반 서비스·업그레이드 사업에서 나옵니다.",
+      "ctx_en": "EUV leadership gives ASML a near-monopoly at the most advanced node, and its backlog depends on capital spending by TSMC, Samsung and Intel. Export controls, geopolitical tension and the timing of fab investment cycles are the main risks.",
+      "ctx_ko": "EUV 리더십으로 최첨단 공정에서 사실상 독점에 가까운 위치를 가지며, 수주 잔고는 TSMC·삼성·인텔의 설비투자에 달려 있습니다. 수출 통제, 지정학적 긴장, 팹 투자 사이클 타이밍이 주요 리스크입니다.",
+      "watch_en": "Listed in the US board with the tag ASML, its ATR is moderate-high (3–4%) and its valuation is compared with the US Technology sector average, which flatters its P/E less than EU peers would. Watch the weekly swings around earnings and export-control headlines.",
+      "watch_ko": "미국 보드에 ASML로 상장되어 있고 ATR은 중상(3~4%)입니다. 가치는 미국 기술 섹터 평균과 비교되므로 유럽 동종과 비교할 때보다 P/E가 덜 관대하게 읽힙니다. 실적·수출 규제 헤드라인 주변 변동을 보세요."
+    },
+    "QCOM": {
+      "name_en": "Qualcomm",
+      "biz_en": "Qualcomm designs smartphone application processors and modems (Snapdragon, largely for Android makers), and licenses its wireless patent portfolio. Licensing is a high-margin royalty stream; automotive and IoT chips are the diversification strategy.",
+      "biz_ko": "퀄컴은 스마트폰 애플리케이션 프로세서·모뎀(스냅드래곤, 주로 안드로이드 제조사용)을 설계하고 무선 특허 포트폴리오를 라이선스합니다. 라이선스는 고마진 로열티 사업이며 자동차·IoT 칩이 다각화 축입니다.",
+      "ctx_en": "Qualcomm's results depend on flagship Android phone cycles and its licensing agreements with handset makers; it is also investing in PC chips and automotive connectivity to broaden beyond handsets. Customer concentration in China and litigation over licensing terms remain recurring risks.",
+      "ctx_ko": "퀄컴 실적은 안드로이드 플래그십 스마트폰 사이클과 제조사 라이선스 계약에 달려 있으며, 핸드셋 밖으로 PC 칩·자동차 연결 칩을 확장하고 있습니다. 중국 고객 집중과 라이선스 조건 분쟁이 반복되는 리스크입니다.",
+      "watch_en": "QCOM usually has mid-range ATR (2.5–4%) and a valuation gauge below 50 because licensing margins and buybacks keep its multiple under the Technology sector average. Its tier tends to swing with the handset cycle.",
+      "watch_ko": "ATR은 보통 중간(2.5~4%)이고 라이선스 마진과 자사주 매입으로 배수가 기술 섹터 평균보다 낮아 가치 게이지가 50 아래에 오기 쉽습니다. 등급은 스마트폰 사이클과 함께 움직이는 경향이 있습니다."
+    },
+    "005930": {
+      "name_en": "Samsung Electronics",
+      "biz_en": "Samsung Electronics runs semiconductors (DRAM, NAND, HBM memory and foundry), mobile devices and networks (Galaxy phones, telecom equipment) and consumer electronics and displays. Memory chips supply most of its profits in good years.",
+      "biz_ko": "삼성전자는 반도체(DRAM, 낸드, HBM, 파운드리), 모바일·네트워크(갤럭시, 통신장비), 소비자 가전·디스플레이 사업을 운영합니다. 호황기에는 메모리가 이익의 대부분을 냅니다.",
+      "ctx_en": "Samsung is the world's largest memory maker by revenue and a leader in smartphones, but its foundry business trails TSMC and it has been catching up in high-bandwidth memory during the AI cycle. It is a cyclical, export-driven company, so earnings follow memory prices and capital spending, and the stock trades at a lower P/E and P/B than global technology peers.",
+      "ctx_ko": "삼성전자는 매출 기준 세계 최대 메모리 업체이자 스마트폰 선두지만, 파운드리는 TSMC에 뒤처지고 AI 사이클에서 HBM 경쟁력을 만회하는 중입니다. 수출·사이클 비중이 커 이익이 메모리 가격과 설비투자를 따라가며, 글로벌 기술 동종 대비 P/E·P/B가 낮게 거래됩니다.",
+      "watch_en": "Samsung is Korea's largest listing by market cap and the KOSPI's anchor; its ATR is around 5%, so its support band hits the 3.5% cap. On 2026-12-24 it closed at ₩183,900 with a B 32.2 score — the trend bar was weak (19.5) while valuation read Fair (58.0).",
+      "watch_ko": "삼성전자는 시가총액 1위이자 KOSPI의 기준 종목입니다. ATR이 5% 안팎이어서 지지 밴드가 3.5% 상한에 걸립니다. 2026-12-24 종가 ₩183,900, B 32.2점이었고, 추세 바가 약한(19.5) 반면 가치는 보통(58.0)으로 읽혔습니다."
+    },
+    "000660": {
+      "name_en": "SK hynix",
+      "biz_en": "SK hynix makes DRAM (including high-bandwidth memory) and NAND flash for servers, AI accelerators, PCs and mobile devices. Memory is a commodity business whose prices are set by industry supply and demand, so earnings are sharply cyclical.",
+      "biz_ko": "SK하이닉스는 서버·AI 가속기·PC·모바일용 DRAM(HBM 포함)과 낸드 플래시를 생산합니다. 메모리는 업계 수급이 가격을 정하는 상품 사업이라 이익 변동성이 매우 큽니다.",
+      "ctx_en": "The AI build-out made SK hynix the leading supplier of high-bandwidth memory to AI accelerator makers, and HBM pricing drove a strong earnings recovery after a deep memory downcycle. As a pure memory specialist it has higher operating leverage — and higher beta — than diversified technology peers.",
+      "ctx_ko": "AI 인프라 확장으로 SK하이닉스는 AI 가속기 업체에 HBM을 공급하는 선도 업체가 됐고, HBM 가격이 깊은 메모리 불황 이후 강한 이익 회복을 이끌었습니다. 순수 메모리 기업으로 분산된 기술주보다 영업 레버리지와 베타가 더 큽니다.",
+      "watch_en": "SK hynix has an ATR around 6.8%, so its band sits at the 3.5% cap. On 2026-12-24 it printed C 25.0 at ₩1,175,000 with a trend bar of 18.1 — high volatility names can sit at the bottom of the tier ladder even while their industry narrative is strong.",
+      "watch_ko": "ATR이 약 6.8%로 지지 밴드가 3.5% 상한에 붙습니다. 2026-12-24 종가 ₩1,175,000에 C 25.0점, 추세 바 18.1이었습니다. 변동성이 큰 종목은 산업 스토리가 좋아도 등급 사다리 맨 아래에 있을 수 있습니다."
+    },
+    "373220": {
+      "name_en": "LG Energy Solution",
+      "biz_en": "LG Energy Solution makes lithium-ion batteries for electric vehicles (pouch cells for automakers), energy storage systems and small IT devices. EV batteries are the largest segment, with North American plants operated through joint ventures.",
+      "biz_ko": "LG에너지솔루션은 전기차용 리튬이온 배터리(완성차용 파우치셀), 에너지저장장치(ESS), 소형 IT기기용 배터리를 생산합니다. EV 배터리가 최대 부문이며 북미 공장은 합작법인(JV) 형태로 운영됩니다.",
+      "ctx_en": "Battery makers have been squeezed by slower EV demand growth and falling cell prices while still spending heavily on new plants, which has weighed on profits. Policy shifts in the US (tax credits and local-content rules) and the pace of EV adoption in Europe and China are key variables.",
+      "ctx_ko": "배터리 업체들은 EV 수요 증가세 둔화와 셀 가격 하락으로 수익성이 눌리면서도 신규 공장에 대규모 투자를 계속하고 있습니다. 미국 정책 변화(세액공제·현지 조달 요건)와 유럽·중국의 EV 보급 속도가 핵심 변수입니다.",
+      "watch_en": "As a volatile EV supply-chain name (ATR often 4–6%), its support band hits the 3.5% cap and its tier is dominated by the 200-day MA and range position. The valuation gauge compares it with Korean industry peers, where loss-making periods reduce the value of P/E comparisons.",
+      "watch_ko": "변동성이 큰 EV 공급망 종목(ATR 4~6%)으로 지지 밴드가 3.5% 상한에 걸리고 등급이 200일선·범위 위치에 좌우됩니다. 가치 게이지는 한국 동종과 비교하는데 적자 구간에는 P/E 비교의 의미가 작아집니다."
+    },
+    "207940": {
+      "name_en": "Samsung Biologics",
+      "biz_en": "Samsung Biologics is a contract development and manufacturing organisation (CDMO) for biologic drugs: it makes monoclonal antibodies and other biologics for global pharmaceutical clients under long-term contracts. Revenue scales with plant utilisation and new orders.",
+      "biz_ko": "삼성바이오로직스는 바이오 의약품 위탁개발생산(CDMO) 기업으로, 글로벌 제약사 고객의 항체·바이오 의약품을 장기 계약으로 생산합니다. 매출은 공장 가동률과 신규 수주에 비례합니다.",
+      "ctx_en": "The CDMO market has been growing as pharma companies outsource complex biologic manufacturing, and Samsung Biologics has added plants to capture demand. It is a capital-intensive business with high fixed costs: large new orders lift utilisation and margins, while idle capacity hurts.",
+      "ctx_ko": "제약사들이 복잡한 바이오 의약품 생산을 외주화하면서 CDMO 시장이 성장해 왔고, 삼성바이오로직스는 수요를 잡기 위해 공장을 추가했습니다. 고정비가 큰 자본집약 사업으로 대형 수주는 가동률·마진을 끌어올리고 유휴 설비는 부담입니다.",
+      "watch_en": "It is a relatively low-turnover, high-price KOSDAQ-traded name whose ATR is moderate; its valuation gauge is compared with Korean healthcare industry peers. Because it trades at a premium multiple, the VAL gauge can stay low even when the trend is intact.",
+      "watch_ko": "거래량이 상대적으로 적고 주가가 높은 KOSDAQ 대형주로 ATR은 중간 수준이며, 가치 게이지는 한국 헬스케어 동종과 비교됩니다. 프리미엄 배수에 거래돼 추세가 살아 있어도 가치 게이지는 낮게 머무를 수 있습니다."
+    },
+    "005380": {
+      "name_en": "Hyundai Motor",
+      "biz_en": "Hyundai Motor sells passenger cars and SUVs (Hyundai brand, Genesis) and is growing hybrids, electric vehicles and fuel-cell vehicles, alongside financing and after-sales. It has large US production footprint via plants and investments.",
+      "biz_ko": "현대차는 승용차·SUV(현대, 제네시스 브랜드)를 판매하고 하이브리드·전기차·수소차를 확대하며 금융·애프터서비스를 제공합니다. 미국 현지 공장과 투자로 북미 생산 기반도 큽니다.",
+      "ctx_en": "Hybrids have been a buffer as pure EV demand growth slowed, and US localization helps with tariffs. The company trades at a low P/E and P/B relative to global carmakers because of the cyclical industry, incentives, FX effects and family-group governance discount; shareholder returns (dividends, buybacks) have improved.",
+      "ctx_ko": "전기차 수요 증가가 둔화되는 가운데 하이브리드가 완충 역할을 하고 미국 현지화가 관세 대응에 도움이 됩니다. 자동차 산업의 사이클, 인센티브, 환율, 그룹 지배구조 할인 때문에 글로벌 완성차 대비 P/E·P/B가 낮게 거래되며 배당·자사주 매입 등 주주환원은 개선돼 왔습니다.",
+      "watch_en": "Hyundai Motor has moderate volatility (ATR 2–3%) and a valuation gauge that reads above 50 versus Korean auto peers. Its tier follows the 200-day MA and turnover trends closely; watch the KOSPI auto-peer average in the valuation block.",
+      "watch_ko": "변동성은 중간(ATR 2~3%)이고 가치 게이지는 한국 자동차 동종 대비 50을 웃도는 편입니다. 등급은 200일선과 거래대금 추세를 밀접히 따라가며, 가치 블록의 자동차 업종 평균을 함께 보세요."
+    },
+    "000270": {
+      "name_en": "Kia",
+      "biz_en": "Kia makes passenger cars, SUVs and recreational vehicles (Sportage, Sorento, EV9 and others) and is expanding hybrids and EVs, with overseas plants covering North America, Europe and India. It is part of the Hyundai Motor Group with shared platforms and components.",
+      "biz_ko": "기아는 승용차·SUV·RV(스포티지, 쏘렌토, EV9 등)를 만들고 하이브리드·전기차를 확대하고 있으며 북미·유럽·인도 해외 공장을 운영합니다. 현대차그룹 계열로 플랫폼·부품을 공유합니다.",
+      "ctx_en": "Kia has improved its brand mix, margins and shareholder returns, and its dividend and buyback policy is among the more generous in Korean large caps. Demand in the US and Europe, incentives, tariff exposure and the EV transition are the main variables for earnings.",
+      "ctx_ko": "기아는 브랜드 믹스와 마진, 주주환원을 개선해 왔고 배당·자사주 정책이 한국 대형주 가운데 비교적 후합니다. 미국·유럽 수요, 인센티브, 관세 노출, EV 전환이 실적의 주요 변수입니다.",
+      "watch_en": "Kia is similar to Hyundai in volatility and trend behaviour, with a valuation gauge often above 50. Its score tracks the 250-day range position closely — a strong rebound off the lows can lift it from C to B quickly.",
+      "watch_ko": "변동성과 추세 성격은 현대차와 비슷하고 가치 게이지는 50을 웃도는 경우가 많습니다. 250일 범위 위치를 밀접히 따라가며, 저점에서의 강한 반등은 C에서 B로 빠르게 올릴 수 있습니다."
+    },
+    "068270": {
+      "name_en": "Celltrion",
+      "biz_en": "Celltrion develops, manufactures and sells biosimilars — copy versions of biologic drugs such as infliximab, rituximab and trastuzumab — and is expanding into new biosimilars and contract manufacturing. Its products are sold globally, mainly through partners and direct sales in some markets.",
+      "biz_ko": "셀트리온은 인플릭시맙·리툭시맙·트라스투주맙 등 바이오 의약품의 바이오시밀러를 개발·생산·판매하고 신규 바이오시밀러와 위탁생산으로 확장 중입니다. 제품은 주로 파트너사를 통해, 일부 시장에서는 직접 판매로 전 세계에 공급됩니다.",
+      "ctx_en": "Biosimilar pricing and the entry of new competitors into existing products, along with clinical and regulatory approvals for the next-generation portfolio, are the key earnings drivers. The company has a history of large acquisitions and share issuance, so capital-allocation choices and margin trends matter as much as headline revenue.",
+      "ctx_ko": "기존 제품의 바이오시밀러 가격 경쟁과 신규 진입, 차세대 포트폴리오의 임상·허가가 핵심 실적 동력입니다. 대형 인수와 주식 발행 이력이 있어 자본 배분 선택과 마진 추세가 매출 못지않게 중요합니다.",
+      "watch_en": "Celltrion has moderate-to-high volatility and its valuation gauge compares it with Korean healthcare peers. Because biotech earnings can swing on approvals and pricing, its tier can change at earnings without any change in the company's long-term story.",
+      "watch_ko": "변동성이 중상이고 가치 게이지는 한국 헬스케어 동종과 비교됩니다. 바이오 기업 이익이 허가·약가에 따라 크게 변할 수 있어 장기 스토리가 그대로여도 실적 시즌에 등급이 바뀔 수 있습니다."
+    },
+    "035420": {
+      "name_en": "NAVER",
+      "biz_en": "NAVER runs Korea's largest search portal and a broad platform: display and search advertising, commerce (shopping and Smart Store), webtoons and content, cloud (NAVER Cloud) and financial/medicine services. It also has a large stake in LY Corp (LINE Yahoo).",
+      "biz_ko": "네이버는 한국 최대 검색 포털이자 광고, 커머스(쇼핑·스마트스토어), 웹툰·콘텐츠, 클라우드(네이버 클라우드), 금융·의료 서비스를 아우르는 플랫폼입니다. LY Corp(라인야후) 지분도 큽니다.",
+      "ctx_en": "NAVER's growth has come from commerce and cloud, while search advertising faces competition from global platforms; it is investing heavily in AI (its own large language model and AI services) and in hyperscale data centers. The LINE Yahoo stake is a separate source of value but carries governance and regulatory complications.",
+      "ctx_ko": "성장 축은 커머스와 클라우드이고 검색 광고는 글로벌 플랫폼과 경쟁하고 있습니다. 자체 대형언어모델·AI 서비스와 하이퍼스케일 데이터센터에 대규모 투자를 진행 중입니다. 라인야후 지분은 별도의 가치 원천이지만 지배구조·규제 복잡성이 따릅니다.",
+      "watch_en": "NAVER's volatility is moderate-to-high (ATR often 3–4.5%) and its valuation gauge compares it with Korean industry peers. Its tier is driven by the 200-day MA and 250-day range position; watch also the 5d/20d turnover trend in the flow block.",
+      "watch_ko": "변동성은 중상(ATR 3~4.5%)이고 가치 게이지는 한국 동종과 비교됩니다. 등급은 200일선·250일 범위 위치가 주도하며, 수급 블록의 5/20일 거래대금 추세도 함께 보세요."
+    },
+    "035720": {
+      "name_en": "Kakao",
+      "biz_en": "Kakao owns KakaoTalk, Korea's dominant messenger, and monetises it through advertising, commerce, Kakao Pay, mobility (Kakao T), games and entertainment/content. Talk Channel and messaging advertising are the core cash generators.",
+      "biz_ko": "카카오는 한국 지배적 메신저 카카오톡을 보유하고 광고, 커머스, 카카오페이, 모빌리티(카카오T), 게임, 엔터·콘텐츠로 수익을 냅니다. 톡채널·메시지 광고가 핵심 현금원입니다.",
+      "ctx_en": "Kakao's earnings have been mixed as advertising competition and content investments weighed on margins, and several governance and regulatory issues have clouded sentiment; the company has been restructuring non-core assets and investing in AI. Platform usage is strong, but monetisation per user has lagged global peers.",
+      "ctx_ko": "광고 경쟁과 콘텐츠 투자가 마진을 눌러 실적이 엇갈렸고 지배구조·규제 이슈가 투자 심리를 무겁게 했습니다. 비핵심 자산 구조조정과 AI 투자를 진행 중입니다. 플랫폼 사용량은 강하지만 사용자당 수익화는 글로벌 동종보다 뒤처집니다.",
+      "watch_en": "Kakao is a high-beta Korean internet name with ATR often 4% or more, so its support band is at the 3.5% cap. Its tier can stay at C for long stretches during restructuring — check whether turnover trends are turning before reading a B upgrade as a sustained trend.",
+      "watch_ko": "베타가 높은 한국 인터넷주로 ATR이 4%를 넘는 날이 많아 지지 밴드가 3.5% 상한에 위치합니다. 구조조정 기간에는 C에 오래 머물 수 있으므로 B 상향을 지속 추세로 해석하기 전에 거래대금 추세가 돌아섰는지 확인하세요."
+    },
+    "105560": {
+      "name_en": "KB Financial Group",
+      "biz_en": "KB Financial is a bank holding company centred on KB Kookmin Bank, with securities, insurance, card and capital businesses. Net interest income from loans and deposits is the base, with fees and trading income as supplements.",
+      "biz_ko": "KB금융은 KB국민은행을 중심으로 증권·보험·카드·캐피털을 거느린 금융지주입니다. 예대마진에서 나오는 순이자수익이 기반이고 수수료·트레이딩 수익이 보완합니다.",
+      "ctx_en": "Korean bank profits depend on interest rates, household and corporate loan demand and credit provisioning, and regulators' stance on household debt. KB has emphasised shareholder returns — dividends and buybacks — and its stock trades at a low P/B relative to global banks.",
+      "ctx_ko": "한국 은행 이익은 금리, 가계·기업 대출 수요, 충당금, 가계부채 규제 기조에 달려 있습니다. KB금융은 배당·자사주 매입 등 주주환원을 강조해 왔고 글로벌 은행 대비 낮은 P/B에 거래됩니다.",
+      "watch_en": "Korean bank stocks typically have low ATR (1.5–2.5%) and modest turnover, giving support bands near the 2.0% floor. Their valuation gauge compares P/E and P/B with Korean bank peers, where P/B below 1 is common and does not by itself imply deep undervaluation.",
+      "watch_ko": "한국 은행주는 대개 ATR이 낮고(1.5~2.5%) 거래대금도 완만해 지지 밴드가 2.0% 하한 근처입니다. 가치 게이지는 한국 은행 동종과 P/E·P/B를 비교하며, 이 업종에서 P/B 1배 미만은 흔해서 그 자체로 깊은 저평가는 아닙니다."
+    },
+    "055550": {
+      "name_en": "Shinhan Financial Group",
+      "biz_en": "Shinhan Financial is a Korean bank holding company whose core is Shinhan Bank, with card, securities, life insurance and asset management affiliates. It also has overseas operations in Asia and the US.",
+      "biz_ko": "신한금융은 신한은행이 중심이며 카드·증권·생명보험·자산운용 계열사를 가진 한국 금융지주입니다. 아시아와 미국에 해외 영업 기반도 있습니다.",
+      "ctx_en": "Like its peers, Shinhan's earnings move with interest rates, provisioning and domestic loan growth, and it has been expanding overseas and non-banking businesses to reduce Korea dependence. Its valuation is similar to other Korean bank holdings — a low P/B reflecting structural return-on-equity levels and Korea discount.",
+      "ctx_ko": "동종처럼 신한금융 실적은 금리, 충당금, 국내 대출 성장에 움직이며 한국 의존도를 줄이려 해외·비은행 사업을 확장해 왔습니다. 밸류에이션은 다른 한국 금융지주와 비슷할 정도로 낮은 P/B이며, 이는 구조적 자기자본이익률 수준과 코리아 디스카운트를 반영합니다.",
+      "watch_en": "Shinhan's low ATR and steady turnover put its band near the 2.0% floor. Its score often sits in the middle tiers because bank price trends are slow-moving; a sustained rise above the 200-day MA with rising turnover is the key tier trigger to watch.",
+      "watch_ko": "ATR이 낮고 거래대금이 꾸준해 지지 밴드가 2.0% 하한 근처입니다. 은행 주가 추세는 완만해서 점수가 중간 등급에 머무는 경우가 많고, 200일선 위로의 지속적 상승과 거래대금 증가가 핵심 등급 전환 신호입니다."
+    },
+    "005490": {
+      "name_en": "POSCO Holdings",
+      "biz_en": "POSCO Holdings is the holding company of POSCO, a major steelmaker, with businesses in secondary battery materials (lithium, cathode and anode materials), energy, construction and trading. Steel is the largest revenue contributor; battery materials are the growth investment theme.",
+      "biz_ko": "포스코홀딩스는 주요 철강사 포스코의 지주회사로 이차전지 소재(리튬, 양극재·음극재), 에너지, 건설, 무역 사업을 운영합니다. 매출은 철강이 가장 크고 이차전지 소재는 성장 투자 테마입니다.",
+      "ctx_en": "Steel profits are cyclical and exposed to Chinese steel oversupply and global demand, while the lithium and battery-material build-out is sensitive to EV demand and commodity prices. The group has announced large investments in Argentina lithium and domestic battery-material plants, so cash flow and project execution are important.",
+      "ctx_ko": "철강 이익은 사이클적이며 중국 철강 공급 과잉과 글로벌 수요에 노출되고, 리튬·이차전지 소재 확장은 EV 수요와 원자재 가격에 민감합니다. 아르헨티나 리튬과 국내 소재 공장에 대규모 투자를 발표했으므로 현금흐름과 프로젝트 실행이 중요합니다.",
+      "watch_en": "POSCO Holdings has moderate volatility and its valuation gauge compares it with Korean steel and materials peers. Its score is tied to the steel and commodity cycle — watch the 250-day range position and turnover trend when steel prices turn.",
+      "watch_ko": "변동성은 중간이고 가치 게이지는 한국 철강·소재 동종과 비교됩니다. 점수는 철강·원자재 사이클에 연동되므로 철강 가격이 돌아설 때 250일 범위 위치와 거래대금 추세를 보세요."
+    },
+    "028260": {
+      "name_en": "Samsung C&T",
+      "biz_en": "Samsung C&T runs construction and engineering, trading and investment, and a resort/leisure business (Everland). It also holds a significant stake in Samsung Electronics, which is an important part of its valuation and governance role in the group.",
+      "biz_ko": "삼성물산은 건설·엔지니어링, 상사·투자, 리조트·레저(에버랜드) 사업을 운영합니다. 삼성전자 지분을 상당량 보유해 기업가치와 그룹 지배구조 측면에서 중요한 위치에 있습니다.",
+      "ctx_en": "Samsung C&T's earnings depend on construction orders, project margins and overseas investments, while its share price is strongly influenced by its holding in Samsung Electronics and by group governance news. It is often used as a Samsung-group proxy in the KOSPI.",
+      "ctx_ko": "삼성물산 실적은 건설 수주, 프로젝트 마진, 해외 투자에 달려 있고 주가는 삼성전자 보유 지분과 그룹 지배구조 뉴스에 크게 영향받습니다. KOSPI에서 삼성그룹 대용주로 자주 거래됩니다.",
+      "watch_en": "With moderate ATR and steady institution-led trading, its tier tends to track Samsung Electronics and the KOSPI trend. Its P/B is often below 1 versus Korean construction/trading peers — the valuation gauge reads that as cheap, but the holding-company discount explains part of it.",
+      "watch_ko": "ATR이 중간이고 기관 거래가 꾸준해 등급이 삼성전자와 KOSPI 추세를 따라가는 경향이 있습니다. P/B가 한국 건설·상사 동종 대비 1배 미만인 경우가 많아 가치 게이지는 저렴으로 읽지만 그 일부는 지주회사 할인입니다."
+    },
+    "012330": {
+      "name_en": "Hyundai Mobis",
+      "biz_en": "Hyundai Mobis makes automotive modules and parts (chassis, cockpit, safety systems) for Hyundai and Kia and sells aftermarket parts. It also holds significant stakes in Hyundai Motor and Kia, which contribute to its value beyond operations.",
+      "biz_ko": "현대모비스는 현대차·기아용 자동차 모듈·부품(섀시, 콕핏, 안전 시스템)을 생산하고 애프터마켓 부품을 판매합니다. 현대차·기아 지분도 상당량 보유해 영업 외 가치가 큽니다.",
+      "ctx_en": "Mobis's revenue is tied to Hyundai and Kia production volumes, and the group is investing in electrification and autonomous-driving components. As a captive supplier with large affiliate holdings, its valuation has historically carried a holding-company discount despite steady cash generation.",
+      "ctx_ko": "매출은 현대차·기아 생산량에 연동되며 그룹은 전동화·자율주행 부품에 투자하고 있습니다. 대형 계열사 지분을 가진 내부 공급업체로 꾸준한 현금창출에도 불구하고 전통적으로 지주회사 할인을 받아 왔습니다.",
+      "watch_en": "Mobis has low-to-moderate volatility (ATR around 2%) and its valuation gauge compares P/E and P/B with Korean auto-parts peers. Its tier tends to move with the Hyundai group's stocks — check the 200-day MA and turnover trend together.",
+      "watch_ko": "변동성은 중저(ATR 약 2%)이고 가치 게이지는 한국 자동차부품 동종과 비교됩니다. 등급은 현대차그룹 주가와 함께 움직이는 경향이 있으니 200일선과 거래대금 추세를 함께 보세요."
+    },
+    "034020": {
+      "name_en": "Doosan Enerbility",
+      "biz_en": "Doosan Enerbility makes power generation equipment — gas turbines, steam turbines, boilers — and provides nuclear power plant construction and services, castings and forgings, and desalination/water equipment. Nuclear and gas-turbine orders are the growth story.",
+      "biz_ko": "두산에너빌리티는 가스터빈·증기터빈·보일러 등 발전 설비와 원자력 발전소 건설·서비스, 주단조품, 담수·수처리 설비를 생산합니다. 원전과 가스터빈 수주가 성장 스토리입니다.",
+      "ctx_en": "Demand for electricity from data centers and the energy transition has revived interest in gas turbines and nuclear power, and Doosan Enerbility is one of few suppliers of large gas turbines and nuclear island equipment. Backlog growth is promising, but heavy debt and project execution risks have long made the stock volatile.",
+      "ctx_ko": "데이터센터 전력 수요와 에너지 전환이 가스터빈·원전에 대한 관심을 되살렸고, 두산에너빌리티는 대형 가스터빈과 원전 기자재를 공급할 수 있는 소수 업체입니다. 수주 잔고 성장은 유망하지만 높은 부채와 프로젝트 실행 리스크로 변동성이 큰 종목입니다.",
+      "watch_en": "Doosan Enerbility has high volatility (ATR often 4–6%), so its support band is at the 3.5% cap and its tier hinges on the 200-day MA and 250-day range. Watch the turnover trend — order announcements produce volume spikes that register in the flow features.",
+      "watch_ko": "변동성이 커(ATR 4~6%) 지지 밴드가 3.5% 상한이고 등급은 200일선·250일 범위 피처에 좌우됩니다. 수주 발표는 거래량 급증으로 나타나 수급 피처에 반영되므로 거래대금 추세를 보세요."
+    },
+    "066570": {
+      "name_en": "LG Electronics",
+      "biz_en": "LG Electronics makes home appliances (LG ThinQ, washing machines, refrigerators), TVs and displays, and runs a vehicle components business (electronics, HVAC, lighting) for automakers. Home appliances are the largest revenue and profit centre.",
+      "biz_ko": "LG전자는 생활가전(워시타워 등)과 TV·디스플레이, 완성차용 전장 부품(전장·HVAC·조명)을 생산합니다. 생활가전이 가장 큰 매출·이익 축입니다.",
+      "ctx_en": "Growth is centred on the vehicle-solution and HVAC businesses where LG has a strong position in electric-vehicle components, while home appliances are a mature, cyclical business. The company has restructured its display and smartphone legacy and is pursuing platform and subscription services; margins remain thin compared with technology peers.",
+      "ctx_ko": "성장 축은 EV 부품 경쟁력을 가진 전장·HVAC 사업이고 생활가전은 성숙한 사이클 사업입니다. 디스플레이·스마트폰 부문을 구조조정하고 플랫폼·구독 서비스를 추진하고 있으며, 기술주 대비 마진은 얇은 편입니다.",
+      "watch_en": "LG Electronics has moderate ATR and trades at a low P/B versus Korean technology/consumer peers; its valuation gauge often reads above 50. Its tier follows the KOSPI trend and appliance demand cycles — check the 250-day range position and turnover trend.",
+      "watch_ko": "ATR은 중간이고 한국 기술·소비재 동종 대비 낮은 P/B에 거래되어 가치 게이지가 50을 웃도는 경우가 많습니다. 등급은 KOSPI 추세와 가전 수요 사이클을 따르며, 250일 범위 위치와 거래대금 추세를 보세요."
+    },
+    "006400": {
+      "name_en": "Samsung SDI",
+      "biz_en": "Samsung SDI makes lithium-ion batteries for electric vehicles, energy storage and electronic materials (polarizer films, semiconductor materials). EV batteries are the largest segment, with plants in Korea, Europe, the US and Asia.",
+      "biz_ko": "삼성SDI는 전기차·에너지저장용 리튬이온 배터리와 전자재료(편광필름, 반도체 소재)를 생산합니다. EV 배터리가 최대 부문이며 한국·유럽·미국·아시아에 공장이 있습니다.",
+      "ctx_en": "Like other battery makers, Samsung SDI has faced slower EV demand growth, lower cell prices and heavy investment in new capacity, which has strained profitability in recent periods. Its premium battery positioning and US joint-venture plants are the medium-term drivers; order timing and utilisation are key swing factors.",
+      "ctx_ko": "다른 배터리 업체처럼 삼성SDI도 EV 수요 둔화, 셀 가격 하락, 신규 증설 투자 부담으로 최근 수익성이 압박을 받아 왔습니다. 고사양 배터리 포지셔닝과 미국 JV 공장이 중기 동력이며, 수주 타이밍과 가동률이 핵심 변수입니다.",
+      "watch_en": "Samsung SDI is high-beta (ATR often 4–6%) with a valuation gauge compared with Korean battery peers. Its tier can swing sharply around earnings and factory news; read the flow bars together with the 200-day MA position.",
+      "watch_ko": "베타가 높고(ATR 4~6%) 가치 게이지는 한국 배터리 동종과 비교됩니다. 실적·공장 뉴스 주변에서 등급이 크게 출렁일 수 있으니 수급 바를 200일선 위치와 함께 읽으세요."
+    },
+    "012450": {
+      "name_en": "Hanwha Aerospace",
+      "biz_en": "Hanwha Aerospace builds defense systems (self-propelled artillery, missiles, unmanned systems), aircraft engine assemblies and space/satellite equipment. Defense exports have become the largest growth engine.",
+      "biz_ko": "한화에어로스페이스는 방산 시스템(자주포, 미사일, 무인체계), 항공기 엔진 부품, 우주·위성 장비를 생산합니다. 방산 수출이 가장 큰 성장 엔진이 됐습니다.",
+      "ctx_en": "European and Middle Eastern defense budgets have risen, and Hanwha Aerospace has won large export orders with delivery schedules that stretch over years, giving visible revenue backlog. Risks include execution and supply-chain capacity, government export approvals, and a share price that has re-rated sharply.",
+      "ctx_ko": "유럽·중동 방산 예산이 늘면서 한화에어로스페이스는 여러 해에 걸쳐 납품하는 대형 수출 계약을 따냈고 가시적인 수주 잔고를 확보했습니다. 리스크는 생산·공급망 실행, 정부 수출 승인, 그리고 크게 재평가된 주가입니다.",
+      "watch_en": "Hanwha Aerospace has very high volatility (ATR often 5–8%), so its support band is pinned at the 3.5% cap. Its tier is led by the 200-day MA and 250-day range features; valuation is compared with Korean defense and industrial peers.",
+      "watch_ko": "변동성이 매우 커(ATR 5~8%) 지지 밴드가 3.5% 상한에 고정됩니다. 등급은 200일선·250일 범위 피처가 이끌며, 가치는 한국 방산·산업재 동종과 비교됩니다."
+    },
+    "042660": {
+      "name_en": "Hanwha Ocean",
+      "biz_en": "Hanwha Ocean is a shipbuilder producing LNG carriers, container ships, offshore platforms and naval vessels. Shipbuilding orders are long-cycle contracts, and margins depend on steel costs, labour and the mix of high-value vessels.",
+      "biz_ko": "한화오션은 LNG선, 컨테이너선, 해양 플랫폼, 함정을 건조하는 조선사입니다. 조선 수주는 장기 계약이고 마진은 철강 가격, 인건비, 고부가 선종 비중에 달려 있습니다.",
+      "ctx_en": "After years of losses, Korean shipbuilders benefited from a strong order cycle led by LNG carriers and the US naval ship maintenance business. The company has returned to profit and is investing in capacity and defence-related yards; execution and wage costs remain risks.",
+      "ctx_ko": "몇 년간 적자를 낸 뒤 한국 조선사들은 LNG선 주도 수주 사이클과 미국 함정 정비 사업 덕을 보고 있습니다. 한화오션은 흑자로 돌아섰고 생산능력·방산 함정에 투자 중이며, 실행과 인건비가 리스크입니다.",
+      "watch_en": "Hanwha Ocean is high-beta (ATR 4–6%) and trades at a valuation that compares with Korean industrial peers. Order wins move the stock sharply; watch the daily surge flag and whether the 200-day trend survives after news-driven jumps.",
+      "watch_ko": "베타가 높고(ATR 4~6%) 한국 산업재 동종 대비 가치를 비교합니다. 수주 소식에 주가가 크게 움직이므로 뉴스 급등 후 당일 급등 플래그와 200일 추세 유지 여부를 확인하세요."
+    },
+    "267260": {
+      "name_en": "HD Hyundai Electric",
+      "biz_en": "HD Hyundai Electric makes transformers, switchgear and rotating machinery for power grids and industrial customers. Exports of high-voltage transformers to North America and the Middle East have driven the company's growth.",
+      "biz_ko": "HD현대일렉트릭은 전력망·산업 고객용 변압기, 개폐기, 회전기기를 생산합니다. 북미·중동으로의 초고압 변압기 수출이 성장을 이끌었습니다.",
+      "ctx_en": "Global grid investment and data-center power demand have created a multi-year transformer super-cycle with long lead times, lifting orders and margins. Backlog visibility is high, but capacity expansion, raw-material costs and the cyclical nature of power-equipment spending are the risks to watch.",
+      "ctx_ko": "글로벌 전력망 투자와 데이터센터 전력 수요로 변압기 장기 호황이 이어지며 수주와 마진이 올랐습니다. 수주 잔고의 가시성은 높지만 증설, 원자재 비용, 전력설비 지출의 사이클성이 주의할 리스크입니다.",
+      "watch_en": "HD Hyundai Electric has high volatility (ATR often 5–7%) and its support band is at the 3.5% cap. Its trend features have been strong in the power-equipment upcycle — the tier depends on whether the 200-day MA and 250-day range position hold.",
+      "watch_ko": "변동성이 크고(ATR 5~7%) 지지 밴드가 3.5% 상한에 붙습니다. 전력설비 호황기에는 추세 피처가 강하게 나왔으며, 200일선과 250일 범위 위치가 유지되는지가 등급을 좌우합니다."
+    }
+  }
+}
