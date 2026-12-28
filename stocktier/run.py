@@ -734,10 +734,12 @@ def run_check(out, cfg, market_cfg, market_key):
     base_date = out["meta"]["base_date"]
     uni = load_universe(market_cfg)
 
-    def add(name, ok, detail):
+    def add(name, ok, detail, warn=False):
+        # warn=True: 결과와 무관하게 통과(WARN)로만 기록하는 참고 체크
         nonlocal ok_all
-        checks.append((name, ok, detail))
-        ok_all &= ok
+        checks.append((name, ok, detail, warn))
+        if not warn:
+            ok_all &= ok
 
     # 1) 종목 수 · 유니버스 일치
     expect_total = sum(u["expect"] for u in market_cfg["universe"])
@@ -780,15 +782,18 @@ def run_check(out, cfg, market_cfg, market_key):
     else:
         bad_date = [s["ticker"] for s in stocks if s["base_date"] != base_date]
         bad_idx = [i["code"] for i in out["indices"] if i["date"] != base_date]
-        extra = ""
-        ok = not bad_date and not bad_idx
+        add(f"기준일 일치({base_date})", not bad_date and not bad_idx,
+            f"일봉 {len(stocks) - len(bad_date)}/{len(stocks)}, 지수 {len(out['indices']) - len(bad_idx)}/{len(out['indices'])}")
         if market_key == "KR":
+            # 외인·기관 수급(dealTrendInfos)은 v8 TrendFlow 점수(6피처 95% + 보조 3축 5%)에 쓰이지 않는다.
+            # 장 마감 직후에는 네이버 금융 수급 스냅샷의 당일치가 늦게 반영될 수 있어(0/89 등)
+            # 수급 최신일 미확보는 FAIL이 아닌 WARN으로만 남기고 통과시킨다(일봉·지수 누락은 위 체크에서 계속 FAIL).
             bad_deal = [s["ticker"] for s in stocks if not s["source"].get("deal_trend_dates")
                         or s["source"]["deal_trend_dates"][0] != base_date.replace("-", "")]
-            ok = ok and not bad_deal
-            extra = f", 수급 최신일 {len(stocks) - len(bad_deal)}/{len(stocks)}"
-        add(f"기준일 일치({base_date})", ok,
-            f"일봉 {len(stocks) - len(bad_date)}/{len(stocks)}, 지수 {len(out['indices']) - len(bad_idx)}/{len(out['indices'])}{extra}")
+            add("KR 외인·기관 수급 최신일(참고·v8 점수 미반영)", not bad_deal,
+                f"수급 최신일 {len(stocks) - len(bad_deal)}/{len(stocks)}"
+                + (f" — {len(bad_deal)}종목 당일 수급 미반영, WARN으로 통과" if bad_deal else ""),
+                warn=True)
 
     # 4) v8 95:5 통합 점수·등급 정합성 — 6피처 TrendFlow(95%) + 보조 3축(5%) 재계산 일치·등급 경계
     group = "kr" if market_key == "KR" else "default"
@@ -1078,8 +1083,9 @@ def main():
             out, market_cfg, _ = outs[key]
             ok, checks = run_check(out, cfg, market_cfg, key)
             print(f"\n=== --check 자동 검증 [{key}] ===")
-            for name, passed, detail in checks:
-                print(f"  [{'PASS' if passed else 'FAIL'}] {name}: {detail}")
+            for name, passed, detail, warn in checks:
+                tag = "PASS" if passed else ("WARN" if warn else "FAIL")
+                print(f"  [{tag}] {name}: {detail}")
             print(f"  결과: {'ALL PASS' if ok else 'FAIL'}")
             all_ok &= ok
         if all_ok:
