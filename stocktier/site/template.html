@@ -513,6 +513,20 @@
   .axis .ax-track { display: block; height: 8px; border-radius: 999px; background: rgba(255,255,255,.08); overflow: hidden; }
   .axis .ax-fill { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--g), #ffffff); opacity: .92; }
   .axis .ax-num { text-align: right; font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 11px; color: #CBD5E1; white-space: nowrap; }
+  /* 참고 지표 (점수 미반영) — 상대강도·모멘텀·가치·수급 게이지 */
+  .ref-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin-top: 3px; }
+  .ref-item { min-width: 0; padding: 8px 9px 7px; border-radius: 12px; background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.08); --tone: #94A3B8; --tone-bg: rgba(148,163,184,.12); --tone-bd: rgba(148,163,184,.40); --tone-text: #CBD5E1; }
+  .ref-item.good { --tone: #34D399; --tone-bg: rgba(52,211,153,.14); --tone-bd: rgba(52,211,153,.42); --tone-text: #86EFAC; }
+  .ref-item.warn { --tone: #FACC15; --tone-bg: rgba(250,204,21,.14); --tone-bd: rgba(250,204,21,.42); --tone-text: #FDE68A; }
+  .ref-item.bad { --tone: #FB7185; --tone-bg: rgba(251,113,133,.14); --tone-bd: rgba(251,113,133,.42); --tone-text: #FDA4AF; }
+  .ref-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 4px 6px; flex-wrap: wrap; }
+  .ref-lab { font-size: 10.5px; font-weight: 800; letter-spacing: .03em; color: #94A3B8; white-space: nowrap; line-height: 1.5; }
+  .ref-pill { font-size: 9.5px; font-weight: 800; line-height: 1.35; padding: 2px 6px; border-radius: 999px; color: var(--tone-text); background: var(--tone-bg); border: 1px solid var(--tone-bd); white-space: normal; overflow-wrap: anywhere; word-break: keep-all; text-align: right; max-width: 100%; }
+  .ref-val { margin-top: 4px; font-family: "JetBrains Mono", ui-monospace, monospace; font-weight: 800; font-size: 13px; line-height: 1.3; color: #F8FAFC; letter-spacing: -0.01em; overflow-wrap: anywhere; word-break: keep-all; }
+  .ref-track { display: block; height: 6px; margin-top: 5px; border-radius: 999px; background: rgba(255,255,255,.08); overflow: hidden; }
+  .ref-fill { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--tone), #ffffff); opacity: .95; }
+  .ref-sub { margin-top: 4px; font-size: 10px; line-height: 1.45; color: #94A3B8; overflow-wrap: anywhere; word-break: keep-all; }
+  .ref-note { margin: 6px 2px 0; font-size: 10px; line-height: 1.5; color: #64748B; letter-spacing: -0.005em; }
   .points { display: flex; flex-direction: column; gap: 5px; margin-top: 3px; }
   .point { display: grid; grid-template-columns: auto 1fr; gap: 7px; font-size: 11.5px; line-height: 1.5; }
   .point .pt-tag { color: var(--g); font-weight: 900; white-space: nowrap; }
@@ -898,6 +912,12 @@
       lv_support: '지지 참고대', lv_resistance: '상단 저항 참고선', lv_exit: '하방 이탈 참고선',
       lv_avg: '평균 {v}', lv_note: '현재가 대비 거리 · 지지 참고대 평균 {avg} 대비 저항 {res}·이탈 {exit} · 손익비 {rr} ({basis})',
       sec_axes5: 'TrendFlow 6대 지표 점수', sec_axes4: '4대 축 점수', sec_points: '핵심 투자 포인트',
+      ref_title: '참고 지표 (점수 미반영)', ref_shortnote: '참고용 · 등급 점수 미반영',
+      ref_note: '참고용 · 등급 점수 미반영 — 등급과 총점은 위 TrendFlow 6대 지표 점수로만 산정됩니다.',
+      ref_rs: '상대강도', ref_mom: '모멘텀', ref_val: '가치', ref_flow_kr: '수급 (외인·기관)', ref_flow_vol: '거래대금 추세', ref_na: '—',
+      ref_vs_idx: '10일 {a} · 20일 {b} · {bench} 대비', ref_rs_na: '지수 대비 수익률 미산출', ref_20d: '20일 수익률 {v}',
+      ref_peer: '업종 평균 대비 {v}배', ref_val_na: '비교 데이터 없음', ref_etf: 'ETF · PER/PBR 미적용', ref_etf_sub: '지수·바스켓 기준',
+      ref_flow_net: '외인 {f} · 기관\u00a0{o}', ref_flow_net_sub: '5일 누적 순매수 수량(주)', ref_flow_vol_sub: '5일 평균 ÷ 직전 20일 · 당일 {v}',
       card_prev: '전일', card_new: '신규 상장 · {n}거래일', card_lev: '레버리지 3X', card_inv: '인버스 3X',
       tier_word: 'TIER', as_of: '기준일',
       verdict_title: 'TrendFlow 6대 지표 판정', verdict_title4: '4대 축 판정',
@@ -982,6 +1002,12 @@
       lv_support: 'Support zone', lv_resistance: 'Resistance line', lv_exit: 'Downside exit line',
       lv_avg: 'Avg {v}', lv_note: 'Distance vs current price · vs support average {avg}: resistance {res}, exit {exit} · R/R {rr} ({basis})',
       sec_axes5: '6 TRENDFLOW FEATURE SCORES', sec_axes4: '4-AXIS SCORES', sec_points: 'KEY POINTS',
+      ref_title: 'REFERENCE METRICS (NOT SCORED)', ref_shortnote: 'For reference only · not in tier score',
+      ref_note: 'For reference only · not included in the tier score — tier and total are calculated only from the TrendFlow 6 feature scores above.',
+      ref_rs: 'Relative strength', ref_mom: 'Momentum', ref_val: 'Valuation', ref_flow_kr: 'Flow (foreign·inst.)', ref_flow_vol: 'Trading value trend', ref_na: '—',
+      ref_vs_idx: '10d {a} · 20d {b} vs {bench}', ref_rs_na: 'Relative return vs index unavailable', ref_20d: '20-day return {v}',
+      ref_peer: '{v}x vs industry avg', ref_val_na: 'No comparison data', ref_etf: 'ETF · PER/PBR n/a', ref_etf_sub: 'Index / basket basis',
+      ref_flow_net: 'Foreign {f} · Inst.\u00a0{o}', ref_flow_net_sub: '5-day cumulative net buying (shares)', ref_flow_vol_sub: '5-day avg vs prior 20-day · today {v}',
       card_prev: 'Prev', card_new: 'NEW LISTING · {n}D', card_lev: 'LEVERAGED 3X', card_inv: 'INVERSE 3X',
       tier_word: 'TIER', as_of: 'As of',
       verdict_title: 'TrendFlow 6-Feature Verdict', verdict_title4: '4-Axis Verdict',
@@ -1066,6 +1092,12 @@
       lv_support: 'サポート参考帯', lv_resistance: '上値抵抗参考線', lv_exit: '下値離脱参考線',
       lv_avg: '平均 {v}', lv_note: '現在値比の距離 · サポート参考帯平均 {avg} 比：レジスタンス {res}・離脱 {exit} · リスクリワード {rr}（{basis}）',
       sec_axes5: 'TrendFlow 6ファクタースコア', sec_axes4: '4軸スコア', sec_points: '主要ポイント',
+      ref_title: '参考指標（スコア未反映）', ref_shortnote: '参考用・格付スコア未反映',
+      ref_note: '参考用・格付スコア未反映 — 格付と総合スコアは上の TrendFlow 6ファクターのみで算出します。',
+      ref_rs: '相対強度', ref_mom: 'モメンタム', ref_val: 'バリュエーション', ref_flow_kr: '需給（外国人・機関）', ref_flow_vol: '売買代金トレンド', ref_na: '—',
+      ref_vs_idx: '10日 {a} · 20日 {b}（{bench}比）', ref_rs_na: '指数比の超過収益は未算出', ref_20d: '20日リターン {v}',
+      ref_peer: '業種平均比 {v}倍', ref_val_na: '比較データなし', ref_etf: 'ETF · PER/PBR 非適用', ref_etf_sub: '指数・バスケット基準',
+      ref_flow_net: '外国人 {f} · 機関\u00a0{o}', ref_flow_net_sub: '5日累計純買い数量（株）', ref_flow_vol_sub: '5日平均 ÷ 直前20日 · 当日 {v}',
       card_prev: '前日', card_new: '新規上場 · {n}営業日', card_lev: 'レバレッジ 3X', card_inv: 'インバース 3X',
       tier_word: 'TIER', as_of: '基準日',
       verdict_title: 'TrendFlow 6ファクター判定', verdict_title4: '4軸判定',
@@ -1150,6 +1182,12 @@
       lv_support: '支撑参考区', lv_resistance: '上方阻力参考线', lv_exit: '下行离场参考线',
       lv_avg: '均值 {v}', lv_note: '相对现价的距离 · 较支撑参考区均值 {avg}：阻力 {res}·离场 {exit} · 盈亏比 {rr}（{basis}）',
       sec_axes5: 'TrendFlow 6因子评分', sec_axes4: '四轴评分', sec_points: '核心看点',
+      ref_title: '参考指标（不计分）', ref_shortnote: '仅供参考 · 不计入等级评分',
+      ref_note: '仅供参考 · 不计入等级评分 — 等级与总分仅由上方 TrendFlow 6大因子评分计算。',
+      ref_rs: '相对强度', ref_mom: '动量', ref_val: '估值', ref_flow_kr: '资金 (外资·机构)', ref_flow_vol: '成交额趋势', ref_na: '—',
+      ref_vs_idx: '10日 {a} · 20日 {b}（较 {bench}）', ref_rs_na: '未计算相对指数收益', ref_20d: '20日涨幅 {v}',
+      ref_peer: '较行业均值 {v}倍', ref_val_na: '无对比数据', ref_etf: 'ETF · 不适用 PER/PBR', ref_etf_sub: '按指数/篮子基准',
+      ref_flow_net: '外资 {f} · 机构\u00a0{o}', ref_flow_net_sub: '5日累计净买入量（股）', ref_flow_vol_sub: '5日均值 ÷ 前20日 · 当日 {v}',
       card_prev: '昨日', card_new: '新上市 · {n}个交易日', card_lev: '杠杆 3X', card_inv: '反向 3X',
       tier_word: 'TIER', as_of: '基准日',
       verdict_title: 'TrendFlow 6因子判定', verdict_title4: '四轴判定',
@@ -1234,6 +1272,12 @@
       lv_support: 'Zona support', lv_resistance: 'Garis resistance', lv_exit: 'Garis exit bawah',
       lv_avg: 'Rata-rata {v}', lv_note: 'Jarak vs harga saat ini · vs rata-rata support {avg}: resistance {res}, exit {exit} · R/R {rr} ({basis})',
       sec_axes5: 'SKOR 6 FITUR TRENDFLOW', sec_axes4: 'SKOR 4 SUMBU', sec_points: 'POIN KUNCI',
+      ref_title: 'INDIKATOR REFERENSI (TIDAK DINILAI)', ref_shortnote: 'Hanya referensi · tidak masuk skor tieri',
+      ref_note: 'Hanya referensi · tidak masuk skor tieri — tieri dan total hanya dihitung dari skor 6 fitur TrendFlow di atas.',
+      ref_rs: 'Kekuatan relatif', ref_mom: 'Momentum', ref_val: 'Valuasi', ref_flow_kr: 'Arus (asing·institusi)', ref_flow_vol: 'Tren nilai transaksi', ref_na: '—',
+      ref_vs_idx: '10h {a} · 20h {b} vs {bench}', ref_rs_na: 'Imbal hasil relatif indeks belum tersedia', ref_20d: 'Imbal 20 hari {v}',
+      ref_peer: '{v}x vs rata-rata industri', ref_val_na: 'Tidak ada data pembanding', ref_etf: 'ETF · PER/PBR tidak berlaku', ref_etf_sub: 'Basis indeks / keranjang',
+      ref_flow_net: 'Asing {f} · Institusi\u00a0{o}', ref_flow_net_sub: 'Beli bersih kumulatif 5 hari (saham)', ref_flow_vol_sub: 'Rata-rata 5h ÷ 20h sblm · hari ini {v}',
       card_prev: 'Sblm', card_new: 'IPO BARU · {n}H', card_lev: 'LEVERAGED 3X', card_inv: 'INVERSE 3X',
       tier_word: 'TIER', as_of: 'Per',
       verdict_title: 'Putusan 6 Fitur TrendFlow', verdict_title4: 'Putusan 4 Sumbu',
@@ -3080,6 +3124,85 @@
     var len = String(txt).length;
     return len <= 9 ? 11.5 : (len <= 12 ? 11 : (len <= 15 ? 10.25 : (len <= 19 ? 9.5 : 8.8)));
   }
+  /* ================= 참고 지표 (점수 미반영) =================
+     v8 TrendFlow 등급·총점은 위 6대 지표 점수로만 산정한다.
+     상대강도·모멘텀·가치·수급은 투자자들이 함께 보는 참고 지표로, 점수에는 넣지 않고
+     게이지·상태 배지로만 표시한다 (등급 점수 미반영). */
+  function refClampPct(v) { return Math.max(0, Math.min(100, Math.round(v))); }
+  function refSigned(v) {
+    if (v == null || !isFinite(Number(v))) return '—';
+    var n = Number(v);
+    return (n > 0 ? '+' : (n < 0 ? '-' : '')) + group3(Math.abs(n));
+  }
+  function refMetrics(s) {
+    var lg = state.lang, f = s.flow || {}, rs = s.rs || {}, val = s.valuation || {}, ind = s.indicators || {};
+    var mom = (s.signals && s.signals.momentum) || {};
+    var out = [];
+    /* 1) 상대강도 — 지수 대비 10일·20일 평균 초과수익(%p) */
+    var ex = rs.excess_avg_pp, ex10 = rs.excess10_pp, ex20 = rs.excess20_pp;
+    var bench = langField(rs, 'benchmark_label') || (lg === 'ko' ? '지수' : (lg === 'ja' || lg === 'zh' ? '指数' : (lg === 'id' ? 'indeks' : 'index')));
+    var idxDown = (rs.idx20_pct != null && rs.ret20_pct != null && rs.idx20_pct < 0 && rs.ret20_pct > 0)
+      || (rs.idx10_pct != null && rs.ret10_pct != null && rs.idx10_pct < 0 && rs.ret10_pct > 0);
+    var rsTone = ex == null ? 'neutral' : ((idxDown || ex >= 3) ? 'good' : (ex <= -2 ? 'bad' : 'neutral'));
+    out.push({
+      key: 'rs', label: t('ref_rs'), tone: rsTone,
+      badge: ex == null ? t('ref_na') : (st(rs, 'state') || t('ref_na')),
+      value: ex == null ? '—' : fmtPp(ex),
+      gauge: ex == null ? 50 : refClampPct(50 + ex * 5),
+      sub: (ex == null || ex10 == null || ex20 == null) ? t('ref_rs_na') : t('ref_vs_idx', { a: fmtPp(ex10), b: fmtPp(ex20), bench: bench })
+    });
+    /* 2) 모멘텀 — RSI(14) + 20일 수익률 */
+    var rsi = (mom.rsi != null && isFinite(Number(mom.rsi))) ? Number(mom.rsi) : ((ind.rsi != null && isFinite(Number(ind.rsi))) ? Number(ind.rsi) : null);
+    var momTone = 'neutral';
+    if (rsi != null) {
+      if (rsi >= 50 && rsi <= 68) momTone = 'good';
+      else if (rsi >= 75 || rsi < 35) momTone = 'bad';
+      else if (rsi > 68) momTone = 'warn';
+    }
+    out.push({
+      key: 'mom', label: t('ref_mom'), tone: momTone,
+      badge: st(mom, 'state') || (rsi != null ? 'RSI ' + rsi.toFixed(1) : t('ref_na')),
+      value: rsi == null ? '—' : 'RSI ' + rsi.toFixed(1),
+      gauge: rsi == null ? 50 : refClampPct(rsi),
+      sub: rs.ret20_pct != null ? t('ref_20d', { v: signedPct(rs.ret20_pct) }) : t('ref_na')
+    });
+    /* 3) 가치 — PER·PBR (업종 평균 대비 배수) */
+    var isEtfRef = s.kind === 'etf' || s.model === 'etf4' || val.basis === 'etf';
+    var rel = val.rel, per = val.per, pbr = val.pbr;
+    var valTone = rel == null ? 'neutral' : (rel <= 0.8 ? 'good' : (rel >= 1.25 ? 'bad' : 'neutral'));
+    var valTxt = isEtfRef ? '—' : ((per != null && Number(per) > 0 ? 'PER ' + Number(per).toFixed(2) + 'x' : 'PER —') + ' · ' + (pbr != null && Number(pbr) > 0 ? 'PBR ' + Number(pbr).toFixed(2) + 'x' : 'PBR —'));
+    out.push({
+      key: 'val', label: t('ref_val'), tone: valTone,
+      badge: isEtfRef ? t('ref_etf') : (st(val, 'value_state') || t('ref_na')),
+      value: valTxt,
+      gauge: rel != null ? refClampPct((1.5 - rel) * 100) : 50,
+      sub: isEtfRef ? t('ref_etf_sub') : (rel != null ? t('ref_peer', { v: Number(rel).toFixed(2) }) : t('ref_val_na'))
+    });
+    /* 4) 수급 — KR: 외인·기관 5거래일 순매수 / 그 외 시장: 거래대금 추세 */
+    if (f.model === 'kr_supply') {
+      var both = Number(f.both_buy_days) || 0, single = Number(f.single_buy_days) || 0;
+      var sup = Number(f.supply_score) || 0;
+      var supTone = both >= 3 ? 'good' : ((both + single) >= 3 ? 'warn' : 'bad');
+      out.push({
+        key: 'flow', label: t('ref_flow_kr'), tone: supTone,
+        badge: st(f, 'supply_state') || t('ref_na'),
+        value: t('ref_flow_net', { f: refSigned(f.foreign_net_sum), o: refSigned(f.organ_net_sum) }),
+        gauge: refClampPct(sup / 15 * 100),
+        sub: t('ref_flow_net_sub')
+      });
+    } else {
+      var tvt = f.tv_trend_ratio_pct;
+      var flowTone = tvt == null ? 'neutral' : (tvt >= 125 ? 'good' : (tvt < 85 ? 'bad' : 'neutral'));
+      out.push({
+        key: 'flow', label: t('ref_flow_vol'), tone: flowTone,
+        badge: tvShort(f) || st(f, 'tv_state') || t('ref_na'),
+        value: tvt == null ? '—' : Math.round(Number(tvt)) + '%',
+        gauge: tvt == null ? 50 : refClampPct(Number(tvt) / 2),
+        sub: t('ref_flow_vol_sub', { v: f.volume_ratio_pct != null ? Math.round(Number(f.volume_ratio_pct)) + '%' : '—' })
+      });
+    }
+    return out;
+  }
   function cardHTML(s) {
     var lv = s.levels, cur = s.currency;
     var isEtf = s.model === 'etf4';
@@ -3093,6 +3216,16 @@
       var p = (s.phrases[state.lang] || s.phrases.ko)[k];
       return '<div class="point"><span class="pt-tag">' + esc(p.tag) + '</span><span class="pt-text">' + esc(p.text) + '</span></div>';
     }).join('');
+    var refHTML = '<div class="card-sec-title">' + esc(t('ref_title')) + '</div><div class="ref-grid">' +
+      refMetrics(s).map(function (r) {
+        return '<div class="ref-item ' + r.tone + '">' +
+          '<div class="ref-top"><span class="ref-lab">' + esc(r.label) + '</span><span class="ref-pill">' + esc(r.badge) + '</span></div>' +
+          '<div class="ref-val">' + esc(r.value) + '</div>' +
+          '<div class="ref-track" role="img" aria-label="' + esc(r.label + ' ' + r.gauge + '%') + '"><span class="ref-fill" style="width:' + Math.max(4, r.gauge) + '%"></span></div>' +
+          '<div class="ref-sub">' + esc(r.sub) + '</div>' +
+        '</div>';
+      }).join('') + '</div>' +
+      '<div class="ref-note">' + esc(t('ref_note')) + '</div>';
     var notices = langList(s, 'notices');
     var warnHTML = notices.length ? '<div class="card-notices">' + notices.map(function (n) {
       return '<div class="notice ' + (s.flags.leveraged ? 'warn' : 'info') + '">' + (s.flags.leveraged ? '⚠ ' : 'ℹ ') + esc(n) + '</div>';
@@ -3136,6 +3269,7 @@
     '<div class="lv-note">' + esc(t('lv_note', { avg: price(lv.support_avg, cur), res: pct1(lv.pct_to_resistance_from_support), exit: pct1(lv.pct_to_exit_from_support), rr: lv.risk_reward.toFixed(2), basis: langField(lv, 'resistance_basis') })) + '</div>' +
     warnHTML +
     '<div class="card-sec-title">' + esc(isEtf ? t('sec_axes4') : t('sec_axes5')) + '</div><div class="axes">' + axes + '</div>' +
+    refHTML +
     '<div class="card-sec-title">' + esc(t('sec_points')) + '</div><div class="points">' + pts + '</div>' +
     '<div class="card-foot">' + esc(t('card_disclaimer')) + '</div>' +
     '<div class="card-brand"><span>STOCKTIER GLOBAL · stocktierglobal.com</span><span>' + esc(t('as_of')) + ' ' + esc(s.base_date) + '</span></div>';
@@ -3476,6 +3610,57 @@
     ctx.fillStyle = fg; ctx.textAlign = 'left'; ctx.fillText(text, x + pad, y + Math.round(h * 0.66));
     return w;
   }
+  function refToneHex(tone) {
+    return ({ good: '#34D399', warn: '#FACC15', bad: '#FB7185', neutral: '#94A3B8' })[tone] || '#94A3B8';
+  }
+  /* 한 줄에 맞춰 글자 크기를 줄이고(최소 10px), 그래도 넘치면 말줄임(…) 처리 */
+  function fitEllipsis(ctx, text, weight, size, family, maxWidth) {
+    var s = size;
+    ctx.font = weight + ' ' + s + 'px ' + family;
+    while (s > 10 && ctx.measureText(String(text)).width > maxWidth) { s -= 0.5; ctx.font = weight + ' ' + s + 'px ' + family; }
+    var str = String(text);
+    if (ctx.measureText(str).width <= maxWidth) return { text: str, fs: s };
+    while (str.length > 1 && ctx.measureText(str + '…').width > maxWidth) str = str.slice(0, -1);
+    return { text: str.replace(/\s+$/, '') + '…', fs: s };
+  }
+  /* 두 줄로 나눌 때 앞·뒤 줄 너비가 가장 고르게 나뉘는 단어 경계를 찾는다 */
+  function wrapBalanced2(ctx, text, maxWidth) {
+    var words = String(text).split(' ');
+    var best = null;
+    for (var i = 1; i < words.length; i++) {
+      var a = words.slice(0, i).join(' '), b = words.slice(i).join(' ');
+      var wa = ctx.measureText(a).width, wb = ctx.measureText(b).width;
+      if (wa <= maxWidth && wb <= maxWidth) {
+        var mm = Math.max(wa, wb);
+        if (!best || mm < best.mm) best = { mm: mm, lines: [a, b] };
+      }
+    }
+    return best ? best.lines : null;
+  }
+  /* 참고지표 부가 설명용 2줄 분할 — 'vs …', '（…）', 마지막 '· …' 같은 자연스러운 경계에서만 나눈다 */
+  function wrapNatural2(ctx, text, maxWidth) {
+    var s = String(text), cuts = [];
+    var m = s.match(/\svs\s/i);
+    if (m) cuts.push(m.index + 1);
+    var p = s.search(/[（(]/);
+    if (p > 0) cuts.push(p);
+    var dur = s.split(' · ');
+    if (dur.length >= 3) {
+      var upto = s.lastIndexOf(' · ');
+      if (upto > 0) cuts.push(upto + 1);
+    }
+    var best = null;
+    for (var i = 0; i < cuts.length; i++) {
+      var a = s.slice(0, cuts[i]).trim(), b = s.slice(cuts[i]).trim();
+      if (!a || !b) continue;
+      var wa = ctx.measureText(a).width, wb = ctx.measureText(b).width;
+      if (wa <= maxWidth && wb <= maxWidth) {
+        var mm = Math.max(wa, wb);
+        if (!best || mm < best.mm) best = { mm: mm, lines: [a, b] };
+      }
+    }
+    return best ? best.lines : null;
+  }
   function drawScorecard(s) {
     var W = 1080, H = 1350, PAD = 56;
     var c = $('pngCanvas'); c.width = W; c.height = H;
@@ -3519,6 +3704,8 @@
     var phraseSet = s.phrases[state.lang] || s.phrases.ko;
     var pointDefs = [];
     ['trend', 'flow', 'value', 'indicators'].forEach(function (pk) { if (phraseSet[pk]) pointDefs.push(phraseSet[pk]); });
+    var refs = refMetrics(s);
+    var refTitleTxt = t('ref_title'), refNoteTxt = t('ref_shortnote');
 
     /* ---- metrics: t = 0 generous (fills 1350 canvas) .. 1 compact (worst-case fallback) ---- */
     function metrics(t, ex) {
@@ -3530,21 +3717,24 @@
         GR: I(78, 68), ring: I(17, 15), scoreFs: I(52, 44), capFs: I(18, 16), asOfFs: I(23, 20), asOfPad: I(34, 30),
         railGap: I(24, 20),
         nameFs: I(64, 58), pillFs: I(20, 19), pillH: I(38, 36), pillStep: I(44, 42), pillY: I(194, 192),
-        priceFs: I(58, 52), chgFs: I(27, 25), prevFs: I(21, 20), priceGap: I(58, 54), prevGap: I(32, 30), topPad: I(64, 58),
-        boxH: I(152, 138), boxGap: I(18, 16), boxRad: 18,
+        priceFs: I(58, 52), chgFs: I(27, 25), prevFs: I(21, 20), priceGap: I(58, 54), prevGap: I(32, 30), topPad: I(64, 52),
+        boxH: I(152, 128), boxGap: I(18, 16), boxRad: 18,
         lvLabelFs: I(20, 19), lvValueFs: I(33, 30), lvSubFs: I(20, 19),
         noteFs: I(20, 19),
-        noticeFs: F(19, 17.5), noticeLh: I(24, 22), noticePad: 16, noticeGap: I(6, 5) + (ex.gN || 0),
+        noticeFs: F(19, 17.5), noticeLh: I(24, 22), noticePad: I(16, 8), noticeGap: I(6, 5) + (ex.gN || 0),
         axisHeadFs: I(18, 17), rowH: I(48, 42), axisLabelFs: I(23, 21), barH: I(16, 14), axisScoreFs: I(22, 20),
-        pointFs: F(23, 20.5), pointLh: F(31, 27.5), pointTagGap: 12,
-        g1: I(26, 14) + (ex.g1 || 0),
-        g2: I(26, 20) + (ex.g2 || 0),
-        gNN: I(10, 6) + (ex.gNN || 0),
-        g3: I(34, 16) + (ex.g3 || 0),
-        g3b: I(12, 8) + (ex.g3b || 0),
-        g4: I(30, 14) + (ex.g4 || 0),
-        g4b: I(12, 8) + (ex.g4b || 0),
-        gItem: I(14, 6) + (ex.gItem || 0)
+        pointFs: F(23, 20.5), pointLh: F(31, 25.5), pointTagGap: 12,
+        refLabelFs: I(13, 11), refValFs: I(20, 16), refBadgeFs: I(12, 10.5), refSubFs: I(11.5, 10),
+        refNoteFs: I(14, 12), refBarH: I(6, 5), refH: I(95, 72), refGap: 8, refPadX: 10,
+        g1: I(26, 8) + (ex.g1 || 0),
+        g2: I(22, 10) + (ex.g2 || 0),
+        gNN: I(10, 3) + (ex.gNN || 0),
+        g3: I(30, 8) + (ex.g3 || 0),
+        g3b: I(12, 5) + (ex.g3b || 0),
+        g4: I(24, 12) + (ex.g4 || 0),
+        gRef: I(26, 18) + (ex.gRef || 0),
+        g4b: I(12, 4) + (ex.g4b || 0),
+        gItem: I(14, 3) + (ex.gItem || 0)
       };
     }
 
@@ -3609,8 +3799,34 @@
       p.rowsTop = Math.round(p.axisHeadY + m.g3b);
       p.axesBottom = p.rowsTop + keys.length * m.rowH;
 
+      /* reference metrics (not scored) — axes 바로 아래, 핵심 투자 포인트 위 */
+      p.refHeadY = Math.round(p.axesBottom + m.g4);
+      p.refTop = Math.round(p.refHeadY + m.g3b);
+      p.refW = (innerW - m.refGap * 3) / 4;
+      p.refBaseH = m.refH;
+      p.refPadX = m.refPadX;
+      p.refSubLh = Math.round(m.refSubFs * 1.3);
+      p.refSubFit = [];
+      var refSubMaxLines = 1, refTw = p.refW - m.refPadX * 2;
+      refs.forEach(function (rf) {
+        ctx.font = '600 ' + m.refSubFs + 'px ' + FONT;
+        var fs2 = m.refSubFs;
+        while (fs2 > 10.5 && ctx.measureText(rf.sub).width > refTw) { fs2 -= 0.5; ctx.font = '600 ' + fs2 + 'px ' + FONT; }
+        if (ctx.measureText(rf.sub).width <= refTw) {
+          p.refSubFit.push({ lines: [rf.sub], fs: fs2 });
+        } else {
+          ctx.font = '600 ' + m.refSubFs + 'px ' + FONT;
+          var rlines = wrapNatural2(ctx, rf.sub, refTw) || wrapBalanced2(ctx, rf.sub, refTw) || wrapLines(ctx, rf.sub, refTw);
+          if (rlines.length > 2) { rlines = rlines.slice(0, 2); rlines[1] = rlines[1].replace(/\s*\S$/, '') + '…'; }
+          p.refSubFit.push({ lines: rlines, fs: m.refSubFs });
+          if (rlines.length > refSubMaxLines) refSubMaxLines = rlines.length;
+        }
+      });
+      p.refH = m.refH + (refSubMaxLines - 1) * p.refSubLh;
+      p.refBottom = p.refTop + p.refH;
+
       /* key points */
-      p.pointsHeadY = Math.round(p.axesBottom + m.g4);
+      p.pointsHeadY = Math.round(p.refBottom + m.gRef);
       var y = Math.round(p.pointsHeadY + m.g4b);
       p.pointsTop = y;
       p.points = [];
@@ -3645,7 +3861,7 @@
         g1: 22, g2: 8,
         gNN: nN > 0 ? 12 : 0,
         gN: nN > 1 ? 5 * (nN - 1) : 0,
-        g3: 28, g3b: 8, g4: 28, g4b: 10,
+        g3: 28, g3b: 8, g4: 24, gRef: 24, g4b: 10,
         gItem: nI > 1 ? 10 * (nI - 1) : 0
       };
       var ex = {}, rem = slack, open = Object.keys(capMap).filter(function (k) { return capMap[k] > 0; });
@@ -3661,7 +3877,7 @@
       return {
         g1: ex.g1 || 0, g2: ex.g2 || 0, gNN: ex.gNN || 0,
         gN: (nN > 1 && ex.gN) ? ex.gN / (nN - 1) : 0,
-        g3: ex.g3 || 0, g3b: ex.g3b || 0, g4: ex.g4 || 0, g4b: ex.g4b || 0,
+        g3: ex.g3 || 0, g3b: ex.g3b || 0, g4: ex.g4 || 0, gRef: ex.gRef || 0, g4b: ex.g4b || 0,
         gItem: (nI > 1 && ex.gItem) ? ex.gItem / (nI - 1) : 0
       };
     }
@@ -3773,12 +3989,17 @@
 
     /* ---- axes ---- */
     ctx.fillStyle = '#94A3B8'; ctx.font = '800 ' + m.axisHeadFs + 'px ' + MONO; spaced(ctx, t('png_axes'), PAD, plan.axisHeadY, 2);
+    /* 지표 이름이 길면(영문 등) 막대 시작 x를 오른쪽으로 밀어 글자·막대 겹침 방지 */
+    ctx.font = '700 ' + m.axisLabelFs + 'px ' + FONT;
+    var axLabW = 0;
+    keys.forEach(function (k) { axLabW = Math.max(axLabW, ctx.measureText(axisName(k, s)).width); });
+    var axColX = PAD + Math.min(340, Math.max(236, Math.ceil(axLabW + 16)));
     keys.forEach(function (k, i) {
       var ry = plan.rowsTop + i * m.rowH;
       var val = s.breakdown[k], max = s.breakdown_max[k];
       ctx.textAlign = 'left'; ctx.fillStyle = '#CBD5E1'; ctx.font = '700 ' + m.axisLabelFs + 'px ' + FONT;
       ctx.fillText(axisName(k, s), PAD, ry + Math.round(m.rowH * 0.645));
-      var tx = PAD + 236, tw = innerW - 236 - 104;
+      var tx = axColX, tw = W - PAD - axColX - 104;
       var barY = ry + (m.rowH - m.barH) / 2;
       rr(ctx, tx, barY, tw, m.barH, m.barH / 2); ctx.fillStyle = 'rgba(255,255,255,.08)'; ctx.fill();
       var fw = Math.max(m.barH / 2, tw * Math.min(1, val / max));
@@ -3787,6 +4008,43 @@
       ctx.textAlign = 'right'; ctx.fillStyle = '#CBD5E1'; ctx.font = '700 ' + m.axisScoreFs + 'px ' + MONO;
       ctx.fillText(fmtScore(val) + '/' + max, W - PAD, ry + Math.round(m.rowH * 0.645));
       ctx.textAlign = 'left';
+    });
+
+    /* ---- reference metrics (not scored) ---- */
+    ctx.textAlign = 'left'; ctx.fillStyle = '#94A3B8'; ctx.font = '800 ' + m.axisHeadFs + 'px ' + MONO;
+    spaced(ctx, refTitleTxt, PAD, plan.refHeadY, 2);
+    var refTitleW = ctx.measureText(refTitleTxt).width + 2 * Math.max(0, refTitleTxt.length - 1);
+    var refNoteFit = fitEllipsis(ctx, refNoteTxt, '600', m.refNoteFs, FONT, Math.max(80, innerW - refTitleW - 20));
+    ctx.textAlign = 'right'; ctx.fillStyle = '#64748B'; ctx.font = '600 ' + refNoteFit.fs + 'px ' + FONT;
+    ctx.fillText(refNoteFit.text, W - PAD, plan.refHeadY);
+    refs.forEach(function (rf, ri) {
+      var rx = PAD + ri * (plan.refW + m.refGap), ry = plan.refTop, rw = plan.refW, rh = plan.refH, bh = plan.refBaseH;
+      var toneC = refToneHex(rf.tone);
+      rr(ctx, rx, ry, rw, rh, 14); ctx.fillStyle = 'rgba(255,255,255,.04)'; ctx.fill();
+      ctx.strokeStyle = 'rgba(255,255,255,.09)'; ctx.lineWidth = 1.4; ctx.stroke();
+      var tx0 = rx + m.refPadX, tw = rw - m.refPadX * 2;
+      /* tone dot + label */
+      var labY = ry + Math.round(bh * 0.19);
+      ctx.beginPath(); ctx.arc(tx0 + 4, labY - 4, 4, 0, Math.PI * 2); ctx.fillStyle = toneC; ctx.fill();
+      var labFit = fitEllipsis(ctx, rf.label, '800', m.refLabelFs, FONT, tw - 14);
+      ctx.textAlign = 'left'; ctx.fillStyle = '#94A3B8'; ctx.font = '800 ' + labFit.fs + 'px ' + FONT; ctx.fillText(labFit.text, tx0 + 14, labY);
+      /* headline value */
+      var valFit = fitEllipsis(ctx, rf.value, '800', m.refValFs, MONO, tw);
+      ctx.fillStyle = '#F8FAFC'; ctx.font = '800 ' + valFit.fs + 'px ' + MONO; ctx.fillText(valFit.text, tx0, ry + Math.round(bh * 0.432));
+      /* gauge bar */
+      var barY = ry + Math.round(bh * 0.505), barH = m.refBarH;
+      rr(ctx, tx0, barY, tw, barH, barH / 2); ctx.fillStyle = 'rgba(255,255,255,.08)'; ctx.fill();
+      var fw = Math.max(barH / 2, tw * Math.min(1, Math.max(0, rf.gauge) / 100));
+      var fgr = ctx.createLinearGradient(tx0, 0, tx0 + fw, 0); fgr.addColorStop(0, toneC); fgr.addColorStop(1, '#ffffff');
+      rr(ctx, tx0, barY, fw, barH, barH / 2); ctx.fillStyle = fgr; ctx.fill();
+      /* state badge text */
+      var bdFit = fitEllipsis(ctx, rf.badge, '800', m.refBadgeFs, FONT, tw);
+      ctx.fillStyle = toneC; ctx.font = '800 ' + bdFit.fs + 'px ' + FONT; ctx.fillText(bdFit.text, tx0, ry + Math.round(bh * 0.737));
+      /* sub detail (1~2줄) */
+      var sbFit = plan.refSubFit[ri] || { lines: [rf.sub], fs: m.refSubFs };
+      ctx.fillStyle = '#94A3B8'; ctx.font = '600 ' + sbFit.fs + 'px ' + FONT;
+      var subY = ry + Math.round(bh * 0.905);
+      for (var sli = 0; sli < sbFit.lines.length; sli++) ctx.fillText(sbFit.lines[sli], tx0, subY + sli * plan.refSubLh);
     });
 
     /* ---- key points ---- */
@@ -4416,6 +4674,10 @@
       spaced(ctx, t('png_axes'), PAD, plan.axisHeadY, 2);
       ctx.restore();
     }
+    ctx.font = '700 ' + m.axisLabelFs + 'px ' + FONT;
+    var axLabW = 0;
+    keys.forEach(function (k) { axLabW = Math.max(axLabW, ctx.measureText(axisName(k, s)).width); });
+    var axColX = PAD + Math.min(340, Math.max(236, Math.ceil(axLabW + 16)));
     keys.forEach(function (k, i) {
       var rt0 = 1.46 + i * 0.05;
       var re = mEaseOutCubic(mClamp((tv - rt0) / 0.22));
@@ -4427,7 +4689,7 @@
       ctx.save(); ctx.globalAlpha = re; ctx.translate((1 - re) * -20, 0);
       ctx.textAlign = 'left'; ctx.fillStyle = '#CBD5E1'; ctx.font = '700 ' + m.axisLabelFs + 'px ' + FONT;
       ctx.fillText(axisName(k, s), PAD, ry + Math.round(m.rowH * 0.645));
-      var tx = PAD + 236, tw = innerW - 236 - 104;
+      var tx = axColX, tw = W - PAD - axColX - 104;
       var barY = ry + (m.rowH - m.barH) / 2;
       rr(ctx, tx, barY, tw, m.barH, m.barH / 2); ctx.fillStyle = 'rgba(255,255,255,.08)'; ctx.fill();
       if (max > 0 && val > 0 && bp > 0.001) {
