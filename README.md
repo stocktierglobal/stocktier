@@ -13,11 +13,14 @@
 ```
 .
 ├── .github/workflows/update-stocktier.yml   # 매일 자동 데이터 갱신 + 스코어링 + SEO 빌드/커밋
+├── signal_tracker/                          # 지지선 진입 신호 포워드 테스트 트래커 (정본 코드)
+│   ├── tracker.py                           # python3 signal_tracker/tracker.py --no-render
+│   └── template.html                        # 피클 미니앱 템플릿
 └── stocktier/                               # 파이프라인 + 사이트 전체
     ├── run.py                               # python3 stocktier/run.py --market all --check
     ├── config/                              # scoring.yaml, markets/, universe/
     ├── src/                                 # fetch_data.py, fetch_us.py, scoring.py, build_site.py, build_seo.py ...
-    ├── data/                                # raw/ (KR), raw_us/ (US), processed/
+    ├── data/                                # raw/ (KR), raw_us/ (US), processed/ (signal_tracker_signals.json·signal_tracker_runs.jsonl 포함)
     ├── site/                                # ★ 배포되는 정적 사이트 (홈, 종목 117, 가이드·정책 6, data/)
     ├── requirements.txt                     # PyYAML
     ├── README.md                            # 상세 스코어링·데이터 파이프라인 문서
@@ -42,7 +45,8 @@ GitHub Actions(`.github/workflows/update-stocktier.yml`)가 매일 자동으로 
 | 유럽 (EU) | 화~토 08:20 | `20 23 * * 1-5` | `src/fetch_us.py --market eu --refresh` → `run.py --market eu --check` |
 
 - `--check`가 **ALL PASS**일 때만 `build_seo.py`(종목 페이지 117개·`sitemap.xml`·`robots.txt`)까지 통과한 결과가 커밋됩니다.
-- 휴장일(새 거래일 없음)에는 기존 최신 종가일을 유지하고 커밋을 만들지 않습니다.
+- GitHub Actions에서는 `--check` ALL PASS 직후 `run.py`가 이어서 `signal_tracker/tracker.py --no-render`를 자동 실행합니다(로컬 실행에서는 동작하지 않음). OPEN 신호 정산·신규 지지선 진입 포착 후 상태 `stocktier/data/processed/signal_tracker_signals.json`·`signal_tracker_runs.jsonl`과 공개 데이터 `stocktier/site/data/track_record.json`(/track-record/ 페이지)을 갱신하며, 기존 `git add stocktier/data/processed stocktier/site` 범위에 포함되어 같은 커밋으로 푸시됩니다. (기존 신호 유실 방지 가드 포함)
+- 휴장일(새 거래일 없음)에는 기존 최신 종가일을 유지하고, 워크플로가 변경분을 되돌려 커밋을 만들지 않습니다. (트래커 결과도 버려짐)
 - 수동 실행: **Actions → Update Stocktier Global (data + SEO) → Run workflow** (`all` / `kr` / `us`).
 
 ## 로컬 실행

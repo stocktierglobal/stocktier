@@ -10,6 +10,7 @@ venv/
 *.tmp
 *.log
 stocktier/logs/shots/
+signal_tracker/data_cache/
 
 # Cloudflare Wrangler local state
 .wrangler/

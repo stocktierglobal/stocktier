@@ -995,6 +995,56 @@ def print_summary(out, market_key):
         print(f"  {ar} {x['ticker']:<9} {x['name']:<16} {x['prev_tier']}→{x['tier']}  ({x['prev_score']}→{x['score']}, {x['score_delta']:+})")
 
 
+def run_signal_tracker_after_check():
+    """GitHub Actions 전용: --check ALL PASS 직후 지지선 신호 트래커를 실행한다.
+
+    - `.github/workflows/update-stocktier.yml`의 일일 커밋은 `stocktier/data/processed`와 `stocktier/site`를
+      이미 `git add`하므로, 상태(`processed/signal_tracker_signals.json`·`signal_tracker_runs.jsonl`)와
+      공개 데이터(`site/data/track_record.json`)가 같은 커밋에 자동으로 포함된다.
+    - 로컬 실행(GITHUB_ACTIONS 미설정)에서는 아무 것도 하지 않는다.
+    - 기존 신호 유실/초기화 방지 가드: 상태 파일이 없거나 신호가 0건이면 중단, 실행 전 신호가 모두 남아 있는지 확인.
+    """
+    if os.environ.get("GITHUB_ACTIONS") != "true":
+        return
+    repo_root = os.path.dirname(ROOT)
+    tracker = os.path.join(repo_root, "signal_tracker", "tracker.py")
+    state = os.path.join(ROOT, "data", "processed", "signal_tracker_signals.json")
+    if not os.path.exists(tracker):
+        print("\n  [warn] signal_tracker/tracker.py 없음 — 신호 트래커를 건너뜁니다.")
+        return
+    if not os.path.exists(state):
+        print(f"\n  [FAIL] 신호 트래커 상태 파일이 없습니다: {os.path.relpath(state, repo_root)} (초기화 방지 가드)")
+        sys.exit(1)
+    try:
+        prev = json.load(open(state, encoding="utf-8")).get("signals", [])
+    except Exception as exc:  # noqa: BLE001
+        print(f"\n  [FAIL] 신호 트래커 상태 파일 읽기 실패: {exc}")
+        sys.exit(1)
+    if not prev:
+        print("\n  [FAIL] 신호 트래커 상태가 0건입니다 (초기화 방지 가드로 중단)")
+        sys.exit(1)
+
+    import subprocess
+    print("\n=== signal_tracker — --check PASS 직후 자동 정산·포착 ===")
+    res = subprocess.run([sys.executable, tracker, "--no-render"], cwd=repo_root)
+    if res.returncode != 0:
+        print(f"  [FAIL] signal_tracker 종료코드 {res.returncode}")
+        sys.exit(1)
+
+    try:
+        cur = json.load(open(state, encoding="utf-8")).get("signals", [])
+    except Exception as exc:  # noqa: BLE001
+        print(f"  [FAIL] 신호 트래커 상태 파일 다시 읽기 실패: {exc}")
+        sys.exit(1)
+    by_id = {s.get("id"): s for s in cur}
+    missing = [s.get("id") for s in prev if s.get("id") not in by_id]
+    if missing or len(cur) < len(prev):
+        print(f"  [FAIL] 신호 트래커 기존 신호 유실: {len(prev)} → {len(cur)}건 (누락 예 {missing[:3]})")
+        sys.exit(1)
+    open_now = sum(1 for s in cur if s.get("status") == "OPEN")
+    print(f"  [OK] 트래커 상태 가드 통과: {len(prev)} → {len(cur)}건 (기존 {len(prev)}건 모두 보존 · OPEN {open_now}건)")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--market", default="kr", choices=["kr", "us", "jp", "hk", "tw", "in", "ca", "au", "eu", "id", "all"])
@@ -1035,6 +1085,8 @@ def main():
         if all_ok:
             # --check 통과 후에만 SEO 정적 페이지(sitemap·robots 포함)를 생성·검증한다.
             run_seo()
+            # GitHub Actions에서는 이어서 지지선 신호 트래커 정산·포착(상태 + track_record.json 갱신).
+            run_signal_tracker_after_check()
         else:
             print("\n  --check 실패로 build_seo.py 실행을 건너뜁니다.")
             sys.exit(1)
