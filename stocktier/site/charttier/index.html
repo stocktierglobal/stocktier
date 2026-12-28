@@ -1777,6 +1777,11 @@ function saveTierPng(){
   const fname = 'ChartTier_' + m.date + '_' + m.tier + 'TIER.png';
   const fire = url => {
     try{
+      if(typeof window.gtag === 'function'){
+        window.gtag('event', 'download_scorecard', { ticker:'', market:'', kind:'charttier', tier: m.tier || '' });
+      }
+    }catch(eG){}
+    try{
       const a = document.createElement('a');
       a.href = url; a.download = fname; a.rel = 'noopener';
       document.body.appendChild(a); a.click(); a.remove();

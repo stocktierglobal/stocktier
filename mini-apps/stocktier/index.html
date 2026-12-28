@@ -1966,6 +1966,11 @@
     state.watchOnly = false; state.viewList = null; state.viewLoading = false;
     $('search').value = ''; $('searchClear').classList.remove('show');
     saveMarket(k);
+    try {
+      if (typeof window.gtag === 'function') {
+        window.gtag('event', 'switch_market', { market: k });
+      }
+    } catch (eG) {}
     if (marketLoaded(k)) { renderAll(); return; }
     /* lazy 빌드: 헤더·등급 분포는 바로 전환하고, 보드는 시장 JSON을 받아올 때까지 로딩 안내 */
     renderHeader(); renderChips(); renderLoading();
@@ -2238,6 +2243,15 @@
     var k = wkey(mk, tk), on = !WATCH[k];
     if (on) WATCH[k] = 1; else delete WATCH[k];
     saveWatch();
+    try {
+      if (typeof window.gtag === 'function') {
+        window.gtag('event', 'toggle_watchlist', {
+          ticker: tk,
+          market: (BY[mk] && BY[mk][tk] && BY[mk][tk].market_key) || mk,
+          action: on ? 'add' : 'remove'
+        });
+      }
+    } catch (eG) {}
     refreshWatchUI(mk, tk);
     toast(on ? t('watch_added') : t('watch_removed'));
   }
@@ -3169,7 +3183,18 @@
     var d = state.detail; if (!d) return;
     var s = BY[d.mk] && BY[d.mk][d.ticker]; if (!s) return;
     var url = shareInfo(s).url;
-    function done() { toast(t('toast_copied')); }
+    function done() {
+      try {
+        if (typeof window.gtag === 'function') {
+          window.gtag('event', 'share_link', {
+            ticker: s && s.ticker ? s.ticker : '',
+            market: s && s.market_key ? s.market_key : (d.mk || ''),
+            method: 'copy'
+          });
+        }
+      } catch (eG) {}
+      toast(t('toast_copied'));
+    }
     function fallback() { if (legacyCopy(url)) done(); else toast(t('err_network')); }
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(url).then(done).catch(fallback);
@@ -3231,6 +3256,15 @@
     ticker = resolveTicker(mk, ticker) || ticker;
     var s = BY[mk] && BY[mk][ticker]; if (!s) return;
     state.detail = { mk: mk, ticker: ticker };
+    try {
+      if (typeof window.gtag === 'function') {
+        window.gtag('event', 'view_stock', {
+          ticker: s && s.ticker ? s.ticker : ticker,
+          market: s && s.market_key ? s.market_key : mk,
+          grade: s && s.grade ? s.grade : ''
+        });
+      }
+    } catch (eG) {}
     comm.data = null; comm.pending = null; comm.key = mk + ':' + ticker;
     renderDetail(s);
     var dEl = $('detail'); dEl.hidden = false; dEl.scrollTop = 0;
@@ -4693,7 +4727,17 @@
         if (!out || !out.size) { toast(t('err_network')); return; }
         var url = URL.createObjectURL(out);
         var a = $('downloadLink');
-        a.href = url; a.download = filename; a.click();
+        a.href = url; a.download = filename;
+        try {
+          if (typeof window.gtag === 'function') {
+            window.gtag('event', 'download_scorecard', {
+              ticker: s && s.ticker ? s.ticker : '',
+              market: s && s.market_key ? s.market_key : (d.mk || ''),
+              kind: 'motion'
+            });
+          }
+        } catch (eG) {}
+        a.click();
         showMotionFile(url, filename);
         toast(t('toast_motion_saved'));
       }
@@ -4776,6 +4820,15 @@
       var a = $('downloadLink');
       a.href = url;
       a.download = 'StocktierGlobal_' + s.ticker + '_' + s.base_date + '.png';
+      try {
+        if (typeof window.gtag === 'function') {
+          window.gtag('event', 'download_scorecard', {
+            ticker: s && s.ticker ? s.ticker : '',
+            market: s && s.market_key ? s.market_key : (d.mk || ''),
+            kind: 'png'
+          });
+        }
+      } catch (eG) {}
       a.click();
       toast(t('toast_saved'));
     } catch (e) { toast(t('err_network')); }
@@ -4831,6 +4884,20 @@
     initToolbarCompact();
     var copyBtn = $('copyLinkBtn');
     if (copyBtn) copyBtn.addEventListener('click', copyShareLink);
+    var shareXBtn = $('shareXBtn');
+    if (shareXBtn) shareXBtn.addEventListener('click', function () {
+      var d = state.detail; if (!d) return;
+      var s = BY[d.mk] && BY[d.mk][d.ticker];
+      try {
+        if (typeof window.gtag === 'function') {
+          window.gtag('event', 'share_link', {
+            ticker: s && s.ticker ? s.ticker : (d.ticker || ''),
+            market: s && s.market_key ? s.market_key : (d.mk || ''),
+            method: 'x'
+          });
+        }
+      } catch (eG) {}
+    });
     $('detailLang').addEventListener('change', function (e) {
       var v = e.target.value;
       if (v === 'zh-hant') { store.set('stg_hant', '1'); if (state.lang === 'zh') applyHantChange(); else setLang('zh'); }
