@@ -1,377 +1,377 @@
 {
  "TCS.NS": {
-  "date": "20261224",
+  "date": "20261228",
   "session_hours": 6.25,
   "standard_hours": 6.25,
   "early_close": false,
   "volume_factor": 1.0
  },
  "INFY.NS": {
-  "date": "20261224",
+  "date": "20261228",
   "session_hours": 6.25,
   "standard_hours": 6.25,
   "early_close": false,
   "volume_factor": 1.0
  },
  "HCLTECH.NS": {
-  "date": "20261224",
+  "date": "20261228",
   "session_hours": 6.25,
   "standard_hours": 6.25,
   "early_close": false,
   "volume_factor": 1.0
  },
  "WIPRO.NS": {
-  "date": "20261224",
+  "date": "20261228",
   "session_hours": 6.25,
   "standard_hours": 6.25,
   "early_close": false,
   "volume_factor": 1.0
  },
  "TECHM.NS": {
-  "date": "20261224",
+  "date": "20261228",
   "session_hours": 6.25,
   "standard_hours": 6.25,
   "early_close": false,
   "volume_factor": 1.0
  },
  "PERSISTENT.NS": {
-  "date": "20261224",
+  "date": "20261228",
   "session_hours": 6.25,
   "standard_hours": 6.25,
   "early_close": false,
   "volume_factor": 1.0
  },
  "HDFCBANK.NS": {
-  "date": "20261224",
+  "date": "20261228",
   "session_hours": 6.25,
   "standard_hours": 6.25,
   "early_close": false,
   "volume_factor": 1.0
  },
  "ICICIBANK.NS": {
-  "date": "20261224",
+  "date": "20261228",
   "session_hours": 6.25,
   "standard_hours": 6.25,
   "early_close": false,
   "volume_factor": 1.0
  },
  "SBIN.NS": {
-  "date": "20261224",
+  "date": "20261228",
   "session_hours": 6.25,
   "standard_hours": 6.25,
   "early_close": false,
   "volume_factor": 1.0
  },
  "KOTAKBANK.NS": {
-  "date": "20261224",
+  "date": "20261228",
   "session_hours": 6.25,
   "standard_hours": 6.25,
   "early_close": false,
   "volume_factor": 1.0
  },
  "AXISBANK.NS": {
-  "date": "20261224",
+  "date": "20261228",
   "session_hours": 6.25,
   "standard_hours": 6.25,
   "early_close": false,
   "volume_factor": 1.0
  },
  "BAJFINANCE.NS": {
-  "date": "20261224",
+  "date": "20261228",
   "session_hours": 6.25,
   "standard_hours": 6.25,
   "early_close": false,
   "volume_factor": 1.0
  },
  "BAJAJFINSV.NS": {
-  "date": "20261224",
+  "date": "20261228",
   "session_hours": 6.25,
   "standard_hours": 6.25,
   "early_close": false,
   "volume_factor": 1.0
  },
  "INDUSINDBK.NS": {
-  "date": "20261224",
+  "date": "20261228",
   "session_hours": 6.25,
   "standard_hours": 6.25,
   "early_close": false,
   "volume_factor": 1.0
  },
  "BANKBARODA.NS": {
-  "date": "20261224",
+  "date": "20261228",
   "session_hours": 6.25,
   "standard_hours": 6.25,
   "early_close": false,
   "volume_factor": 1.0
  },
  "HDFCLIFE.NS": {
-  "date": "20261224",
+  "date": "20261228",
   "session_hours": 6.25,
   "standard_hours": 6.25,
   "early_close": false,
   "volume_factor": 1.0
  },
  "SBILIFE.NS": {
-  "date": "20261224",
+  "date": "20261228",
   "session_hours": 6.25,
   "standard_hours": 6.25,
   "early_close": false,
   "volume_factor": 1.0
  },
  "JIOFIN.NS": {
-  "date": "20261224",
+  "date": "20261228",
   "session_hours": 6.25,
   "standard_hours": 6.25,
   "early_close": false,
   "volume_factor": 1.0
  },
  "RELIANCE.NS": {
-  "date": "20261224",
+  "date": "20261228",
   "session_hours": 6.25,
   "standard_hours": 6.25,
   "early_close": false,
   "volume_factor": 1.0
  },
  "ONGC.NS": {
-  "date": "20261224",
+  "date": "20261228",
   "session_hours": 6.25,
   "standard_hours": 6.25,
   "early_close": false,
   "volume_factor": 1.0
  },
  "COALINDIA.NS": {
-  "date": "20261224",
+  "date": "20261228",
   "session_hours": 6.25,
   "standard_hours": 6.25,
   "early_close": false,
   "volume_factor": 1.0
  },
  "IOC.NS": {
-  "date": "20261224",
+  "date": "20261228",
   "session_hours": 6.25,
   "standard_hours": 6.25,
   "early_close": false,
   "volume_factor": 1.0
  },
  "NTPC.NS": {
-  "date": "20261224",
+  "date": "20261228",
   "session_hours": 6.25,
   "standard_hours": 6.25,
   "early_close": false,
   "volume_factor": 1.0
  },
  "POWERGRID.NS": {
-  "date": "20261224",
+  "date": "20261228",
   "session_hours": 6.25,
   "standard_hours": 6.25,
   "early_close": false,
   "volume_factor": 1.0
  },
  "TATAPOWER.NS": {
-  "date": "20261224",
+  "date": "20261228",
   "session_hours": 6.25,
   "standard_hours": 6.25,
   "early_close": false,
   "volume_factor": 1.0
  },
  "VEDL.NS": {
-  "date": "20261224",
+  "date": "20261228",
   "session_hours": 6.25,
   "standard_hours": 6.25,
   "early_close": false,
   "volume_factor": 1.0
  },
  "TATASTEEL.NS": {
-  "date": "20261224",
+  "date": "20261228",
   "session_hours": 6.25,
   "standard_hours": 6.25,
   "early_close": false,
   "volume_factor": 1.0
  },
  "JSWSTEEL.NS": {
-  "date": "20261224",
+  "date": "20261228",
   "session_hours": 6.25,
   "standard_hours": 6.25,
   "early_close": false,
   "volume_factor": 1.0
  },
  "HINDALCO.NS": {
-  "date": "20261224",
+  "date": "20261228",
   "session_hours": 6.25,
   "standard_hours": 6.25,
   "early_close": false,
   "volume_factor": 1.0
  },
  "ULTRACEMCO.NS": {
-  "date": "20261224",
+  "date": "20261228",
   "session_hours": 6.25,
   "standard_hours": 6.25,
   "early_close": false,
   "volume_factor": 1.0
  },
  "LT.NS": {
-  "date": "20261224",
+  "date": "20261228",
   "session_hours": 6.25,
   "standard_hours": 6.25,
   "early_close": false,
   "volume_factor": 1.0
  },
  "HAL.NS": {
-  "date": "20261224",
+  "date": "20261228",
   "session_hours": 6.25,
   "standard_hours": 6.25,
   "early_close": false,
   "volume_factor": 1.0
  },
  "ITC.NS": {
-  "date": "20261224",
+  "date": "20261228",
   "session_hours": 6.25,
   "standard_hours": 6.25,
   "early_close": false,
   "volume_factor": 1.0
  },
  "HINDUNILVR.NS": {
-  "date": "20261224",
+  "date": "20261228",
   "session_hours": 6.25,
   "standard_hours": 6.25,
   "early_close": false,
   "volume_factor": 1.0
  },
  "NESTLEIND.NS": {
-  "date": "20261224",
+  "date": "20261228",
   "session_hours": 6.25,
   "standard_hours": 6.25,
   "early_close": false,
   "volume_factor": 1.0
  },
  "BRITANNIA.NS": {
-  "date": "20261224",
+  "date": "20261228",
   "session_hours": 6.25,
   "standard_hours": 6.25,
   "early_close": false,
   "volume_factor": 1.0
  },
  "TATACONSUM.NS": {
-  "date": "20261224",
+  "date": "20261228",
   "session_hours": 6.25,
   "standard_hours": 6.25,
   "early_close": false,
   "volume_factor": 1.0
  },
  "DMART.NS": {
-  "date": "20261224",
+  "date": "20261228",
   "session_hours": 6.25,
   "standard_hours": 6.25,
   "early_close": false,
   "volume_factor": 1.0
  },
  "TRENT.NS": {
-  "date": "20261224",
+  "date": "20261228",
   "session_hours": 6.25,
   "standard_hours": 6.25,
   "early_close": false,
   "volume_factor": 1.0
  },
  "TITAN.NS": {
-  "date": "20261224",
+  "date": "20261228",
   "session_hours": 6.25,
   "standard_hours": 6.25,
   "early_close": false,
   "volume_factor": 1.0
  },
  "MARUTI.NS": {
-  "date": "20261224",
+  "date": "20261228",
   "session_hours": 6.25,
   "standard_hours": 6.25,
   "early_close": false,
   "volume_factor": 1.0
  },
  "M&M.NS": {
-  "date": "20261224",
+  "date": "20261228",
   "session_hours": 6.25,
   "standard_hours": 6.25,
   "early_close": false,
   "volume_factor": 1.0
  },
  "EICHERMOT.NS": {
-  "date": "20261224",
+  "date": "20261228",
   "session_hours": 6.25,
   "standard_hours": 6.25,
   "early_close": false,
   "volume_factor": 1.0
  },
  "HEROMOTOCO.NS": {
-  "date": "20261224",
+  "date": "20261228",
   "session_hours": 6.25,
   "standard_hours": 6.25,
   "early_close": false,
   "volume_factor": 1.0
  },
  "BHARTIARTL.NS": {
-  "date": "20261224",
+  "date": "20261228",
   "session_hours": 6.25,
   "standard_hours": 6.25,
   "early_close": false,
   "volume_factor": 1.0
  },
  "SUNPHARMA.NS": {
-  "date": "20261224",
+  "date": "20261228",
   "session_hours": 6.25,
   "standard_hours": 6.25,
   "early_close": false,
   "volume_factor": 1.0
  },
  "DRREDDY.NS": {
-  "date": "20261224",
+  "date": "20261228",
   "session_hours": 6.25,
   "standard_hours": 6.25,
   "early_close": false,
   "volume_factor": 1.0
  },
  "CIPLA.NS": {
-  "date": "20261224",
+  "date": "20261228",
   "session_hours": 6.25,
   "standard_hours": 6.25,
   "early_close": false,
   "volume_factor": 1.0
  },
  "APOLLOHOSP.NS": {
-  "date": "20261224",
+  "date": "20261228",
   "session_hours": 6.25,
   "standard_hours": 6.25,
   "early_close": false,
   "volume_factor": 1.0
  },
  "BAJAJ-AUTO.NS": {
-  "date": "20261224",
+  "date": "20261228",
   "session_hours": 6.25,
   "standard_hours": 6.25,
   "early_close": false,
   "volume_factor": 1.0
  },
  "ADANIENT.NS": {
-  "date": "20261224",
+  "date": "20261228",
   "session_hours": 6.25,
   "standard_hours": 6.25,
   "early_close": false,
   "volume_factor": 1.0
  },
  "ADANIPORTS.NS": {
-  "date": "20261224",
+  "date": "20261228",
   "session_hours": 6.25,
   "standard_hours": 6.25,
   "early_close": false,
   "volume_factor": 1.0
  },
  "DIVISLAB.NS": {
-  "date": "20261224",
+  "date": "20261228",
   "session_hours": 6.25,
   "standard_hours": 6.25,
   "early_close": false,
   "volume_factor": 1.0
  },
  "CHOLAFIN.NS": {
-  "date": "20261224",
+  "date": "20261228",
   "session_hours": 6.25,
   "standard_hours": 6.25,
   "early_close": false,
