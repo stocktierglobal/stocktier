@@ -426,7 +426,7 @@
       modeToggleAria: "그래프 표시 기준",
       modeClosed: "청산 완료 기준", modeOpen: "진행 중(OPEN) 기준",
       closedZeroNote: "아직 청산 완료된 관찰이 0건입니다. 진행 중(OPEN) 기준을 누르면 건수와 평가 수익률을 볼 수 있습니다.",
-      openFallbackNote: "아직 청산 완료된 관찰이 없어 진행 중(OPEN) 건수와 평가 수익률을 보여 줍니다. 청산이 발생하면 승률·청산 평균 수익률로 자동 전환됩니다.",
+      openFallbackNote: "아직 청산 완료된 관찰이 없어 청산 완료 기준으로는 승률·청산 평균 수익률을 표시할 수 없습니다. 청산이 발생하면 청산 완료 기준에서 확인할 수 있습니다.",
       chartByMarket: "국가별 (10개국)", chartByGrade: "티어별 (S · A · B · C)",
       chartHint: "국가 칸은 승률(또는 OPEN 건수)과 평균 수익률(또는 평가 수익률), 티어 칸은 건수·수익률·승률을 숫자로 요약합니다. 칸을 누르면 아래 목록이 해당 국가·등급으로 필터링됩니다. 수익률은 상승 빨강 · 하락 파랑입니다.",
       barWinRate: "승률", barAvgClosed: "평균 수익률", barOpenCount: "OPEN 건수", barAvgOpen: "평가 수익률",
@@ -479,7 +479,7 @@
       modeToggleAria: "Chart basis",
       modeClosed: "Closed outcomes", modeOpen: "Open (OPEN) basis",
       closedZeroNote: "No closed cases yet (0). Select the Open (OPEN) basis to see open counts and evaluation returns.",
-      openFallbackNote: "No closed cases yet, so open (OPEN) counts and evaluation returns are shown. Once a case closes, the chart switches automatically to hit rate and closed average return.",
+      openFallbackNote: "No closed cases yet, so hit rate and average return are not available under the closed basis. Once a case closes, select Closed outcomes to see them.",
       chartByMarket: "By country (10 markets)", chartByGrade: "By tier (S · A · B · C)",
       chartHint: "Country cells show hit rate (or OPEN count) and average (or evaluation) return as compact bars; tier cells summarize count, return and hit rate as numbers. Tap a cell to filter the list below. Returns are green for gains and red for losses.",
       barWinRate: "Hit rate", barAvgClosed: "Avg return", barOpenCount: "OPEN count", barAvgOpen: "Eval return",
@@ -532,7 +532,7 @@
       modeToggleAria: "グラフの表示基準",
       modeClosed: "決済完了基準", modeOpen: "進行中（OPEN）基準",
       closedZeroNote: "決済完了したシグナルはまだ0件です。進行中（OPEN）基準を押すと件数と評価リターンを確認できます。",
-      openFallbackNote: "決済完了したシグナルがまだないため、進行中（OPEN）の件数と評価リターンを表示しています。決済が発生すると勝率・決済平均リターンへ自動で切り替わります。",
+      openFallbackNote: "決済完了のシグナルがまだないため、決済完了基準では勝率・決済平均リターンを表示できません。決済が発生すると決済完了基準で確認できます。",
       chartByMarket: "国別（10市場）", chartByGrade: "ティア別（S · A · B · C）",
       chartHint: "国セルは勝率（または OPEN 件数）と平均リターン（または評価リターン）、ティアセルは件数・リターン・勝率を数値で要約します。セルを押すと下のリストが絞り込まれます。リターンは上昇が赤・下落が青です。",
       barWinRate: "勝率", barAvgClosed: "平均リターン", barOpenCount: "OPEN 件数", barAvgOpen: "評価リターン",
@@ -585,7 +585,7 @@
       modeToggleAria: "图表显示口径",
       modeClosed: "已结算口径", modeOpen: "进行中 (OPEN) 口径",
       closedZeroNote: "已结算信号仍为 0 条。点击“进行中 (OPEN)”口径即可查看数量与评估收益率。",
-      openFallbackNote: "由于暂无已结算信号，当前显示进行中 (OPEN) 数量与评估收益率。出现结算后将自动切换为胜率与结算平均收益率。",
+      openFallbackNote: "暂无已结算信号，已结算口径下暂无法显示胜率与平均收益率。出现结算后可在已结算口径中查看。",
       chartByMarket: "按国家（10个市场）", chartByGrade: "按等级（S · A · B · C）",
       chartHint: "国家格子以紧凑条形显示胜率（或 OPEN 数量）与平均收益率（或评估收益率）；等级格子以数字概括数量、收益率与胜率。点击格子即可筛选下方列表。收益率上涨为红色、下跌为蓝色。",
       barWinRate: "胜率", barAvgClosed: "平均收益率", barOpenCount: "OPEN 数量", barAvgOpen: "评估收益率",
@@ -638,7 +638,7 @@
       modeToggleAria: "Dasar tampilan grafik",
       modeClosed: "Hasil selesai", modeOpen: "Dasar berjalan (OPEN)",
       closedZeroNote: "Belum ada sinyal yang selesai (0). Pilih dasar Berjalan (OPEN) untuk melihat jumlah dan return evaluasi.",
-      openFallbackNote: "Belum ada sinyal selesai, jadi ditampilkan jumlah OPEN dan return evaluasi. Setelah ada sinyal yang selesai, grafik otomatis beralih ke rasio menang dan rata-rata return selesai.",
+      openFallbackNote: "Belum ada sinyal selesai, jadi rasio menang dan rata-rata return selesai belum tersedia pada dasar Hasil selesai. Setelah ada sinyal yang selesai, pilih Hasil selesai untuk melihatnya.",
       chartByMarket: "Per negara (10 pasar)", chartByGrade: "Per tier (S · A · B · C)",
       chartHint: "Sel negara menampilkan rasio menang (atau jumlah OPEN) dan rata-rata (atau evaluasi) return dalam batang ringkas; sel tier merangkum jumlah, return, dan rasio menang dalam angka. Ketuk sel untuk menyaring daftar di bawah. Return naik berwarna merah, turun berwarna biru.",
       barWinRate: "Rasio menang", barAvgClosed: "Rata-rata return", barOpenCount: "Jumlah OPEN", barAvgOpen: "Return evaluasi",
@@ -784,7 +784,7 @@
   /* ---------------- state ---------------- */
   var DATA = null, ALL = [];
   var S = { market: "ALL", grade: "ALL", status: "ALL" };
-  var Q = "", SORT = "mcap", MODE = "closed", LIMIT = 60;
+  var Q = "", SORT = "mcap", MODE = "open", LIMIT = 60;
   var searchTimer = null;
 
   function normalize(j) {
@@ -1026,8 +1026,8 @@
     var closedN = overall.closed || 0;
     var openMode = MODE === "open";
     document.getElementById("modeToggle").innerHTML =
-      '<button type="button" data-mode="closed" aria-pressed="' + (MODE === "closed" ? "true" : "false") + '">' + esc(t("modeClosed")) + '</button>' +
-      '<button type="button" data-mode="open" aria-pressed="' + (MODE === "open" ? "true" : "false") + '">' + esc(t("modeOpen")) + '</button>';
+      '<button type="button" data-mode="open" aria-pressed="' + (MODE === "open" ? "true" : "false") + '">' + esc(t("modeOpen")) + '</button>' +
+      '<button type="button" data-mode="closed" aria-pressed="' + (MODE === "closed" ? "true" : "false") + '">' + esc(t("modeClosed")) + '</button>';
     var note = document.getElementById("modeNote");
     if (MODE === "closed" && closedN === 0) { note.textContent = t("closedZeroNote"); note.hidden = false; }
     else if (MODE === "open" && closedN === 0) { note.textContent = t("openFallbackNote"); note.hidden = false; }
@@ -1213,7 +1213,7 @@
       .then(function (j) {
         DATA = normalize(j);
         ALL = DATA.signals;
-        MODE = ((DATA.summary.overall.closed || 0) > 0) ? "closed" : "open";
+        MODE = "open";
         ls.hidden = true;
         renderAll();
       })
