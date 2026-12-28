@@ -1,7 +1,7 @@
 {
  "version": 1,
  "created_at": "2026-12-28T13:11:17+09:00",
- "updated_at": "2026-12-29T07:25:30+09:00",
+ "updated_at": "2026-12-29T08:34:04+09:00",
  "rules": {
   "entry": "v8 TrendFlow 일반주식(상장 120거래일 이상) · support_min <= close <= support_max (종가 기준, 진입가 = 해당 종가)",
   "win": "close >= target_price (진입 종가 × 1.10, +10%)",
@@ -6904,7 +6904,7 @@
   }
  ],
  "last_run": {
-  "at": "2026-12-29T07:25:30+09:00",
+  "at": "2026-12-29T08:34:04+09:00",
   "new": 0,
   "new_by_grade": {
    "S": 0,
