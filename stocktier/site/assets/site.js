@@ -103,6 +103,7 @@
     if (!NOTE[lang]) return;
     var main = document.querySelector('main');
     if (!main) return;
+    if (main.querySelector('[data-lang="id"]')) return;  /* full Indonesian body present */
     var d = document.createElement('div');
     d.className = 'lang-note';
     d.textContent = NOTE[lang];
