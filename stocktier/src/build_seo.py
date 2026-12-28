@@ -282,7 +282,7 @@ UI = {
         "lv_avg": "평균 {v}", "sub_res": "{basis} · 현재가 대비 {pct}", "sub_exit": "현재가 대비 {pct}{capped}",
         "capped": " · 이탈폭 상한 적용", "rr_word": "1차 손익비",
         "note": "지지 참고대 평균 <b>{avg}</b> 대비: 저항 {res}·이탈 {exit} · 현재가 대비: 저항 {rc}·이탈 {ec} · 1차 손익비 <b>{rr}</b> (지지평균 기준 · 현재가 기준 {rrc}) · <a href=\"../../methodology/#levels\">산식 보기</a>",
-        "h_breakdown": "TrendFlow 6피처 점수", "th_axis": "TrendFlow 피처", "th_score": "점수 / 배점", "total": "총점",
+        "h_breakdown": "5대 통합 점수 구성 (95:5 가중)", "th_axis": "통합 지표", "th_score": "점수 / 100 · 가중치", "total": "통합 점수",
         "h_points": "4대 핵심 포인트",
         "cta_open": "티어보드에서 {name} 스코어카드 열기 →", "cta_board": "{market} 전체 티어보드 보기", "cta_method": "산출 방법론 보기",
         "noscript": "버튼으로 이동하려면 브라우저에서 JavaScript를 허용해 주세요. 주소창에 stocktierglobal.com/?market={dir}&amp;stock={ticker} 를 입력해도 됩니다.",
@@ -294,7 +294,7 @@ UI = {
         "move": "{ar} {prev}→{grade} 등급 변동",
         "title": "{label} {grade}등급 {score}점 · 지지·저항·이탈 참고선 | Stocktier Global",
         "desc": "{base} {label} 정량 스코어 {grade}등급 {score}점. 지지 참고대 {sup}, 상단 저항 {res}, 하방 이탈 {exit}, 1차 손익비 {rr}. {pts}",
-        "pts_kr": "추세·거래량·가치 핵심 포인트와 v8 TrendFlow 6피처 점수 요약.", "pts_other": "추세·거래량·가치 핵심 포인트와 v8 TrendFlow 6피처 점수 요약.",
+        "pts_kr": "추세·거래량·가치 핵심 포인트와 v8 TrendFlow 95:5 통합 점수 요약.", "pts_other": "추세·거래량·가치 핵심 포인트와 v8 TrendFlow 95:5 통합 점수 요약.",
         "og_alt": "Stocktier Global 스코어카드",
     },
     "en": {
@@ -305,7 +305,7 @@ UI = {
         "lv_avg": "Avg {v}", "sub_res": "{basis} · vs current price {pct}", "sub_exit": "vs current price {pct}{capped}",
         "capped": " · exit-distance cap applied", "rr_word": "Initial R/R",
         "note": "Vs support-zone average <b>{avg}</b>: resistance {res}, exit {exit} · vs current price: resistance {rc}, exit {ec} · Initial R/R <b>{rr}</b> (from support average · from close {rrc}) · <a href=\"../../methodology/#en-levels\">formula</a>",
-        "h_breakdown": "TrendFlow 6-feature scores", "th_axis": "TrendFlow feature", "th_score": "Score / Max", "total": "Total",
+        "h_breakdown": "5 unified scores (95:5 weights)", "th_axis": "Unified score", "th_score": "Score / 100 · weight", "total": "Total",
         "h_points": "Four key points",
         "cta_open": "Open the {name} scorecard in the tier board →", "cta_board": "Full {market} tier board", "cta_method": "Scoring methodology",
         "noscript": "Enable JavaScript to use the buttons, or open stocktierglobal.com/?market={dir}&amp;stock={ticker} directly.",
@@ -317,7 +317,7 @@ UI = {
         "move": "{ar} {prev}→{grade} tier move",
         "title": "{label} {grade} tier, {score} pts · Support · Resistance · Exit | Stocktier Global",
         "desc": "{name} ({ticker}) scored {grade} tier, {score} pts on the {date} close. Support zone {sup}, resistance {res}, downside exit {exit}, risk/reward {rr}. Key trend, volume & flow and valuation points.",
-        "pts_kr": "Key trend, volume & flow and valuation points, with v8 TrendFlow 6-feature scores.", "pts_other": "Key trend, volume & flow and valuation points, with v8 TrendFlow 6-feature scores.",
+        "pts_kr": "Key trend, volume & flow and valuation points, with v8 TrendFlow 95:5 unified scores.", "pts_other": "Key trend, volume & flow and valuation points, with v8 TrendFlow 95:5 unified scores.",
         "og_alt": "Stocktier Global scorecard",
     },
     "ja": {
@@ -328,7 +328,7 @@ UI = {
         "lv_avg": "平均 {v}", "sub_res": "{basis} · 現在値比 {pct}", "sub_exit": "現在値比 {pct}{capped}",
         "capped": " · 離脱幅上限適用", "rr_word": "一次リスクリワード",
         "note": "サポート参考帯平均 <b>{avg}</b> 比：レジスタンス {res}・離脱 {exit} · 現在値比：レジスタンス {rc}・離脱 {ec} · 一次リスクリワード <b>{rr}</b>（サポート平均基準 · 現在値基準 {rrc}）· <a href=\"../../methodology/#en-levels\">算式</a>",
-        "h_breakdown": "TrendFlow 6ファクタースコア", "th_axis": "TrendFlow ファクター", "th_score": "スコア / 配点", "total": "合計",
+        "h_breakdown": "5大統合スコア構成（95:5 加重）", "th_axis": "統合指標", "th_score": "スコア / 100・重み", "total": "統合スコア",
         "h_points": "4つの主要ポイント",
         "cta_open": "ティアボードで {name} のスコアカードを開く →", "cta_board": "{market} 全体ティアボードを見る", "cta_method": "算出方法を見る",
         "noscript": "ボタンを使うにはブラウザで JavaScript を有効にするか、stocktierglobal.com/?market={dir}&amp;stock={ticker} を直接開いてください。",
@@ -340,7 +340,7 @@ UI = {
         "move": "{ar} {prev}→{grade} 格付変動",
         "title": "{label} {grade}評価 {score}点 · サポート・レジスタンス・離脱参考線 | Stocktier Global",
         "desc": "{base} {label} の定量スコア {grade}評価 {score}点。サポート参考帯 {sup}、上値抵抗 {res}、下値離脱 {exit}、一次リスクリワード {rr}。トレンド・需給・バリュエーションの主要ポイントと5軸スコア要約。",
-        "pts_kr": "トレンド・出来高・バリュエーションの主要ポイントと v8 TrendFlow 6ファクタースコア要約。", "pts_other": "トレンド・出来高・バリュエーションの主要ポイントと v8 TrendFlow 6ファクタースコア要約。",
+        "pts_kr": "トレンド・出来高・バリュエーションの主要ポイントと v8 TrendFlow 95:5 統合スコア要約。", "pts_other": "トレンド・出来高・バリュエーションの主要ポイントと v8 TrendFlow 95:5 統合スコア要約。",
         "og_alt": "Stocktier Global スコアカード",
     },
     "zh": {
@@ -351,7 +351,7 @@ UI = {
         "lv_avg": "均值 {v}", "sub_res": "{basis} · 较现价 {pct}", "sub_exit": "较现价 {pct}{capped}",
         "capped": " · 已适用离场幅度上限", "rr_word": "初级盈亏比",
         "note": "较支撑参考区均值 <b>{avg}</b>：阻力 {res}·离场 {exit} · 较现价：阻力 {rc}·离场 {ec} · 初级盈亏比 <b>{rr}</b>（按支撑均值 · 按现价 {rrc}）· <a href=\"../../methodology/#en-levels\">查看公式</a>",
-        "h_breakdown": "TrendFlow 6因子评分", "th_axis": "TrendFlow 因子", "th_score": "得分 / 满分", "total": "总分",
+        "h_breakdown": "5 大综合评分构成（95:5 权重）", "th_axis": "综合指标", "th_score": "得分 / 100 · 权重", "total": "综合评分",
         "h_points": "四大核心看点",
         "cta_open": "在分级看板打开 {name} 评分卡 →", "cta_board": "查看 {market} 全部看板", "cta_method": "查看计算方法",
         "noscript": "如需使用按钮，请在浏览器中允许 JavaScript，或直接打开 stocktierglobal.com/?market={dir}&amp;stock={ticker}。",
@@ -363,7 +363,7 @@ UI = {
         "move": "{ar} {prev}→{grade} 等级变动",
         "title": "{label} {grade}级 {score}分 · 支撑·阻力·离场参考线 | Stocktier Global",
         "desc": "{base} {label} 量化评分 {grade}级 {score}分。支撑参考区 {sup}，上方阻力 {res}，下行离场 {exit}，初级盈亏比 {rr}。趋势·资金·估值核心看点与五轴评分摘要。",
-        "pts_kr": "趋势·成交量·估值核心看点与 v8 TrendFlow 6因子评分摘要。", "pts_other": "趋势·成交量·估值核心看点与 v8 TrendFlow 6因子评分摘要。",
+        "pts_kr": "趋势·成交量·估值核心看点与 v8 TrendFlow 95:5 综合评分摘要。", "pts_other": "趋势·成交量·估值核心看点与 v8 TrendFlow 95:5 综合评分摘要。",
         "og_alt": "Stocktier Global 评分卡",
     },
 }
@@ -554,10 +554,38 @@ V8_LABELS = {
     "dayvol": ("당일 거래량 비율", "Today's volume ratio", "当日出来高比", "当日成交量比"),
 }
 V8_ORDER = ("abv200", "pos250", "a50", "vr5", "tvt", "dayvol")
+UNIFIED_LABELS = {
+    "trend": ("장기 추세 위치", "Long-term trend position", "長期トレンド位置", "长期趋势位置"),
+    "flow": ("거래량·대금 흐름", "Volume & value flow", "出来高・売買代金の流れ", "成交量·成交额流向"),
+    "rs": ("상대강도 (지수 대비)", "Relative strength (vs index)", "相対強度（指数比）", "相对强度（vs 指数）"),
+    "mom": ("모멘텀 (RSI·추세)", "Momentum (RSI·trend)", "モメンタム（RSI・トレンド）", "动量（RSI·趋势）"),
+    "val": ("밸류에이션 (가치)", "Valuation (value)", "バリュエーション（割安度）", "估值（价值）"),
+}
 
 
 def breakdown_html(s, mk):
     if (s.get("model") == "v8") or ("abv200" in (s.get("breakdown") or {})):
+        uni = s.get("unified") or []
+        if uni:
+            rows = []
+            for u in uni:
+                lb = UNIFIED_LABELS.get(u.get("key"), (u.get("key"),) * 4)
+                wt = u.get("weight")
+                wt_txt = (f' · {wt:g}%' if isinstance(wt, (int, float)) else '')
+                rows.append(
+                    f'<tr><td><span data-lang="ko">{e(lb[0])}</span><span data-lang="en">{e(lb[1])}</span>'
+                    f'<span data-lang="ja">{e(lb[2])}</span><span data-lang="zh">{e(z(lb[3], mk))}</span></td>'
+                    f'<td class="num">{fmt_score(u.get("score", 0))} / 100<small style="color:inherit;opacity:.7">{e(wt_txt)}</small></td></tr>')
+            rows.append(
+                f'<tr><td><b><span data-lang="ko">통합 점수 (95:5)</span><span data-lang="en">Total (95:5)</span>'
+                f'<span data-lang="ja">総合スコア（95:5）</span><span data-lang="zh">{z("综合评分（95:5）", mk)}</span></b></td>'
+                f'<td class="num"><b>{fmt_score(s["score"])} / 100</b></td></tr>')
+            return ('<div class="table-wrap"><table><thead><tr>'
+                    '<th><span data-lang="ko">통합 지표</span><span data-lang="en">Unified score</span>'
+                    '<span data-lang="ja">統合指標</span><span data-lang="zh">' + z("综合指标", mk) + '</span></th>'
+                    '<th class="num"><span data-lang="ko">점수 / 100 · 가중치</span><span data-lang="en">Score / 100 · weight</span>'
+                    '<span data-lang="ja">スコア / 100・重み</span><span data-lang="zh">' + z("得分 / 100 · 权重", mk) + '</span></th>'
+                    '</tr></thead><tbody>' + "".join(rows) + '</tbody></table></div>')
         rows = []
         for k in V8_ORDER:
             b = (s.get("breakdown") or {}).get(k, 0)

@@ -266,6 +266,7 @@ def make_entry(meta, scored, prev_scored, bars, currency="KRW", indicator_nd=1, 
         "prev": prev_info,
         "grade_changed": bool(prev_info and prev_info["grade_changed"]),
         "breakdown": scored["breakdown"], "breakdown_max": scored["breakdown_max"],
+        "unified": scored.get("unified"),
         "levels": levels,
         "indicators": indicators,
         "valuation": {
@@ -789,17 +790,26 @@ def run_check(out, cfg, market_cfg, market_key):
         add(f"기준일 일치({base_date})", ok,
             f"일봉 {len(stocks) - len(bad_date)}/{len(stocks)}, 지수 {len(out['indices']) - len(bad_idx)}/{len(out['indices'])}{extra}")
 
-    # 4) v8 점수·등급 정합성 — 6피처로 재계산한 v8 점수·등급 경계와 일치하는지
+    # 4) v8 95:5 통합 점수·등급 정합성 — 6피처 TrendFlow(95%) + 보조 3축(5%) 재계산 일치·등급 경계
     group = "kr" if market_key == "KR" else "default"
     th = ((cfg.get("v8") or {}).get("thresholds") or {}).get(group) or cfg["grades"]
+    mix = (cfg.get("v8") or {}).get("mix") or {}
+    tf_w = float(mix.get("tf_weight", 0.95)); aux_w = float(mix.get("aux_weight", 0.05))
     bad_score = []
     for s in stocks:
         v = s.get("v8") or {}
         f = v.get("features") or {}
         try:
             calc = scoring.v8_score_calc({k: f.get(k) for k in scoring.V8_FEATURES}, cfg, group)
-            exp = round(calc["score"], 1)
-            exp_g = "S" if calc["score"] >= th["S"] else "A" if calc["score"] >= th["A"] else "B" if calc["score"] >= th["B"] else "C"
+            aux_p = v.get("aux") or {}
+            exp_aux = (float(aux_p.get("rs", 50.0)) + float(aux_p.get("mom", 50.0)) + float(aux_p.get("val", 50.0))) / 3.0
+            exp_final = max(0.0, min(100.0, tf_w * calc["score"] + aux_w * exp_aux))
+            exp = round(exp_final, 1)
+            exp_g = "S" if exp_final >= th["S"] else "A" if exp_final >= th["A"] else "B" if exp_final >= th["B"] else "C"
+            uni = s.get("unified") or []
+            uni_ok = (len(uni) == 5 and [u.get("key") for u in uni] == ["trend", "flow", "rs", "mom", "val"]
+                      and all(0 <= float(u.get("score", -1)) <= 100 for u in uni)
+                      and abs(sum(float(u.get("weight", 0)) for u in uni) - 100.0) < 0.02)
         except Exception:
             bad_score.append(s["ticker"])
             continue
@@ -807,9 +817,9 @@ def run_check(out, cfg, market_cfg, market_key):
         bd_ok = set(bd.keys()) == set(scoring.V8_FEATURES) and all(-1e-9 <= bd[k] <= bm.get(k, 100) + 1e-9 for k in bd)
         lev_ok = (s.get("flags") or {}).get("leveraged") and s["grade"] == "B" and \
             scoring.GRADE_RANK[exp_g] >= scoring.GRADE_RANK["B"]
-        if not (abs(s["score"] - exp) < 0.101 and (s["grade"] == exp_g or lev_ok) and bd_ok and s["grade"] in "SABC"):
+        if not (abs(s["score"] - exp) < 0.101 and (s["grade"] == exp_g or lev_ok) and bd_ok and uni_ok and s["grade"] in "SABC"):
             bad_score.append(s["ticker"])
-    add("v8 점수·등급 정합성(6피처 재계산 일치·등급 경계)", not bad_score, f"{len(stocks) - len(bad_score)}/{len(stocks)} 정상" +
+    add("v8 95:5 통합 점수·등급 정합성(6피처×0.95 + 보조3축×0.05 재계산 일치·등급 경계·5줄 막대)", not bad_score, f"{len(stocks) - len(bad_score)}/{len(stocks)} 정상" +
         (f", 이상: {bad_score[:5]}" if bad_score else ""))
 
     # 5) 등급 분포

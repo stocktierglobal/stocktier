@@ -886,6 +886,61 @@ def v8_index_score_calc(feats, cfg):
             "grade": grade, "thresholds": {"S": th["S"], "A": th["A"], "B": th["B"]}}
 
 
+def _clamp(v, lo, hi):
+    return max(lo, min(hi, v))
+
+
+def v8_aux_scores(rs_d, mom_d, val_d, kind, cfg):
+    """v8 95:5 통합 보조 3축 (각 0~100) — 상대강도(RS) · 모멘텀(MOM) · 가치(VAL).
+
+    · rs_score  = clamp(50 + (ex10 + ex20)/2 × 5, 0, 100)   — 지수 대비 10·20일 평균 초과수익(%p)
+    · mom_score = clamp(RSI(14), 0, 100)                      — 미산출 시 50 중립
+    · val_score = clamp((1.5 − rel) × 100, 0, 100)            — rel = (PER/업종PER + PBR/업종PBR)/2
+                  ETF · 적자 · 비교 데이터 없음 → 50 중립
+    · aux_score = (rs_score + mom_score + val_score) / 3
+    """
+    a = (cfg.get("v8") or {}).get("aux") or {}
+    rs_base = float(a.get("rs_base", 50.0))
+    rs_slope = float(a.get("rs_slope", 5.0))
+    ex = (rs_d or {}).get("excess_avg_pp")
+    rs_score = _clamp(rs_base + float(ex) * rs_slope, 0.0, 100.0) if ex is not None else 50.0
+    rsi = (mom_d or {}).get("rsi")
+    mom_score = _clamp(float(rsi), 0.0, 100.0) if rsi is not None else float(a.get("mom_missing", 50.0))
+    rel = (val_d or {}).get("rel")
+    if kind != "stock" or rel is None:
+        val_score = float(a.get("val_neutral", 50.0))
+    else:
+        pivot = float(a.get("val_pivot", 1.5))
+        scale = float(a.get("val_scale", 100.0))
+        val_score = _clamp((pivot - float(rel)) * scale, 0.0, 100.0)
+    aux = (rs_score + mom_score + val_score) / 3.0
+    return {"rs": round(rs_score, 2), "mom": round(mom_score, 2), "val": round(val_score, 2), "aux": round(aux, 2)}
+
+
+def v8_unified_bars(subs, aux_parts, cfg):
+    """카드·스코어카드 5줄 통일 가로 막대 — 각 0~100 점수와 가중치(%)
+
+    1) 장기 추세 위치  = (abv200 + pos250 + a50) / 3     가중치 47.5%
+    2) 거래량·대금 흐름 = (vr5 + tvt + dayvol) / 3       가중치 47.5%
+    3) 상대강도(RS) · 4) 모멘텀(MOM) · 5) 가치(VAL)      각 가중치 5/3% (1.67 / 1.67 / 1.66)
+    """
+    mix = (cfg.get("v8") or {}).get("mix") or {}
+    tf_w = float(mix.get("tf_weight", 0.95))
+    aux_w = float(mix.get("aux_weight", 0.05))
+    trend = (subs.get("abv200", 50.0) + subs.get("pos250", 50.0) + subs.get("a50", 50.0)) / 3.0
+    flow = (subs.get("vr5", 50.0) + subs.get("tvt", 50.0) + subs.get("dayvol", 50.0)) / 3.0
+    w_aux = aux_w / 3.0 * 100.0
+    return [
+        {"key": "trend", "score": round(trend, 1), "weight": round(tf_w / 2.0 * 100.0, 1),
+         "parts": ["abv200", "pos250", "a50"]},
+        {"key": "flow", "score": round(flow, 1), "weight": round(tf_w / 2.0 * 100.0, 1),
+         "parts": ["vr5", "tvt", "dayvol"]},
+        {"key": "rs", "score": round(aux_parts["rs"], 1), "weight": round(w_aux, 2)},
+        {"key": "mom", "score": round(aux_parts["mom"], 1), "weight": round(w_aux, 2)},
+        {"key": "val", "score": round(aux_parts["val"], 1), "weight": round(100.0 - 2 * round(w_aux, 2) - 2 * round(tf_w / 2.0 * 100.0, 1), 2)},
+    ]
+
+
 def v8_index_score(bars, cfg):
     """지수 일봉 → indices 항목에 저장할 추세 점수·등급·3지표 묶음."""
     feats, extra = v8_index_features(bars)
@@ -960,21 +1015,9 @@ def score_market(kind, bars, index_by_date, cfg, kr=None, us=None, decimals=None
 
     feats, extra = v8_features(ind)
     calc = v8_score_calc(feats, cfg, group)
-    score_raw = calc["score"]
-    total = round(score_raw, 1)
-    th = cfg["v8"]["thresholds"][group]
-    grade = "S" if score_raw >= th["S"] else "A" if score_raw >= th["A"] else "B" if score_raw >= th["B"] else "C"
+    tf_score_raw = calc["score"]
 
-    if calc["penalty"] > 0:
-        notes.append(f"200일선 아래 + 250일 범위 내 위치 30~60% 구간 → -{calc['penalty']:.0f}점 페널티")
-        notes_en.append(f"Below 200-day MA and 30–60% position in the 250-day range → −{calc['penalty']:.0f} penalty")
-    cap = cfg["v8"].get("leverage_grade_cap", "B")
-    if leveraged and GRADE_RANK[grade] > GRADE_RANK[cap]:
-        notes.append(f"레버리지·인버스 ETF → 최대 {cap}등급 상한")
-        notes_en.append(f"Leveraged/inverse ETF → capped at grade {cap}")
-        grade = cap_grade(grade, cap)
-
-    # --- 표시용 참고 정보: 상대강도 · 수급/거래대금 · 모멘텀 · 가치 (v8 점수에는 미반영) ---
+    # --- 보조 3축(상대강도 RS · 모멘텀 MOM · 가치 VAL) → 95:5 통합 점수 ---
     bench_label = (us or {}).get("benchmark_name") or ("지수", "benchmark")
     rs_score, rs_d = score_rs(ind, bars, index_by_date, cfg, model="five", invert=invert, bench_label=bench_label)
     if kr is not None:
@@ -996,6 +1039,23 @@ def score_market(kind, bars, index_by_date, cfg, kr=None, us=None, decimals=None
         val_score, val_d = score_value_us((us or {}).get("fundamentals") or {}, (us or {}).get("peers") or {},
                                           (us or {}).get("sector"), cfg,
                                           region=(us or {}).get("region") or ("미국", "US"))
+    aux_parts = v8_aux_scores(rs_d, mom_d, val_d, kind, cfg)
+    mix = cfg["v8"].get("mix") or {}
+    tf_w = float(mix.get("tf_weight", 0.95))
+    aux_w = float(mix.get("aux_weight", 0.05))
+    score_raw = _clamp(tf_w * tf_score_raw + aux_w * aux_parts["aux"], 0.0, 100.0)
+    total = round(score_raw, 1)
+    th = cfg["v8"]["thresholds"][group]
+    grade = "S" if score_raw >= th["S"] else "A" if score_raw >= th["A"] else "B" if score_raw >= th["B"] else "C"
+
+    if calc["penalty"] > 0:
+        notes.append(f"200일선 아래 + 250일 범위 내 위치 30~60% 구간 → -{calc['penalty']:.0f}점 페널티")
+        notes_en.append(f"Below 200-day MA and 30–60% position in the 250-day range → −{calc['penalty']:.0f} penalty")
+    cap = cfg["v8"].get("leverage_grade_cap", "B")
+    if leveraged and GRADE_RANK[grade] > GRADE_RANK[cap]:
+        notes.append(f"레버리지·인버스 ETF → 최대 {cap}등급 상한")
+        notes_en.append(f"Leveraged/inverse ETF → capped at grade {cap}")
+        grade = cap_grade(grade, cap)
 
     abv = feats.get("abv200") == 1.0
     a50 = feats.get("a50") == 1.0
@@ -1040,6 +1100,7 @@ def score_market(kind, bars, index_by_date, cfg, kr=None, us=None, decimals=None
 
     breakdown = {k: calc["subs"][k] for k in V8_FEATURES}
     breakdown_max = {k: 100 for k in V8_FEATURES}
+    unified = v8_unified_bars(calc["subs"], aux_parts, cfg)
 
     return {
         "ind": ind, "model": "v8", "kind": kind,
@@ -1049,16 +1110,22 @@ def score_market(kind, bars, index_by_date, cfg, kr=None, us=None, decimals=None
         "theme_zh": (cfg.get("grade_theme_zh") or {}).get(grade, cfg["grade_theme_en"][grade]),
         "theme_id": (cfg.get("grade_theme_id") or {}).get(grade, cfg["grade_theme_en"][grade]),
         "breakdown": breakdown, "breakdown_max": breakdown_max,
-        "details": {"trend": trend_d, "rs": rs_d, "flow": flow_d, "momentum": mom_d, "value": val_d},
+        "unified": unified,
+        "details": {"trend": trend_d, "rs": rs_d, "flow": flow_d, "momentum": mom_d, "value": val_d}, "aux": aux_parts, "tf_score": round(tf_score_raw, 2),
         "levels": levels,
         "notes": notes, "notes_en": notes_en,
         "notices": notices, "notices_en": notices_en,
         "missing": missing,
         "history_days": n,
         "v8": {
+            "engine": cfg.get("version", "v8-trendflow-1.1"),
             "z_ref": group,
             "z": {ft: (round(z, 3) if z is not None else None) for ft, z in calc["z"].items()},
             "z_bar": round(calc["zbar"], 3), "base_score": round(calc["base"], 1), "penalty": calc["penalty"],
+            "tf_score": round(tf_score_raw, 2), "aux_score": aux_parts["aux"],
+            "aux": {"rs": aux_parts["rs"], "mom": aux_parts["mom"], "val": aux_parts["val"]},
+            "mix": {"tf_weight": tf_w, "aux_weight": aux_w}, "final_score": round(score_raw, 2),
+            "unified": unified,
             "features": {
                 "abv200": int(feats["abv200"]),
                 "pos250": round(pos, 2) if pos is not None else None,

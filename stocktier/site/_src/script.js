@@ -62,7 +62,7 @@
       tier_A_desc: '추세와 거래량 흐름이 양호한 구간',
       tier_B_desc: '방향 확인이 필요한 중립 구간',
       tier_C_desc: '추세 약세·거래 관심 감소 구간',
-      tier_S_empty: '오늘은 S등급 종목이 없어요. S등급은 v8 TrendFlow 점수가 이 시장의 고정 경계(한국 78.69점 · 그 외 73.88점) 이상이어야 합니다. 상위 등급에서 후보를 확인해 보세요.',
+      tier_S_empty: '오늘은 S등급 종목이 없어요. S등급은 v8 95:5 통합 점수가 이 시장의 고정 경계(한국 77.62점 · 그 외 73.22점) 이상이어야 합니다. 상위 등급에서 후보를 확인해 보세요.',
       tier_empty: '조건에 맞는 {g}등급 종목이 없어요.',
       cnt_names: '종목', score_pts: '점', idx_trend_grade: '추세 등급',
       rules_title: '어떻게 계산했나',
@@ -72,18 +72,19 @@
       lv_support: '지지 참고대', lv_resistance: '상단 저항 참고선', lv_exit: '하방 이탈 참고선',
       lv_avg: '평균 {v}', lv_note: '현재가 대비 거리 · 지지 참고대 평균 {avg} 대비 저항 {res}·이탈 {exit} · 손익비 {rr} ({basis})',
       sec_axes5: 'TrendFlow 6대 지표 점수', sec_axes4: '4대 축 점수', sec_points: '핵심 투자 포인트',
-      ref_title: '참고 지표 (점수 미반영)', ref_shortnote: '참고용 · 등급 점수 미반영',
-      ref_note: '참고용 · 등급 점수 미반영 — 등급과 총점은 위 TrendFlow 6대 지표 점수로만 산정됩니다.',
-      ref_rs: '상대강도', ref_mom: '모멘텀', ref_val: '가치', ref_flow_kr: '수급 (외인·기관)', ref_flow_vol: '거래대금 추세', ref_na: '—',
-      ref_vs_idx: '10일 {a} · 20일 {b} · {bench} 대비', ref_rs_na: '지수 대비 수익률 미산출', ref_20d: '20일 수익률 {v}',
-      ref_peer: '업종 평균 대비 {v}배', ref_val_na: '비교 데이터 없음', ref_etf: 'ETF · PER/PBR 미적용', ref_etf_sub: '지수·바스켓 기준',
-      ref_flow_net: '외인 {f} · 기관\u00a0{o}', ref_flow_net_sub: '5일 누적 순매수 수량(주)', ref_flow_vol_sub: '5일 평균 ÷ 직전 20일 · 당일 {v}',
+      sec_unified: '5대 통합 점수 (95:5 가중)',
+      u_trend: '장기 추세 위치', u_trend_sub: '200일선 · 250일 위치 · 50>200',
+      u_flow: '거래량·대금 흐름', u_flow_sub: '5/20일 거래량 · 거래대금 추세 · 당일 거래량',
+      u_rs: '상대강도 (지수 대비)', u_rs_sub: '지수 대비 {v} · 10일 {a} · 20일 {b}',
+      u_mom: '모멘텀 (RSI·추세)', u_mom_sub: 'RSI(14) {rsi} · 20일 수익률 {r}',
+      u_val: '밸류에이션 (가치)', u_val_sub: '업종 평균 대비 {rel}배 · PER {per} · PBR {pbr}',
+      u_val_etf_sub: 'ETF — PER/PBR 미적용 (중립 50)', u_na: '—',
       card_prev: '전일', card_new: '신규 상장 · {n}거래일', card_lev: '레버리지 3X', card_inv: '인버스 3X',
       tier_word: 'TIER', as_of: '기준일',
-      verdict_title: 'TrendFlow 6대 지표 판정', verdict_title4: '4대 축 판정',
-      basis_btn: 'TrendFlow 6대 지표 판정 · 산출 근거 보기', basis_btn4: '4대 축 판정 · 산출 근거 지표 보기',
-      basis_title: 'TrendFlow 6대 지표 판정 · 산출 근거 지표', basis_title4: '4대 축 판정 · 산출 근거 지표',
-      basis_judge: '6대 지표별 판정', basis_metrics: '산출 근거 지표', basis_notes: '적용된 보정', basis_notices: '주의·안내',
+      verdict_title: 'v8 TrendFlow 95:5 통합 판정', verdict_title4: '4대 축 판정',
+      basis_btn: '5대 통합 판정 · 산출 근거 보기', basis_btn4: '4대 축 판정 · 산출 근거 지표 보기',
+      basis_title: '5대 통합 판정 · 산출 근거 지표', basis_title4: '4대 축 판정 · 산출 근거 지표',
+      basis_judge: '5대 통합 지표별 판정', basis_metrics: '산출 근거 지표', basis_notes: '적용된 보정', basis_notices: '주의·안내',
       m_price: '현재가', m_mcap: '시가총액', m_tval: '거래대금(당일)', m_sector: '업종·섹터', m_peer_per: '비교 평균 PER', m_peer_pbr: '비교 평균 PBR',
       m_rsi: 'RSI(14)', m_atr: 'ATR(14)', m_vol: '거래량 비율', m_vol_sub: '20일 평균 대비', m_highvol: '고변동성(≥6%)', m_dailyvol: '일간 변동성',
       m_ma5: '5일선', m_ma20: '20일선', m_ma60: '60일선', m_ma120: '120일선', m_na: '미산출(상장 초기)',
@@ -134,7 +135,7 @@
       info_lead: '{name} 페이지는 Stocktier Global 웹사이트(stocktierglobal.com)에서 확인하실 수 있어요. 티어보드 앱에서는 요약만 제공합니다.',
       info_open: '{name} 웹사이트에서 열기',
       info_note: '새 창으로 웹사이트의 같은 페이지가 열립니다. 지금 보던 앱 화면은 그대로 유지됩니다.',
-      close_word: '종가', exch_time: '거래소 시간대: ', boll_word: '볼린저', verdict_word: '판정: ', peer_word: '업종', vs_peer_word: '대비', div_yield_word: '배당수익률', industry_word: '업종', rsi_ob: '과열 경계', rsi_os: '과매도', rsi_neutral: '중립권', sessions_word: '거래일', flow_both_days: '동반', flow_single_days: '단독', flow_foreign_streak: '외국인 연속 순매수 ', png_prev_close: '전일 종가 ', png_axes: 'TrendFlow 6대 지표 점수', png_points: '핵심 투자 포인트',
+      close_word: '종가', exch_time: '거래소 시간대: ', boll_word: '볼린저', verdict_word: '판정: ', peer_word: '업종', vs_peer_word: '대비', div_yield_word: '배당수익률', industry_word: '업종', rsi_ob: '과열 경계', rsi_os: '과매도', rsi_neutral: '중립권', sessions_word: '거래일', flow_both_days: '동반', flow_single_days: '단독', flow_foreign_streak: '외국인 연속 순매수 ', png_prev_close: '전일 종가 ', png_unified: '5대 통합 점수 · 95:5 가중', png_points: '핵심 투자 포인트',
       x_country: '국가·시장', x_lang: '언어', x_indices: '시장 지수', x_grade_filter: '티어 필터', x_rules: '산정 기준', x_foot_nav: '사이트 안내', x_detail: '종목 상세', x_back: '티어보드로 돌아가기', x_card: '퀀트 스코어카드', x_basis: '산출 근거', x_providers: '로그인 제공자', x_close: '닫기'
     },
     en: {
@@ -152,7 +153,7 @@
       tier_A_desc: 'Favorable trend and volume flow',
       tier_B_desc: 'Neutral setup — direction needs confirmation',
       tier_C_desc: 'Weak trend, fading volume interest',
-      tier_S_empty: 'No S-tier names today. S requires a v8 TrendFlow score at or above this market\'s fixed floor (Korea 78.69, other markets 73.88). Check the top tiers below.',
+      tier_S_empty: 'No S-tier names today. S requires a v8 95:5 unified score at or above this market\'s fixed floor (Korea 77.62, other markets 73.22). Check the top tiers below.',
       tier_empty: 'No {g}-tier instruments match the filter.',
       cnt_names: 'names', score_pts: 'pts', idx_trend_grade: 'Trend grade',
       rules_title: 'How it is calculated',
@@ -162,18 +163,19 @@
       lv_support: 'Support zone', lv_resistance: 'Resistance line', lv_exit: 'Downside exit line',
       lv_avg: 'Avg {v}', lv_note: 'Distance vs current price · vs support average {avg}: resistance {res}, exit {exit} · R/R {rr} ({basis})',
       sec_axes5: '6 TRENDFLOW FEATURE SCORES', sec_axes4: '4-AXIS SCORES', sec_points: 'KEY POINTS',
-      ref_title: 'REFERENCE METRICS (NOT SCORED)', ref_shortnote: 'For reference only · not in tier score',
-      ref_note: 'For reference only · not included in the tier score — tier and total are calculated only from the TrendFlow 6 feature scores above.',
-      ref_rs: 'Relative strength', ref_mom: 'Momentum', ref_val: 'Valuation', ref_flow_kr: 'Flow (foreign·inst.)', ref_flow_vol: 'Trading value trend', ref_na: '—',
-      ref_vs_idx: '10d {a} · 20d {b} vs {bench}', ref_rs_na: 'Relative return vs index unavailable', ref_20d: '20-day return {v}',
-      ref_peer: '{v}x vs industry avg', ref_val_na: 'No comparison data', ref_etf: 'ETF · PER/PBR n/a', ref_etf_sub: 'Index / basket basis',
-      ref_flow_net: 'Foreign {f} · Inst.\u00a0{o}', ref_flow_net_sub: '5-day cumulative net buying (shares)', ref_flow_vol_sub: '5-day avg vs prior 20-day · today {v}',
+      sec_unified: '5 UNIFIED SCORES (95:5 WEIGHTS)',
+      u_trend: 'Long-term trend position', u_trend_sub: '200D MA · 250D range position · 50>200',
+      u_flow: 'Volume & value flow', u_flow_sub: '5d/20d volume · trading-value trend · today volume',
+      u_rs: 'Relative strength (vs index)', u_rs_sub: '{v} vs index · 10d {a} · 20d {b}',
+      u_mom: 'Momentum (RSI · trend)', u_mom_sub: 'RSI(14) {rsi} · 20-day return {r}',
+      u_val: 'Valuation (value)', u_val_sub: '{rel}x vs industry avg · PER {per} · PBR {pbr}',
+      u_val_etf_sub: 'ETF — PER/PBR not applied (neutral 50)', u_na: '—',
       card_prev: 'Prev', card_new: 'NEW LISTING · {n}D', card_lev: 'LEVERAGED 3X', card_inv: 'INVERSE 3X',
       tier_word: 'TIER', as_of: 'As of',
-      verdict_title: 'TrendFlow 6-Feature Verdict', verdict_title4: '4-Axis Verdict',
-      basis_btn: 'View TrendFlow 6-feature verdict & metrics', basis_btn4: 'View 4-axis verdict & calculation metrics',
-      basis_title: 'TrendFlow 6-Feature Verdict & Calculation Metrics', basis_title4: '4-Axis Verdict & Calculation Metrics',
-      basis_judge: '6-feature verdicts', basis_metrics: 'Calculation metrics', basis_notes: 'Adjustments applied', basis_notices: 'Notices',
+      verdict_title: 'v8 TrendFlow 95:5 Unified Verdict', verdict_title4: '4-Axis Verdict',
+      basis_btn: 'View 5 unified scores & calculation metrics', basis_btn4: 'View 4-axis verdict & calculation metrics',
+      basis_title: '5 Unified Verdict & Calculation Metrics', basis_title4: '4-Axis Verdict & Calculation Metrics',
+      basis_judge: '5 unified score verdicts', basis_metrics: 'Calculation metrics', basis_notes: 'Adjustments applied', basis_notices: 'Notices',
       m_price: 'Price', m_mcap: 'Market cap', m_tval: 'Trading value (today)', m_sector: 'Sector', m_peer_per: 'Peer average PER', m_peer_pbr: 'Peer average PBR',
       m_rsi: 'RSI(14)', m_atr: 'ATR(14)', m_vol: 'Volume ratio', m_vol_sub: 'vs 20-day average', m_highvol: 'high volatility (≥6%)', m_dailyvol: 'daily volatility',
       m_ma5: '5-day MA', m_ma20: '20-day MA', m_ma60: '60-day MA', m_ma120: '120-day MA', m_na: 'Not available (new listing)',
@@ -224,7 +226,7 @@
       info_lead: 'The {name} page is available on the Stocktier Global website (stocktierglobal.com). The tier-board app shows only the summary.',
       info_open: 'Open {name} on the website',
       info_note: 'Opens the same page of the website in a new window. Your current app screen stays as it is.',
-      close_word: 'close', exch_time: 'Exchange time: ', boll_word: 'Bollinger', verdict_word: 'Verdict: ', peer_word: 'peer', vs_peer_word: 'vs', div_yield_word: 'Dividend yield', industry_word: 'industry', rsi_ob: 'overbought watch', rsi_os: 'oversold', rsi_neutral: 'neutral zone', sessions_word: 'sessions', flow_both_days: 'both', flow_single_days: 'single', flow_foreign_streak: 'foreign streak ', png_prev_close: 'Prev close ', png_axes: 'TRENDFLOW 6-FEATURE SCORES', png_points: 'KEY POINTS',
+      close_word: 'close', exch_time: 'Exchange time: ', boll_word: 'Bollinger', verdict_word: 'Verdict: ', peer_word: 'peer', vs_peer_word: 'vs', div_yield_word: 'Dividend yield', industry_word: 'industry', rsi_ob: 'overbought watch', rsi_os: 'oversold', rsi_neutral: 'neutral zone', sessions_word: 'sessions', flow_both_days: 'both', flow_single_days: 'single', flow_foreign_streak: 'foreign streak ', png_prev_close: 'Prev close ', png_unified: '5 UNIFIED SCORES · 95:5 WEIGHTS', png_points: 'KEY POINTS',
       x_country: 'Country / Market', x_lang: 'Language', x_indices: 'Market indices', x_grade_filter: 'Tier filter', x_rules: 'Scoring rules', x_foot_nav: 'Site guides', x_detail: 'Stock detail', x_back: 'Back to tier board', x_card: 'Quant scorecard', x_basis: 'Calculation basis', x_providers: 'Sign-in provider', x_close: 'Close'
     },
     ja: {
@@ -242,7 +244,7 @@
       tier_A_desc: 'トレンドと出来高の流れが良好な局面',
       tier_B_desc: '方向感の確認が必要な中立局面',
       tier_C_desc: 'トレンドが弱く、出来高の関心も低下した局面',
-      tier_S_empty: '本日はS評価の銘柄がありません。S評価は v8 TrendFlow スコアが市場別の固定境界（韓国 78.69・その他 73.88）以上である必要があります。上位の評価から候補を確認してください。',
+      tier_S_empty: '本日はS評価の銘柄がありません。S評価は v8 95:5 統合スコアが市場別の固定境界（韓国 77.62・その他 73.22）以上である必要があります。上位の評価から候補を確認してください。',
       tier_empty: '条件に合う{g}評価の銘柄がありません。',
       cnt_names: '銘柄', score_pts: '点', idx_trend_grade: 'トレンド評価',
       rules_title: '算出方法',
@@ -252,18 +254,19 @@
       lv_support: 'サポート参考帯', lv_resistance: '上値抵抗参考線', lv_exit: '下値離脱参考線',
       lv_avg: '平均 {v}', lv_note: '現在値比の距離 · サポート参考帯平均 {avg} 比：レジスタンス {res}・離脱 {exit} · リスクリワード {rr}（{basis}）',
       sec_axes5: 'TrendFlow 6ファクタースコア', sec_axes4: '4軸スコア', sec_points: '主要ポイント',
-      ref_title: '参考指標（スコア未反映）', ref_shortnote: '参考用・格付スコア未反映',
-      ref_note: '参考用・格付スコア未反映 — 格付と総合スコアは上の TrendFlow 6ファクターのみで算出します。',
-      ref_rs: '相対強度', ref_mom: 'モメンタム', ref_val: 'バリュエーション', ref_flow_kr: '需給（外国人・機関）', ref_flow_vol: '売買代金トレンド', ref_na: '—',
-      ref_vs_idx: '10日 {a} · 20日 {b}（{bench}比）', ref_rs_na: '指数比の超過収益は未算出', ref_20d: '20日リターン {v}',
-      ref_peer: '業種平均比 {v}倍', ref_val_na: '比較データなし', ref_etf: 'ETF · PER/PBR 非適用', ref_etf_sub: '指数・バスケット基準',
-      ref_flow_net: '外国人 {f} · 機関\u00a0{o}', ref_flow_net_sub: '5日累計純買い数量（株）', ref_flow_vol_sub: '5日平均 ÷ 直前20日 · 当日 {v}',
+      sec_unified: '5大統合スコア（95:5 加重）',
+      u_trend: '長期トレンド位置', u_trend_sub: '200日線・250日位置・50>200',
+      u_flow: '出来高・売買代金の流れ', u_flow_sub: '5/20日出来高・売買代金トレンド・当日出来高',
+      u_rs: '相対強度（指数比）', u_rs_sub: '指数比 {v} · 10日 {a} · 20日 {b}',
+      u_mom: 'モメンタム（RSI・トレンド）', u_mom_sub: 'RSI(14) {rsi} · 20日リターン {r}',
+      u_val: 'バリュエーション（割安度）', u_val_sub: '業種平均比 {rel}倍 · PER {per} · PBR {pbr}',
+      u_val_etf_sub: 'ETF — PER/PBR 非適用（中立 50）', u_na: '—',
       card_prev: '前日', card_new: '新規上場 · {n}営業日', card_lev: 'レバレッジ 3X', card_inv: 'インバース 3X',
       tier_word: 'TIER', as_of: '基準日',
-      verdict_title: 'TrendFlow 6ファクター判定', verdict_title4: '4軸判定',
-      basis_btn: 'TrendFlow 6ファクター判定・算出根拠指標を見る', basis_btn4: '4軸判定・算出根拠指標を見る',
-      basis_title: 'TrendFlow 6ファクター判定・算出根拠指標', basis_title4: '4軸判定・算出根拠指標',
-      basis_judge: '6ファクター別の判定', basis_metrics: '算出根拠指標', basis_notes: '適用された補正', basis_notices: '注意・ご案内',
+      verdict_title: 'v8 TrendFlow 95:5 統合判定', verdict_title4: '4軸判定',
+      basis_btn: '5大統合判定・算出根拠を見る', basis_btn4: '4軸判定・算出根拠指標を見る',
+      basis_title: '5大統合判定・算出根拠指標', basis_title4: '4軸判定・算出根拠指標',
+      basis_judge: '5大統合指標別の判定', basis_metrics: '算出根拠指標', basis_notes: '適用された補正', basis_notices: '注意・ご案内',
       m_price: '現在値', m_mcap: '時価総額', m_tval: '売買代金（当日）', m_sector: '業種・セクター', m_peer_per: '比較平均PER', m_peer_pbr: '比較平均PBR',
       m_rsi: 'RSI(14)', m_atr: 'ATR(14)', m_vol: '出来高比率', m_vol_sub: '20日平均比', m_highvol: '高ボラティリティ（≥6%）', m_dailyvol: '日次ボラティリティ',
       m_ma5: '5日線', m_ma20: '20日線', m_ma60: '60日線', m_ma120: '120日線', m_na: '未算出（上場初期）',
@@ -314,7 +317,7 @@
       info_lead: '{name} ページは Stocktier Global ウェブサイト(stocktierglobal.com)でご覧いただけます。ティアボードアプリでは要約のみを提供します。',
       info_open: '{name} をウェブサイトで開く',
       info_note: '新しいウィンドウでウェブサイトの同じページが開きます。ご覧中のアプリ画面はそのまま保持されます。',
-      close_word: '終値', exch_time: '取引所時間帯：', boll_word: 'ボリンジャー', verdict_word: '判定：', peer_word: '平均', vs_peer_word: '比', div_yield_word: '配当利回り', industry_word: '業種', rsi_ob: '過熱警戒', rsi_os: '売られ過ぎ', rsi_neutral: '中立圏', sessions_word: '営業日', flow_both_days: '同時', flow_single_days: '単独', flow_foreign_streak: '外国人連続純買い ', png_prev_close: '前日終値 ', png_axes: 'TRENDFLOW 6ファクター', png_points: '主要ポイント',
+      close_word: '終値', exch_time: '取引所時間帯：', boll_word: 'ボリンジャー', verdict_word: '判定：', peer_word: '平均', vs_peer_word: '比', div_yield_word: '配当利回り', industry_word: '業種', rsi_ob: '過熱警戒', rsi_os: '売られ過ぎ', rsi_neutral: '中立圏', sessions_word: '営業日', flow_both_days: '同時', flow_single_days: '単独', flow_foreign_streak: '外国人連続純買い ', png_prev_close: '前日終値 ', png_unified: '5大統合スコア · 95:5 加重', png_points: '主要ポイント',
       x_country: '国・市場', x_lang: '言語', x_indices: '市場指数', x_grade_filter: '評価フィルター', x_rules: '算出基準', x_foot_nav: 'サイト案内', x_detail: '銘柄詳細', x_back: 'ティアボードに戻る', x_card: 'クオントスコアカード', x_basis: '算出根拠', x_providers: 'ログイン提供元', x_close: '閉じる'
     },
     zh: {
@@ -332,7 +335,7 @@
       tier_A_desc: '趋势与成交量流向良好',
       tier_B_desc: '方向有待确认的中性区间',
       tier_C_desc: '趋势偏弱、成交量关注度下降的区间',
-      tier_S_empty: '今日没有S级标的。S级需要 v8 TrendFlow 评分达到该市场的固定门槛（韩国 78.69 · 其他 73.88）以上。请查看上位等级中的候选。',
+      tier_S_empty: '今日没有S级标的。S级需要 v8 95:5 综合评分达到该市场的固定门槛（韩国 77.62 · 其他 73.22）以上。请查看上位等级中的候选。',
       tier_empty: '没有符合筛选条件的{g}级标的。',
       cnt_names: '只', score_pts: '分', idx_trend_grade: '趋势等级',
       rules_title: '如何计算',
@@ -342,18 +345,19 @@
       lv_support: '支撑参考区', lv_resistance: '上方阻力参考线', lv_exit: '下行离场参考线',
       lv_avg: '均值 {v}', lv_note: '相对现价的距离 · 较支撑参考区均值 {avg}：阻力 {res}·离场 {exit} · 盈亏比 {rr}（{basis}）',
       sec_axes5: 'TrendFlow 6因子评分', sec_axes4: '四轴评分', sec_points: '核心看点',
-      ref_title: '参考指标（不计分）', ref_shortnote: '仅供参考 · 不计入等级评分',
-      ref_note: '仅供参考 · 不计入等级评分 — 等级与总分仅由上方 TrendFlow 6大因子评分计算。',
-      ref_rs: '相对强度', ref_mom: '动量', ref_val: '估值', ref_flow_kr: '资金 (外资·机构)', ref_flow_vol: '成交额趋势', ref_na: '—',
-      ref_vs_idx: '10日 {a} · 20日 {b}（较 {bench}）', ref_rs_na: '未计算相对指数收益', ref_20d: '20日涨幅 {v}',
-      ref_peer: '较行业均值 {v}倍', ref_val_na: '无对比数据', ref_etf: 'ETF · 不适用 PER/PBR', ref_etf_sub: '按指数/篮子基准',
-      ref_flow_net: '外资 {f} · 机构\u00a0{o}', ref_flow_net_sub: '5日累计净买入量（股）', ref_flow_vol_sub: '5日均值 ÷ 前20日 · 当日 {v}',
+      sec_unified: '5 大综合评分（95:5 权重）',
+      u_trend: '长期趋势位置', u_trend_sub: '200日均线 · 250日位置 · 50>200',
+      u_flow: '成交量·成交额流向', u_flow_sub: '5/20日成交量 · 成交额趋势 · 当日成交量',
+      u_rs: '相对强度（vs 指数）', u_rs_sub: '较指数 {v} · 10日 {a} · 20日 {b}',
+      u_mom: '动量（RSI·趋势）', u_mom_sub: 'RSI(14) {rsi} · 20日涨幅 {r}',
+      u_val: '估值（价值）', u_val_sub: '较行业均值 {rel}倍 · PER {per} · PBR {pbr}',
+      u_val_etf_sub: 'ETF — 不适用 PER/PBR（中性 50）', u_na: '—',
       card_prev: '昨日', card_new: '新上市 · {n}个交易日', card_lev: '杠杆 3X', card_inv: '反向 3X',
       tier_word: 'TIER', as_of: '基准日',
-      verdict_title: 'TrendFlow 6因子判定', verdict_title4: '四轴判定',
-      basis_btn: '查看 TrendFlow 6因子判定与计算依据指标', basis_btn4: '查看四轴判定与计算依据指标',
-      basis_title: 'TrendFlow 6因子判定与计算依据指标', basis_title4: '四轴判定与计算依据指标',
-      basis_judge: '6 因子判定', basis_metrics: '计算依据指标', basis_notes: '已适用的修正', basis_notices: '提示与注意',
+      verdict_title: 'v8 TrendFlow 95:5 综合判定', verdict_title4: '四轴判定',
+      basis_btn: '查看 5 大综合判定与计算依据', basis_btn4: '查看四轴判定与计算依据指标',
+      basis_title: '5 大综合判定与计算依据指标', basis_title4: '四轴判定与计算依据指标',
+      basis_judge: '5 大综合指标判定', basis_metrics: '计算依据指标', basis_notes: '已适用的修正', basis_notices: '提示与注意',
       m_price: '现价', m_mcap: '总市值', m_tval: '成交额（当日）', m_sector: '行业·板块', m_peer_per: '对比平均PER', m_peer_pbr: '对比平均PBR',
       m_rsi: 'RSI(14)', m_atr: 'ATR(14)', m_vol: '成交量比率', m_vol_sub: '较20日均值', m_highvol: '高波动（≥6%）', m_dailyvol: '日波动',
       m_ma5: '5日均线', m_ma20: '20日均线', m_ma60: '60日均线', m_ma120: '120日均线', m_na: '未计算（上市初期）',
@@ -404,7 +408,7 @@
       info_lead: '{name} 页面可在 Stocktier Global 网站(stocktierglobal.com)查看。分级看板应用仅提供摘要。',
       info_open: '在网站打开 {name}',
       info_note: '将在新窗口打开网站的同一页面，当前应用画面保持不变。',
-      close_word: '收盘', exch_time: '交易所时区：', boll_word: '布林带', verdict_word: '判定：', peer_word: '平均', vs_peer_word: '较', div_yield_word: '股息率', industry_word: '行业', rsi_ob: '超买警戒', rsi_os: '超卖', rsi_neutral: '中性区间', sessions_word: '个交易日', flow_both_days: '同步', flow_single_days: '单边', flow_foreign_streak: '外资连续净买入 ', png_prev_close: '前收盘 ', png_axes: 'TRENDFLOW 6 因子', png_points: '核心看点',
+      close_word: '收盘', exch_time: '交易所时区：', boll_word: '布林带', verdict_word: '判定：', peer_word: '平均', vs_peer_word: '较', div_yield_word: '股息率', industry_word: '行业', rsi_ob: '超买警戒', rsi_os: '超卖', rsi_neutral: '中性区间', sessions_word: '个交易日', flow_both_days: '同步', flow_single_days: '单边', flow_foreign_streak: '外资连续净买入 ', png_prev_close: '前收盘 ', png_unified: '5 大综合评分 · 95:5 权重', png_points: '核心看点',
       x_country: '国家·市场', x_lang: '语言', x_indices: '市场指数', x_grade_filter: '等级筛选', x_rules: '计算规则', x_foot_nav: '网站指南', x_detail: '标的详情', x_back: '返回分级看板', x_card: '量化评分卡', x_basis: '计算依据', x_providers: '登录提供方', x_close: '关闭'
     },
     id: {
@@ -422,7 +426,7 @@
       tier_A_desc: 'Tren dan arus volume yang baik',
       tier_B_desc: 'Netral — arah masih perlu konfirmasi',
       tier_C_desc: 'Tren lemah, minat volume menurun',
-      tier_S_empty: 'Tidak ada saham tieri S hari ini. Tieri S memerlukan skor v8 TrendFlow ≥ batas tetap pasar ini (Korea 78.69, pasar lain 73.88). Lihat tieri di bawah.',
+      tier_S_empty: 'Tidak ada saham tieri S hari ini. Tieri S memerlukan skor terpadu v8 95:5 ≥ batas tetap pasar ini (Korea 77.62, pasar lain 73.22). Lihat tieri di bawah.',
       tier_empty: 'Tidak ada instrumen tieri {g} yang cocok dengan filter.',
       cnt_names: 'saham', score_pts: 'poin', idx_trend_grade: 'Peringkat tren',
       rules_title: 'Cara perhitungan',
@@ -432,18 +436,19 @@
       lv_support: 'Zona support', lv_resistance: 'Garis resistance', lv_exit: 'Garis exit bawah',
       lv_avg: 'Rata-rata {v}', lv_note: 'Jarak vs harga saat ini · vs rata-rata support {avg}: resistance {res}, exit {exit} · R/R {rr} ({basis})',
       sec_axes5: 'SKOR 6 FITUR TRENDFLOW', sec_axes4: 'SKOR 4 SUMBU', sec_points: 'POIN KUNCI',
-      ref_title: 'INDIKATOR REFERENSI (TIDAK DINILAI)', ref_shortnote: 'Hanya referensi · tidak masuk skor tieri',
-      ref_note: 'Hanya referensi · tidak masuk skor tieri — tieri dan total hanya dihitung dari skor 6 fitur TrendFlow di atas.',
-      ref_rs: 'Kekuatan relatif', ref_mom: 'Momentum', ref_val: 'Valuasi', ref_flow_kr: 'Arus (asing·institusi)', ref_flow_vol: 'Tren nilai transaksi', ref_na: '—',
-      ref_vs_idx: '10h {a} · 20h {b} vs {bench}', ref_rs_na: 'Imbal hasil relatif indeks belum tersedia', ref_20d: 'Imbal 20 hari {v}',
-      ref_peer: '{v}x vs rata-rata industri', ref_val_na: 'Tidak ada data pembanding', ref_etf: 'ETF · PER/PBR tidak berlaku', ref_etf_sub: 'Basis indeks / keranjang',
-      ref_flow_net: 'Asing {f} · Institusi\u00a0{o}', ref_flow_net_sub: 'Beli bersih kumulatif 5 hari (saham)', ref_flow_vol_sub: 'Rata-rata 5h ÷ 20h sblm · hari ini {v}',
+      sec_unified: '5 SKOR TERPADU (BOBOT 95:5)',
+      u_trend: 'Posisi tren jangka panjang', u_trend_sub: 'MA 200 · posisi rentang 250h · 50>200',
+      u_flow: 'Volume & arus nilai transaksi', u_flow_sub: 'Volume 5h/20h · tren nilai transaksi · volume hari ini',
+      u_rs: 'Kekuatan relatif (vs indeks)', u_rs_sub: '{v} vs indeks · 10h {a} · 20h {b}',
+      u_mom: 'Momentum (RSI · tren)', u_mom_sub: 'RSI(14) {rsi} · imbal 20 hari {r}',
+      u_val: 'Valuasi (nilai)', u_val_sub: '{rel}x vs rata-rata industri · PER {per} · PBR {pbr}',
+      u_val_etf_sub: 'ETF — PER/PBR tidak berlaku (netral 50)', u_na: '—',
       card_prev: 'Sblm', card_new: 'IPO BARU · {n}H', card_lev: 'LEVERAGED 3X', card_inv: 'INVERSE 3X',
       tier_word: 'TIER', as_of: 'Per',
-      verdict_title: 'Putusan 6 Fitur TrendFlow', verdict_title4: 'Putusan 4 Sumbu',
-      basis_btn: 'Lihat putusan 6 fitur TrendFlow & metrik', basis_btn4: 'Lihat putusan 4 sumbu & metrik perhitungan',
-      basis_title: 'Putusan 6 Fitur TrendFlow & Metrik Perhitungan', basis_title4: 'Putusan 4 Sumbu & Metrik Perhitungan',
-      basis_judge: 'Putusan 6 fitur', basis_metrics: 'Metrik perhitungan', basis_notes: 'Penyesuaian yang diterapkan', basis_notices: 'Pemberitahuan',
+      verdict_title: 'Putusan Terpadu v8 TrendFlow 95:5', verdict_title4: 'Putusan 4 Sumbu',
+      basis_btn: 'Lihat 5 skor terpadu & metrik perhitungan', basis_btn4: 'Lihat putusan 4 sumbu & metrik perhitungan',
+      basis_title: '5 Putusan Terpadu & Metrik Perhitungan', basis_title4: 'Putusan 4 Sumbu & Metrik Perhitungan',
+      basis_judge: 'Putusan 5 indikator terpadu', basis_metrics: 'Metrik perhitungan', basis_notes: 'Penyesuaian yang diterapkan', basis_notices: 'Pemberitahuan',
       m_price: 'Harga', m_mcap: 'Kapitalisasi pasar', m_tval: 'Nilai transaksi (hari ini)', m_sector: 'Sektor', m_peer_per: 'PER rata-rata sebanding', m_peer_pbr: 'PBR rata-rata sebanding',
       m_rsi: 'RSI(14)', m_atr: 'ATR(14)', m_vol: 'Rasio volume', m_vol_sub: 'vs rata-rata 20 hari', m_highvol: 'volatilitas tinggi (≥6%)', m_dailyvol: 'volatilitas harian',
       m_ma5: 'MA 5 hari', m_ma20: 'MA 20 hari', m_ma60: 'MA 60 hari', m_ma120: 'MA 120 hari', m_na: 'Tidak tersedia (IPO baru)',
@@ -494,7 +499,7 @@
       info_lead: 'Halaman {name} tersedia di situs Stocktier Global (stocktierglobal.com). Aplikasi papan tieri hanya menampilkan ringkasan.',
       info_open: 'Buka {name} di situs web',
       info_note: 'Membuka halaman yang sama di situs web pada jendela baru. Layar aplikasi Anda tetap seperti saat ini.',
-      close_word: 'tutup', exch_time: 'Waktu bursa: ', boll_word: 'Bollinger', verdict_word: 'Putusan: ', peer_word: 'sebanding', vs_peer_word: 'vs', div_yield_word: 'Imbal hasil dividen', industry_word: 'industri', rsi_ob: 'waspada overbought', rsi_os: 'oversold', rsi_neutral: 'zona netral', sessions_word: 'sesi', flow_both_days: 'gabungan', flow_single_days: 'tunggal', flow_foreign_streak: 'asing beli bersih ', png_prev_close: 'Penutupan sblm ', png_axes: 'SKOR 6 FITUR TRENDFLOW', png_points: 'POIN KUNCI',
+      close_word: 'tutup', exch_time: 'Waktu bursa: ', boll_word: 'Bollinger', verdict_word: 'Putusan: ', peer_word: 'sebanding', vs_peer_word: 'vs', div_yield_word: 'Imbal hasil dividen', industry_word: 'industri', rsi_ob: 'waspada overbought', rsi_os: 'oversold', rsi_neutral: 'zona netral', sessions_word: 'sesi', flow_both_days: 'gabungan', flow_single_days: 'tunggal', flow_foreign_streak: 'asing beli bersih ', png_prev_close: 'Penutupan sblm ', png_unified: '5 SKOR TERPADU · BOBOT 95:5', png_points: 'POIN KUNCI',
       x_country: 'Negara / Pasar', x_lang: 'Bahasa', x_indices: 'Indeks pasar', x_grade_filter: 'Filter tieri', x_rules: 'Aturan penilaian', x_foot_nav: 'Panduan situs', x_detail: 'Detail saham', x_back: 'Kembali ke papan tieri', x_card: 'Kartu skor kuantitatif', x_basis: 'Dasar perhitungan', x_providers: 'Penyedia masuk', x_close: 'Tutup'
     }
   };
@@ -1854,39 +1859,39 @@
   }
   var V8_RULES = {
     ko: [
-      ['<b>v8 TrendFlow 100점</b> — 6대 핵심 지표: ① 200일선 위 ② 250일 고저 범위 내 위치 ③ 50일선 &gt; 200일선 ④ 5일/20일 거래량 비율 ⑤ 5일/20일 거래대금 추세 ⑥ 당일 거래량 비율. z-표준화 평균을 100 × sigmoid(2.2 × z_bar)로 바꾸고, 200일선 아래 + 250일 범위 30~60% 구간에 −8점 페널티를 적용합니다.'],
-      ['<b>등급</b> — 한국 S ≥ 78.69 / A ≥ 51.83 / B ≥ 31.14, 그 외 9개 시장 S ≥ 73.88 / A ≥ 64.77 / B ≥ 33.73, 그 미만 C. 경계는 학습 구간 분위수 15/35/65%로 고정해 Out-of-Sample 검증(한국 5년 2022~2026 · 미국 10년 2017~2026)했습니다.'],
+      ['<b>v8 TrendFlow 95:5 통합 100점</b> — <b>TrendFlow 95%</b>(6대 핵심 지표: ① 200일선 위 ② 250일 고저 범위 내 위치 ③ 50일선 &gt; 200일선 ④ 5일/20일 거래량 비율 ⑤ 5일/20일 거래대금 추세 ⑥ 당일 거래량 비율의 z-표준화 평균을 100 × sigmoid(2.2 × z_bar)로 변환, 200일선 아래 + 250일 범위 30~60% 구간에 −8점 페널티) + <b>보조 5%</b>(상대강도 RS·모멘텀 RSI·가치 PER/PBR 3축 평균 0~100). 카드의 5대 통합 가로 막대는 장기 추세 위치 47.5% · 거래량·대금 흐름 47.5% · 상대강도 1.67% · 모멘텀 1.67% · 밸류에이션 1.66%입니다.'],
+      ['<b>등급</b> — 한국 S ≥ 77.62 / A ≥ 51.46 / B ≥ 32.04, 그 외 9개 시장 S ≥ 73.22 / A ≥ 64.32 / B ≥ 34.15, 그 미만 C. 경계는 학습 구간 분위수 15/35/65%로 고정해 Out-of-Sample 검증(한국 5년 2022~2026 · 미국 10년 2017~2026)했습니다.'],
       ['<b>목표 · 손절 · 보유</b> — 목표 = 종가 × 1.10 (+10%) · 손절 = 종가 × 0.90 (−10%) · 최대 보유 60일 · 손익비 1.00. 지지 참고대는 5일·20일선 기반 밴드로 참고 표시하며, 종가가 밴드 안에 들어오면 트래커 진입 신호로 기록합니다.'],
       ['<b>ETF · 신규 상장</b> — ETF·레버리지도 같은 6개 지표로 계산하며, 레버리지·인버스 ETF는 최대 B등급·변동성 감쇠 경고를 적용합니다. 상장 120거래일 미만 종목은 결측 지표를 중립(0)으로 처리하고 “상장 초기” 안내를 표시합니다.'],
-      ['<b>등급 변동(Tier Movers) · 참고 정보</b> — 최신 종가일(T)과 직전 거래일(T-1)을 같은 v8 엔진으로 계산해 등급이 바뀐 종목을 기록합니다. 상대강도·수급·가치·RSI·볼린저는 카드의 참고 정보이며 점수에는 포함되지 않습니다.']
+      ['<b>등급 변동(Tier Movers) · 5대 통합 점수</b> — 최신 종가일(T)과 직전 거래일(T-1)을 같은 v8 95:5 엔진으로 계산해 등급이 바뀐 종목을 기록합니다. 카드의 5대 통합 가로 막대(장기 추세 위치·거래량·대금 흐름·상대강도·모멘텀·밸류에이션)가 모두 100% 총점에 반영되며, 지지 참고대만 점수에 포함되지 않는 참고 정보입니다.']
     ],
     en: [
-      ['<b>v8 TrendFlow 100 points</b> — six core features: ① above 200-day MA ② position in the 250-day high–low range ③ 50-day MA &gt; 200-day MA ④ 5d/20d volume ratio ⑤ 5d/20d trading-value trend ⑥ today\'s volume ratio. Their z-score mean maps to 100 × sigmoid(2.2 × z_bar), with an −8 penalty when price is below the 200-day MA and in the 30–60% zone of the 250-day range.'],
-      ['<b>Grades</b> — Korea S ≥ 78.69 / A ≥ 51.83 / B ≥ 31.14; other nine markets S ≥ 73.88 / A ≥ 64.77 / B ≥ 33.73; below that C. Cut-offs are the training 15/35/65th percentiles, frozen and verified out-of-sample (Korea 5y 2022–2026, US 10y 2017–2026).'],
+      ['<b>v8 TrendFlow 95:5 unified 100 points</b> — <b>TrendFlow 95%</b> (six core features: ① above 200-day MA ② position in the 250-day high–low range ③ 50-day MA &gt; 200-day MA ④ 5d/20d volume ratio ⑤ 5d/20d trading-value trend ⑥ today\'s volume ratio; z-score mean mapped to 100 × sigmoid(2.2 × z_bar), −8 penalty below the 200-day MA in the 30–60% zone of the 250-day range) + <b>5% auxiliary</b> (average of relative strength RS, momentum RSI and valuation PER/PBR, 0–100). The five unified bars are Long-term trend position 47.5% · Volume &amp; value flow 47.5% · Relative strength 1.67% · Momentum 1.67% · Valuation 1.66%.'],
+      ['<b>Grades</b> — Korea S ≥ 77.62 / A ≥ 51.46 / B ≥ 32.04; other nine markets S ≥ 73.22 / A ≥ 64.32 / B ≥ 34.15; below that C. Cut-offs are the training 15/35/65th percentiles, frozen and verified out-of-sample (Korea 5y 2022–2026, US 10y 2017–2026).'],
       ['<b>Target · stop · hold</b> — target = close × 1.10 (+10%) · stop = close × 0.90 (−10%) · max hold 60 days · reward/risk 1.00. The support zone is a 5-day/20-day MA band shown for reference; a close inside the band is recorded as a tracker entry signal.'],
       ['<b>ETFs · new listings</b> — ETFs and leveraged products use the same six features; leveraged/inverse ETFs are capped at grade B with a volatility-decay warning. Stocks listed under 120 sessions have missing features treated as neutral (0) and show a “new listing” notice.'],
-      ['<b>Tier Movers · reference info</b> — latest close (T) and prior session (T-1) scored by the same v8 engine. Relative strength, flow, valuation, RSI and Bollinger bands are reference information on the card and do not enter the score.']
+      ['<b>Tier Movers · 5 unified scores</b> — latest close (T) and prior session (T-1) scored by the same v8 95:5 engine. All five unified bars (long-term trend position, volume &amp; value flow, relative strength, momentum, valuation) enter the 100-point total; only the support zone stays reference information outside the score.']
     ],
     ja: [
-      ['<b>v8 TrendFlow 100点</b> — 6つの主要ファクター：① 200日線の上 ② 250日高安レンジ内の位置 ③ 50日線 &gt; 200日線 ④ 5日/20日出来高比 ⑤ 5日/20日売買代金トレンド ⑥ 当日出来高比。z標準化平均を 100 × sigmoid(2.2 × z_bar) に変換し、200日線の下＋250日レンジ30〜60%の位置に −8点ペナルティを適用します。'],
-      ['<b>評価</b> — 韓国 S ≥ 78.69 / A ≥ 51.83 / B ≥ 31.14、その他9市場 S ≥ 73.88 / A ≥ 64.77 / B ≥ 33.73、それ未満 C。境界は学習区間の分位15/35/65%で固定し、アウト・オブ・サンプルで検証（韓国5年 2022〜2026・米国10年 2017〜2026）。'],
+      ['<b>v8 TrendFlow 95:5 統合 100点</b> — <b>TrendFlow 95%</b>（6つの主要ファクター：① 200日線の上 ② 250日高安レンジ内の位置 ③ 50日線 &gt; 200日線 ④ 5日/20日出来高比 ⑤ 5日/20日売買代金トレンド ⑥ 当日出来高比。z標準化平均を 100 × sigmoid(2.2 × z_bar) に変換し、200日線の下＋250日レンジ30〜60%の位置に −8点ペナルティ）＋ <b>補助 5%</b>（相対強度 RS・モメンタム RSI・バリュエーション PER/PBR の3軸平均 0〜100）。カードの5大統合バーは長期トレンド位置 47.5%・出来高・売買代金の流れ 47.5%・相対強度 1.67%・モメンタム 1.67%・バリュエーション 1.66% です。'],
+      ['<b>評価</b> — 韓国 S ≥ 77.62 / A ≥ 51.46 / B ≥ 32.04、その他9市場 S ≥ 73.22 / A ≥ 64.32 / B ≥ 34.15、それ未満 C。境界は学習区間の分位15/35/65%で固定し、アウト・オブ・サンプルで検証（韓国5年 2022〜2026・米国10年 2017〜2026）。'],
       ['<b>目標・損切り・保有</b> — 目標＝終値×1.10（+10%）・損切り＝終値×0.90（−10%）・最大保有60日・リスクリワード1.00。サポート参考帯は5日・20日線ベースの帯として参考表示し、終値が帯内に入るとトラッカーにエントリー・シグナルとして記録されます。'],
       ['<b>ETF・新規上場</b> — ETF・レバレッジも同じ6ファクターで採点し、レバレッジ・インバースETFは最大B評価・ボラティリティ減衰警告を適用。上場120営業日未満は欠損ファクターを中立（0）とし「上場初期」の案内を表示します。'],
-      ['<b>格付変動(Tier Movers)・参考情報</b> — 最新終値日(T)と前営業日(T-1)を同じv8エンジンで計算。相対強度・需給・バリュエーション・RSI・ボリンジャーはカードの参考情報で、スコアには含まれません。']
+      ['<b>格付変動(Tier Movers)・5大統合スコア</b> — 最新終値日(T)と前営業日(T-1)を同じv8 95:5エンジンで計算。カードの5大統合バー（長期トレンド位置・出来高・売買代金の流れ・相対強度・モメンタム・バリュエーション）はすべて100点の総合点に反映され、サポート参考帯のみスコア対象外の参考情報です。']
     ],
     zh: [
-      ['<b>v8 TrendFlow 100 分</b> — 6 大核心因子：① 200 日均线上方 ② 250 日高低区间内位置 ③ 50 日均线 &gt; 200 日均线 ④ 5日/20日成交量比 ⑤ 5日/20日成交额趋势 ⑥ 当日成交量比。将 z 标准化均值经 100 × sigmoid(2.2 × z_bar) 映射，并在“200 日均线下方且 250 日位置 30~60%”时扣 −8 分。'],
-      ['<b>等级</b> — 韩国 S ≥ 78.69 / A ≥ 51.83 / B ≥ 31.14；其余 9 个市场 S ≥ 73.88 / A ≥ 64.77 / B ≥ 33.73；其下为 C。门槛为训练区间 15/35/65 分位，固定后在样本外验证（韩国 5 年 2022~2026 · 美国 10 年 2017~2026）。'],
+      ['<b>v8 TrendFlow 95:5 综合 100 分</b> — <b>TrendFlow 95%</b>（6 大核心因子：① 200 日均线上方 ② 250 日高低区间内位置 ③ 50 日均线 &gt; 200 日均线 ④ 5日/20日成交量比 ⑤ 5日/20日成交额趋势 ⑥ 当日成交量比；z 标准化均值经 100 × sigmoid(2.2 × z_bar) 映射，在“200 日均线下方且 250 日位置 30~60%”时扣 −8 分）＋ <b>辅助 5%</b>（相对强度 RS·动量 RSI·估值 PER/PBR 三轴均值 0~100）。卡片的 5 大统一条形为长期趋势位置 47.5%·成交量·成交额流向 47.5%·相对强度 1.67%·动量 1.67%·估值 1.66%。'],
+      ['<b>等级</b> — 韩国 S ≥ 77.62 / A ≥ 51.46 / B ≥ 32.04；其余 9 个市场 S ≥ 73.22 / A ≥ 64.32 / B ≥ 34.15；其下为 C。门槛为训练区间 15/35/65 分位，固定后在样本外验证（韩国 5 年 2022~2026 · 美国 10 年 2017~2026）。'],
       ['<b>目标·止损·持有</b> — 目标 = 收盘 × 1.10（+10%）· 止损 = 收盘 × 0.90（−10%）· 最长持有 60 天 · 盈亏比 1.00。支撑参考区为 5 日/20 日均线区间供参考，收盘落入区间内即记为追踪器入场信号。'],
       ['<b>ETF·新上市</b> — ETF·杠杆产品同样以 6 个因子评分；杠杆/反向 ETF 最高 B 级并附波动损耗警示。上市不足 120 个交易日时缺失因子按中性（0）处理并显示“上市初期”提示。'],
-      ['<b>等级变动(Tier Movers)·参考信息</b> — 最新收盘日(T)与上一交易日(T-1)用同一 v8 引擎计算。相对强度、资金供需、估值、RSI、布林带为卡片参考信息，不计入评分。']
+      ['<b>等级变动(Tier Movers)·5 大综合评分</b> — 最新收盘日(T)与上一交易日(T-1)用同一 v8 95:5 引擎计算。卡片的 5 大统一条形（长期趋势位置·成交量·成交额流向·相对强度·动量·估值）全部计入 100 分总分，仅支撑参考区为不计分的参考信息。']
     ],
     id: [
-      ['<b>v8 TrendFlow 100 poin</b> — 6 fitur inti: ① di atas MA 200 hari ② posisi dalam rentang 250 hari ③ MA 50 &gt; MA 200 ④ rasio volume 5/20 hari ⑤ tren nilai transaksi 5/20 hari ⑥ rasio volume hari ini. Rata-rata z dipetakan ke 100 × sigmoid(2.2 × z_bar) dengan penalti −8 saat harga di bawah MA 200 dan berada di zona 30–60% rentang 250 hari.'],
-      ['<b>Peringkat</b> — Korea S ≥ 78.69 / A ≥ 51.83 / B ≥ 31.14; sembilan pasar lain S ≥ 73.88 / A ≥ 64.77 / B ≥ 33.73; di bawahnya C. Batas adalah persentil 15/35/65 periode latih yang dibekukan lalu diuji out-of-sample (Korea 5 tahun 2022–2026, AS 10 tahun 2017–2026).'],
+      ['<b>v8 TrendFlow 95:5 terpadu 100 poin</b> — <b>TrendFlow 95%</b> (6 fitur inti: ① di atas MA 200 hari ② posisi dalam rentang 250 hari ③ MA 50 &gt; MA 200 ④ rasio volume 5/20 hari ⑤ tren nilai transaksi 5/20 hari ⑥ rasio volume hari ini; rata-rata z dipetakan ke 100 × sigmoid(2.2 × z_bar), penalti −8 saat harga di bawah MA 200 dan di zona 30–60% rentang 250 hari) + <b>5% tambahan</b> (rata-rata kekuatan relatif RS, momentum RSI, valuasi PER/PBR 0–100). Lima batang terpadu: posisi tren jangka panjang 47.5% · volume &amp; arus nilai transaksi 47.5% · kekuatan relatif 1.67% · momentum 1.67% · valuasi 1.66%.'],
+      ['<b>Peringkat</b> — Korea S ≥ 77.62 / A ≥ 51.46 / B ≥ 32.04; sembilan pasar lain S ≥ 73.22 / A ≥ 64.32 / B ≥ 34.15; di bawahnya C. Batas adalah persentil 15/35/65 periode latih yang dibekukan lalu diuji out-of-sample (Korea 5 tahun 2022–2026, AS 10 tahun 2017–2026).'],
       ['<b>Target · stop · hold</b> — target = penutupan × 1.10 (+10%) · stop = penutupan × 0.90 (−10%) · maksimal 60 hari · R/R 1.00. Zona support adalah pita MA 5/20 hari untuk referensi; penutupan di dalam pita dicatat sebagai sinyal masuk tracker.'],
       ['<b>ETF · IPO baru</b> — ETF dan produk leverage memakai 6 fitur yang sama; ETF leverage/inverse dibatasi peringkat B dengan peringatan peluruhan volatilitas. IPO < 120 sesi: fitur hilang dianggap netral (0) dan menampilkan info “IPO baru”.'],
-      ['<b>Tier Movers · info referensi</b> — penutupan terbaru (T) dan sesi sebelumnya (T-1) dihitung dengan mesin v8 yang sama. Kekuatan relatif, arus, valuasi, RSI, dan Bollinger adalah referensi di kartu dan tidak masuk ke skor.']
+      ['<b>Tier Movers · 5 skor terpadu</b> — penutupan terbaru (T) dan sesi sebelumnya (T-1) dihitung dengan mesin v8 95:5 yang sama. Kelima batang terpadu (posisi tren jangka panjang · volume &amp; arus nilai transaksi · kekuatan relatif · momentum · valuasi) masuk ke total 100 poin; hanya zona support yang tetap referensi di luar skor.']
     ]
   };
   function rulesList() {
@@ -2290,108 +2295,78 @@
     var len = String(txt).length;
     return len <= 9 ? 11.5 : (len <= 12 ? 11 : (len <= 15 ? 10.25 : (len <= 19 ? 9.5 : 8.8)));
   }
-  /* ================= 참고 지표 (점수 미반영) =================
-     v8 TrendFlow 등급·총점은 위 6대 지표 점수로만 산정한다.
-     상대강도·모멘텀·가치·수급은 투자자들이 함께 보는 참고 지표로, 점수에는 넣지 않고
-     게이지·상태 배지로만 표시한다 (등급 점수 미반영). */
-  function refClampPct(v) { return Math.max(0, Math.min(100, Math.round(v))); }
-  function refSigned(v) {
-    if (v == null || !isFinite(Number(v))) return '—';
-    var n = Number(v);
-    return (n > 0 ? '+' : (n < 0 ? '-' : '')) + group3(Math.abs(n));
+  /* ================= 5대 통합 점수 (95:5) =================
+     v8 TrendFlow 95% + 보조 3축(상대강도·모멘텀·가치) 5% = 100% 통합 점수.
+     카드·스코어카드 PNG에서는 5개의 같은 양식 가로 막대로만 보여 준다. */
+  function fmtWt(w) {
+    var n = Number(w);
+    if (!isFinite(n)) return '';
+    return (Math.round(n * 100) / 100).toFixed(2).replace(/\.?0+$/, '') + '%';
   }
-  function refMetrics(s) {
-    var lg = state.lang, f = s.flow || {}, rs = s.rs || {}, val = s.valuation || {}, ind = s.indicators || {};
-    var mom = (s.signals && s.signals.momentum) || {};
-    var out = [];
-    /* 1) 상대강도 — 지수 대비 10일·20일 평균 초과수익(%p) */
-    var ex = rs.excess_avg_pp, ex10 = rs.excess10_pp, ex20 = rs.excess20_pp;
-    var bench = langField(rs, 'benchmark_label') || (lg === 'ko' ? '지수' : (lg === 'ja' || lg === 'zh' ? '指数' : (lg === 'id' ? 'indeks' : 'index')));
-    var idxDown = (rs.idx20_pct != null && rs.ret20_pct != null && rs.idx20_pct < 0 && rs.ret20_pct > 0)
-      || (rs.idx10_pct != null && rs.ret10_pct != null && rs.idx10_pct < 0 && rs.ret10_pct > 0);
-    var rsTone = ex == null ? 'neutral' : ((idxDown || ex >= 3) ? 'good' : (ex <= -2 ? 'bad' : 'neutral'));
-    out.push({
-      key: 'rs', label: t('ref_rs'), tone: rsTone,
-      badge: ex == null ? t('ref_na') : (st(rs, 'state') || t('ref_na')),
-      value: ex == null ? '—' : fmtPp(ex),
-      gauge: ex == null ? 50 : refClampPct(50 + ex * 5),
-      sub: (ex == null || ex10 == null || ex20 == null) ? t('ref_rs_na') : t('ref_vs_idx', { a: fmtPp(ex10), b: fmtPp(ex20), bench: bench })
+  function unifiedRows(s) {
+    var rows = (s && s.unified) || [];
+    if (!rows.length) return [];
+    var rs = s.rs || {}, val = s.valuation || {}, ind = s.indicators || {}, mom = (s.signals && s.signals.momentum) || {};
+    var isEtf = val.basis === 'etf' || (s.kind && s.kind !== 'stock');
+    return rows.map(function (u) {
+      var r = { key: u.key, score: Number(u.score) || 0, weight: u.weight, label: '', sub: '' };
+      if (u.key === 'trend') { r.label = t('u_trend'); r.sub = t('u_trend_sub'); }
+      else if (u.key === 'flow') { r.label = t('u_flow'); r.sub = t('u_flow_sub'); }
+      else if (u.key === 'rs') {
+        r.label = t('u_rs');
+        r.sub = rs.excess_avg_pp == null ? t('u_na') : t('u_rs_sub', { v: fmtPp(rs.excess_avg_pp), a: fmtPp(rs.excess10_pp), b: fmtPp(rs.excess20_pp) });
+      } else if (u.key === 'mom') {
+        r.label = t('u_mom');
+        var rsi = (mom.rsi != null && isFinite(Number(mom.rsi))) ? Number(mom.rsi) : ((ind.rsi != null && isFinite(Number(ind.rsi))) ? Number(ind.rsi) : null);
+        r.sub = rsi == null ? t('u_na') : t('u_mom_sub', { rsi: rsi.toFixed(1), r: rs.ret20_pct != null ? signedPct(rs.ret20_pct) : t('u_na') });
+      } else if (u.key === 'val') {
+        r.label = t('u_val');
+        if (isEtf) r.sub = t('u_val_etf_sub');
+        else if (val.rel != null) r.sub = t('u_val_sub', { rel: Number(val.rel).toFixed(2), per: (val.per != null && Number(val.per) > 0) ? Number(val.per).toFixed(2) + 'x' : '—', pbr: (val.pbr != null && Number(val.pbr) > 0) ? Number(val.pbr).toFixed(2) + 'x' : '—' });
+        else r.sub = st(val, 'value_state') || t('u_na');
+      }
+      return r;
     });
-    /* 2) 모멘텀 — RSI(14) + 20일 수익률 */
-    var rsi = (mom.rsi != null && isFinite(Number(mom.rsi))) ? Number(mom.rsi) : ((ind.rsi != null && isFinite(Number(ind.rsi))) ? Number(ind.rsi) : null);
-    var momTone = 'neutral';
-    if (rsi != null) {
-      if (rsi >= 50 && rsi <= 68) momTone = 'good';
-      else if (rsi >= 75 || rsi < 35) momTone = 'bad';
-      else if (rsi > 68) momTone = 'warn';
-    }
-    out.push({
-      key: 'mom', label: t('ref_mom'), tone: momTone,
-      badge: st(mom, 'state') || (rsi != null ? 'RSI ' + rsi.toFixed(1) : t('ref_na')),
-      value: rsi == null ? '—' : 'RSI ' + rsi.toFixed(1),
-      gauge: rsi == null ? 50 : refClampPct(rsi),
-      sub: rs.ret20_pct != null ? t('ref_20d', { v: signedPct(rs.ret20_pct) }) : t('ref_na')
-    });
-    /* 3) 가치 — PER·PBR (업종 평균 대비 배수) */
-    var isEtfRef = s.kind === 'etf' || s.model === 'etf4' || val.basis === 'etf';
-    var rel = val.rel, per = val.per, pbr = val.pbr;
-    var valTone = rel == null ? 'neutral' : (rel <= 0.8 ? 'good' : (rel >= 1.25 ? 'bad' : 'neutral'));
-    var valTxt = isEtfRef ? '—' : ((per != null && Number(per) > 0 ? 'PER ' + Number(per).toFixed(2) + 'x' : 'PER —') + ' · ' + (pbr != null && Number(pbr) > 0 ? 'PBR ' + Number(pbr).toFixed(2) + 'x' : 'PBR —'));
-    out.push({
-      key: 'val', label: t('ref_val'), tone: valTone,
-      badge: isEtfRef ? t('ref_etf') : (st(val, 'value_state') || t('ref_na')),
-      value: valTxt,
-      gauge: rel != null ? refClampPct((1.5 - rel) * 100) : 50,
-      sub: isEtfRef ? t('ref_etf_sub') : (rel != null ? t('ref_peer', { v: Number(rel).toFixed(2) }) : t('ref_val_na'))
-    });
-    /* 4) 수급 — KR: 외인·기관 5거래일 순매수 / 그 외 시장: 거래대금 추세 */
-    if (f.model === 'kr_supply') {
-      var both = Number(f.both_buy_days) || 0, single = Number(f.single_buy_days) || 0;
-      var sup = Number(f.supply_score) || 0;
-      var supTone = both >= 3 ? 'good' : ((both + single) >= 3 ? 'warn' : 'bad');
-      out.push({
-        key: 'flow', label: t('ref_flow_kr'), tone: supTone,
-        badge: st(f, 'supply_state') || t('ref_na'),
-        value: t('ref_flow_net', { f: refSigned(f.foreign_net_sum), o: refSigned(f.organ_net_sum) }),
-        gauge: refClampPct(sup / 15 * 100),
-        sub: t('ref_flow_net_sub')
-      });
-    } else {
-      var tvt = f.tv_trend_ratio_pct;
-      var flowTone = tvt == null ? 'neutral' : (tvt >= 125 ? 'good' : (tvt < 85 ? 'bad' : 'neutral'));
-      out.push({
-        key: 'flow', label: t('ref_flow_vol'), tone: flowTone,
-        badge: tvShort(f) || st(f, 'tv_state') || t('ref_na'),
-        value: tvt == null ? '—' : Math.round(Number(tvt)) + '%',
-        gauge: tvt == null ? 50 : refClampPct(Number(tvt) / 2),
-        sub: t('ref_flow_vol_sub', { v: f.volume_ratio_pct != null ? Math.round(Number(f.volume_ratio_pct)) + '%' : '—' })
-      });
-    }
-    return out;
+  }
+  function unifiedRowHTML(u) {
+    var w = Math.max(3, Math.min(100, Math.round(u.score)));
+    return '<div class="ubar" data-key="' + esc(u.key) + '">' +
+      '<div class="ubar-top"><span class="ubar-lab">' + esc(u.label) + '</span>' +
+      '<span class="ubar-wt">' + esc(fmtWt(u.weight)) + '</span>' +
+      '<span class="ubar-num">' + fmtScore(u.score) + '</span></div>' +
+      '<div class="ubar-track" role="img" aria-label="' + esc(u.label + ' ' + fmtScore(u.score) + ' / 100') + '"><span class="ubar-fill" style="width:' + w + '%"></span></div>' +
+      '<div class="ubar-sub">' + esc(u.sub) + '</div>' +
+    '</div>';
+  }
+  function unifiedJudgeText(s, u) {
+    if (u.key === 'trend') return [judgeTextV8(s, 'abv200'), judgeTextV8(s, 'pos250'), judgeTextV8(s, 'a50')].join(' · ');
+    if (u.key === 'flow') return [judgeTextV8(s, 'vr5'), judgeTextV8(s, 'tvt'), judgeTextV8(s, 'dayvol')].join(' · ');
+    if (u.key === 'rs') return judgeText(s, 'rs');
+    if (u.key === 'mom') return judgeText(s, 'momentum');
+    return judgeText(s, 'value');
+  }
+  function unifiedJudgeRowHTML(s, u) {
+    return '<div class="judge-row"><span class="j-label">' + esc(u.label) + '</span><span class="j-desc">' + esc(unifiedJudgeText(s, u)) + '</span><span class="j-score">' + fmtScore(u.score) + '/100</span></div>';
   }
   function cardHTML(s) {
     var lv = s.levels, cur = s.currency;
     var isEtf = s.model === 'etf4';
-    var keys = axisKeys(s);
-    var axes = keys.map(function (k) {
-      var val = s.breakdown[k], max = s.breakdown_max[k];
-      var w = max ? Math.max(3, Math.min(100, Math.round(val / max * 100))) : 0;
-      return '<div class="axis"><span class="ax-label">' + esc(axisShort(k)) + '</span><span class="ax-track"><span class="ax-fill" style="width:' + w + '%"></span></span><span class="ax-num">' + fmtScore(val) + '/' + max + '</span></div>';
-    }).join('');
+    var uniRows = unifiedRows(s);
+    var uniHTML = uniRows.length
+      ? '<div class="card-sec-title">' + esc(t('sec_unified')) + '</div><div class="ubars">' + uniRows.map(unifiedRowHTML).join('') + '</div>'
+      : (function () {
+          var keys = axisKeys(s);
+          var axes = keys.map(function (k) {
+            var val = s.breakdown[k], max = s.breakdown_max[k];
+            var w = max ? Math.max(3, Math.min(100, Math.round(val / max * 100))) : 0;
+            return '<div class="axis"><span class="ax-label">' + esc(axisShort(k)) + '</span><span class="ax-track"><span class="ax-fill" style="width:' + w + '%"></span></span><span class="ax-num">' + fmtScore(val) + '/' + max + '</span></div>';
+          }).join('');
+          return '<div class="card-sec-title">' + esc(isEtf ? t('sec_axes4') : t('sec_axes5')) + '</div><div class="axes">' + axes + '</div>';
+        })();
     var pts = ['trend', 'flow', 'value', 'indicators'].map(function (k) {
       var p = (s.phrases[state.lang] || s.phrases.ko)[k];
       return '<div class="point"><span class="pt-tag">' + esc(p.tag) + '</span><span class="pt-text">' + esc(p.text) + '</span></div>';
     }).join('');
-    var refHTML = '<div class="card-sec-title">' + esc(t('ref_title')) + '</div><div class="ref-grid">' +
-      refMetrics(s).map(function (r) {
-        return '<div class="ref-item ' + r.tone + '">' +
-          '<div class="ref-top"><span class="ref-lab">' + esc(r.label) + '</span><span class="ref-pill">' + esc(r.badge) + '</span></div>' +
-          '<div class="ref-val">' + esc(r.value) + '</div>' +
-          '<div class="ref-track" role="img" aria-label="' + esc(r.label + ' ' + r.gauge + '%') + '"><span class="ref-fill" style="width:' + Math.max(4, r.gauge) + '%"></span></div>' +
-          '<div class="ref-sub">' + esc(r.sub) + '</div>' +
-        '</div>';
-      }).join('') + '</div>' +
-      '<div class="ref-note">' + esc(t('ref_note')) + '</div>';
     var notices = langList(s, 'notices');
     var warnHTML = notices.length ? '<div class="card-notices">' + notices.map(function (n) {
       return '<div class="notice ' + (s.flags.leveraged ? 'warn' : 'info') + '">' + (s.flags.leveraged ? '⚠ ' : 'ℹ ') + esc(n) + '</div>';
@@ -2434,8 +2409,7 @@
     '</div>' +
     '<div class="lv-note">' + esc(t('lv_note', { avg: price(lv.support_avg, cur), res: pct1(lv.pct_to_resistance_from_support), exit: pct1(lv.pct_to_exit_from_support), rr: lv.risk_reward.toFixed(2), basis: langField(lv, 'resistance_basis') })) + '</div>' +
     warnHTML +
-    '<div class="card-sec-title">' + esc(isEtf ? t('sec_axes4') : t('sec_axes5')) + '</div><div class="axes">' + axes + '</div>' +
-    refHTML +
+    uniHTML +
     '<div class="card-sec-title">' + esc(t('sec_points')) + '</div><div class="points">' + pts + '</div>' +
     '<div class="card-foot">' + esc(t('card_disclaimer')) + '</div>' +
     '<div class="card-brand"><span>STOCKTIER GLOBAL · stocktierglobal.com</span><span>' + esc(t('as_of')) + ' ' + esc(s.base_date) + '</span></div>';
@@ -2524,10 +2498,15 @@
     }
     return parts.join(' · ');
   }
-  function verdictHTML(s) {
-    var rows = axisKeys(s).map(function (k) {
+  function judgeRowsHTML(s) {
+    var uni = unifiedRows(s);
+    if (uni.length) return uni.map(function (u) { return unifiedJudgeRowHTML(s, u); }).join('');
+    return axisKeys(s).map(function (k) {
       return '<div class="judge-row"><span class="j-label">' + esc(axisName(k, s)) + '</span><span class="j-desc">' + esc(judgeText(s, k)) + '</span><span class="j-score">' + fmtScore(s.breakdown[k]) + '/' + s.breakdown_max[k] + '</span></div>';
     }).join('');
+  }
+  function verdictHTML(s) {
+    var rows = judgeRowsHTML(s);
     var notes = langList(s, 'notes');
     var notices = langList(s, 'notices');
     return '<h3>' + esc(s.model === 'etf4' ? t('verdict_title4') : t('verdict_title')) + '<span class="pill">' + esc(s.grade + ' · ' + fmtScore(s.score) + ' / 100') + '</span></h3>' +
@@ -2542,9 +2521,7 @@
     var en = state.lang === 'en', lg = state.lang;
     function cell(label, val, sub) { return '<div class="cell"><label>' + label + '</label><b>' + val + '</b>' + (sub ? '<small>' + sub + '</small>' : '') + '</div>'; }
     function ma(vv) { return vv != null ? price(vv, cur) : esc(t('m_na')); }
-    var rows = axisKeys(s).map(function (k) {
-      return '<div class="judge-row"><span class="j-label">' + esc(axisName(k, s)) + '</span><span class="j-desc">' + esc(judgeText(s, k)) + '</span><span class="j-score">' + fmtScore(s.breakdown[k]) + '/' + s.breakdown_max[k] + '</span></div>';
-    }).join('');
+    var rows = judgeRowsHTML(s);
     var flowVal = lg === 'ko' ? ('동반 ' + f.both_buy_days + '일 · 단독 ' + f.single_buy_days + '일')
       : (lg === 'en' ? ('both ' + f.both_buy_days + 'd · single ' + f.single_buy_days + 'd')
         : (lg === 'ja' ? ('同時 ' + f.both_buy_days + '日 · 単独 ' + f.single_buy_days + '日')
@@ -2776,9 +2753,6 @@
     ctx.fillStyle = fg; ctx.textAlign = 'left'; ctx.fillText(text, x + pad, y + Math.round(h * 0.66));
     return w;
   }
-  function refToneHex(tone) {
-    return ({ good: '#34D399', warn: '#FACC15', bad: '#FB7185', neutral: '#94A3B8' })[tone] || '#94A3B8';
-  }
   /* 한 줄에 맞춰 글자 크기를 줄이고(최소 10px), 그래도 넘치면 말줄임(…) 처리 */
   function fitEllipsis(ctx, text, weight, size, family, maxWidth) {
     var s = size;
@@ -2827,6 +2801,55 @@
     }
     return best ? best.lines : null;
   }
+  /* 5대 통합 점수 가로 막대 (스코어카드 PNG · 모션 카드 공용) */
+  function drawUnifiedSection(ctx, m, plan, unis, g, W, PAD, innerW, rv) {
+    var headA = (rv && rv.headA != null) ? rv.headA : 1;
+    if (headA > 0) {
+      ctx.save(); ctx.globalAlpha = headA;
+      ctx.textAlign = 'left'; ctx.fillStyle = '#94A3B8'; ctx.font = '800 ' + m.axisHeadFs + 'px ' + MONO;
+      spaced(ctx, t('png_unified'), PAD, plan.uniHeadY, 2);
+      ctx.restore();
+    }
+    unis.forEach(function (u, i) {
+      var r = rv ? rv(i) : { a: 1, p: 1 };
+      if (!r || r.a <= 0) return;
+      var ry = plan.uniTop + i * m.uniRowH;
+      var labY = ry + Math.round(m.uniLabelFs * 0.86);
+      ctx.save();
+      ctx.globalAlpha = r.a;
+      var scoreTxt = fmtScore(u.score), wtTxt = fmtWt(u.weight);
+      ctx.font = '800 ' + m.uniScoreFs + 'px ' + MONO;
+      var sw = ctx.measureText(scoreTxt).width;
+      ctx.font = '700 ' + m.uniWeightFs + 'px ' + MONO;
+      var ww = ctx.measureText(wtTxt).width;
+      var chipW = ww + 20, chipH = Math.round(m.uniWeightFs * 1.7);
+      var chipX = W - PAD - sw - 12 - chipW, chipY = labY - Math.round(chipH * 0.72);
+      rr(ctx, chipX, chipY, chipW, chipH, chipH / 2); ctx.fillStyle = 'rgba(255,255,255,.06)'; ctx.fill();
+      ctx.strokeStyle = 'rgba(255,255,255,.12)'; ctx.lineWidth = 1.2; ctx.stroke();
+      ctx.textAlign = 'center'; ctx.fillStyle = '#94A3B8'; ctx.font = '700 ' + m.uniWeightFs + 'px ' + MONO;
+      ctx.fillText(wtTxt, chipX + chipW / 2, chipY + Math.round(chipH * 0.70));
+      ctx.textAlign = 'right'; ctx.fillStyle = '#F8FAFC'; ctx.font = '800 ' + m.uniScoreFs + 'px ' + MONO;
+      var shown = (r.p >= 1) ? scoreTxt : String(Math.round(u.score * r.p));
+      ctx.fillText(shown, W - PAD, labY);
+      var labFit = fitEllipsis(ctx, u.label, '800', m.uniLabelFs, FONT, Math.max(120, chipX - 18 - PAD));
+      ctx.textAlign = 'left'; ctx.fillStyle = '#E2E8F0'; ctx.font = '800 ' + labFit.fs + 'px ' + FONT;
+      ctx.fillText(labFit.text, PAD, labY);
+      var barY = ry + Math.round(m.uniLabelFs * 1.2) + 2, bh = m.uniBarH, tw = innerW;
+      rr(ctx, PAD, barY, tw, bh, bh / 2); ctx.fillStyle = 'rgba(255,255,255,.08)'; ctx.fill();
+      var frac = Math.max(0, Math.min(1, u.score / 100)) * r.p;
+      if (frac > 0.001) {
+        var fw = Math.max(bh, tw * frac);
+        var fg = ctx.createLinearGradient(PAD, 0, PAD + fw, 0); fg.addColorStop(0, g.c); fg.addColorStop(1, '#ffffff');
+        rr(ctx, PAD, barY, fw, bh, bh / 2); ctx.fillStyle = fg; ctx.fill();
+      }
+      if (m.uniSubFs > 0) {
+        var subFit = fitEllipsis(ctx, u.sub, '600', m.uniSubFs, FONT, innerW);
+        ctx.fillStyle = '#94A3B8'; ctx.font = '600 ' + subFit.fs + 'px ' + FONT;
+        ctx.fillText(subFit.text, PAD, barY + bh + Math.round(subFit.fs * 1.35));
+      }
+      ctx.restore();
+    });
+  }
   function drawScorecard(s) {
     var W = 1080, H = 1350, PAD = 56;
     var c = $('pngCanvas'); c.width = W; c.height = H;
@@ -2866,12 +2889,10 @@
     ];
     var noteTxt = t('lv_note', { avg: price(lv.support_avg, cur), res: pct1(lv.pct_to_resistance_from_support), exit: pct1(lv.pct_to_exit_from_support), rr: lv.risk_reward.toFixed(2), basis: langField(lv, 'resistance_basis') });
     var notices = langList(s, 'notices').slice(0, 3);
-    var keys = axisKeys(s);
+    var unis = unifiedRows(s);
     var phraseSet = s.phrases[state.lang] || s.phrases.ko;
     var pointDefs = [];
     ['trend', 'flow', 'value', 'indicators'].forEach(function (pk) { if (phraseSet[pk]) pointDefs.push(phraseSet[pk]); });
-    var refs = refMetrics(s);
-    var refTitleTxt = t('ref_title'), refNoteTxt = t('ref_shortnote');
 
     /* ---- metrics: t = 0 generous (fills 1350 canvas) .. 1 compact (worst-case fallback) ---- */
     function metrics(t, ex) {
@@ -2879,28 +2900,26 @@
       function I(a, b) { return Math.round(a + (b - a) * t); }
       function F(a, b) { return a + (b - a) * t; }
       return {
-        bs: I(164, 152), by: 104, bRad: I(32, 30), gradeFs: I(116, 108), tierFs: I(15, 14), tierGap: 5,
-        GR: I(78, 68), ring: I(17, 15), scoreFs: I(52, 44), capFs: I(18, 16), asOfFs: I(23, 20), asOfPad: I(34, 30),
+        bs: I(156, 148), by: 104, bRad: I(32, 30), gradeFs: I(112, 104), tierFs: I(15, 14), tierGap: 5,
+        GR: I(74, 66), ring: I(16, 14), scoreFs: I(48, 42), capFs: I(18, 16), asOfFs: I(23, 20), asOfPad: I(32, 28),
         railGap: I(24, 20),
         nameFs: I(64, 58), pillFs: I(20, 19), pillH: I(38, 36), pillStep: I(44, 42), pillY: I(194, 192),
-        priceFs: I(58, 52), chgFs: I(27, 25), prevFs: I(21, 20), priceGap: I(58, 54), prevGap: I(32, 30), topPad: I(64, 52),
-        boxH: I(152, 128), boxGap: I(18, 16), boxRad: 18,
+        priceFs: I(58, 52), chgFs: I(27, 25), prevFs: I(21, 20), priceGap: I(50, 46), prevGap: I(28, 28), topPad: I(54, 46),
+        boxH: I(140, 124), boxGap: I(18, 16), boxRad: 18,
         lvLabelFs: I(20, 19), lvValueFs: I(33, 30), lvSubFs: I(20, 19),
         noteFs: I(20, 19),
         noticeFs: F(19, 17.5), noticeLh: I(24, 22), noticePad: I(16, 8), noticeGap: I(6, 5) + (ex.gN || 0),
-        axisHeadFs: I(18, 17), rowH: I(48, 42), axisLabelFs: I(23, 21), barH: I(16, 14), axisScoreFs: I(22, 20),
-        pointFs: F(23, 20.5), pointLh: F(31, 25.5), pointTagGap: 12,
-        refLabelFs: I(13, 11), refValFs: I(20, 16), refBadgeFs: I(12, 10.5), refSubFs: I(11.5, 10),
-        refNoteFs: I(14, 12), refBarH: I(6, 5), refH: I(95, 72), refGap: 8, refPadX: 10,
-        g1: I(26, 8) + (ex.g1 || 0),
-        g2: I(22, 10) + (ex.g2 || 0),
+        axisHeadFs: I(18, 17),
+        uniLabelFs: I(25, 21), uniScoreFs: I(26, 22), uniWeightFs: I(17, 15), uniBarH: I(15, 12), uniSubFs: 0, uniRowH: I(64, 50),
+        pointFs: F(22, 20), pointLh: F(28, 25), pointTagGap: 12,
+        g1: I(22, 8) + (ex.g1 || 0),
+        g2: I(20, 10) + (ex.g2 || 0),
         gNN: I(10, 3) + (ex.gNN || 0),
-        g3: I(30, 8) + (ex.g3 || 0),
-        g3b: I(12, 5) + (ex.g3b || 0),
-        g4: I(24, 12) + (ex.g4 || 0),
-        gRef: I(26, 18) + (ex.gRef || 0),
-        g4b: I(12, 4) + (ex.g4b || 0),
-        gItem: I(14, 3) + (ex.gItem || 0)
+        g3: I(44, 12) + (ex.g3 || 0),
+        g3b: I(14, 6) + (ex.g3b || 0),
+        g4: I(28, 14) + (ex.g4 || 0),
+        g4b: I(10, 4) + (ex.g4b || 0),
+        gItem: I(11, 3) + (ex.gItem || 0)
       };
     }
 
@@ -2960,39 +2979,13 @@
         });
       }
 
-      /* axes */
-      p.axisHeadY = Math.round(yc + m.g3);
-      p.rowsTop = Math.round(p.axisHeadY + m.g3b);
-      p.axesBottom = p.rowsTop + keys.length * m.rowH;
-
-      /* reference metrics (not scored) — axes 바로 아래, 핵심 투자 포인트 위 */
-      p.refHeadY = Math.round(p.axesBottom + m.g4);
-      p.refTop = Math.round(p.refHeadY + m.g3b);
-      p.refW = (innerW - m.refGap * 3) / 4;
-      p.refBaseH = m.refH;
-      p.refPadX = m.refPadX;
-      p.refSubLh = Math.round(m.refSubFs * 1.3);
-      p.refSubFit = [];
-      var refSubMaxLines = 1, refTw = p.refW - m.refPadX * 2;
-      refs.forEach(function (rf) {
-        ctx.font = '600 ' + m.refSubFs + 'px ' + FONT;
-        var fs2 = m.refSubFs;
-        while (fs2 > 10.5 && ctx.measureText(rf.sub).width > refTw) { fs2 -= 0.5; ctx.font = '600 ' + fs2 + 'px ' + FONT; }
-        if (ctx.measureText(rf.sub).width <= refTw) {
-          p.refSubFit.push({ lines: [rf.sub], fs: fs2 });
-        } else {
-          ctx.font = '600 ' + m.refSubFs + 'px ' + FONT;
-          var rlines = wrapNatural2(ctx, rf.sub, refTw) || wrapBalanced2(ctx, rf.sub, refTw) || wrapLines(ctx, rf.sub, refTw);
-          if (rlines.length > 2) { rlines = rlines.slice(0, 2); rlines[1] = rlines[1].replace(/\s*\S$/, '') + '…'; }
-          p.refSubFit.push({ lines: rlines, fs: m.refSubFs });
-          if (rlines.length > refSubMaxLines) refSubMaxLines = rlines.length;
-        }
-      });
-      p.refH = m.refH + (refSubMaxLines - 1) * p.refSubLh;
-      p.refBottom = p.refTop + p.refH;
+      /* 5 unified score bars (95:5) */
+      p.uniHeadY = Math.round(yc + m.g3);
+      p.uniTop = Math.round(p.uniHeadY + m.g3b);
+      p.uniBottom = p.uniTop + unis.length * m.uniRowH;
 
       /* key points */
-      p.pointsHeadY = Math.round(p.refBottom + m.gRef);
+      p.pointsHeadY = Math.round(p.uniBottom + m.g4);
       var y = Math.round(p.pointsHeadY + m.g4b);
       p.pointsTop = y;
       p.points = [];
@@ -3027,8 +3020,8 @@
         g1: 22, g2: 8,
         gNN: nN > 0 ? 12 : 0,
         gN: nN > 1 ? 5 * (nN - 1) : 0,
-        g3: 28, g3b: 8, g4: 24, gRef: 24, g4b: 10,
-        gItem: nI > 1 ? 10 * (nI - 1) : 0
+        g3: 32, g3b: 10, g4: 30, g4b: 10,
+        gItem: nI > 1 ? 12 * (nI - 1) : 0
       };
       var ex = {}, rem = slack, open = Object.keys(capMap).filter(function (k) { return capMap[k] > 0; });
       for (var it = 0; it < 5 && rem > 0.5 && open.length; it++) {
@@ -3043,7 +3036,7 @@
       return {
         g1: ex.g1 || 0, g2: ex.g2 || 0, gNN: ex.gNN || 0,
         gN: (nN > 1 && ex.gN) ? ex.gN / (nN - 1) : 0,
-        g3: ex.g3 || 0, g3b: ex.g3b || 0, g4: ex.g4 || 0, gRef: ex.gRef || 0, g4b: ex.g4b || 0,
+        g3: ex.g3 || 0, g3b: ex.g3b || 0, g4: ex.g4 || 0, g4b: ex.g4b || 0,
         gItem: (nI > 1 && ex.gItem) ? ex.gItem / (nI - 1) : 0
       };
     }
@@ -3153,65 +3146,8 @@
       for (var li = 0; li < nb.lines.length; li++) ctx.fillText(nb.lines[li], PAD + 20, nb.y + m.noticeLh + li * m.noticeLh);
     });
 
-    /* ---- axes ---- */
-    ctx.fillStyle = '#94A3B8'; ctx.font = '800 ' + m.axisHeadFs + 'px ' + MONO; spaced(ctx, t('png_axes'), PAD, plan.axisHeadY, 2);
-    /* 지표 이름이 길면(영문 등) 막대 시작 x를 오른쪽으로 밀어 글자·막대 겹침 방지 */
-    ctx.font = '700 ' + m.axisLabelFs + 'px ' + FONT;
-    var axLabW = 0;
-    keys.forEach(function (k) { axLabW = Math.max(axLabW, ctx.measureText(axisName(k, s)).width); });
-    var axColX = PAD + Math.min(340, Math.max(236, Math.ceil(axLabW + 16)));
-    keys.forEach(function (k, i) {
-      var ry = plan.rowsTop + i * m.rowH;
-      var val = s.breakdown[k], max = s.breakdown_max[k];
-      ctx.textAlign = 'left'; ctx.fillStyle = '#CBD5E1'; ctx.font = '700 ' + m.axisLabelFs + 'px ' + FONT;
-      ctx.fillText(axisName(k, s), PAD, ry + Math.round(m.rowH * 0.645));
-      var tx = axColX, tw = W - PAD - axColX - 104;
-      var barY = ry + (m.rowH - m.barH) / 2;
-      rr(ctx, tx, barY, tw, m.barH, m.barH / 2); ctx.fillStyle = 'rgba(255,255,255,.08)'; ctx.fill();
-      var fw = Math.max(m.barH / 2, tw * Math.min(1, val / max));
-      var fg2 = ctx.createLinearGradient(tx, 0, tx + fw, 0); fg2.addColorStop(0, g.c); fg2.addColorStop(1, '#ffffff');
-      rr(ctx, tx, barY, fw, m.barH, m.barH / 2); ctx.fillStyle = fg2; ctx.fill();
-      ctx.textAlign = 'right'; ctx.fillStyle = '#CBD5E1'; ctx.font = '700 ' + m.axisScoreFs + 'px ' + MONO;
-      ctx.fillText(fmtScore(val) + '/' + max, W - PAD, ry + Math.round(m.rowH * 0.645));
-      ctx.textAlign = 'left';
-    });
-
-    /* ---- reference metrics (not scored) ---- */
-    ctx.textAlign = 'left'; ctx.fillStyle = '#94A3B8'; ctx.font = '800 ' + m.axisHeadFs + 'px ' + MONO;
-    spaced(ctx, refTitleTxt, PAD, plan.refHeadY, 2);
-    var refTitleW = ctx.measureText(refTitleTxt).width + 2 * Math.max(0, refTitleTxt.length - 1);
-    var refNoteFit = fitEllipsis(ctx, refNoteTxt, '600', m.refNoteFs, FONT, Math.max(80, innerW - refTitleW - 20));
-    ctx.textAlign = 'right'; ctx.fillStyle = '#64748B'; ctx.font = '600 ' + refNoteFit.fs + 'px ' + FONT;
-    ctx.fillText(refNoteFit.text, W - PAD, plan.refHeadY);
-    refs.forEach(function (rf, ri) {
-      var rx = PAD + ri * (plan.refW + m.refGap), ry = plan.refTop, rw = plan.refW, rh = plan.refH, bh = plan.refBaseH;
-      var toneC = refToneHex(rf.tone);
-      rr(ctx, rx, ry, rw, rh, 14); ctx.fillStyle = 'rgba(255,255,255,.04)'; ctx.fill();
-      ctx.strokeStyle = 'rgba(255,255,255,.09)'; ctx.lineWidth = 1.4; ctx.stroke();
-      var tx0 = rx + m.refPadX, tw = rw - m.refPadX * 2;
-      /* tone dot + label */
-      var labY = ry + Math.round(bh * 0.19);
-      ctx.beginPath(); ctx.arc(tx0 + 4, labY - 4, 4, 0, Math.PI * 2); ctx.fillStyle = toneC; ctx.fill();
-      var labFit = fitEllipsis(ctx, rf.label, '800', m.refLabelFs, FONT, tw - 14);
-      ctx.textAlign = 'left'; ctx.fillStyle = '#94A3B8'; ctx.font = '800 ' + labFit.fs + 'px ' + FONT; ctx.fillText(labFit.text, tx0 + 14, labY);
-      /* headline value */
-      var valFit = fitEllipsis(ctx, rf.value, '800', m.refValFs, MONO, tw);
-      ctx.fillStyle = '#F8FAFC'; ctx.font = '800 ' + valFit.fs + 'px ' + MONO; ctx.fillText(valFit.text, tx0, ry + Math.round(bh * 0.432));
-      /* gauge bar */
-      var barY = ry + Math.round(bh * 0.505), barH = m.refBarH;
-      rr(ctx, tx0, barY, tw, barH, barH / 2); ctx.fillStyle = 'rgba(255,255,255,.08)'; ctx.fill();
-      var fw = Math.max(barH / 2, tw * Math.min(1, Math.max(0, rf.gauge) / 100));
-      var fgr = ctx.createLinearGradient(tx0, 0, tx0 + fw, 0); fgr.addColorStop(0, toneC); fgr.addColorStop(1, '#ffffff');
-      rr(ctx, tx0, barY, fw, barH, barH / 2); ctx.fillStyle = fgr; ctx.fill();
-      /* state badge text */
-      var bdFit = fitEllipsis(ctx, rf.badge, '800', m.refBadgeFs, FONT, tw);
-      ctx.fillStyle = toneC; ctx.font = '800 ' + bdFit.fs + 'px ' + FONT; ctx.fillText(bdFit.text, tx0, ry + Math.round(bh * 0.737));
-      /* sub detail (1~2줄) */
-      var sbFit = plan.refSubFit[ri] || { lines: [rf.sub], fs: m.refSubFs };
-      ctx.fillStyle = '#94A3B8'; ctx.font = '600 ' + sbFit.fs + 'px ' + FONT;
-      var subY = ry + Math.round(bh * 0.905);
-      for (var sli = 0; sli < sbFit.lines.length; sli++) ctx.fillText(sbFit.lines[sli], tx0, subY + sli * plan.refSubLh);
-    });
+    /* ---- 5 unified score bars (95:5) ---- */
+    drawUnifiedSection(ctx, m, plan, unis, g, W, PAD, innerW, null);
 
     /* ---- key points ---- */
     ctx.fillStyle = '#94A3B8'; ctx.font = '800 ' + m.axisHeadFs + 'px ' + MONO; spaced(ctx, t('png_points'), PAD, plan.pointsHeadY, 2);
@@ -3447,7 +3383,7 @@
     ];
     var noteTxt = t('lv_note', { avg: price(lv.support_avg, cur), res: pct1(lv.pct_to_resistance_from_support), exit: pct1(lv.pct_to_exit_from_support), rr: lv.risk_reward.toFixed(2), basis: langField(lv, 'resistance_basis') });
     var notices = langList(s, 'notices').slice(0, 3);
-    var keys = axisKeys(s);
+    var unis = unifiedRows(s);
     var phraseSet = s.phrases[state.lang] || s.phrases.ko;
     var pointDefs = [];
     ['trend', 'flow', 'value', 'indicators'].forEach(function (pk) { if (phraseSet[pk]) pointDefs.push(phraseSet[pk]); });
@@ -3466,7 +3402,8 @@
         lvLabelFs: I(20, 19), lvValueFs: I(33, 30), lvSubFs: I(20, 19),
         noteFs: I(20, 19),
         noticeFs: F(19, 17.5), noticeLh: I(24, 22), noticePad: 16, noticeGap: I(6, 5) + (ex.gN || 0),
-        axisHeadFs: I(18, 17), rowH: I(48, 42), axisLabelFs: I(23, 21), barH: I(16, 14), axisScoreFs: I(22, 20),
+        axisHeadFs: I(18, 17),
+        uniLabelFs: I(26, 21), uniScoreFs: I(27, 22), uniWeightFs: I(17, 15), uniBarH: I(16, 13), uniSubFs: 0, uniRowH: I(70, 50),
         pointFs: F(23, 20.5), pointLh: F(31, 27.5), pointTagGap: 12,
         g1: I(26, 14) + (ex.g1 || 0), g2: I(26, 20) + (ex.g2 || 0), gNN: I(10, 6) + (ex.gNN || 0),
         g3: I(34, 16) + (ex.g3 || 0), g3b: I(12, 8) + (ex.g3b || 0),
@@ -3518,10 +3455,10 @@
           yc += h + (ni < notices.length - 1 ? m.noticeGap : 0);
         });
       }
-      p.axisHeadY = Math.round(yc + m.g3);
-      p.rowsTop = Math.round(p.axisHeadY + m.g3b);
-      p.axesBottom = p.rowsTop + keys.length * m.rowH;
-      p.pointsHeadY = Math.round(p.axesBottom + m.g4);
+      p.uniHeadY = Math.round(yc + m.g3);
+      p.uniTop = Math.round(p.uniHeadY + m.g3b);
+      p.uniBottom = p.uniTop + unis.length * m.uniRowH;
+      p.pointsHeadY = Math.round(p.uniBottom + m.g4);
       var y = Math.round(p.pointsHeadY + m.g4b);
       p.pointsTop = y;
       p.points = [];
@@ -3832,47 +3769,15 @@
       ctx.restore();
     });
 
-    /* ---------- 9) axes ---------- */
+    /* ---------- 9) 5 unified score bars (95:5) ---------- */
     var ahE = mEaseOutCubic(mClamp((tv - 1.42) / 0.22));
-    if (ahE > 0) {
-      ctx.save(); ctx.globalAlpha = ahE; ctx.translate(0, 10 * (1 - ahE));
-      ctx.textAlign = 'left'; ctx.fillStyle = '#94A3B8'; ctx.font = '800 ' + m.axisHeadFs + 'px ' + MONO;
-      spaced(ctx, t('png_axes'), PAD, plan.axisHeadY, 2);
-      ctx.restore();
-    }
-    ctx.font = '700 ' + m.axisLabelFs + 'px ' + FONT;
-    var axLabW = 0;
-    keys.forEach(function (k) { axLabW = Math.max(axLabW, ctx.measureText(axisName(k, s)).width); });
-    var axColX = PAD + Math.min(340, Math.max(236, Math.ceil(axLabW + 16)));
-    keys.forEach(function (k, i) {
+    var uniRv = function (i) {
       var rt0 = 1.46 + i * 0.05;
-      var re = mEaseOutCubic(mClamp((tv - rt0) / 0.22));
-      if (re <= 0) return;
-      var ry = plan.rowsTop + i * m.rowH;
-      var val = s.breakdown[k], max = s.breakdown_max[k];
       var bt0 = 1.52 + i * 0.095;
-      var bp = mEaseOutCubic(mClamp((tv - bt0) / 0.32));
-      ctx.save(); ctx.globalAlpha = re; ctx.translate((1 - re) * -20, 0);
-      ctx.textAlign = 'left'; ctx.fillStyle = '#CBD5E1'; ctx.font = '700 ' + m.axisLabelFs + 'px ' + FONT;
-      ctx.fillText(axisName(k, s), PAD, ry + Math.round(m.rowH * 0.645));
-      var tx = axColX, tw = W - PAD - axColX - 104;
-      var barY = ry + (m.rowH - m.barH) / 2;
-      rr(ctx, tx, barY, tw, m.barH, m.barH / 2); ctx.fillStyle = 'rgba(255,255,255,.08)'; ctx.fill();
-      if (max > 0 && val > 0 && bp > 0.001) {
-        var fw = Math.max(m.barH / 2, tw * Math.min(1, val / max) * bp);
-        var fg2 = ctx.createLinearGradient(tx, 0, tx + fw, 0); fg2.addColorStop(0, g.c); fg2.addColorStop(1, '#ffffff');
-        var fp2 = mClamp((tv - (bt0 + 0.32)) / 0.30);
-        var glow = (tv >= bt0 + 0.32 && fp2 < 1) ? Math.sin(Math.PI * fp2) : 0;
-        ctx.save();
-        if (glow > 0) { ctx.globalAlpha = re * 0.55 * glow; rr(ctx, tx, barY - 4, fw, m.barH + 8, (m.barH + 8) / 2); ctx.fillStyle = 'rgb(' + th.l + ')'; ctx.fill(); ctx.globalAlpha = re; }
-        rr(ctx, tx, barY, fw, m.barH, m.barH / 2); ctx.fillStyle = fg2; ctx.fill();
-        ctx.restore();
-      }
-      var shown = bp >= 1 ? fmtScore(val) : String(Math.round(val * bp));
-      ctx.textAlign = 'right'; ctx.fillStyle = '#CBD5E1'; ctx.font = '700 ' + m.axisScoreFs + 'px ' + MONO;
-      ctx.fillText(shown + '/' + max, W - PAD, ry + Math.round(m.rowH * 0.645));
-      ctx.restore();
-    });
+      return { a: mEaseOutCubic(mClamp((tv - rt0) / 0.22)), p: mEaseOutCubic(mClamp((tv - bt0) / 0.32)) };
+    };
+    uniRv.headA = ahE;
+    if (ahE > 0) drawUnifiedSection(ctx, m, plan, unis, g, W, PAD, innerW, uniRv);
 
     /* ---------- 10) key points ---------- */
     var phE = mEaseOutCubic(mClamp((tv - 1.76) / 0.22));
