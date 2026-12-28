@@ -2281,6 +2281,17 @@
   }
 
   /* ================= movers (ultra-compact) ================= */
+  /* 정렬 규칙 (종합카드 render_tier_changes_card.py 와 100% 동일):
+     1) 상승(▲) 전부 → 하락(▼) 전부
+     2) 상승 그룹: 도달 등급 S→A→B, 같은 도달 등급이면 상승 폭 큰 그룹 먼저 (C→A → B→A)
+        하락 그룹: 이탈 등급 S→A→B, 같은 이탈 등급이면 덜 내려간 그룹 먼저 (A→B → A→C)
+     3) 각 그룹 안 종목은 시가총액 내림차순 (시총 없으면 맨 뒤 → 점수 내림차순 → 티커) */
+  function moverCap(m) {
+    if (m.market_cap != null) return Number(m.market_cap) || 0;
+    var idx = BY[m.market_key] || BY[state.country] || {};
+    var s = idx[m.ticker];
+    return (s && Number(s.market_cap)) || 0;
+  }
   function moverGroups(list) {
     var groups = [], map = {};
     list.forEach(function (m) {
@@ -2292,10 +2303,23 @@
       }
       map[key].items.push(m);
     });
+    groups.forEach(function (g) {
+      g.items.sort(function (a, b) {
+        var ca = moverCap(a), cb = moverCap(b);
+        if (cb !== ca) return cb - ca;
+        var sa = numOr(a.score, 0), sb = numOr(b.score, 0);
+        if (sb !== sa) return sb - sa;
+        return a.ticker < b.ticker ? -1 : (a.ticker > b.ticker ? 1 : 0);
+      });
+    });
     groups.sort(function (a, b) {
       if (a.direction !== b.direction) return a.direction === 'up' ? -1 : 1;
-      if (b.jump !== a.jump) return b.jump - a.jump;
-      return gRank(b.from) - gRank(a.from);
+      if (a.direction === 'up') {
+        if (gRank(b.to) !== gRank(a.to)) return gRank(b.to) - gRank(a.to);
+        return gRank(a.from) - gRank(b.from);
+      }
+      if (gRank(b.from) !== gRank(a.from)) return gRank(b.from) - gRank(a.from);
+      return gRank(b.to) - gRank(a.to);
     });
     return groups;
   }

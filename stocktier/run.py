@@ -353,9 +353,20 @@ def finalize_market(stocks, indices, meta, market_cfg, cfg):
                 "prev_tier": p["grade"], "tier": s["grade"],
                 "direction": "up" if scoring.GRADE_RANK[s["grade"]] > scoring.GRADE_RANK[p["grade"]] else "down",
                 "close": s["close"], "change_pct": s["change_pct"], "currency": s["currency"],
+                "market_cap": s.get("market_cap"),
                 "base_date": s["base_date"], "prev_date": p["date"], "kind": s["kind"],
             })
-    movers.sort(key=lambda m: (0 if m["direction"] == "up" else 1, -abs(scoring.GRADE_RANK[m["tier"]] - scoring.GRADE_RANK[m["prev_tier"]]), -abs(m["score_delta"])))
+    # 정렬 규칙 (웹 등급변동 박스 · 종합카드와 동일):
+    #   상승(▲) 전부 → 하락(▼) 전부, 상승은 도달 등급 S→A→B(동급이면 큰 상승폭 먼저),
+    #   하락은 이탈 등급 S→A→B(동급이면 덜 내려간 쪽 먼저), 각 그룹 안은 시가총액 내림차순.
+    def _mover_key(m):
+        gr = scoring.GRADE_RANK
+        to_r, from_r = gr.get(m["tier"], 0), gr.get(m["prev_tier"], 0)
+        cap = m.get("market_cap") or 0
+        if m["direction"] == "up":
+            return (0, -to_r, from_r, -cap, -(m.get("score") or 0), m["ticker"])
+        return (1, -from_r, -to_r, -cap, -(m.get("score") or 0), m["ticker"])
+    movers.sort(key=_mover_key)
     meta = dict(meta)
     meta["distribution"] = dist
     meta["count"] = len(stocks)
