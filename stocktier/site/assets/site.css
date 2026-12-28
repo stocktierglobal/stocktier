@@ -87,6 +87,17 @@ html[lang="zh"] .lang-switch .hant-btn { display: inline-flex; }
 .site-nav a { color: var(--quiet); font-size: 13px; font-weight: 800; padding: 7px 10px; border-radius: 999px; white-space: nowrap; text-decoration: none; transition: color .12s, background .12s; }
 .site-nav a:hover { color: var(--text); background: var(--panel-2); }
 .site-nav a[aria-current="page"] { color: var(--brand); background: rgba(250, 204, 21, .09); }
+
+/* Track Record nav — subtle gold pill + LIVE dot badge */
+.site-nav a.tr-live { display: inline-flex; align-items: center; gap: 5px; color: #FDE68A; border: 1px solid rgba(250, 204, 21, .42); background: rgba(250, 204, 21, .07); padding: 6px 9px; }
+.site-nav a.tr-live:hover { color: #FFF3C4; background: rgba(250, 204, 21, .13); border-color: rgba(250, 204, 21, .62); }
+.site-nav a.tr-live[aria-current="page"] { color: #FDE047; background: rgba(250, 204, 21, .15); border-color: rgba(250, 204, 21, .7); }
+.tr-live-badge { display: inline-flex; align-items: center; gap: 3px; font-size: 8.5px; font-weight: 900; letter-spacing: .06em; color: #FACC15; line-height: 1; padding: 2px 4px; border-radius: 999px; background: rgba(250, 204, 21, .13); }
+.tr-live-badge i { width: 5px; height: 5px; border-radius: 50%; background: #22C55E; box-shadow: 0 0 6px rgba(34, 197, 94, .9); animation: tr-live-pulse 1.8s ease-in-out infinite; }
+@keyframes tr-live-pulse { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+@media (prefers-reduced-motion: reduce) { .tr-live-badge i { animation: none; } }
+@media (max-width: 520px) { .site-nav a.tr-live { padding: 5px 7px; gap: 4px; } }
+
 .lang-switch { display: inline-flex; align-items: center; gap: 1px; padding: 2px; background: var(--panel); border: 1px solid var(--line); border-radius: 999px; flex: 0 0 auto; }
 .lang-switch button { height: 28px; padding: 0 9px; border: 0; border-radius: 999px; background: none; color: var(--quiet); font: inherit; font-size: 11.5px; font-weight: 800; cursor: pointer; }
 .lang-switch button[aria-pressed="true"] { background: var(--brand); color: var(--brand-ink); }

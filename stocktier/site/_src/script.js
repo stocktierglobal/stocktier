@@ -62,7 +62,7 @@
       tier_A_desc: '중기 흐름과 탄력이 양호한 구간 (눌림 확인 포함)',
       tier_B_desc: '방향 확인이 필요한 중립 구간',
       tier_C_desc: '역배열·상대 약세·수급 이탈이 겹친 약세 구간',
-      tier_S_empty: '오늘은 S등급 종목이 없어요. S는 총점 88점 이상이면서 상대강도·추세 게이트와 정배열까지 모두 충족해야 올라갑니다. 상위 등급에서 후보를 확인해 보세요.',
+      tier_S_empty: '오늘은 S등급 종목이 없어요. S등급은 v8 TrendFlow 점수가 이 시장의 고정 경계(한국 78.69점 · 그 외 73.88점) 이상이어야 합니다. 상위 등급에서 후보를 확인해 보세요.',
       tier_empty: '조건에 맞는 {g}등급 종목이 없어요.',
       cnt_names: '종목', score_pts: '점',
       rules_title: '어떻게 계산했나',
@@ -71,12 +71,12 @@
       detail_share: 'X에 공유', detail_copy: '링크 복사', range_sep: '~', share_text: '{name}({ticker}) {grade}등급 {score}점 · 지지 {sup} · 저항 {res} · 이탈 {exit}', toast_copied: '링크를 복사했어요', x_follow: 'X에서 Stocktier Global 팔로우',
       lv_support: '지지 참고대', lv_resistance: '상단 저항 참고선', lv_exit: '하방 이탈 참고선',
       lv_avg: '평균 {v}', lv_note: '현재가 대비 거리 · 지지 참고대 평균 {avg} 대비 저항 {res}·이탈 {exit} · 손익비 {rr} ({basis})',
-      sec_axes5: '5대 축 점수', sec_axes4: '4대 축 점수', sec_points: '핵심 투자 포인트',
+      sec_axes5: 'TrendFlow 6대 지표 점수', sec_axes4: '4대 축 점수', sec_points: '핵심 투자 포인트',
       card_prev: '전일', card_new: '신규 상장 · {n}거래일', card_lev: '레버리지 3X', card_inv: '인버스 3X',
       tier_word: 'TIER', as_of: '기준일',
-      verdict_title: '5대 축 판정', verdict_title4: '4대 축 판정',
-      basis_btn: '5대 축 판정 · 산출 근거 지표 보기', basis_btn4: '4대 축 판정 · 산출 근거 지표 보기',
-      basis_title: '5대 축 판정 · 산출 근거 지표', basis_title4: '4대 축 판정 · 산출 근거 지표',
+      verdict_title: 'TrendFlow 6대 지표 판정', verdict_title4: '4대 축 판정',
+      basis_btn: 'TrendFlow 6대 지표 판정 · 산출 근거 보기', basis_btn4: '4대 축 판정 · 산출 근거 지표 보기',
+      basis_title: 'TrendFlow 6대 지표 판정 · 산출 근거 지표', basis_title4: '4대 축 판정 · 산출 근거 지표',
       basis_judge: '축별 판정', basis_metrics: '산출 근거 지표', basis_notes: '적용된 게이트·보정', basis_notices: '주의·안내',
       m_price: '현재가', m_mcap: '시가총액', m_tval: '거래대금(당일)', m_sector: '업종·섹터', m_peer_per: '비교 평균 PER', m_peer_pbr: '비교 평균 PBR',
       m_rsi: 'RSI(14)', m_atr: 'ATR(14)', m_vol: '거래량 비율', m_vol_sub: '20일 평균 대비', m_highvol: '고변동성(≥6%)', m_dailyvol: '일간 변동성',
@@ -146,7 +146,7 @@
       tier_A_desc: 'Favorable mid-term trend and momentum (pullback confirmed)',
       tier_B_desc: 'Neutral setup — direction needs confirmation',
       tier_C_desc: 'Weak setup with bearish alignment, relative weakness or outflows',
-      tier_S_empty: 'No S-tier names today. S requires a score of 88+, the RS/trend gates and bullish alignment. Check the top tiers below.',
+      tier_S_empty: 'No S-tier names today. S requires a v8 TrendFlow score at or above this market\'s fixed floor (Korea 78.69, other markets 73.88). Check the top tiers below.',
       tier_empty: 'No {g}-tier instruments match the filter.',
       cnt_names: 'names', score_pts: 'pts',
       rules_title: 'How it is calculated',
@@ -155,12 +155,12 @@
       detail_share: 'Share on X', detail_copy: 'Copy link', range_sep: '–', share_text: '{name} ({ticker}) · {grade} tier, {score} pts · Support {sup} · Resistance {res} · Exit {exit}', toast_copied: 'Link copied', x_follow: 'Follow Stocktier Global on X',
       lv_support: 'Support zone', lv_resistance: 'Resistance line', lv_exit: 'Downside exit line',
       lv_avg: 'Avg {v}', lv_note: 'Distance vs current price · vs support average {avg}: resistance {res}, exit {exit} · R/R {rr} ({basis})',
-      sec_axes5: '5-AXIS SCORES', sec_axes4: '4-AXIS SCORES', sec_points: 'KEY POINTS',
+      sec_axes5: '6 TRENDFLOW FEATURE SCORES', sec_axes4: '4-AXIS SCORES', sec_points: 'KEY POINTS',
       card_prev: 'Prev', card_new: 'NEW LISTING · {n}D', card_lev: 'LEVERAGED 3X', card_inv: 'INVERSE 3X',
       tier_word: 'TIER', as_of: 'As of',
-      verdict_title: '5-Axis Verdict', verdict_title4: '4-Axis Verdict',
-      basis_btn: 'View 5-axis verdict & calculation metrics', basis_btn4: 'View 4-axis verdict & calculation metrics',
-      basis_title: '5-Axis Verdict & Calculation Metrics', basis_title4: '4-Axis Verdict & Calculation Metrics',
+      verdict_title: 'TrendFlow 6-Feature Verdict', verdict_title4: '4-Axis Verdict',
+      basis_btn: 'View TrendFlow 6-feature verdict & metrics', basis_btn4: 'View 4-axis verdict & calculation metrics',
+      basis_title: 'TrendFlow 6-Feature Verdict & Calculation Metrics', basis_title4: '4-Axis Verdict & Calculation Metrics',
       basis_judge: 'Axis verdicts', basis_metrics: 'Calculation metrics', basis_notes: 'Gates & adjustments applied', basis_notices: 'Notices',
       m_price: 'Price', m_mcap: 'Market cap', m_tval: 'Trading value (today)', m_sector: 'Sector', m_peer_per: 'Peer average PER', m_peer_pbr: 'Peer average PBR',
       m_rsi: 'RSI(14)', m_atr: 'ATR(14)', m_vol: 'Volume ratio', m_vol_sub: 'vs 20-day average', m_highvol: 'high volatility (≥6%)', m_dailyvol: 'daily volatility',
@@ -230,7 +230,7 @@
       tier_A_desc: '中期の流れと勢いが良好な局面（押し目確認を含む）',
       tier_B_desc: '方向感の確認が必要な中立局面',
       tier_C_desc: '逆配列・相対的な弱さ・需給流出が重なった弱気局面',
-      tier_S_empty: '本日はS評価の銘柄がありません。Sは総合88点以上かつ相対強度・トレンドのゲート、順配列のすべてを満たす必要があります。上位の評価から候補を確認してください。',
+      tier_S_empty: '本日はS評価の銘柄がありません。S評価は v8 TrendFlow スコアが市場別の固定境界（韓国 78.69・その他 73.88）以上である必要があります。上位の評価から候補を確認してください。',
       tier_empty: '条件に合う{g}評価の銘柄がありません。',
       cnt_names: '銘柄', score_pts: '点',
       rules_title: '算出方法',
@@ -239,12 +239,12 @@
       detail_share: 'Xでシェア', detail_copy: 'リンクをコピー', range_sep: '〜', share_text: '{name}（{ticker}）{grade}評価 {score}点 · サポート {sup} · レジスタンス {res} · 離脱 {exit}', toast_copied: 'リンクをコピーしました', x_follow: 'XでStocktier Globalをフォロー',
       lv_support: 'サポート参考帯', lv_resistance: '上値抵抗参考線', lv_exit: '下値離脱参考線',
       lv_avg: '平均 {v}', lv_note: '現在値比の距離 · サポート参考帯平均 {avg} 比：レジスタンス {res}・離脱 {exit} · リスクリワード {rr}（{basis}）',
-      sec_axes5: '5軸スコア', sec_axes4: '4軸スコア', sec_points: '主要ポイント',
+      sec_axes5: 'TrendFlow 6ファクタースコア', sec_axes4: '4軸スコア', sec_points: '主要ポイント',
       card_prev: '前日', card_new: '新規上場 · {n}営業日', card_lev: 'レバレッジ 3X', card_inv: 'インバース 3X',
       tier_word: 'TIER', as_of: '基準日',
-      verdict_title: '5軸判定', verdict_title4: '4軸判定',
-      basis_btn: '5軸判定・算出根拠指標を見る', basis_btn4: '4軸判定・算出根拠指標を見る',
-      basis_title: '5軸判定・算出根拠指標', basis_title4: '4軸判定・算出根拠指標',
+      verdict_title: 'TrendFlow 6ファクター判定', verdict_title4: '4軸判定',
+      basis_btn: 'TrendFlow 6ファクター判定・算出根拠指標を見る', basis_btn4: '4軸判定・算出根拠指標を見る',
+      basis_title: 'TrendFlow 6ファクター判定・算出根拠指標', basis_title4: '4軸判定・算出根拠指標',
       basis_judge: '軸ごとの判定', basis_metrics: '算出根拠指標', basis_notes: '適用されたゲート・補正', basis_notices: '注意・ご案内',
       m_price: '現在値', m_mcap: '時価総額', m_tval: '売買代金（当日）', m_sector: '業種・セクター', m_peer_per: '比較平均PER', m_peer_pbr: '比較平均PBR',
       m_rsi: 'RSI(14)', m_atr: 'ATR(14)', m_vol: '出来高比率', m_vol_sub: '20日平均比', m_highvol: '高ボラティリティ（≥6%）', m_dailyvol: '日次ボラティリティ',
@@ -314,7 +314,7 @@
       tier_A_desc: '中期走势与动能良好（含回调确认）',
       tier_B_desc: '方向有待确认的中性区间',
       tier_C_desc: '空头排列、相对弱势与资金流出叠加的偏弱区间',
-      tier_S_empty: '今日没有S级标的。S需要总分88分以上，并同时满足相对强度、趋势门槛与多头排列。请查看上位等级中的候选。',
+      tier_S_empty: '今日没有S级标的。S级需要 v8 TrendFlow 评分达到该市场的固定门槛（韩国 78.69 · 其他 73.88）以上。请查看上位等级中的候选。',
       tier_empty: '没有符合筛选条件的{g}级标的。',
       cnt_names: '只', score_pts: '分',
       rules_title: '如何计算',
@@ -323,12 +323,12 @@
       detail_share: '分享到 X', detail_copy: '复制链接', range_sep: '~', share_text: '{name}（{ticker}）{grade}级 {score}分 · 支撑 {sup} · 阻力 {res} · 离场 {exit}', toast_copied: '已复制链接', x_follow: '在 X 关注 Stocktier Global',
       lv_support: '支撑参考区', lv_resistance: '上方阻力参考线', lv_exit: '下行离场参考线',
       lv_avg: '均值 {v}', lv_note: '相对现价的距离 · 较支撑参考区均值 {avg}：阻力 {res}·离场 {exit} · 盈亏比 {rr}（{basis}）',
-      sec_axes5: '五轴评分', sec_axes4: '四轴评分', sec_points: '核心看点',
+      sec_axes5: 'TrendFlow 6因子评分', sec_axes4: '四轴评分', sec_points: '核心看点',
       card_prev: '昨日', card_new: '新上市 · {n}个交易日', card_lev: '杠杆 3X', card_inv: '反向 3X',
       tier_word: 'TIER', as_of: '基准日',
-      verdict_title: '五轴判定', verdict_title4: '四轴判定',
-      basis_btn: '查看五轴判定与计算依据指标', basis_btn4: '查看四轴判定与计算依据指标',
-      basis_title: '五轴判定与计算依据指标', basis_title4: '四轴判定与计算依据指标',
+      verdict_title: 'TrendFlow 6因子判定', verdict_title4: '四轴判定',
+      basis_btn: '查看 TrendFlow 6因子判定与计算依据指标', basis_btn4: '查看四轴判定与计算依据指标',
+      basis_title: 'TrendFlow 6因子判定与计算依据指标', basis_title4: '四轴判定与计算依据指标',
       basis_judge: '各轴判定', basis_metrics: '计算依据指标', basis_notes: '已适用的门槛与修正', basis_notices: '提示与注意',
       m_price: '现价', m_mcap: '总市值', m_tval: '成交额（当日）', m_sector: '行业·板块', m_peer_per: '对比平均PER', m_peer_pbr: '对比平均PBR',
       m_rsi: 'RSI(14)', m_atr: 'ATR(14)', m_vol: '成交量比率', m_vol_sub: '较20日均值', m_highvol: '高波动（≥6%）', m_dailyvol: '日波动',
@@ -398,7 +398,7 @@
       tier_A_desc: 'Tren jangka menengah dan momentum baik (pullback terkonfirmasi)',
       tier_B_desc: 'Netral — arah masih perlu konfirmasi',
       tier_C_desc: 'Lemah dengan susunan bearish, kelemahan relatif, atau arus keluar',
-      tier_S_empty: 'Tidak ada saham tieri S hari ini. S memerlukan skor 88+, gerbang RS/tren, dan susunan naik. Lihat tieri di bawah.',
+      tier_S_empty: 'Tidak ada saham tieri S hari ini. Tieri S memerlukan skor v8 TrendFlow ≥ batas tetap pasar ini (Korea 78.69, pasar lain 73.88). Lihat tieri di bawah.',
       tier_empty: 'Tidak ada instrumen tieri {g} yang cocok dengan filter.',
       cnt_names: 'saham', score_pts: 'poin',
       rules_title: 'Cara perhitungan',
@@ -407,12 +407,12 @@
       detail_share: 'Bagikan di X', detail_copy: 'Salin tautan', range_sep: '–', share_text: '{name} ({ticker}) · tieri {grade}, {score} poin · Support {sup} · Resistance {res} · Exit {exit}', toast_copied: 'Tautan disalin', x_follow: 'Ikuti Stocktier Global di X',
       lv_support: 'Zona support', lv_resistance: 'Garis resistance', lv_exit: 'Garis exit bawah',
       lv_avg: 'Rata-rata {v}', lv_note: 'Jarak vs harga saat ini · vs rata-rata support {avg}: resistance {res}, exit {exit} · R/R {rr} ({basis})',
-      sec_axes5: 'SKOR 5 SUMBU', sec_axes4: 'SKOR 4 SUMBU', sec_points: 'POIN KUNCI',
+      sec_axes5: 'SKOR 6 FITUR TRENDFLOW', sec_axes4: 'SKOR 4 SUMBU', sec_points: 'POIN KUNCI',
       card_prev: 'Sblm', card_new: 'IPO BARU · {n}H', card_lev: 'LEVERAGED 3X', card_inv: 'INVERSE 3X',
       tier_word: 'TIER', as_of: 'Per',
-      verdict_title: 'Putusan 5 Sumbu', verdict_title4: 'Putusan 4 Sumbu',
-      basis_btn: 'Lihat putusan 5 sumbu & metrik perhitungan', basis_btn4: 'Lihat putusan 4 sumbu & metrik perhitungan',
-      basis_title: 'Putusan 5 Sumbu & Metrik Perhitungan', basis_title4: 'Putusan 4 Sumbu & Metrik Perhitungan',
+      verdict_title: 'Putusan 6 Fitur TrendFlow', verdict_title4: 'Putusan 4 Sumbu',
+      basis_btn: 'Lihat putusan 6 fitur TrendFlow & metrik', basis_btn4: 'Lihat putusan 4 sumbu & metrik perhitungan',
+      basis_title: 'Putusan 6 Fitur TrendFlow & Metrik Perhitungan', basis_title4: 'Putusan 4 Sumbu & Metrik Perhitungan',
       basis_judge: 'Putusan per sumbu', basis_metrics: 'Metrik perhitungan', basis_notes: 'Gerbang & penyesuaian yang diterapkan', basis_notices: 'Pemberitahuan',
       m_price: 'Harga', m_mcap: 'Kapitalisasi pasar', m_tval: 'Nilai transaksi (hari ini)', m_sector: 'Sektor', m_peer_per: 'PER rata-rata sebanding', m_peer_pbr: 'PBR rata-rata sebanding',
       m_rsi: 'RSI(14)', m_atr: 'ATR(14)', m_vol: 'Rasio volume', m_vol_sub: 'vs rata-rata 20 hari', m_highvol: 'volatilitas tinggi (≥6%)', m_dailyvol: 'volatilitas harian',
@@ -862,7 +862,22 @@
     zh: { trend: '趋势·位置', rs: '相对强度', flow_kr: '资金·成交量', flow_vol: '成交额·资金流向', momentum: '动量', value: '估值', s_trend: '趋势', s_rs: '相对强度', s_flow: '资金', s_momentum: '动量', s_value: '估值' },
     id: { trend: 'Tren & posisi', rs: 'Kekuatan relatif', flow_kr: 'Arus & volume', flow_vol: 'Volume & Arus', momentum: 'Momentum', value: 'Valuasi', s_trend: 'Tren', s_rs: 'RS', s_flow: 'Arus', s_momentum: 'Mom.', s_value: 'Valuasi' }
   };
+  var V8_AXIS_L = {
+    ko: { abv200: '200일선 위', pos250: '250일 범위 위치', a50: '50일선 > 200일선', vr5: '5/20일 거래량 비율', tvt: '5/20일 거래대금 추세', dayvol: '당일 거래량 비율',
+      s_abv200: '200일선', s_pos250: '250일 위치', s_a50: '50>200', s_vr5: '거래량', s_tvt: '거래대금', s_dayvol: '당일 거래량' },
+    en: { abv200: 'Above 200-day MA', pos250: '250-day range position', a50: '50-day MA > 200-day MA', vr5: '5d/20d volume ratio', tvt: '5d/20d trading-value trend', dayvol: "Today's volume ratio",
+      s_abv200: '200D MA', s_pos250: '250D pos', s_a50: '50>200', s_vr5: 'Volume', s_tvt: 'Trading value', s_dayvol: 'Today vol' },
+    ja: { abv200: '200日線の上', pos250: '250日レンジ内位置', a50: '50日線 > 200日線', vr5: '5/20日出来高比', tvt: '5/20日売買代金トレンド', dayvol: '当日出来高比',
+      s_abv200: '200日線', s_pos250: '250日位置', s_a50: '50>200', s_vr5: '出来高', s_tvt: '売買代金', s_dayvol: '当日出来高' },
+    zh: { abv200: '200日均线上方', pos250: '250日区间内位置', a50: '50日均线 > 200日均线', vr5: '5/20日成交量比', tvt: '5/20日成交额趋势', dayvol: '当日成交量比',
+      s_abv200: '200日均线', s_pos250: '250日位置', s_a50: '50>200', s_vr5: '成交量', s_tvt: '成交额', s_dayvol: '当日成交量' },
+    id: { abv200: 'Di atas MA 200 hari', pos250: 'Posisi rentang 250 hari', a50: 'MA 50 > MA 200 hari', vr5: 'Rasio volume 5h/20h', tvt: 'Tren nilai transaksi 5h/20h', dayvol: 'Rasio volume hari ini',
+      s_abv200: 'MA 200', s_pos250: 'Posisi 250h', s_a50: '50>200', s_vr5: 'Volume', s_tvt: 'Nilai transaksi', s_dayvol: 'Vol hari ini' }
+  };
+  var V8_KEYS = ['abv200', 'pos250', 'a50', 'vr5', 'tvt', 'dayvol'];
+  function isV8(s) { return s && (s.model === 'v8' || (s.breakdown && s.breakdown.abv200 !== undefined)); }
   function axisName(k, s) {
+    if (isV8(s) && V8_AXIS_L[state.lang] && V8_AXIS_L[state.lang][k]) return V8_AXIS_L[state.lang][k];
     var d = AXIS_L[state.lang] || AXIS_L.en;
     if (k === 'trend') return d.trend;
     if (k === 'rs') return d.rs;
@@ -871,6 +886,8 @@
     return d.value;
   }
   function axisShort(k) {
+    var v8d = V8_AXIS_L[state.lang] || V8_AXIS_L.en;
+    if (v8d['s_' + k]) return v8d['s_' + k];
     var d = AXIS_L[state.lang] || AXIS_L.en;
     if (k === 'trend') return d.s_trend;
     if (k === 'rs') return d.s_rs;
@@ -878,7 +895,65 @@
     if (k === 'momentum') return d.s_momentum;
     return d.s_value;
   }
-  function axisKeys(s) { return s.model === 'etf4' ? ['trend', 'rs', 'flow', 'momentum'] : ['trend', 'rs', 'flow', 'momentum', 'value']; }
+  function axisKeys(s) {
+    if (isV8(s)) return V8_KEYS;
+    return s.model === 'etf4' ? ['trend', 'rs', 'flow', 'momentum'] : ['trend', 'rs', 'flow', 'momentum', 'value'];
+  }
+  function judgeTextV8(s, k) {
+    var lg = state.lang, v = s.v8 || {}, f = v.features || {}, z = v.z || {};
+    function n(x, nd) { return x == null ? '–' : Number(x).toFixed(nd); }
+    function zt(x) { return x == null ? '' : ' (z ' + (x > 0 ? '+' : '') + Number(x).toFixed(2) + ')'; }
+    var abv = f.abv200 === 1, a50 = f.a50 === 1;
+    var maTxt = f.ma200 != null ? price(f.ma200, s.currency) : null;
+    var pos = f.pos250, rng = (f.low250 != null && f.high250 != null) ? (price(f.low250, s.currency) + '–' + price(f.high250, s.currency)) : null;
+    if (k === 'abv200') {
+      if (lg === 'ko') return (abv ? '종가 > 200일선' : '종가 ≤ 200일선') + (maTxt ? ' (' + maTxt + ')' : ' (200일선 미산출)') + zt(z.abv200);
+      if (lg === 'ja') return (abv ? '終値 > 200日線' : '終値 ≤ 200日線') + (maTxt ? '（' + maTxt + '）' : '（200日線未算出）') + zt(z.abv200);
+      if (lg === 'zh') return (abv ? '收盘 > 200日均线' : '收盘 ≤ 200日均线') + (maTxt ? '（' + maTxt + '）' : '（200日均线未计算）') + zt(z.abv200);
+      if (lg === 'id') return (abv ? 'Harga > MA 200 hari' : 'Harga ≤ MA 200 hari') + (maTxt ? ' (' + maTxt + ')' : ' (MA 200 belum tersedia)') + zt(z.abv200);
+      return (abv ? 'Close > 200-day MA' : 'Close ≤ 200-day MA') + (maTxt ? ' (' + maTxt + ')' : ' (200-day MA unavailable)') + zt(z.abv200);
+    }
+    if (k === 'pos250') {
+      if (pos == null) {
+        if (lg === 'ko') return '250일 범위 미산출(상장 초기)';
+        if (lg === 'ja') return '250日レンジ未算出（上場初期）';
+        if (lg === 'zh') return '250日区间未计算（上市初期）';
+        if (lg === 'id') return 'Rentang 250 hari tidak tersedia (riwayat singkat)';
+        return '250-day range unavailable (short history)';
+      }
+      if (lg === 'ko') return '250일 고저 범위 ' + (rng ? rng + ' ' : '') + '내 위치 ' + n(pos, 0) + '%' + zt(z.pos250);
+      if (lg === 'ja') return '250日高安レンジ ' + (rng ? rng + ' ' : '') + '内の位置 ' + n(pos, 0) + '%' + zt(z.pos250);
+      if (lg === 'zh') return '250日高低区间 ' + (rng ? rng + ' ' : '') + '内位置 ' + n(pos, 0) + '%' + zt(z.pos250);
+      if (lg === 'id') return 'Posisi ' + n(pos, 0) + '% dalam rentang 250 hari' + (rng ? ' ' + rng : '') + zt(z.pos250);
+      return 'Position ' + n(pos, 0) + '% in the 250-day range' + (rng ? ' ' + rng : '') + zt(z.pos250);
+    }
+    if (k === 'a50') {
+      if (lg === 'ko') return (a50 ? '50일선 > 200일선' : '50일선 ≤ 200일선') + (f.ma50 != null ? ' (50일선 ' + price(f.ma50, s.currency) + ')' : '') + zt(z.a50);
+      if (lg === 'ja') return (a50 ? '50日線 > 200日線' : '50日線 ≤ 200日線') + zt(z.a50);
+      if (lg === 'zh') return (a50 ? '50日均线 > 200日均线' : '50日均线 ≤ 200日均线') + zt(z.a50);
+      if (lg === 'id') return (a50 ? 'MA 50 > MA 200 hari' : 'MA 50 ≤ MA 200 hari') + zt(z.a50);
+      return (a50 ? '50-day MA > 200-day MA' : '50-day MA ≤ 200-day MA') + (f.ma50 != null ? ' (50D ' + price(f.ma50, s.currency) + ')' : '') + zt(z.a50);
+    }
+    if (k === 'vr5') {
+      if (lg === 'ko') return '5일 평균 거래량 ÷ 20일 평균 거래량 = ' + n(f.vr5, 2) + zt(z.vr5);
+      if (lg === 'ja') return '5日平均出来高 ÷ 20日平均出来高 = ' + n(f.vr5, 2) + zt(z.vr5);
+      if (lg === 'zh') return '5日平均成交量 ÷ 20日平均成交量 = ' + n(f.vr5, 2) + zt(z.vr5);
+      if (lg === 'id') return 'Rata-rata volume 5 hari ÷ 20 hari = ' + n(f.vr5, 2) + zt(z.vr5);
+      return '5-day avg volume ÷ 20-day avg volume = ' + n(f.vr5, 2) + zt(z.vr5);
+    }
+    if (k === 'tvt') {
+      if (lg === 'ko') return '5일 평균 거래대금 ÷ 직전 20일 평균 = ' + n(f.tvt, 2) + zt(z.tvt);
+      if (lg === 'ja') return '5日平均売買代金 ÷ 直前20日平均 = ' + n(f.tvt, 2) + zt(z.tvt);
+      if (lg === 'zh') return '5日平均成交额 ÷ 前20日平均 = ' + n(f.tvt, 2) + zt(z.tvt);
+      if (lg === 'id') return 'Rata-rata nilai transaksi 5 hari ÷ 20 hari sebelumnya = ' + n(f.tvt, 2) + zt(z.tvt);
+      return '5-day avg trading value ÷ prior 20-day avg = ' + n(f.tvt, 2) + zt(z.tvt);
+    }
+    if (lg === 'ko') return '당일 거래량 ÷ 직전 20일 평균 거래량 = ' + n(f.dayvol, 2) + zt(z.dayvol);
+    if (lg === 'ja') return '当日出来高 ÷ 直前20日平均出来高 = ' + n(f.dayvol, 2) + zt(z.dayvol);
+    if (lg === 'zh') return '当日成交量 ÷ 前20日平均成交量 = ' + n(f.dayvol, 2) + zt(z.dayvol);
+    if (lg === 'id') return 'Volume hari ini ÷ rata-rata 20 hari sebelumnya = ' + n(f.dayvol, 2) + zt(z.dayvol);
+    return "Today's volume ÷ prior 20-day avg volume = " + n(f.dayvol, 2) + zt(z.dayvol);
+  }
 
   /* ================= defense-gate badges (강등·상한 사유) ================= */
   var GATE_L = {
@@ -1741,11 +1816,45 @@
       return [tpl.replace(/\{(\w+)\}/g, function (m, k) { return d[k] ? (d[k][state.lang] || d[k].en) : ''; })];
     });
   }
+  var V8_RULES = {
+    ko: [
+      ['<b>v8 TrendFlow 100점</b> — 6대 핵심 지표: ① 200일선 위 ② 250일 고저 범위 내 위치 ③ 50일선 &gt; 200일선 ④ 5일/20일 거래량 비율 ⑤ 5일/20일 거래대금 추세 ⑥ 당일 거래량 비율. z-표준화 평균을 100 × sigmoid(2.2 × z_bar)로 바꾸고, 200일선 아래 + 250일 범위 30~60% 구간에 −8점 페널티를 적용합니다.'],
+      ['<b>등급</b> — 한국 S ≥ 78.69 / A ≥ 51.83 / B ≥ 31.14, 그 외 9개 시장 S ≥ 73.88 / A ≥ 64.77 / B ≥ 33.73, 그 미만 C. 경계는 학습 구간 분위수 15/35/65%로 고정해 Out-of-Sample 검증(한국 5년 2022~2026 · 미국 10년 2017~2026)했습니다.'],
+      ['<b>목표 · 손절 · 보유</b> — 목표 = 종가 × 1.10 (+10%) · 손절 = 종가 × 0.90 (−10%) · 최대 보유 60일 · 손익비 1.00. 지지 참고대는 5일·20일선 기반 밴드로 참고 표시하며, 종가가 밴드 안에 들어오면 트래커 진입 신호로 기록합니다.'],
+      ['<b>ETF · 신규 상장</b> — ETF·레버리지도 같은 6개 지표로 계산하며, 레버리지·인버스 ETF는 최대 B등급·변동성 감쇠 경고를 적용합니다. 상장 120거래일 미만 종목은 결측 지표를 중립(0)으로 처리하고 “상장 초기” 안내를 표시합니다.'],
+      ['<b>등급 변동(Tier Movers) · 참고 정보</b> — 최신 종가일(T)과 직전 거래일(T-1)을 같은 v8 엔진으로 계산해 등급이 바뀐 종목을 기록합니다. 상대강도·수급·가치·RSI·볼린저는 카드의 참고 정보이며 점수에는 포함되지 않습니다.']
+    ],
+    en: [
+      ['<b>v8 TrendFlow 100 points</b> — six core features: ① above 200-day MA ② position in the 250-day high–low range ③ 50-day MA &gt; 200-day MA ④ 5d/20d volume ratio ⑤ 5d/20d trading-value trend ⑥ today\'s volume ratio. Their z-score mean maps to 100 × sigmoid(2.2 × z_bar), with an −8 penalty when price is below the 200-day MA and in the 30–60% zone of the 250-day range.'],
+      ['<b>Grades</b> — Korea S ≥ 78.69 / A ≥ 51.83 / B ≥ 31.14; other nine markets S ≥ 73.88 / A ≥ 64.77 / B ≥ 33.73; below that C. Cut-offs are the training 15/35/65th percentiles, frozen and verified out-of-sample (Korea 5y 2022–2026, US 10y 2017–2026).'],
+      ['<b>Target · stop · hold</b> — target = close × 1.10 (+10%) · stop = close × 0.90 (−10%) · max hold 60 days · reward/risk 1.00. The support zone is a 5-day/20-day MA band shown for reference; a close inside the band is recorded as a tracker entry signal.'],
+      ['<b>ETFs · new listings</b> — ETFs and leveraged products use the same six features; leveraged/inverse ETFs are capped at grade B with a volatility-decay warning. Stocks listed under 120 sessions have missing features treated as neutral (0) and show a “new listing” notice.'],
+      ['<b>Tier Movers · reference info</b> — latest close (T) and prior session (T-1) scored by the same v8 engine. Relative strength, flow, valuation, RSI and Bollinger bands are reference information on the card and do not enter the score.']
+    ],
+    ja: [
+      ['<b>v8 TrendFlow 100点</b> — 6つの主要ファクター：① 200日線の上 ② 250日高安レンジ内の位置 ③ 50日線 &gt; 200日線 ④ 5日/20日出来高比 ⑤ 5日/20日売買代金トレンド ⑥ 当日出来高比。z標準化平均を 100 × sigmoid(2.2 × z_bar) に変換し、200日線の下＋250日レンジ30〜60%の位置に −8点ペナルティを適用します。'],
+      ['<b>評価</b> — 韓国 S ≥ 78.69 / A ≥ 51.83 / B ≥ 31.14、その他9市場 S ≥ 73.88 / A ≥ 64.77 / B ≥ 33.73、それ未満 C。境界は学習区間の分位15/35/65%で固定し、アウト・オブ・サンプルで検証（韓国5年 2022〜2026・米国10年 2017〜2026）。'],
+      ['<b>目標・損切り・保有</b> — 目標＝終値×1.10（+10%）・損切り＝終値×0.90（−10%）・最大保有60日・リスクリワード1.00。サポート参考帯は5日・20日線ベースの帯として参考表示し、終値が帯内に入るとトラッカーにエントリー・シグナルとして記録されます。'],
+      ['<b>ETF・新規上場</b> — ETF・レバレッジも同じ6ファクターで採点し、レバレッジ・インバースETFは最大B評価・ボラティリティ減衰警告を適用。上場120営業日未満は欠損ファクターを中立（0）とし「上場初期」の案内を表示します。'],
+      ['<b>格付変動(Tier Movers)・参考情報</b> — 最新終値日(T)と前営業日(T-1)を同じv8エンジンで計算。相対強度・需給・バリュエーション・RSI・ボリンジャーはカードの参考情報で、スコアには含まれません。']
+    ],
+    zh: [
+      ['<b>v8 TrendFlow 100 分</b> — 6 大核心因子：① 200 日均线上方 ② 250 日高低区间内位置 ③ 50 日均线 &gt; 200 日均线 ④ 5日/20日成交量比 ⑤ 5日/20日成交额趋势 ⑥ 当日成交量比。将 z 标准化均值经 100 × sigmoid(2.2 × z_bar) 映射，并在“200 日均线下方且 250 日位置 30~60%”时扣 −8 分。'],
+      ['<b>等级</b> — 韩国 S ≥ 78.69 / A ≥ 51.83 / B ≥ 31.14；其余 9 个市场 S ≥ 73.88 / A ≥ 64.77 / B ≥ 33.73；其下为 C。门槛为训练区间 15/35/65 分位，固定后在样本外验证（韩国 5 年 2022~2026 · 美国 10 年 2017~2026）。'],
+      ['<b>目标·止损·持有</b> — 目标 = 收盘 × 1.10（+10%）· 止损 = 收盘 × 0.90（−10%）· 最长持有 60 天 · 盈亏比 1.00。支撑参考区为 5 日/20 日均线区间供参考，收盘落入区间内即记为追踪器入场信号。'],
+      ['<b>ETF·新上市</b> — ETF·杠杆产品同样以 6 个因子评分；杠杆/反向 ETF 最高 B 级并附波动损耗警示。上市不足 120 个交易日时缺失因子按中性（0）处理并显示“上市初期”提示。'],
+      ['<b>等级变动(Tier Movers)·参考信息</b> — 最新收盘日(T)与上一交易日(T-1)用同一 v8 引擎计算。相对强度、资金供需、估值、RSI、布林带为卡片参考信息，不计入评分。']
+    ],
+    id: [
+      ['<b>v8 TrendFlow 100 poin</b> — 6 fitur inti: ① di atas MA 200 hari ② posisi dalam rentang 250 hari ③ MA 50 &gt; MA 200 ④ rasio volume 5/20 hari ⑤ tren nilai transaksi 5/20 hari ⑥ rasio volume hari ini. Rata-rata z dipetakan ke 100 × sigmoid(2.2 × z_bar) dengan penalti −8 saat harga di bawah MA 200 dan berada di zona 30–60% rentang 250 hari.'],
+      ['<b>Peringkat</b> — Korea S ≥ 78.69 / A ≥ 51.83 / B ≥ 31.14; sembilan pasar lain S ≥ 73.88 / A ≥ 64.77 / B ≥ 33.73; di bawahnya C. Batas adalah persentil 15/35/65 periode latih yang dibekukan lalu diuji out-of-sample (Korea 5 tahun 2022–2026, AS 10 tahun 2017–2026).'],
+      ['<b>Target · stop · hold</b> — target = penutupan × 1.10 (+10%) · stop = penutupan × 0.90 (−10%) · maksimal 60 hari · R/R 1.00. Zona support adalah pita MA 5/20 hari untuk referensi; penutupan di dalam pita dicatat sebagai sinyal masuk tracker.'],
+      ['<b>ETF · IPO baru</b> — ETF dan produk leverage memakai 6 fitur yang sama; ETF leverage/inverse dibatasi peringkat B dengan peringatan peluruhan volatilitas. IPO < 120 sesi: fitur hilang dianggap netral (0) dan menampilkan info “IPO baru”.'],
+      ['<b>Tier Movers · info referensi</b> — penutupan terbaru (T) dan sesi sebelumnya (T-1) dihitung dengan mesin v8 yang sama. Kekuatan relatif, arus, valuasi, RSI, dan Bollinger adalah referensi di kartu dan tidak masuk ke skor.']
+    ]
+  };
   function rulesList() {
-    var byMk = RULES_TEXT[state.country] || RULES_TEXT.US;
-    if (state.lang === 'id' && RULES_TEXT_ID[state.country]) return RULES_TEXT_ID[state.country];
-    if (!RULES_TEXT[state.country] && genericRules()) return genericRules();
-    return byMk[state.lang] || byMk.en;
+    return V8_RULES[state.lang] || V8_RULES.en;
   }
   var FOOT_LINKS = [['track-record', 'nav_track_record'], ['methodology', 'nav_methodology'], ['glossary', 'nav_glossary'], ['about', 'nav_about'],
     ['privacy', 'nav_privacy'], ['terms', 'nav_terms'], ['disclaimer', 'nav_disclaimer']];
@@ -1769,7 +1878,10 @@
     var html = '';
     for (var i = 0; i < items.length; i++) {
       var it = items[i];
-      html += '<a href="' + esc(it.href) + '"' + (it.cur ? ' aria-current="page"' : '') + (it.foot ? ' data-foot="' + it.foot + '"' : '') + '>' + esc(t(it.key)) + '</a>';
+      var trLive = it.foot === 'track-record';
+      html += '<a href="' + esc(it.href) + '"' + (it.cur ? ' aria-current="page"' : '') + (it.foot ? ' data-foot="' + it.foot + '"' : '') +
+        (trLive ? ' class="tr-live"' : '') + '>' + esc(t(it.key)) +
+        (trLive ? '<span class="tr-live-badge" aria-hidden="true"><i></i>LIVE</span>' : '') + '</a>';
     }
     el.innerHTML = html;
   }
@@ -2204,6 +2316,7 @@
   }
 
   function judgeText(s, k) {
+    if (isV8(s) && V8_KEYS.indexOf(k) >= 0) return judgeTextV8(s, k);
     var lg = state.lang, f = s.flow || {}, rs = s.rs || {}, sig = s.signals || {};
     if (k === 'trend') {
       var tr = sig.trend || {};

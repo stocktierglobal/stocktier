@@ -200,6 +200,8 @@ def make_entry(meta, scored, prev_scored, bars, currency="KRW", indicator_nd=1, 
         "atr_pct": _r(ind["atr_pct"], 2), "vol_ratio": _r(ind["vol_ratio"], 3),
         "high60": _r(ind["high60"], indicator_nd), "low20": _r(ind["low20"], indicator_nd),
         "high20": _r(ind["high20"], indicator_nd),
+        "ma50": _r(ind["ma50"], indicator_nd), "ma200": _r(ind["ma200"], indicator_nd),
+        "low250": _r(ind["low250"], indicator_nd), "high250": _r(ind["high250"], indicator_nd),
         "drawdown_60_pct": _r(ind["drawdown_60"], 1),
         "history_days": n,
         "missing": scored["missing"],
@@ -315,6 +317,7 @@ def make_entry(meta, scored, prev_scored, bars, currency="KRW", indicator_nd=1, 
         "notes_ja": t["notes_ja"], "notes_zh": t["notes_zh"], "notes_id": tid["notes_id"],
         "notices": scored["notices"], "notices_en": scored["notices_en"],
         "notices_ja": t["notices_ja"], "notices_zh": t["notices_zh"], "notices_id": tid["notices_id"],
+        "v8": scored.get("v8"),
         "flags": scored["flags"],
         "missing": scored["missing"],
         "history_days": n,
@@ -452,7 +455,7 @@ def build_kr(cfg, market_cfg):
                     "expect": u["expect"], "rule": u["rule"]}
                    for u in market_cfg["universe"]],
         "universe_rules": [{"market": u["market"], "expect": u["expect"], "rule": u["rule"]} for u in market_cfg["universe"]],
-        "grade_scale": grade_scale(cfg),
+        "grade_scale": grade_scale(cfg, "kr"),
         "disclaimer": DISCLAIMER, "disclaimer_en": DISCLAIMER_EN, "disclaimer_ja": DISCLAIMER_JA, "disclaimer_zh": DISCLAIMER_ZH,
         "data_note": dn["ko"], "data_note_en": dn["en"], "data_note_ja": dn["ja"], "data_note_zh": dn["zh"],
     }
@@ -602,7 +605,7 @@ def build_overseas(cfg, market_cfg, key):
                     "name_zh": g.get("name_zh") or g.get("name_en") or g["name"],
                     "expect": g["expect"], "rule": g["rule"]} for g in market_cfg["groups"]],
         "universe_rules": [{"market": u["market"], "expect": u["expect"], "rule": u["rule"]} for u in market_cfg["universe"]],
-        "grade_scale": grade_scale(cfg),
+        "grade_scale": grade_scale(cfg, "default"),
         "disclaimer": DISCLAIMER, "disclaimer_en": DISCLAIMER_EN, "disclaimer_ja": DISCLAIMER_JA, "disclaimer_zh": DISCLAIMER_ZH,
         "leverage_warning": DISCLAIMER_LEV, "leverage_warning_en": DISCLAIMER_LEV_EN,
         "leverage_warning_ja": DISCLAIMER_LEV_JA, "leverage_warning_zh": DISCLAIMER_LEV_ZH,
@@ -633,10 +636,11 @@ def scoring_group_label(g):
     }.get(g, (g, g))
 
 
-def grade_scale(cfg):
+def grade_scale(cfg, group="default"):
     out = []
+    th = (cfg.get("v8") or {}).get("thresholds", {}).get(group) or cfg["grades"]
     for g in ("S", "A", "B", "C"):
-        out.append({"grade": g, "min": cfg["grades"][g], "theme": cfg["grade_theme"][g],
+        out.append({"grade": g, "min": th.get(g, cfg["grades"][g]), "theme": cfg["grade_theme"][g],
                     "theme_en": cfg["grade_theme_en"][g],
                     "theme_ja": (cfg.get("grade_theme_ja") or {}).get(g, cfg["grade_theme_en"][g]),
                     "theme_zh": (cfg.get("grade_theme_zh") or {}).get(g, cfg["grade_theme_en"][g]),
@@ -768,18 +772,28 @@ def run_check(out, cfg, market_cfg, market_key):
         add(f"기준일 일치({base_date})", ok,
             f"일봉 {len(stocks) - len(bad_date)}/{len(stocks)}, 지수 {len(out['indices']) - len(bad_idx)}/{len(out['indices'])}{extra}")
 
-    # 4) 점수·등급 정합성
-    w = cfg["weights"] if market_key == "KR" else None
+    # 4) v8 점수·등급 정합성 — 6피처로 재계산한 v8 점수·등급 경계와 일치하는지
+    group = "kr" if market_key == "KR" else "default"
+    th = ((cfg.get("v8") or {}).get("thresholds") or {}).get(group) or cfg["grades"]
     bad_score = []
     for s in stocks:
-        bm = s["breakdown_max"]
-        sum_ok = abs(sum(s["breakdown"].values()) - s["score"]) < 1e-6
-        over = any(s["breakdown"][k] > bm[k] + 1e-9 for k in s["breakdown"])
-        max_total = sum(bm.values())
-        if not (0 <= s["score"] <= max_total + 1e-9 and sum_ok and not over and s["grade"] in "SABC"):
+        v = s.get("v8") or {}
+        f = v.get("features") or {}
+        try:
+            calc = scoring.v8_score_calc({k: f.get(k) for k in scoring.V8_FEATURES}, cfg, group)
+            exp = round(calc["score"], 1)
+            exp_g = "S" if calc["score"] >= th["S"] else "A" if calc["score"] >= th["A"] else "B" if calc["score"] >= th["B"] else "C"
+        except Exception:
             bad_score.append(s["ticker"])
-    add("점수·등급 정합성(축 합계=총점, 축≤배점)", not bad_score, f"{len(stocks) - len(bad_score)}/{len(stocks)} 정상" +
-        (f", 이상: {bad_score}" if bad_score else ""))
+            continue
+        bd, bm = s.get("breakdown") or {}, s.get("breakdown_max") or {}
+        bd_ok = set(bd.keys()) == set(scoring.V8_FEATURES) and all(-1e-9 <= bd[k] <= bm.get(k, 100) + 1e-9 for k in bd)
+        lev_ok = (s.get("flags") or {}).get("leveraged") and s["grade"] == "B" and \
+            scoring.GRADE_RANK[exp_g] >= scoring.GRADE_RANK["B"]
+        if not (abs(s["score"] - exp) < 0.101 and (s["grade"] == exp_g or lev_ok) and bd_ok and s["grade"] in "SABC"):
+            bad_score.append(s["ticker"])
+    add("v8 점수·등급 정합성(6피처 재계산 일치·등급 경계)", not bad_score, f"{len(stocks) - len(bad_score)}/{len(stocks)} 정상" +
+        (f", 이상: {bad_score[:5]}" if bad_score else ""))
 
     # 5) 등급 분포
     d = out["meta"]["distribution"]
@@ -871,9 +885,9 @@ def run_check(out, cfg, market_cfg, market_key):
         nl_ok = all(any("상장 초기" in n for n in s["notices"]) for s in nl)
         add("신규 상장 결측 보정·안내", nl_ok,
             ", ".join(f"{s['ticker']}({s['history_days']}거래일, missing={','.join(s['missing']) or '없음'})" for s in nl) or "대상 없음")
-        etf = [s for s in stocks if s["model"] == "etf4"]
-        etf_ok = all(s["breakdown_max"]["value"] == 0 and s["breakdown"]["value"] == 0 for s in etf)
-        add("ETF 4축 배점(가치 축 제외)", etf_ok, f"4축 모델 {len(etf)}종목 · 가치 축 0/0")
+        etf_ok = all(s["model"] == "v8" and set(s["breakdown"].keys()) == set(scoring.V8_FEATURES) for s in stocks)
+        add("v8 TrendFlow 전 종목 적용(ETF·레버리지 포함)", etf_ok,
+            f"{len(stocks)}종목 모두 v8 · ETF {sum(1 for s in stocks if s['kind'] != 'stock')}종목 포함")
         ov = os.path.join(ROOT, "config", "universe", "us_overrides.csv")
         add("overrides.csv 기록", os.path.exists(ov), f"{len(out['meta'].get('overrides', []))}행")
     if market_key in ("JP", "HK", "TW", "IN", "CA", "AU", "EU", "ID"):
@@ -927,8 +941,8 @@ def print_summary(out, market_key):
     for s in out["stocks"][:15]:
         b = s["breakdown"]
         px = fmt_price(s["close"], s["currency"])
-        print(f"  {s['rank']:2d}. [{s['grade']}] {s['ticker']:<9} {s['name']:<16} {s['score']:>4}점  "
-              f"(추세 {b['trend']:>2}·상대 {b['rs']:>2}·수급 {b['flow']:>2}·모멘텀 {b['momentum']:>2}·가치 {b['value']:>2})  "
+        print(f"  {s['rank']:2d}. [{s['grade']}] {s['ticker']:<9} {s['name']:<16} {s['score']:>5}점  "
+              f"(200일 {b['abv200']:>4}·범위 {b['pos250']:>4}·50>200 {b['a50']:>4}·거래량 {b['vr5']:>4}·대금 {b['tvt']:>4}·당일 {b['dayvol']:>4})  "
               f"{px:>12} {s['change_pct']:+6.2f}%  {s['market']}")
     mv = out["tier_movers"]
     print(f"\n  등급 변동(T-1→T): {len(mv)}종목 (상향 {m['tier_movers_count']['up']} · 하향 {m['tier_movers_count']['down']})")

@@ -213,6 +213,15 @@ ID_TEMPLATES = [
     "Target minimal +{1}%",
     "PER/PBR tidak berlaku (ETF)",
     "Risk/reward awal {1} < {2} — peringkat dibatasi B, tetap B (tanpa penurunan berantai)",
+    "Di bawah MA 200 hari dan posisi 30–60% dalam rentang 250 hari → penalti −8",
+    "IPO baru: fitur jangka panjang yang hilang diperlakukan netral (0)",
+    "Di atas MA 200 hari",
+    "Di bawah MA 200 hari",
+    "MA 50 > MA 200 hari",
+    "MA 50 < MA 200 hari",
+    "Posisi dalam rentang 250 hari {1}%",
+    "Rentang 250 hari tidak tersedia (riwayat singkat)",
+    "Target +10% dari harga penutupan",
 ]
 
 assert len(ID_TEMPLATES) == len(RULES), (len(ID_TEMPLATES), len(RULES))

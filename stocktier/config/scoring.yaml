@@ -1,5 +1,49 @@
 # 스톡티어 글로벌(Stocktier Global) — 정량 스코어링 설정 (v6 기획서 기준)
-version: "v6-global-1.0"
+version: "v8-trendflow-1.0"
+
+# ---------------------------------------------------------------------------
+# v8 TrendFlow — 6개 보편 피처 z-표준화 합성 (검증: 한국 5년 2022~2026 · 미국 10년 2017~2026)
+#   score = 100 * sigmoid(2.2 * z_bar) - 8 * penalty
+#   penalty = 1 when (종가 <= 200일선) and (30 <= 250일 고저 범위 내 위치 < 60)
+#   z_stats = 학습(TRAIN) 구간 횡단면 평균·표준편차로 동결한 값 (한국 2022~2024 · 미국 2017~2023)
+#   thresholds = 학습 구간 분위수 15/35/65% 임계값 (한국 [78.69, 51.83, 31.14] · 미국 [73.88, 64.77, 33.73])
+# ---------------------------------------------------------------------------
+v8:
+  k: 2.2
+  clip: 2.5
+  penalty: 8.0
+  penalty_pos250_min: 30.0
+  penalty_pos250_max: 60.0
+  features: [abv200, pos250, a50, vr5, tvt, dayvol]
+  z_stats:
+    kr:
+      abv200: [0.3544, 0.4783]
+      pos250: [35.2783, 25.4496]
+      a50: [0.4299, 0.4951]
+      vr5: [0.9207, 0.3505]
+      tvt: [0.9581, 1.7881]
+      dayvol: [0.8585, 1.2815]
+    default:
+      abv200: [0.5694, 0.4952]
+      pos250: [55.1303, 30.6493]
+      a50: [0.624, 0.4844]
+      vr5: [0.9982, 0.3047]
+      tvt: [1.0618, 3.9045]
+      dayvol: [1.0286, 3.8058]
+  thresholds:
+    kr:
+      S: 78.69
+      A: 51.83
+      B: 31.14
+    default:
+      S: 73.88
+      A: 64.77
+      B: 33.73
+  target_pct: 10.0     # 목표 = 종가 * 1.10
+  exit_pct: 10.0       # 이탈 = 종가 * 0.90
+  max_hold_days: 60    # 최대 보유 60일
+  leverage_grade_cap: B
+
 
 # 일반 주식 5축 배점
 weights:
@@ -137,41 +181,41 @@ etf:
     s_require_bullish_align: true
     rs_cap_a_at_or_below: 12   # 상대강도 12점 이하(4축 30점 만점 기준) → 최대 A
 
-grades:                       # 등급 하한 점수
-  S: 88
-  A: 70
-  B: 55
+grades:                       # 등급 하한 점수 (참고 — v8 은 v8.thresholds 의 시장별 값 사용)
+  S: 73.88
+  A: 64.77
+  B: 33.73
   C: 0
 
 grade_theme:
-  S: "지표 최상위 구간"
-  A: "지표 양호 구간"
-  B: "지표 중립 구간"
-  C: "지표 약세 구간"
+  S: "TrendFlow 최상위 구간"
+  A: "TrendFlow 양호 구간"
+  B: "TrendFlow 중립 구간"
+  C: "TrendFlow 약세 구간"
 
 grade_theme_en:
-  S: "Top-tier quantitative setup"
-  A: "Favorable quantitative setup"
-  B: "Neutral quantitative setup"
-  C: "Weak quantitative setup"
+  S: "Top-tier TrendFlow setup"
+  A: "Favorable TrendFlow setup"
+  B: "Neutral TrendFlow setup"
+  C: "Weak TrendFlow setup"
 
 grade_theme_ja:
-  S: "指標最上位の局面"
-  A: "指標良好な局面"
-  B: "指標中立の局面"
-  C: "指標弱含みの局面"
+  S: "TrendFlow 最上位の局面"
+  A: "TrendFlow 良好な局面"
+  B: "TrendFlow 中立の局面"
+  C: "TrendFlow 弱含みの局面"
 
 grade_theme_zh:
-  S: "指标最强区间"
-  A: "指标良好区间"
-  B: "指标中性区间"
-  C: "指标偏弱区间"
+  S: "TrendFlow 最强区间"
+  A: "TrendFlow 良好区间"
+  B: "TrendFlow 中性区间"
+  C: "TrendFlow 偏弱区间"
 
 grade_theme_id:
-  S: "Kondisi kuantitatif kelas tertinggi"
-  A: "Kondisi kuantitatif kuat"
-  B: "Kondisi kuantitatif netral"
-  C: "Kondisi kuantitatif lemah"
+  S: "Kondisi TrendFlow kelas tertinggi"
+  A: "Kondisi TrendFlow kuat"
+  B: "Kondisi TrendFlow netral"
+  C: "Kondisi TrendFlow lemah"
 
 gates:
   s_min_total: 88

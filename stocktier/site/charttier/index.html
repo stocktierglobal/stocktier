@@ -107,6 +107,12 @@
   .stbar .stback + .stback::before{ content:'·'; margin-right:6px; color:var(--line-strong); font-weight:600; }
   .stback{ display:inline-flex; align-items:center; min-height:36px; padding:4px 10px 4px 2px; margin-left:-2px; border-radius:999px; font-size:12px; font-weight:800; color:var(--quiet); text-decoration:none; letter-spacing:-.005em; }
   .stback:hover, .stback:focus-visible{ color:var(--gold); }
+  /* Track Record link — subtle gold pill + LIVE dot badge */
+  #stRecordLink{ border:1px solid rgba(250,204,21,.42); background:rgba(250,204,21,.07); color:#FDE68A; padding:4px 10px; gap:5px; }
+  #stRecordLink:hover, #stRecordLink:focus-visible{ color:#FFF3C4; background:rgba(250,204,21,.13); border-color:rgba(250,204,21,.62); }
+  #stRecordLink::before{ content:''; width:5px; height:5px; border-radius:50%; background:#22C55E; box-shadow:0 0 6px rgba(34,197,94,.9); flex:0 0 auto; }
+  #stRecordLink::after{ content:'LIVE'; font-size:8px; font-weight:900; letter-spacing:.06em; color:#FACC15; line-height:1; padding:2px 4px; border-radius:999px; background:rgba(250,204,21,.13); }
+  @media (prefers-reduced-motion: reduce){ #stRecordLink::before{ box-shadow:none; } }
 
   /* ---------- stats ---------- */
   .statbar{ display:flex; gap:6px; margin-top:8px; }

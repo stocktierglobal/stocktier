@@ -720,54 +720,167 @@ def compute_levels(ind, grade, cfg, surge=False, leveraged=False, decimals=None)
 
 
 # --------------------------------------------------------------------------
-# 종합 평가 (모델 공통)
+# 종합 평가 — v8 TrendFlow (+10% / -10% / 60일)
 # --------------------------------------------------------------------------
+V8_FEATURES = ("abv200", "pos250", "a50", "vr5", "tvt", "dayvol")
+
+
+def v8_features(ind):
+    """v8 TrendFlow 6개 보편 피처.
+
+    ① abv200 : 종가 > 200일선 (1/0 · 200일선 미산출 시 0)
+    ② pos250 : 250일 고저 범위 내 종가 위치(%) — 250거래일 미만은 가용 전체 구간
+    ③ a50    : 50일선 > 200일선 (1/0)
+    ④ vr5    : 5일 평균 거래량 ÷ 20일 평균 거래량 (당일 포함)
+    ⑤ tvt    : 5일 평균 거래대금 ÷ 직전 20일 평균 거래대금
+    ⑥ dayvol : 당일 거래량 ÷ 직전 20일 평균 거래량 (지표 vol_ratio)
+    """
+    closes, highs, lows, vols = ind["closes"], ind["highs"], ind["lows"], ind["vols"]
+    n = len(closes)
+    close = closes[-1]
+    ma50 = (sum(closes[-50:]) / 50.0) if n >= 50 else None
+    ma200 = (sum(closes[-200:]) / 200.0) if n >= 200 else None
+    f = {}
+    f["abv200"] = 1.0 if (ma200 is not None and close > ma200) else 0.0
+    f["a50"] = 1.0 if (ma50 is not None and ma200 is not None and ma50 > ma200) else 0.0
+    w = min(n, 250)
+    if w >= 20:
+        hh = max(highs[-w:])
+        ll = min(lows[-w:])
+        f["pos250"] = ((close - ll) / (hh - ll) * 100.0) if hh > ll else 50.0
+        low250, high250 = ll, hh
+    else:
+        f["pos250"] = None
+        low250 = high250 = None
+    v5 = sum(vols[-5:]) / 5.0 if n >= 5 else None
+    v20 = sum(vols[-20:]) / 20.0 if n >= 20 else None
+    f["vr5"] = (v5 / v20) if (v5 is not None and v20 and v20 > 0) else None
+    if n >= 25:
+        tv5 = sum(closes[-5 + j] * vols[-5 + j] for j in range(5)) / 5.0
+        tv20 = sum(closes[-25 + j] * vols[-25 + j] for j in range(20)) / 20.0
+        f["tvt"] = (tv5 / tv20) if tv20 > 0 else None
+    else:
+        f["tvt"] = None
+    f["dayvol"] = ind.get("vol_ratio")
+    extra = {"ma50": ma50, "ma200": ma200, "low250": low250, "high250": high250, "w250": w}
+    return f, extra
+
+
+def v8_score_calc(feats, cfg, group="default"):
+    """z-표준화 평균 → 100*sigmoid(2.2*z_bar) − 8*penalty (v8 TrendFlow)."""
+    v8 = cfg["v8"]
+    stats = v8["z_stats"][group]
+    k = float(v8.get("k", 2.2))
+    clip = float(v8.get("clip", 2.5))
+    penalty_pts = float(v8.get("penalty", 8.0))
+    zs, zsum = {}, 0.0
+    for ft in V8_FEATURES:
+        x = feats.get(ft)
+        mu, sd = stats[ft]
+        try:
+            xv = float(x) if x is not None else None
+        except (TypeError, ValueError):
+            xv = None
+        if xv is None or not math.isfinite(xv) or not sd:
+            zs[ft] = None
+            continue
+        z = max(-clip, min(clip, (xv - float(mu)) / float(sd)))
+        zs[ft] = z
+        zsum += z
+    zbar = zsum / float(len(V8_FEATURES))
+    base = 100.0 / (1.0 + math.exp(-(zbar * k)))
+    pos = feats.get("pos250")
+    lo = float(v8.get("penalty_pos250_min", 30.0))
+    hi = float(v8.get("penalty_pos250_max", 60.0))
+    penalty = penalty_pts if (feats.get("abv200") == 0.0 and pos is not None and lo <= pos < hi) else 0.0
+    score = max(0.0, min(100.0, base - penalty))
+    subs = {}
+    for ft in V8_FEATURES:
+        z = zs[ft]
+        subs[ft] = round(100.0 / (1.0 + math.exp(-(2.2 * z))), 1) if z is not None else 50.0
+    return {"score": score, "base": base, "penalty": penalty, "zbar": zbar, "z": zs, "subs": subs}
+
+
+def compute_levels_v8(ind, cfg, decimals=None):
+    """v8 가격 기준: 목표 = 종가 * 1.10 · 이탈 = 종가 * 0.90 · 손익비 1.00.
+    지지 참고대(support_min/max/avg)는 5일·20일선 기반 산식을 참고용으로 유지한다."""
+    v8 = cfg["v8"]
+    dec = int(decimals or 0)
+    close = ind["close"]
+    lv = compute_levels(ind, "B", cfg, surge=False, leveraged=False, decimals=dec)
+    tgt_pct = float(v8.get("target_pct", 10.0)) / 100.0
+    ex_pct = float(v8.get("exit_pct", 10.0)) / 100.0
+    res_out = round_price(close * (1.0 + tgt_pct), dec)
+    if res_out <= close:
+        res_out = _ceil_price(close * (1.0 + tgt_pct), dec)
+    # 이탈가 = 종가 −(목표 − 종가) 대칭 반올림 → 손익비 정확히 1.00 (±10% 틱 오차만)
+    exit_out = round_price(2.0 * close - res_out, dec)
+    if exit_out >= close:
+        exit_out = round_price(close * (1.0 - ex_pct), dec)
+    sup_avg = (float(lv["support_min"]) + float(lv["support_max"])) / 2.0
+    rr = (tgt_pct / ex_pct) if ex_pct > 0 else 1.0  # v8 고정 브래킷: 목표 +10% / 이탈 -10% → 손익비 1.00
+    pct_to_res = (res_out / sup_avg - 1.0) * 100.0 if sup_avg else 0.0
+    pct_to_exit = (exit_out / sup_avg - 1.0) * 100.0 if sup_avg else 0.0
+    out = dict(lv)
+    out.update({
+        "resistance": res_out,
+        "resistance_basis": f"종가 +{tgt_pct * 100:.0f}% 목표",
+        "resistance_basis_en": f"+{tgt_pct * 100:.0f}% target from close",
+        "exit": exit_out, "exit_capped": False, "exit_cap_pct": round(ex_pct * 100, 1),
+        "pct_to_resistance_from_support": round(pct_to_res, 1),
+        "pct_to_exit_from_support": round(pct_to_exit, 1),
+        "pct_to_resistance_from_close": round((res_out / close - 1) * 100, 2),
+        "pct_to_exit_from_close": round((exit_out / close - 1) * 100, 2),
+        "risk_reward": round(rr, 2), "risk_reward_from_close": round(rr, 2),
+        "R": round(close - exit_out, dec if dec else 1),
+        "target_pct": round(tgt_pct * 100, 1), "exit_pct": round(-ex_pct * 100, 1),
+        "max_hold_days": int(v8.get("max_hold_days", 60)),
+    })
+    return out
+
+
 def score_market(kind, bars, index_by_date, cfg, kr=None, us=None, decimals=None):
-    """종합 평가.
+    """v8 TrendFlow 종합 평가 (모든 종류의 주식·ETF 공통).
 
     kind: "stock" | "etf" | "lev" | "inv"
     kr  : {"integration":..., "industry":..., "basic":...}  (KR 주식)
-    us  : {"fundamentals":..., "peers":..., "sector":..., "benchmark_name":(ko,en)}  (US)
+    us  : {"fundamentals":..., "peers":..., "sector":..., "benchmark_name":(ko,en), "region":...}
     """
     from indicators import compute_indicators
 
-    model = "five" if kind == "stock" else "etf4"
-    invert = kind == "inv"
-    leveraged = kind in ("lev", "inv")
     ind = compute_indicators(bars)
     n = ind["n"]
+    group = "kr" if kr is not None else "default"
+    invert = kind == "inv"
+    leveraged = kind in ("lev", "inv")
     new_listing = n < 120
-    notes, notes_en = [], []
+    notes, notes_en, notices, notices_en = [], [], [], []
 
-    # 결측 장기 지표 목록
-    missing = []
-    for key, need in (("ma5", 5), ("ma20", 20), ("ma60", 60), ("ma120", 120)):
-        if ind.get(key) is None:
-            missing.append(key)
+    feats, extra = v8_features(ind)
+    calc = v8_score_calc(feats, cfg, group)
+    score_raw = calc["score"]
+    total = round(score_raw, 1)
+    th = cfg["v8"]["thresholds"][group]
+    grade = "S" if score_raw >= th["S"] else "A" if score_raw >= th["A"] else "B" if score_raw >= th["B"] else "C"
 
-    # 1) 추세
-    if model == "five":
-        trend_score, trend_d = score_trend(ind, cfg)
-    else:
-        trend_score, trend_d = score_trend_etf(ind, cfg)
+    if calc["penalty"] > 0:
+        notes.append(f"200일선 아래 + 250일 범위 내 위치 30~60% 구간 → -{calc['penalty']:.0f}점 페널티")
+        notes_en.append(f"Below 200-day MA and 30–60% position in the 250-day range → −{calc['penalty']:.0f} penalty")
+    cap = cfg["v8"].get("leverage_grade_cap", "B")
+    if leveraged and GRADE_RANK[grade] > GRADE_RANK[cap]:
+        notes.append(f"레버리지·인버스 ETF → 최대 {cap}등급 상한")
+        notes_en.append(f"Leveraged/inverse ETF → capped at grade {cap}")
+        grade = cap_grade(grade, cap)
 
-    # 2) 상대강도
-    bench_label = ("지수", "benchmark")
-    if us and us.get("benchmark_name"):
-        bench_label = us["benchmark_name"]
-    rs_score, rs_d = score_rs(ind, bars, index_by_date, cfg, model=model, invert=invert, bench_label=bench_label)
-
-    # 3) 수급·거래대금
+    # --- 표시용 참고 정보: 상대강도 · 수급/거래대금 · 모멘텀 · 가치 (v8 점수에는 미반영) ---
+    bench_label = (us or {}).get("benchmark_name") or ("지수", "benchmark")
+    rs_score, rs_d = score_rs(ind, bars, index_by_date, cfg, model="five", invert=invert, bench_label=bench_label)
     if kr is not None:
-        flow_score, flow_d = score_flow_kr(ind, kr["integration"], cfg)
+        flow_score, flow_d = score_flow_kr(ind, kr.get("integration") or {}, cfg)
     else:
-        flow_score, flow_d = score_flow_volume(ind, cfg, model=model)
-
-    # 4) 모멘텀
-    mom_score, mom_d = score_momentum(ind, cfg, model=model)
-
-    # 5) 가치
-    if model == "etf4":
+        flow_score, flow_d = score_flow_volume(ind, cfg, model="five")
+    mom_score, mom_d = score_momentum(ind, cfg, model="five")
+    if kind != "stock":
         val_score, val_d = 0, {
             "per": None, "pbr": None, "eps": None, "div_yield": None, "cns_per": None,
             "industry_per": None, "industry_pbr": None,
@@ -778,119 +891,34 @@ def score_market(kind, bars, index_by_date, cfg, kr=None, us=None, decimals=None
     elif kr is not None:
         val_score, val_d = score_value_kr(kr["integration"], kr.get("industry"), cfg)
     else:
-        val_score, val_d = score_value_us(us.get("fundamentals") or {}, us.get("peers") or {}, us.get("sector"), cfg,
-                                           region=us.get("region") or ("미국", "US"))
+        val_score, val_d = score_value_us((us or {}).get("fundamentals") or {}, (us or {}).get("peers") or {},
+                                          (us or {}).get("sector"), cfg,
+                                          region=(us or {}).get("region") or ("미국", "US"))
 
-    total = trend_score + rs_score + flow_score + mom_score + val_score
-    g = cfg["grades"]
-    grade = "S" if total >= g["S"] else "A" if total >= g["A"] else "B" if total >= g["B"] else "C"
-    score_grade = grade  # 게이트 적용 전 점수 기준 등급 (B상한 연쇄 강등 방지 판정용)
-    gates = cfg["gates"]
-    eg = cfg["etf"]["gates"]
-    bullish_align = trend_d["bullish_align"]
+    abv = feats.get("abv200") == 1.0
+    a50 = feats.get("a50") == 1.0
+    pos = feats.get("pos250")
+    s_ko, s_en = ("200일선 위", "Above 200-day MA") if abv else ("200일선 아래", "Below 200-day MA")
+    a_ko, a_en = ("50일선 > 200일선", "50-day MA > 200-day MA") if a50 else ("50일선 < 200일선", "50-day MA < 200-day MA")
+    if pos is not None:
+        b_ko, b_en = f"250일 범위 내 위치 {pos:.0f}%", f"Position in 250-day range {pos:.0f}%"
+    else:
+        b_ko, b_en = "250일 범위 미산출(상장 초기)", "250-day range unavailable (short history)"
+    ma20, ma60, ma120 = ind.get("ma20"), ind.get("ma60"), ind.get("ma120")
+    bullish_align = bool(ma120 is not None and ma20 is not None and ma60 is not None and ind["close"] > ma20 > ma60 > ma120)
+    bear_align = bool(ma120 is not None and ma20 is not None and ma60 is not None and ind["close"] < ma20 < ma60 < ma120)
+    trend_d = {
+        "structure": calc["subs"]["abv200"], "structure_state": f"{s_ko} · {a_ko}", "structure_state_en": f"{s_en} · {a_en}",
+        "bollinger": calc["subs"]["pos250"], "bollinger_state": b_ko, "bollinger_state_en": b_en,
+        "bullish_align": bullish_align,
+    }
 
-    # 1) S등급 게이트
-    if grade == "S":
-        if model == "five":
-            ok = (total >= gates["s_min_total"] and rs_score >= gates["s_min_rs"] and
-                  trend_score >= gates["s_min_trend"] and (bullish_align or not gates["s_require_bullish_align"]))
-            cap_msg = ("S 게이트 미충족(총점 88+·상대강도 20+·추세 20+·정배열) → 최대 A",
-                       "S gate not met (score 88+, RS 20+, trend 20+, bullish alignment) → capped at A")
-        else:
-            ok = (total >= eg["s_min_total"] and rs_score >= eg["s_min_rs"] and
-                  trend_score >= eg["s_min_trend"] and (bullish_align or not eg["s_require_bullish_align"]))
-            cap_msg = ("S 게이트 미충족(총점 88+·상대강도 24+·추세 24+·정배열) → 최대 A",
-                       "S gate not met (score 88+, RS 24+, trend 24+, bullish alignment) → capped at A")
-        if not ok:
-            grade = "A"
-            notes.append(cap_msg[0])
-            notes_en.append(cap_msg[1])
+    levels = compute_levels_v8(ind, cfg, decimals)
 
-    # 1-b) 정배열 필수 게이트(일반 주식, ETF 제외) — 정배열 미충족 종목은 S·A 불가, 최대 B
-    if model == "five" and gates.get("a_require_bullish_align") and not bullish_align:
-        if GRADE_RANK[grade] > GRADE_RANK["B"]:
-            notes.append("정배열 미충족 → 최대 B")
-            notes_en.append("Bullish alignment not met → capped at B")
-        grade = cap_grade(grade, "B")
-
-    # 1-c) 당일 급등 상한 — 당일 +7% 이상 급등 종목은 S·A 진입 차단, 최대 B
-    surge = bool(ind["change_pct"] is not None and ind["change_pct"] >= gates["surge_pct"])
-    surge_cap = gates.get("surge_cap_grade")
-    if surge and surge_cap and GRADE_RANK[grade] > GRADE_RANK[surge_cap]:
-        notes.append(f"당일 +{ind['change_pct']:.1f}% 급등 → 최대 {surge_cap}")
-        notes_en.append(f"Surged +{ind['change_pct']:.1f}% today → capped at {surge_cap}")
-        grade = cap_grade(grade, surge_cap)
-
-    # 2) 상대강도 제한
-    rs_cap_b = gates["rs_cap_b_at"]
-    rs_cap_a = eg["rs_cap_a_at_or_below"] if model == "etf4" else gates["rs_cap_a_at_or_below"]
-    if rs_score <= rs_cap_b:
-        if GRADE_RANK[grade] > GRADE_RANK["B"]:
-            notes.append("상대강도 0점 → 최대 B")
-            notes_en.append("Relative strength 0 → capped at B")
-        grade = cap_grade(grade, "B")
-    elif rs_score <= rs_cap_a:
-        if GRADE_RANK[grade] > GRADE_RANK["A"]:
-            notes.append(f"상대강도 {rs_cap_a}점 이하 → 최대 A")
-            notes_en.append(f"Relative strength ≤{rs_cap_a} → capped at A")
-        grade = cap_grade(grade, "A")
-
-    # 3) 60·120일선 하락 역배열 제한
-    ma60, ma120 = ind["ma60"], ind["ma120"]
-    bear_align = bool(ma120 is not None and ind["close"] < ind["ma20"] < ma60 < ma120)
-    ma60_down = bool(ma60 is not None and not ind["ma60_up5"])
-    ma120_down = bool(ma120 is not None and not ind["ma120_up5"])
-    if bear_align and ma60_down and ma120_down:
-        if GRADE_RANK[grade] > GRADE_RANK[gates["bear_align_cap"]]:
-            notes.append("60·120일선 하락 역배열 → 최대 A")
-            notes_en.append("Bearish alignment with falling 60/120-day MAs → capped at A")
-        grade = cap_grade(grade, gates["bear_align_cap"])
-
-    # 4) 볼린저 하단 터치 후 양봉 전환 없음
-    touched_lower_recent = bool(
-        ind["bb_lower"] is not None and (
-            ind["low"] <= ind["bb_lower"] or
-            (ind["n"] >= 2 and ind["lows"][-2] <= ind["bb_lower_series"][-2]) or
-            (ind["n"] >= 3 and ind["lows"][-3] <= ind["bb_lower_series"][-3]))
-    )
-    bull_candle = ind["close"] > ind["open"]
-    if touched_lower_recent and not bull_candle:
-        if GRADE_RANK[grade] > GRADE_RANK[gates["lower_touch_no_bull_cap"]]:
-            notes.append("볼린저 하단 터치 후 양봉 전환 없음 → 양호 등급 미부여(최대 B)")
-            notes_en.append("Touched lower Bollinger band without bullish reversal → capped at B")
-        grade = cap_grade(grade, gates["lower_touch_no_bull_cap"])
-
-    # 5) 레버리지·인버스 ETF 최대 B등급 상한
-    if leveraged:
-        if GRADE_RANK[grade] > GRADE_RANK["B"]:
-            notes.append("레버리지·인버스 ETF → 최대 B등급 상한")
-            notes_en.append("Leveraged/inverse ETF → capped at grade B")
-        grade = cap_grade(grade, "B")
-
-    # 6) 참고 가격대 + 손익비 제한 (surge 는 1-c 게이트에서 산출)
-    #    단, 점수 기준 S·A(70점 이상)인데 위 방어 게이트 상한(정배열 미충족·당일 급등 등)으로
-    #    B까지 내려온 종목은 손익비 미달로 C까지 연쇄 강등하지 않고 B에서 정지한다.
-    levels = compute_levels(ind, grade, cfg, surge=surge, leveraged=leveraged, decimals=decimals)
-    if levels["risk_reward"] < gates["min_rr"]:
-        if score_grade in ("S", "A") and grade == "B":
-            notes.append(f"1차 손익비 {levels['risk_reward']:.2f} < {gates['min_rr']} — 등급 상한(B) 적용 종목이므로 B 유지(연쇄 강등 없음)")
-            notes_en.append(f"Initial risk/reward {levels['risk_reward']:.2f} < {gates['min_rr']} — grade capped at B, so B is kept (no cascade downgrade)")
-        else:
-            new_grade = downgrade_grade(grade)
-            if new_grade != grade:
-                notes.append(f"1차 손익비 {levels['risk_reward']:.2f} < {gates['min_rr']} → 1단계 강등({grade}→{new_grade})")
-                notes_en.append(f"Initial risk/reward {levels['risk_reward']:.2f} < {gates['min_rr']} → downgraded one step ({grade}→{new_grade})")
-            grade = new_grade
-            levels = compute_levels(ind, grade, cfg, surge=surge, leveraged=leveraged, decimals=decimals)
-
-    # 안내 문구(고정 고지)
-    notices, notices_en = [], []
     if leveraged:
         notices.append("일간 수익률 추종 상품으로 변동성 감쇠(복리/일할) 위험이 있으며 장기 보유에 부적합할 수 있음")
         notices_en.append("Daily-reset product: volatility decay (daily compounding) risk — may be unsuitable for long-term holding")
-        notices.append(f"이탈폭 상한 적용: 하방 이탈 참고선은 지지 평균 대비 {levels['exit_cap_pct']:.0f}%를 넘지 않도록 제한")
-        notices_en.append(f"Exit-distance cap applied: downside exit line limited to {levels['exit_cap_pct']:.0f}% below the support average")
-    if model == "etf4":
+    if kind != "stock":
         notices.append("개별 기업 실적이 아닌 지수·바스켓 지표 기준 참고선")
         notices_en.append("Reference lines based on index/basket indicators, not individual company earnings")
     if new_listing:
@@ -900,34 +928,56 @@ def score_market(kind, bars, index_by_date, cfg, kr=None, us=None, decimals=None
         elif n < 120:
             notices.append(f"상장 초기 데이터로 일부 장기 지표 산출 제한 (상장 후 {n}거래일 — 120일선 미산출)")
             notices_en.append(f"Limited history: {n} trading days since listing — 120-day MA unavailable")
-        notes.append("신규 상장: 결측 장기 지표는 가용 단기 지표로 환산하거나 중립(50% 수준)으로 처리")
-        notes_en.append("New listing: missing long-term indicators converted from available short-term data or treated as neutral (50%)")
+        notes.append("신규 상장: 결측 장기 지표는 중립(0)으로 처리")
+        notes_en.append("New listing: missing long-term features are treated as neutral (0)")
 
-    breakdown_max = {"trend": cfg["weights"]["trend"], "rs": cfg["weights"]["rs"], "flow": cfg["weights"]["flow"],
-                     "momentum": cfg["weights"]["momentum"], "value": cfg["weights"]["value"]} if model == "five" else \
-        {"trend": cfg["etf"]["weights"]["trend"], "rs": cfg["etf"]["weights"]["rs"], "flow": cfg["etf"]["weights"]["flow"],
-         "momentum": cfg["etf"]["weights"]["momentum"], "value": 0}
+    missing = []
+    for key, need in (("ma5", 5), ("ma20", 20), ("ma50", 50), ("ma60", 60), ("ma120", 120), ("ma200", 200)):
+        if ind.get(key) is None:
+            missing.append(key)
+
+    breakdown = {k: calc["subs"][k] for k in V8_FEATURES}
+    breakdown_max = {k: 100 for k in V8_FEATURES}
 
     return {
-        "ind": ind, "model": model, "kind": kind,
+        "ind": ind, "model": "v8", "kind": kind,
         "total": total, "grade": grade,
         "theme": cfg["grade_theme"][grade], "theme_en": cfg["grade_theme_en"][grade],
         "theme_ja": (cfg.get("grade_theme_ja") or {}).get(grade, cfg["grade_theme_en"][grade]),
         "theme_zh": (cfg.get("grade_theme_zh") or {}).get(grade, cfg["grade_theme_en"][grade]),
         "theme_id": (cfg.get("grade_theme_id") or {}).get(grade, cfg["grade_theme_en"][grade]),
-        "breakdown": {"trend": trend_score, "rs": rs_score, "flow": flow_score, "momentum": mom_score, "value": val_score},
-        "breakdown_max": breakdown_max,
+        "breakdown": breakdown, "breakdown_max": breakdown_max,
         "details": {"trend": trend_d, "rs": rs_d, "flow": flow_d, "momentum": mom_d, "value": val_d},
         "levels": levels,
         "notes": notes, "notes_en": notes_en,
         "notices": notices, "notices_en": notices_en,
         "missing": missing,
         "history_days": n,
+        "v8": {
+            "z_ref": group,
+            "z": {ft: (round(z, 3) if z is not None else None) for ft, z in calc["z"].items()},
+            "z_bar": round(calc["zbar"], 3), "base_score": round(calc["base"], 1), "penalty": calc["penalty"],
+            "features": {
+                "abv200": int(feats["abv200"]),
+                "pos250": round(pos, 2) if pos is not None else None,
+                "a50": int(feats["a50"]),
+                "vr5": round(feats["vr5"], 4) if feats.get("vr5") is not None else None,
+                "tvt": round(feats["tvt"], 4) if feats.get("tvt") is not None else None,
+                "dayvol": round(feats["dayvol"], 4) if feats.get("dayvol") is not None else None,
+                "ma50": round(extra["ma50"], 2) if extra["ma50"] is not None else None,
+                "ma200": round(extra["ma200"], 2) if extra["ma200"] is not None else None,
+                "low250": round(extra["low250"], 2) if extra["low250"] is not None else None,
+                "high250": round(extra["high250"], 2) if extra["high250"] is not None else None,
+            },
+            "thresholds": {"S": th["S"], "A": th["A"], "B": th["B"]},
+            "target_pct": float(cfg["v8"].get("target_pct", 10.0)),
+            "exit_pct": -float(cfg["v8"].get("exit_pct", 10.0)),
+            "max_hold_days": int(cfg["v8"].get("max_hold_days", 60)),
+        },
         "flags": {
-            "surge": surge, "bullish_align": bullish_align, "bear_align": bear_align,
+            "surge": False, "bullish_align": bullish_align, "bear_align": bear_align,
             "leveraged": leveraged, "inverse": invert,
-            "new_listing": new_listing, "short_history": n < 120,
-            "exit_capped": levels.get("exit_capped", False),
+            "new_listing": new_listing, "short_history": n < 120, "exit_capped": False,
         },
     }
 

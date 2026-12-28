@@ -55,7 +55,7 @@
     </a>
     <nav class="site-nav" aria-label="사이트 메뉴">
       <a href="../index.html"><span data-lang="ko">티어보드</span><span data-lang="en">Tier board</span><span data-lang="ja">ティアボード</span><span data-lang="zh">分级看板</span></a>
-      <a href="../track-record/" class="has-id"><span data-lang="ko">성적표</span><span data-lang="en">Track Record</span><span data-lang="ja">実績</span><span data-lang="zh">战绩</span><span data-lang="id">Rekam Jejak</span></a>
+      <a href="../track-record/" class="has-id tr-live"><span data-lang="ko">성적표</span><span data-lang="en">Track Record</span><span data-lang="ja">実績</span><span data-lang="zh">战绩</span><span data-lang="id">Rekam Jejak</span><span class="tr-live-badge" aria-hidden="true"><i></i>LIVE</span></a>
       <a href="../methodology/"><span data-lang="ko">방법론</span><span data-lang="en">Methodology</span><span data-lang="ja">方法論</span><span data-lang="zh">计算方法</span></a>
       <a href="../glossary/" aria-current="page"><span data-lang="ko">용어사전</span><span data-lang="en">Glossary</span><span data-lang="ja">用語集</span><span data-lang="zh">指标词典</span></a>
       <a href="../about/"><span data-lang="ko">소개</span><span data-lang="en">About</span><span data-lang="ja">紹介</span><span data-lang="zh">关于</span></a>
@@ -79,6 +79,7 @@
     <span class="eyebrow">Glossary</span>
     <h1>주식 퀀트 지표 용어사전</h1>
     <p class="lead">Stocktier Global의 스코어카드와 티어보드에 나오는 지표를 <b>정의 → 공식 → 서비스 적용 방식 → 숫자 예시</b> 순서로 정리했습니다. 처음 보는 용어가 나오면 이 페이지에서 바로 찾아보세요.</p>
+    <div class="callout info"><b>v8 TrendFlow 안내</b> — 현재 등급과 점수는 v8 TrendFlow 6대 핵심 지표로 계산합니다. 이 사전의 <b>배점(25·25·25·15·10)이나 게이트 설명</b>은 지표를 이해하기 위한 v6 기준 참고 설명이며, 실제 점수에는 반영되지 않습니다. 최신 규칙은 <a href="../methodology/">산출 방법론</a>을 보세요.</div>
   </div>
 
   <nav class="gloss-index" aria-label="용어 바로가기">
@@ -255,24 +256,24 @@ R(1단위 위험) = 지지 평균 − 하방 이탈
   </article>
 
   <article class="term" id="ko-tier-gate">
-    <h2>티어(S·A·B·C)와 게이트</h2>
-    <div class="en-name">Tier Grades S / A / B / C and Gates</div>
-    <p>Stocktier Global은 100점 만점 점수를 <b>S(88 이상) · A(70~87) · B(55~69) · C(55 미만)</b> 4개 티어로 나눕니다. 점수만으로 등급이 정해지지 않고, 추세·상대강도·정배열·손익비 같은 조건을 추가로 확인하는 <b>게이트</b>를 통과해야 상위 등급을 받을 수 있습니다.</p>
+    <h2>티어(S·A·B·C)와 v8 TrendFlow</h2>
+    <div class="en-name">Tier Grades S / A / B / C — v8 TrendFlow</div>
+    <p>Stocktier Global은 <b>v8 TrendFlow</b> 100점 점수를 <b>S · A · B · C</b> 4개 티어로 나눕니다. 등급은 별도 게이트 없이 <b>시장별 고정 점수 경계</b>로만 정해집니다 — 한국 S ≥ 78.69 / A ≥ 51.83 / B ≥ 31.14, 그 외 9개 시장 S ≥ 73.88 / A ≥ 64.77 / B ≥ 33.73, 그 미만 C. 레버리지·인버스 ETF만 최대 B등급 상한을 적용합니다.</p>
     <div class="table-wrap">
       <table>
-        <thead><tr><th>티어</th><th>점수</th><th>대표 의미</th></tr></thead>
+        <thead><tr><th>티어</th><th>한국(KR)</th><th>그 외 9개 시장</th><th>대표 의미</th></tr></thead>
         <tbody>
-          <tr><td><b>S</b></td><td>88+</td><td>추세·수급·상대강도가 모두 정렬된 최상위 구간</td></tr>
-          <tr><td><b>A</b></td><td>70~87</td><td>중기 흐름과 탄력이 양호한 구간 (정배열 필수)</td></tr>
-          <tr><td><b>B</b></td><td>55~69</td><td>방향 확인이 필요한 중립 구간</td></tr>
-          <tr><td><b>C</b></td><td>55 미만</td><td>역배열·상대 약세·수급 이탈이 겹친 약세 구간</td></tr>
+          <tr><td><b>S</b></td><td>78.69+</td><td>73.88+</td><td>장기 추세 위치와 거래량·거래대금 추세가 모두 최상위</td></tr>
+          <tr><td><b>A</b></td><td>51.83+</td><td>64.77+</td><td>추세와 거래량 흐름이 양호한 구간</td></tr>
+          <tr><td><b>B</b></td><td>31.14+</td><td>33.73+</td><td>방향 확인이 필요한 중립 구간</td></tr>
+          <tr><td><b>C</b></td><td>31.14 미만</td><td>33.73 미만</td><td>추세 약세·거래 관심 감소 구간</td></tr>
         </tbody>
       </table>
     </div>
-    <p>게이트의 예: S등급은 총점 88+ · 상대강도 20+ · 추세 20+ · 정배열을 모두 충족해야 하고, 일반 주식은 정배열이 아니면 최대 B, 당일 +7% 이상 급등하면 최대 B입니다. 1차 손익비가 1.5 미만이면 한 단계 강등(단, 70점 이상으로 B 상한이 걸린 종목은 B 유지), 레버리지·인버스 ETF는 최대 B입니다. 전체 규칙은 <a href="../methodology/#grades">등급 컷과 게이트</a>를 참고하세요.</p>
+    <p>점수 공식은 100 × sigmoid(2.2 × z_bar) − 8점 페널티입니다. 페널티는 종가가 200일선 아래이면서 250일 고저 범위 내 위치가 30~60% 구간일 때만 적용합니다. 목표 +10% · 손절 −10% · 최대 보유 60일 기준과 시장별 경계의 백테스트 근거는 <a href="../methodology/#grades">v8 TrendFlow 산출 방법론</a>을 참고하세요.</p>
   </article>
 
-  <div class="callout brand"><b>더 읽어보기</b> — 5대 영역 배점과 참고선 산식 전체는 <a href="../methodology/">지표 산출 가이드 &amp; 스코어링 방법론<span data-lang="ja">方法論</span><span data-lang="zh">计算方法</span></a>, 서비스 소개와 데이터 출처는 <a href="../about/">소개<span data-lang="ja">紹介</span><span data-lang="zh">关于</span></a> 페이지에 있습니다.</div>
+  <div class="callout brand"><b>더 읽어보기</b> — v8 TrendFlow 6대 핵심 지표와 등급·청산 기준 전체는 <a href="../methodology/">지표 산출 가이드 &amp; 스코어링 방법론<span data-lang="ja">方法論</span><span data-lang="zh">计算方法</span></a>, 서비스 소개와 데이터 출처는 <a href="../about/">소개<span data-lang="ja">紹介</span><span data-lang="zh">关于</span></a> 페이지에 있습니다.</div>
 </div>
 
 <!-- ============================== EN ============================== -->
@@ -281,6 +282,7 @@ R(1단위 위험) = 지지 평균 − 하방 이탈
     <span class="eyebrow">Glossary</span>
     <h1>Quant Indicator Glossary</h1>
     <p class="lead">Every indicator on the Stocktier Global scorecard, explained as <b>definition → formula → how the service uses it → numeric example</b>. Jump to a term whenever one looks unfamiliar.</p>
+    <div class="callout info"><b>v8 TrendFlow notice</b> — grades and scores are now computed by the v8 TrendFlow six core features. The 25·25·25·15·10 weights and gate descriptions in this glossary are v6-era background only and do not enter the score. See the <a href="../methodology/">methodology</a> for current rules.</div>
   </div>
 
   <nav class="gloss-index" aria-label="Jump to term">
@@ -444,23 +446,23 @@ resistance (S·A) = min(support avg + 2R, max(Bollinger upper, 60-day high))</di
   </article>
 
   <article class="term" id="en-tier-gate">
-    <h2>Tier Grades S / A / B / C and Gates</h2>
-    <p>The 100-point total maps to <b>S (88+) · A (70–87) · B (55–69) · C (below 55)</b>. The score alone does not decide the tier: <b>gates</b> check trend, relative strength, bullish alignment and risk/reward before a higher grade is granted.</p>
+    <h2>Tier Grades S / A / B / C — v8 TrendFlow</h2>
+    <p>The 100-point <b>v8 TrendFlow</b> score maps to four tiers with <b>fixed per-market cut-offs</b> and no extra gates — Korea S ≥ 78.69 / A ≥ 51.83 / B ≥ 31.14; other nine markets S ≥ 73.88 / A ≥ 64.77 / B ≥ 33.73; below that C. Only leveraged/inverse ETFs are capped at grade B.</p>
     <div class="table-wrap">
       <table>
-        <thead><tr><th>Tier</th><th>Score</th><th>Typical meaning</th></tr></thead>
+        <thead><tr><th>Tier</th><th>Korea (KR)</th><th>Other 9 markets</th><th>Typical meaning</th></tr></thead>
         <tbody>
-          <tr><td><b>S</b></td><td>88+</td><td>Top-tier setup with trend, volume &amp; flow and relative strength aligned</td></tr>
-          <tr><td><b>A</b></td><td>70–87</td><td>Favorable mid-term trend and momentum (bullish alignment required)</td></tr>
-          <tr><td><b>B</b></td><td>55–69</td><td>Neutral — direction needs confirmation</td></tr>
-          <tr><td><b>C</b></td><td>&lt; 55</td><td>Weak setup with bearish alignment, relative weakness or outflows</td></tr>
+          <tr><td><b>S</b></td><td>78.69+</td><td>73.88+</td><td>Top-tier long-term trend position and volume / trading-value trend</td></tr>
+          <tr><td><b>A</b></td><td>51.83+</td><td>64.77+</td><td>Favorable trend and volume flow</td></tr>
+          <tr><td><b>B</b></td><td>31.14+</td><td>33.73+</td><td>Neutral — direction needs confirmation</td></tr>
+          <tr><td><b>C</b></td><td>below 31.14</td><td>below 33.73</td><td>Weak trend, fading volume interest</td></tr>
         </tbody>
       </table>
     </div>
-    <p>Gate examples: S requires total 88+, RS 20+, trend 20+ and bullish alignment; a regular stock without bullish alignment is capped at B, and a stock surging +7% or more on the day is capped at B; an initial R/R below 1.5 downgrades one step (a 70+ score capped at B stays at B); leveraged/inverse ETFs are capped at B. See <a href="../methodology/#en-grades">grade cut-offs and gates</a> for the full list.</p>
+    <p>Score = 100 × sigmoid(2.2 × z_bar) − 8-point penalty, where the penalty applies only when price is below the 200-day MA and in the 30–60% zone of the 250-day range. The +10% target · −10% stop · 60-day hold rules and the backtest evidence for the cut-offs are on the <a href="../methodology/#en-grades">v8 TrendFlow methodology</a> page.</p>
   </article>
 
-  <div class="callout brand"><b>Read next</b> — the full axis weights and level formulas are on the <a href="../methodology/">Scoring Methodology page<span data-lang="ja">方法論</span><span data-lang="zh">计算方法</span></a>; service coverage and data sources are on <a href="../about/">About<span data-lang="ja">紹介</span><span data-lang="zh">关于</span></a>.</div>
+  <div class="callout brand"><b>Read next</b> — the v8 TrendFlow six features, grade cut-offs and exit rules are on the <a href="../methodology/">Scoring Methodology page<span data-lang="ja">方法論</span><span data-lang="zh">计算方法</span></a>; service coverage and data sources are on <a href="../about/">About<span data-lang="ja">紹介</span><span data-lang="zh">关于</span></a>.</div>
 </div>
 
 

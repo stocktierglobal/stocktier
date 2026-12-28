@@ -438,6 +438,18 @@ RULES = [
     (r"^Initial risk/reward ([\d.]+) < ([\d.]+) — grade capped at B, so B is kept \(no cascade downgrade\)$",
      "一次リスクリワード {1} < {2} — 評価上限（B）適用銘柄のためB維持（連鎖格下げなし）",
      "初次盈亏比 {1} < {2} — 已适用等级上限(B)的标的，维持B（不连锁降档）"),
+    # --- v8 TrendFlow ---
+    (r"^Below 200-day MA and 30–60% position in the 250-day range → −8 penalty$",
+     "200日線の下＋250日レンジ内30〜60%の位置 → −8ペナルティ", "200日均线下方且250日区间内位置30~60% → −8分罚分"),
+    (r"^New listing: missing long-term features are treated as neutral \(0\)$",
+     "新規上場：欠損した長期ファクターは中立（0）として処理", "新上市：缺失的长期因子按中性（0）处理"),
+    (r"^Above 200-day MA$", "200日線の上", "200日均线上方"),
+    (r"^Below 200-day MA$", "200日線の下", "200日均线下方"),
+    (r"^50-day MA > 200-day MA$", "50日線 > 200日線", "50日均线 > 200日均线"),
+    (r"^50-day MA < 200-day MA$", "50日線 < 200日線", "50日均线 < 200日均线"),
+    (r"^Position in 250-day range ([\d.]+)%$", "250日高安レンジ内の位置 {1}%", "250日高低区间内位置 {1}%"),
+    (r"^250-day range unavailable \(short history\)$", "250日レンジ未算出（上場初期）", "250日区间无法计算（上市初期）"),
+    (r"^\+10% target from close$", "終値比 +10% 目標", "较收盘价 +10% 目标"),
 ]
 
 _COMPILED = [(re.compile(p), ja, zh) for p, ja, zh in RULES]

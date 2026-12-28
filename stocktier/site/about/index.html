@@ -52,7 +52,7 @@
     </a>
     <nav class="site-nav" aria-label="사이트 메뉴">
       <a href="../index.html"><span data-lang="ko">티어보드</span><span data-lang="en">Tier board</span><span data-lang="ja">ティアボード</span><span data-lang="zh">分级看板</span></a>
-      <a href="../track-record/" class="has-id"><span data-lang="ko">성적표</span><span data-lang="en">Track Record</span><span data-lang="ja">実績</span><span data-lang="zh">战绩</span><span data-lang="id">Rekam Jejak</span></a>
+      <a href="../track-record/" class="has-id tr-live"><span data-lang="ko">성적표</span><span data-lang="en">Track Record</span><span data-lang="ja">実績</span><span data-lang="zh">战绩</span><span data-lang="id">Rekam Jejak</span><span class="tr-live-badge" aria-hidden="true"><i></i>LIVE</span></a>
       <a href="../methodology/"><span data-lang="ko">방법론</span><span data-lang="en">Methodology</span><span data-lang="ja">方法論</span><span data-lang="zh">计算方法</span></a>
       <a href="../glossary/"><span data-lang="ko">용어사전</span><span data-lang="en">Glossary</span><span data-lang="ja">用語集</span><span data-lang="zh">指标词典</span></a>
       <a href="../about/" aria-current="page"><span data-lang="ko">소개</span><span data-lang="en">About</span><span data-lang="ja">紹介</span><span data-lang="zh">关于</span></a>
@@ -95,7 +95,7 @@
   <h2>무엇을 제공하나요</h2>
   <ul>
     <li><b>글로벌 데일리 티어보드</b> — 672개 종목(10개 시장 · US 192 · KR 89 · JP 57 · HK 53 · TW 55 · IN 54 · CA 40 · AU 39 · EU 55 · ID 38)을 100점 기준으로 평가한 S·A·B·C 티어와 하루 사이 등급이 바뀐 “등급 변동(Tier Movers)”.</li>
-    <li><b>5대 축 스코어카드</b> — 추세·위치, 지수 대비 상대강도, 수급·거래대금, 모멘텀, 가치의 영역별 점수와 판정 문구. ETF는 4축 모델.</li>
+    <li><b>v8 TrendFlow 스코어카드</b> — 200일선 위·250일 범위 위치·50일선&gt;200일선과 5일/20일 거래량·거래대금 추세·당일 거래량 비율까지 6대 핵심 지표의 기여 점수와 판정 문구. 목표 +10% · 손절 −10% · 최대 보유 60일.</li>
     <li><b>지지·저항·이탈 참고선</b> — 이동평균·볼린저밴드·ATR로 계산한 가격 참고 구간과 손익비.</li>
     <li><b>스코어카드 이미지 저장</b> — 카드를 1080×1350 PNG로 저장해 기록·공유할 수 있습니다.</li>
     <li><b>커뮤니티 의견</b> — 종목별 티어 판정에 대한 동의·비동의 투표와 댓글. 투표·댓글은 개인의 의견이며 투자 권유가 아닙니다.</li>
@@ -175,7 +175,7 @@
   <div class="callout info"><b>해외 9개 시장 데이터 · 홍콩/중국 안내</b> — 한국(KR)을 뺀 9개 시장(US·JP·HK·TW·IN·CA·AU·EU·ID) 종목은 모두 Yahoo Finance Chart API(일봉 OHLCV, 1년)와 quoteSummary(PER·PBR·EPS·배당수익률·시총·섹터)를 사용합니다. <b>홍콩/중국(HK)</b>은 홍콩거래소(HKEX)에 상장된 중국 기업과 홍콩 대표 기업 53종목이며(본토 A주·상하이·선전 상장 종목 제외), 항셍지수·항셍중국기업지수(홍콩 16:00 HKT 마감)를 기준으로 합니다. 일본은 닛케이 225(도쿄 15:30 JST), 대만은 가권지수(TWII), 인도는 니프티 50, 캐나다는 S&amp;P/TSX 종합, 호주는 S&amp;P/ASX 200, 유럽은 STOXX 유럽 600·유로스톡스 50·FTSE 100, 인도네시아는 IDX 종합지수(JKSE)를 벤치마크하며, 반일 거래일은 거래량을 정규장 기준으로 환산합니다. 10개 시장 모두 같은 방식의 자동 예약 갱신으로 운영합니다.</div>
 
   <h2>산출 기준을 투명하게 공개합니다</h2>
-  <p>점수와 등급은 임의의 가중치가 아니라 문서화된 규칙으로 계산됩니다. 5대 영역 100점 배점, S/A/B/C 게이트, 지지·저항·이탈 참고선 산식, ETF 4축·레버리지 상한·신규 상장 결측 보정은 <a href="../methodology/">지표 산출 가이드 &amp; 스코어링 방법론<span data-lang="ja">方法論</span><span data-lang="zh">计算方法</span></a>에 모두 공개되어 있고, 낯선 용어는 <a href="../glossary/">주식 퀀트 지표 용어사전<span data-lang="ja">用語集</span><span data-lang="zh">指标词典</span></a>에서 확인할 수 있습니다.</p>
+  <p>점수와 등급은 임의의 가중치가 아니라 문서화된 규칙으로 계산됩니다. v8 TrendFlow 6대 핵심 지표와 z-표준화 공식·8점 페널티, 시장별 S/A/B/C 등급 경계, 목표 +10%·손절 −10%·최대 보유 60일, 지지 참고대 산식, 레버리지 상한·신규 상장 결측 처리는 <a href="../methodology/">지표 산출 가이드 &amp; 스코어링 방법론<span data-lang="ja">方法論</span><span data-lang="zh">计算方法</span></a>에 모두 공개되어 있고, 낯선 용어는 <a href="../glossary/">주식 퀀트 지표 용어사전<span data-lang="ja">用語集</span><span data-lang="zh">指标词典</span></a>에서 확인할 수 있습니다.</p>
 
   <h2>운영자</h2>
   <p><b>Stocktier Global</b>은 투자 공부와 기록을 이어 온 개인 운영자 <b>희맨(Hee-Man)</b>이 만들고 운영합니다. 유튜브 채널 ‘희맨’에서 새벽 러닝과 투자 이야기를, 주식 블로그에서 종목분석과 시장 기록을 나누고 있으며, 같은 고민에서 출발한 정량 도구가 이 사이트입니다.</p>
@@ -215,7 +215,7 @@
   <h2>What you get</h2>
   <ul>
     <li><b>Global daily tier board</b> — 672 instruments across 10 markets (US 192 · KR 89 · JP 57 · HK 53 · TW 55 · IN 54 · CA 40 · AU 39 · EU 55 · ID 38) scored out of 100 into S/A/B/C tiers, plus <b>Tier Movers</b> whose grade changed versus the prior session — in English, Korean, Japanese, Chinese (Simplified &amp; Traditional) and Indonesian.</li>
-    <li><b>5-axis scorecard</b> — trend &amp; position, relative strength vs index, volume &amp; flow, momentum and valuation, with plain-language calls. ETFs use a 4-axis model.</li>
+    <li><b>v8 TrendFlow scorecard</b> — six core features (above 200-day MA, 250-day range position, 50-day MA &gt; 200-day MA, 5d/20d volume ratio, 5d/20d trading-value trend, today's volume ratio) with per-feature scores and plain-language calls. Target +10% · stop −10% · max hold 60 days.</li>
     <li><b>Support / resistance / exit reference lines</b> — price zones calculated from moving averages, Bollinger Bands and ATR, plus risk/reward.</li>
     <li><b>Scorecard image export</b> — save the card as a 1080×1350 PNG to keep or share.</li>
     <li><b>Community opinion</b> — agree/disagree votes and comments on each tier call. They are personal opinions, not investment advice.</li>
@@ -295,7 +295,7 @@
   <div class="callout info"><b>Overseas data &amp; Hong Kong/China scope</b> — the nine non-Korean markets (US, JP, HK, TW, IN, CA, AU, EU, ID) all use the Yahoo Finance Chart API (daily OHLCV, 1 year) and quoteSummary (PER, PBR, EPS, dividend yield, market cap, sector). <b>Hong Kong/China (HK)</b> covers 53 Hong Kong-listed Chinese companies and Hong Kong leaders (HKEX listings only — no Shanghai/Shenzhen A-shares), benchmarked to the Hang Seng Index and Hang Seng China Enterprises Index (HK close 16:00 HKT). Japan uses the Nikkei 225 (Tokyo 15:30 JST), Taiwan the TAIEX (TWII), India the Nifty 50, Canada the S&amp;P/TSX Composite, Australia the S&amp;P/ASX 200, Europe the STOXX Europe 600, Euro Stoxx 50 and FTSE 100, and Indonesia the IDX Composite (JKSE). Half-day sessions are normalised to full-session volume. All ten markets run on the same automatic scheduled update.</div>
 
   <h2>Open methodology</h2>
-  <p>Scores and grades follow documented rules, not arbitrary weights. The 5-axis 100-point breakdown, S/A/B/C gates, support/resistance/exit formulas, ETF 4-axis model, leverage cap and new-listing adjustments are all published in the <a href="../methodology/">Scoring Methodology<span data-lang="ja">方法論</span><span data-lang="zh">计算方法</span></a>, and unfamiliar terms are explained in the <a href="../glossary/">Quant Indicator Glossary<span data-lang="ja">用語集</span><span data-lang="zh">指标词典</span></a>.</p>
+  <p>Scores and grades follow documented rules, not arbitrary weights. The v8 TrendFlow six core features with the z-score formula and 8-point penalty, per-market S/A/B/C cut-offs, the +10% target / −10% stop / 60-day hold rules, support-zone formula, leverage cap and new-listing handling are all published in the <a href="../methodology/">Scoring Methodology<span data-lang="ja">方法論</span><span data-lang="zh">计算方法</span></a>, and unfamiliar terms are explained in the <a href="../glossary/">Quant Indicator Glossary<span data-lang="ja">用語集</span><span data-lang="zh">指标词典</span></a>.</p>
 
   <h2>Operator</h2>
   <p><b>Stocktier Global</b> is built and run by <b>Hee-Man (희맨)</b>, an individual operator who studies and records his investing journey. He shares early-morning running and investing stories on the YouTube channel “희맨” and stock analysis on his blog — this quantitative tool grew out of the same routine.</p>

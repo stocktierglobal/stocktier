@@ -18,21 +18,21 @@
 <!-- ADSENSE:START -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5013525445530690" crossorigin="anonymous"></script>
 <!-- ADSENSE:END -->
-<title data-ko="지표 산출 가이드 · 스코어링 방법론 | Stocktier Global" data-en="Scoring Methodology &amp; Indicator Guide | Stocktier Global" data-ja="指標算出ガイド &amp; スコアリング方法論 | Stocktier Global" data-zh="指标计算指南 &amp; 评分方法论 | Stocktier Global">Scoring Methodology &amp; Indicator Guide | Stocktier Global</title>
-<meta name="description" content="How Stocktier Global scores stocks and ETFs: the 5-axis 100-point breakdown (trend, relative strength, volume & flow, momentum, valuation), S/A/B/C grade gates and guardrails, support/resistance/exit formulas, ETF 4-axis model, leverage cap and new-listing adjustments." data-ko="Stocktier Global의 5대 영역 100점 배점(추세·상대강도·수급·모멘텀·가치), S/A/B/C 등급 게이트와 방어 규칙, 지지·저항·이탈 참고선 산식, ETF 4축·레버리지 상한·신규 상장 결측 보정까지 산출 방법론을 예시와 함께 설명합니다." data-en="How Stocktier Global scores stocks and ETFs: the 5-axis 100-point breakdown (trend, relative strength, volume & flow, momentum, valuation), S/A/B/C grade gates and guardrails, support/resistance/exit formulas, ETF 4-axis model, leverage cap and new-listing adjustments." data-ja="Stocktier Global の5軸100点配点（トレンド、相対強度、需給・出来高、モメンタム、バリュエーション）、S/A/B/C 評価ゲート、サポート・レジスタンス・離脱の算式、ETF 4軸モデルを日本語で要約します。" data-zh="Stocktier Global 的五轴100分制（趋势、相对强度、资金与成交量、动量、估值）、S/A/B/C 等级门槛、支撑·阻力·离场公式与 ETF 四轴模型中文摘要。">
+<title data-ko="v8 TrendFlow 산출 방법론 · 6대 핵심 지표와 백테스트 검증 | Stocktier Global" data-en="v8 TrendFlow Methodology — 6 Core Features &amp; Backtest Evidence | Stocktier Global" data-ja="v8 TrendFlow 算出方法論 · 6つの主要ファクターと検証 | Stocktier Global" data-zh="v8 TrendFlow 计算方法 · 6 大核心因子与回测验证 | Stocktier Global">v8 TrendFlow Methodology — 6 Core Features &amp; Backtest Evidence | Stocktier Global</title>
+<meta name="description" content="How Stocktier Global scores stocks and ETFs with the v8 TrendFlow engine: six universal features (trend position, volume and trading-value trends), z-score sigmoid formula and 8-point penalty, market grade cut-offs, +10% target / -10% stop / 60-day hold rules, multi-year out-of-sample backtest evidence (Korea 2022-2026, US 2017-2026) and support-zone entry rules." data-ko="Stocktier Global의 v8 TrendFlow 엔진 산출 방법론 — 6대 핵심 지표(200일선 위·250일 범위 위치·50일선>200일선·5일/20일 거래량 비율·5일/20일 거래대금 추세·당일 거래량 비율)의 z-표준화 시그모이드 공식과 8점 페널티, 시장별 등급 경계, 목표 +10%·손절 −10%·최대 보유 60일 기준, 한국 5년(2022~2026)·미국 10년(2017~2026) 다년 Out-of-Sample 백테스트 검증 근거를 정리했습니다." data-en="How Stocktier Global scores stocks and ETFs with the v8 TrendFlow engine: six universal features (trend position, volume and trading-value trends), z-score sigmoid formula and 8-point penalty, market grade cut-offs, +10% target / -10% stop / 60-day hold rules, multi-year out-of-sample backtest evidence (Korea 2022-2026, US 2017-2026) and support-zone entry rules." data-ja="Stocktier Global の v8 TrendFlow エンジン算出方法論 — 6つの主要ファクター（200日線の上・250日レンジ内位置・50日線>200日線・5日/20日出来高比・5日/20日売買代金トレンド・当日出来高比）の z 標準化シグモイド式と8点ペナルティ、市場別評価境界、目標 +10%・損切り −10%・最大保有60日、韓国5年（2022〜2026）・米国10年（2017〜2026）のアウト・オブ・サンプル検証をまとめています。" data-zh="Stocktier Global 的 v8 TrendFlow 引擎计算方法 — 6大核心因子（200日均线上方·250日区间内位置·50日均线>200日均线·5日/20日成交量比·5日/20日成交额趋势·当日成交量比）的 z 标准化 sigmoid 公式与 8 分罚分、各市场等级门槛、目标 +10%·止损 −10%·最长持有 60 天，以及韩国 5 年（2022~2026）·美国 10 年（2017~2026）样本外回测验证依据。">
 <link rel="canonical" href="https://stocktierglobal.com/methodology/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Stocktier Global">
-<meta property="og:title" content="Scoring Methodology &amp; Indicator Guide | Stocktier Global">
-<meta property="og:description" content="The 5-axis 100-point model, S/A/B/C gates and guardrails, support/resistance/exit formulas, ETF 4-axis model, leverage cap and new-listing adjustments, with worked examples.">
+<meta property="og:title" content="v8 TrendFlow Methodology — 6 Core Features &amp; Backtest Evidence | Stocktier Global">
+<meta property="og:description" content="How Stocktier Global scores stocks and ETFs with the v8 TrendFlow engine: six universal features (trend position, volume and trading-value trends), z-score sigmoid formula and 8-point penalty, market grade cut-offs, +10% target / -10% stop / 60-day hold rules, multi-year out-of-sample backtest evidence (Korea 2022-2026, US 2017-2026) and support-zone entry rules.">
 <meta property="og:url" content="https://stocktierglobal.com/methodology/">
 <meta property="og:image" content="https://stocktierglobal.com/og-cover.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@Stocktierglobal">
-<meta name="twitter:title" content="Scoring Methodology &amp; Indicator Guide | Stocktier Global">
-<meta name="twitter:description" content="The 5-axis 100-point model, S/A/B/C gates and guardrails, support/resistance/exit formulas, ETF 4-axis model, leverage cap and new-listing adjustments, with worked examples.">
+<meta name="twitter:title" content="v8 TrendFlow Methodology — 6 Core Features &amp; Backtest Evidence | Stocktier Global">
+<meta name="twitter:description" content="How Stocktier Global scores stocks and ETFs with the v8 TrendFlow engine: six universal features (trend position, volume and trading-value trends), z-score sigmoid formula and 8-point penalty, market grade cut-offs, +10% target / -10% stop / 60-day hold rules, multi-year out-of-sample backtest evidence (Korea 2022-2026, US 2017-2026) and support-zone entry rules.">
 <meta name="twitter:image" content="https://stocktierglobal.com/og-cover.png">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
@@ -55,7 +55,7 @@
     </a>
     <nav class="site-nav" aria-label="사이트 메뉴">
       <a href="../index.html"><span data-lang="ko">티어보드</span><span data-lang="en">Tier board</span><span data-lang="ja">ティアボード</span><span data-lang="zh">分级看板</span></a>
-      <a href="../track-record/" class="has-id"><span data-lang="ko">성적표</span><span data-lang="en">Track Record</span><span data-lang="ja">実績</span><span data-lang="zh">战绩</span><span data-lang="id">Rekam Jejak</span></a>
+      <a href="../track-record/" class="has-id tr-live"><span data-lang="ko">성적표</span><span data-lang="en">Track Record</span><span data-lang="ja">実績</span><span data-lang="zh">战绩</span><span data-lang="id">Rekam Jejak</span><span class="tr-live-badge" aria-hidden="true"><i></i>LIVE</span></a>
       <a href="../methodology/" aria-current="page"><span data-lang="ko">방법론</span><span data-lang="en">Methodology</span><span data-lang="ja">方法論</span><span data-lang="zh">计算方法</span></a>
       <a href="../glossary/"><span data-lang="ko">용어사전</span><span data-lang="en">Glossary</span><span data-lang="ja">用語集</span><span data-lang="zh">指标词典</span></a>
       <a href="../about/"><span data-lang="ko">소개</span><span data-lang="en">About</span><span data-lang="ja">紹介</span><span data-lang="zh">关于</span></a>
@@ -76,640 +76,511 @@
 <!-- ============================== KO ============================== -->
 <div data-lang="ko">
   <div class="page-hero">
-    <span class="eyebrow">Methodology</span>
-    <h1>지표 산출 가이드 &amp; 스코어링 방법론</h1>
-    <p class="lead">Stocktier Global은 미국·한국·일본·홍콩/중국·대만·인도·캐나다·호주·유럽·인도네시아 10개 시장 672종목의 일봉 시세를 같은 규칙으로 계산해 <b>S · A · B · C</b> 티어와 해석 문구, 지지·저항·이탈 참고선을 매일 만들어 냅니다. 이 페이지는 점수가 어떻게 나오고 등급이 어떻게 정해지는지, 어떤 방어 규칙이 작동하는지를 투명하게 공개합니다.</p>
-    <div class="meta-line"><span>기준 데이터 · <b>정규장 일봉 OHLCV</b></span><span>기준 예시 · <b>2026-12-24 종가</b></span></div>
+    <span class="eyebrow">Methodology · v8 TrendFlow</span>
+    <h1>v8 TrendFlow 산출 방법론 — 6대 핵심 지표 · 등급 · 청산 기준</h1>
+    <p class="lead">Stocktier Global은 미국·한국·일본·홍콩/중국·대만·인도·캐나다·호주·유럽·인도네시아 10개 시장 672종목의 일봉 시세를 같은 규칙으로 계산해 <b>v8 TrendFlow</b> 점수와 <b>S · A · B · C</b> 등급, <b>목표 +10% · 손절 −10% · 최대 보유 60일</b> 기준을 매일 제시합니다. v8 TrendFlow는 <b>한국 5년(2022~2026) · 미국 10년(2017~2026)</b> 다년 Out-of-Sample 백테스트로 검증한 엔진입니다.</p>
+    <div class="meta-line"><span>기준 데이터 · <b>정규장 일봉 OHLCV</b></span><span>엔진 · <b>v8-trendflow-1.0</b></span><span>기준 예시 · <b>2026-12-24 종가</b></span></div>
   </div>
 
   <div class="grid g4" style="margin-top:18px">
-    <div class="tile"><div class="t-k">Total</div><div class="t-v">100<span style="font-size:13px">점</span></div><div class="t-s">5대 영역 합산 (ETF는 4축)</div></div>
-    <div class="tile"><div class="t-k">Grades</div><div class="t-v">S·A·B·C</div><div class="t-s">88 / 70 / 55점 컷 + 게이트</div></div>
-    <div class="tile"><div class="t-k">Coverage</div><div class="t-v">672</div><div class="t-s">10 markets · US 192 · KR 89 · JP 57 · HK 53 · TW 55 · IN 54 · CA 40 · AU 39 · EU 55 · ID 38</div></div>
-    <div class="tile"><div class="t-k">Update</div><div class="t-v">Daily</div><div class="t-s">KR 평일 18:10 · US 화~토 07:30 KST</div></div>
+    <div class="tile"><div class="t-k">Score</div><div class="t-v">100<span style="font-size:13px">점</span></div><div class="t-s">100 × sigmoid(2.2 × z_bar) − 8점 페널티</div></div>
+    <div class="tile"><div class="t-k">Grades</div><div class="t-v">S·A·B·C</div><div class="t-s">KR 78.69 / 51.83 / 31.14 · 그 외 73.88 / 64.77 / 33.73</div></div>
+    <div class="tile"><div class="t-k">Horizon</div><div class="t-v">+10 / −10</div><div class="t-s">목표 +10% · 손절 −10% · 최대 보유 60일 · 손익비 1.00</div></div>
+    <div class="tile"><div class="t-k">Validation</div><div class="t-v">5y · 10y</div><div class="t-s">한국 5년(2022~2026) · 미국 10년(2017~2026) Out-of-Sample</div></div>
   </div>
 
   <div class="toc" aria-label="목차">
     <div class="toc-title">목차</div>
     <ol>
-      <li><a href="#five-axis">5대 영역 100점 배점</a></li>
-      <li><a href="#grades">등급 컷과 게이트·방어 규칙</a></li>
-      <li><a href="#levels">지지·저항·이탈 참고선 산식</a></li>
-      <li><a href="#example">실제 산출 예시</a></li>
-      <li><a href="#etf">ETF 4축 · 레버리지·인버스</a></li>
-      <li><a href="#new-listing">신규 상장 결측 보정</a></li>
-      <li><a href="#movers">등급 변동(T-1 → T)과 데이터</a></li>
+      <li><a href="#five-axis">v8 TrendFlow 점수 — 6대 핵심 지표</a></li>
+      <li><a href="#grades">등급 경계와 백테스트 검증 근거</a></li>
+      <li><a href="#levels">목표·손절·60일과 지지 참고대</a></li>
+      <li><a href="#etf">ETF · 레버리지 · 신규 상장</a></li>
+      <li><a href="#movers">등급 변동(T-1 → T)과 데이터 갱신</a></li>
       <li><a href="#faq">자주 묻는 질문</a></li>
       <li><a href="#notice">투자 유의 사항</a></li>
     </ol>
   </div>
 
-  <h2 id="five-axis">1. 5대 영역 100점 배점</h2>
-  <p>일반 주식은 <b>추세·위치 25 + 지수 대비 상대강도 25 + 수급·거래량 25 + 모멘텀 15 + 가치 10</b>의 5개 영역을 합산해 100점 만점으로 평가합니다. 각 영역은 다시 세부 항목으로 나뉘며, 동일한 일봉 데이터와 지표(5/20/60/120일 이동평균, 볼린저밴드(20,2), RSI(14), ATR(14))로 계산됩니다.</p>
+  <h2 id="five-axis">1. v8 TrendFlow 점수 — 6대 핵심 지표</h2>
+  <p>v8 TrendFlow는 <b>장기 추세 위치 3개</b>와 <b>거래량·거래대금 추세 3개</b>, 모두 <b>6개 보편 피처</b>를 표준화(z-score)해 평균 내고 0~100점으로 바꾸는 단일 스코어입니다. 수급(외국인·기관)·PER/PBR·RSI·볼린저·상대강도 같은 항목은 5년·10년 다년 백테스트에서 등급 간 수익률 차이를 만들지 못해 점수에서 제외했고, 카드에서는 참고 정보로만 보여 줍니다.</p>
   <div class="table-wrap">
     <table>
-      <thead><tr><th>영역</th><th class="num">배점</th><th>핵심 질문</th><th>세부 구성</th></tr></thead>
+      <thead><tr><th>핵심 지표</th><th>계산</th><th class="num">방향</th></tr></thead>
       <tbody>
-        <tr><td><b>① 추세·위치</b></td><td class="num">25</td><td>가격이 어떤 방향으로 정렬되어 있나?</td><td>이동평균 구조 <b>12</b> + 볼린저밴드 위치 <b>13</b></td></tr>
-        <tr><td><b>② 상대강도(RS)</b></td><td class="num">25</td><td>같은 기간에 지수보다 강했나?</td><td>10일·20일 초과수익률 평균</td></tr>
-        <tr><td><b>③ 수급·거래량</b></td><td class="num">25</td><td>누가 사고 있고 거래가 붙었나?</td><td>KR: 외인·기관 순매수 <b>15</b> + 거래량 <b>10</b> / US: 거래대금 급증도 <b>15</b> + 5일 자금유입 추세 <b>10</b></td></tr>
-        <tr><td><b>④ 모멘텀</b></td><td class="num">15</td><td>과열도와 탄력이 어느 구간인가?</td><td>RSI(14) 구간별 배점</td></tr>
-        <tr><td><b>⑤ 가치</b></td><td class="num">10</td><td>동종 평균 대비 비싼가, 싼가?</td><td>PER·PBR을 업종(섹터) 평균과 비교</td></tr>
+        <tr><td><b>① 200일선 위 여부</b></td><td>종가 &gt; 200일 단순이동평균이면 1, 아니면 0 (200일선 미산출 시 0)</td><td class="num">+</td></tr>
+        <tr><td><b>② 250일 고저 범위 내 위치</b></td><td>(종가 − 250일 최저) ÷ (250일 최고 − 250일 최저) × 100 (250거래일 미만 종목은 가용 전체 구간)</td><td class="num">+</td></tr>
+        <tr><td><b>③ 50일선 &gt; 200일선</b></td><td>50일 단순이동평균이 200일선 위면 1, 아니면 0</td><td class="num">+</td></tr>
+        <tr><td><b>④ 5일/20일 거래량 비율</b></td><td>5일 평균 거래량 ÷ 20일 평균 거래량 (당일 포함)</td><td class="num">+</td></tr>
+        <tr><td><b>⑤ 5일/20일 거래대금 추세</b></td><td>최근 5일 평균 거래대금 ÷ 직전 20일 평균 거래대금</td><td class="num">+</td></tr>
+        <tr><td><b>⑥ 당일 거래량 비율</b></td><td>당일 거래량 ÷ 직전 20일 평균 거래량</td><td class="num">+</td></tr>
       </tbody>
     </table>
   </div>
-
-  <h3>① 추세·위치 (25점)</h3>
+  <h3>점수 공식</h3>
+  <div class="formula">z_i    = clip((x_i − μ_i) ÷ σ_i, −2.5, +2.5)   (결측 피처는 z_i = 0)
+z_bar  = (z₁ + z₂ + z₃ + z₄ + z₅ + z₆) ÷ 6
+기본점수 = 100 × sigmoid(2.2 × z_bar)
+페널티   = 8점  ⇐ (종가 ≤ 200일선) 그리고 (30 ≤ 250일 범위 위치 &lt; 60)
+v8 점수  = clamp(기본점수 − 페널티, 0, 100)</div>
+  <p>μ(평균)·σ(표준편차)는 학습(TRAIN) 구간의 횡단면 통계로 <b>고정</b>했습니다 — 한국 2022~2024, 미국 2017~2023. 한국 종목은 한국 z-통계, 그 외 9개 시장은 미국 z-통계를 적용합니다.</p>
+  
   <div class="table-wrap">
     <table>
-      <thead><tr><th>세부 항목</th><th>조건</th><th class="num">점수</th></tr></thead>
+      <thead><tr><th>피처</th><th class="num">한국(KR) μ</th><th class="num">한국(KR) σ</th><th class="num">그 외 9개 시장 μ</th><th class="num">그 외 9개 시장 σ</th></tr></thead>
       <tbody>
-        <tr><td rowspan="3">이동평균 구조 (12)</td><td>정배열(현재가 &gt; 20일 &gt; 60일 &gt; 120일선) + 60일선 우상향</td><td class="num">12</td></tr>
-        <tr><td>중기 우상향(60일선 또는 20일선 우상향) + 20일선 지지(현재가 ≥ 20일선)</td><td class="num">7</td></tr>
-        <tr><td>역배열·이평선 혼조 등 그 외</td><td class="num">0</td></tr>
-        <tr><td rowspan="5">볼린저밴드 위치 (13)</td><td>중심선 위 + 상단 밴드 확장</td><td class="num">13</td></tr>
-        <tr><td>하단 밴드 지지 후 양봉 + 거래량(20일 평균 이상)</td><td class="num">8</td></tr>
-        <tr><td>중심선 위(상단 확장 없음)</td><td class="num">8</td></tr>
-        <tr><td>중심선 아래·하단 밴드 위(중립)</td><td class="num">3</td></tr>
-        <tr><td>하단 밴드 이탈 후 음봉 지속</td><td class="num">0</td></tr>
+        <tr><td>① 200일선 위 여부 (abv200)</td><td class="num">0.3544</td><td class="num">0.4783</td><td class="num">0.5694</td><td class="num">0.4952</td></tr>
+        <tr><td>② 250일 범위 내 위치 % (pos250)</td><td class="num">35.2783</td><td class="num">25.4496</td><td class="num">55.1303</td><td class="num">30.6493</td></tr>
+        <tr><td>③ 50일선 > 200일선 (a50)</td><td class="num">0.4299</td><td class="num">0.4951</td><td class="num">0.6240</td><td class="num">0.4844</td></tr>
+        <tr><td>④ 5일/20일 거래량 비율 (vr5)</td><td class="num">0.9207</td><td class="num">0.3505</td><td class="num">0.9982</td><td class="num">0.3047</td></tr>
+        <tr><td>⑤ 5일/20일 거래대금 추세 (tvt)</td><td class="num">0.9581</td><td class="num">1.7881</td><td class="num">1.0618</td><td class="num">3.9045</td></tr>
+        <tr><td>⑥ 당일 거래량 비율 (dayvol)</td><td class="num">0.8585</td><td class="num">1.2815</td><td class="num">1.0286</td><td class="num">3.8058</td></tr>
       </tbody>
     </table>
   </div>
+  <p>카드의 <b>TrendFlow 6대 지표 점수</b>는 각 피처를 100 × sigmoid(2.2 × z_i)로 환산한 기여 점수(0~100)이며, 종합 점수는 6개 z의 평균(z_bar)을 시그모이드에 통과시킨 값입니다. <b>페널티 8점</b>은 200일선 아래이면서 250일 범위의 30~60% 구간(추세가 무너졌는데 반등도 과열도 아닌 '중간 늪')에 있을 때만 적용합니다.</p>
 
-  <h3>② 지수 대비 상대강도 (25점)</h3>
-  <p>최근 10거래일·20거래일 수익률에서 벤치마크 지수 수익률을 뺀 <b>초과수익률(%p)</b> 두 개의 평균을 냅니다. 단순 상승률이 아니라 지수보다 얼마나 더 나아갔는지를 봅니다.</p>
-  <div class="formula">초과수익(%p) = ((종목 10일 수익률 − 지수 10일 수익률) + (종목 20일 수익률 − 지수 20일 수익률)) ÷ 2</div>
+  <h2 id="grades">2. 등급 경계와 백테스트 검증 근거</h2>
   <div class="table-wrap">
     <table>
-      <thead><tr><th>판정</th><th>조건</th><th class="num">점수</th></tr></thead>
+      <thead><tr><th>등급</th><th class="num">한국 (KR) 하한</th><th class="num">그 외 9개 시장 하한 (US·JP·HK·TW·IN·EU·CA·AU·ID)</th></tr></thead>
       <tbody>
-        <tr><td>지수 하락 중 종목 상승</td><td>10일 또는 20일 구간에서 지수는 하락했는데 종목은 상승</td><td class="num">25</td></tr>
-        <tr><td>뚜렷한 아웃퍼폼</td><td>초과수익 평균 ≥ +3%p</td><td class="num">19</td></tr>
-        <tr><td>지수와 동조</td><td>−2%p &lt; 초과수익 평균 &lt; +3%p</td><td class="num">10</td></tr>
-        <tr><td>지수보다 부진</td><td>초과수익 평균 ≤ −2%p</td><td class="num">0</td></tr>
+        <tr><td><b>S</b></td><td class="num">78.69</td><td class="num">73.88</td></tr>
+        <tr><td><b>A</b></td><td class="num">51.83</td><td class="num">64.77</td></tr>
+        <tr><td><b>B</b></td><td class="num">31.14</td><td class="num">33.73</td></tr>
+        <tr><td><b>C</b></td><td class="num">31.14 미만</td><td class="num">33.73 미만</td></tr>
       </tbody>
     </table>
   </div>
-  <div class="callout info"><b>당일 급등 보정</b> — 하루 +7% 이상 급등한 종목은 전일 기준 초과수익이 확인되지 않으면 상대강도를 <b>10점</b>으로 제한하고, 등급은 <b>최대 B</b>(S·A 진입 차단)로 제한합니다. 하루짜리 급등을 지속적인 아웃퍼폼으로 오인하지 않기 위한 장치입니다.</div>
-
-  <h3>③ 수급·거래량 (25점)</h3>
-  <p><b>한국 주식</b>은 최근 5거래일(KRX 정규장) 외국인·기관 순매수 일수와 거래량 비율로 평가합니다. <b>미국 주식</b>은 일별 투자자별 수급 데이터가 제한되어 거래대금 급증도와 5일 자금유입 추세로 대체합니다.</p>
+  <p>등급 경계는 학습 구간의 <b>분위수 15 / 35 / 65%</b>입니다 — 상위 15%를 S, 다음 20%를 A, 다음 30%를 B, 나머지 35%를 C로 나눈 값입니다. 학습 구간에서 경계를 고정한 뒤, <b>보지 않은 구간(Out-of-Sample)</b>에서 그대로 검증했습니다.</p>
   <div class="table-wrap">
     <table>
-      <thead><tr><th>시장</th><th>항목</th><th>조건</th><th class="num">점수</th></tr></thead>
+      <thead><tr><th>검증 요약 (진입: 지지대 안 일반주식 · 청산: +10% / −10% / 60일)</th><th class="num">진입 n</th><th class="num">승률</th><th class="num">청산 평균</th><th class="num">PF</th></tr></thead>
       <tbody>
-        <tr><td rowspan="5"><b>KR</b></td><td rowspan="3">외인·기관 순매수 (15)</td><td>최근 5거래일 중 외국인·기관 <b>동반</b> 순매수 3일 이상</td><td class="num">15</td></tr>
-        <tr><td>동반은 아니지만 외인·기관 중 한쪽 이상 순매수 3일 이상</td><td class="num">9</td></tr>
-        <tr><td>순매도 우위</td><td class="num">0</td></tr>
-        <tr><td rowspan="3">거래량 비율 (10)</td><td>20일 평균 대비 140% 이상 + 양봉</td><td class="num">10</td></tr>
-        <tr><td>80~139%</td><td class="num">5</td></tr>
-        <tr><td>80% 미만 또는 140% 이상 음봉(투매)</td><td class="num">0</td></tr>
-        <tr><td rowspan="6"><b>US</b></td><td rowspan="4">거래대금 급증도 (15)</td><td>20일 평균 대비 140% 이상 + 양봉</td><td class="num">15</td></tr>
-        <tr><td>110~139%</td><td class="num">9</td></tr>
-        <tr><td>80~109%</td><td class="num">5</td></tr>
-        <tr><td>80% 미만 또는 140% 이상 음봉(매물 출회)</td><td class="num">0</td></tr>
-        <tr><td rowspan="3">5일 자금유입 추세 (10)</td><td>최근 5일 거래대금 평균 ÷ 직전 20일 평균 ≥ 125%</td><td class="num">10</td></tr>
-        <tr><td>105~125% 미만</td><td class="num">6</td></tr>
-        <tr><td>85~105% 미만 → 3점 / 85% 미만(이탈) → 0점</td><td class="num">3 / 0</td></tr>
+        <tr><td><b>한국 전체 (2022~2026, 5년)</b></td><td class="num">4,186</td><td class="num">54.4%</td><td class="num">+1.56%</td><td class="num">1.30</td></tr>
+        <tr><td>한국 학습 (2022~2024)</td><td class="num">2,248</td><td class="num">52.0%</td><td class="num">+0.78%</td><td class="num">1.15</td></tr>
+        <tr><td>한국 검증 (2025~2026, Out-of-Sample)</td><td class="num">1,938</td><td class="num">56.8%</td><td class="num">+2.49%</td><td class="num">1.48</td></tr>
+        <tr><td><b>미국 전체 (2017~2026, 10년)</b></td><td class="num">12,791</td><td class="num">54.5%</td><td class="num">+1.47%</td><td class="num">1.29</td></tr>
+        <tr><td>미국 학습 (2017~2023)</td><td class="num">7,860</td><td class="num">55.0%</td><td class="num">+1.51%</td><td class="num">1.31</td></tr>
+        <tr><td>미국 검증 (2024~2026, Out-of-Sample)</td><td class="num">4,931</td><td class="num">53.8%</td><td class="num">+1.41%</td><td class="num">1.26</td></tr>
       </tbody>
     </table>
   </div>
+  <ul>
+    <li><b>S등급</b> — 한국 전체 1,060건 승률 57.4% · 평균 +2.36% · PF 1.49 (검증 구간 60.7% · +3.40% · PF 1.73) / 미국 전체 1,781건 60.6% · +2.22% · PF 1.58 (검증 구간 60.2% · +2.17% · PF 1.51).</li>
+    <li><b>진입·청산 규칙</b> — 진입은 종가가 지지 참고대(밴드) 안에 들어온 <b>일반 주식 · 상장 120거래일 이상</b>만 대상으로 했고, 청산은 <b>목표 +10% · 손절 −10% · 최대 보유 60일</b> 고정입니다. 검증 구간(한국 2025~2026 · 미국 2024~2026)은 z-통계·등급 경계를 정할 때 한 번도 쓰지 않은 데이터입니다.</li>
+    <li><b>채택하지 않은 것</b> — 지수 200일선 필터는 검증 구간에서 오히려 악화(한국 2.49%→1.99% · 미국 1.41%→1.07%)됐고, 한국 외국인·기관 수급 가산은 S등급 소폭 개선에 그치고 통계적으로 유의하지 않아(p≈0.36~0.39) 넣지 않았습니다.</li>
+  </ul>
+  <div class="callout info"><b>참고</b> — 위 수치는 과거 일봉에 대한 백테스트 성적이며 미래 수익을 보장하지 않습니다. 실제 서비스의 포워드 테스트 기록은 상단 <a href="../track-record/">성적표(Track Record)</a> 메뉴에서 매일 공개합니다.</div>
 
-  <h3>④ 모멘텀 (15점)</h3>
-  <p>RSI(14)의 위치로 탄력과 과열도를 봅니다. 50~68은 상승 추세가 과열되지 않은 건전한 구간으로 가장 높은 점수를 줍니다. 30 이하에서 벗어나는 반등이 확인되면 높은 점수를, 과매도가 이어지거나 75 이상 과열이면 낮은 점수를 줍니다.</p>
-  <div class="table-wrap">
-    <table>
-      <thead><tr><th>RSI(14) 구간</th><th>판정</th><th class="num">점수</th></tr></thead>
-      <tbody>
-        <tr><td>50 ~ 68</td><td>건전 구간</td><td class="num">15</td></tr>
-        <tr><td>30 이하 → 반등 확인</td><td>과매도 탈출 반등(RSI 상승 전환·종가 상승)</td><td class="num">15</td></tr>
-        <tr><td>35 ~ 49 / 69 ~ 74</td><td>중립·완만한 과열</td><td class="num">8</td></tr>
-        <tr><td>75 이상 / 30~35 / 30 이하 지속</td><td>과열 또는 약세 지속</td><td class="num">3</td></tr>
-      </tbody>
-    </table>
-  </div>
-  <p class="table-note">당일 +7% 이상 급등한 종목은 모멘텀을 11점으로 제한합니다. RSI 데이터가 부족한 신규 상장 종목은 중립(7.5→8점) 처리합니다.</p>
-
-  <h3>⑤ 가치 (10점)</h3>
-  <p>PER과 PBR을 비교 대상 평균과 견줘 상대 밸류에이션을 계산합니다. 한국은 업종 평균(시가총액 상위 15종목의 시총 가중 조화평균), 미국·일본·홍콩/중국은 섹터 평균(구성 종목 2개 미만 섹터는 해당 국가 전체 평균으로 대체)을 사용합니다. 미국·일본·홍콩/중국 주식 수급은 일별 투자자별 순매수 데이터가 제한되어 거래대금·자금유입 추세로 대체합니다.</p>
-  <div class="formula">상대 밸류 = (PER ÷ 비교 PER + PBR ÷ 비교 PBR) ÷ 2</div>
-  <div class="table-wrap">
-    <table>
-      <thead><tr><th>상대 밸류</th><th>판정</th><th class="num">점수</th></tr></thead>
-      <tbody>
-        <tr><td>≤ 0.80</td><td>저평가</td><td class="num">10</td></tr>
-        <tr><td>0.80 초과 ~ 1.25 미만</td><td>보통</td><td class="num">6</td></tr>
-        <tr><td>≥ 1.25</td><td>고평가</td><td class="num">2</td></tr>
-        <tr><td>적자·EPS 음수·PER/PBR 미산출</td><td>중립(감점·가점 없음)</td><td class="num">5</td></tr>
-      </tbody>
-    </table>
-  </div>
-
-  <h2 id="grades">2. 등급 컷과 게이트·방어 규칙</h2>
-  <p>먼저 총점으로 기본 등급을 정한 뒤, 아래 <b>게이트(gate)</b>와 <b>방어 규칙</b>을 차례로 적용합니다. 점수만 높다고 무조건 높은 등급이 되지 않도록, 추세·상대강도·위험 대비 보상 등 핵심 조건을 별도로 확인합니다.</p>
-  <div class="table-wrap">
-    <table>
-      <thead><tr><th>기본 등급</th><th>총점</th><th>의미</th></tr></thead>
-      <tbody>
-        <tr><td><span class="grade S" style="display:inline-flex;width:26px;height:26px;font-size:14px;border-radius:7px;vertical-align:middle">S</span> 최상위</td><td class="num">88 이상</td><td>추세·수급·상대강도가 모두 정렬된 지표 최상위 구간</td></tr>
-        <tr><td><span class="grade A" style="display:inline-flex;width:26px;height:26px;font-size:14px;border-radius:7px;vertical-align:middle">A</span> 양호</td><td class="num">70 ~ 87</td><td>중기 흐름과 탄력이 양호한 구간(정배열 필수·눌림 확인 포함)</td></tr>
-        <tr><td><span class="grade B" style="display:inline-flex;width:26px;height:26px;font-size:14px;border-radius:7px;vertical-align:middle">B</span> 중립</td><td class="num">55 ~ 69</td><td>방향 확인이 필요한 중립 구간(정배열 미충족·당일 급등 상한 포함)</td></tr>
-        <tr><td><span class="grade C" style="display:inline-flex;width:26px;height:26px;font-size:14px;border-radius:7px;vertical-align:middle">C</span> 약세</td><td class="num">55 미만</td><td>역배열·상대 약세·수급 이탈이 겹친 약세 구간</td></tr>
-      </tbody>
-    </table>
-  </div>
-  <div class="table-wrap">
-    <table>
-      <thead><tr><th>게이트 / 방어 규칙</th><th>조건</th><th>효과</th></tr></thead>
-      <tbody>
-        <tr><td><b>S 등급 게이트</b></td><td>총점 88+ 이면서 상대강도 20+ · 추세 20+ · <b>정배열</b>(현재가 &gt; 20일 &gt; 60일 &gt; 120일선)까지 충족</td><td>하나라도 못 채우면 최대 <b>A</b></td></tr>
-        <tr><td><b>정배열 필수 게이트 (A티어)</b></td><td>일반 주식이 <b>정배열</b>(현재가 &gt; 20일 &gt; 60일 &gt; 120일선)이 아닐 때 (ETF 제외)</td><td>최대 <b>B</b> (S·A 불가)</td></tr>
-        <tr><td><b>상대강도 하한</b></td><td>상대강도 ≤ 10점 / 상대강도 0점</td><td>≤10 → 최대 A / 0 → 최대 <b>B</b></td></tr>
-        <tr><td><b>역배열 방어</b></td><td>현재가 &lt; 20일 &lt; 60일 &lt; 120일선이면서 60일선·120일선이 모두 하락</td><td>최대 <b>A</b></td></tr>
-        <tr><td><b>볼린저 하단 이탈 방어</b></td><td>최근 3거래일 내 볼린저 하단을 터치했는데 당일 양봉 전환(종가 &gt; 시가)이 없음</td><td>최대 <b>B</b></td></tr>
-        <tr><td><b>레버리지·인버스 상한</b></td><td>일간 3배 레버리지·인버스 ETF</td><td>최대 <b>B</b> (+ 이탈폭 · 감쇠 경고)</td></tr>
-        <tr><td><b>손익비 방어</b></td><td>1차 손익비가 1.5 미만</td><td><b>1단계 강등</b> 후 참고선 재계산 — 단, 점수 70점 이상이 B 상한(정배열 미충족·당일 급등 등)으로 내려온 종목은 <b>B 유지</b>(C로 연쇄 강등 없음)</td></tr>
-        <tr><td><b>당일 급등 보정</b></td><td>당일 +7% 이상 급등</td><td>최대 <b>B</b> (S·A 진입 차단) · RS 10점 · 모멘텀 11점 상한, 지지 상단을 5일선으로 고정</td></tr>
-      </tbody>
-    </table>
-  </div>
-
-  <h2 id="levels">3. 지지·저항·이탈 참고선 산식</h2>
-  <p>참고선은 최근 일봉과 이동평균·볼린저밴드·ATR(14)로 기계적으로 산출합니다. 어떤 선을 왜 그 가격에 그렸는지 카드에서 함께 보여 주며, 카드의 <b>큰 %는 현재가(종가) 대비</b> 거리입니다. 지지 참고대 평균 대비 거리와 손익비는 카드 아래 보조 문구에 함께 표시합니다.</p>
-
-  <h3>지지 참고대 (Support zone)</h3>
-  <div class="formula">밴드 폭 = clamp(0.8 × ATR(14) ÷ 현재가, 2.0%, 3.5%)
-
-현재가 ≥ 20일선일 때
-  지지 하단 = max(볼린저 중심선, 현재가 − 0.8 × ATR(14))
-  지지 상단 = min(현재가, 5일선, 지지 하단 × (1 + 밴드 폭))
-
-현재가 &lt; 20일선일 때
-  지지 하단 = max(볼린저 하단, 최근 20일 최저가)
-  지지 상단 = 지지 하단 × (1 + 밴드 폭)   ← 현재가를 상단으로 잡지 않음
-
+  <h2 id="levels">3. 목표·손절·최대 보유 60일과 지지 참고대</h2>
+  <p>v8 TrendFlow의 매매 기준은 종가에서 기계적으로 정해집니다. 목표와 손절은 <b>종가 대비 고정 비율</b>이며 모든 종목에 같은 기준을 적용합니다.</p>
+  <div class="formula">목표가      = 종가 × 1.10  (+10.0%)
+손절(이탈)가 = 종가 × 0.90  (−10.0%)   ※ 통화 최소 단위로 반올림(목표·손절 대칭 유지)
+손익비      = (목표가 − 종가) ÷ (종가 − 손절가) = 1.00
+최대 보유   = 진입일로부터 60일 (도달하지 못하면 60일차 종가로 만기 청산)</div>
+  <h3>지지 참고대 (Support zone) — 트래커 진입 조건</h3>
+  <p>지지 참고대는 카드에 참고로 표시하는 <b>5일·20일선 기반 밴드</b>입니다. 종가가 이 밴드 안에 들어오면 트래커가 진입 신호로 기록합니다.</p>
+  <div class="formula">밴드 폭 = clamp(0.8 × ATR(14) ÷ 종가, 2.0%, 3.5%)
+종가 ≥ 20일선 · 지지 하단 = max(볼린저 중심선, 종가 − 0.8 × ATR(14)) · 지지 상단 = min(종가, 5일선) (밴드 폭 상한 적용)
+종가 &lt; 20일선 · 지지 하단 = max(볼린저 하단, 20일 최저가) · 지지 상단 = 지지 하단 × (1 + 밴드 폭)
 지지 평균 = (지지 하단 + 지지 상단) ÷ 2</div>
-  <p class="table-note">지지 참고대 폭은 종목 변동성(14일 ATR 비율)에 연동해 <b>최소 2.0% ~ 최대 3.5%</b>로 제한합니다. 현재가가 20일선 아래일 때도 오늘 종가를 상단으로 잡지 않아, 진짜 하단 지지 구간까지 내려왔을 때만 지지대 안에 들어옵니다. 지지 하단이 지지 상단보다 높게 계산되면 하단을 상단으로 맞춥니다. 당일 +7% 이상 급등 종목은 지지 상단을 5일선 이하로 고정해 과도한 추격을 경계합니다.</p>
+  <p>지지 참고대·상대강도·수급·밸류에이션은 <b>등급을 정하는 점수에 포함되지 않는 참고 정보</b>입니다. 등급·점수는 오직 v8 TrendFlow 6대 핵심 지표로만 계산합니다.</p>
 
-  <h3>하방 이탈 참고선 (Exit line)</h3>
-  <div class="formula">원시 이탈가 = min(지지 하단, 볼린저 하단) − 1.0 × ATR(14)
-이탈 거리(%)  = clamp(원시 이탈가 ÷ 지지 평균 − 1, −8%, −4%)
-이탈 참고선   = 지지 평균 × (1 + 이탈 거리)</div>
-  <p>산식 그대로라면 너무 멀어지는 이탈선을 막기 위해 지지 평균 대비 <b>−4% ~ −8%</b> 범위로 제한합니다. −8%를 넘도록 계산되면 −8%로 고정하고 “이탈폭 상한 적용” 안내를 표시합니다.</p>
-
-  <h3>상단 저항 참고선 (Resistance line)</h3>
-  <div class="formula">R = 지지 평균 − 이탈 참고선
-최소 저항 하한 = max(현재가 × 1.03, 지지 평균 + 1.0 × R)
-
-S · A 등급
-  저항 = min(지지 평균 + 2.0 × R, max(볼린저 상단, 60일 고점))
-  → 상한(밴드 상단·60일 고점)이 더 낮으면 그 가격을 저항으로 사용
-  → 단, 그 상한이 지지 평균 + 1.5R 미만이면(고점 부근·저변동성) 1.5R 목표를 사용해 손익비 1.5를 확보
-
-B · C 등급
-  저항 = min(지지 평균 + 1.5 × R, 최소 저항 하한을 넘는 볼린저 중심선 또는 60일선 중 현재가 위의 가까운 선)
-  → 최소 저항 하한에 못 미치는 선(예: 현재가 +0.05%인 20일선)은 건너뛰고, 후보가 없으면 1.5R 목표를 사용
-
-공통: 위 결과가 최소 저항 하한보다 낮으면(현재가 대비 +3% 미만 또는 손익비 1.0 미만) 그 하한까지 상향</div>
-
-  <h3>손익비 (Risk-Reward Ratio)</h3>
-  <div class="formula">1차 손익비 = (상단 저항 − 지지 평균) ÷ (지지 평균 − 이탈 참고선)
-현재가 기준 손익비 = (상단 저항 − 현재가) ÷ (현재가 − 이탈 참고선)</div>
-  <p>1차 손익비가 1.5 미만이면 등급을 한 단계 강등하고 참고선을 다시 계산합니다. S·A 등급은 상단 저항이 최소 1.5R가 되도록 잡기 때문에 손익비 방어로 강등되지 않고, B 등급이 볼린저 중심선·60일선에 막혀 1.5R를 확보하지 못하면 C로 한 단계 강등됩니다. 다만 총점 70점 이상(점수 기준 S·A)인데 정배열 미충족·당일 급등 등 방어 게이트 상한으로 B가 된 종목은 손익비가 1.5 미만이어도 C로 연쇄 강등하지 않고 B에서 멈춥니다. 카드의 큰 %는 현재가 대비 거리이고, 보조 문구에 지지 평균 대비 저항·이탈 거리와 1차 손익비를 표시합니다. 현재가 기준 손익비는 근거 모달·정적 종목 페이지에 함께 표시해, 이미 지지대에서 멀어진 가격에서의 보상 대비 위험도 확인할 수 있게 합니다.</p>
-
-  <h2 id="example">4. 실제 산출 예시 — 삼성에스디에스 (018260)</h2>
-  <p>2026-12-24 종가 기준 실제 데이터로 참고선 계산 과정을 따라가 봅니다.</p>
-  <div class="table-wrap">
-    <table>
-      <thead><tr><th>입력 지표</th><th class="num">값</th><th>계산 단계</th><th class="num">결과</th></tr></thead>
-      <tbody>
-        <tr><td>현재가 종가</td><td class="num">305,500</td><td>현재가 ≥ 20일선 → 지지 상단 = min(현재가, 5일선)</td><td class="num">292,000</td></tr>
-        <tr><td>5일선 / 20일선</td><td class="num">292,000 / 264,700</td><td>지지 하단 = max(중심선, 현재가 − 0.8×ATR)</td><td class="num">289,485</td></tr>
-        <tr><td>볼린저 중심·하단</td><td class="num">264,700 / 199,556</td><td>지지 평균 = (292,000 + 289,485) ÷ 2</td><td class="num">290,742</td></tr>
-        <tr><td>ATR(14)</td><td class="num">20,019.2</td><td>원시 이탈 = min(289,485, 199,556) − 20,019.2 → −38.3%</td><td class="num">→ −8% 상한</td></tr>
-        <tr><td>볼린저 상단 / 60일 고점</td><td class="num">329,844 / 313,500</td><td>이탈 참고선 = 290,742 × (1 − 0.08)</td><td class="num">267,483</td></tr>
-        <tr><td>등급</td><td class="num">A (85점)</td><td>R = 290,742 − 267,483 = 23,259 → 2R 목표 337,260 &gt; 상한 329,844 채택</td><td class="num">329,844</td></tr>
-        <tr><td>—</td><td class="num">—</td><td>손익비 = (329,844 − 290,742) ÷ 23,259</td><td class="num">1.68</td></tr>
-      </tbody>
-    </table>
-  </div>
-  <p class="table-note">같은 날 점수 구성: 추세 25/25 · 상대강도 25/25 · 수급 14/25 · 모멘텀 15/15 · 가치 6/10 = 85점(A). 이탈선이 −8% 상한으로 고정돼 “이탈폭 상한 적용” 안내가 붙은 사례입니다.</p>
-
-  <h2 id="etf">5. ETF 4축 100점 · 레버리지·인버스</h2>
-  <h3>일반 ETF 4축 모델</h3>
-  <p>개별 기업 실적(가치 축)과 투자자별 수급이 적용되지 않는 ETF는 4개 축으로 평가합니다. 추세·상대강도 배점이 커지고, S등급 기준도 조금 더 엄격합니다.</p>
-  <div class="table-wrap">
-    <table>
-      <thead><tr><th>축</th><th class="num">배점</th><th>세부 배점</th></tr></thead>
-      <tbody>
-        <tr><td><b>추세·이평선</b></td><td class="num">30</td><td>이평선 구조 18(정배열+60일선 상승 18 / 정배열 13 / 중기 우상향·20일선 지지 10 / 20일선 위 6 / 역배열 0) + 볼린저 12(중심선 위 확장 12 / 하단 반등 6 / 중심선 위 8 / 중심선 아래 3 / 하단 이탈 0)</td></tr>
-        <tr><td><b>기초지수 대비 상대강도</b></td><td class="num">30</td><td>지수 하락 중 상승 30 / +3%p 이상 아웃퍼폼 24 / ±2%p 동조 12 / 부진 0</td></tr>
-        <tr><td><b>거래대금·자금유입</b></td><td class="num">25</td><td>미국 주식과 동일(거래대금 급증도 15 + 5일 자금유입 추세 10)</td></tr>
-        <tr><td><b>RSI·변동성 모멘텀</b></td><td class="num">15</td><td>RSI 구간별 15/8/3, 단 ATR(14) ≥ 6% 고변동성 상품은 모멘텀 상한 8</td></tr>
-      </tbody>
-    </table>
-  </div>
-  <p>ETF S등급 게이트는 총점 88+ · 상대강도 24+ · 추세 24+ · 정배열이며, 상대강도 12점 이하면 최대 A입니다. 정배열 필수(최대 B) 게이트는 일반 주식에만 적용하고 ETF는 제외합니다. 개별주 PER/PBR 가치 축은 0/0으로 비워 둡니다.</p>
-
-  <h3>레버리지·인버스 ETF</h3>
+  <h2 id="etf">4. ETF · 레버리지 · 신규 상장</h2>
   <ul>
-    <li><b>등급 상한</b> — 일간 3배 레버리지(TQQQ, SOXL)와 인버스(SQQQ, SOXS)는 점수와 무관하게 최대 <b>B등급</b>입니다.</li>
-    <li><b>이탈폭 상한</b> — 하방 이탈 참고선은 지지 평균 대비 −8%를 넘지 않도록 제한합니다.</li>
-    <li><b>변동성 감쇠 경고</b> — 일간 수익률을 추종하는 상품 특성상 횡보·변동 구간에서 복리 감쇠(Volatility Decay)가 누적될 수 있어 장기 보유에 부적합할 수 있다는 안내를 카드·근거 모달·이미지에 고정 표시합니다.</li>
-    <li><b>인버스 기준</b> — 인버스 ETF의 상대강도는 기초지수(나스닥 100·필라델피아 반도체)의 <b>역방향</b> 수익률과 비교합니다.</li>
+    <li><b>ETF·레버리지·인버스</b> — v8 TrendFlow 점수는 일반 ETF와 레버리지·인버스 ETF에도 같은 6개 피처로 계산합니다(그 외 시장 z-통계·등급 경계 적용). 다만 일간 수익률 추종 상품의 변동성 감쇠(복리/일할) 위험 때문에 <b>레버리지·인버스 ETF는 최대 B등급</b>으로 상한을 두고 카드에 감쇠 경고를 함께 표시합니다.</li>
+    <li><b>신규 상장 (120거래일 미만)</b> — 200일선·250일 범위가 아직 산출되지 않으면 해당 피처는 z=0(중립)으로 처리합니다. 상장 120거래일 미만 종목은 "상장 초기" 안내를 표시하고 트래커 진입 대상에서 제외합니다.</li>
   </ul>
 
-  <h2 id="new-listing">6. 신규 상장 종목 결측 보정</h2>
-  <p>상장 이력이 <b>120거래일 미만</b>이면 60일·120일선을 계산할 수 없습니다. 없는 값을 0으로 채워 부당하게 감점하지 않기 위해, 가용한 단기 지표로 환산하거나 중립값으로 처리하고 카드에 안내 문구를 표시합니다.</p>
-  <div class="table-wrap">
-    <table>
-      <thead><tr><th>보유 이력</th><th>결측 지표</th><th>보정 방식</th></tr></thead>
-      <tbody>
-        <tr><td>60거래일 미만<br>(예: ANT 25거래일)</td><td>60일선 · 120일선 · 볼린저 장기 구간</td><td>이평선 구조를 20일선 기준으로 환산(20일선 우상향·지지 7점 / 20일선 위 4점 / 20일선 아래 0점). 볼린저·RSI 미산출 시 중립, 가치는 5점 중립, 거래대금 추세는 중립(5점)</td></tr>
-        <tr><td>60 ~ 119거래일<br>(예: SKHY 118거래일)</td><td>120일선만 결측</td><td>120일선이 필요한 정배열·역배열 판정은 생략하고 나머지 지표로 산출. 결측 목록은 <code>indicators.missing</code>에 기록</td></tr>
-      </tbody>
-    </table>
-  </div>
-  <div class="callout"><b>투명성 원칙</b> — 결측 보정이 적용된 종목은 <code>flags.new_listing</code>과 안내 문구(“상장 초기 데이터로 일부 장기 지표 산출 제한”)로 표시되며, 점수를 해석할 때 이 한계를 함께 봐야 합니다.</div>
+  <h2 id="movers">5. 등급 변동(T-1 → T)과 데이터 갱신</h2>
+  <p>최신 종가일(T)과 직전 거래일(T-1)에 <b>완전히 같은 v8 TrendFlow 엔진</b>을 돌려 등급이 바뀐 종목을 "등급 변동(Tier Movers)"으로 기록합니다. 시장별 자동 갱신 시각(KST)은 대만 15:00 · 호주 15:10 · 일본 16:10 · 인도네시아 17:00 · 홍콩/중국 17:40 · 인도 18:00 · 한국 18:10 · 미국 07:30(화~토) · 캐나다 08:10 · 유럽 08:20입니다.</p>
 
-  <h2 id="movers">7. 등급 변동(T-1 → T)과 데이터 기준</h2>
-  <p>최신 종가일(T)과 직전 거래일(T-1)에 <b>완전히 같은 엔진</b>을 돌려 등급이 바뀐 종목을 “등급 변동(Tier Movers)”으로 기록합니다. 점수 변화(<code>score_delta</code>)와 등급 방향(상향·하향)을 함께 보여 주어, 단순 순위가 아니라 하루 사이에 판정이 달라진 종목을 바로 찾을 수 있습니다.</p>
-  <ul>
-    <li><b>한국 T-1 수급</b> — 네이버 증권 응답이 최근 5영업일 스냅샷만 제공하므로, 당일을 제외한 직전 4거래일 기준으로 T-1 수급을 계산합니다. 밸류에이션은 최신 펀더멘털을 동일 적용합니다.</li>
-    <li><b>미국 조기 폐장 보정</b> — 정규장이 6시간 미만(예: 3.5시간 반일 거래)으로 끝난 날은 거래량을 6.5시간 기준으로 환산해 거래량·거래대금 지표를 정상 세션과 비교 가능하게 합니다.</li>
-    <li><b>기준일</b> — 페이지 상단의 기준일은 실제 최신 봉의 거래일을 따릅니다. 휴장일에는 새 거래일이 없으므로 직전 최신 종가일과 데이터를 그대로 유지합니다.</li>
-    <li><b>자동 갱신</b> — 10개 시장 모두 GitHub Actions 예약 실행으로 하루 1회 자동 갱신합니다: 대만(TW) 평일 15:00 KST · 호주(AU) 평일 15:10 KST · 일본(JP) 평일 16:10 KST(도쿄 15:30 JST 마감 후) · 인도네시아(ID) 평일 17:00 KST · 홍콩/중국(HK) 평일 17:40 KST(홍콩 16:00 HKT 마감 후) · 인도(IN) 평일 18:00 KST · 한국(KR) 평일 18:10 KST(정규장 15:30 종료 후 투자자별 수급 확정 반영) · 미국(US) 화~토 07:30 KST(서머타임·동절기 마감 시각과 Yahoo 종가 정산 여유 반영) · 캐나다(CA) 화~토 08:10 KST · 유럽(EU) 화~토 08:20 KST.</li>
-  </ul>
-
-  <h2 id="faq">8. 자주 묻는 질문</h2>
+  <h2 id="faq">6. 자주 묻는 질문</h2>
   <h3>Q. 점수가 높으면 매수를 추천하는 건가요?</h3>
-  <p>아니요. Stocktier Global의 점수와 등급은 공개 시세로 계산한 <b>정량적 참고 지표</b>이며 매매 추천·투자 자문이 아닙니다. 같은 85점이라도 변동성, 업종, 포트폴리오 상황에 따라 의미가 달라집니다.</p>
+  <p>아니요. Stocktier Global의 점수와 등급은 공개 시세로 계산한 <b>정량적 참고 지표</b>이며 매매 추천·투자 자문이 아닙니다. 최종 판단과 책임은 투자자 본인에게 있습니다.</p>
   <h3>Q. 왜 오늘 S등급 종목이 없나요?</h3>
-  <p>S등급은 총점 88점 이상이면서 상대강도 20점 이상, 추세 20점 이상, 정배열까지 모두 충족해야 합니다. A등급은 총점 70점 이상이면서 정배열을 갖춘 일반 주식이어야 하고, 당일 +7% 이상 급등한 종목은 S·A 없이 최대 B입니다. 시장 전반이 조정을 받는 날에는 총점이 높아도 게이트를 통과하지 못해 S·A가 비거나, 레버리지 상한 등 방어 규칙으로 B 이하로 제한될 수 있습니다. 다만 점수 70점 이상으로 정배열·급등 상한에 걸려 B가 된 종목은 손익비 방어로 C까지 내려가지 않고 B를 유지합니다.</p>
-  <h3>Q. 지지·저항·이탈 참고선은 어떻게 활용하나요?</h3>
-  <p>참고선은 이동평균·볼린저밴드·ATR로 기계적으로 계산한 <b>가격 구간의 참고값</b>입니다. 지지 참고대는 눌림 구간을 판단하는 기준, 상단 저항은 목표 가격의 참고, 하방 이탈 참고선은 위험 관리 구간을 보는 기준으로 쓰도록 만들어졌습니다.</p>
+  <p>등급은 시장별 고정 경계로 정해집니다 — 한국 S 78.69점 이상, 그 외 시장 S 73.88점 이상. 경계를 넘는 종목이 없으면 S등급은 0종목입니다. 등급은 상대 분위가 아니라 고정 점수 컷이라, 시장 전체가 약할 때는 높은 등급이 줄어드는 것이 정상입니다.</p>
+  <h3>Q. 목표와 손절이 왜 항상 ±10%인가요?</h3>
+  <p>+10% / −10% / 60일 고정 브래킷은 학습·검증 구간 모두에서 승률(54~57%)과 S &gt; A &gt; B &gt; C 등급 서열이 고르게 유지된 조합입니다. 목표를 넓히면 총수익은 커지지만 승률이 40%대로 내려가고 등급 간 차이가 줄어들어, 공개 성적표의 기준으로 ±10% / 60일을 택했습니다.</p>
+  <h3>Q. 지지 참고대는 왜 점수와 따로 계산되나요?</h3>
+  <p>지지 참고대는 가격 눌림 구간(진입 타이밍 참고)을 보여주는 보조 지표입니다. 등급을 정하는 v8 TrendFlow 점수에는 6개 피처만 쓰이며, 지지 참고대는 트래커의 진입 조건으로만 사용합니다.</p>
   <h3>Q. 데이터는 언제 갱신되나요?</h3>
-  <p>10개 시장 모두 매일 1회 자동 갱신됩니다 — 대만 평일 15:00 KST, 호주 평일 15:10 KST, 일본 평일 16:10 KST, 인도네시아 평일 17:00 KST, 홍콩/중국 평일 17:40 KST, 인도 평일 18:00 KST, 한국 평일 18:10 KST, 미국 화~토 07:30 KST, 캐나다 화~토 08:10 KST, 유럽 화~토 08:20 KST. 휴장일에는 새 거래일이 없으므로 기존 최신 종가일을 그대로 유지합니다.</p>
+  <p>10개 시장 모두 매일 1회 자동 갱신됩니다(위 5항의 시장별 시각). 화면의 기준일은 각 시장의 최신 정규장 종가일입니다.</p>
 
-  <h2 id="notice">9. 투자 유의 사항</h2>
-  <div class="callout warn"><b>투자 판단의 책임은 투자자 본인에게 있습니다.</b> 본 서비스는 공개 시세·공시 정보를 바탕으로 한 정량 계산 참고치이며, 매매 추천·투자 자문·수익 보장이 아닙니다. 데이터 지연·오류, 지표의 한계, 시장 급변 가능성을 충분히 고려해 주세요. 레버리지·인버스 ETF는 일간 수익률 추종 상품으로 변동성 감쇠 위험이 있으며 장기 보유에 부적합할 수 있습니다.</div>
-  <p>자세한 내용은 <a href="../disclaimer/">투자 유의·면책 고지</a>, <a href="../terms/">이용약관</a>, <a href="../privacy/">개인정보처리방침</a>에서 확인할 수 있습니다. 용어가 낯설다면 <a href="../glossary/">주식 퀀트 지표 용어사전<span data-lang="ja">用語集</span><span data-lang="zh">指标词典</span></a>을 함께 읽어 보세요.</p>
+  <h2 id="notice">7. 투자 유의 사항</h2>
+  <div class="callout warn"><b>투자 판단의 책임은 투자자 본인에게 있습니다.</b> 본 서비스는 공개 시세·공시 정보를 바탕으로 한 정량 계산 참고치이며, 매매 추천·투자 자문·수익 보장이 아닙니다. 백테스트 성적은 과거 데이터에 대한 검증 결과로 미래 성과를 보장하지 않습니다. 레버리지·인버스 ETF는 변동성 감쇠 위험이 있습니다.</div>
 </div>
 
 <!-- ============================== EN ============================== -->
 <div data-lang="en">
   <div class="page-hero">
-    <span class="eyebrow">Methodology</span>
-    <h1>Scoring Methodology &amp; Indicator Guide</h1>
-    <p class="lead">Stocktier Global scores <b>672 instruments across 10 markets</b> (US 192, KR 89, JP 57, HK 53, TW 55, IN 54, CA 40, AU 39, EU 55, ID 38) with one consistent rule set, producing daily <b>S · A · B · C</b> tiers, plain-language notes and support / resistance / exit reference lines. This page explains how scores are built, how grades are decided and which guardrails apply.</p>
-    <div class="meta-line"><span>Data · <b>Regular-session daily OHLCV</b></span><span>Example date · <b>2026-12-24 close</b></span></div>
+    <span class="eyebrow">Methodology · v8 TrendFlow</span>
+    <h1>v8 TrendFlow Methodology — 6 core features, grades &amp; exit rules</h1>
+    <p class="lead">Stocktier Global scores <b>672 instruments across 10 markets</b> (US 192, KR 89, JP 57, HK 53, TW 55, IN 54, CA 40, AU 39, EU 55, ID 38) with one rule set, producing a <b>v8 TrendFlow</b> score, an <b>S / A / B / C</b> tier, and a fixed <b>+10% target · −10% stop · 60-day maximum hold</b>. v8 TrendFlow is validated by multi-year out-of-sample backtests on <b>Korean 5-year (2022–2026) and US 10-year (2017–2026)</b> daily bars.</p>
+    <div class="meta-line"><span>Data · <b>regular-session daily OHLCV</b></span><span>Engine · <b>v8-trendflow-1.0</b></span><span>Worked date · <b>2026-12-24 close</b></span></div>
   </div>
 
   <div class="grid g4" style="margin-top:18px">
-    <div class="tile"><div class="t-k">Total</div><div class="t-v">100<span style="font-size:13px">pts</span></div><div class="t-s">Five axes summed (four for ETFs)</div></div>
-    <div class="tile"><div class="t-k">Grades</div><div class="t-v">S·A·B·C</div><div class="t-s">88 / 70 / 55 cut-offs + gates</div></div>
-    <div class="tile"><div class="t-k">Coverage</div><div class="t-v">672</div><div class="t-s">10 markets · US 192 · KR 89 · JP 57 · HK 53 · TW 55 · IN 54 · CA 40 · AU 39 · EU 55 · ID 38</div></div>
-    <div class="tile"><div class="t-k">Update</div><div class="t-v">Daily</div><div class="t-s">KR weekdays 18:10 · US Tue–Sat 07:30 KST</div></div>
+    <div class="tile"><div class="t-k">Score</div><div class="t-v">100<span style="font-size:13px">pts</span></div><div class="t-s">100 × sigmoid(2.2 × z_bar) − 8-point penalty</div></div>
+    <div class="tile"><div class="t-k">Grades</div><div class="t-v">S·A·B·C</div><div class="t-s">KR 78.69 / 51.83 / 31.14 · Other 73.88 / 64.77 / 33.73</div></div>
+    <div class="tile"><div class="t-k">Horizon</div><div class="t-v">+10 / −10</div><div class="t-s">Target +10% · Stop −10% · Max hold 60 days · R/R 1.00</div></div>
+    <div class="tile"><div class="t-k">Validation</div><div class="t-v">5y · 10y</div><div class="t-s">KR 5y (2022–2026) · US 10y (2017–2026) out-of-sample</div></div>
   </div>
 
-  <div class="toc" aria-label="Table of contents">
+  <div class="toc" aria-label="Contents">
     <div class="toc-title">Contents</div>
     <ol>
-      <li><a href="#en-five-axis">Five axes, 100 points</a></li>
-      <li><a href="#en-grades">Grade cut-offs, gates &amp; guardrails</a></li>
-      <li><a href="#en-levels">Support / resistance / exit formulas</a></li>
-      <li><a href="#en-example">Worked example</a></li>
-      <li><a href="#en-etf">ETF 4-axis model · leveraged &amp; inverse</a></li>
-      <li><a href="#en-new-listing">New-listing adjustments</a></li>
-      <li><a href="#en-movers">Tier Movers (T-1 → T) &amp; data</a></li>
+      <li><a href="#en-trendflow">v8 TrendFlow score — 6 core features</a></li>
+      <li><a href="#en-grades">Grade cut-offs &amp; backtest evidence</a></li>
+      <li><a href="#en-levels">Target·stop·60 days &amp; support zone</a></li>
+      <li><a href="#en-etf">ETFs · leverage · new listings</a></li>
+      <li><a href="#en-movers">Tier movers (T-1 → T) &amp; data updates</a></li>
       <li><a href="#en-faq">FAQ</a></li>
       <li><a href="#en-notice">Investment notice</a></li>
     </ol>
   </div>
 
-  <h2 id="en-five-axis">1. Five axes, 100 points</h2>
-  <p>For individual stocks: <b>Trend &amp; position 25 + Relative strength vs index 25 + Volume &amp; Flow 25 + Momentum 15 + Valuation 10</b>. Each axis is built from daily OHLCV and standard indicators (5/20/60/120-day moving averages, Bollinger Bands (20,2), RSI(14), ATR(14)).</p>
+  <h2 id="en-trendflow">1. v8 TrendFlow score — 6 core features</h2>
+  <p>v8 TrendFlow is a single score that standardises <b>six universal features</b> — three on the long-term trend position and three on volume / trading-value trends — averages their z-scores and maps the result to 0–100. Investor flow, PER/PBR, RSI, Bollinger bands and relative strength failed to separate tier returns in the 5- and 10-year backtests, so they are excluded from the score and shown only as reference information on the card.</p>
   <div class="table-wrap">
     <table>
-      <thead><tr><th>Axis</th><th class="num">Points</th><th>Core question</th><th>Breakdown</th></tr></thead>
+      <thead><tr><th>Feature</th><th>Calculation</th><th class="num">Sign</th></tr></thead>
       <tbody>
-        <tr><td><b>① Trend &amp; position</b></td><td class="num">25</td><td>Is price aligned in a clear direction?</td><td>MA structure <b>12</b> + Bollinger position <b>13</b></td></tr>
-        <tr><td><b>② Relative strength (RS)</b></td><td class="num">25</td><td>Did it beat the index over the same window?</td><td>Average 10- and 20-day excess return</td></tr>
-        <tr><td><b>③ Volume &amp; Flow</b></td><td class="num">25</td><td>Who is buying, and is volume showing up?</td><td>KR: foreign + institutional net buying <b>15</b> + volume <b>10</b> / US: trading-value surge <b>15</b> + 5-day fund-flow trend <b>10</b></td></tr>
-        <tr><td><b>④ Momentum</b></td><td class="num">15</td><td>Is momentum healthy or overheated?</td><td>RSI(14) zones</td></tr>
-        <tr><td><b>⑤ Valuation</b></td><td class="num">10</td><td>Cheap or expensive versus peers?</td><td>PER and PBR vs industry/sector averages</td></tr>
+        <tr><td><b>① Above 200-day MA</b></td><td>1 if close &gt; 200-day SMA, else 0 (0 when the 200-day MA is unavailable)</td><td class="num">+</td></tr>
+        <tr><td><b>② 250-day range position</b></td><td>(close − 250-day low) ÷ (250-day high − 250-day low) × 100 (stocks with &lt;250 sessions use all available bars)</td><td class="num">+</td></tr>
+        <tr><td><b>③ 50-day MA &gt; 200-day MA</b></td><td>1 if the 50-day SMA is above the 200-day SMA, else 0</td><td class="num">+</td></tr>
+        <tr><td><b>④ 5d/20d volume ratio</b></td><td>5-day average volume ÷ 20-day average volume (including today)</td><td class="num">+</td></tr>
+        <tr><td><b>⑤ 5d/20d trading-value trend</b></td><td>last 5-day average trading value ÷ prior 20-day average trading value</td><td class="num">+</td></tr>
+        <tr><td><b>⑥ Today's volume ratio</b></td><td>today's volume ÷ prior 20-day average volume</td><td class="num">+</td></tr>
       </tbody>
     </table>
   </div>
-
-  <h3>① Trend &amp; position (25)</h3>
+  <h3>Score formula</h3>
+  <div class="formula">z_i    = clip((x_i − μ_i) ÷ σ_i, −2.5, +2.5)   (missing feature: z_i = 0)
+z_bar  = (z₁ + z₂ + z₃ + z₄ + z₅ + z₆) ÷ 6
+base   = 100 × sigmoid(2.2 × z_bar)
+penalty = 8 points  ⇐ (close ≤ 200-day MA) AND (30 ≤ 250-day range position &lt; 60)
+v8 score = clamp(base − penalty, 0, 100)</div>
+  <p>μ (mean) and σ (standard deviation) are <b>frozen</b> from the training cross-section — Korea 2022–2024, US 2017–2023. Korean stocks use the Korean z-statistics; the other nine markets use the US z-statistics.</p>
+  
   <div class="table-wrap">
     <table>
-      <thead><tr><th>Component</th><th>Condition</th><th class="num">Score</th></tr></thead>
+      <thead><tr><th>Feature</th><th class="num">KR μ</th><th class="num">KR σ</th><th class="num">Other 9 μ</th><th class="num">Other 9 σ</th></tr></thead>
       <tbody>
-        <tr><td rowspan="3">MA structure (12)</td><td>Bullish alignment (price &gt; 20 &gt; 60 &gt; 120-day MA) with a rising 60-day MA</td><td class="num">12</td></tr>
-        <tr><td>Mid-term uptrend (60- or 20-day MA rising) with price at/above the 20-day MA</td><td class="num">7</td></tr>
-        <tr><td>Bearish alignment or mixed structure</td><td class="num">0</td></tr>
-        <tr><td rowspan="5">Bollinger position (13)</td><td>Above midline with an expanding upper band</td><td class="num">13</td></tr>
-        <tr><td>Lower-band bounce with a bullish candle and above-average volume</td><td class="num">8</td></tr>
-        <tr><td>Above midline (no expansion)</td><td class="num">8</td></tr>
-        <tr><td>Below midline, above lower band (neutral)</td><td class="num">3</td></tr>
-        <tr><td>Below lower band with a bearish candle</td><td class="num">0</td></tr>
+        <tr><td>① Above 200-day MA (abv200)</td><td class="num">0.3544</td><td class="num">0.4783</td><td class="num">0.5694</td><td class="num">0.4952</td></tr>
+        <tr><td>② 250-day range position % (pos250)</td><td class="num">35.2783</td><td class="num">25.4496</td><td class="num">55.1303</td><td class="num">30.6493</td></tr>
+        <tr><td>③ 50-day MA &gt; 200-day MA (a50)</td><td class="num">0.4299</td><td class="num">0.4951</td><td class="num">0.6240</td><td class="num">0.4844</td></tr>
+        <tr><td>④ 5d/20d volume ratio (vr5)</td><td class="num">0.9207</td><td class="num">0.3505</td><td class="num">0.9982</td><td class="num">0.3047</td></tr>
+        <tr><td>⑤ 5d/20d trading-value trend (tvt)</td><td class="num">0.9581</td><td class="num">1.7881</td><td class="num">1.0618</td><td class="num">3.9045</td></tr>
+        <tr><td>⑥ Today's volume ratio (dayvol)</td><td class="num">0.8585</td><td class="num">1.2815</td><td class="num">1.0286</td><td class="num">3.8058</td></tr>
       </tbody>
     </table>
   </div>
+  <p>The card's <b>6 TrendFlow feature scores</b> are each feature's contribution, 100 × sigmoid(2.2 × z_i), on a 0–100 scale; the total passes the mean of the six z-scores (z_bar) through the sigmoid. The <b>8-point penalty</b> applies only when price is below the 200-day MA while sitting in the 30–60% zone of the 250-day range — trend broken but neither oversold nor breaking out.</p>
 
-  <h3>② Relative strength vs index (25)</h3>
-  <p>We take the stock's 10-day and 20-day returns, subtract the benchmark index return for the same window, and average the two <b>excess returns (percentage points)</b>.</p>
-  <div class="formula">Excess return (%p) = ((stock 10-day − index 10-day) + (stock 20-day − index 20-day)) ÷ 2</div>
+  <h2 id="en-grades">2. Grade cut-offs &amp; backtest evidence</h2>
   <div class="table-wrap">
     <table>
-      <thead><tr><th>Call</th><th>Condition</th><th class="num">Score</th></tr></thead>
+      <thead><tr><th>Grade</th><th class="num">Korea (KR) floor</th><th class="num">Other 9 markets floor (US·JP·HK·TW·IN·EU·CA·AU·ID)</th></tr></thead>
       <tbody>
-        <tr><td>Rising while the index falls</td><td>Index fell over the 10- or 20-day window while the stock rose</td><td class="num">25</td></tr>
-        <tr><td>Clear outperformance</td><td>Average excess ≥ +3%p</td><td class="num">19</td></tr>
-        <tr><td>In line with the index</td><td>−2%p &lt; average excess &lt; +3%p</td><td class="num">10</td></tr>
-        <tr><td>Lagging the index</td><td>Average excess ≤ −2%p</td><td class="num">0</td></tr>
+        <tr><td><b>S</b></td><td class="num">78.69</td><td class="num">73.88</td></tr>
+        <tr><td><b>A</b></td><td class="num">51.83</td><td class="num">64.77</td></tr>
+        <tr><td><b>B</b></td><td class="num">31.14</td><td class="num">33.73</td></tr>
+        <tr><td><b>C</b></td><td class="num">below 31.14</td><td class="num">below 33.73</td></tr>
       </tbody>
     </table>
   </div>
-  <div class="callout info"><b>One-day surge cap</b> — if a stock jumps +7% or more today without prior-day confirmation, RS is capped at <b>10</b>, so a single-day spike is not mistaken for sustained outperformance.</div>
-
-  <h3>③ Volume &amp; Flow (25)</h3>
-  <p><b>Korean stocks</b> are scored on foreign/institutional net-buying days over the last five KRX sessions and the volume ratio. <b>US stocks</b> lack daily investor-level flow, so the score uses trading-value surge and the 5-day fund-flow trend instead.</p>
+  <p>The cut-offs are the <b>15 / 35 / 65th percentiles</b> of the training scores — top 15% S, next 20% A, next 30% B, remaining 35% C — frozen on the training window and then tested unchanged on <b>unseen out-of-sample data</b>.</p>
   <div class="table-wrap">
     <table>
-      <thead><tr><th>Market</th><th>Item</th><th>Condition</th><th class="num">Score</th></tr></thead>
+      <thead><tr><th>Validation summary (entry: common stocks inside the support zone · exit: +10% / −10% / 60 days)</th><th class="num">Entries n</th><th class="num">Win rate</th><th class="num">Avg closed</th><th class="num">PF</th></tr></thead>
       <tbody>
-        <tr><td rowspan="5"><b>KR</b></td><td rowspan="3">Foreign &amp; institutional buying (15)</td><td>Both net buyers on 3+ of the last 5 sessions</td><td class="num">15</td></tr>
-        <tr><td>Net buyers on 3+ sessions (one side at least)</td><td class="num">9</td></tr>
-        <tr><td>Net selling dominates</td><td class="num">0</td></tr>
-        <tr><td rowspan="3">Volume ratio (10)</td><td>140%+ of 20-day average with a bullish candle</td><td class="num">10</td></tr>
-        <tr><td>80–139%</td><td class="num">5</td></tr>
-        <tr><td>Below 80%, or 140%+ with a bearish candle (selling)</td><td class="num">0</td></tr>
-        <tr><td rowspan="6"><b>US</b></td><td rowspan="4">Trading-value surge (15)</td><td>140%+ of 20-day average with a bullish candle</td><td class="num">15</td></tr>
-        <tr><td>110–139%</td><td class="num">9</td></tr>
-        <tr><td>80–109%</td><td class="num">5</td></tr>
-        <tr><td>Below 80%, or 140%+ bearish (distribution)</td><td class="num">0</td></tr>
-        <tr><td rowspan="3">5-day fund-flow trend (10)</td><td>Last 5-day average trading value ÷ prior 20-day average ≥ 125%</td><td class="num">10</td></tr>
-        <tr><td>105–125%</td><td class="num">6</td></tr>
-        <tr><td>85–105% → 3 pts / below 85% (outflow) → 0 pts</td><td class="num">3 / 0</td></tr>
+        <tr><td><b>Korea full (2022–2026, 5 years)</b></td><td class="num">4,186</td><td class="num">54.4%</td><td class="num">+1.56%</td><td class="num">1.30</td></tr>
+        <tr><td>Korea train (2022–2024)</td><td class="num">2,248</td><td class="num">52.0%</td><td class="num">+0.78%</td><td class="num">1.15</td></tr>
+        <tr><td>Korea test (2025–2026, out-of-sample)</td><td class="num">1,938</td><td class="num">56.8%</td><td class="num">+2.49%</td><td class="num">1.48</td></tr>
+        <tr><td><b>US full (2017–2026, 10 years)</b></td><td class="num">12,791</td><td class="num">54.5%</td><td class="num">+1.47%</td><td class="num">1.29</td></tr>
+        <tr><td>US train (2017–2023)</td><td class="num">7,860</td><td class="num">55.0%</td><td class="num">+1.51%</td><td class="num">1.31</td></tr>
+        <tr><td>US test (2024–2026, out-of-sample)</td><td class="num">4,931</td><td class="num">53.8%</td><td class="num">+1.41%</td><td class="num">1.26</td></tr>
       </tbody>
     </table>
   </div>
+  <ul>
+    <li><b>S tier</b> — Korea full 1,060 trades, win rate 57.4%, avg +2.36%, PF 1.49 (test window 60.7% · +3.40% · PF 1.73) / US full 1,781 trades, 60.6% · +2.22% · PF 1.58 (test window 60.2% · +2.17% · PF 1.51).</li>
+    <li><b>Entry &amp; exit rules</b> — entries are <b>common stocks listed ≥120 sessions</b> whose close falls inside the support zone; exits are fixed at <b>target +10%, stop −10%, maximum hold 60 days</b>. The test windows (Korea 2025–2026, US 2024–2026) were never used to set the z-statistics or grade cut-offs.</li>
+    <li><b>Rejected add-ons</b> — an index 200-day MA filter hurt the test windows (Korea 2.49%→1.99%, US 1.41%→1.07%) and a Korean foreign/institutional flow bonus was not statistically significant (p≈0.36–0.39), so neither is used.</li>
+  </ul>
+  <div class="callout info"><b>Note</b> — the figures above are backtests on past daily bars and do not guarantee future returns. The live forward-test record is published daily on the <a href="../track-record/">Track Record</a> page.</div>
 
-  <h3>④ Momentum (15)</h3>
-  <p>RSI(14) zones capture healthy momentum versus overheating. RSI 50–68 is the healthy zone with the top score. A rebound out of ≤30 also scores full marks, while persistent oversold or overbought (75+) conditions score low.</p>
-  <div class="table-wrap">
-    <table>
-      <thead><tr><th>RSI(14) zone</th><th>Call</th><th class="num">Score</th></tr></thead>
-      <tbody>
-        <tr><td>50 – 68</td><td>Healthy zone</td><td class="num">15</td></tr>
-        <tr><td>≤30 → rebound confirmed</td><td>RSI turning up with a higher close</td><td class="num">15</td></tr>
-        <tr><td>35 – 49 / 69 – 74</td><td>Neutral / mildly heated</td><td class="num">8</td></tr>
-        <tr><td>75+ / 30–35 / ≤30 continuing</td><td>Overheated or weak</td><td class="num">3</td></tr>
-      </tbody>
-    </table>
-  </div>
-  <p class="table-note">A +7% or larger daily jump caps momentum at 11 points. New listings without enough history receive a neutral score.</p>
-
-  <h3>⑤ Valuation (10)</h3>
-  <p>PER and PBR are compared with the peer average: the industry average for Korea (top 15 by market cap, cap-weighted harmonic mean) and the sector average for the US, Japan and Hong Kong/China (sectors with fewer than two members fall back to the country universe average). For US, Japanese and Hong Kong/China stocks, investor-level net flow is limited so trading value and the 5-day fund-flow trend are used instead.</p>
-  <div class="formula">Relative valuation = (PER ÷ peer PER + PBR ÷ peer PBR) ÷ 2</div>
-  <div class="table-wrap">
-    <table>
-      <thead><tr><th>Relative valuation</th><th>Call</th><th class="num">Score</th></tr></thead>
-      <tbody>
-        <tr><td>≤ 0.80</td><td>Undervalued</td><td class="num">10</td></tr>
-        <tr><td>&gt; 0.80 and &lt; 1.25</td><td>Fair</td><td class="num">6</td></tr>
-        <tr><td>≥ 1.25</td><td>Overvalued</td><td class="num">2</td></tr>
-        <tr><td>Loss-making · negative EPS · n/a</td><td>Neutral</td><td class="num">5</td></tr>
-      </tbody>
-    </table>
-  </div>
-
-  <h2 id="en-grades">2. Grade cut-offs, gates &amp; guardrails</h2>
-  <p>The total sets a base grade; then the <b>gates</b> and <b>guardrails</b> below are applied in order, so a high score alone does not guarantee a high tier. Each rule caps the grade at a maximum level when its condition is not met.</p>
-  <div class="table-wrap">
-    <table>
-      <thead><tr><th>Base grade</th><th>Total</th><th>Meaning</th></tr></thead>
-      <tbody>
-        <tr><td><span class="grade S" style="display:inline-flex;width:26px;height:26px;font-size:14px;border-radius:7px;vertical-align:middle">S</span> Top tier</td><td class="num">88+</td><td>Top quantitative setup with trend, volume &amp; flow and relative strength aligned</td></tr>
-        <tr><td><span class="grade A" style="display:inline-flex;width:26px;height:26px;font-size:14px;border-radius:7px;vertical-align:middle">A</span> Favorable</td><td class="num">70–87</td><td>Favorable mid-term trend and momentum (bullish alignment required · pullback confirmed)</td></tr>
-        <tr><td><span class="grade B" style="display:inline-flex;width:26px;height:26px;font-size:14px;border-radius:7px;vertical-align:middle">B</span> Neutral</td><td class="num">55–69</td><td>Neutral setup — direction needs confirmation (includes the alignment and same-day surge caps)</td></tr>
-        <tr><td><span class="grade C" style="display:inline-flex;width:26px;height:26px;font-size:14px;border-radius:7px;vertical-align:middle">C</span> Weak</td><td class="num">&lt; 55</td><td>Weak setup with bearish alignment, relative weakness or outflows</td></tr>
-      </tbody>
-    </table>
-  </div>
-  <div class="table-wrap">
-    <table>
-      <thead><tr><th>Gate / guardrail</th><th>Condition</th><th>Effect</th></tr></thead>
-      <tbody>
-        <tr><td><b>S-tier gate</b></td><td>Total 88+ and RS 20+, trend 20+ and <b>bullish alignment</b> (price &gt; 20 &gt; 60 &gt; 120-day MA)</td><td>Any miss → capped at <b>A</b></td></tr>
-        <tr><td><b>Bullish-alignment gate (A tier)</b></td><td>A regular stock not in <b>bullish alignment</b> (price &gt; 20 &gt; 60 &gt; 120-day MA) — ETFs excluded</td><td>Capped at <b>B</b> (no S or A)</td></tr>
-        <tr><td><b>RS floor</b></td><td>RS ≤ 10 / RS = 0</td><td>≤10 → max A / 0 → max <b>B</b></td></tr>
-        <tr><td><b>Bearish alignment</b></td><td>Price &lt; 20 &lt; 60 &lt; 120-day MA with both the 60- and 120-day MAs falling</td><td>Capped at <b>A</b></td></tr>
-        <tr><td><b>Lower-band breakdown</b></td><td>Touched the lower Bollinger band within the last 3 sessions with no bullish candle today (close &gt; open)</td><td>Capped at <b>B</b></td></tr>
-        <tr><td><b>Leveraged / inverse cap</b></td><td>Daily 3x leveraged or inverse ETFs</td><td>Capped at <b>B</b> (+ exit cap · decay warning)</td></tr>
-        <tr><td><b>Risk/reward guard</b></td><td>Initial risk/reward below 1.5</td><td><b>Downgraded one step</b>, then levels recalculated — except a stock scoring 70+ already capped at <b>B</b> by a gate (bullish alignment, daily surge, etc.), which stays at <b>B</b> (no cascade to C)</td></tr>
-        <tr><td><b>Daily surge adjustment</b></td><td>+7% or more today</td><td>Capped at <b>B</b> (no S or A) · RS cap 10 · momentum cap 11 · support top fixed at the 5-day MA</td></tr>
-      </tbody>
-    </table>
-  </div>
-
-  <h2 id="en-levels">3. Support / resistance / exit formulas</h2>
-  <p>Reference lines are computed mechanically from daily bars, moving averages, Bollinger Bands and ATR(14). The large percentages on the card are measured <b>from the current price (close)</b>; the distance from the support-zone average and the risk/reward are shown in the note below the levels.</p>
-
-  <h3>Support zone</h3>
+  <h2 id="en-levels">3. Target · stop · 60 days &amp; support zone</h2>
+  <p>Scores and trade levels are mechanical from the close. Target and stop are <b>fixed percentages of the close</b> for every instrument.</p>
+  <div class="formula">target    = close × 1.10  (+10.0%)
+stop/exit = close × 0.90  (−10.0%)   ※ rounded to the tick, kept symmetric
+reward/risk = (target − close) ÷ (close − stop) = 1.00
+max hold  = 60 days from entry (settled at the 60th-day close if neither level is hit)</div>
+  <h3>Support zone — tracker entry condition</h3>
+  <p>The support zone shown on the card is a <b>5-day / 20-day moving-average band</b> kept as a reference. When a close lands inside this band, the tracker records an entry signal.</p>
   <div class="formula">band width = clamp(0.8 × ATR(14) ÷ close, 2.0%, 3.5%)
+close ≥ 20-day MA · support bottom = max(Bollinger midline, close − 0.8 × ATR(14)) · support top = min(close, 5-day MA) (capped to band width)
+close &lt; 20-day MA · support bottom = max(Bollinger lower band, 20-day low) · support top = bottom × (1 + band width)
+support average = (bottom + top) ÷ 2</div>
+  <p>Support zone, relative strength, flow and valuation are <b>reference information only — they do not enter the score</b>. Score and tier come solely from the six v8 TrendFlow features.</p>
 
-When close ≥ 20-day MA
-  support bottom = max(Bollinger midline, close − 0.8 × ATR(14))
-  support top    = min(close, 5-day MA, support bottom × (1 + band width))
-
-When close &lt; 20-day MA
-  support bottom = max(Bollinger lower band, 20-day low)
-  support top    = support bottom × (1 + band width)   ← close is no longer the top
-
-support average = (support bottom + support top) ÷ 2</div>
-  <p class="table-note">The support-zone width is tied to each stock's volatility (14-day ATR ratio) and limited to <b>2.0%–3.5%</b>. When price is below its 20-day MA the close is no longer used as the top, so a stock only enters the zone after actually falling to its lower support. If the bottom exceeds the top, the bottom is clipped to the top. On a +7% surge day the support top is capped at the 5-day MA to discourage chasing.</p>
-
-  <h3>Downside exit line</h3>
-  <div class="formula">raw exit     = min(support bottom, Bollinger lower band) − 1.0 × ATR(14)
-exit distance = clamp(raw exit ÷ support average − 1, −8%, −4%)
-exit line     = support average × (1 + exit distance)</div>
-  <p>To keep the exit line from drifting too far away, the distance is clamped to <b>−4% to −8%</b> below the support average. When the raw formula falls beyond −8%, the line is fixed at −8% and an “exit-distance cap applied” notice is shown.</p>
-
-  <h3>Upside resistance line</h3>
-  <div class="formula">R = support average − exit line
-minimum resistance floor = max(close × 1.03, support average + 1.0 × R)
-
-Grade S · A
-  resistance = min(support average + 2.0 × R, max(Bollinger upper band, 60-day high))
-  → if the cap (band top / 60-day high) is lower, that price becomes the resistance
-  → however, if that cap is below support average + 1.5R (near highs / low volatility), the 1.5R target is used so R/R stays at 1.5
-
-Grade B · C
-  resistance = min(support average + 1.5 × R, nearest Bollinger midline or 60-day MA above price that clears the floor)
-  → lines below the floor (e.g. a 20-day MA just +0.05% above price) are skipped; if none remains, the 1.5R target is used
-
-Common: if the result is below the floor (under +3% from close or R/R below 1.0) it is raised to the floor</div>
-
-  <h3>Risk-reward ratio</h3>
-  <div class="formula">Initial R/R        = (resistance − support average) ÷ (support average − exit line)
-R/R from the close = (resistance − close) ÷ (close − exit line)</div>
-  <p>When the initial R/R is below 1.5 the grade is downgraded one step and the levels are recalculated. Because S/A resistance is floored at 1.5R, S and A grades are not downgraded by the R/R guard; a B grade whose resistance is capped by the Bollinger midline or 60-day MA below 1.5R is downgraded to C. However, a stock scoring 70+ (base grade S/A) that was capped at B by a defense gate such as bullish alignment or a same-day surge is not cascaded down to C; it stays at B even when its R/R is below 1.5. The large percentages on the card measure distance from the current price, and the note beneath shows the distance from the support average (resistance / exit) together with the initial R/R. The R/R from the close is shown in the calculation-basis modal and on the static stock pages so you can see the reward-to-risk left after price has already moved away from support.</p>
-
-  <h2 id="en-example">4. Worked example — Samsung SDS (018260)</h2>
-  <p>Using the actual 2026-12-24 close data, here is how the reference lines are calculated step by step.</p>
-  <div class="table-wrap">
-    <table>
-      <thead><tr><th>Input</th><th class="num">Value</th><th>Step</th><th class="num">Result</th></tr></thead>
-      <tbody>
-        <tr><td>Close</td><td class="num">305,500</td><td>Close ≥ 20-day MA → support top = min(close, 5-day MA)</td><td class="num">292,000</td></tr>
-        <tr><td>5-day / 20-day MA</td><td class="num">292,000 / 264,700</td><td>support bottom = max(midline, close − 0.8×ATR)</td><td class="num">289,485</td></tr>
-        <tr><td>Bollinger mid / lower</td><td class="num">264,700 / 199,556</td><td>support average = (292,000 + 289,485) ÷ 2</td><td class="num">290,742</td></tr>
-        <tr><td>ATR(14)</td><td class="num">20,019.2</td><td>raw exit = min(289,485, 199,556) − 20,019.2 → −38.3%</td><td class="num">→ −8% cap</td></tr>
-        <tr><td>Bollinger upper / 60-day high</td><td class="num">329,844 / 313,500</td><td>exit line = 290,742 × (1 − 0.08)</td><td class="num">267,483</td></tr>
-        <tr><td>Grade</td><td class="num">A (85 pts)</td><td>R = 290,742 − 267,483 = 23,259 → 2R target 337,260 &gt; cap 329,844 → use cap</td><td class="num">329,844</td></tr>
-        <tr><td>—</td><td class="num">—</td><td>R/R = (329,844 − 290,742) ÷ 23,259</td><td class="num">1.68</td></tr>
-      </tbody>
-    </table>
-  </div>
-  <p class="table-note">Same-day score breakdown: trend 25/25 · RS 25/25 · volume &amp; flow 14/25 · momentum 15/15 · valuation 6/10 = 85 (A). The exit line is pinned at the −8% cap, so the “exit-distance cap applied” notice appears.</p>
-
-  <h2 id="en-etf">5. ETF 4-axis model · leveraged &amp; inverse ETFs</h2>
-  <h3>Standard ETF 4-axis model</h3>
-  <p>ETFs have no company earnings (valuation) and no investor-level flow data, so they are scored on four axes. Trend and relative strength carry more weight, and the S gate is slightly stricter.</p>
-  <div class="table-wrap">
-    <table>
-      <thead><tr><th>Axis</th><th class="num">Points</th><th>Breakdown</th></tr></thead>
-      <tbody>
-        <tr><td><b>Trend &amp; moving averages</b></td><td class="num">30</td><td>MA structure 18 (aligned + rising 60-day 18 / aligned 13 / mid-term uptrend with 20-day support 10 / above 20-day 6 / bearish 0) + Bollinger 12 (above midline &amp; expanding 12 / lower-band bounce 6 / above midline 8 / below midline 3 / below lower band 0)</td></tr>
-        <tr><td><b>Relative strength vs underlying index</b></td><td class="num">30</td><td>Rising while the index falls 30 / +3%p outperformance 24 / ±2%p in line 12 / lagging 0</td></tr>
-        <tr><td><b>Volume &amp; Flow</b></td><td class="num">25</td><td>Same as US stocks (trading-value surge 15 + 5-day fund-flow trend 10)</td></tr>
-        <tr><td><b>RSI &amp; volatility momentum</b></td><td class="num">15</td><td>RSI zones 15/8/3; ATR(14) ≥ 6% (high volatility) caps momentum at 8</td></tr>
-      </tbody>
-    </table>
-  </div>
-  <p>The ETF S gate requires total 88+, RS 24+, trend 24+ and bullish alignment; RS of 12 or less caps the grade at A. The bullish-alignment cap at B applies to regular stocks only (ETFs excluded). Company-level PER/PBR is left empty (0/0).</p>
-
-  <h3>Leveraged &amp; inverse ETFs</h3>
+  <h2 id="en-etf">4. ETFs · leverage · new listings</h2>
   <ul>
-    <li><b>Grade cap</b> — daily 3x leveraged (TQQQ, SOXL) and inverse (SQQQ, SOXS) products are capped at grade <b>B</b> regardless of score.</li>
-    <li><b>Exit-distance cap</b> — the downside exit line never sits more than −8% below the support average.</li>
-    <li><b>Volatility-decay warning</b> — because these products track daily returns, compounding decay (volatility decay) can accumulate in choppy markets and make them unsuitable for long-term holding. The warning is fixed on the card, the basis modal and exported images.</li>
-    <li><b>Inverse benchmark</b> — inverse ETFs are measured against the <b>inverted</b> return of the underlying index (NASDAQ-100, PHLX Semiconductor).</li>
+    <li><b>ETFs, leveraged &amp; inverse</b> — ETFs are scored with the same six features under the non-Korean z-statistics and cut-offs. Because daily-reset products carry volatility-decay risk, <b>leveraged/inverse ETFs are capped at grade B</b> and carry a decay warning on the card.</li>
+    <li><b>New listings (&lt;120 sessions)</b> — any feature that cannot be computed (no 200-day MA / 250-day range yet) is treated as z = 0 (neutral). Stocks with fewer than 120 sessions show a "new listing" notice and are excluded from tracker entries.</li>
   </ul>
 
-  <h2 id="en-new-listing">6. New-listing adjustments</h2>
-  <p>With fewer than <b>120 trading sessions</b>, the 60- and 120-day moving averages cannot be computed. Rather than filling missing values with zero and unfairly penalising the stock, we convert to available short-term measures or use neutral scores, and show a notice on the card.</p>
-  <div class="table-wrap">
-    <table>
-      <thead><tr><th>History</th><th>Missing indicators</th><th>Adjustment</th></tr></thead>
-      <tbody>
-        <tr><td>Under 60 sessions<br>(e.g. ANT, 25 sessions)</td><td>60/120-day MA, long-window Bollinger</td><td>MA structure converted to the 20-day MA (rising 20-day + support 7 / above 20-day 4 / below 0). Missing Bollinger/RSI → neutral; valuation neutral 5; trading-value trend neutral (5)</td></tr>
-        <tr><td>60–119 sessions<br>(e.g. SKHY, 118 sessions)</td><td>120-day MA only</td><td>Alignment judgments that need the 120-day MA are skipped; other indicators are scored normally. Missing items are recorded in <code>indicators.missing</code></td></tr>
-      </tbody>
-    </table>
-  </div>
-  <div class="callout"><b>Transparency</b> — adjusted names are flagged with <code>flags.new_listing</code> and the notice “limited history: some long-term indicators unavailable”. Read the score with that limitation in mind.</div>
+  <h2 id="en-movers">5. Tier movers (T-1 → T) &amp; data updates</h2>
+  <p>We run <b>the exact same v8 TrendFlow engine</b> on the latest close (T) and the prior session (T-1); names whose grade changed are listed as Tier Movers. All 10 markets refresh automatically once a day (KST): TW 15:00 · AU 15:10 · JP 16:10 · ID 17:00 · HK 17:40 · IN 18:00 · KR 18:10 · US 07:30 (Tue–Sat) · CA 08:10 · EU 08:20.</p>
 
-  <h2 id="en-movers">7. Tier Movers (T-1 → T) &amp; data</h2>
-  <p>We run <b>the exact same engine</b> on the latest close (T) and the prior session (T-1) and record names whose grade changed as <b>Tier Movers</b>, together with the score delta and direction.</p>
-  <ul>
-    <li><b>KR T-1 Volume &amp; Flow</b> — the NAVER snapshot carries only the latest 5 sessions, so T-1 volume &amp; flow uses the 4 sessions excluding today. Valuation uses the same latest fundamentals.</li>
-    <li><b>US early closes</b> — when the regular session ends in under 6 hours (e.g. a 3.5-hour half day), volume is normalised to a 6.5-hour session so volume/trading-value indicators remain comparable.</li>
-    <li><b>As-of date</b> — the date shown at the top follows the latest actual bar date. On market holidays there is no new session, so the previous close date and data are kept unchanged.</li>
-    <li><b>Automatic updates</b> — all 10 markets run once per day on GitHub Actions schedules: TW weekdays <b>15:00 KST</b> · AU weekdays <b>15:10 KST</b> · JP weekdays <b>16:10 KST</b> (after the 15:30 JST Tokyo close) · ID weekdays <b>17:00 KST</b> · HK weekdays <b>17:40 KST</b> (after the 16:00 HKT close) · IN weekdays <b>18:00 KST</b> · KR weekdays <b>18:10 KST</b> (after the 15:30 close and investor-flow finalisation) · US Tue–Sat <b>07:30 KST</b> (allowing for daylight-saving/winter close times and Yahoo settlement) · CA Tue–Sat <b>08:10 KST</b> · EU Tue–Sat <b>08:20 KST</b>.</li>
-  </ul>
-
-  <h2 id="en-faq">8. FAQ</h2>
+  <h2 id="en-faq">6. FAQ</h2>
   <h3>Q. Does a high score mean I should buy?</h3>
-  <p>No. The scores and tiers are <b>quantitative reference figures</b> calculated from public market data — not investment advice or a recommendation. The same 85 points can mean different things depending on volatility, sector and portfolio context.</p>
+  <p>No. The scores and tiers are <b>quantitative reference figures</b> calculated from public market data, not investment advice or a recommendation. Final decisions and responsibility rest with the investor.</p>
   <h3>Q. Why are there no S-tier names today?</h3>
-  <p>S-tier needs a total of 88+ plus RS 20+, trend 20+ and bullish alignment. A-tier needs a total of 70+ and bullish alignment for a regular stock, and any stock surging +7% or more on the day is capped at B regardless of score. In broad pullbacks even high-scoring names miss the gates, and guardrails such as the leverage cap can keep products at B or below. A stock scoring 70+ that was capped at B by the alignment or surge gate stays at B and is not cascaded to C by the R/R guard.</p>
-  <h3>Q. How should the support / resistance / exit lines be used?</h3>
-  <p>They are mechanical reference prices derived from moving averages, Bollinger Bands and ATR — a support zone for judging pullbacks, an upside resistance for reference targets, and a downside exit line for risk management.</p>
+  <p>Grade floors are fixed per market — Korea S ≥ 78.69, other markets S ≥ 73.88. If no name clears the floor, S-tier is empty; tiers are absolute score cuts, not a fixed quota, so weaker markets naturally show fewer top grades.</p>
+  <h3>Q. Why are target and stop always ±10%?</h3>
+  <p>The +10% / −10% / 60-day bracket kept the highest win rate (54–57%) and a consistent S &gt; A &gt; B &gt; C ordering in both the training and test windows. Wider targets raise total return but drop the win rate into the 40s and compress the grade spread, so ±10% / 60 days was chosen for the public track record.</p>
+  <h3>Q. Why is the support zone computed separately from the score?</h3>
+  <p>The support zone is an auxiliary reference for pullback timing. Only the six v8 TrendFlow features set the grade; the support zone is used solely as the tracker's entry condition.</p>
   <h3>Q. When is the data updated?</h3>
-  <p>All 10 markets update once per day on an automatic schedule — TW weekdays 15:00 KST, AU weekdays 15:10 KST, JP weekdays 16:10 KST, ID weekdays 17:00 KST, HK weekdays 17:40 KST, IN weekdays 18:00 KST, KR weekdays 18:10 KST, US Tue–Sat 07:30 KST, CA Tue–Sat 08:10 KST, EU Tue–Sat 08:20 KST. On holidays the previous close date is kept.</p>
+  <p>All 10 markets refresh once a day at the times in section 5. The date shown is each market's latest regular-session close.</p>
 
-  <h2 id="en-notice">9. Investment notice</h2>
-  <div class="callout warn"><b>Investment decisions and responsibility rest with you.</b> This service provides quantitative reference figures from public prices and disclosures — it is not a recommendation, investment advice or a guarantee of returns. Consider data delays, errors, indicator limits and sudden market moves. Leveraged/inverse ETFs track daily returns and carry volatility-decay risk that may make them unsuitable for long-term holding.</div>
-  <p>See also <a href="../disclaimer/">Investment Notice &amp; Disclaimer</a>, <a href="../terms/">Terms of Service</a> and <a href="../privacy/">Privacy Policy</a>. New to the terms? Try the <a href="../glossary/">quant indicator glossary<span data-lang="ja">用語集</span><span data-lang="zh">指标词典</span></a>.</p>
+  <h2 id="en-notice">7. Investment notice</h2>
+  <div class="callout warn"><b>Investment decisions and responsibility rest with you.</b> This service provides quantitative reference figures from public market and disclosure data; it is not a recommendation, investment advice, or a guarantee of returns. Backtest figures validate past data and do not guarantee future performance. Leveraged/inverse ETFs carry volatility-decay risk.</div>
 </div>
 
-
+<!-- ============================== JA ============================== -->
 <div data-lang="ja">
   <div class="page-hero">
-    <span class="eyebrow">Methodology</span>
-    <h1>指標算出ガイド &amp; スコアリング方法論</h1>
-    <p class="lead">Stocktier Global はアメリカ・韓国・日本・香港/中国・台湾・インド・カナダ・オーストラリア・欧州・インドネシアの 10 市場の代表銘柄を同じルールで毎日スコアリングし、<b>S · A · B · C</b> 評価とサポート・レジスタンス・離脱参考線を生成します。本ページは日本語での要点まとめです（全文は英語・韓国語）。</p>
+    <span class="eyebrow">Methodology · v8 TrendFlow</span>
+    <h1>v8 TrendFlow 算出方法論 — 6つの主要ファクター・評価・決済基準</h1>
+    <p class="lead">Stocktier Global は 10 市場 672 銘柄の日足を同じルールで計算し、<b>v8 TrendFlow</b> スコアと <b>S・A・B・C</b> 評価、<b>目標 +10%・損切り −10%・最大保有 60日</b> の基準を毎日示します。v8 TrendFlow は <b>韓国 5年（2022〜2026）・米国 10年（2017〜2026）</b> の多年度アウト・オブ・サンプル検証に基づくエンジンです。</p>
+    <div class="meta-line"><span>データ · <b>通常取引の日足 OHLCV</b></span><span>エンジン · <b>v8-trendflow-1.0</b></span></div>
   </div>
-  <h2>5軸 100点の配点</h2>
+
+  <div class="grid g4" style="margin-top:18px">
+    <div class="tile"><div class="t-k">Score</div><div class="t-v">100<span style="font-size:13px">点</span></div><div class="t-s">100 × sigmoid(2.2 × z_bar) − 8点ペナルティ</div></div>
+    <div class="tile"><div class="t-k">Grades</div><div class="t-v">S·A·B·C</div><div class="t-s">KR 78.69 / 51.83 / 31.14 · その他 73.88 / 64.77 / 33.73</div></div>
+    <div class="tile"><div class="t-k">Horizon</div><div class="t-v">+10 / −10</div><div class="t-s">目標 +10% · 損切り −10% · 最大保有 60日 · R/R 1.00</div></div>
+    <div class="tile"><div class="t-k">Validation</div><div class="t-v">5y · 10y</div><div class="t-s">韓国 5年（2022〜2026）· 米国 10年（2017〜2026）</div></div>
+  </div>
+
+  <h2 id="ja-trendflow">1. v8 TrendFlow スコア — 6つの主要ファクター</h2>
+  <p>長期トレンドの位置 3つと出来高・売買代金トレンド 3つの計 <b>6つの普遍ファクター</b> を標準化（z-score）して平均し、0〜100点に変換する単一スコアです。需給・PER/PBR・RSI・ボリンジャー・相対強度は 5年・10年の検証で評価間のリターン差を生めなかったためスコアから除外し、カードでは参考情報としてのみ表示します。</p>
   <div class="table-wrap"><table>
-    <thead><tr><th>評価軸</th><th class="num">配点</th><th>見るポイント</th></tr></thead>
+    <thead><tr><th>ファクター</th><th>計算</th></tr></thead>
     <tbody>
-      <tr><td><b>① トレンド・位置</b></td><td class="num">25</td><td>移動平均の配列（12）＋ボリンジャーバンドの位置（13）</td></tr>
-      <tr><td><b>② 指数比相対強度（RS）</b></td><td class="num">25</td><td>10日・20日の超過リターンの平均（指数比）</td></tr>
-      <tr><td><b>③ 需給・出来高</b></td><td class="num">25</td><td>韓国：外国人・機関の純買い（15）＋出来高（10）／その他市場：売買代金の急増度（15）＋5日トレンド（10）</td></tr>
-      <tr><td><b>④ モメンタム</b></td><td class="num">15</td><td>RSI(14) の水準</td></tr>
-      <tr><td><b>⑤ バリュエーション</b></td><td class="num">10</td><td>PER・PBR を業種／セクター平均と比較</td></tr>
-    </tbody>
-  </table></div>
-  <h2>評価（S・A・B・C）とゲート</h2>
+      <tr><td><b>① 200日線の上</b></td><td>終値 &gt; 200日単純移動平均なら 1、なければ 0（未算出時は 0）</td></tr>
+      <tr><td><b>② 250日レンジ内の位置</b></td><td>(終値 − 250日安値) ÷ (250日高値 − 250日安値) × 100（250営業日未満は利用可能な全期間）</td></tr>
+      <tr><td><b>③ 50日線 &gt; 200日線</b></td><td>50日単純移動平均が 200日線より上なら 1、なければ 0</td></tr>
+      <tr><td><b>④ 5日/20日出来高比</b></td><td>5日平均出来高 ÷ 20日平均出来高（当日含む）</td></tr>
+      <tr><td><b>⑤ 5日/20日売買代金トレンド</b></td><td>直近 5日平均売買代金 ÷ 直前 20日平均売買代金</td></tr>
+      <tr><td><b>⑥ 当日出来高比</b></td><td>当日出来高 ÷ 直前 20日平均出来高</td></tr>
+    </tbody></table></div>
+  <div class="formula">z_i    = clip((x_i − μ_i) ÷ σ_i, −2.5, +2.5)   （欠損ファクターは z_i = 0）
+z_bar  = (z₁ + z₂ + z₃ + z₄ + z₅ + z₆) ÷ 6
+基本点 = 100 × sigmoid(2.2 × z_bar)
+ペナルティ = 8点 ⇐（終値 ≤ 200日線）かつ（30 ≤ 250日レンジ内位置 &lt; 60）
+v8 スコア = clamp(基本点 − ペナルティ, 0, 100)</div>
+  <p>μ・σ は学習区間の横断面統計で固定しています — 韓国 2022〜2024、米国 2017〜2023。韓国銘柄は韓国の z 統計、その他 9 市場は米国の z 統計を適用します。カードの各ファクター点は 100 × sigmoid(2.2 × z_i)、総合点は 6 つの z 平均（z_bar）をシグモイドに通した値です。</p>
+
+  <h2 id="ja-grades">2. 評価境界とバックテスト根拠</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th>評価</th><th class="num">韓国（KR）下限</th><th class="num">その他 9 市場下限</th></tr></thead>
+    <tbody>
+      <tr><td><b>S</b></td><td class="num">78.69</td><td class="num">73.88</td></tr>
+      <tr><td><b>A</b></td><td class="num">51.83</td><td class="num">64.77</td></tr>
+      <tr><td><b>B</b></td><td class="num">31.14</td><td class="num">33.73</td></tr>
+      <tr><td><b>C</b></td><td class="num">31.14 未満</td><td class="num">33.73 未満</td></tr>
+    </tbody></table></div>
+  <p>境界は学習区間の <b>分位 15 / 35 / 65%</b> で、学習で固定した後に未見の検証区間でそのまま検証しました（韓国 検証 2025〜2026・米国 検証 2024〜2026）。</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>検証概要（エントリー：サポート帯内の普通株 · 決済：+10% / −10% / 60日）</th><th class="num">件数</th><th class="num">勝率</th><th class="num">決済平均</th><th class="num">PF</th></tr></thead>
+    <tbody>
+      <tr><td><b>韓国 全体（2022〜2026）</b></td><td class="num">4,186</td><td class="num">54.4%</td><td class="num">+1.56%</td><td class="num">1.30</td></tr>
+      <tr><td>韓国 学習（2022〜2024）</td><td class="num">2,248</td><td class="num">52.0%</td><td class="num">+0.78%</td><td class="num">1.15</td></tr>
+      <tr><td>韓国 検証（2025〜2026）</td><td class="num">1,938</td><td class="num">56.8%</td><td class="num">+2.49%</td><td class="num">1.48</td></tr>
+      <tr><td><b>米国 全体（2017〜2026）</b></td><td class="num">12,791</td><td class="num">54.5%</td><td class="num">+1.47%</td><td class="num">1.29</td></tr>
+      <tr><td>米国 学習（2017〜2023）</td><td class="num">7,860</td><td class="num">55.0%</td><td class="num">+1.51%</td><td class="num">1.31</td></tr>
+      <tr><td>米国 検証（2024〜2026）</td><td class="num">4,931</td><td class="num">53.8%</td><td class="num">+1.41%</td><td class="num">1.26</td></tr>
+    </tbody></table></div>
   <ul>
-    <li><b>S</b> 88点以上（総合88+・相対強度20+・トレンド20+・順配列をすべて満たす）／ <b>A</b> 70〜87 ／ <b>B</b> 55〜69 ／ <b>C</b> 55未満。</li>
-    <li>順配列でない個別株・当日 +7% 以上の急騰は最大 B。RS 10点以下は最大 A、0点は最大 B。60・120日線が下落の逆配列は最大 A。</li>
-    <li>ボリンジャー下バンドに触れた後に陽線転換がない場合は最大 B。レバレッジ・インバース ETF は最大 B。</li>
-    <li>一次リスクリワードが 1.5 未満なら 1 段階格下げ（ただし 70点以上で上限制限を受けた銘柄は B を維持）。</li>
+    <li>S 評価は韓国全体 1,060件・勝率 57.4%・平均 +2.36%・PF 1.49（検証 60.7%・+3.40%）、米国全体 1,781件・60.6%・+2.22%・PF 1.58（検証 60.2%・+2.17%）。</li>
+    <li>指数 200日線フィルター（検証で悪化）と韓国需給ボーナス（統計的有意性なし p≈0.36〜0.39）は採用していません。</li>
   </ul>
-  <h2>参考価格帯（サポート・レジスタンス・離脱）</h2>
+
+  <h2 id="ja-levels">3. 目標・損切り・最大保有 60日とサポート参考帯</h2>
+  <div class="formula">目標値      = 終値 × 1.10  (+10.0%)
+損切り(離脱) = 終値 × 0.90  (−10.0%)   ※ 呼値で四捨五入（対称を維持）
+リスクリワード = (目標 − 終値) ÷ (終値 − 損切り) = 1.00
+最大保有   = エントリーから 60日（未達なら 60日目の終値で満了決済）</div>
+  <p>サポート参考帯はカードに表示する <b>5日・20日線ベースの帯</b> で、終値がこの帯に入るとトラッカーがエントリー・シグナルとして記録します。サポート帯・相対強度・需給・バリュエーションは <b>スコアには含まれない参考情報</b> です。</p>
+
+  <h2 id="ja-etf">4. ETF・レバレッジ・新規上場</h2>
   <ul>
-    <li><b>サポート参考帯</b> — 20日線・ボリンジャー中心線・ATR などを組み合わせた支持帯。帯の幅は ATR(14) 連動で 2.0〜3.5% に制限し、20日線割れ時は終値を上端にせず安値側の支持から上へ幅を取ります。</li>
-    <li><b>上値抵抗参考線</b> — S・A は 2R とボリンジャー上バンド／60日高値の小さい方（最低 1.5R）、B・C は 1.5R と中心線／60日線の小さい方。現在値比 +3% 未満または R/R 1.0 未満ならその線は飛ばし、最低でも現在値 +3%（R/R 1.0 以上）まで引き上げます。</li>
-    <li><b>下値離脱参考線</b> — サポート下抜け時の目安（サポート平均比 −4%〜−8% にクランプ）。</li>
-    <li><b>リスクリワード</b> =（上値抵抗 − サポート平均）÷（サポート平均 − 下値離脱）。</li>
+    <li>ETF・レバレッジ・インバースも同じ 6 ファクターで採点し、<b>レバレッジ・インバース ETF は最大 B 評価</b>に制限します（ボラティリティ減衰リスク）。</li>
+    <li>120 営業日未満の新規上場は未算出ファクターを z = 0（中立）とし、「上場初期」の案内を表示、トラッカーの対象外とします。</li>
   </ul>
-  <div class="callout info"><b>ETF 4軸</b> — 一般 ETF はトレンド・移動平均 30 ＋ 基礎指数比相対強度 30 ＋ 売買代金・資金流入 25 ＋ RSI/ボラティリティ・モメンタム 15 の 4軸 100点。レバレッジ・インバース ETF は上限 B・離脱幅上限・日次減衰の注意を表示します。</div>
-  <p class="quiet">詳細な算式・実例・FAQ は <a href="#en-five-axis">英語版の全文</a> または韓国語版をご覧ください。</p>
+
+  <h2 id="ja-notice">5. 投資上の注意</h2>
+  <div class="callout warn"><b>投資判断の責任は投資家ご本人にあります。</b> 本サービスは公開相場に基づく定量的な参考値であり、売買推奨・投資助言・収益保証ではありません。バックテストは過去データの検証結果であり、将来の成果を保証しません。</div>
 </div>
 
+<!-- ============================== ZH ============================== -->
 <div data-lang="zh">
   <div class="page-hero">
-    <span class="eyebrow">Methodology</span>
-    <h1>指标计算指南 &amp; 评分方法论</h1>
-    <p class="lead">Stocktier Global 每天用同一套规则为美国、韩国、日本、香港/中国、台湾、印度、加拿大、澳大利亚、欧洲、印度尼西亚 10 个市场的代表标的打分，给出 <b>S · A · B · C</b> 等级与支撑·阻力·离场参考线。本页为中文要点摘要（完整细则见英文/韩文全文）。</p>
+    <span class="eyebrow">Methodology · v8 TrendFlow</span>
+    <h1>v8 TrendFlow 计算方法 — 6 大核心因子 · 等级 · 离场标准</h1>
+    <p class="lead">Stocktier Global 以同一套规则计算 10 个市场 672 只标的的日线，每日给出 <b>v8 TrendFlow</b> 评分、<b>S·A·B·C</b> 等级，以及 <b>目标 +10% · 止损 −10% · 最长持有 60 天</b> 标准。v8 TrendFlow 基于 <b>韩国 5 年（2022~2026）· 美国 10 年（2017~2026）</b> 多年样本外回测验证。</p>
+    <div class="meta-line"><span>数据 · <b>常规交易时段日线 OHLCV</b></span><span>引擎 · <b>v8-trendflow-1.0</b></span></div>
   </div>
-  <h2>五轴 100 分构成</h2>
+
+  <div class="grid g4" style="margin-top:18px">
+    <div class="tile"><div class="t-k">Score</div><div class="t-v">100<span style="font-size:13px">分</span></div><div class="t-s">100 × sigmoid(2.2 × z_bar) − 8 分罚分</div></div>
+    <div class="tile"><div class="t-k">Grades</div><div class="t-v">S·A·B·C</div><div class="t-s">KR 78.69 / 51.83 / 31.14 · 其他 73.88 / 64.77 / 33.73</div></div>
+    <div class="tile"><div class="t-k">Horizon</div><div class="t-v">+10 / −10</div><div class="t-s">目标 +10% · 止损 −10% · 最长持有 60 天 · 盈亏比 1.00</div></div>
+    <div class="tile"><div class="t-k">Validation</div><div class="t-v">5y · 10y</div><div class="t-s">韩国 5 年（2022~2026）· 美国 10 年（2017~2026）</div></div>
+  </div>
+
+  <h2 id="zh-trendflow">1. v8 TrendFlow 评分 — 6 大核心因子</h2>
+  <p>将长期趋势位置 3 个与成交量·成交额趋势 3 个，共 <b>6 个通用因子</b> 标准化（z-score）后取平均，再映射为 0~100 分，即是唯一的综合评分。资金供需、PER/PBR、RSI、布林带、相对强度在 5 年·10 年回测中无法拉开等级间收益差，因此不计入评分，仅在卡片中作为参考信息展示。</p>
   <div class="table-wrap"><table>
-    <thead><tr><th>评估轴</th><th class="num">分值</th><th>观察要点</th></tr></thead>
+    <thead><tr><th>核心因子</th><th>计算</th></tr></thead>
     <tbody>
-      <tr><td><b>① 趋势·位置</b></td><td class="num">25</td><td>均线排列（12）＋布林带位置（13）</td></tr>
-      <tr><td><b>② 相对指数强度（RS）</b></td><td class="num">25</td><td>10日·20日超额收益的平均值（相对基准指数）</td></tr>
-      <tr><td><b>③ 资金·成交量</b></td><td class="num">25</td><td>韩国：外资·机构净买入（15）＋成交量（10）／其他市场：成交额激增度（15）＋5日趋势（10）</td></tr>
-      <tr><td><b>④ 动量</b></td><td class="num">15</td><td>RSI(14) 水平</td></tr>
-      <tr><td><b>⑤ 估值</b></td><td class="num">10</td><td>PER·PBR 与行业／板块平均比较</td></tr>
-    </tbody>
-  </table></div>
-  <h2>等级（S·A·B·C）与门槛</h2>
+      <tr><td><b>① 收盘在 200 日均线上方</b></td><td>收盘 &gt; 200 日简单均线为 1，否则 0（未计算时为 0）</td></tr>
+      <tr><td><b>② 250 日高低区间内位置</b></td><td>(收盘 − 250 日最低) ÷ (250 日最高 − 250 日最低) × 100（不足 250 个交易日按全部可用区间）</td></tr>
+      <tr><td><b>③ 50 日均线 &gt; 200 日均线</b></td><td>50 日简单均线高于 200 日均线为 1，否则 0</td></tr>
+      <tr><td><b>④ 5日/20日成交量比</b></td><td>5 日平均成交量 ÷ 20 日平均成交量（含当日）</td></tr>
+      <tr><td><b>⑤ 5日/20日成交额趋势</b></td><td>最近 5 日平均成交额 ÷ 前 20 日平均成交额</td></tr>
+      <tr><td><b>⑥ 当日成交量比</b></td><td>当日成交量 ÷ 前 20 日平均成交量</td></tr>
+    </tbody></table></div>
+  <div class="formula">z_i    = clip((x_i − μ_i) ÷ σ_i, −2.5, +2.5)   （缺失因子 z_i = 0）
+z_bar  = (z₁ + z₂ + z₃ + z₄ + z₅ + z₆) ÷ 6
+基础分 = 100 × sigmoid(2.2 × z_bar)
+罚分   = 8 分 ⇐（收盘 ≤ 200 日均线）且（30 ≤ 250 日区间位置 &lt; 60）
+v8 评分 = clamp(基础分 − 罚分, 0, 100)</div>
+  <p>μ（均值）与 σ（标准差）固定为训练区间的横截面统计 — 韩国 2022~2024、美国 2017~2023。韩国股票使用韩国 z 统计，其余 9 个市场使用美国 z 统计。卡片中的各因子得分 = 100 × sigmoid(2.2 × z_i)，综合分是 6 个 z 的平均（z_bar）经 sigmoid 得到的值。</p>
+
+  <h2 id="zh-grades">2. 等级门槛与回测依据</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th>等级</th><th class="num">韩国（KR）下限</th><th class="num">其余 9 个市场下限</th></tr></thead>
+    <tbody>
+      <tr><td><b>S</b></td><td class="num">78.69</td><td class="num">73.88</td></tr>
+      <tr><td><b>A</b></td><td class="num">51.83</td><td class="num">64.77</td></tr>
+      <tr><td><b>B</b></td><td class="num">31.14</td><td class="num">33.73</td></tr>
+      <tr><td><b>C</b></td><td class="num">低于 31.14</td><td class="num">低于 33.73</td></tr>
+    </tbody></table></div>
+  <p>门槛为训练区间评分的 <b>15 / 35 / 65 分位</b>，在训练区间固定后，于未见过的样本外区间（韩国 2025~2026 · 美国 2024~2026）原样验证。</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>验证摘要（入场：支撑区内普通股 · 离场：+10% / −10% / 60 天）</th><th class="num">笔数</th><th class="num">胜率</th><th class="num">离场均值</th><th class="num">PF</th></tr></thead>
+    <tbody>
+      <tr><td><b>韩国 全区间（2022~2026）</b></td><td class="num">4,186</td><td class="num">54.4%</td><td class="num">+1.56%</td><td class="num">1.30</td></tr>
+      <tr><td>韩国 训练（2022~2024）</td><td class="num">2,248</td><td class="num">52.0%</td><td class="num">+0.78%</td><td class="num">1.15</td></tr>
+      <tr><td>韩国 验证（2025~2026）</td><td class="num">1,938</td><td class="num">56.8%</td><td class="num">+2.49%</td><td class="num">1.48</td></tr>
+      <tr><td><b>美国 全区间（2017~2026）</b></td><td class="num">12,791</td><td class="num">54.5%</td><td class="num">+1.47%</td><td class="num">1.29</td></tr>
+      <tr><td>美国 训练（2017~2023）</td><td class="num">7,860</td><td class="num">55.0%</td><td class="num">+1.51%</td><td class="num">1.31</td></tr>
+      <tr><td>美国 验证（2024~2026）</td><td class="num">4,931</td><td class="num">53.8%</td><td class="num">+1.41%</td><td class="num">1.26</td></tr>
+    </tbody></table></div>
   <ul>
-    <li><b>S</b> 88 分以上（总分88+、相对强度20+、趋势20+ 且满足多头排列）／ <b>A</b> 70~87 ／ <b>B</b> 55~69 ／ <b>C</b> 55 以下。</li>
-    <li>未形成多头排列的个股、当日大涨 +7% 以上最高 B；相对强度 ≤10 分最高 A、0 分最高 B；60/120 日均线下行的空头排列最高 A。</li>
-    <li>触及布林下轨后未收阳线最高 B；杠杆·反向 ETF 最高 B。</li>
-    <li>初级盈亏比低于 1.5 降一档（但 70 分以上已受上限 B 限制的标的维持 B）。</li>
+    <li>S 级：韩国全区间 1,060 笔、胜率 57.4%、均值 +2.36%、PF 1.49（验证 60.7%·+3.40%）；美国全区间 1,781 笔、60.6%·+2.22%·PF 1.58（验证 60.2%·+2.17%）。</li>
+    <li>指数 200 日均线过滤（验证区间反而变差）与韩国资金供需加分（统计上不显著 p≈0.36~0.39）均未采用。</li>
   </ul>
-  <h2>参考价位（支撑·阻力·离场）</h2>
+
+  <h2 id="zh-levels">3. 目标·止损·最长持有 60 天与支撑参考区</h2>
+  <div class="formula">目标价    = 收盘 × 1.10  (+10.0%)
+止损(离场) = 收盘 × 0.90  (−10.0%)   ※ 按最小价位取整（保持对称）
+盈亏比    = (目标 − 收盘) ÷ (收盘 − 止损) = 1.00
+最长持有  = 入场起 60 天（未触及则第 60 日按收盘价到期结算）</div>
+  <p>支撑参考区是卡片上显示的 <b>基于 5 日·20 日均线的区间</b>。当日收盘落入该区间时，追踪器记录为入场信号。支撑区、相对强度、资金供需、估值均为 <b>不计入评分的参考信息</b>。</p>
+
+  <h2 id="zh-etf">4. ETF · 杠杆 · 新上市</h2>
   <ul>
-    <li><b>支撑参考区</b> — 结合 20 日均线、布林中轨、ATR 等得到的支撑区间。区间宽度随 ATR(14) 联动，限制在 2.0~3.5%；跌破 20 日均线时不再把收盘价作为上沿，而是从下方支撑向上取宽度。</li>
-    <li><b>上方阻力参考线</b> — S·A 取 2R 与布林上轨／60日高点的较小值（最低 1.5R）；B·C 取 1.5R 与中轨／60日均线的较小值。若较现价不足 +3% 或盈亏比低于 1.0，则跳过该线，至少上调至现价 +3%（盈亏比 1.0 以上）。</li>
-    <li><b>下行离场参考线</b> — 跌破支撑时的参考价位（较支撑均值 −4%~−8% 封顶）。</li>
-    <li><b>盈亏比</b> =（上方阻力 − 支撑均值）÷（支撑均值 − 下行离场）。</li>
+    <li>ETF·杠杆·反向 ETF 同样以 6 个因子评分，但因每日重置产品的波动损耗风险，<b>杠杆/反向 ETF 最高 B 级</b>。</li>
+    <li>上市不足 120 个交易日的标的，未计算的因子按 z = 0（中性）处理，显示“上市初期”提示，且不纳入追踪器入场。</li>
   </ul>
-  <div class="callout info"><b>ETF 四轴</b> — 一般 ETF 为趋势·均线 30 ＋ 相对基础指数强度 30 ＋ 成交额与资金流向 25 ＋ RSI/波动动量 15 的四轴 100 分。杠杆·反向 ETF 最高 B，并有离场幅度上限与每日衰减提示。</div>
-  <p class="quiet">完整公式、示例与常见问题请参阅 <a href="#en-five-axis">英文全文</a> 或韩文版。</p>
+
+  <h2 id="zh-notice">5. 投资提示</h2>
+  <div class="callout warn"><b>投资决策与责任由投资者本人承担。</b> 本服务为基于公开行情的量化参考值，不构成买卖推荐、投资建议或收益保证。回测为对历史数据的验证，不代表未来收益。</div>
 </div>
 
+<!-- ============================== ID ============================== -->
+<div data-lang="id">
+  <div class="page-hero">
+    <span class="eyebrow">Methodology · v8 TrendFlow</span>
+    <h1>Metodologi v8 TrendFlow — 6 fitur inti, peringkat &amp; aturan keluar</h1>
+    <p class="lead">Stocktier Global menilai <b>672 instrumen di 10 pasar</b> dengan satu set aturan dan setiap hari menampilkan skor <b>v8 TrendFlow</b>, peringkat <b>S·A·B·C</b>, serta patokan <b>target +10% · stop −10% · maksimal 60 hari</b>. v8 TrendFlow divalidasi dengan backtest out-of-sample multi-tahun pada data harian <b>Korea 5 tahun (2022–2026) dan AS 10 tahun (2017–2026)</b>.</p>
+    <div class="meta-line"><span>Data · <b>OHLCV harian sesi reguler</b></span><span>Mesin · <b>v8-trendflow-1.0</b></span></div>
+  </div>
+
+  <div class="grid g4" style="margin-top:18px">
+    <div class="tile"><div class="t-k">Score</div><div class="t-v">100<span style="font-size:13px">poin</span></div><div class="t-s">100 × sigmoid(2.2 × z_bar) − penalti 8 poin</div></div>
+    <div class="tile"><div class="t-k">Grades</div><div class="t-v">S·A·B·C</div><div class="t-s">KR 78.69 / 51.83 / 31.14 · Lainnya 73.88 / 64.77 / 33.73</div></div>
+    <div class="tile"><div class="t-k">Horizon</div><div class="t-v">+10 / −10</div><div class="t-s">Target +10% · Stop −10% · Maks 60 hari · R/R 1.00</div></div>
+    <div class="tile"><div class="t-k">Validation</div><div class="t-v">5y · 10y</div><div class="t-s">Korea 5 tahun (2022–2026) · AS 10 tahun (2017–2026)</div></div>
+  </div>
+
+  <h2 id="id-trendflow">1. Skor v8 TrendFlow — 6 fitur inti</h2>
+  <p>v8 TrendFlow adalah satu skor: <b>enam fitur universal</b> — tiga posisi tren jangka panjang dan tiga tren volume/nilai transaksi — distandardisasi (z-score), dirata-ratakan, lalu dipetakan ke 0–100. Arus investor, PER/PBR, RSI, Bollinger, dan kekuatan relatif tidak memisahkan return antar peringkat dalam backtest 5 dan 10 tahun, sehingga dikeluarkan dari skor dan hanya ditampilkan sebagai referensi di kartu.</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Fitur inti</th><th>Perhitungan</th></tr></thead>
+    <tbody>
+      <tr><td><b>① Di atas MA 200 hari</b></td><td>1 jika penutupan &gt; SMA 200 hari, selain itu 0 (0 bila MA 200 belum tersedia)</td></tr>
+      <tr><td><b>② Posisi dalam rentang 250 hari</b></td><td>(penutupan − terendah 250 hari) ÷ (tertinggi 250 hari − terendah 250 hari) × 100 (kurang dari 250 sesi: seluruh data tersedia)</td></tr>
+      <tr><td><b>③ MA 50 hari &gt; MA 200 hari</b></td><td>1 jika SMA 50 hari di atas SMA 200 hari, selain itu 0</td></tr>
+      <tr><td><b>④ Rasio volume 5/20 hari</b></td><td>rata-rata volume 5 hari ÷ rata-rata volume 20 hari (termasuk hari ini)</td></tr>
+      <tr><td><b>⑤ Tren nilai transaksi 5/20 hari</b></td><td>rata-rata nilai transaksi 5 hari ÷ rata-rata 20 hari sebelumnya</td></tr>
+      <tr><td><b>⑥ Rasio volume hari ini</b></td><td>volume hari ini ÷ rata-rata volume 20 hari sebelumnya</td></tr>
+    </tbody></table></div>
+  <div class="formula">z_i     = clip((x_i − μ_i) ÷ σ_i, −2.5, +2.5)   (fitur hilang: z_i = 0)
+z_bar   = (z₁ + z₂ + z₃ + z₄ + z₅ + z₆) ÷ 6
+skor dasar = 100 × sigmoid(2.2 × z_bar)
+penalti = 8 poin ⇐ (penutupan ≤ MA 200 hari) DAN (30 ≤ posisi rentang 250 hari &lt; 60)
+skor v8 = clamp(skor dasar − penalti, 0, 100)</div>
+  <p>μ dan σ <b>dibekukan</b> dari statistik lintas-saham periode latih — Korea 2022–2024, AS 2017–2023. Saham Korea memakai statistik z Korea; sembilan pasar lain memakai statistik z AS. Skor tiap fitur di kartu = 100 × sigmoid(2.2 × z_i), sedangkan skor total adalah rata-rata enam z (z_bar) yang dilewatkan sigmoid.</p>
+
+  <h2 id="id-grades">2. Batas peringkat &amp; bukti backtest</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Peringkat</th><th class="num">Batas bawah Korea (KR)</th><th class="num">Batas bawah 9 pasar lain</th></tr></thead>
+    <tbody>
+      <tr><td><b>S</b></td><td class="num">78.69</td><td class="num">73.88</td></tr>
+      <tr><td><b>A</b></td><td class="num">51.83</td><td class="num">64.77</td></tr>
+      <tr><td><b>B</b></td><td class="num">31.14</td><td class="num">33.73</td></tr>
+      <tr><td><b>C</b></td><td class="num">di bawah 31.14</td><td class="num">di bawah 33.73</td></tr>
+    </tbody></table></div>
+  <p><b>Persentil 15 / 35 / 65%</b> dari skor periode latih — dibekukan di periode latih lalu diuji tanpa perubahan pada periode out-of-sample yang belum pernah dilihat (Korea 2025–2026 · AS 2024–2026).</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Ringkasan validasi (masuk: saham biasa dalam zona support · keluar: +10% / −10% / 60 hari)</th><th class="num">n</th><th class="num">Rasio menang</th><th class="num">Rata-rata</th><th class="num">PF</th></tr></thead>
+    <tbody>
+      <tr><td><b>Korea penuh (2022–2026)</b></td><td class="num">4,186</td><td class="num">54.4%</td><td class="num">+1.56%</td><td class="num">1.30</td></tr>
+      <tr><td>Korea latih (2022–2024)</td><td class="num">2,248</td><td class="num">52.0%</td><td class="num">+0.78%</td><td class="num">1.15</td></tr>
+      <tr><td>Korea uji (2025–2026, out-of-sample)</td><td class="num">1,938</td><td class="num">56.8%</td><td class="num">+2.49%</td><td class="num">1.48</td></tr>
+      <tr><td><b>AS penuh (2017–2026)</b></td><td class="num">12,791</td><td class="num">54.5%</td><td class="num">+1.47%</td><td class="num">1.29</td></tr>
+      <tr><td>AS latih (2017–2023)</td><td class="num">7,860</td><td class="num">55.0%</td><td class="num">+1.51%</td><td class="num">1.31</td></tr>
+      <tr><td>AS uji (2024–2026, out-of-sample)</td><td class="num">4,931</td><td class="num">53.8%</td><td class="num">+1.41%</td><td class="num">1.26</td></tr>
+    </tbody></table></div>
+  <ul>
+    <li>Peringkat S: Korea penuh 1,060 transaksi, rasio menang 57,4%, rata-rata +2,36%, PF 1,49 (uji 60,7%·+3,40%) / AS penuh 1,781 transaksi, 60,6%·+2,22%·PF 1,58 (uji 60,2%·+2,17%).</li>
+    <li>Filter indeks MA 200 hari (memburuk di periode uji) dan bonus arus asing/institusi Korea (tidak signifikan, p≈0,36–0,39) tidak dipakai.</li>
+  </ul>
+
+  <h2 id="id-levels">3. Target · stop · 60 hari &amp; zona support</h2>
+  <div class="formula">target    = penutupan × 1.10  (+10.0%)
+stop/exit = penutupan × 0.90  (−10.0%)   ※ dibulatkan ke tick, tetap simetris
+R/R       = (target − penutupan) ÷ (penutupan − stop) = 1.00
+maks hold = 60 hari sejak masuk (diselesaikan di harga penutupan hari ke-60 bila belum tersentuh)</div>
+  <p>Zona support yang tampil di kartu adalah <b>pita berbasis MA 5 dan 20 hari</b>. Bila harga penutupan masuk ke pita ini, tracker mencatatnya sebagai sinyal masuk. Zona support, kekuatan relatif, arus, dan valuasi adalah <b>informasi referensi yang tidak masuk ke skor</b>.</p>
+
+  <h2 id="id-etf">4. ETF · leverage · IPO baru</h2>
+  <ul>
+    <li>ETF·leverage·inverse dinilai dengan 6 fitur yang sama; karena risiko peluruhan volatilitas produk reset harian, <b>ETF leverage/inverse dibatasi maksimal peringkat B</b>.</li>
+    <li>IPO kurang dari 120 sesi: fitur yang belum bisa dihitung dianggap z = 0 (netral), menampilkan pemberitahuan "IPO baru", dan tidak masuk ke tracker.</li>
+  </ul>
+
+  <h2 id="id-notice">5. Pemberitahuan investasi</h2>
+  <div class="callout warn"><b>Keputusan dan tanggung jawab investasi ada pada Anda.</b> Layanan ini adalah angka referensi kuantitatif dari data pasar publik; bukan rekomendasi, nasihat investasi, atau jaminan imbal hasil. Backtest memvalidasi data masa lalu dan tidak menjamin kinerja masa depan.</div>
+</div>
 </main>
 
 <footer class="site-foot">

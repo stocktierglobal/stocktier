@@ -112,6 +112,14 @@
   .main-nav a { flex: 0 0 auto; color: var(--quiet); font-size: 12px; font-weight: 800; padding: 5px 8px; border-radius: 999px; white-space: nowrap; text-decoration: none; transition: color .12s, background .12s; }
   .main-nav a:hover { color: var(--text); background: var(--panel-2); }
   .main-nav a[aria-current="page"] { color: var(--brand); background: rgba(250, 204, 21, .09); }
+  .main-nav a.tr-live { display: inline-flex; align-items: center; gap: 5px; color: #FDE68A; border: 1px solid rgba(250, 204, 21, .42); background: rgba(250, 204, 21, .07); padding: 4px 8px; }
+  .main-nav a.tr-live:hover { color: #FFF3C4; background: rgba(250, 204, 21, .13); border-color: rgba(250, 204, 21, .62); }
+  .main-nav a.tr-live[aria-current="page"] { color: #FDE047; background: rgba(250, 204, 21, .15); border-color: rgba(250, 204, 21, .7); }
+  .main-nav .tr-live-badge { display: inline-flex; align-items: center; gap: 3px; font-size: 8.5px; font-weight: 900; letter-spacing: .06em; color: #FACC15; line-height: 1; padding: 2px 4px; border-radius: 999px; background: rgba(250, 204, 21, .13); }
+  .main-nav .tr-live-badge i { width: 5px; height: 5px; border-radius: 50%; background: #22C55E; box-shadow: 0 0 6px rgba(34, 197, 94, .9); animation: tr-live-pulse 1.8s ease-in-out infinite; }
+  @keyframes tr-live-pulse { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+  @media (prefers-reduced-motion: reduce) { .main-nav .tr-live-badge i { animation: none; } }
+  @media (max-width: 420px) { .main-nav a.tr-live { padding: 4px 6px; gap: 4px; } }
   @media (min-width: 760px) { .main-nav { margin-top: 3px; } .main-nav a { font-size: 12.5px; padding: 6px 10px; } }
   @media (max-width: 420px) { .main-nav { gap: 0; } .main-nav a { font-size: 11.5px; padding: 5px 6px; letter-spacing: -0.01em; } }
   @media (max-width: 360px) { .main-nav a { font-size: 11px; padding: 5px 4px; } }
@@ -760,7 +768,7 @@
     <div class="save-hint" id="saveHint"></div>
     <a class="motion-file" id="motionFile" download hidden></a>
     <article class="card" id="card" aria-label="퀀트 스코어카드"></article>
-    <section class="panel" id="verdict" aria-label="5대 축 판정"></section>
+    <section class="panel" id="verdict" aria-label="v8 TrendFlow 6대 지표 판정"></section>
     <button class="basis-btn" id="basisBtn" type="button"><span id="basisBtnLabel"></span><span class="arr" aria-hidden="true">→</span></button>
     <section class="panel community" id="community" aria-label="커뮤니티 의견"></section>
   </div>

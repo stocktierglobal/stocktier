@@ -231,7 +231,7 @@
     </a>
     <nav class="site-nav" aria-label="사이트 메뉴">
       <a href="../index.html"><span data-lang="ko">티어보드</span><span data-lang="en">Tier board</span><span data-lang="ja">ティアボード</span><span data-lang="zh">分级看板</span></a>
-      <a href="../track-record/" class="has-id" aria-current="page"><span data-lang="ko">성적표</span><span data-lang="en">Track Record</span><span data-lang="ja">実績</span><span data-lang="zh">战绩</span><span data-lang="id">Rekam Jejak</span></a>
+      <a href="../track-record/" class="has-id tr-live" aria-current="page"><span data-lang="ko">성적표</span><span data-lang="en">Track Record</span><span data-lang="ja">実績</span><span data-lang="zh">战绩</span><span data-lang="id">Rekam Jejak</span><span class="tr-live-badge" aria-hidden="true"><i></i>LIVE</span></a>
       <a href="../methodology/"><span data-lang="ko">방법론</span><span data-lang="en">Methodology</span><span data-lang="ja">方法論</span><span data-lang="zh">计算方法</span></a>
       <a href="../glossary/"><span data-lang="ko">용어사전</span><span data-lang="en">Glossary</span><span data-lang="ja">用語集</span><span data-lang="zh">指标词典</span></a>
       <a href="../about/"><span data-lang="ko">소개</span><span data-lang="en">About</span><span data-lang="ja">紹介</span><span data-lang="zh">关于</span></a>
@@ -443,14 +443,15 @@
       cardMcap: "시총 ≈{v}", cardOpenBoard: "티어보드에서 보기 →", cardBoard: "티어보드",
       loading: "데이터를 불러오는 중…", loadError: "데이터를 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.", retry: "다시 시도",
       rulesTitle: "계산 기준 · 유의사항",
-      rules1: "<b>진입</b> — 해당 시장 종가가 지지 참고대(support_min ~ support_max) 안에 들어오면 진입 신호로 기록합니다. 진입가 = 그날 종가.",
-      rules2: "<b>청산</b> — 종가 ≥ 목표가(저항선)면 WIN, 종가 ≤ 이탈가면 LOSS, 진입 후 30일이 지나면 EXPIRED. 모두 종가 기준이며 진입일과 같은 날 데이터로는 정산하지 않습니다.",
+      rules1: "<b>진입</b> — v8 TrendFlow 등급 일반 주식(상장 120거래일 이상)의 종가가 지지 참고대(support_min ~ support_max) 안에 들어오면 진입 신호로 기록합니다. 진입가 = 그날 종가 · 목표 = 종가 × 1.10(+10%) · 손절 = 종가 × 0.90(−10%).",
+      rules2: "<b>청산</b> — 종가 ≥ 목표가(종가 × 1.10)면 WIN, 종가 ≤ 손절가(종가 × 0.90)면 LOSS, 진입 후 최대 보유 60일이 지나면 EXPIRED. 모두 종가 기준이며 진입일과 같은 날 데이터로는 정산하지 않습니다.",
       rules3: "<b>중복</b> — 같은 종목이 OPEN인 동안 재진입하지 않고, 청산된 당일에도 재진입하지 않습니다.",
       rules4: "<b>수익률</b> — (청산가 또는 현재가 − 진입가) ÷ 진입가 × 100. 국가 통화와 무관하게 %로 비교합니다.",
       rules5: "<b>승률 · 평균</b> — 청산 승률 = WIN ÷ (WIN + LOSS) × 100 (EXPIRED 제외). 청산 평균 수익률은 WIN·LOSS·EXPIRED 실현 수익률의 평균, 진행 중 평균 수익률은 OPEN 신호의 평가 수익률 평균입니다.",
       rules6: "<b>수익률 색</b> — 상승(+) 빨강 · 하락(−) 파랑.",
       rules7: "<b>시가총액 정렬</b> — 종목 목록은 10개국 시가총액을 고정 참고 환율로 USD 환산한 근사치 기준 큰 순서이며, 티어·국가 필터 안에서도 시가총액 큰 순으로 정렬합니다.",
       rules8: "<b>갱신</b> — 매일 08:30 KST, 10개국 정규장 종가 데이터로 자동 갱신됩니다. 화면의 수치와 순위는 위의 '최근 갱신' 시각 기준입니다.",
+      rules9: "<b>엔진 · 검증 근거</b> — v8 TrendFlow는 한국 5년(2022~2026) · 미국 10년(2017~2026) 일봉으로 학습 구간(한국 2022~2024 · 미국 2017~2023)에서 피처 표준화와 등급 경계를 고정한 뒤, 보지 않은 구간(한국 2025~2026 · 미국 2024~2026)에서 검증했습니다. 6대 핵심 지표는 ① 종가 > 200일선 ② 250일 고저 범위 내 위치 ③ 50일선 > 200일선 ④ 5일/20일 거래량 비율 ⑤ 5일/20일 거래대금 추세 ⑥ 당일 거래량 비율이며, 표준화 평균을 시그모이드로 0~100점으로 바꾸고 ‘200일선 아래 + 250일 위치 30~60%’에는 8점 페널티를 줍니다. 청산 기준은 목표 +10% · 손절 −10% · 최대 보유 60일(손익비 1.00)로 고정했습니다.",
       discTitle: "투자 유의 · 면책",
       discBody: "본 트래킹 기록은 매수·매도 권유나 투자 자문이 아니며, 스톡티어 퀀트 모델의 정확성 검증 및 지속적인 모델 개선을 위해 참고용 데이터를 객관적으로 기록·유지하는 것입니다. 모든 투자 판단과 책임은 투자자 본인에게 있습니다."
     },
@@ -495,14 +496,15 @@
       cardMcap: "Mkt cap ≈{v}", cardOpenBoard: "View on tier board →", cardBoard: "Tier board",
       loading: "Loading data…", loadError: "Could not load the data. Please try again in a moment.", retry: "Retry",
       rulesTitle: "How it is calculated & notes",
-      rules1: "<b>Entry</b> — when a stock's close falls inside its support zone (support_min–support_max), it is recorded as an entry signal. Entry price = that day's close.",
-      rules2: "<b>Exit</b> — close ≥ target (resistance line) → WIN; close ≤ exit line → LOSS; 30 days after entry → EXPIRED. All settled at the close, and the entry day's own data never settles a position.",
+      rules1: "<b>Entry</b> — a common stock (listed ≥120 sessions) graded by v8 TrendFlow whose close falls inside its support zone (support_min–support_max) is recorded as an entry signal. Entry price = that day's close · target = close × 1.10 (+10%) · stop = close × 0.90 (−10%).",
+      rules2: "<b>Exit</b> — close ≥ target (close × 1.10) → WIN; close ≤ stop (close × 0.90) → LOSS; 60 days after entry (max hold) → EXPIRED. All settled at the close, and the entry day's own data never settles a position.",
       rules3: "<b>No duplicates</b> — a stock is never re-entered while OPEN, nor on the same day it is closed.",
       rules4: "<b>Return</b> — (exit or current price − entry price) ÷ entry price × 100, compared in % regardless of currency.",
       rules5: "<b>Win rate · average</b> — closed win rate = WIN ÷ (WIN + LOSS) × 100 (EXPIRED excluded). Closed average return averages realized WIN·LOSS·EXPIRED returns; open average return averages the current return of OPEN signals.",
       rules6: "<b>Return colour</b> — gain (+) red · loss (−) blue.",
       rules7: "<b>Market-cap sort</b> — the list is ordered by an approximate USD market cap converted at fixed reference FX rates, highest first, and the same order applies inside every tier and country filter.",
       rules8: "<b>Update</b> — refreshed every day at 08:30 KST from the 10 markets' regular-session closing data. Figures and ranks on this page are as of the last-updated time shown above.",
+      rules9: "<b>Engine · validation evidence</b> — v8 TrendFlow was fitted on Korean 5-year (2022–2026) and US 10-year (2017–2026) daily bars: feature z-scores and grade cut-offs were frozen on the training windows (KR 2022–2024, US 2017–2023) and verified out-of-sample on the unseen windows (KR 2025–2026, US 2024–2026). The six core features are ① close > 200-day MA ② position within the 250-day high–low range ③ 50-day MA > 200-day MA ④ 5d/20d volume ratio ⑤ 5d/20d trading-value trend ⑥ today's volume ratio; their standardized mean maps to 0–100 via a sigmoid, with an 8-point penalty when price is below the 200-day MA and in the 30–60% zone of the 250-day range. Exits are fixed at target +10%, stop −10% and a 60-day maximum hold (reward/risk 1.00).",
       discTitle: "Important notice & disclaimer",
       discBody: "This tracking record is not a recommendation to buy or sell, nor investment advice. It objectively records and maintains reference data for verifying the accuracy of the Stocktier quantitative model and for its ongoing improvement. All investment decisions and responsibility rest with the investor."
     },
@@ -547,14 +549,15 @@
       cardMcap: "時価総額 ≈{v}", cardOpenBoard: "ティアボードで見る →", cardBoard: "ティアボード",
       loading: "データを読み込み中…", loadError: "データを読み込めませんでした。しばらくして再試行してください。", retry: "再試行",
       rulesTitle: "算出基準・注意事項",
-      rules1: "<b>エントリー</b> — その日の終値がサポート参考帯（support_min〜support_max）内に入った銘柄をエントリー・シグナルとして記録します。エントリー価格＝その日の終値。",
-      rules2: "<b>決済</b> — 終値 ≥ 目標値（上値抵抗線）→ WIN、終値 ≤ 離脱線 → LOSS、エントリーから30日経過 → EXPIRED。すべて終値基準で、エントリー当日のデータでは決済しません。",
+      rules1: "<b>エントリー</b> — v8 TrendFlow で格付けした普通株（上場120営業日以上）の終値がサポート参考帯（support_min〜support_max）内に入った銘柄をエントリー・シグナルとして記録します。エントリー価格＝その日の終値 · 目標＝終値×1.10（+10%） · 損切り＝終値×0.90（−10%）。",
+      rules2: "<b>決済</b> — 終値 ≥ 目標値（終値×1.10）→ WIN、終値 ≤ 損切り線（終値×0.90）→ LOSS、エントリーから最大保有60日経過 → EXPIRED。すべて終値基準で、エントリー当日のデータでは決済しません。",
       rules3: "<b>重複なし</b> — 同じ銘柄が OPEN の間は再エントリーせず、決済された当日も再エントリーしません。",
       rules4: "<b>リターン</b> — （決済値または現在値 − エントリー価格）÷ エントリー価格 × 100。通貨に関係なく％で比較します。",
       rules5: "<b>勝率・平均</b> — 決済勝率 = WIN ÷ (WIN + LOSS) × 100（EXPIRED は除外）。決済平均リターンは WIN・LOSS・EXPIRED の実現リターン平均、進行中平均リターンは OPEN シグナルの評価リターン平均です。",
       rules6: "<b>リターンの色</b> — 上昇(+) 赤・下落(−) 青。",
       rules7: "<b>時価総額順</b> — 銘柄リストは10市場の時価総額を固定参考為替レートでUSD換算した概算値の大きい順で、ティア・国フィルター内でも時価総額順に並びます。",
       rules8: "<b>更新</b> — 毎日 08:30 KST に10市場の通常取引終値データで自動更新されます。表示の数値と順位は上部の「最終更新」時点のものです。",
+      rules9: "<b>エンジン・検証根拠</b> — v8 TrendFlow は韓国5年（2022〜2026）・米国10年（2017〜2026）の日足で、学習期間（韓国 2022〜2024・米国 2017〜2023）にファクター標準化と評価境界を固定し、未見の期間（韓国 2025〜2026・米国 2024〜2026）で検証しました。6つの主要指標は ① 終値 > 200日線 ② 250日高安レンジ内の位置 ③ 50日線 > 200日線 ④ 5日/20日出来高比 ⑤ 5日/20日売買代金トレンド ⑥ 当日出来高比。標準化平均をシグモイドで0〜100点に変換し、「200日線の下＋250日位置30〜60%」には8点のペナルティを課します。決済基準は目標 +10%・損切り −10%・最大保有60日（リスクリワード 1.00）に固定しています。",
       discTitle: "投資上の注意・免責",
       discBody: "本トラッキング記録は売買の勧誘や投資助言ではありません。Stocktier のクオンツモデルの正確性の検証および継続的なモデル改善のため、参考データを客観的に記録・維持するものです。すべての投資判断と責任は投資家ご本人にあります。"
     },
@@ -599,14 +602,15 @@
       cardMcap: "总市值 ≈{v}", cardOpenBoard: "在分级看板查看 →", cardBoard: "分级看板",
       loading: "正在加载数据…", loadError: "数据加载失败，请稍后重试。", retry: "重试",
       rulesTitle: "计算规则与注意事项",
-      rules1: "<b>入场</b> — 当日收盘价落入支撑参考区（support_min ~ support_max）的标的记为入场信号。入场价 = 当日收盘价。",
-      rules2: "<b>离场</b> — 收盘 ≥ 目标价（上方阻力线）→ WIN；收盘 ≤ 离场价 → LOSS；入场后满30天 → EXPIRED。均以收盘价结算，入场当日的数据不作结算。",
+      rules1: "<b>入场</b> — 以 v8 TrendFlow 评级的普通股（上市满120个交易日）当日收盘价落入支撑参考区（support_min ~ support_max）即记为入场信号。入场价 = 当日收盘价 · 目标 = 收盘价 × 1.10（+10%） · 止损 = 收盘价 × 0.90（−10%）。",
+      rules2: "<b>离场</b> — 收盘 ≥ 目标价（收盘价 × 1.10）→ WIN；收盘 ≤ 止损价（收盘价 × 0.90）→ LOSS；入场后最长持有满60天 → EXPIRED。均以收盘价结算，入场当日的数据不作结算。",
       rules3: "<b>不重复</b> — 同一标的在 OPEN 期间不会再次入场，结算当日也不会重新入场。",
       rules4: "<b>收益率</b> — （结算价或现价 − 入场价）÷ 入场价 × 100，不受货币影响，统一以 % 比较。",
       rules5: "<b>胜率·平均</b> — 结算胜率 = WIN ÷ (WIN + LOSS) × 100（不含 EXPIRED）。结算平均收益率为 WIN·LOSS·EXPIRED 已实现收益率的平均；进行中平均收益率为 OPEN 信号浮动收益率的平均。",
       rules6: "<b>收益率颜色</b> — 上涨(+) 红色 · 下跌(−) 蓝色。",
       rules7: "<b>总市值排序</b> — 个股列表按10个市场总市值以固定参考汇率折算为美元的近似值从高到低排列，在等级·国家筛选内同样按总市值排序。",
       rules8: "<b>更新</b> — 每天 08:30 KST 自动以10个市场常规交易收盘数据更新。页面数值与排名均以上方“最近更新”时间为准。",
+      rules9: "<b>引擎与验证依据</b> — v8 TrendFlow 以韩国5年（2022~2026）与美国10年（2017~2026）日线为数据，在训练区间（韩国 2022~2024、美国 2017~2023）固定因子标准化与等级门槛，并在未见区间（韩国 2025~2026、美国 2024~2026）做样本外验证。六大核心指标为 ① 收盘 > 200日均线 ② 250日高低区间内位置 ③ 50日均线 > 200日均线 ④ 5日/20日成交量比 ⑤ 5日/20日成交额趋势 ⑥ 当日成交量比；将标准化均值经 sigmoid 映射为 0~100 分，并在“200日均线下方且250日位置30~60%”时扣 8 分。离场标准固定为目标 +10%、止损 −10%、最长持有 60 天（盈亏比 1.00）。",
       discTitle: "投资提示与免责声明",
       discBody: "本追踪记录不构成买入·卖出邀约或投资建议，而是为了验证 Stocktier 量化模型的准确性并持续改进模型，客观地记录与维护参考数据。所有投资判断与责任均由投资者本人承担。"
     },
@@ -651,14 +655,15 @@
       cardMcap: "Kap. pasar ≈{v}", cardOpenBoard: "Lihat di papan tier →", cardBoard: "Papan tier",
       loading: "Memuat data…", loadError: "Gagal memuat data. Silakan coba lagi sebentar lagi.", retry: "Coba lagi",
       rulesTitle: "Dasar perhitungan & catatan",
-      rules1: "<b>Masuk</b> — saham yang harga penutupannya berada di dalam zona support (support_min–support_max) dicatat sebagai sinyal masuk. Harga masuk = harga penutupan hari itu.",
-      rules2: "<b>Keluar</b> — penutupan ≥ target (garis resistance) → WIN; penutupan ≤ garis exit → LOSS; 30 hari setelah masuk → EXPIRED. Semua diselesaikan pada harga penutupan, dan data hari masuk tidak dipakai untuk penyelesaian.",
+      rules1: "<b>Masuk</b> — saham biasa (tercatat ≥120 sesi) berperingkat v8 TrendFlow yang harga penutupannya berada di dalam zona support (support_min–support_max) dicatat sebagai sinyal masuk. Harga masuk = penutupan hari itu · target = penutupan × 1.10 (+10%) · stop = penutupan × 0.90 (−10%).",
+      rules2: "<b>Keluar</b> — penutupan ≥ target (penutupan × 1.10) → WIN; penutupan ≤ garis stop (penutupan × 0.90) → LOSS; 60 hari setelah masuk (maksimum) → EXPIRED. Semua diselesaikan pada harga penutupan, dan data hari masuk tidak dipakai untuk penyelesaian.",
       rules3: "<b>Tidak ganda</b> — saham yang sama tidak dimasukkan lagi selama OPEN, maupun pada hari yang sama saat diselesaikan.",
       rules4: "<b>Return</b> — (harga keluar atau harga terkini − harga masuk) ÷ harga masuk × 100, dibandingkan dalam % tanpa memandang mata uang.",
       rules5: "<b>Rasio menang · rata-rata</b> — rasio menang = WIN ÷ (WIN + LOSS) × 100 (EXPIRED tidak dihitung). Rata-rata return selesai adalah rata-rata return terealisasi WIN·LOSS·EXPIRED; rata-rata return berjalan adalah rata-rata return terkini sinyal OPEN.",
       rules6: "<b>Warna return</b> — naik (+) merah · turun (−) biru.",
       rules7: "<b>Urutan kap. pasar</b> — daftar diurutkan berdasarkan perkiraan kap. pasar dalam USD (dikonversi dengan kurs referensi tetap) dari terbesar, dan berlaku juga di dalam filter tiap tier dan pasar.",
       rules8: "<b>Pembaruan</b> — diperbarui setiap hari pukul 08.30 KST dari data penutupan sesi reguler 10 pasar. Angka dan peringkat di halaman ini sesuai waktu terbaru di atas.",
+      rules9: "<b>Mesin · dasar validasi</b> — v8 TrendFlow dilatih dengan data harian Korea 5 tahun (2022–2026) dan AS 10 tahun (2017–2026): standardisasi fitur dan batas peringkat dibekukan pada periode latih (KR 2022–2024, AS 2017–2023) lalu diuji out-of-sample pada periode yang belum pernah dilihat (KR 2025–2026, AS 2024–2026). Enam fitur inti: ① penutupan > MA 200 hari ② posisi dalam rentang 250 hari ③ MA 50 > MA 200 ④ rasio volume 5/20 hari ⑤ tren nilai transaksi 5/20 hari ⑥ rasio volume hari ini. Rata-rata terstandardisasi dipetakan ke 0–100 dengan sigmoid dan penalti 8 poin saat harga di bawah MA 200 hari dan di zona 30–60% rentang 250 hari. Aturan keluar tetap: target +10%, stop −10%, maksimal 60 hari (risiko/return 1.00).",
       discTitle: "Perhatian investasi & penyangkalan",
       discBody: "Catatan pelacakan ini bukan ajakan untuk membeli atau menjual, dan bukan nasihat investasi. Catatan ini secara objektif merekam dan memelihara data referensi untuk memverifikasi akurasi model kuantitatif Stocktier serta perbaikan model secara berkelanjutan. Semua keputusan dan tanggung jawab investasi ada pada investor sendiri."
     }
@@ -889,7 +894,7 @@
     var fc = document.getElementById("filterChips");
     fc.setAttribute("aria-label", t("filterChipsAria"));
     var items = [];
-    for (var i = 1; i <= 8; i++) items.push("<li>" + t("rules" + i) + "</li>");
+    for (var i = 1; i <= 9; i++) items.push("<li>" + t("rules" + i) + "</li>");
     document.getElementById("rulesList").innerHTML = items.join("");
     var ls = document.getElementById("loadState");
     if (!DATA && !ls.getAttribute("data-error")) ls.textContent = t("loading");

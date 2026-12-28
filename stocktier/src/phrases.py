@@ -589,8 +589,55 @@ def indicators_phrase(ind, scored, currency="KRW", model="five", bench=None):
     return _b(" · ".join(ko), " · ".join(en), " · ".join(ja), " · ".join(zh), " · ".join(idt))
 
 
+
+def _v8_num(v, nd=2, dash="–"):
+    return dash if v is None else f"{float(v):.{nd}f}"
+
+
+def v8_trend_phrase(f):
+    """v8 TrendFlow 추세 3피처(200일선 위·50>200·250일 범위 위치)."""
+    abv = bool(f.get("abv200"))
+    a50 = bool(f.get("a50"))
+    pos = f.get("pos250")
+    pos_txt = {lg: (f"{pos:.0f}%" if pos is not None else ("n/a")) for lg in ("ko", "en", "ja", "zh", "id")}
+    poslab = {"ko": "250일 고저 범위 내", "en": "of the 250-day range", "ja": "250日高安レンジ内", "zh": "250日高低区间内", "id": "rentang 250 hari"}
+    ko = f"200일선 {'위' if abv else '아래'} · 50일선 {'>' if a50 else '<'} 200일선 · {poslab['ko']} {pos_txt['ko']}"
+    en = f"{'Above' if abv else 'Below'} 200-day MA · 50-day MA {'>' if a50 else '<'} 200-day MA · {pos_txt['en']} {poslab['en']}"
+    ja = f"200日線の{'上' if abv else '下'} · 50日線 {'>' if a50 else '<'} 200日線 · {poslab['ja']} {pos_txt['ja']}"
+    zh = f"200日均线{'上方' if abv else '下方'} · 50日均线 {'>' if a50 else '<'} 200日均线 · {poslab['zh']} {pos_txt['zh']}"
+    idt = f"{'Di atas' if abv else 'Di bawah'} MA 200 hari · MA 50 {'>' if a50 else '<'} MA 200 · posisi {poslab['id']} {pos_txt['id']}"
+    return _b(ko, en, ja, zh, idt)
+
+
+def v8_flow_phrase(f):
+    """v8 TrendFlow 거래량·거래대금 3피처(5/20 거래량·5/20 거래대금 추세·당일 거래량 비율)."""
+    vr, tv, dv = f.get("vr5"), f.get("tvt"), f.get("dayvol")
+    a, b, c = _v8_num(vr), _v8_num(tv), _v8_num(dv)
+    ko = f"5일/20일 거래량 비율 {a} · 5일/20일 거래대금 추세 {b} · 당일 거래량 비율 {c}"
+    en = f"5d/20d volume ratio {a} · 5d/20d trading-value trend {b} · today's volume ratio {c}"
+    ja = f"5日/20日出来高比 {a} · 5日/20日売買代金トレンド {b} · 当日出来高比 {c}"
+    zh = f"5日/20日成交量比 {a} · 5日/20日成交额趋势 {b} · 当日成交量比 {c}"
+    idt = f"rasio volume 5h/20h {a} · tren nilai transaksi 5h/20h {b} · rasio volume hari ini {c}"
+    return _b(ko, en, ja, zh, idt)
+
 def build_phrases(ind, scored, currency="KRW", region="KR", bench=None):
     model = scored.get("model", "five")
+    if model == "v8":
+        tags = [("#추세", "#Trend", "#トレンド", "#趋势", "#Tren"), ("#거래량·대금", "#Volume & Value", "#出来高・売買代金", "#成交量·成交额", "#Volume & Nilai"),
+                ("#가치", "#Valuation", "#バリュエーション", "#估值", "#Valuasi"), ("#지표해석", "#Levels", "#指標解説", "#指标解读", "#Level")]
+        vf = (scored.get("v8") or {}).get("features") or {}
+        texts = [v8_trend_phrase(vf), v8_flow_phrase(vf),
+                 value_phrase(ind, scored, model="five", region=region),
+                 indicators_phrase(ind, scored, currency=currency, model="five", bench=bench)]
+        keys = ["trend", "flow", "value", "indicators"]
+        out = {"ko": {}, "en": {}, "ja": {}, "zh": {}, "id": {}}
+        for i, k in enumerate(keys):
+            out["ko"][k] = {"tag": tags[i][0], "text": texts[i]["ko"]}
+            out["en"][k] = {"tag": tags[i][1], "text": texts[i]["en"]}
+            out["ja"][k] = {"tag": tags[i][2], "text": texts[i]["ja"]}
+            out["zh"][k] = {"tag": tags[i][3], "text": texts[i]["zh"]}
+            out["id"][k] = {"tag": tags[i][4], "text": texts[i]["id"]}
+        return out
     if model == "etf4":
         tags = [("#추세", "#Trend", "#トレンド", "#趋势", "#Tren"), ("#자금흐름", "#Volume & Flow", "#資金フロー", "#资金流向", "#Arus Volume"),
                 ("#ETF", "#ETF", "#ETF", "#ETF", "#ETF"), ("#지표해석", "#Levels", "#指標解説", "#指标解读", "#Level")]
