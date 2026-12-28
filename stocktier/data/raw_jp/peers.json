@@ -1,8 +1,8 @@
 {
  "source": "Yahoo Finance quoteSummary (trailingPE, priceToBook, marketCap)",
  "method": "시총 가중 조화평균 Σcap / Σ(cap/지표), 양수 값만",
- "universe_per_avg": 18.0015,
- "universe_pbr_avg": 2.1185,
+ "universe_per_avg": 17.976,
+ "universe_pbr_avg": 2.1178,
  "sectors": {
   "Basic Materials": {
    "name": "Basic Materials",
@@ -12,8 +12,8 @@
     "5401.T",
     "5411.T"
    ],
-   "per_avg": 15.7509,
-   "pbr_avg": 1.1508,
+   "per_avg": 15.8143,
+   "pbr_avg": 1.1559,
    "basis": "섹터 구성 종목 시총 가중 조화평균"
   },
   "Communication Services": {
@@ -27,8 +27,8 @@
     "9432.T",
     "9434.T"
    ],
-   "per_avg": 21.1327,
-   "pbr_avg": 2.4591,
+   "per_avg": 20.9631,
+   "pbr_avg": 2.4363,
    "basis": "섹터 구성 종목 시총 가중 조화평균"
   },
   "Consumer Cyclical": {
@@ -42,8 +42,8 @@
     "7832.T",
     "8136.T"
    ],
-   "per_avg": 14.7195,
-   "pbr_avg": 1.4682,
+   "per_avg": 14.6567,
+   "pbr_avg": 1.4644,
    "basis": "섹터 구성 종목 시총 가중 조화평균"
   },
   "Consumer Defensive": {
@@ -55,8 +55,8 @@
     "2503.T",
     "4911.T"
    ],
-   "per_avg": 19.3324,
-   "pbr_avg": 2.0372,
+   "per_avg": 19.3712,
+   "pbr_avg": 2.0413,
    "basis": "섹터 구성 종목 시총 가중 조화평균"
   },
   "Energy": {
@@ -65,8 +65,8 @@
    "members": [
     "1605.T"
    ],
-   "per_avg": 18.0015,
-   "pbr_avg": 2.1185,
+   "per_avg": 17.976,
+   "pbr_avg": 2.1178,
    "basis": "구성 종목 2개 미만 → 일본 전체 종목 평균으로 대체"
   },
   "Financial Services": {
@@ -81,8 +81,8 @@
     "8591.T",
     "8725.T"
    ],
-   "per_avg": 11.7998,
-   "pbr_avg": 1.483,
+   "per_avg": 11.8979,
+   "pbr_avg": 1.4954,
    "basis": "섹터 구성 종목 시총 가중 조화평균"
   },
   "Healthcare": {
@@ -96,8 +96,8 @@
     "7741.T",
     "4503.T"
    ],
-   "per_avg": 27.8995,
-   "pbr_avg": 2.918,
+   "per_avg": 27.9426,
+   "pbr_avg": 2.9225,
    "basis": "섹터 구성 종목 시총 가중 조화평균"
   },
   "Industrials": {
@@ -116,8 +116,8 @@
     "9101.T",
     "6594.T"
    ],
-   "per_avg": 20.0758,
-   "pbr_avg": 2.2908,
+   "per_avg": 20.2329,
+   "pbr_avg": 2.3088,
    "basis": "섹터 구성 종목 시총 가중 조화평균"
   },
   "Real Estate": {
@@ -126,8 +126,8 @@
    "members": [
     "8801.T"
    ],
-   "per_avg": 18.0015,
-   "pbr_avg": 2.1185,
+   "per_avg": 17.976,
+   "pbr_avg": 2.1178,
    "basis": "구성 종목 2개 미만 → 일본 전체 종목 평균으로 대체"
   },
   "Technology": {
@@ -147,8 +147,8 @@
     "6981.T",
     "285A.T"
    ],
-   "per_avg": 22.9964,
-   "pbr_avg": 4.3447,
+   "per_avg": 22.735,
+   "pbr_avg": 4.312,
    "basis": "섹터 구성 종목 시총 가중 조화평균"
   }
  }
