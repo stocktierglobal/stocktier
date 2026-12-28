@@ -780,14 +780,17 @@ def run_check(out, cfg, market_cfg, market_key):
     bad = [s["ticker"] for s in stocks if not (s["close"] and s["close"] > 0)]
     add("종가 유효성(>0)", not bad, f"{len(stocks) - len(bad)}/{len(stocks)} 유효" + (f", 이상: {bad}" if bad else ""))
 
-    # 3) 기준일 일치 (EU: 거래소별 휴장일이 달라 종목별 최신 거래일이 다를 수 있어 최신 2거래일 허용)
+    # 3) 기준일 일치 (EU: 거래소별 휴장일이 달라 종목·지수별 최신 거래일이 다를 수 있어 최신 2거래일 허용 —
+    #    예: 런던증권거래소만 휴장한 날(LSE 박싱데이 대체공휴일 등)엔 LSE 종목 6개와 ^FTSE 지수가 전 거래일 값 유지)
     all_dates = sorted(set([s["base_date"] for s in stocks] + [i["date"] for i in out["indices"]]))
     if market_key == "EU":
         allowed = set(all_dates[-2:])
         bad_date = [s["ticker"] for s in stocks if s["base_date"] not in allowed]
-        bad_idx = [i["code"] for i in out["indices"] if i["date"] != base_date]
+        bad_idx = [i["code"] for i in out["indices"] if i["date"] not in allowed]
+        stale_idx = [f"{i['code']} {i['date']}" for i in out["indices"] if i["date"] != base_date]
         detail = (f"교환소별 최신 거래일 {', '.join(sorted(allowed))} · 일봉 "
                   f"{len(stocks) - len(bad_date)}/{len(stocks)}, 지수 {len(out['indices']) - len(bad_idx)}/{len(out['indices'])}"
+                  + (f" (휴장 거래소 지수 전 거래일 유지: {', '.join(stale_idx)})" if stale_idx else "")
                   + (f", 이상: {bad_date[:5]}" if bad_date else ""))
         add(f"기준일 정합(교환소별 최신 거래일 {base_date} 기준)", not bad_date and not bad_idx, detail)
     else:
