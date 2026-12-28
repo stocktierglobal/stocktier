@@ -84,6 +84,7 @@
       verdict_title: 'v8 TrendFlow 95:5 통합 판정', verdict_title4: '4대 축 판정',
       basis_btn: '5대 통합 판정 · 산출 근거 보기', basis_btn4: '4대 축 판정 · 산출 근거 지표 보기',
       basis_title: '5대 통합 판정 · 산출 근거 지표', basis_title4: '4대 축 판정 · 산출 근거 지표',
+      basis_weights: '가중치 (95:5) — TrendFlow 6피처 95% (장기 추세 위치 47.5% · 거래량·대금 흐름 47.5%) + 보조 3축 5% (상대강도 1.67% · 모멘텀 1.67% · 밸류에이션 1.66%)',
       basis_judge: '5대 통합 지표별 판정', basis_metrics: '산출 근거 지표', basis_notes: '적용된 보정', basis_notices: '주의·안내',
       m_price: '현재가', m_mcap: '시가총액', m_tval: '거래대금(당일)', m_sector: '업종·섹터', m_peer_per: '비교 평균 PER', m_peer_pbr: '비교 평균 PBR',
       m_rsi: 'RSI(14)', m_atr: 'ATR(14)', m_vol: '거래량 비율', m_vol_sub: '20일 평균 대비', m_highvol: '고변동성(≥6%)', m_dailyvol: '일간 변동성',
@@ -175,6 +176,7 @@
       verdict_title: 'v8 TrendFlow 95:5 Unified Verdict', verdict_title4: '4-Axis Verdict',
       basis_btn: 'View 5 unified scores & calculation metrics', basis_btn4: 'View 4-axis verdict & calculation metrics',
       basis_title: '5 Unified Verdict & Calculation Metrics', basis_title4: '4-Axis Verdict & Calculation Metrics',
+      basis_weights: 'Weights (95:5) — TrendFlow 6 features 95% (Long-term trend position 47.5% · Volume & value flow 47.5%) + 3 auxiliary axes 5% (Relative strength 1.67% · Momentum 1.67% · Valuation 1.66%)',
       basis_judge: '5 unified score verdicts', basis_metrics: 'Calculation metrics', basis_notes: 'Adjustments applied', basis_notices: 'Notices',
       m_price: 'Price', m_mcap: 'Market cap', m_tval: 'Trading value (today)', m_sector: 'Sector', m_peer_per: 'Peer average PER', m_peer_pbr: 'Peer average PBR',
       m_rsi: 'RSI(14)', m_atr: 'ATR(14)', m_vol: 'Volume ratio', m_vol_sub: 'vs 20-day average', m_highvol: 'high volatility (≥6%)', m_dailyvol: 'daily volatility',
@@ -266,6 +268,7 @@
       verdict_title: 'v8 TrendFlow 95:5 統合判定', verdict_title4: '4軸判定',
       basis_btn: '5大統合判定・算出根拠を見る', basis_btn4: '4軸判定・算出根拠指標を見る',
       basis_title: '5大統合判定・算出根拠指標', basis_title4: '4軸判定・算出根拠指標',
+      basis_weights: '加重（95:5）— TrendFlow 6ファクター 95%（長期トレンド位置 47.5%・出来高・売買代金の流れ 47.5%）+ 補助3軸 5%（相対強度 1.67%・モメンタム 1.67%・バリュエーション 1.66%）',
       basis_judge: '5大統合指標別の判定', basis_metrics: '算出根拠指標', basis_notes: '適用された補正', basis_notices: '注意・ご案内',
       m_price: '現在値', m_mcap: '時価総額', m_tval: '売買代金（当日）', m_sector: '業種・セクター', m_peer_per: '比較平均PER', m_peer_pbr: '比較平均PBR',
       m_rsi: 'RSI(14)', m_atr: 'ATR(14)', m_vol: '出来高比率', m_vol_sub: '20日平均比', m_highvol: '高ボラティリティ（≥6%）', m_dailyvol: '日次ボラティリティ',
@@ -357,6 +360,7 @@
       verdict_title: 'v8 TrendFlow 95:5 综合判定', verdict_title4: '四轴判定',
       basis_btn: '查看 5 大综合判定与计算依据', basis_btn4: '查看四轴判定与计算依据指标',
       basis_title: '5 大综合判定与计算依据指标', basis_title4: '四轴判定与计算依据指标',
+      basis_weights: '权重（95:5）— TrendFlow 6 因子 95%（长期趋势位置 47.5%·成交量·成交额流向 47.5%）+ 辅助三轴 5%（相对强度 1.67%·动量 1.67%·估值 1.66%）',
       basis_judge: '5 大综合指标判定', basis_metrics: '计算依据指标', basis_notes: '已适用的修正', basis_notices: '提示与注意',
       m_price: '现价', m_mcap: '总市值', m_tval: '成交额（当日）', m_sector: '行业·板块', m_peer_per: '对比平均PER', m_peer_pbr: '对比平均PBR',
       m_rsi: 'RSI(14)', m_atr: 'ATR(14)', m_vol: '成交量比率', m_vol_sub: '较20日均值', m_highvol: '高波动（≥6%）', m_dailyvol: '日波动',
@@ -448,6 +452,7 @@
       verdict_title: 'Putusan Terpadu v8 TrendFlow 95:5', verdict_title4: 'Putusan 4 Sumbu',
       basis_btn: 'Lihat 5 skor terpadu & metrik perhitungan', basis_btn4: 'Lihat putusan 4 sumbu & metrik perhitungan',
       basis_title: '5 Putusan Terpadu & Metrik Perhitungan', basis_title4: 'Putusan 4 Sumbu & Metrik Perhitungan',
+      basis_weights: 'Bobot (95:5) — 6 fitur TrendFlow 95% (Posisi tren jangka panjang 47.5% · Volume & arus nilai transaksi 47.5%) + 3 sumbu tambahan 5% (Kekuatan relatif 1.67% · Momentum 1.67% · Valuasi 1.66%)',
       basis_judge: 'Putusan 5 indikator terpadu', basis_metrics: 'Metrik perhitungan', basis_notes: 'Penyesuaian yang diterapkan', basis_notices: 'Pemberitahuan',
       m_price: 'Harga', m_mcap: 'Kapitalisasi pasar', m_tval: 'Nilai transaksi (hari ini)', m_sector: 'Sektor', m_peer_per: 'PER rata-rata sebanding', m_peer_pbr: 'PBR rata-rata sebanding',
       m_rsi: 'RSI(14)', m_atr: 'ATR(14)', m_vol: 'Rasio volume', m_vol_sub: 'vs rata-rata 20 hari', m_highvol: 'volatilitas tinggi (≥6%)', m_dailyvol: 'volatilitas harian',
@@ -2549,6 +2554,7 @@
     var notes = langList(s, 'notes');
     var notices = langList(s, 'notices');
     return '<div class="basis-h">' + esc(t('basis_judge')) + '</div><div class="judge">' + rows + '</div>' +
+      (s.model === 'etf4' ? '' : '<div class="basis-wt">' + esc(t('basis_weights')) + '</div>') +
       (notes.length ? '<ul class="note-list">' + notes.map(function (n) { return '<li>' + esc(n) + '</li>'; }).join('') + '</ul>' : '') +
       (notices.length ? '<div class="basis-h">' + esc(t('basis_notices')) + '</div><div class="notice-list">' + notices.map(function (n) { return '<div class="notice ' + (s.flags.leveraged ? 'warn' : 'info') + '">' + (s.flags.leveraged ? '⚠ ' : 'ℹ ') + esc(n) + '</div>'; }).join('') + '</div>' : '') +
       '<div class="basis-h">' + esc(t('basis_metrics')) + '</div><div class="kv">' + cells + '</div>';
