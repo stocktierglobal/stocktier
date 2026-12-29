@@ -1,3 +1,2 @@
 ticker,status,history_days,first_date,last_date,benchmark,benchmark_name,reason
-ANT,new_listing,26,2026-11-19,2026-12-28,^IXIC,NASDAQ Composite,"상장 초기(26거래일) — 60·120일선·장기 PER/PBR 밴드 미산출, 가용 단기 지표 환산 + 결측 중립 처리"
-SKHY,short_history,119,2026-07-10,2026-12-28,^IXIC,NASDAQ Composite,"상장 이력 120거래일 미만(119거래일) — 120일선 미산출, 가용 지표로 산출"
+ANT,new_listing,27,2026-11-19,2026-12-29,^IXIC,NASDAQ Composite,"상장 초기(27거래일) — 60·120일선·장기 PER/PBR 밴드 미산출, 가용 단기 지표 환산 + 결측 중립 처리"
