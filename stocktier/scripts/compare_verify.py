@@ -162,8 +162,9 @@ def run(base, out_dir, shot_prefix, do_api=False):
             page.wait_for_selector('html[data-cmp-ready="1"]', timeout=30000)
             page.wait_for_timeout(900)
             if tag == "mobile":
-                page.evaluate("() => { var r = document.getElementById('cmpResult'); if (r) window.scrollTo(0, r.getBoundingClientRect().top + window.scrollY - 108); }")
-                page.wait_for_timeout(500)
+                y = page.evaluate("() => { var h = document.querySelector('.site-head'); var r = document.querySelector('.cmp-res-bar'); if (!r) return 0; return r.getBoundingClientRect().top + window.scrollY - (h ? h.getBoundingClientRect().height : 0) - 14; }")
+                page.evaluate("(y) => window.scrollTo({top: y, left: 0, behavior: 'instant'})", y)
+                page.wait_for_timeout(600)
             shot = os.path.join(out_dir, f"{shot_prefix}_{tag}.png")
             page.screenshot(path=shot)
             info["screenshot"] = shot
