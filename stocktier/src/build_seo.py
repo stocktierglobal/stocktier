@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Stocktier Global — SEO 정적 랜딩 페이지 · sitemap.xml · robots.txt 빌더.
+"""StockTier Global — SEO 정적 랜딩 페이지 · sitemap.xml · robots.txt 빌더.
 
 global_latest.json 을 읽어
   - 전체 종목(KR + US) 개별 정적 HTML: site/kr/{ticker}/index.html, site/us/{ticker}/index.html
@@ -53,6 +53,13 @@ TRACK_RECORD_LABELS = {
     "zh": "战绩",
     "id": "Rekam Jejak",
 }
+TRACK_RECORD_BADGE = {
+    "ko": "추적중",
+    "en": "TRACKING",
+    "ja": "追跡中",
+    "zh": "追踪中",
+    "id": "Melacak",
+}
 GUIDE_TITLES_EN = {
     "methodology": "Methodology",
     "glossary": "Glossary",
@@ -63,12 +70,12 @@ GUIDE_TITLES_EN = {
     "disclaimer": "Disclaimer",
 }
 CONTACT_LABELS = {"ko": "문의", "en": "Contact", "ja": "お問い合わせ", "zh": "联系我们", "id": "Kontak"}
-FAVICON = ('<link rel="icon" href="/favicon.ico" sizes="any">\n'
-           '<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">\n'
-           '<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">\n'
-           '<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">\n'
-           '<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">\n'
-           '<link rel="manifest" href="/manifest.webmanifest">')
+FAVICON = ('<link rel="icon" href="/favicon.ico?v=2" sizes="any">\n'
+           '<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png?v=2">\n'
+           '<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png?v=2">\n'
+           '<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=2">\n'
+           '<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2">\n'
+           '<link rel="manifest" href="/manifest.webmanifest?v=2">')
 THEME_EARLY = ("<script>(function(){try{var t=localStorage.getItem('stg_theme');"
                "var d=document.documentElement.getAttribute('data-theme-default')||'dark';"
                "document.documentElement.setAttribute('data-theme',(t==='light'||t==='dark')?t:d);}catch(e){}})();</script>")
@@ -260,7 +267,7 @@ MARKET_LABEL = {
     "IN": ("인도", "India", "インド", "印度"),
     "CA": ("캐나다", "Canada", "カナダ", "加拿大"),
     "AU": ("호주", "Australia", "オーストラリア", "澳大利亚"),
-    "EU": ("유럽", "Europe", "欧州", "欧洲"),
+    "EU": ("유럽 (영국·스위스 포함)", "Europe (incl. UK/CH)", "欧州（英国・スイス含む）", "欧洲（含英国·瑞士）"),
     "ID": ("인도네시아", "Indonesia", "インドネシア", "印度尼西亚"),
 }
 ALL_MARKETS = ("KR", "US", "JP", "HK", "TW", "IN", "CA", "AU", "EU", "ID")
@@ -281,7 +288,7 @@ LANGS4 = ("ko", "en", "ja", "zh")
 UI = {
     "ko": {
         "nav_board": "티어보드", "nav_etf": "ETF 티어", "nav_guides": "가이드", "nav_methodology": "방법론", "nav_glossary": "용어사전", "nav_about": "소개",
-        "anchor_home": "Stocktier Global 홈", "anchor_menu": "사이트 메뉴",
+        "anchor_home": "StockTier Global 홈", "anchor_menu": "사이트 메뉴",
         "foot_disc": "본 페이지는 공개 시세 기반 정량 계산 참고치이며 매매 추천·투자 자문이 아닙니다. 최종 판단과 책임은 투자자 본인에게 있습니다.",
         "h_levels": "지지 · 저항 · 이탈 참고선", "lv_support": "지지 참고대", "lv_resistance": "상단 저항 참고선", "lv_exit": "하방 이탈 참고선",
         "lv_avg": "평균 {v}", "sub_res": "{basis} · 현재가 대비 {pct}", "sub_exit": "현재가 대비 {pct}{capped}",
@@ -297,14 +304,14 @@ UI = {
         "notices_b": "투자 유의 안내", "gates_b": "적용된 게이트·보정",
         "lev": "레버리지·인버스 · 최대 B", "new": "신규 상장 결측 보정",
         "move": "{ar} {prev}→{grade} 등급 변동",
-        "title": "{label} {grade}등급 {score}점 · 지지·저항·이탈 참고선 | Stocktier Global",
+        "title": "{label} {grade}등급 {score}점 · 지지·저항·이탈 참고선 | StockTier Global",
         "desc": "{base} {label} 정량 스코어 {grade}등급 {score}점. 지지 참고대 {sup}, 상단 저항 {res}, 하방 이탈 {exit}, 1차 손익비 {rr}. {pts}",
         "pts_kr": "추세·거래량·가치 핵심 포인트와 v8 TrendFlow 95:5 통합 점수 요약.", "pts_other": "추세·거래량·가치 핵심 포인트와 v8 TrendFlow 95:5 통합 점수 요약.",
-        "og_alt": "Stocktier Global 스코어카드",
+        "og_alt": "StockTier Global 스코어카드",
     },
     "en": {
         "nav_board": "Tier board", "nav_etf": "ETF Tiers", "nav_guides": "Guides", "nav_methodology": "Methodology", "nav_glossary": "Glossary", "nav_about": "About",
-        "anchor_home": "Stocktier Global home", "anchor_menu": "Site menu",
+        "anchor_home": "StockTier Global home", "anchor_menu": "Site menu",
         "foot_disc": "Reference figures are quantitative calculations from public market data, not investment advice or a recommendation. Final decisions and responsibility rest with the investor.",
         "h_levels": "Support · Resistance · Exit", "lv_support": "Support zone", "lv_resistance": "Resistance line", "lv_exit": "Downside exit line",
         "lv_avg": "Avg {v}", "sub_res": "{basis} · vs current price {pct}", "sub_exit": "vs current price {pct}{capped}",
@@ -320,14 +327,14 @@ UI = {
         "notices_b": "Notices", "gates_b": "Gates &amp; adjustments applied",
         "lev": "Leveraged / inverse · cap B", "new": "New listing adjusted",
         "move": "{ar} {prev}→{grade} tier move",
-        "title": "{label} {grade} tier, {score} pts · Support · Resistance · Exit | Stocktier Global",
+        "title": "{label} {grade} tier, {score} pts · Support · Resistance · Exit | StockTier Global",
         "desc": "{name} ({ticker}) scored {grade} tier, {score} pts on the {date} close. Support zone {sup}, resistance {res}, downside exit {exit}, risk/reward {rr}. Key trend, volume & flow and valuation points.",
         "pts_kr": "Key trend, volume & flow and valuation points, with v8 TrendFlow 95:5 unified scores.", "pts_other": "Key trend, volume & flow and valuation points, with v8 TrendFlow 95:5 unified scores.",
-        "og_alt": "Stocktier Global scorecard",
+        "og_alt": "StockTier Global scorecard",
     },
     "ja": {
         "nav_board": "ティアボード", "nav_etf": "ETFティア", "nav_guides": "ガイド", "nav_methodology": "方法論", "nav_glossary": "用語集", "nav_about": "紹介",
-        "anchor_home": "Stocktier Global ホーム", "anchor_menu": "サイトメニュー",
+        "anchor_home": "StockTier Global ホーム", "anchor_menu": "サイトメニュー",
         "foot_disc": "本ページは公開相場に基づく定量的な計算の参考値であり、売買推奨・投資助言ではありません。最終判断と責任は投資家ご本人にあります。",
         "h_levels": "サポート・レジスタンス・離脱参考線", "lv_support": "サポート参考帯", "lv_resistance": "上値抵抗参考線", "lv_exit": "下値離脱参考線",
         "lv_avg": "平均 {v}", "sub_res": "{basis} · 現在値比 {pct}", "sub_exit": "現在値比 {pct}{capped}",
@@ -343,14 +350,14 @@ UI = {
         "notices_b": "投資上の注意", "gates_b": "適用されたゲート・補正",
         "lev": "レバレッジ・インバース · 最大 B", "new": "新規上場 欠損補正",
         "move": "{ar} {prev}→{grade} 格付変動",
-        "title": "{label} {grade}評価 {score}点 · サポート・レジスタンス・離脱参考線 | Stocktier Global",
+        "title": "{label} {grade}評価 {score}点 · サポート・レジスタンス・離脱参考線 | StockTier Global",
         "desc": "{base} {label} の定量スコア {grade}評価 {score}点。サポート参考帯 {sup}、上値抵抗 {res}、下値離脱 {exit}、一次リスクリワード {rr}。トレンド・需給・バリュエーションの主要ポイントと5軸スコア要約。",
         "pts_kr": "トレンド・出来高・バリュエーションの主要ポイントと v8 TrendFlow 95:5 統合スコア要約。", "pts_other": "トレンド・出来高・バリュエーションの主要ポイントと v8 TrendFlow 95:5 統合スコア要約。",
-        "og_alt": "Stocktier Global スコアカード",
+        "og_alt": "StockTier Global スコアカード",
     },
     "zh": {
         "nav_board": "分级看板", "nav_etf": "ETF分级", "nav_guides": "研究指南", "nav_methodology": "计算方法", "nav_glossary": "指标词典", "nav_about": "关于",
-        "anchor_home": "Stocktier Global 首页", "anchor_menu": "网站菜单",
+        "anchor_home": "StockTier Global 首页", "anchor_menu": "网站菜单",
         "foot_disc": "本页面为基于公开行情的量化计算参考值，不构成买卖推荐或投资建议。最终判断与责任由投资者本人承担。",
         "h_levels": "支撑 · 阻力 · 离场参考线", "lv_support": "支撑参考区", "lv_resistance": "上方阻力参考线", "lv_exit": "下行离场参考线",
         "lv_avg": "均值 {v}", "sub_res": "{basis} · 较现价 {pct}", "sub_exit": "较现价 {pct}{capped}",
@@ -366,10 +373,10 @@ UI = {
         "notices_b": "提示与注意", "gates_b": "已适用的门槛与修正",
         "lev": "杠杆·反向 · 最高 B", "new": "新上市 缺失修正",
         "move": "{ar} {prev}→{grade} 等级变动",
-        "title": "{label} {grade}级 {score}分 · 支撑·阻力·离场参考线 | Stocktier Global",
+        "title": "{label} {grade}级 {score}分 · 支撑·阻力·离场参考线 | StockTier Global",
         "desc": "{base} {label} 量化评分 {grade}级 {score}分。支撑参考区 {sup}，上方阻力 {res}，下行离场 {exit}，初级盈亏比 {rr}。趋势·资金·估值核心看点与五轴评分摘要。",
         "pts_kr": "趋势·成交量·估值核心看点与 v8 TrendFlow 95:5 综合评分摘要。", "pts_other": "趋势·成交量·估值核心看点与 v8 TrendFlow 95:5 综合评分摘要。",
-        "og_alt": "Stocktier Global 评分卡",
+        "og_alt": "StockTier Global 评分卡",
     },
 }
 
@@ -395,7 +402,7 @@ PROFILE_UI = {
     "h": ("기업·산업 맥락", "Company & Fundamental Context", "企業・産業の文脈", "公司与行业背景"),
     "k1": ("사업 구조 · 수익원", "Business structure & revenue", "事業構造・収益源", "业务结构与收入来源"),
     "k2": ("최근 실적 · 산업 맥락", "Recent results & industry context", "直近の業績・産業の文脈", "近期业绩与行业背景"),
-    "k3": ("스톡티어에서 주목할 점", "What to watch in the Stocktier score", "Stocktier スコアで注目する点", "在 Stocktier 评分中关注什么"),
+    "k3": ("스톡티어에서 주목할 점", "What to watch in the StockTier score", "StockTier スコアで注目する点", "在 StockTier 评分中关注什么"),
     "note": ("12월 기준 편집 해설 — 기업의 정성적 배경 설명이며 투자 자문이 아닙니다.",
              "Editorial context as of December 2026 — qualitative company background, not investment advice.",
              "2026年12月時点の編集解説 — 企業の定性的な背景説明であり投資助言ではありません。",
@@ -424,6 +431,18 @@ def profile_html(s, mk):
     return (f'<h2 id="company-context">{heading("h")}</h2>\n  <div class="profile-box">{rows}</div>\n'
             f'  <p class="quiet" style="font-size:12px;margin-top:8px">{heading("note")}</p>')
 GUIDE_TITLES_ZH = {"methodology": "计算方法", "glossary": "指标词典", "about": "关于", "contact": "联系我们", "privacy": "隐私政策", "terms": "服务条款", "disclaimer": "投资提示·免责声明"}
+
+
+US_MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+
+
+def us_date(iso):
+    """ISO YYYY-MM-DD → 미국식 'Dec 29, 2026' (영문 날짜 표기)."""
+    try:
+        y, m, d = str(iso)[:10].split("-")
+        return f"{US_MONTHS[int(m) - 1]} {int(d)}, {y}"
+    except Exception:
+        return str(iso or "")
 
 
 def z(text, mk):
@@ -482,15 +501,16 @@ def header_html(prefix, active=None):
         spans = "".join(f'<span data-lang="{lg}">{e(ui("KR", lg)["nav_" + slug])}</span>' for lg in LANGS4)
         return f'<a href="{href}"{cur}>{spans}</a>'
     tr_cur = ' aria-current="page"' if active == "track-record" else ""
+    tr_badge = "".join(f'<span data-lang="{lg}">{e(TRACK_RECORD_BADGE[lg])}</span>' for lg in ("ko", "en", "ja", "zh", "id"))
     tr_link = (f'<a href="{prefix}track-record/" class="has-id tr-live"{tr_cur}>{_track_record_spans()}'
-               f'<span class="tr-live-badge" aria-hidden="true"><i></i>LIVE</span></a>')
+               f'<span class="tr-live-badge" aria-hidden="true"><i></i>{tr_badge}</span></a>')
     return f'''<header class="site-head">
   <div class="wrap head-row">
-    <a class="brand" href="{prefix}index.html" aria-label="Stocktier Global 홈" data-aria-ko="Stocktier Global 홈" data-aria-en="Stocktier Global home">
+    <a class="brand" href="{prefix}index.html" aria-label="StockTier Global 홈" data-aria-ko="StockTier Global 홈" data-aria-en="StockTier Global home">
       {BRAND_MARK}
       <span class="brand-text"><span class="wordmark"><span class="wm-main">STOCKTIER</span><span class="wm-global">GLOBAL</span></span><span class="site-url">stocktierglobal.com</span></span>
     </a>
-    <a class="brand-switch has-id" href="{prefix}etf/" aria-label="Stocktier ETF — ETF tier board"><span data-lang="ko">ETF 티어</span><span data-lang="en">ETF tiers</span><span data-lang="ja">ETFティア</span><span data-lang="zh">ETF分级</span><span data-lang="id">Tieri ETF</span><span class="ar" aria-hidden="true">↗</span></a>
+    <a class="brand-switch has-id" href="{prefix}etf/" aria-label="StockTier ETF — ETF tier board"><span data-lang="ko">ETF 티어</span><span data-lang="en">ETF tiers</span><span data-lang="ja">ETFティア</span><span data-lang="zh">ETF分级</span><span data-lang="id">Tier ETF</span><span class="ar" aria-hidden="true">↗</span></a>
     <nav class="site-nav" aria-label="Site menu" data-aria-ko="사이트 메뉴" data-aria-en="Site menu">
       {nav("board", prefix + "index.html")}
       {tr_link}
@@ -551,7 +571,7 @@ def footer_html(prefix):
       {nav}
     </nav>
     <p class="foot-disc">{discs}</p>
-    <div class="foot-copy"><span>© 2026 Stocktier Global · stocktierglobal.com</span></div>
+    <div class="foot-copy"><span>© 2026 StockTier Global · stocktierglobal.com</span></div>
   </div>
 </footer>'''
 
@@ -571,14 +591,14 @@ NL_COPY = {
     "en": {"title": "Daily tier movers, in your inbox.", "desc": "One email every market day: which stocks changed tier, and why it matters. Free. No spam, unsubscribe anytime.", "btn": "Get the daily movers"},
     "ja": {"title": "毎日、ティアが変わった銘柄をメールで。", "desc": "市場が開いた日は毎日1通。どの銘柄がなぜ変わったかをまとめてお届けします。無料・いつでも配信停止可能。", "btn": "デイリームーバーを受け取る"},
     "zh": {"title": "每天把等级变动的标的发到你的邮箱。", "desc": "每个交易日一封：哪些标的变了等级、为什么。免费，随时可退订。", "btn": "获取每日异动"},
-    "id": {"title": "Penggerak tieri harian, di inbox Anda.", "desc": "Satu email setiap hari pasar: saham mana yang berubah tieri dan mengapa. Gratis, tanpa spam, bisa berhenti kapan saja.", "btn": "Dapatkan penggerak harian"},
+    "id": {"title": "Penggerak tier harian, di inbox Anda.", "desc": "Satu email setiap hari pasar: saham mana yang berubah tier dan mengapa. Gratis, tanpa spam, bisa berhenti kapan saja.", "btn": "Dapatkan penggerak harian"},
 }
 NL_STOCK = {
     "ko": {"title": "매일 등급이 바뀐 종목을 메일로 받아보세요.", "desc": "시장이 열린 날마다 한 통. 어떤 종목이 왜 바뀌었는지까지 정리해 드립니다. 무료, 언제든 해지 가능.", "btn": "데일리 무버 받기"},
     "en": {"title": "Get alerted when {TICKER} changes tier.", "desc": "Join StockTier Daily and never miss a tier change on the stocks you follow.", "btn": "Alert me"},
     "ja": {"title": "{TICKER} のティアが変わったらメールでお知らせ。", "desc": "StockTier Daily に登録して、注目銘柄のティア変動を見逃さないでください。", "btn": "通知を受け取る"},
     "zh": {"title": "{TICKER} 等级变动时邮件提醒你。", "desc": "订阅 StockTier Daily，不错过你关注标的的每次等级变动。", "btn": "提醒我"},
-    "id": {"title": "Dapatkan notifikasi saat {TICKER} berubah tieri.", "desc": "Gabung StockTier Daily dan jangan lewatkan perubahan tieri pada saham yang Anda pantau.", "btn": "Ingatkan saya"},
+    "id": {"title": "Dapatkan notifikasi saat {TICKER} berubah tier.", "desc": "Gabung StockTier Daily dan jangan lewatkan perubahan tier pada saham yang Anda pantau.", "btn": "Ingatkan saya"},
 }
 NL_NOTE = {
     "ko": "구독하면 StockTier Daily 데일리 메일을 받습니다. Buttondown이 발송을 처리하며, 메일 하단에서 언제든 구독을 해지할 수 있습니다.",
@@ -1164,7 +1184,7 @@ def quant_summary(s, mk, nm, industry_l, market_l, cur, base_date, count):
                     seg += " 상장 초기로 200일선 등 일부 장기 지표는 아직 산출되지 않아 중립 처리됩니다."
                 parts.append(seg)
             elif lg == "en":
-                seg = f"On {base_date} its regular-session close was {cpx}" + (f", {_sgn(chg, 2, '%')} versus the previous session." if chg is not None else ".")
+                seg = f"On {us_date(base_date)} its regular-session close was {cpx}" + (f", {_sgn(chg, 2, '%')} versus the previous session." if chg is not None else ".")
                 if d200 is not None and pos250 is not None:
                     seg += f" It stands {_sgn(d200, 1, '%')} from its 200-day moving average ({_stock_price(ma200, cur, lg)}) and at the {pos250:.1f}% point of its 250-day high–low range, with the 50-day MA " + ("above" if a50_up else "below") + " the 200-day MA."
                 else:
@@ -1448,7 +1468,7 @@ def stock_page(s, mk, meta, stocks):
     rr = s["levels"].get("risk_reward")
     desc = {
         "ko": UI["ko"]["desc"].format(base=base_label["ko"], label=label["ko"], grade=grade, score=score, sup=sup_txt["ko"], res=res_txt["ko"], exit=exit_txt["ko"], rr=rr, pts=(UI["ko"]["pts_kr"] if mk == "KR" else UI["ko"]["pts_other"])),
-        "en": UI["en"]["desc"].format(name=nm["en"], ticker=ticker, grade=grade, score=score, date=base_date, sup=fmt_price_en(s["levels"]["support_avg"], cur), res=fmt_price_en(s["levels"]["resistance"], cur), exit=fmt_price_en(s["levels"]["exit"], cur), rr=rr),
+        "en": UI["en"]["desc"].format(name=nm["en"], ticker=ticker, grade=grade, score=score, date=us_date(base_date), sup=fmt_price_en(s["levels"]["support_avg"], cur), res=fmt_price_en(s["levels"]["resistance"], cur), exit=fmt_price_en(s["levels"]["exit"], cur), rr=rr),
         "ja": UI["ja"]["desc"].format(base=base_label["ja"], label=label["ja"], grade=grade, score=score, sup=sup_txt["ja"], res=res_txt["ja"], exit=exit_txt["ja"], rr=rr),
         "zh": uz["desc"].format(base=base_label["zh"], label=label["zh"], grade=grade, score=score, sup=sup_txt["zh"], res=res_txt["zh"], exit=exit_txt["zh"], rr=rr),
     }
@@ -1472,14 +1492,14 @@ def stock_page(s, mk, meta, stocks):
         "url": canonical,
         "inLanguage": ["en", "ko", "ja", "zh"],
         "dateModified": base_date,
-        "isPartOf": {"@type": "WebSite", "name": "Stocktier Global", "url": DOMAIN + "/"},
+        "isPartOf": {"@type": "WebSite", "name": "StockTier Global", "url": DOMAIN + "/"},
         "about": {"@type": "Thing", "name": f'{nm["en"]} ({ticker})'},
     }
     bc = {
         "@context": "https://schema.org",
         "@type": "BreadcrumbList",
         "itemListElement": [
-            {"@type": "ListItem", "position": 1, "name": "Stocktier Global", "item": DOMAIN + "/"},
+            {"@type": "ListItem", "position": 1, "name": "StockTier Global", "item": DOMAIN + "/"},
             {"@type": "ListItem", "position": 2, "name": f'{market_l["en"]} ({mk})', "item": f"{DOMAIN}/?market={dir_}"},
             {"@type": "ListItem", "position": 3, "name": f'{nm["en"]} ({ticker})', "item": canonical},
         ],
@@ -1499,7 +1519,7 @@ def stock_page(s, mk, meta, stocks):
     cta_method = sp({lg: ui(mk, lg)["cta_method"] for lg in LANGS4})
     noscript = sp_raw({lg: ui(mk, lg)["noscript"].format(dir=dir_, ticker=ticker) for lg in LANGS4})
     related_h = sp({lg: ui(mk, lg)["h_related"].format(market=market_l[lg]) for lg in LANGS4})
-    quiet = sp_raw({lg: ui(mk, lg)["quiet"].format(date=base_date) for lg in LANGS4})
+    quiet = sp_raw({lg: ui(mk, lg)["quiet"].format(date=(us_date(base_date) if lg == "en" else base_date)) for lg in LANGS4})
 
     html_doc = f'''<!DOCTYPE html>
 <html lang="en" data-theme="dark" data-theme-default="dark">
@@ -1516,7 +1536,7 @@ def stock_page(s, mk, meta, stocks):
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="{e(canonical)}">
 <meta property="og:type" content="article">
-<meta property="og:site_name" content="Stocktier Global">
+<meta property="og:site_name" content="StockTier Global">
 <meta property="og:title" content="{e(og_title)}">
 <meta property="og:description" content="{e(og_desc)}">
 <meta property="og:url" content="{e(canonical)}">
@@ -1544,7 +1564,7 @@ def stock_page(s, mk, meta, stocks):
 {header_html("../../")}
 <main class="wrap narrow">
   <nav class="crumb" aria-label="Breadcrumb">
-    <a href="../../index.html">Stocktier Global</a><span aria-hidden="true">/</span>
+    <a href="../../index.html">StockTier Global</a><span aria-hidden="true">/</span>
     <a href="{board_url}">{sp({lg: f"{market_l[lg]} " + ("티어보드" if lg == "ko" else ("tier board" if lg == "en" else ("ティアボード" if lg == "ja" else "看板"))) for lg in LANGS4})}</a><span aria-hidden="true">/</span>
     {sp(nm)}
   </nav>
@@ -1624,7 +1644,7 @@ ETF_PAGES_JSON = os.path.join(SITE, "etf", "data", "etf_pages.json")
 
 
 def _etf_urls():
-    """Stocktier ETF(/etf/) 페이지 URL 목록 — etf_build.py 가 남긴 site/etf/data/etf_pages.json."""
+    """StockTier ETF(/etf/) 페이지 URL 목록 — etf_build.py 가 남긴 site/etf/data/etf_pages.json."""
     try:
         with open(ETF_PAGES_JSON, encoding="utf-8") as f:
             return list((json.load(f) or {}).get("urls") or [])
@@ -1872,7 +1892,7 @@ def validate_site(data, pages, sitemap_urls, guide_res=None, etf_urls=None):
             bad_ja.append(p["url"])
         if "/hk/" in p["url"] and ("支撐參考區" not in txt or "TrendFlow" not in txt):
             bad_hant.append(p["url"])
-        if not any(t == "link" and a == "href" and v == "/manifest.webmanifest" for t, a, v in c.links):
+        if not any(t == "link" and a == "href" and v.startswith("/manifest.webmanifest") for t, a, v in c.links):
             bad_manifest.append(p["url"])
         if "index.html?market=" not in txt or "stock=" not in txt:
             bad_cta.append(p["url"])
@@ -1976,7 +1996,7 @@ def validate_site(data, pages, sitemap_urls, guide_res=None, etf_urls=None):
         try:
             mf = json.load(open(mf_path, encoding="utf-8"))
             icons = mf.get("icons") or []
-            missing_icons = [ic.get("src") for ic in icons if ic.get("src") and not os.path.exists(os.path.join(SITE, ic["src"].lstrip("/")))]
+            missing_icons = [ic.get("src") for ic in icons if ic.get("src") and not os.path.exists(os.path.join(SITE, ic["src"].split("?")[0].lstrip("/")))]
             mf_ok = bool(mf.get("name") and mf.get("short_name") and mf.get("start_url") and mf.get("display") == "standalone"
                          and any(ic.get("sizes") == "192x192" for ic in icons)
                          and any(ic.get("sizes") == "512x512" for ic in icons) and not missing_icons)
@@ -1993,7 +2013,7 @@ def validate_site(data, pages, sitemap_urls, guide_res=None, etf_urls=None):
         f"{len(sw_txt)} bytes · network-first(no-store) · cache fallback" if sw_ok else "없음/형식 불일치")
     no_mf = [slug for slug in GUIDE_SLUGS
              if os.path.exists(os.path.join(SITE, slug, "index.html"))
-             and '<link rel="manifest" href="/manifest.webmanifest">' not in open(os.path.join(SITE, slug, "index.html"), encoding="utf-8").read()]
+             and '<link rel="manifest" href="/manifest.webmanifest?v=2">' not in open(os.path.join(SITE, slug, "index.html"), encoding="utf-8").read()]
     add(f"PWA manifest 링크(가이드·정책 {len(GUIDE_SLUGS)}페이지)", not no_mf,
         f"{len(GUIDE_SLUGS) - len(no_mf)}/{len(GUIDE_SLUGS)} 링크됨" + (f", 누락 {no_mf}" if no_mf else ""))
     si_path = os.path.join(SITE, "data", "search_index.json")
@@ -2016,7 +2036,7 @@ def validate_site(data, pages, sitemap_urls, guide_res=None, etf_urls=None):
         ct_txt, ct_c = _parse_html(ct_path)
         ct_metas = {m.get("name") or m.get("property"): (m.get("content") or "") for m in ct_c.metas if m.get("name") or m.get("property")}
         ct_canon = next((v for t, a, v in ct_c.links if t == "link" and a == "href" and v.startswith("https://")), "")
-        ct_mf = any(t == "link" and a == "href" and v == "/manifest.webmanifest" for t, a, v in ct_c.links)
+        ct_mf = any(t == "link" and a == "href" and v.startswith("/manifest.webmanifest") for t, a, v in ct_c.links)
         ct_ga = has_single_ga4(ct_txt)
         ct_ads = has_single_adsense(ct_txt)
         ct_ok = bool(ct_canon == CHARTTIER_URL and ct_metas.get("og:url") == CHARTTIER_URL
@@ -2034,7 +2054,7 @@ def validate_site(data, pages, sitemap_urls, guide_res=None, etf_urls=None):
         tr_txt, tr_c = _parse_html(tr_path)
         tr_metas = {m.get("name") or m.get("property"): (m.get("content") or "") for m in tr_c.metas if m.get("name") or m.get("property")}
         tr_canon = next((v for t, a, v in tr_c.links if t == "link" and a == "href" and v.startswith("https://")), "")
-        tr_mf = any(t == "link" and a == "href" and v == "/manifest.webmanifest" for t, a, v in tr_c.links)
+        tr_mf = any(t == "link" and a == "href" and v.startswith("/manifest.webmanifest") for t, a, v in tr_c.links)
         tr_nav = 'href="../track-record/"' in tr_txt and "data-lang=\"id\">Rekam Jejak" in tr_txt
         tr_ok = bool(tr_canon == TRACK_RECORD_URL and tr_metas.get("og:url") == TRACK_RECORD_URL
                      and tr_mf and has_single_ga4(tr_txt) and has_single_adsense(tr_txt) and tr_nav
@@ -2077,8 +2097,8 @@ def validate_site(data, pages, sitemap_urls, guide_res=None, etf_urls=None):
         return open(gp, encoding="utf-8").read() if os.path.exists(gp) else ""
 
     ab_txt, ct_txt, me_txt = _guide_txt("about"), _guide_txt("contact"), _guide_txt("methodology")
-    who_ok = all(x in ab_txt for x in ("Stocktier Global 운영팀", "Stocktierglobal", "threads.com/@stocktierglobal", "instagram.com/stocktierglobal", "Yahoo Finance", "NAVER 금융", "비자문"))
-    who_ct = all(x in ct_txt for x in ("Stocktier Global 운영팀", "threads.com/@stocktierglobal", "instagram.com/stocktierglobal", "Yahoo Finance", "NAVER 금융", "비자문"))
+    who_ok = all(x in ab_txt for x in ("StockTier Global 운영팀", "Stocktierglobal", "threads.com/@stocktierglobal", "instagram.com/stocktierglobal", "Yahoo Finance", "NAVER 금융", "비자문"))
+    who_ct = all(x in ct_txt for x in ("StockTier Global 운영팀", "threads.com/@stocktierglobal", "instagram.com/stocktierglobal", "Yahoo Finance", "NAVER 금융", "비자문"))
     id_ok = all(f'data-lang="{lg}"' in ab_txt and f'data-lang="{lg}"' in ct_txt for lg in ("ko", "en", "ja", "zh", "id"))
     add("운영 주체·데이터 출처 기재 (/about/ · /contact/ 5개국어)", who_ok and who_ct and id_ok,
         f"about {who_ok} · contact {who_ct} · 5개 언어 블록 {id_ok}")
@@ -2098,7 +2118,7 @@ def validate_site(data, pages, sitemap_urls, guide_res=None, etf_urls=None):
         gt, gc = _parse_html(gp)
         gm = {m.get("name") or m.get("property"): (m.get("content") or "") for m in gc.metas if m.get("name") or m.get("property")}
         gcanon = next((v for t, a, v in gc.links if t == "link" and a == "href" and v.startswith("https://") and v.endswith("/")), "")
-        gmf = any(t == "link" and a == "href" and v == "/manifest.webmanifest" for t, a, v in gc.links)
+        gmf = any(t == "link" and a == "href" and v.startswith("/manifest.webmanifest") for t, a, v in gc.links)
         if (gcanon != g["url"] or gm.get("og:url") != g["url"] or not gm.get("description") or len(gm.get("description", "")) < 60
                 or not gm.get("og:title") or not gmf or not has_single_ga4(gt) or not has_single_adsense(gt)
                 or not all(f'data-set-lang="{lg}"' in gt for lg in ("en", "ko", "ja", "zh", "id"))
@@ -2174,7 +2194,7 @@ def validate_site(data, pages, sitemap_urls, guide_res=None, etf_urls=None):
     flag_ok = bool("flag-ic" in site_txt and "cf-country" in site_txt and not flag_emojis and len(flag_mkts) >= 10)
     add("시장 국기 SVG 아이콘 10종 · 자동 시장 선택 메타(cf-country) · 국기 이모지 0", flag_ok,
         f"flag-ic {site_txt.count('flag-ic')}개 · 시장별 SVG {len(flag_mkts)}종 · 국기 이모지 {len(flag_emojis)}개 · cf-country {'OK' if 'cf-country' in site_txt else '없음'}")
-    site_pwa = ('<link rel="manifest" href="/manifest.webmanifest">' in site_txt
+    site_pwa = ('<link rel="manifest" href="/manifest.webmanifest?v=2">' in site_txt
                 and 'id="valueProp"' in site_txt and 'id="sortSwitch"' in site_txt and 'id="detailStar"' in site_txt
                 and 'id="nextUpdate"' in site_txt and 'tile-star' in site_txt and 'sw.js' in site_txt)
     add("홈 PWA manifest · 가치제안 · 정렬 · 관심종목 · 다음 갱신 UI 포함", site_pwa,
@@ -2209,7 +2229,7 @@ def validate_site(data, pages, sitemap_urls, guide_res=None, etf_urls=None):
         f"why-setup {me_txt2.count('class=&quot;why-setup&quot;') if False else me_txt2.count('class="why-setup"')}블록 · cmp-card {me_txt2.count('cmp-card')}개 · 구 경계 잔존 {sum(me_txt2.count(x) for x in ('77.62', '73.22', 'v8-trendflow-1.1'))}")
     home_ok2 = ('id="cNote"' not in site_txt and 'id="vpDisc"' not in site_txt and 'id="asOfNote"' not in site_txt
                 and 'id="newsletter"' in site_txt and 'id="newsletterDetail"' in site_txt
-                and "embed-subscribe/stocktierdaily" in site_txt and 'href="/favicon-32x32.png"' in site_txt
+                and "embed-subscribe/stocktierdaily" in site_txt and 'href="/favicon-32x32.png?v=2"' in site_txt
                 and 'src="/logo.png"' in site_txt)
     mini_ok2 = ("embed-subscribe/stocktierdaily" in mini_txt and 'id="newsletter"' in mini_txt and 'data:image/png;base64,' in mini_txt)
     add("홈 2줄 압축(C등급 안내·면책 제거) · 뉴스레터 폼 2곳(홈·상세) · 원형 로고/파비콘", home_ok2 and mini_ok2,

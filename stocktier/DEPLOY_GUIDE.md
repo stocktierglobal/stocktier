@@ -1,4 +1,4 @@
-# Stocktier Global 배포 가이드 — 도메인 · GitHub · Cloudflare Pages · Search Console · AdSense
+# StockTier Global 배포 가이드 — 도메인 · GitHub · Cloudflare Pages · Search Console · AdSense
 
 `stocktier/site/` 폴더가 곧 배포되는 정적 사이트입니다(빌드 단계 없음). 이 문서는 **도메인 연결 → GitHub 업로드 → Cloudflare Pages 배포 → 매일 자동 갱신 → Google Search Console 등록 → Google AdSense 신청** 순서를 한눈에 따라 할 수 있게 정리합니다.
 
@@ -92,7 +92,7 @@ git push -u origin main
 ### 2.4 Actions 권한 설정 (자동 커밋용)
 1. 리포지토리 **Settings → Actions → General → Workflow permissions**.
 2. **Read and write permissions** 선택 → Save.
-3. **Actions** 탭 → `Update Stocktier Global (data + SEO)` 워크플로우가 Disabled면 **Enable workflow**.
+3. **Actions** 탭 → `Update StockTier Global (data + SEO)` 워크플로우가 Disabled면 **Enable workflow**.
 
 ---
 
@@ -150,7 +150,7 @@ git push -u origin main
 3. `run.py --check`가 **ALL PASS**일 때만 `build_seo.py`가 실행되어 전체 종목 페이지·`sitemap.xml`·`robots.txt`까지 다시 생성하고, SEO 검증까지 통과해야 커밋 단계로 넘어갑니다.
 4. **휴장일 처리**: 생성된 기준일(`base_date`)이 커밋된 기준일과 같으면 “새 거래일 없음”으로 판단해 작업 트리를 되돌리고 **커밋·푸시를 하지 않습니다**. 기존 최신 종가일과 데이터가 그대로 유지됩니다.
 5. 새 거래일이 있으면 `stocktier/site`, `stocktier/data/processed`, `stocktier/data/raw`, `stocktier/data/raw_us`, `stocktier/config/universe/us_overrides.csv`(있으면 `mini-apps/stocktier`도)를 커밋·푸시 → Cloudflare Pages 자동 배포.
-6. 언제든 수동 실행: **Actions → Update Stocktier Global (data + SEO) → Run workflow** → `all` / `kr` / `us` 선택.
+6. 언제든 수동 실행: **Actions → Update StockTier Global (data + SEO) → Run workflow** → `all` / `kr` / `us` 선택.
 
 ### 4.3 주의 사항
 

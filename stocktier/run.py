@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""스톡티어 글로벌(Stocktier Global) — KR 80 + US 181 + JP 50 + HK 50 데일리 파이프라인.
+"""스톡티어 글로벌(StockTier Global) — KR 80 + US 181 + JP 50 + HK 50 데일리 파이프라인.
 
 사용법:
     python3 stocktier/run.py --market kr --check     # 한국 80종목 스코어링 + 검증 + 글로벌 빌드
-    python3 stocktier/run.py --market us --check     # 미국 181종목/ETF 스코어링 + 검증 + 글로벌 빌드
+    python3 stocktier/run.py --market us --check     # 미국 163종목 스코어링 + 검증 + 글로벌 빌드
     python3 stocktier/run.py --market jp --check     # 일본 50종목 스코어링 + 검증 + 글로벌 빌드
     python3 stocktier/run.py --market hk --check     # 홍콩/중국 50종목 스코어링 + 검증 + 글로벌 빌드
     python3 stocktier/run.py --market all --check    # 한국 + 미국 + 일본 + 홍콩/중국 전체
@@ -41,8 +41,8 @@ import indicators  # noqa: E402
 import i18n_ja_zh  # noqa: E402
 import i18n_id  # noqa: E402
 
-SERVICE = "스톡티어 글로벌 (Stocktier Global)"
-SERVICE_EN = "Stocktier Global"
+SERVICE = "스톡티어 글로벌 (StockTier Global)"
+SERVICE_EN = "StockTier Global"
 SITE = "stocktierglobal.com"
 DISCLAIMER = ("본 페이지는 공개 시세 기반 정량 계산 참고치이며 매매 추천·투자 자문이 아닙니다. "
               "최종 판단과 책임은 투자자 본인에게 있습니다.")
@@ -67,6 +67,18 @@ CURRENCY_INFO = {
     "TWD": ("NT$", 2), "INR": ("₹", 2), "CAD": ("C$", 2), "AUD": ("A$", 2), "IDR": ("Rp", 0),
     "EUR": ("€", 2), "GBP": ("£", 2), "CHF": ("CHF", 2), "DKK": ("kr", 2), "SEK": ("kr", 2), "NOK": ("kr", 2),
 }
+US_MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+
+
+def us_date(iso):
+    """ISO YYYY-MM-DD → 미국식 'Dec 29, 2026' (영문 표기용)."""
+    try:
+        y, m, d = str(iso)[:10].split("-")
+        return f"{US_MONTHS[int(m) - 1]} {int(d)}, {y}"
+    except Exception:
+        return str(iso or "")
+
+
 TZ_TEXT = {"US": ("(ET)", "ET", "米国東部時間", "美东时间"), "JP": ("(JST)", "JST", "日本時間", "日本时间"), "HK": ("(HKT)", "HKT", "香港時間", "香港时间"),
            "TW": ("(TST)", "TST", "台湾時間", "台湾时间"), "IN": ("(IST)", "IST", "インド時間", "印度时间"), "CA": ("(ET)", "ET", "加東時間", "加东时间"),
            "AU": ("(AEST)", "AEST", "豪州東部時間", "澳东时间"), "EU": ("(CET)", "CET", "欧州中央時間", "欧洲中部时间"),
@@ -74,10 +86,10 @@ TZ_TEXT = {"US": ("(ET)", "ET", "米国東部時間", "美东时间"), "JP": ("(
 
 DATA_NOTE = {
     "US": {
-        "ko": "미국 정규장(ET) 종가 기준 · 지수는 S&P 500·NASDAQ·DOW 일봉 종가. 미국 주식 수급은 일별 투자자별 순매수 데이터가 제한되어 거래대금·자금유입(5일 추세)으로 대체. ETF도 같은 6대 핵심 지표로 계산하며, 레버리지·인버스는 최대 B등급·감쇠 경고를 적용합니다.",
-        "en": "US regular-session (ET) closes; indices are S&P 500, NASDAQ and DOW daily closes. For US stocks, investor-level net flow is limited, so turnover-based volume measures feed the six core features instead. ETFs use the same six core features; leveraged/inverse ETFs are capped at grade B with a decay warning.",
-        "ja": "米国通常取引（ET）終値基準 · 指数はS&P 500・NASDAQ・DOWの日足終値。米国株の需給は投資家別の日次純買いデータが限られるため、売買代金・資金流入（5日トレンド）で代替。ETFも同じ6大コアファクターで採点し、レバレッジ・インバースは上限B評価・減衰警告を適用。",
-        "zh": "以美股常规交易时段（美东时间）收盘价为准 · 指数为标普500、纳斯达克、道指日线收盘。美股因缺少每日投资者分类净买入数据，改用成交额与5日资金流向趋势替代。ETF同样采用六大核心因子评分，杠杆/反向ETF最高B级并附损耗警示。",
+        "ko": "미국 정규장(ET) 종가 기준 · 지수는 S&P 500·NASDAQ·DOW 일봉 종가. 미국 주식 수급은 일별 투자자별 순매수 데이터가 제한되어 거래대금·자금유입(5일 추세)으로 대체. 미국 163종목은 일반 주식만 다루며, ETF 535종목은 별도 ETF 티어보드(stocktierglobal.com/etf/)에서 9개국 자산군 내 상대평가로 채점합니다.",
+        "en": "US regular-session (ET) closes; indices are S&P 500, NASDAQ and DOW daily closes. For US stocks, investor-level net flow is limited, so turnover-based volume measures feed the six core features instead. The US board covers 163 common stocks only; ETFs are graded separately on the StockTier ETF board (stocktierglobal.com/etf/), 535 funds across nine markets relative to their asset class.",
+        "ja": "米国通常取引（ET）終値基準 · 指数はS&P 500・NASDAQ・DOWの日足終値。米国株の需給は投資家別の日次純買いデータが限られるため、売買代金・資金流入（5日トレンド）で代替。米国ボードは普通株163銘柄のみを扱い、ETF 535本は別のETFティアボード（stocktierglobal.com/etf/）で9市場・資産クラス内の相対評価として採点します。",
+        "zh": "以美股常规交易时段（美东时间）收盘价为准 · 指数为标普500、纳斯达克、道指日线收盘。美股因缺少每日投资者分类净买入数据，改用成交额与5日资金流向趋势替代。美国看板仅覆盖163只普通股；535只ETF在独立的ETF分级看板（stocktierglobal.com/etf/）中按九国资产类别内相对评价。",
     },
     "JP": {
         "ko": "도쿄 정규장(JST) 종가 기준 · 지수는 닛케이 225 일봉 종가. 일본 주식 수급은 일별 투자자별 순매수 데이터가 제한되어 거래대금·자금유입(5일 추세)으로 대체. v8 TrendFlow 95:5 통합 점수(6대 핵심 지표 95% + 보조 3축 5%).",
@@ -516,7 +528,7 @@ def build_kr(cfg, market_cfg):
         "market_name_ja": "韓国株", "market_name_zh": "韩国股票",
         "currency": market_cfg.get("currency", "KRW"), "currency_symbol": "₩", "decimals": 0,
         "base_date": base_date, "base_label": f"{base_date} 정규장 종가 기준",
-        "base_label_en": f"As of {base_date} regular session close (KST · UTC+9)",
+        "base_label_en": f"As of {us_date(base_date)} regular session close (ET)",
         "base_label_ja": f"{base_date} 大引け（KST）基準",
         "base_label_zh": f"截至 {base_date} 收盘（韩国时间）",
         "base_label_id": f"Per {base_date} penutupan sesi reguler (KST)",
@@ -686,17 +698,21 @@ def build_overseas(cfg, market_cfg, key):
             base_date = latest
     tz_lab, tz_code, tz_ja, tz_zh = TZ_TEXT.get(key, ("(ET)", "ET", "米国東部時間", "美东时间"))
     dn = DATA_NOTE.get(key, DATA_NOTE["US"])
+    if key == "EU":
+        eu_names = {"name": "유럽 (영국·스위스 포함)", "name_en": "Europe (incl. UK/CH)", "name_ja": "欧州（英国・スイス含む）",
+                    "name_zh": "欧洲（含英国·瑞士）", "name_id": "Eropa (termasuk Inggris/Swiss)"}
+    else:
+        eu_names = {"name": f"{rko} ({key})", "name_en": f"{ren} ({key})", "name_ja": f"{reg[2]} ({key})",
+                    "name_zh": f"{reg[3]} ({key})", "name_id": f"{ren} ({key})"}
     meta_out = {
         "key": key, "market_key": key, "market": market_cfg["market"],
-        "name": f"{rko} ({key})", "name_en": f"{ren} ({key})",
-        "name_ja": f"{reg[2]} ({key})", "name_zh": f"{reg[3]} ({key})",
-        "name_id": f"{ren} ({key})",
+        **eu_names,
         "market_name": market_cfg.get("name"), "market_name_en": market_cfg.get("name_en"),
         "market_name_ja": market_cfg.get("name_ja"), "market_name_zh": market_cfg.get("name_zh"),
         "currency": currency, "currency_symbol": symbol, "decimals": decimals,
         "base_date": base_date,
         "base_label": f"{base_date} 정규장 종가 기준 {tz_lab}",
-        "base_label_en": f"As of {base_date} regular session close {tz_lab}",
+        "base_label_en": f"As of {us_date(base_date)} regular session close (ET)",
         "base_label_ja": f"{base_date} 大引け（{tz_code}）基準",
         "base_label_zh": f"截至 {base_date} 收盘（{tz_zh}）",
         "base_label_id": f"Per {base_date} penutupan sesi reguler ({tz_code})",
@@ -1182,7 +1198,7 @@ def run_etf_after_check(targets):
         return
     import subprocess
     for mk in mks:
-        print(f"\n=== Stocktier ETF [{mk.upper()}] — etf_run --check → etf_tracker → etf_build ===")
+        print(f"\n=== StockTier ETF [{mk.upper()}] — etf_run --check → etf_tracker → etf_build ===")
         for cmd in ([sys.executable, "etf_run.py", "--market", mk, "--check"],
                     [sys.executable, "etf_tracker.py", "--update"],
                     [sys.executable, "etf_build.py"]):

@@ -1,6 +1,6 @@
 market: US
-name: 미국 주식·ETF
-name_en: US Stocks & ETFs
+name: 미국 주식
+name_en: US Stocks
 currency: USD
 currency_symbol: "$"
 # 자동 갱신 기준 시간 (2026-12-26 확정) — 서머타임(05:00 KST 마감)·동절기(06:00 KST 마감) 및 Yahoo 종가 정산 여유 반영
@@ -33,16 +33,6 @@ benchmarks:
   "^NDX": { name: "NASDAQ-100", name_ko: "나스닥 100" }
   "^SOX": { name: "PHLX Semiconductor", name_ko: "필라델피아 반도체" }
 groups:
-  - key: etf
-    name: 지수·배당·섹터 ETF
-    name_en: Index · Dividend · Sector ETF
-    expect: 23
-    rule: "지수·배당·섹터·채권·커버드콜 ETF 23종목 — v8 TrendFlow 95:5(6대 핵심 지표 95% + 보조 3축 5%), 개별주 P/E·P/B·수급은 점수 미반영"
-  - key: lev
-    name: 레버리지·인버스 ETF
-    name_en: Leveraged · Inverse ETF
-    expect: 6
-    rule: "레버리지·인버스 ETF 6종목 — v8 TrendFlow 95:5, 최대 B등급 상한·일간 수익률 감쇠 경고"
   - key: ai
     name: AI·반도체·메모리·파운드리
     name_en: AI · Semiconductors · Memory · Foundry
@@ -61,8 +51,8 @@ groups:
 universe:
   - market: US
     file: config/universe/us.csv
-    expect: 192
-    rule: "미국 192종목/ETF 라인업 (지수·배당·섹터·채권 ETF 23 + 레버리지·인버스 6 + AI·반도체 41 + 빅테크·고변동 63 + 균형형 59)"
+    expect: 163
+    rule: "미국 163종목 라인업 (AI·반도체 41 + 빅테크·고변동 63 + 균형형 59) — ETF 29종목은 ETF 전용 보드로 이관"
 outputs:
   processed: data/processed/us_scored.json
   site_json: site/data/us_latest.json

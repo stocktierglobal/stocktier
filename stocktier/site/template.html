@@ -20,27 +20,27 @@
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5013525445530690" crossorigin="anonymous"></script>
 <!-- ADSENSE:END -->
 <meta name="st-runtime" content="site">
-<link rel="icon" href="/favicon.ico" sizes="any">
-<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
-<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
-<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/favicon.ico?v=2" sizes="any">
+<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png?v=2">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png?v=2">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=2">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2">
+<link rel="manifest" href="/manifest.webmanifest?v=2">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Stocktier">
-<meta name="description" content="Stocktier Global (stocktierglobal.com) — daily S·A·B·C quantitative tier board for __ST_TOTAL__ stocks across 10 markets: US __ST_US__, KR __ST_KR__, JP __ST_JP__, HK/China __ST_HK__, TW __ST_TW__, IN __ST_IN__, CA __ST_CA__, AU __ST_AU__, EU __ST_EU__ and ID __ST_ID__. Support, resistance, exit levels and key points in EN · KO · JA · ZH · ID.">
-<title>Stocktier Global — Daily Quant Stock Tiers</title>
+<meta name="apple-mobile-web-app-title" content="StockTier">
+<meta name="description" content="StockTier Global (stocktierglobal.com) — daily S·A·B·C quantitative tier board for __ST_TOTAL__ stocks across 10 markets: US __ST_US__, KR __ST_KR__, JP __ST_JP__, HK/China __ST_HK__, TW __ST_TW__, IN __ST_IN__, CA __ST_CA__, AU __ST_AU__, EU __ST_EU__ and ID __ST_ID__. Support, resistance, exit levels and key points in EN · KO · JA · ZH · ID.">
+<title>StockTier Global — Daily Quant Stock Tiers</title>
 <link rel="canonical" href="https://stocktierglobal.com/">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Stocktier Global">
-<meta property="og:title" content="Stocktier Global — Daily Quant Stock Tiers">
+<meta property="og:site_name" content="StockTier Global">
+<meta property="og:title" content="StockTier Global — Daily Quant Stock Tiers">
 <meta property="og:description" content="Daily S·A·B·C quantitative tier board for US · KR · JP · HK · TW · IN · CA · AU · EU · ID — __ST_TOTAL__ stocks scored every day with the same rules. Support, resistance and exit levels in English · 한국어 · 日本語 · 中文 · Bahasa Indonesia.">
 <meta property="og:url" content="https://stocktierglobal.com/">
 <meta property="og:image" content="https://stocktierglobal.com/og-cover.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Stocktier Global — daily S·A·B·C quantitative stock tier board">
+<meta property="og:image:alt" content="StockTier Global — daily S·A·B·C quantitative stock tier board">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="ko_KR">
 <meta property="og:locale:alternate" content="ja_JP">
@@ -49,10 +49,10 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@Stocktierglobal">
 <meta name="twitter:creator" content="@Stocktierglobal">
-<meta name="twitter:title" content="Stocktier Global — Daily Quant Stock Tiers">
+<meta name="twitter:title" content="StockTier Global — Daily Quant Stock Tiers">
 <meta name="twitter:description" content="Daily S·A·B·C quantitative tier board for US · KR · JP · HK · TW · IN · CA · AU · EU · ID — __ST_TOTAL__ stocks scored every day. Support, resistance and exit levels in 5 languages.">
 <meta name="twitter:image" content="https://stocktierglobal.com/og-cover.png">
-<meta name="twitter:image:alt" content="Stocktier Global — daily S·A·B·C quantitative stock tier board">
+<meta name="twitter:image:alt" content="StockTier Global — daily S·A·B·C quantitative stock tier board">
 <style>
   /* OKX-style deep dark — fixed default theme (no light-mode switch, no system tracking) */
   :root {
@@ -220,9 +220,11 @@
   .index-box .ix-close { font-size: 17px; font-weight: 800; letter-spacing: -0.02em; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .index-box .ix-chg { font-size: 11.5px; font-weight: 800; white-space: nowrap; letter-spacing: -0.01em; overflow: hidden; text-overflow: ellipsis; }
   /* 상단 안내 2줄 — 1줄: {기준일} 종가 기준 · 다음 갱신 {시각} */
-  .asof-line { margin-top: 7px; font-size: 11.5px; color: var(--quiet); line-height: 1.45; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 600; }
-  .asof-line .dot-live { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--brand); box-shadow: 0 0 8px rgba(250, 204, 21, .85); margin-right: 5px; vertical-align: 1px; }
+  .asof-line { margin-top: 7px; font-size: 11.5px; color: var(--quiet); line-height: 1.45; font-weight: 600; display: flex; flex-wrap: wrap; align-items: center; gap: 2px 4px; }
+  .asof-line .dot-live { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--brand); box-shadow: 0 0 8px rgba(250, 204, 21, .85); margin-right: 1px; flex: 0 0 auto; }
   .asof-line .asof-next::before { content: " · "; color: var(--faint); }
+  .asof-delay { display: inline-flex; align-items: center; padding: 1px 6px; border-radius: 999px; font-size: 10px; font-weight: 800; line-height: 1.35; letter-spacing: 0; color: #F59E0B; background: rgba(245, 158, 11, .14); border: 1px solid rgba(245, 158, 11, .38); white-space: nowrap; }
+  .asof-delay[hidden] { display: none !important; }
   /* 2줄: 셋업 등급 한 줄 (3초 가치 제안) */
   .valueprop { margin: 2px 2px 0; }
   .valueprop .vp-main { display: block; font-size: 12.5px; font-weight: 800; color: var(--text-2); line-height: 1.45; letter-spacing: -.01em; }
@@ -682,6 +684,11 @@
   }
   .basis-btn:active { transform: scale(.992); }
   .basis-btn .arr { color: var(--brand); font-weight: 900; flex: 0 0 auto; }
+  .fullpage-link { width: 100%; min-height: 44px; margin-top: 10px; padding: 0 14px; border-radius: 12px; display: flex; align-items: center; justify-content: center; gap: 6px; border: 1px solid var(--line-strong); background: var(--panel-2); color: var(--text-2); font-size: 13px; font-weight: 800; text-decoration: none; }
+  .fullpage-link:hover, .fullpage-link:focus-visible { border-color: var(--brand); color: var(--brand); }
+  .fullpage-link .arr { font-weight: 900; }
+  html[data-theme="light"] .fullpage-link { background: #fff; border-color: #D9D3C4; color: #334155; }
+  html[data-theme="light"] .asof-delay { color: #92400E; background: rgba(245, 158, 11, .16); border-color: rgba(180, 83, 9, .35); }
   .kv { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
   .kv .cell { background: var(--panel-2); border-radius: 10px; padding: 8px 10px; min-width: 0; }
   .kv .cell label { display: block; font-size: 11px; color: var(--quiet); }
@@ -1007,7 +1014,7 @@
   .trs-dot { flex: 0 0 auto; width: 8px; height: 8px; border-radius: 50%; background: #22C55E; box-shadow: 0 0 0 3px rgba(34,197,94,.18); animation: trsPulse 2.2s ease-in-out infinite; }
   @keyframes trsPulse { 0%, 100% { box-shadow: 0 0 0 3px rgba(34,197,94,.18); } 50% { box-shadow: 0 0 0 6px rgba(34,197,94,.05); } }
   @media (prefers-reduced-motion: reduce) { .trs-dot { animation: none; } }
-  .trs-txt { flex: 1 1 auto; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .trs-txt { flex: 1 1 auto; min-width: 0; white-space: normal; overflow-wrap: anywhere; line-height: 1.25; }
   .trs-go { flex: 0 0 auto; color: var(--brand); font-weight: 900; white-space: nowrap; font-size: 11.5px; }
   html[data-theme="light"] .trs-go { color: #8A5A06; }
   html[data-theme="light"] .tr-shortcut { background: linear-gradient(160deg, rgba(250,204,21,.18), var(--panel) 70%); border-color: rgba(202,158,62,.45); }
@@ -1029,7 +1036,7 @@
           <span class="site" id="brandSub">stocktierglobal.com · 12-24 종가</span>
         </div>
       </div>
-      <a class="brand-switch" id="brandEtf" href="etf/" aria-label="Stocktier ETF"><span id="brandEtfTxt">ETF 티어</span><span class="ar" aria-hidden="true">↗</span></a>
+      <a class="brand-switch" id="brandEtf" href="etf/" aria-label="StockTier ETF"><span id="brandEtfTxt">ETF 티어</span><span class="ar" aria-hidden="true">↗</span></a>
       <div class="lang-switch" id="langSwitch" role="group" aria-label="Language"></div>
       <button class="theme-toggle" id="themeToggle" type="button" data-theme-toggle aria-label="Switch theme" title="Switch theme"><span class="tt-ico" aria-hidden="true">☀️</span></button>
     </div>
@@ -1038,7 +1045,7 @@
       <div class="country-switch" id="countrySwitch" role="group" aria-label="Country / Market"></div>
     </div>
     <div class="index-bar" id="indexBar" aria-label="Market indices"></div>
-    <div class="asof-line"><span class="dot-live" aria-hidden="true"></span><span id="asOf"></span><span class="asof-next" id="nextUpdate"></span></div>
+    <div class="asof-line"><span class="dot-live" aria-hidden="true"></span><span id="asOf"></span><span class="asof-delay" id="asOfDelay" hidden></span><span class="asof-next" id="nextUpdate"></span></div>
     <p class="valueprop"><span class="vp-main" id="valueProp"></span></p>
   </header>
 
@@ -1113,6 +1120,7 @@
     <article class="card" id="card" aria-label="퀀트 스코어카드"></article>
     <section class="panel" id="verdict" aria-label="v8 TrendFlow 95:5 통합 판정"></section>
     <button class="basis-btn" id="basisBtn" type="button"><span id="basisBtnLabel"></span><span class="arr" aria-hidden="true">→</span></button>
+    <a class="fullpage-link" id="fullPageLink" href="#" target="_blank" rel="noopener"><span id="fullPageLabel">전체 페이지 열기</span><span class="arr" aria-hidden="true">↗</span></a>
     <section class="panel community" id="community" aria-label="커뮤니티 의견"></section>
     <section class="nl-card" id="newsletterDetail" aria-label="StockTier Daily newsletter"></section>
   </div>
@@ -1290,7 +1298,7 @@
       tagline: '글로벌 정량 티어보드',
       tagline_note: '이 등급은 기업 가치가 아니라 오늘의 추세·수급 상태를 나타내는 정량 참고치입니다.',
       dist_label: '오늘의 등급 분포',
-      tr_short: '오늘 지지 참고대 진입 {n}종목', tr_short_go: '성적표 LIVE 보기', tr_new_badge: '오늘 성적표 신규 진입',
+      tr_short: '오늘 전 시장 지지 참고대 진입 {n}종목', tr_short_go: '성적표 보기', tr_new_badge: '오늘 성적표 신규 진입', tr_badge: '추적중', delay_badge: '휴장·지연 {n}일', delay_tip: '최근 거래일({d})보다 {n}일 이전 기준일입니다 — 시장 휴장·데이터 지연', detail_fullpage: '전체 페이지 열기',
       all: '전체',
       search_ph: '종목명 또는 티커 검색',
       search_clear: '검색어 지우기',
@@ -1308,7 +1316,7 @@
       rules_title: '어떻게 계산했나',
       visitors_today: '오늘 방문자', visitors_total: '누적 방문자', visitors_local: '이 기기에서 집계', visitors_live: '실시간 집계',
       detail_back: '티어보드', detail_save: '스코어카드 PNG 저장', motion_btn: '모션 카드', loading_market: '시장 데이터를 불러오는 중…', toast_motion_saved: '모션 카드를 저장했어요', motion_unsupported: '이 브라우저는 동영상 저장을 지원하지 않아요', save_hint: '스코어카드 PNG 또는 7초 모션 카드 영상(1080×1350)으로 저장해 공유할 수 있어요',
-      detail_share: 'X에 공유', detail_copy: '링크 복사', range_sep: '~', share_text: '{name}({ticker}) {grade}등급 {score}점 · 지지 {sup} · 저항 {res} · 이탈 {exit}', toast_copied: '링크를 복사했어요', x_follow: 'X에서 Stocktier Global 팔로우', ext_tv: 'TradingView 차트', ext_yh: 'Yahoo Finance 시세', ext_aria: '외부 차트·시세 보기',
+      detail_share: 'X에 공유', detail_copy: '링크 복사', range_sep: '~', share_text: '{name}({ticker}) {grade}등급 {score}점 · 지지 {sup} · 저항 {res} · 이탈 {exit}', toast_copied: '링크를 복사했어요', x_follow: 'X에서 StockTier Global 팔로우', ext_tv: 'TradingView 차트', ext_yh: 'Yahoo Finance 시세', ext_aria: '외부 차트·시세 보기',
       lv_support: '지지 참고대', lv_resistance: '상단 저항 참고선', lv_exit: '하방 이탈 참고선',
       lv_avg: '평균 {v}', lv_note: '현재가 대비 거리 · 지지 참고대 평균 {avg} 대비 저항 {res}·이탈 {exit} · 손익비 {rr} ({basis}) · 지지 참고대 하단이 그보다 아래면 하방 이탈은 지지 참고대 하단 기준',
       rb_title: '참고 구간', rb_kicker: 'REFERENCE RANGE', rb_range: '하방 이탈 — 상단 저항', rb_exit: '하방 이탈', rb_support: '지지 참고대', rb_now: '현재가', rb_resistance: '상단 저항', rb_base: '기준',
@@ -1354,7 +1362,7 @@
       cons_privacy_detail: '수집 항목: 닉네임, 간편로그인 제공자, 투표·댓글 참여 기록 · 수집 목적: 커뮤니티 투표·댓글 기능 제공 및 부정 참여 방지 · 보유 기간: 서비스 운영 기간 내(탈퇴 요청 시 즉시 파기) · 동의를 거부할 수 있으며, 거부 시 투표·댓글 참여가 제한됩니다.',
       cons_terms_detail: '커뮤니티에서는 매매 추천·투자 자문·시세 조종·욕설·광고성 글을 금지합니다. 작성된 댓글은 서비스 운영 목적으로 열람·보관될 수 있고, 위반 시 사전 통지 없이 삭제될 수 있습니다. 투표와 댓글은 개인의 의견이며 투자 판단의 근거가 될 수 없습니다.',
       login_submit: '동의하고 시작하기',
-      login_note: '간편로그인은 Stocktier Global 커뮤니티 계정입니다. 닉네임과 참여 기록은 서버(Cloudflare D1)에 저장되어 모든 방문자에게 표시됩니다. 실제 X·구글·카카오·네이버 계정의 비밀번호를 요청하거나 계정에 로그인하지 않습니다.',
+      login_note: '간편로그인은 StockTier Global 커뮤니티 계정입니다. 닉네임과 참여 기록은 서버(Cloudflare D1)에 저장되어 모든 방문자에게 표시됩니다. 실제 X·구글·카카오·네이버 계정의 비밀번호를 요청하거나 계정에 로그인하지 않습니다.',
       login_err: '로그인에 실패했어요. 잠시 후 다시 시도해 주세요.',
       login_err_nick: '닉네임을 1~20자로 입력해 주세요.',
       login_err_provider: '로그인 제공자를 선택해 주세요.',
@@ -1375,7 +1383,7 @@
       foot_extra: '등급 변동(Tier Movers)은 최신 종가일(T)과 직전 거래일(T-1)을 같은 엔진으로 계산한 결과입니다.',
       foot_nav_title: 'STOCKTIER 안내',
       nav_board: '티어보드', nav_etf: 'ETF 티어', nav_track_record: '성적표', nav_guides: '가이드', nav_methodology: '산출 방법론', nav_glossary: '지표 용어사전', nav_about: '소개', nav_contact: '문의', nav_privacy: '개인정보처리방침', nav_terms: '이용약관', nav_disclaimer: '투자 유의·면책',
-      info_lead: '{name} 페이지는 Stocktier Global 웹사이트(stocktierglobal.com)에서 확인하실 수 있어요. 티어보드 앱에서는 요약만 제공합니다.',
+      info_lead: '{name} 페이지는 StockTier Global 웹사이트(stocktierglobal.com)에서 확인하실 수 있어요. 티어보드 앱에서는 요약만 제공합니다.',
       info_open: '{name} 웹사이트에서 열기',
       info_note: '새 창으로 웹사이트의 같은 페이지가 열립니다. 지금 보던 앱 화면은 그대로 유지됩니다.',
       close_word: '종가', exch_time: '거래소 시간대: ', boll_word: '볼린저', verdict_word: '판정: ', peer_word: '업종', vs_peer_word: '대비', div_yield_word: '배당수익률', industry_word: '업종', rsi_ob: '과열 경계', rsi_os: '과매도', rsi_neutral: '중립권', sessions_word: '거래일', flow_both_days: '동반', flow_single_days: '단독', flow_foreign_streak: '외국인 연속 순매수 ', png_prev_close: '전일 종가 ', png_unified: '5대 통합 점수', png_points: '핵심 투자 포인트',
@@ -1385,7 +1393,7 @@
       tagline: 'Global quantitative tier board',
       tagline_note: 'These tiers reflect today’s trend and volume & flow setup, not company value — a quantitative reference.',
       dist_label: 'Today’s tier mix',
-      tr_short: "Today's Support Zone entries: {n}", tr_short_go: 'View Track Record LIVE', tr_new_badge: "New in today's track record",
+      tr_short: "Today's Support Zone entries · all markets: {n}", tr_short_go: 'View Track Record', tr_new_badge: "New in today's track record", tr_badge: 'TRACKING', delay_badge: 'Holiday · {n}d behind', delay_tip: 'As of an earlier close than the latest session ({d}) — market holiday or delayed data', detail_fullpage: 'Open full page',
       all: 'All',
       search_ph: 'Search name or ticker',
       search_clear: 'Clear search',
@@ -1403,7 +1411,7 @@
       rules_title: 'How it is calculated',
       visitors_today: 'Visitors today', visitors_total: 'Total visitors', visitors_local: 'counted on this device', visitors_live: 'live count',
       detail_back: 'Tier board', detail_save: 'Save scorecard PNG', motion_btn: 'Motion card', loading_market: 'Loading market data…', toast_motion_saved: 'Motion card saved', motion_unsupported: 'This browser cannot record video.', save_hint: 'Download the scorecard PNG or a 7-second motion card video (1080×1350)',
-      detail_share: 'Share on X', detail_copy: 'Copy link', range_sep: '–', share_text: '{name} ({ticker}) · {grade} tier, {score} pts · Support {sup} · Resistance {res} · Exit {exit}', toast_copied: 'Link copied', x_follow: 'Follow Stocktier Global on X', ext_tv: 'TradingView chart', ext_yh: 'Yahoo Finance quote', ext_aria: 'Open external chart & quote',
+      detail_share: 'Share on X', detail_copy: 'Copy link', range_sep: '–', share_text: '{name} ({ticker}) · {grade} tier, {score} pts · Support {sup} · Resistance {res} · Exit {exit}', toast_copied: 'Link copied', x_follow: 'Follow StockTier Global on X', ext_tv: 'TradingView chart', ext_yh: 'Yahoo Finance quote', ext_aria: 'Open external chart & quote',
       lv_support: 'Support zone', lv_resistance: 'Resistance line', lv_exit: 'Downside exit line',
       lv_avg: 'Avg {v}', lv_note: 'Distance vs current price · vs support average {avg}: resistance {res}, exit {exit} · R/R {rr} ({basis}) · if the support zone sits below the exit line, exit is measured from the support-zone low',
       rb_title: 'Reference range', rb_kicker: 'PRICE LEVELS', rb_range: 'Exit — Resistance', rb_exit: 'Exit', rb_support: 'Support', rb_now: 'Now', rb_resistance: 'Resistance', rb_base: 'Base',
@@ -1449,7 +1457,7 @@
       cons_privacy_detail: 'Collected: nickname, sign-in provider, vote/comment activity · Purpose: community voting and comments, abuse prevention · Retention: while the service operates (deleted on request) · You may refuse, but voting and comments will be unavailable.',
       cons_terms_detail: 'The community prohibits trading recommendations, investment advice, market manipulation, abuse and spam. Comments may be stored for moderation and removed without notice for violations. Votes and comments are personal opinions, not investment advice.',
       login_submit: 'Agree and continue',
-      login_note: 'Quick sign-in creates a Stocktier Global community account: your nickname and activity are stored on the server (Cloudflare D1) and shown to all visitors. It never asks for, or signs in with, real X, Google or Apple credentials.',
+      login_note: 'Quick sign-in creates a StockTier Global community account: your nickname and activity are stored on the server (Cloudflare D1) and shown to all visitors. It never asks for, or signs in with, real X, Google or Apple credentials.',
       login_err: 'Sign-in failed. Please try again.',
       login_err_nick: 'Enter a nickname of 1–20 characters.',
       login_err_provider: 'Choose a sign-in provider.',
@@ -1470,7 +1478,7 @@
       foot_extra: 'Tier Movers compares the latest close (T) with the previous session (T-1) using the same engine.',
       foot_nav_title: 'STOCKTIER GUIDES',
       nav_board: 'Tier board', nav_etf: 'ETF Tiers', nav_track_record: 'Track Record', nav_guides: 'Guides', nav_methodology: 'Methodology', nav_glossary: 'Glossary', nav_about: 'About', nav_contact: 'Contact', nav_privacy: 'Privacy', nav_terms: 'Terms', nav_disclaimer: 'Disclaimer',
-      info_lead: 'The {name} page is available on the Stocktier Global website (stocktierglobal.com). The tier-board app shows only the summary.',
+      info_lead: 'The {name} page is available on the StockTier Global website (stocktierglobal.com). The tier-board app shows only the summary.',
       info_open: 'Open {name} on the website',
       info_note: 'Opens the same page of the website in a new window. Your current app screen stays as it is.',
       close_word: 'close', exch_time: 'Exchange time: ', boll_word: 'Bollinger', verdict_word: 'Verdict: ', peer_word: 'peer', vs_peer_word: 'vs', div_yield_word: 'Dividend yield', industry_word: 'industry', rsi_ob: 'overbought watch', rsi_os: 'oversold', rsi_neutral: 'neutral zone', sessions_word: 'sessions', flow_both_days: 'both', flow_single_days: 'single', flow_foreign_streak: 'foreign streak ', png_prev_close: 'Prev close ', png_unified: '5 UNIFIED SCORES', png_points: 'KEY POINTS',
@@ -1480,7 +1488,7 @@
       tagline: 'グローバル定量ティアボード',
       tagline_note: 'この評価は企業価値ではなく、本日のトレンド・需給の状態を示す定量的な参考値です。',
       dist_label: '本日の評価分布',
-      tr_short: '本日のサポートゾーン新規 {n}銘柄', tr_short_go: '実績 LIVE を見る', tr_new_badge: '本日の実績に新規登場',
+      tr_short: '本日 全市場サポートゾーン新規 {n}銘柄', tr_short_go: '実績を見る', tr_new_badge: '本日の実績に新規登場', tr_badge: '追跡中', delay_badge: '休場・遅延 {n}日', delay_tip: '直近の取引日（{d}）より {n}日古い基準日です — 休場・データ遅延', detail_fullpage: 'フルページを開く',
       all: 'すべて',
       search_ph: '銘柄名またはティッカーで検索',
       search_clear: '検索語をクリア',
@@ -1498,7 +1506,7 @@
       rules_title: '算出方法',
       visitors_today: '本日の訪問者', visitors_total: '累計訪問者', visitors_local: 'この端末で集計', visitors_live: 'リアルタイム集計',
       detail_back: 'ティアボード', detail_save: 'スコアカードPNG保存', motion_btn: 'モーションカード', loading_market: '市場データを読み込み中…', toast_motion_saved: 'モーションカードを保存しました', motion_unsupported: 'このブラウザは動画保存に対応していません。', save_hint: 'スコアカードPNGまたは7秒モーションカード動画（1080×1350）として保存して共有できます',
-      detail_share: 'Xでシェア', detail_copy: 'リンクをコピー', range_sep: '〜', share_text: '{name}（{ticker}）{grade}評価 {score}点 · サポート {sup} · レジスタンス {res} · 離脱 {exit}', toast_copied: 'リンクをコピーしました', x_follow: 'XでStocktier Globalをフォロー', ext_tv: 'TradingView チャート', ext_yh: 'Yahoo Finance 相場', ext_aria: '外部チャート・相場を見る',
+      detail_share: 'Xでシェア', detail_copy: 'リンクをコピー', range_sep: '〜', share_text: '{name}（{ticker}）{grade}評価 {score}点 · サポート {sup} · レジスタンス {res} · 離脱 {exit}', toast_copied: 'リンクをコピーしました', x_follow: 'XでStockTier Globalをフォロー', ext_tv: 'TradingView チャート', ext_yh: 'Yahoo Finance 相場', ext_aria: '外部チャート・相場を見る',
       lv_support: 'サポート参考帯', lv_resistance: '上値抵抗参考線', lv_exit: '下値離脱参考線',
       lv_avg: '平均 {v}', lv_note: '現在値比の距離 · サポート参考帯平均 {avg} 比：レジスタンス {res}・離脱 {exit} · リスクリワード {rr}（{basis}） · サポート参考帯が離脱線より下にある場合、下値離脱はサポート参考帯の下限基準',
       rb_title: '参考レンジ', rb_kicker: 'PRICE LEVELS', rb_range: '下値離脱 — 上値抵抗', rb_exit: '下値離脱', rb_support: 'サポート参考帯', rb_now: '現在値', rb_resistance: '上値抵抗', rb_base: '基準',
@@ -1544,7 +1552,7 @@
       cons_privacy_detail: '収集項目：ニックネーム、簡単ログイン提供元、投票・コメント参加記録 · 収集目的：コミュニティの投票・コメント機能の提供、不正参加の防止 · 保有期間：サービス運営期間内（退会申請時は即時破棄） · 同意を拒否できますが、拒否すると投票・コメントへの参加が制限されます。',
       cons_terms_detail: 'コミュニティでは売買推奨・投資助言・相場操縦・暴言・広告目的の投稿を禁止します。書かれたコメントはサービス運営目的で閲覧・保管されることがあり、違反時は事前の通知なく削除されることがあります。投票とコメントは個人の意見であり、投資判断の根拠にはなりません。',
       login_submit: '同意して始める',
-      login_note: '簡単ログインはStocktier Globalのコミュニティアカウントです。ニックネームと参加記録はサーバー（Cloudflare D1）に保存され、すべての訪問者に表示されます。実際のX・Google・Appleアカウントのパスワードを求めたり、それらのアカウントでログインしたりすることはありません。',
+      login_note: '簡単ログインはStockTier Globalのコミュニティアカウントです。ニックネームと参加記録はサーバー（Cloudflare D1）に保存され、すべての訪問者に表示されます。実際のX・Google・Appleアカウントのパスワードを求めたり、それらのアカウントでログインしたりすることはありません。',
       login_err: 'ログインに失敗しました。しばらくしてからもう一度お試しください。',
       login_err_nick: 'ニックネームを1〜20文字で入力してください。',
       login_err_provider: 'ログイン提供元を選択してください。',
@@ -1565,7 +1573,7 @@
       foot_extra: '格付変動(Tier Movers)は最新終値日(T)と前営業日(T-1)を同じエンジンで計算した結果です。',
       foot_nav_title: 'STOCKTIER 案内',
       nav_board: 'ティアボード', nav_etf: 'ETFティア', nav_track_record: '実績', nav_guides: 'ガイド', nav_methodology: '算出方法', nav_glossary: '指標用語集', nav_about: '紹介', nav_contact: 'お問い合わせ', nav_privacy: 'プライバシーポリシー', nav_terms: '利用規約', nav_disclaimer: '投資上の注意・免責',
-      info_lead: '{name} ページは Stocktier Global ウェブサイト(stocktierglobal.com)でご覧いただけます。ティアボードアプリでは要約のみを提供します。',
+      info_lead: '{name} ページは StockTier Global ウェブサイト(stocktierglobal.com)でご覧いただけます。ティアボードアプリでは要約のみを提供します。',
       info_open: '{name} をウェブサイトで開く',
       info_note: '新しいウィンドウでウェブサイトの同じページが開きます。ご覧中のアプリ画面はそのまま保持されます。',
       close_word: '終値', exch_time: '取引所時間帯：', boll_word: 'ボリンジャー', verdict_word: '判定：', peer_word: '平均', vs_peer_word: '比', div_yield_word: '配当利回り', industry_word: '業種', rsi_ob: '過熱警戒', rsi_os: '売られ過ぎ', rsi_neutral: '中立圏', sessions_word: '営業日', flow_both_days: '同時', flow_single_days: '単独', flow_foreign_streak: '外国人連続純買い ', png_prev_close: '前日終値 ', png_unified: '5大統合スコア', png_points: '主要ポイント',
@@ -1575,7 +1583,7 @@
       tagline: '全球量化分级看板',
       tagline_note: '该等级反映的是今日的趋势与资金状态，而非企业价值，仅供量化参考。',
       dist_label: '今日等级分布',
-      tr_short: '今日支撑区新进 {n}只', tr_short_go: '查看战绩 LIVE', tr_new_badge: '今日战绩新进',
+      tr_short: '今日全市场支撑区新进 {n}只', tr_short_go: '查看战绩', tr_new_badge: '今日战绩新进', tr_badge: '追踪中', delay_badge: '休市 · 延迟 {n} 天', delay_tip: '基准日比最近交易日（{d}）早 {n} 天 — 市场休市或数据延迟', detail_fullpage: '打开完整页面',
       all: '全部',
       search_ph: '搜索名称或代码',
       search_clear: '清除搜索词',
@@ -1593,7 +1601,7 @@
       rules_title: '如何计算',
       visitors_today: '今日访客', visitors_total: '累计访客', visitors_local: '本设备统计', visitors_live: '实时统计',
       detail_back: '分级看板', detail_save: '保存评分卡PNG', motion_btn: '动态卡片', loading_market: '正在加载市场数据…', toast_motion_saved: '已保存动态卡片', motion_unsupported: '此浏览器不支持录制视频。', save_hint: '可将评分卡保存为图片或 7 秒动态卡片视频（1080×1350）并分享',
-      detail_share: '分享到 X', detail_copy: '复制链接', range_sep: '~', share_text: '{name}（{ticker}）{grade}级 {score}分 · 支撑 {sup} · 阻力 {res} · 离场 {exit}', toast_copied: '已复制链接', x_follow: '在 X 关注 Stocktier Global', ext_tv: 'TradingView 图表', ext_yh: 'Yahoo Finance 行情', ext_aria: '查看外部图表与行情',
+      detail_share: '分享到 X', detail_copy: '复制链接', range_sep: '~', share_text: '{name}（{ticker}）{grade}级 {score}分 · 支撑 {sup} · 阻力 {res} · 离场 {exit}', toast_copied: '已复制链接', x_follow: '在 X 关注 StockTier Global', ext_tv: 'TradingView 图表', ext_yh: 'Yahoo Finance 行情', ext_aria: '查看外部图表与行情',
       lv_support: '支撑参考区', lv_resistance: '上方阻力参考线', lv_exit: '下行离场参考线',
       lv_avg: '均值 {v}', lv_note: '相对现价的距离 · 较支撑参考区均值 {avg}：阻力 {res}·离场 {exit} · 盈亏比 {rr}（{basis}） · 若支撑参考区位于离场线下方，下行离场以支撑参考区下沿为基准',
       rb_title: '参考区间', rb_kicker: 'PRICE LEVELS', rb_range: '下行离场 — 上方阻力', rb_exit: '下行离场', rb_support: '支撑参考区', rb_now: '现价', rb_resistance: '上方阻力', rb_base: '基准',
@@ -1639,7 +1647,7 @@
       cons_privacy_detail: '收集项目：昵称、简单登录提供方、投票·评论参与记录 · 收集目的：提供社区投票·评论功能及防止不当参与 · 保存期限：服务运营期间内（申请退出时立即销毁） · 您可以拒绝同意，但拒绝后将无法参与投票·评论。',
       cons_terms_detail: '社区禁止买卖推荐、投资建议、操纵行情、辱骂及广告内容。发表的评论可能为服务运营目的被查阅和保存，违规时可能不经通知予以删除。投票与评论仅为个人观点，不能作为投资判断依据。',
       login_submit: '同意并开始',
-      login_note: '简单登录即创建 Stocktier Global 社区账号：昵称与参与记录会保存在服务器（Cloudflare D1）并向所有访客展示。不会要求真实的 X、Google、Apple 账号密码，也不会登录这些账号。',
+      login_note: '简单登录即创建 StockTier Global 社区账号：昵称与参与记录会保存在服务器（Cloudflare D1）并向所有访客展示。不会要求真实的 X、Google、Apple 账号密码，也不会登录这些账号。',
       login_err: '登录失败，请稍后重试。',
       login_err_nick: '请输入1~20个字符的昵称。',
       login_err_provider: '请选择登录提供方。',
@@ -1660,21 +1668,21 @@
       foot_extra: '等级变动(Tier Movers)为最新收盘日(T)与上一交易日(T-1)用同一引擎计算的结果。',
       foot_nav_title: 'STOCKTIER 指南',
       nav_board: '分级看板', nav_etf: 'ETF分级', nav_track_record: '战绩', nav_guides: '研究指南', nav_methodology: '计算方法', nav_glossary: '指标词典', nav_about: '关于', nav_contact: '联系我们', nav_privacy: '隐私政策', nav_terms: '服务条款', nav_disclaimer: '投资提示·免责声明',
-      info_lead: '{name} 页面可在 Stocktier Global 网站(stocktierglobal.com)查看。分级看板应用仅提供摘要。',
+      info_lead: '{name} 页面可在 StockTier Global 网站(stocktierglobal.com)查看。分级看板应用仅提供摘要。',
       info_open: '在网站打开 {name}',
       info_note: '将在新窗口打开网站的同一页面，当前应用画面保持不变。',
       close_word: '收盘', exch_time: '交易所时区：', boll_word: '布林带', verdict_word: '判定：', peer_word: '平均', vs_peer_word: '较', div_yield_word: '股息率', industry_word: '行业', rsi_ob: '超买警戒', rsi_os: '超卖', rsi_neutral: '中性区间', sessions_word: '个交易日', flow_both_days: '同步', flow_single_days: '单边', flow_foreign_streak: '外资连续净买入 ', png_prev_close: '前收盘 ', png_unified: '5 大综合评分', png_points: '核心看点',
       x_country: '国家·市场', x_lang: '语言', x_indices: '市场指数', x_grade_filter: '等级筛选', x_rules: '计算规则', x_foot_nav: '网站指南', x_detail: '标的详情', x_back: '返回分级看板', x_card: '量化评分卡', x_basis: '计算依据', x_providers: '登录提供方', x_close: '关闭'
     },
     id: {
-      tagline: 'Papan tieri kuantitatif global',
-      tagline_note: 'Tieri ini mencerminkan kondisi tren dan arus volume hari ini, bukan nilai perusahaan — referensi kuantitatif.',
-      dist_label: 'Komposisi tieri hari ini',
-      tr_short: 'Entri Support Zone hari ini: {n}', tr_short_go: 'Lihat Track Record LIVE', tr_new_badge: 'Baru di track record hari ini',
+      tagline: 'Papan tier kuantitatif global',
+      tagline_note: 'Tier ini mencerminkan kondisi tren dan arus volume hari ini, bukan nilai perusahaan — referensi kuantitatif.',
+      dist_label: 'Komposisi tier hari ini',
+      tr_short: 'Entri Support Zone hari ini · semua pasar: {n}', tr_short_go: 'Lihat Rekam Jejak', tr_new_badge: 'Baru di track record hari ini', tr_badge: 'Melacak', delay_badge: 'Libur · tertunda {n} hari', delay_tip: 'Tanggal dasar {n} hari lebih lama dari sesi terbaru ({d}) — libur pasar atau data tertunda', detail_fullpage: 'Buka halaman lengkap',
       all: 'Semua',
       search_ph: 'Cari nama atau ticker',
       search_clear: 'Hapus pencarian',
-      movers_title: 'Pergeseran Tieri', movers_sub: 'Perubahan peringkat vs penutupan sebelumnya (T-1)', movers_short: 'vs T-1', movers_empty: 'Tidak ada perubahan peringkat vs sesi sebelumnya.',
+      movers_title: 'Pergeseran Tier', movers_sub: 'Perubahan peringkat vs penutupan sebelumnya (T-1)', movers_short: 'vs T-1', movers_empty: 'Tidak ada perubahan peringkat vs sesi sebelumnya.',
       movers_up: 'Naik', movers_down: 'Turun',
       result_all: 'Semua {n} instrumen', result_shown: 'Menampilkan {n}', sort: 'Urut kap. pasar tertinggi',
       no_result: 'Tidak ada hasil. Periksa nama atau ticker.',
@@ -1682,13 +1690,13 @@
       tier_A_desc: 'Tren dan arus volume yang baik',
       tier_B_desc: 'Netral — arah masih perlu konfirmasi',
       tier_C_desc: 'Tren lemah, minat volume menurun',
-      tier_S_empty: 'Tidak ada saham tieri S hari ini. Tieri S memerlukan skor terpadu v8 95:5 ≥ batas tetap pasar ini (Korea 77.33, pasar lain 72.42). Lihat tieri di bawah.',
-      tier_empty: 'Tidak ada instrumen tieri {g} yang cocok dengan filter.',
+      tier_S_empty: 'Tidak ada saham tier S hari ini. Tier S memerlukan skor terpadu v8 95:5 ≥ batas tetap pasar ini (Korea 77.33, pasar lain 72.42). Lihat tier di bawah.',
+      tier_empty: 'Tidak ada instrumen tier {g} yang cocok dengan filter.',
       cnt_names: 'saham', score_pts: 'poin', idx_trend_grade: 'Peringkat tren',
       rules_title: 'Cara perhitungan',
       visitors_today: 'Pengunjung hari ini', visitors_total: 'Total pengunjung', visitors_local: 'dihitung di perangkat ini', visitors_live: 'hitungan langsung',
-      detail_back: 'Papan tieri', detail_save: 'Simpan PNG skor', motion_btn: 'Kartu gerak', loading_market: 'Memuat data pasar…', toast_motion_saved: 'Kartu gerak disimpan', motion_unsupported: 'Browser ini tidak dapat merekam video.', save_hint: 'Unduh kartu skor PNG atau video kartu gerak 7 detik (1080×1350)',
-      detail_share: 'Bagikan di X', detail_copy: 'Salin tautan', range_sep: '–', share_text: '{name} ({ticker}) · tieri {grade}, {score} poin · Support {sup} · Resistance {res} · Exit {exit}', toast_copied: 'Tautan disalin', x_follow: 'Ikuti Stocktier Global di X', ext_tv: 'Grafik TradingView', ext_yh: 'Kutipan Yahoo Finance', ext_aria: 'Buka grafik & kuotasi eksternal',
+      detail_back: 'Papan tier', detail_save: 'Simpan PNG skor', motion_btn: 'Kartu gerak', loading_market: 'Memuat data pasar…', toast_motion_saved: 'Kartu gerak disimpan', motion_unsupported: 'Browser ini tidak dapat merekam video.', save_hint: 'Unduh kartu skor PNG atau video kartu gerak 7 detik (1080×1350)',
+      detail_share: 'Bagikan di X', detail_copy: 'Salin tautan', range_sep: '–', share_text: '{name} ({ticker}) · tier {grade}, {score} poin · Support {sup} · Resistance {res} · Exit {exit}', toast_copied: 'Tautan disalin', x_follow: 'Ikuti StockTier Global di X', ext_tv: 'Grafik TradingView', ext_yh: 'Kutipan Yahoo Finance', ext_aria: 'Buka grafik & kuotasi eksternal',
       lv_support: 'Zona support', lv_resistance: 'Garis resistance', lv_exit: 'Garis exit bawah',
       lv_avg: 'Rata-rata {v}', lv_note: 'Jarak vs harga saat ini · vs rata-rata support {avg}: resistance {res}, exit {exit} · R/R {rr} ({basis}) · jika zona support berada di bawah garis exit, exit dihitung dari batas bawah zona support',
       rb_title: 'Rentang referensi', rb_kicker: 'PRICE LEVELS', rb_range: 'Exit — Resistance', rb_exit: 'Exit', rb_support: 'Support', rb_now: 'Harga', rb_resistance: 'Resistance', rb_base: 'Dasar',
@@ -1714,12 +1722,12 @@
       m_bb: 'Bollinger (20,2)', m_bb_mid: 'tengah', m_high60: 'Tertinggi 60 hari', m_high60_sub: '{v} vs puncak', m_low20: 'Terendah 20 hari', m_high20: 'Tertinggi 20 hari',
       m_valuation: 'PER / PBR', m_div: 'Imbal hasil dividen', m_flow: 'Arus investor (5 sesi)', m_flow_us: 'Tren nilai transaksi', m_flow_vol: 'Rasio nilai transaksi',
       m_rs: 'Imbal hasil lebih vs indeks', m_rs_20: '20 hari vs {b}', m_rr: 'Risk / reward', m_rr_sub: 'rata-rata support · resistance · exit',
-      m_res_basis: 'Basis resistance', m_sup_basis: 'Basis support', m_hist: 'Hari perdagangan sejak IPO', m_prev: 'Skor / tieri sebelumnya (T-1)',
+      m_res_basis: 'Basis resistance', m_sup_basis: 'Basis support', m_hist: 'Hari perdagangan sejak IPO', m_prev: 'Skor / tier sebelumnya (T-1)',
       m_dist: 'Jarak vs harga saat ini', m_dist_sub: 'vs rata-rata support · resistance {res} · exit {exit}', m_rr_close: 'dari penutupan {v}', lv_res_short: 'Resistance', lv_exit_short: 'Exit',
       hist_new: 'IPO baru — sebagian indikator jangka panjang terbatas', hist_ok: 'Riwayat lengkap',
       val_loss: 'Merugi / n/a',
       community_title: 'Komunitas',
-      vote_q: 'Apakah Anda setuju dengan tieri {tier} ini?',
+      vote_q: 'Apakah Anda setuju dengan tier {tier} ini?',
       vote_agree: 'Setuju', vote_disagree: 'Tidak setuju', vote_total: '{n} suara', vote_mine: 'Suara Anda: {v}', vote_none: 'Belum ada suara',
       vote_login_hint: 'Masuk untuk memberi suara dan komentar',
       cmt_title: 'Komentar', cmt_ph: 'Bagikan pandangan Anda tentang saham ini (maks. 500 karakter)', cmt_submit: 'Kirim komentar',
@@ -1734,7 +1742,7 @@
       cons_privacy_detail: 'Data yang dikumpulkan: nama panggilan, penyedia masuk, aktivitas suara/komentar · Tujuan: voting dan komentar komunitas, pencegahan penyalahgunaan · Retensi: selama layanan beroperasi (dihapus atas permintaan) · Anda dapat menolak, tetapi voting dan komentar tidak tersedia.',
       cons_terms_detail: 'Komunitas melarang rekomendasi transaksi, nasihat investasi, manipulasi pasar, pelecehan, dan spam. Komentar dapat disimpan untuk moderasi dan dihapus tanpa pemberitahuan bila melanggar. Suara dan komentar adalah opini pribadi, bukan nasihat investasi.',
       login_submit: 'Setuju dan lanjutkan',
-      login_note: 'Masuk cepat membuat akun komunitas Stocktier Global: nama panggilan dan aktivitas Anda disimpan di server (Cloudflare D1) dan terlihat oleh semua pengunjung. Layanan ini tidak pernah meminta atau memakai kredensial X, Google, Kakao, atau Naver asli.',
+      login_note: 'Masuk cepat membuat akun komunitas StockTier Global: nama panggilan dan aktivitas Anda disimpan di server (Cloudflare D1) dan terlihat oleh semua pengunjung. Layanan ini tidak pernah meminta atau memakai kredensial X, Google, Kakao, atau Naver asli.',
       login_err: 'Gagal masuk. Silakan coba lagi.',
       login_err_nick: 'Masukkan nama panggilan 1–20 karakter.',
       login_err_provider: 'Pilih penyedia masuk.',
@@ -1752,14 +1760,14 @@
       toast_login: 'Selamat datang, {nick}',
       prov_label_kakao: 'Kakao', prov_label_naver: 'Naver', prov_label_google: 'Google', prov_label_x: 'X', prov_label_apple: 'Apple',
       card_disclaimer: 'Referensi kuantitatif dari data pasar publik, bukan nasihat investasi atau rekomendasi. Keputusan akhir ada pada investor.',
-      foot_extra: 'Pergeseran Tieri membandingkan penutupan terbaru (T) dengan sesi sebelumnya (T-1) memakai mesin yang sama.',
+      foot_extra: 'Pergeseran Tier membandingkan penutupan terbaru (T) dengan sesi sebelumnya (T-1) memakai mesin yang sama.',
       foot_nav_title: 'PANDUAN STOCKTIER',
-      nav_board: 'Papan Tieri', nav_etf: 'Tieri ETF', nav_track_record: 'Rekam Jejak', nav_guides: 'Panduan', nav_methodology: 'Metodologi', nav_glossary: 'Glosarium', nav_about: 'Tentang', nav_contact: 'Kontak', nav_privacy: 'Privasi', nav_terms: 'Ketentuan', nav_disclaimer: 'Penafian',
-      info_lead: 'Halaman {name} tersedia di situs Stocktier Global (stocktierglobal.com). Aplikasi papan tieri hanya menampilkan ringkasan.',
+      nav_board: 'Papan Tier', nav_etf: 'Tier ETF', nav_track_record: 'Rekam Jejak', nav_guides: 'Panduan', nav_methodology: 'Metodologi', nav_glossary: 'Glosarium', nav_about: 'Tentang', nav_contact: 'Kontak', nav_privacy: 'Privasi', nav_terms: 'Ketentuan', nav_disclaimer: 'Penafian',
+      info_lead: 'Halaman {name} tersedia di situs StockTier Global (stocktierglobal.com). Aplikasi papan tier hanya menampilkan ringkasan.',
       info_open: 'Buka {name} di situs web',
       info_note: 'Membuka halaman yang sama di situs web pada jendela baru. Layar aplikasi Anda tetap seperti saat ini.',
       close_word: 'tutup', exch_time: 'Waktu bursa: ', boll_word: 'Bollinger', verdict_word: 'Putusan: ', peer_word: 'sebanding', vs_peer_word: 'vs', div_yield_word: 'Imbal hasil dividen', industry_word: 'industri', rsi_ob: 'waspada overbought', rsi_os: 'oversold', rsi_neutral: 'zona netral', sessions_word: 'sesi', flow_both_days: 'gabungan', flow_single_days: 'tunggal', flow_foreign_streak: 'asing beli bersih ', png_prev_close: 'Penutupan sblm ', png_unified: '5 SKOR TERPADU', png_points: 'POIN KUNCI',
-      x_country: 'Negara / Pasar', x_lang: 'Bahasa', x_indices: 'Indeks pasar', x_grade_filter: 'Filter tieri', x_rules: 'Aturan penilaian', x_foot_nav: 'Panduan situs', x_detail: 'Detail saham', x_back: 'Kembali ke papan tieri', x_card: 'Kartu skor kuantitatif', x_basis: 'Dasar perhitungan', x_providers: 'Penyedia masuk', x_close: 'Tutup'
+      x_country: 'Negara / Pasar', x_lang: 'Bahasa', x_indices: 'Indeks pasar', x_grade_filter: 'Filter tier', x_rules: 'Aturan penilaian', x_foot_nav: 'Panduan situs', x_detail: 'Detail saham', x_back: 'Kembali ke papan tier', x_card: 'Kartu skor kuantitatif', x_basis: 'Dasar perhitungan', x_providers: 'Penyedia masuk', x_close: 'Tutup'
     }
   };
 
@@ -1889,14 +1897,14 @@
       vp: 'S diberikan kepada saham dengan setup tren & arus terkuat saat ini.',
       asof_close: 'Penutupan {d}',
       nl_eyebrow: 'StockTier Daily',
-      nl_home_title: 'Penggerak tieri harian, di inbox Anda.',
-      nl_home_desc: 'Satu email setiap hari pasar: saham mana yang berubah tieri dan mengapa. Gratis, tanpa spam, bisa berhenti kapan saja.',
+      nl_home_title: 'Penggerak tier harian, di inbox Anda.',
+      nl_home_desc: 'Satu email setiap hari pasar: saham mana yang berubah tier dan mengapa. Gratis, tanpa spam, bisa berhenti kapan saja.',
       nl_home_btn: 'Dapatkan penggerak harian',
       nl_ph: 'alamat email',
       nl_note: 'Dengan mendaftar Anda menerima email StockTier Daily. Pengiriman ditangani Buttondown; Anda bisa berhenti kapan saja lewat tautan di bagian bawah email.',
       vol_low: 'Volatilitas Rendah', vol_med: 'Volatilitas Sedang', vol_high: 'Volatilitas Tinggi',
       vp_disc: 'Referensi kuantitatif dari data pasar publik — bukan nasihat investasi.',
-      c_note: 'Banyak tieri C itu normal — tieri memakai batas skor tetap per pasar, hanya saham di atas batas yang mencapai A atau S.',
+      c_note: 'Banyak tier C itu normal — tier memakai batas skor tetap per pasar, hanya saham di atas batas yang mencapai A atau S.',
       next_update: 'Pembaruan berikutnya', your_time: 'waktu Anda',
       sort_score: 'Skor', sort_chg: '% Ubah', sort_cap: 'Kap. pasar', x_sort: 'Urutkan',
       watch: 'Daftar pantau', watch_add: 'Tambah ke daftar pantau', watch_remove: 'Hapus dari daftar pantau',
@@ -2091,6 +2099,43 @@
   function $(id) { return document.getElementById(id); }
   function esc(s) { var out = String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]; }); return (state.lang === 'zh' && useHant()) ? toHant(out) : out; }
   function group3(n) { var v = Math.round(Number(n)); return String(Math.abs(v)).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+  /* EN 화면 — 미국식 날짜 표기(Dec 29, 2026)와 미국 동부시간(ET) */
+  var US_MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  function usDate(iso) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(iso || ''));
+    if (!m) return String(iso || '');
+    return US_MONTHS[Number(m[2]) - 1] + ' ' + Number(m[3]) + ', ' + m[1];
+  }
+  function fmtDate(iso) { return state.lang === 'en' ? usDate(iso) : String(iso || ''); }
+  function fmtTimeInTZ(d, tz) {
+    try {
+      var parts = new Intl.DateTimeFormat('en-GB', { timeZone: tz, hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(d);
+      var hh = '', mm = '';
+      for (var i = 0; i < parts.length; i++) { if (parts[i].type === 'hour') hh = parts[i].value; if (parts[i].type === 'minute') mm = parts[i].value; }
+      return hh + ':' + mm;
+    } catch (e) {
+      var u = new Date(d.getTime() - 5 * 3600 * 1000);
+      return (u.getUTCHours() < 10 ? '0' : '') + u.getUTCHours() + ':' + (u.getUTCMinutes() < 10 ? '0' : '') + u.getUTCMinutes();
+    }
+  }
+  function latestMarketDate() {
+    var mx = '';
+    ORDER.forEach(function (k) { var d = (META.markets[k] || {}).base_date; if (d && d > mx) mx = d; });
+    return mx;
+  }
+  function dayDiff(a, b) {
+    try { return Math.round((Date.parse(a + 'T00:00:00Z') - Date.parse(b + 'T00:00:00Z')) / 86400000); } catch (e) { return 0; }
+  }
+  /* 직전 거래일 대비 2일 이상 지연(휴장 등)된 시장 — 기준일 옆 짧은 배지 */
+  function renderDelayBadge(m) {
+    var el = $('asOfDelay'); if (!el) return;
+    var b = m && m.base_date, latest = latestMarketDate();
+    var n = (b && latest) ? dayDiff(latest, b) : 0;
+    if (n < 2) { el.hidden = true; el.textContent = ''; return; }
+    el.hidden = false;
+    el.textContent = t('delay_badge', { n: n });
+    el.title = t('delay_tip', { n: n, d: fmtDate(latest) });
+  }
   function dec(n, d) { var v = Number(n); if (!isFinite(v)) return '-'; return v.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d }); }
   /* 통화별 표시 — 신규 6개국(TWD·INR·CAD·AUD·IDR) + 유럽 종목별 통화(EUR·GBP·CHF·DKK·SEK·NOK) */
   var CUR = {
@@ -2486,7 +2531,7 @@
     }
     var m = curMeta(); var ix = (MKTS[state.country] || {}).indices || [];
     var sub = $('brandSub');
-    if (sub && m.base_date) sub.textContent = 'stocktierglobal.com · ' + String(m.base_date).slice(5) + ' ' + t('close_word');
+    if (sub && m.base_date) sub.textContent = 'stocktierglobal.com · ' + (state.lang === 'en' ? (US_MONTHS[Number(String(m.base_date).slice(5, 7)) - 1] + ' ' + Number(String(m.base_date).slice(8, 10))) : String(m.base_date).slice(5)) + ' ' + t('close_word');
     var bar = $('indexBar'); bar.className = 'index-bar' + (ix.length === 1 ? ' n1' : (ix.length === 2 ? ' n2' : ''));
     bar.innerHTML = ix.map(function (i) {
       var n = langField(i, 'name') || i.name;
@@ -2500,7 +2545,8 @@
         '<span class="ix-close mono">' + dec(i.close, 2) + '</span>' +
         '<span class="ix-chg ' + cls(i.change_pct) + '">' + arrow(i.change_pct) + ' ' + dec(i.change, Math.abs(i.change) >= 100 ? 0 : 2) + ' (' + pct(i.change_pct) + ')</span></div>';
     }).join('');
-    $('asOf').textContent = t('asof_close', { d: m.base_date || '' });
+    $('asOf').textContent = t('asof_close', { d: fmtDate(m.base_date || '') });
+    renderDelayBadge(m);
     var nu = $('nextUpdate'); if (nu) nu.textContent = nextUpdateText(state.country, m);
     var vp = $('valueProp'); if (vp) vp.textContent = t('vp');
     var ph = $('search'); ph.placeholder = t('search_ph'); ph.setAttribute('aria-label', t('search_ph'));
@@ -2556,6 +2602,8 @@
   function nextUpdateText(mk, m) {
     var d = nextRunUTC(mk, Date.now()); if (!d) return '';
     function p(x) { return (x < 10 ? '0' : '') + x; }
+    /* EN 화면: 기기 시간대(KST 등) 대신 미국 동부시간(ET)으로 표시 */
+    if (state.lang === 'en') return t('next_update') + ' ' + fmtTimeInTZ(d, 'America/New_York') + ' ET';
     var tz = localTzShort(d);
     return t('next_update') + ' ' + p(d.getHours()) + ':' + p(d.getMinutes()) + (tz ? ' ' + tz : '');
   }
@@ -2977,7 +3025,7 @@
     if (bs) {
       var bt = $('brandEtfTxt'); if (bt) bt.textContent = t('nav_etf');
       bs.setAttribute('href', (mini ? SITE_ORIGIN + 'etf/' : 'etf/') + q);
-      bs.setAttribute('aria-label', 'Stocktier ETF — ' + t('nav_etf'));
+      bs.setAttribute('aria-label', 'StockTier ETF — ' + t('nav_etf'));
     }
     var items = [
       { key: 'nav_board', href: mini ? '#' : 'index.html', cur: true },
@@ -2994,7 +3042,7 @@
       var trLive = it.foot === 'track-record';
       html += '<a href="' + esc(it.href) + '"' + (it.cur ? ' aria-current="page"' : '') + (it.foot ? ' data-foot="' + it.foot + '"' : '') +
         (trLive ? ' class="tr-live"' : '') + '>' + esc(t(it.key)) +
-        (trLive ? '<span class="tr-live-badge" aria-hidden="true"><i></i>LIVE</span>' : '') + '</a>';
+        (trLive ? '<span class="tr-live-badge" aria-hidden="true"><i></i>' + esc(t('tr_badge')) + '</span>' : '') + '</a>';
     }
     el.innerHTML = html;
   }
@@ -3023,7 +3071,7 @@
     $('rules').innerHTML = '<h2>' + esc(t('rules_title')) + '</h2><ul>' + items + '</ul>' +
       '<p style="margin:8px 0 0">' + esc(langField(m, 'data_note')) + '</p>' +
       (extra ? '<p style="margin:6px 0 0">' + esc(extra) + '</p>' : '');
-    $('footDisclaimer').textContent = langField(META, 'disclaimer') + ' · ' + t('foot_extra') + ' · Stocktier Global · stocktierglobal.com';
+    $('footDisclaimer').textContent = langField(META, 'disclaimer') + ' · ' + t('foot_extra') + ' · StockTier Global · stocktierglobal.com';
     renderTopNav();
     renderFootNav();
   }
@@ -3702,7 +3750,7 @@
       '<div class="card-rail">' +
         '<div class="grade-badge-lg" aria-label="grade ' + s.grade + '"><span class="gb-letter">' + s.grade + '</span><span class="gb-label">' + esc(t('tier_word')) + '</span></div>' +
         gauge +
-        '<div class="card-asof mono">' + esc(t('as_of')) + ' ' + esc(s.base_date) + '</div>' +
+        '<div class="card-asof mono">' + esc(t('as_of')) + ' ' + esc(fmtDate(s.base_date)) + '</div>' +
       '</div>' +
     '</div>' +
     rangeBarHTML(s) +
@@ -3712,7 +3760,7 @@
     '<div class="card-sec-title">' + esc(t('sec_points')) + '</div><div class="points">' + pts + '</div>' +
     extLinksHTML(s) +
     '<div class="card-foot">' + esc(t('card_disclaimer')) + '</div>' +
-    '<div class="card-brand"><span>STOCKTIER GLOBAL · stocktierglobal.com</span><span>' + esc(t('as_of')) + ' ' + esc(s.base_date) + '</span></div>';
+    '<div class="card-brand"><span>STOCKTIER GLOBAL · stocktierglobal.com</span><span>' + esc(t('as_of')) + ' ' + esc(fmtDate(s.base_date)) + '</span></div>';
   }
 
   function judgeText(s, k) {
@@ -3920,6 +3968,15 @@
     var mf = $('motionFile'); if (mf) { mf.hidden = true; }
     $('shareXLabel').textContent = t('detail_share');
     $('copyLinkLabel').textContent = t('detail_copy');
+    var fp = $('fullPageLink');
+    if (fp) {
+      var fpmk = String((s.market_key || (state.detail && state.detail.mk) || state.country) || '').toLowerCase();
+      var fpurl = SITE_ORIGIN + fpmk + '/' + encodeURIComponent(s.ticker) + '/?lang=' + state.lang + ((state.lang === 'zh' && useHant()) ? '&hant=1' : '');
+      fp.setAttribute('href', fpurl);
+      fp.setAttribute('aria-label', t('detail_fullpage') + ' — ' + nm(s));
+      fp.title = t('detail_fullpage');
+    }
+    var fpl = $('fullPageLabel'); if (fpl) fpl.textContent = t('detail_fullpage');
     var sx = $('shareXBtn');
     if (sx) { var sh = shareInfo(s); sx.href = sh.intent; sx.setAttribute('aria-label', t('detail_share') + ' — ' + nm(s)); }
     var dl = $('detailLang'); if (dl) { var dlv = (state.lang === 'zh' && useHant()) ? 'zh-hant' : state.lang; if (dl.tagName === 'SELECT') dl.value = dlv; else dl.textContent = LANG_NAME[state.lang] || state.lang; }
@@ -4665,7 +4722,7 @@
     ctx.textAlign = 'center'; ctx.fillStyle = '#ffffff'; ctx.font = '800 ' + m.scoreFs + 'px ' + MONO; ctx.fillText(fmtScore(s.score), cx, scoreY);
     ctx.fillStyle = '#94A3B8'; ctx.font = '700 ' + m.capFs + 'px ' + MONO; ctx.fillText('/ 100', cx, scoreY + Math.round(m.capFs * 1.3));
     ctx.textAlign = 'right'; ctx.fillStyle = '#94A3B8'; ctx.font = '700 ' + m.asOfFs + 'px ' + MONO;
-    ctx.fillText(t('as_of') + ' ' + s.base_date, W - PAD, plan.asOfY);
+    ctx.fillText(t('as_of') + ' ' + fmtDate(s.base_date), W - PAD, plan.asOfY);
 
     /* ---- left column ---- */
     var lx = PAD;
@@ -4724,7 +4781,7 @@
     ctx.fillStyle = '#FACC15'; ctx.fillText('GLOBAL', PAD + wb + 8, H - 24);
     var wg = ctx.measureText('GLOBAL').width;
     ctx.fillStyle = '#64748B'; ctx.fillText(' · stocktierglobal.com · X @Stocktierglobal', PAD + wb + wg + 8, H - 24);
-    ctx.fillStyle = '#64748B'; ctx.textAlign = 'right'; ctx.fillText(t('as_of') + ' ' + s.base_date, W - PAD, H - 24);
+    ctx.fillStyle = '#64748B'; ctx.textAlign = 'right'; ctx.fillText(t('as_of') + ' ' + fmtDate(s.base_date), W - PAD, H - 24);
     ctx.textAlign = 'left';
   }
   /* ================= Motion tier card (Canvas 1080×1350, 30fps, MediaRecorder) =================
@@ -5230,7 +5287,7 @@
     if (asOfE > 0) {
       ctx.save(); ctx.globalAlpha = asOfE; ctx.translate(0, 8 * (1 - asOfE));
       ctx.textAlign = 'right'; ctx.fillStyle = '#94A3B8'; ctx.font = '700 ' + m.asOfFs + 'px ' + MONO;
-      ctx.fillText(t('as_of') + ' ' + s.base_date, W - PAD, plan.asOfY);
+      ctx.fillText(t('as_of') + ' ' + fmtDate(s.base_date), W - PAD, plan.asOfY);
       ctx.restore();
     }
 
@@ -5375,7 +5432,7 @@
       ctx.fillStyle = '#FACC15'; ctx.fillText('GLOBAL', PAD + wb + 8, H - 24);
       var wg = ctx.measureText('GLOBAL').width;
       ctx.fillStyle = '#64748B'; ctx.fillText(' · stocktierglobal.com · X @Stocktierglobal', PAD + wb + wg + 8, H - 24);
-      ctx.fillStyle = '#64748B'; ctx.textAlign = 'right'; ctx.fillText(t('as_of') + ' ' + s.base_date, W - PAD, H - 24);
+      ctx.fillStyle = '#64748B'; ctx.textAlign = 'right'; ctx.fillText(t('as_of') + ' ' + fmtDate(s.base_date), W - PAD, H - 24);
       ctx.textAlign = 'left';
       ctx.restore();
     }
@@ -5672,7 +5729,7 @@
       var type = (rec.mimeType || mime || 'video/webm').split(';')[0];
       var ext = type.indexOf('mp4') >= 0 ? 'mp4' : 'webm';
       var blob = new Blob(chunks, { type: type });
-      var filename = 'StocktierGlobal_motion_' + s.ticker + '_' + s.base_date + '.' + ext;
+      var filename = 'StockTierGlobal_motion_' + s.ticker + '_' + s.base_date + '.' + ext;
       function deliver(out) {
         if (!out || !out.size) { toast(t('err_network')); return; }
         var url = URL.createObjectURL(out);
@@ -5770,7 +5827,7 @@
         var url = $('pngCanvas').toDataURL('image/png');
         var a = $('downloadLink');
         a.href = url;
-        a.download = 'StocktierGlobal_' + s.ticker + '_' + s.base_date + '.png';
+        a.download = 'StockTierGlobal_' + s.ticker + '_' + s.base_date + '.png';
         try {
           if (typeof window.gtag === 'function') {
             window.gtag('event', 'download_scorecard', {

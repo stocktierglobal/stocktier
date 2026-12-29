@@ -1,28 +1,28 @@
 # -*- coding: utf-8 -*-
-"""Stocktier ETF — /etf/about/ · /etf/contact/ · /etf/privacy/ 본문 (5개국어)."""
+"""StockTier ETF — /etf/about/ · /etf/contact/ · /etf/privacy/ 본문 (5개국어)."""
 
 # ===========================================================================
 # ABOUT
 # ===========================================================================
 ABOUT = {
     "title": {
-        "ko": "Stocktier ETF 소개 — 자산군 내 상대 평가로 ETF를 채점하는 글로벌 ETF 티어보드",
-        "en": "About Stocktier ETF — A Global ETF Tier Board Graded Inside Each Asset Class",
-        "ja": "Stocktier ETF 紹介 — 資産クラス内の相対評価で ETF を採点するグローバルETFティアボード",
-        "zh": "关于 Stocktier ETF — 在资产类别内为 ETF 打分的全球 ETF 分级看板",
-        "id": "Tentang Stocktier ETF — Papan Tieri ETF Global yang Dinilai di Dalam Kelas Aset",
+        "ko": "StockTier ETF 소개 — 자산군 내 상대 평가로 ETF를 채점하는 글로벌 ETF 티어보드",
+        "en": "About StockTier ETF — A Global ETF Tier Board Graded Inside Each Asset Class",
+        "ja": "StockTier ETF 紹介 — 資産クラス内の相対評価で ETF を採点するグローバルETFティアボード",
+        "zh": "关于 StockTier ETF — 在资产类别内为 ETF 打分的全球 ETF 分级看板",
+        "id": "Tentang StockTier ETF — Papan Tier ETF Global yang Dinilai di Dalam Kelas Aset",
     },
     "desc": {
-        "ko": "Stocktier ETF 소개: 9개국 535개 ETF(미국 120 · 한국 60 · 호주 50 · 캐나다 50 · 홍콩 30 · 유럽 60 · 인도 45 · 일본 60 · 대만 60)를 9개 자산군 내 상대 평가로 매일 S·A·B·C 채점하는 무료 글로벌 ETF 티어보드입니다. 제공 기능, 주식 티어보드(Stocktier Global)와의 차이, 커버리지, 데이터 출처, 운영 원칙을 안내합니다.",
-        "en": "About Stocktier ETF: a free daily tier board that grades 535 ETFs (535 ETFs across nine markets (120 US, 60 Korean, 50 Australian, 50 Canadian, 30 Hong Kong, 60 European, 45 Indian, 60 Japanese, 60 Taiwanese)) as S·A·B·C inside nine asset classes. Covers what it offers, how it differs from the Stocktier Global stock board, coverage, data sources and principles.",
-        "ja": "Stocktier ETF の紹介：9か国535本のETF（9か国535本（米国120・韓国60・豪州50・カナダ50・香港30・欧州60・インド45・日本60・台湾60）・豪州50・カナダ50・香港30・欧州60・インド45・日本60・台湾60）を9つの資産クラス内の相対評価で毎日 S・A・B・C 採点する無料のグローバルETFティアボード。機能、株式ティアボード（Stocktier Global）との違い、カバレッジ、データ出典、運営方針を案内します。",
-        "zh": "关于 Stocktier ETF：在 9 个资产类别内为 535 只 ETF（九国 535 只（美国 120、韩国 60、澳大利亚 50、加拿大 50、香港 30、欧洲 60、印度 45、日本 60、台湾 60））每日评定 S·A·B·C 的免费全球 ETF 分级看板。介绍提供的功能、与股票分级看板（Stocktier Global）的区别、覆盖率、数据来源与运营原则。",
-        "id": "Tentang Stocktier ETF: papan tieri global gratis yang menilai 535 ETF (535 ETF di sembilan pasar (120 AS, 60 Korea, 50 Australia, 50 Kanada, 30 Hong Kong, 60 Eropa, 45 India, 60 Jepang, 60 Taiwan)) sebagai S·A·B·C di dalam sembilan kelas aset setiap hari. Mencakup fitur, perbedaan dengan papan saham Stocktier Global, cakupan, sumber data, dan prinsip.",
+        "ko": "StockTier ETF 소개: 9개국 535개 ETF(미국 120 · 한국 60 · 호주 50 · 캐나다 50 · 홍콩 30 · 유럽 60 · 인도 45 · 일본 60 · 대만 60)를 9개 자산군 내 상대 평가로 매일 S·A·B·C 채점하는 무료 글로벌 ETF 티어보드입니다. 제공 기능, 주식 티어보드(StockTier Global)와의 차이, 커버리지, 데이터 출처, 운영 원칙을 안내합니다.",
+        "en": "About StockTier ETF: a free daily tier board that grades 535 ETFs (535 ETFs across nine markets (120 US, 60 Korean, 50 Australian, 50 Canadian, 30 Hong Kong, 60 European, 45 Indian, 60 Japanese, 60 Taiwanese)) as S·A·B·C inside nine asset classes. Covers what it offers, how it differs from the StockTier Global stock board, coverage, data sources and principles.",
+        "ja": "StockTier ETF の紹介：9か国535本のETF（9か国535本（米国120・韓国60・豪州50・カナダ50・香港30・欧州60・インド45・日本60・台湾60）・豪州50・カナダ50・香港30・欧州60・インド45・日本60・台湾60）を9つの資産クラス内の相対評価で毎日 S・A・B・C 採点する無料のグローバルETFティアボード。機能、株式ティアボード（StockTier Global）との違い、カバレッジ、データ出典、運営方針を案内します。",
+        "zh": "关于 StockTier ETF：在 9 个资产类别内为 535 只 ETF（九国 535 只（美国 120、韩国 60、澳大利亚 50、加拿大 50、香港 30、欧洲 60、印度 45、日本 60、台湾 60））每日评定 S·A·B·C 的免费全球 ETF 分级看板。介绍提供的功能、与股票分级看板（StockTier Global）的区别、覆盖率、数据来源与运营原则。",
+        "id": "Tentang StockTier ETF: papan tier global gratis yang menilai 535 ETF (535 ETF di sembilan pasar (120 AS, 60 Korea, 50 Australia, 50 Kanada, 30 Hong Kong, 60 Eropa, 45 India, 60 Jepang, 60 Taiwan)) sebagai S·A·B·C di dalam sembilan kelas aset setiap hari. Mencakup fitur, perbedaan dengan papan saham StockTier Global, cakupan, sumber data, dan prinsip.",
     },
     "ld": {
         "@context": "https://schema.org",
         "@type": "AboutPage",
-        "name": "Stocktier ETF 소개",
+        "name": "StockTier ETF 소개",
         "url": "https://stocktierglobal.com/etf/about/",
         "inLanguage": "ko",
     },
@@ -32,7 +32,7 @@ ABOUT = {
 ABOUT["body"]["ko"] = '<a class="doc-crumb" href="/etf/">‹ ETF 티어보드</a>' + r"""
 <div class="doc-hero">
   <div class="doc-eyebrow">ABOUT · 소개</div>
-  <h1>Stocktier ETF 소개</h1>
+  <h1>StockTier ETF 소개</h1>
   <p class="doc-lead">stocktierglobal.com/etf/ 는 9개국 535개 ETF(미국 120 · 한국 60 · 호주 50 · 캐나다 50 · 홍콩 30 · 유럽 60 · 인도 45 · 일본 60 · 대만 60)를 매 거래일 <b>같은 자산군 안에서</b> 같은 정량 규칙으로 평가해 S·A·B·C 티어와 근거 지표로 정리하는 무료 데일리 ETF 티어보드입니다. 감이나 소문이 아니라, 공개된 가격·거래량·비용·분배 데이터를 누구나 같은 기준으로 볼 수 있게 만드는 것이 목표입니다.</p>
   <div class="doc-meta">
     <span class="pill gold"><b>535 ETFs · 9 markets</b></span>
@@ -55,17 +55,18 @@ ABOUT["body"]["ko"] = '<a class="doc-crumb" href="/etf/">‹ ETF 티어보드</a
   <li><b>v8 TrendFlow 스코어카드</b> — 장기 추세 3지표(200일선 위 · 250일 범위 위치 · 50&gt;200)와 거래량·거래대금 3지표(5/20일 거래량 비 · 거래대금 추세 · 당일 거래량 비)에 보조 3축(상대강도·RSI 모멘텀·보수율·배당률 가치)을 5% 더한 5대 통합 점수와 핵심 포인트.</li>
   <li><b>참고 구간(레인지 바)</b> — ATR(14)과 20일 저가·볼린저 하단으로 계산한 하방 이탈·상단 저항·지지 참고대. 표시용 참고선이며 성적표 정산에는 쓰지 않습니다.</li>
   <li><b>스코어카드 PNG 저장</b> — 상세 카드를 등급색 둥근 테두리의 1080×1350 PNG로 저장해 기록·공유할 수 있습니다.</li>
-  <li><b>성적표(LIVE)</b> — 매 거래일 등급 스냅샷을 일반 ETF 120거래일·레버리지·인버스 60거래일 단순 보유로 정산한 공개 포워드 기록.</li>
+  <li><b>성적표(추적중)</b> — 매 거래일 등급 스냅샷을 일반 ETF 120거래일·레버리지·인버스 60거래일 단순 보유로 정산한 공개 포워드 기록.</li>
   <li><b>복리·절세 계산기</b> — 적립식 복리·배당 재투자 시뮬레이터와 한국(ISA·연금저축·IRP)·미국(Roth IRA·401k)·일본(NISA)·캐나다(TFSA·RRSP) 절세 계좌 가이드.</li>
   <li><b>산출 방법론 · ETF 가이드 · 용어사전</b> — 엔진·검증·유니버스를 공개하는 방법론, 실전 해설 7편, 33개 핵심 용어를 5개국어로 제공합니다.</li>
 </ul>
 
-<h2>Stocktier Global(주식 티어보드)과 무엇이 다른가</h2>
-<p>Stocktier ETF는 같은 브랜드·같은 v8 TrendFlow 계열 엔진을 쓰지만, ETF에 맞춘 부분이 분명히 다릅니다. 주식 페이지(672종목·10개 시장)는 <a href="/">Stocktier Global</a>에서 볼 수 있습니다.</p>
+<h2>StockTier Global(주식 티어보드)과 무엇이 다른가</h2>
+<p>StockTier ETF는 같은 브랜드·같은 v8 TrendFlow 계열 엔진을 쓰지만, ETF에 맞춘 부분이 분명히 다릅니다. 주식 페이지(643종목·10개 시장)는 <a href="/">StockTier Global</a>에서 볼 수 있습니다.</p>
 <div class="tbl-wrap"><table>
-  <thead><tr><th>항목</th><th>Stocktier Global (주식)</th><th>Stocktier ETF (ETF)</th></tr></thead>
+  <thead><tr><th>항목</th><th>StockTier Global (주식)</th><th>StockTier ETF (ETF)</th></tr></thead>
   <tbody>
-    <tr><td>커버리지</td><td>10개 시장 672종목(주식+일부 ETF)</td><td>9개국 535 ETF</td></tr>
+    <tr><td>커버리지</td><td>10개 시장 643종목(주식 전용)</td><td>9개국 535 ETF</td></tr>
+    <tr><td>합계</td><td colspan="2">643개 주식 + 535개 ETF = <b>1,178종목</b> (두 보드 합산)</td></tr>
     <tr><td>등급 기준</td><td>시장별 분위수(한국·미국 분리)</td><td><b>9개 자산군별</b> 분위수(미국주식·해외주식·채권·원자재·레버리지 등)</td></tr>
     <tr><td>점수 엔진</td><td>v8 TrendFlow 95:5</td><td>v8 TrendFlow <b>변형 A(95:5)</b> — 거래량 3지표를 그룹 일별 중앙값으로 정규화</td></tr>
     <tr><td>가치 축</td><td>업종 상대 PER·PBR</td><td><b>보수율·배당률</b> 자산군 내 순위</td></tr>
@@ -113,12 +114,12 @@ ABOUT["body"]["ko"] = '<a class="doc-crumb" href="/etf/">‹ ETF 티어보드</a
 
 <h2>연혁</h2>
 <ul>
-  <li><b>2026-12-29</b> — <b>Stocktier ETF 오픈.</b> v8 TrendFlow 변형 A(95:5) 엔진, 535개 ETF(9개국 535개(미국 120·한국 60·호주 50·캐나다 50·홍콩 30·유럽 60·인도 45·일본 60·대만 60))를 9개 자산군 내 상대 평가로 채점. 성적표 LIVE·복리·절세 계산기·산출 방법론·가이드·용어사전·소개·문의·개인정보처리방침 5개국어 제공.</li>
+  <li><b>2026-12-29</b> — <b>StockTier ETF 오픈.</b> v8 TrendFlow 변형 A(95:5) 엔진, 535개 ETF(9개국 535개(미국 120·한국 60·호주 50·캐나다 50·홍콩 30·유럽 60·인도 45·일본 60·대만 60))를 9개 자산군 내 상대 평가로 채점. 성적표 추적중·복리·절세 계산기·산출 방법론·가이드·용어사전·소개·문의·개인정보처리방침 5개국어 제공.</li>
   <li><b>이전 준비 과정</b> — 10년 ETF 데이터로 지표 10여 버전을 비교 검증(OOS), 자산군 내 상대 평가와 120거래일·레버리지 60거래일 정산 규칙 확정, 유니버스를 350종목에서 정예 535종목으로 압축.</li>
 </ul>
 
 <h2>왜 ETF를 이렇게 평가하나 — 지수·비용·추세의 세 관점</h2>
-<p>ETF는 주식과 다릅니다. 하나의 ETF가 수백 개 종목을 담고 있어 “이 회사가 싼가”라는 질문보다 <b>“이 바구니가 지금 어떤 상태인가”</b>와 <b>“이 바구니를 얼마에 사는가”</b>가 더 중요합니다. Stocktier ETF는 그 질문을 세 관점으로 나눠 봅니다.</p>
+<p>ETF는 주식과 다릅니다. 하나의 ETF가 수백 개 종목을 담고 있어 “이 회사가 싼가”라는 질문보다 <b>“이 바구니가 지금 어떤 상태인가”</b>와 <b>“이 바구니를 얼마에 사는가”</b>가 더 중요합니다. StockTier ETF는 그 질문을 세 관점으로 나눠 봅니다.</p>
 <div class="two-col">
   <div class="mini-card"><b>① 추세 — 200일선·250일 위치·50&gt;200</b><p>ETF는 개별 기업처럼 실적이 아니라 바구니 전체의 방향이 수익을 좌우합니다. 장기 이동평균과 1년 범위에서 지금 어디에 있는지가 가장 중요한 출발점입니다.</p></div>
   <div class="mini-card"><b>② 흐름 — 거래량·거래대금</b><p>가격만 오르는 것과 자금이 실제로 들어오며 오르는 것은 다릅니다. 5/20일 거래량 비율·거래대금 추세·당일 거래량 비가 자금의 온도를 보여 줍니다.</p></div>
@@ -141,12 +142,12 @@ ABOUT["body"]["ko"] = '<a class="doc-crumb" href="/etf/">‹ ETF 티어보드</a
   <li>채권·원자재·레버리지까지 자산군을 넓혀 배분을 점검하려는 분</li>
   <li>보수율·배당률·추적오차 같은 ETF 고유 지표를 숫자로 확인하고 싶은 분</li>
   <li>절세 계좌(ISA·연금저축·IRP·Roth IRA)에서 어떤 ETF를 우선 담을지 고민하는 분</li>
-  <li>유튜브·블로그·SNS에서 ETF를 소개하기 전에 근거 자료를 찾는 분 — 스코어카드 PNG를 인용할 때 출처(Stocktier ETF)만 표기해 주세요.</li>
+  <li>유튜브·블로그·SNS에서 ETF를 소개하기 전에 근거 자료를 찾는 분 — 스코어카드 PNG를 인용할 때 출처(StockTier ETF)만 표기해 주세요.</li>
 </ul>
 
 <h2>자주 묻는 질문</h2>
 <div class="faq">
-  <details><summary>Stocktier ETF는 무료인가요?</summary><div class="faq-a">네. 티어보드·상세 카드·스코어카드 PNG·성적표·계산기·가이드·용어사전 모두 무료입니다. 유료 등급이나 순위 상품은 운영하지 않으며, 운영 비용은 광고·제휴로 충당합니다. 광고와 점수·등급 계산은 완전히 분리되어 있습니다.</div></details>
+  <details><summary>StockTier ETF는 무료인가요?</summary><div class="faq-a">네. 티어보드·상세 카드·스코어카드 PNG·성적표·계산기·가이드·용어사전 모두 무료입니다. 유료 등급이나 순위 상품은 운영하지 않으며, 운영 비용은 광고·제휴로 충당합니다. 광고와 점수·등급 계산은 완전히 분리되어 있습니다.</div></details>
   <details><summary>하루에 몇 번 갱신되나요?</summary><div class="faq-a">각 시장 정규장 종가 후 배치로 한 번 갱신합니다. 한국은 오후 3시 30분 마감 후, 미국은 서머타임 기준 오전 6시 경 마감 후 반영되며, 휴장일에는 직전 최신 종가일을 유지합니다.</div></details>
   <details><summary>왜 한국 ETF에는 S등급이 없나요?</summary><div class="faq-a">등급 경계는 학습 기간 분포에서 정해진 고정값입니다. 2026-12-28 기준 한국 ETF 60개 중 S는 0개였는데, 이는 한국 ETF의 추세·거래대금 점수 분포가 그날 경계를 넘을 만큼 강하지 않았다는 뜻입니다. 경계를 억지로 낮춰 S를 만들지 않습니다.</div></details>
   <details><summary>티커를 추가해 주실 수 있나요?</summary><div class="faq-a">제안은 <a href="/etf/contact/">문의</a>로 받습니다. 순자산·거래대금·카테고리 균형과 대표성을 기준으로 검토하며, 추가·교체 시 이 페이지와 티어보드에서 공지합니다. 미국·한국을 포함해 호주·캐나다·홍콩·유럽·인도·일본·대만까지 9개국 535개 ETF를 다룹니다(인도네시아 ID만 유동성 부족으로 준비 중).</div></details>
@@ -165,8 +166,8 @@ ABOUT["body"]["ko"] = '<a class="doc-crumb" href="/etf/">‹ ETF 티어보드</a
 ABOUT["body"]["en"] = '<a class="doc-crumb" href="/etf/">‹ ETF tier board</a>' + r"""
 <div class="doc-hero">
   <div class="doc-eyebrow">ABOUT</div>
-  <h1>About Stocktier ETF</h1>
-  <p class="doc-lead">stocktierglobal.com/etf/ is a free daily ETF tier board that scores 535 exchange-traded funds — 535 ETFs across nine markets (120 US, 60 Korean, 50 Australian, 50 Canadian, 30 Hong Kong, 60 European, 45 Indian, 60 Japanese, 60 Taiwanese) — each trading day with one quantitative rule set <b>inside each asset class</b>, and lays them out as S·A·B·C tiers with supporting indicators. The goal is simple: let anyone see public price, volume, cost and distribution data by the same standard rather than by tips or gut feel.</p>
+  <h1>About StockTier ETF</h1>
+  <p class="doc-lead">StockTier Global is an Independent Quantitative Market Research publication. stocktierglobal.com/etf/ is a free daily ETF tier board that scores 535 exchange-traded funds — 535 ETFs across nine markets (120 US, 60 Korean, 50 Australian, 50 Canadian, 30 Hong Kong, 60 European, 45 Indian, 60 Japanese, 60 Taiwanese) — each trading day with one quantitative rule set <b>inside each asset class</b>, and lays them out as S·A·B·C tiers with supporting indicators. The goal is simple: let anyone see public price, volume, cost and distribution data by the same standard rather than by tips or gut feel.</p>
   <div class="doc-meta">
     <span class="pill gold"><b>535 ETFs · 9 markets</b></span>
     <span class="pill">v8 TrendFlow variant A · 95:5</span>
@@ -188,17 +189,18 @@ ABOUT["body"]["en"] = '<a class="doc-crumb" href="/etf/">‹ ETF tier board</a>'
   <li><b>v8 TrendFlow scorecard</b> — five unified scores from three trend features (above 200-day MA · 250-day range position · 50&gt;200), three volume/turnover features (5d/20d volume ratio · turnover trend · today's volume ratio) and a 5% auxiliary layer (relative strength, RSI momentum, expense-ratio and dividend-yield value), plus key points.</li>
   <li><b>Reference range bar</b> — exit and resistance from ATR(14), support zone from the 20-day low and the lower Bollinger band. Display only; it never settles the track record.</li>
   <li><b>Scorecard PNG</b> — save the detail card as a 1080×1350 PNG with a rounded, grade-coloured border for records and sharing.</li>
-  <li><b>Track Record (LIVE)</b> — daily tier snapshots settled as a simple hold: 120 trading days for standard ETFs and 60 for leveraged/inverse funds, publicly and without edits.</li>
+  <li><b>Track Record (TRACKING)</b> — daily tier snapshots settled as a simple hold: 120 trading days for standard ETFs and 60 for leveraged/inverse funds, publicly and without edits.</li>
   <li><b>Compound &amp; tax calculator</b> — a monthly compounding and dividend-reinvestment simulator with tax-sheltered account guides for Korea (ISA, pension savings, IRP), the US (Roth IRA, 401k), Japan (NISA) and Canada (TFSA, RRSP).</li>
   <li><b>Methodology · ETF Guides · Glossary</b> — the full engine, validation and universe rules; seven practical guides; 33 core terms, all in five languages.</li>
 </ul>
 
-<h2>How it differs from Stocktier Global (the stock board)</h2>
-<p>Stocktier ETF shares the brand and the v8 TrendFlow lineage, but several things are built specifically for ETFs. The stock board (672 names across 10 markets) lives at <a href="/">Stocktier Global</a>.</p>
+<h2>How it differs from StockTier Global (the stock board)</h2>
+<p>StockTier ETF shares the brand and the v8 TrendFlow lineage, but several things are built specifically for ETFs. The stock board (643 stocks across 10 markets) lives at <a href="/">StockTier Global</a>.</p>
 <div class="tbl-wrap"><table>
-  <thead><tr><th>Item</th><th>Stocktier Global (stocks)</th><th>Stocktier ETF</th></tr></thead>
+  <thead><tr><th>Item</th><th>StockTier Global (stocks)</th><th>StockTier ETF</th></tr></thead>
   <tbody>
-    <tr><td>Coverage</td><td>672 names across 10 markets (stocks + some ETFs)</td><td>535 ETFs across nine markets</td></tr>
+    <tr><td>Coverage</td><td>643 stocks across 10 markets (stocks only)</td><td>535 ETFs across nine markets</td></tr>
+    <tr><td>Combined</td><td colspan="2">643 stocks + 535 ETFs = <b>1,178 instruments</b> across both boards</td></tr>
     <tr><td>Grade basis</td><td>Percentiles by market (Korea and US separately)</td><td><b>Percentiles by 9 asset classes</b> (US equity, international, bonds, commodities, leverage …)</td></tr>
     <tr><td>Score engine</td><td>v8 TrendFlow 95:5</td><td>v8 TrendFlow <b>variant A (95:5)</b> — the three volume features normalised by the group's daily median</td></tr>
     <tr><td>Value axis</td><td>Sector-relative P/E and P/B</td><td><b>Expense ratio and dividend yield</b> rank inside the asset class</td></tr>
@@ -246,7 +248,7 @@ ABOUT["body"]["en"] = '<a class="doc-crumb" href="/etf/">‹ ETF tier board</a>'
 
 <h2>History</h2>
 <ul>
-  <li><b>2026-12-29</b> — <b>Stocktier ETF opened.</b> v8 TrendFlow variant A (95:5), 535 ETFs (535 ETFs across nine markets (120 US, 60 Korean, 50 Australian, 50 Canadian, 30 Hong Kong, 60 European, 45 Indian, 60 Japanese, 60 Taiwanese)) graded inside nine asset classes, with Track Record LIVE, compound &amp; tax calculator, methodology, guides, glossary, about, contact and privacy in five languages.</li>
+  <li><b>2026-12-29</b> — <b>StockTier ETF opened.</b> v8 TrendFlow variant A (95:5), 535 ETFs (535 ETFs across nine markets (120 US, 60 Korean, 50 Australian, 50 Canadian, 30 Hong Kong, 60 European, 45 Indian, 60 Japanese, 60 Taiwanese)) graded inside nine asset classes, with Track Record TRACKING, compound &amp; tax calculator, methodology, guides, glossary, about, contact and privacy in five languages.</li>
   <li><b>Preparation</b> — about ten indicator variants backtested out of sample on ten years of ETF data, asset-class relative grading and 120-day (leverage 60-day) settlement fixed, and the universe compressed from 350 names to an elite 535.</li>
 </ul>
 
@@ -262,7 +264,7 @@ ABOUT["body"]["en"] = '<a class="doc-crumb" href="/etf/">‹ ETF tier board</a>'
 ABOUT["body"]["ja"] = '<a class="doc-crumb" href="/etf/">‹ ETFティアボード</a>' + r"""
 <div class="doc-hero">
   <div class="doc-eyebrow">ABOUT</div>
-  <h1>Stocktier ETF 紹介</h1>
+  <h1>StockTier ETF 紹介</h1>
   <p class="doc-lead">stocktierglobal.com/etf/ は9か国535本のETF（9か国535本（米国120・韓国60・豪州50・カナダ50・香港30・欧州60・インド45・日本60・台湾60）・豪州50・カナダ50・香港30・欧州60・インド45・日本60・台湾60）を毎取引日、<b>同じ資産クラスの中で</b>同じ定量ルールで評価し S・A・B・C のティアと根拠指標にまとめる無料のデイリーETFティアボードです。公開された価格・出来高・コスト・分配データを誰もが同じ基準で見られるようにすることが目標です。</p>
   <div class="doc-meta">
     <span class="pill gold"><b>535 ETFs · 9 markets</b></span>
@@ -283,15 +285,16 @@ ABOUT["body"]["ja"] = '<a class="doc-crumb" href="/etf/">‹ ETFティアボー�
   <li><b>v8 TrendFlow スコアカード</b> — 長期トレンド3指標・出来高/売買代金3指標に補助3軸（相対強度・RSI・信託報酬・配当利回り）を5%混ぜた5大統合スコアと主なポイント。</li>
   <li><b>参考レンジ</b> — ATR(14)と20日安値・ボリンジャー下限による下値離脱・上値抵抗・サポート帯。表示用で実績精算には使いません。</li>
   <li><b>スコアカード PNG</b> — 詳細カードをティア色の丸い枠付き 1080×1350 PNG として保存可能。</li>
-  <li><b>実績（LIVE）</b> — 毎日のスナップショットを一般ETF120取引日・レバレッジ60取引日の単純保有で精算する公開記録。</li>
+  <li><b>実績（追跡中）</b> — 毎日のスナップショットを一般ETF120取引日・レバレッジ60取引日の単純保有で精算する公開記録。</li>
   <li><b>複利・節税シミュレーター</b> — 積立複利・配当再投資シミュレーターと韓国（ISA・年金貯蓄・IRP）・米国（Roth IRA・401k）・日本（NISA）・カナダ（TFSA・RRSP）の節税口座ガイド。</li>
   <li><b>算出方法論・ETFガイド・用語集</b> — エンジンと検証を公開する方法論、実践ガイド7編、核心用語33語を5言語で。</li>
 </ul>
-<h2>Stocktier Global（株式）との違い</h2>
+<h2>StockTier Global（株式）との違い</h2>
 <div class="tbl-wrap"><table>
-  <thead><tr><th>項目</th><th>Stocktier Global（株式）</th><th>Stocktier ETF</th></tr></thead>
+  <thead><tr><th>項目</th><th>StockTier Global（株式）</th><th>StockTier ETF</th></tr></thead>
   <tbody>
-    <tr><td>カバレッジ</td><td>10市場 672銘柄</td><td>9か国 535 ETF</td></tr>
+    <tr><td>カバレッジ</td><td>10市場 643銘柄</td><td>9か国 535 ETF</td></tr>
+    <tr><td>合計</td><td colspan="2">643銘柄 + 535本 = <b>1,178銘柄</b>（両ボード合計）</td></tr>
     <tr><td>評価基準</td><td>市場別分位（韓国・米国を分離）</td><td><b>9資産クラス別</b>分位</td></tr>
     <tr><td>エンジン</td><td>v8 TrendFlow 95:5</td><td>v8 TrendFlow <b>変形A（95:5）</b></td></tr>
     <tr><td>バリュー軸</td><td>業種相対 PER・PBR</td><td><b>信託報酬・配当利回り</b>のクラス内順位</td></tr>
@@ -318,11 +321,11 @@ ABOUT["body"]["ja"] = '<a class="doc-crumb" href="/etf/">‹ ETFティアボー�
 </ul>
 <h2>沿革</h2>
 <ul>
-  <li><b>2026-12-29</b> — <b>Stocktier ETF 公開。</b>v8 TrendFlow 変形A（95:5）、535本（9か国535本（米国120・韓国60・豪州50・カナダ50・香港30・欧州60・インド45・日本60・台湾60））、9資産クラス内相対評価、実績LIVE・複利節税シミュレーター・方法論・ガイド・用語集・紹介・お問い合わせ・プライバシーを5言語で。</li>
+  <li><b>2026-12-29</b> — <b>StockTier ETF 公開。</b>v8 TrendFlow 変形A（95:5）、535本（9か国535本（米国120・韓国60・豪州50・カナダ50・香港30・欧州60・インド45・日本60・台湾60））、9資産クラス内相対評価、実績追跡中・複利節税シミュレーター・方法論・ガイド・用語集・紹介・お問い合わせ・プライバシーを5言語で。</li>
   <li><b>準備</b> — 10年のETFデータで指標10版を OOS 検証、資産クラス内相対評価と120日（レバレッジ60日）精算を確定、ユニバースを350本から精鋭535本に圧縮。</li>
 </ul>
 <h2>なぜこのように ETF を評価するのか</h2>
-<p>ETF は株式と異なります。1つの ETF が数百銘柄を抱えるため、「この会社は安いか」よりも<b>「このバスケットは今どんな状態か」「いくらで買うのか」</b>が重要です。Stocktier ETF は三つの視点で見ます。</p>
+<p>ETF は株式と異なります。1つの ETF が数百銘柄を抱えるため、「この会社は安いか」よりも<b>「このバスケットは今どんな状態か」「いくらで買うのか」</b>が重要です。StockTier ETF は三つの視点で見ます。</p>
 <div class="two-col">
   <div class="mini-card"><b>① トレンド — 200日線・250日位置・50&gt;200</b><p>ETF は個別企業の業績ではなくバスケット全体の方向がリターンを決めます。長期移動平均と1年レンジでの位置が出発点です。</p></div>
   <div class="mini-card"><b>② フロー — 出来高・売買代金</b><p>価格だけが上がるのと資金が入りながら上がるのは違います。5/20日出来高比・売買代金トレンド・当日出来高比が資金の温度を示します。</p></div>
@@ -339,7 +342,7 @@ ABOUT["body"]["ja"] = '<a class="doc-crumb" href="/etf/">‹ ETFティアボー�
 </ol>
 <h2>よくある質問</h2>
 <div class="faq">
-  <details><summary>Stocktier ETF は無料ですか？</summary><div class="faq-a">はい。ティアボード・詳細カード・PNG・実績・計算機・ガイド・用語集はすべて無料です。有料の順位商品はなく、運営費は広告・提携で賄います。広告とスコア・ティアの計算は完全に分離されています。</div></details>
+  <details><summary>StockTier ETF は無料ですか？</summary><div class="faq-a">はい。ティアボード・詳細カード・PNG・実績・計算機・ガイド・用語集はすべて無料です。有料の順位商品はなく、運営費は広告・提携で賄います。広告とスコア・ティアの計算は完全に分離されています。</div></details>
   <details><summary>1日に何回更新されますか？</summary><div class="faq-a">各市場の通常取引終了後のバッチで1回更新します。休場日は直前の終値日を維持します。</div></details>
   <details><summary>なぜ韓国 ETF には S がないのですか？</summary><div class="faq-a">境界は学習期間の分布から定めた固定値です。2026-12-28 時点の韓国60本で S は0本でした。境界を無理に下げて S を作ることはしません。</div></details>
   <details><summary>スコア・ティアは投資勧誘ですか？</summary><div class="faq-a">いいえ。公開相場で計算した定量参考値であり、売買推奨・投資助言ではありません。過去の成果は将来の利益を保証しません。</div></details>
@@ -356,7 +359,7 @@ ABOUT["body"]["ja"] = '<a class="doc-crumb" href="/etf/">‹ ETFティアボー�
 ABOUT["body"]["zh"] = '<a class="doc-crumb" href="/etf/">‹ ETF 分级看板</a>' + r"""
 <div class="doc-hero">
   <div class="doc-eyebrow">ABOUT</div>
-  <h1>关于 Stocktier ETF</h1>
+  <h1>关于 StockTier ETF</h1>
   <p class="doc-lead">stocktierglobal.com/etf/ 是一个免费的每日 ETF 分级看板：每个交易日用同一套定量规则，在<b>各自资产类别内部</b>为 535 只 ETF（九国 535 只（美国 120、韩国 60、澳大利亚 50、加拿大 50、香港 30、欧洲 60、印度 45、日本 60、台湾 60））评分，并给出 S·A·B·C 分级与依据指标。目标是让公开的价格、成交量、成本与分配数据都能用同一标准被任何人看到。</p>
   <div class="doc-meta">
     <span class="pill gold"><b>535 ETFs · 9 markets</b></span>
@@ -377,15 +380,16 @@ ABOUT["body"]["zh"] = '<a class="doc-crumb" href="/etf/">‹ ETF 分级看板</a
   <li><b>v8 TrendFlow 记分卡</b> — 三大趋势指标与三大成交量·成交额指标，再加 5% 辅助三轴（相对强度·RSI·费率与股息率估值）构成的五大综合评分与要点。</li>
   <li><b>参考区间（区间条）</b> — 以 ATR(14) 与 20 日最低、布林带下轨计算下行离场·上方阻力·支撑参考区。仅作展示，不用于战绩结算。</li>
   <li><b>记分卡 PNG</b> — 可将详情卡保存为带分级色圆角边框的 1080×1350 PNG。</li>
-  <li><b>战绩（LIVE）</b> — 每日分级快照，普通 ETF 120 个交易日、杠杆·反向 60 个交易日简单持有结算的公开前瞻记录。</li>
+  <li><b>战绩（追踪中）</b> — 每日分级快照，普通 ETF 120 个交易日、杠杆·反向 60 个交易日简单持有结算的公开前瞻记录。</li>
   <li><b>复利与节税计算器</b> — 定投复利·股息再投资模拟器，以及韩国（ISA·养老金·IRP）、美国（Roth IRA·401k）、日本（NISA）、加拿大（TFSA·RRSP）节税账户指南。</li>
   <li><b>计算方法论 · ETF 指南 · 词典</b> — 公开引擎与验证的方法论、7 篇实战指南、33 个核心术语，五种语言。</li>
 </ul>
-<h2>与 Stocktier Global（股票分级看板）的区别</h2>
+<h2>与 StockTier Global（股票分级看板）的区别</h2>
 <div class="tbl-wrap"><table>
-  <thead><tr><th>项目</th><th>Stocktier Global（股票）</th><th>Stocktier ETF</th></tr></thead>
+  <thead><tr><th>项目</th><th>StockTier Global（股票）</th><th>StockTier ETF</th></tr></thead>
   <tbody>
-    <tr><td>覆盖</td><td>10 个市场 672 只</td><td>九国 535 ETF</td></tr>
+    <tr><td>覆盖</td><td>10 个市场 643 只</td><td>九国 535 ETF</td></tr>
+    <tr><td>合计</td><td colspan="2">643 只股票 + 535 只 ETF = <b>1,178 只</b>（两个看板合计）</td></tr>
     <tr><td>分级依据</td><td>按市场分位（韩国·美国分开）</td><td><b>按 9 个资产类别</b>分位</td></tr>
     <tr><td>评分引擎</td><td>v8 TrendFlow 95:5</td><td>v8 TrendFlow <b>变体A（95:5）</b></td></tr>
     <tr><td>估值轴</td><td>行业相对 PER·PBR</td><td><b>费率·股息率</b>在类别内排名</td></tr>
@@ -412,11 +416,11 @@ ABOUT["body"]["zh"] = '<a class="doc-crumb" href="/etf/">‹ ETF 分级看板</a
 </ul>
 <h2>沿革</h2>
 <ul>
-  <li><b>2026-12-29</b> — <b>Stocktier ETF 上线。</b>v8 TrendFlow 变体A（95:5）、535 只（美国 120·韩国 60）、9 个资产类别内相对评价，战绩 LIVE·复利节税计算器·方法论·指南·词典·介绍·联系·隐私政策五种语言。</li>
+  <li><b>2026-12-29</b> — <b>StockTier ETF 上线。</b>v8 TrendFlow 变体A（95:5）、535 只（美国 120·韩国 60）、9 个资产类别内相对评价，战绩 追踪中·复利节税计算器·方法论·指南·词典·介绍·联系·隐私政策五种语言。</li>
   <li><b>准备</b> — 用十年 ETF 数据样本外验证约十个指标版本，确定资产类别内相对评价与 120 日（杠杆 60 日）结算，并把标的池从 350 只压缩为精选 535 只。</li>
 </ul>
 <h2>为什么这样评价 ETF</h2>
-<p>ETF 与股票不同：一只 ETF 持有数百只标的，比起“这家公司便宜吗”，<b>“这个篮子现在状态如何”</b>与<b>“以什么成本持有”</b>更重要。Stocktier ETF 从三个视角观察。</p>
+<p>ETF 与股票不同：一只 ETF 持有数百只标的，比起“这家公司便宜吗”，<b>“这个篮子现在状态如何”</b>与<b>“以什么成本持有”</b>更重要。StockTier ETF 从三个视角观察。</p>
 <div class="two-col">
   <div class="mini-card"><b>① 趋势 — 200 日线·250 日位置·50&gt;200</b><p>ETF 的收益取决于整个篮子的方向，而不是单一公司业绩。长期均线与一年区间位置是出发点。</p></div>
   <div class="mini-card"><b>② 量能 — 成交量·成交额</b><p>单纯上涨与资金流入推动的上涨不同。5/20 日成交量比、成交额趋势、当日成交量比显示资金的温度。</p></div>
@@ -433,7 +437,7 @@ ABOUT["body"]["zh"] = '<a class="doc-crumb" href="/etf/">‹ ETF 分级看板</a
 </ol>
 <h2>常见问题</h2>
 <div class="faq">
-  <details><summary>Stocktier ETF 免费吗？</summary><div class="faq-a">是。分级看板、详情卡、PNG、战绩、计算器、指南与词典全部免费。不销售付费排名，运营成本由广告与合作承担，广告与评分计算完全分离。</div></details>
+  <details><summary>StockTier ETF 免费吗？</summary><div class="faq-a">是。分级看板、详情卡、PNG、战绩、计算器、指南与词典全部免费。不销售付费排名，运营成本由广告与合作承担，广告与评分计算完全分离。</div></details>
   <details><summary>每天更新几次？</summary><div class="faq-a">各市场收盘后批处理更新一次；休市日沿用前一收盘日。</div></details>
   <details><summary>为什么韩国 ETF 没有 S 级？</summary><div class="faq-a">门槛是训练期分布确定的固定值。2026-12-28 韩国 60 只中 S 为 0，不会为制造 S 而压低门槛。</div></details>
   <details><summary>评分与分级是投资建议吗？</summary><div class="faq-a">不是，是基于公开行情的量化参考，不构成买卖建议或投资咨询。过往表现不保证未来收益。</div></details>
@@ -447,11 +451,11 @@ ABOUT["body"]["zh"] = '<a class="doc-crumb" href="/etf/">‹ ETF 分级看板</a
 <p class="doc-foot-note">所有评分、分级与参考线均为基于公开行情的量化参考，不构成买卖建议或投资咨询。ETF 分级是资产类别内的相对位置，过往表现不代表未来收益。</p>
 """
 
-ABOUT["body"]["id"] = '<a class="doc-crumb" href="/etf/">‹ Papan tieri ETF</a>' + r"""
+ABOUT["body"]["id"] = '<a class="doc-crumb" href="/etf/">‹ Papan tier ETF</a>' + r"""
 <div class="doc-hero">
   <div class="doc-eyebrow">ABOUT</div>
-  <h1>Tentang Stocktier ETF</h1>
-  <p class="doc-lead">stocktierglobal.com/etf/ adalah papan tieri ETF harian gratis yang menilai 535 ETF — 535 ETF di sembilan pasar (535 ETF di sembilan pasar (120 AS, 60 Korea, 50 Australia, 50 Kanada, 30 Hong Kong, 60 Eropa, 45 India, 60 Jepang, 60 Taiwan), 50 Australia, 50 Kanada, 30 Hong Kong, 60 Eropa, 45 India, 60 Jepang, 60 Taiwan) — setiap hari bursa dengan satu aturan kuantitatif <b>di dalam masing-masing kelas asetnya</b>, lalu menyajikannya sebagai tieri S·A·B·C beserta indikator pendukung. Tujuannya sederhana: publik dapat melihat data harga, volume, biaya, dan distribusi dengan standar yang sama, bukan dari rumor atau feeling.</p>
+  <h1>Tentang StockTier ETF</h1>
+  <p class="doc-lead">stocktierglobal.com/etf/ adalah papan tier ETF harian gratis yang menilai 535 ETF — 535 ETF di sembilan pasar (120 AS, 60 Korea, 50 Australia, 50 Kanada, 30 Hong Kong, 60 Eropa, 45 India, 60 Jepang, 60 Taiwan) — setiap hari bursa dengan satu aturan kuantitatif <b>di dalam masing-masing kelas asetnya</b>, lalu menyajikannya sebagai tier S·A·B·C beserta indikator pendukung. Tujuannya sederhana: publik dapat melihat data harga, volume, biaya, dan distribusi dengan standar yang sama, bukan dari rumor atau feeling.</p>
   <div class="doc-meta">
     <span class="pill gold"><b>535 ETFs · 9 markets</b></span>
     <span class="pill">v8 TrendFlow varian A · 95:5</span>
@@ -467,24 +471,25 @@ ABOUT["body"]["id"] = '<a class="doc-crumb" href="/etf/">‹ Papan tieri ETF</a>
 </div>
 <h2>Isi layanan</h2>
 <ul>
-  <li><b>Papan tieri ETF harian global</b> — 535 ETF dinilai 0–100 di dalam kelas asetnya, bertieri S·A·B·C, dengan pergerakan tieri dibanding penutupan sebelumnya.</li>
+  <li><b>Papan tier ETF harian global</b> — 535 ETF dinilai 0–100 di dalam kelas asetnya, bertier S·A·B·C, dengan pergerakan tier dibanding penutupan sebelumnya.</li>
   <li><b>Kartu skor v8 TrendFlow</b> — lima skor terpadu dari tiga fitur tren, tiga fitur volume/nilai, dan lapisan tambahan 5% (kekuatan relatif, momentum RSI, valuasi rasio biaya·dividen), plus poin utama.</li>
   <li><b>Bilah rentang referensi</b> — exit dan resistance dari ATR(14), zona support dari terendah 20 hari dan lower Bollinger band. Hanya tampilan; tidak dipakai menyelesaikan rekam jejak.</li>
-  <li><b>PNG kartu skor</b> — simpan kartu detail sebagai PNG 1080×1350 dengan bingkai sudut membulat berwarna tieri.</li>
-  <li><b>Rekam Jejak (LIVE)</b> — snapshot tieri harian diselesaikan sebagai hold sederhana 120 hari bursa (leverage 60 hari), publik tanpa suntingan.</li>
+  <li><b>PNG kartu skor</b> — simpan kartu detail sebagai PNG 1080×1350 dengan bingkai sudut membulat berwarna tier.</li>
+  <li><b>Rekam Jejak (Melacak)</b> — snapshot tier harian diselesaikan sebagai hold sederhana 120 hari bursa (leverage 60 hari), publik tanpa suntingan.</li>
   <li><b>Kalkulator bunga majemuk &amp; pajak</b> — simulator setoran bulanan dan reinvestasi dividen dengan panduan akun hemat pajak Korea (ISA, pensiun, IRP), AS (Roth IRA, 401k), Jepang (NISA), Kanada (TFSA, RRSP).</li>
   <li><b>Metodologi · Panduan ETF · Glosarium</b> — aturan mesin, validasi, dan universe; tujuh panduan praktis; 33 istilah inti dalam lima bahasa.</li>
 </ul>
-<h2>Beda dengan Stocktier Global (papan saham)</h2>
+<h2>Beda dengan StockTier Global (papan saham)</h2>
 <div class="tbl-wrap"><table>
-  <thead><tr><th>Item</th><th>Stocktier Global (saham)</th><th>Stocktier ETF</th></tr></thead>
+  <thead><tr><th>Item</th><th>StockTier Global (saham)</th><th>StockTier ETF</th></tr></thead>
   <tbody>
-    <tr><td>Cakupan</td><td>672 nama di 10 pasar</td><td>535 ETF di sembilan pasar</td></tr>
+    <tr><td>Cakupan</td><td>643 nama di 10 pasar</td><td>535 ETF di sembilan pasar</td></tr>
+    <tr><td>Total</td><td colspan="2">643 saham + 535 ETF = <b>1.178 instrumen</b> (gabungan kedua papan)</td></tr>
     <tr><td>Dasar peringkat</td><td>Persentil per pasar</td><td><b>Persentil per 9 kelas aset</b></td></tr>
     <tr><td>Mesin skor</td><td>v8 TrendFlow 95:5</td><td>v8 TrendFlow <b>varian A (95:5)</b></td></tr>
     <tr><td>Sumbu valuasi</td><td>PER·PBR relatif sektor</td><td><b>Rasio biaya·imbal hasil dividen</b> peringkat di kelas</td></tr>
     <tr><td>Horizon rekam jejak</td><td>60 hari bursa</td><td><b>120 hari bursa</b> · leverage <b>60 hari</b></td></tr>
-    <tr><td>Aturan leverage</td><td>Batas B untuk 6 ETF</td><td>22 dana dengan <b>batas tieri B</b> + penyelesaian 60 hari</td></tr>
+    <tr><td>Aturan leverage</td><td>Batas B untuk 6 ETF</td><td>22 dana dengan <b>batas tier B</b> + penyelesaian 60 hari</td></tr>
     <tr><td>Tambahan</td><td>Voting &amp; komentar komunitas</td><td>Kalkulator bunga majemuk &amp; pajak, panduan akun pajak</td></tr>
   </tbody>
 </table></div>
@@ -492,10 +497,10 @@ ABOUT["body"]["id"] = '<a class="doc-crumb" href="/etf/">‹ Papan tieri ETF</a>
 <p>Kami memilih 535 pilihan dengan AUM, nilai transaksi harian, keseimbangan kategori, dan keterkenalan. 120 dana AS mencakup 91,0% AUM dan 92,4% nilai transaksi dari 250 sebelumnya; 60 dana Korea mencakup 87,5% AUM dan 96,5% nilai transaksi dari 100. Sembilan pasar — AS, Korea, Australia, Kanada, Hong Kong, Eropa, India, Jepang, dan Taiwan (535 ETF) — sudah aktif. Hanya Indonesia (ID) yang tetap bertanda “segera” karena likuiditasnya terlalu kecil.</p>
 <h2>Prinsip</h2>
 <div class="two-col">
-  <div class="mini-card"><b>① Penilaian relatif per kelas aset</b><p>ETF obligasi tidak pernah disejajarkan dengan ETF saham. Semua tieri adalah posisi relatif di kelasnya dan kartu menyebut acuannya.</p></div>
+  <div class="mini-card"><b>① Penilaian relatif per kelas aset</b><p>ETF obligasi tidak pernah disejajarkan dengan ETF saham. Semua tier adalah posisi relatif di kelasnya dan kartu menyebut acuannya.</p></div>
   <div class="mini-card"><b>② Semua aturan terbuka</b><p>Rumus, ambang, penalti, batas, penyelesaian, bukti backtest, dan keterbatasannya ada di <a href="/etf/methodology/">metodologi</a>.</p></div>
   <div class="mini-card"><b>③ Rekam jejak tidak disembunyikan</b><p>Snapshot harian dicatat dan tak pernah diedit; periode lemah ditampilkan apa adanya.</p></div>
-  <div class="mini-card"><b>④ Non-advisory</b><p>Bukan rekomendasi jual-beli, nasihat investasi, atau pajak. Iklan/kemitraan terpisah sepenuhnya dari skor dan tieri.</p></div>
+  <div class="mini-card"><b>④ Non-advisory</b><p>Bukan rekomendasi jual-beli, nasihat investasi, atau pajak. Iklan/kemitraan terpisah sepenuhnya dari skor dan tier.</p></div>
 </div>
 <h2>Sumber data dan pembaruan</h2>
 <ul>
@@ -506,16 +511,16 @@ ABOUT["body"]["id"] = '<a class="doc-crumb" href="/etf/">‹ Papan tieri ETF</a>
 </ul>
 <h2>Riwayat</h2>
 <ul>
-  <li><b>2026-12-29</b> — <b>Stocktier ETF dibuka.</b> v8 TrendFlow varian A (95:5), 535 ETF (535 ETF di sembilan pasar (120 AS, 60 Korea, 50 Australia, 50 Kanada, 30 Hong Kong, 60 Eropa, 45 India, 60 Jepang, 60 Taiwan)), 9 kelas aset relatif, Track Record LIVE, kalkulator bunga majemuk &amp; pajak, metodologi, panduan, glosarium, tentang, kontak, privasi dalam lima bahasa.</li>
+  <li><b>2026-12-29</b> — <b>StockTier ETF dibuka.</b> v8 TrendFlow varian A (95:5), 535 ETF (535 ETF di sembilan pasar (120 AS, 60 Korea, 50 Australia, 50 Kanada, 30 Hong Kong, 60 Eropa, 45 India, 60 Jepang, 60 Taiwan)), 9 kelas aset relatif, Track Record Melacak, kalkulator bunga majemuk &amp; pajak, metodologi, panduan, glosarium, tentang, kontak, privasi dalam lima bahasa.</li>
   <li><b>Persiapan</b> — sekitar sepuluh varian indikator diuji out-of-sample pada data ETF sepuluh tahun, penilaian relatif kelas aset dan penyelesaian 120 hari (leverage 60 hari) ditetapkan, universe dipadatkan dari 350 menjadi 535 pilihan.</li>
 </ul>
 <div class="doc-cta">
-  <a class="primary" href="/etf/">Papan tieri ETF</a>
+  <a class="primary" href="/etf/">Papan tier ETF</a>
   <a href="/etf/methodology/">Metodologi</a>
   <a href="/etf/guides/">Panduan ETF</a>
   <a href="/etf/contact/">Kontak</a>
 </div>
-<p class="doc-foot-note">Semua skor, tieri, dan garis referensi adalah acuan kuantitatif berbasis data harga publik, bukan rekomendasi jual-beli atau nasihat investasi. Tieri ETF adalah posisi relatif dalam kelas aset dan kinerja masa lalu tidak menjamin hasil di masa depan.</p>
+<p class="doc-foot-note">Semua skor, tier, dan garis referensi adalah acuan kuantitatif berbasis data harga publik, bukan rekomendasi jual-beli atau nasihat investasi. Tier ETF adalah posisi relatif dalam kelas aset dan kinerja masa lalu tidak menjamin hasil di masa depan.</p>
 """
 
 # ===========================================================================
@@ -523,23 +528,23 @@ ABOUT["body"]["id"] = '<a class="doc-crumb" href="/etf/">‹ Papan tieri ETF</a>
 # ===========================================================================
 CONTACT = {
     "title": {
-        "ko": "문의 · 연락처 — Stocktier ETF 공식 채널",
-        "en": "Contact — Official Channels for Stocktier ETF",
-        "ja": "お問い合わせ — Stocktier ETF 公式窓口",
-        "zh": "联系我们 — Stocktier ETF 官方渠道",
-        "id": "Kontak — Kanal Resmi Stocktier ETF",
+        "ko": "문의 · 연락처 — StockTier ETF 공식 채널",
+        "en": "Contact — Official Channels for StockTier ETF",
+        "ja": "お問い合わせ — StockTier ETF 公式窓口",
+        "zh": "联系我们 — StockTier ETF 官方渠道",
+        "id": "Kontak — Kanal Resmi StockTier ETF",
     },
     "desc": {
-        "ko": "Stocktier ETF 공식 연락 창구: 이메일 stocktierglobal@gmail.com, X·Threads·Instagram @Stocktierglobal. 데이터 오류 제보, 산출 방식 질문, 의견·제안, 제휴·광고, 언론, 개인정보 요청 안내. 투자 상담은 받지 않습니다.",
-        "en": "Official contact channels for Stocktier ETF: email stocktierglobal@gmail.com, X/Threads/Instagram @Stocktierglobal. How to send data corrections, methodology questions, feedback, partnership, press and privacy requests. No investment advice is provided.",
-        "ja": "Stocktier ETF の公式窓口：メール stocktierglobal@gmail.com、X・Threads・Instagram @Stocktierglobal。データ訂正、算出方法の質問、意見、提携、報道、個人情報の依頼の案内。投資相談は受け付けません。",
-        "zh": "Stocktier ETF 官方联系渠道：邮箱 stocktierglobal@gmail.com，X·Threads·Instagram @Stocktierglobal。数据错误反馈、计算方法疑问、意见、合作、媒体、隐私请求指引。不提供投资咨询。",
-        "id": "Kanal kontak resmi Stocktier ETF: email stocktierglobal@gmail.com, X/Threads/Instagram @Stocktierglobal. Panduan laporan kesalahan data, pertanyaan metodologi, masukan, kemitraan, pers, dan permintaan privasi. Tidak melayani nasihat investasi.",
+        "ko": "StockTier ETF 공식 연락 창구: 이메일 stocktierglobal@gmail.com, X·Threads·Instagram @Stocktierglobal. 데이터 오류 제보, 산출 방식 질문, 의견·제안, 제휴·광고, 언론, 개인정보 요청 안내. 투자 상담은 받지 않습니다.",
+        "en": "Official contact channels for StockTier ETF: email stocktierglobal@gmail.com, X/Threads/Instagram @Stocktierglobal. How to send data corrections, methodology questions, feedback, partnership, press and privacy requests. No investment advice is provided.",
+        "ja": "StockTier ETF の公式窓口：メール stocktierglobal@gmail.com、X・Threads・Instagram @Stocktierglobal。データ訂正、算出方法の質問、意見、提携、報道、個人情報の依頼の案内。投資相談は受け付けません。",
+        "zh": "StockTier ETF 官方联系渠道：邮箱 stocktierglobal@gmail.com，X·Threads·Instagram @Stocktierglobal。数据错误反馈、计算方法疑问、意见、合作、媒体、隐私请求指引。不提供投资咨询。",
+        "id": "Kanal kontak resmi StockTier ETF: email stocktierglobal@gmail.com, X/Threads/Instagram @Stocktierglobal. Panduan laporan kesalahan data, pertanyaan metodologi, masukan, kemitraan, pers, dan permintaan privasi. Tidak melayani nasihat investasi.",
     },
     "ld": {
         "@context": "https://schema.org",
         "@type": "ContactPage",
-        "name": "Contact — Stocktier ETF",
+        "name": "Contact — StockTier ETF",
         "url": "https://stocktierglobal.com/etf/contact/",
     },
     "body": {},
@@ -549,7 +554,7 @@ CONTACT["body"]["ko"] = '<a class="doc-crumb" href="/etf/">‹ ETF 티어보드<
 <div class="doc-hero">
   <div class="doc-eyebrow">CONTACT · 문의</div>
   <h1>문의 · 연락처</h1>
-  <p class="doc-lead">Stocktier ETF의 공식 연락 창구입니다. 데이터 오류 제보, 산출 방식 질문, 의견·제안, 제휴·광고 문의, 개인정보 관련 요청을 아래 채널로 보내 주세요.</p>
+  <p class="doc-lead">StockTier ETF의 공식 연락 창구입니다. 데이터 오류 제보, 산출 방식 질문, 의견·제안, 제휴·광고 문의, 개인정보 관련 요청을 아래 채널로 보내 주세요.</p>
   <div class="doc-meta"><span class="pill gold"><b>운영 언어: 한국어 · 영어</b></span><span class="pill">접수 순서대로 답변</span></div>
 </div>
 
@@ -573,13 +578,13 @@ CONTACT["body"]["ko"] = '<a class="doc-crumb" href="/etf/">‹ ETF 티어보드<
   <li><b>산출 방식 · 방법론 질문</b> — 먼저 <a href="/etf/methodology/">산출 방법론</a>과 <a href="/etf/glossary/">용어사전</a>, <a href="/etf/guides/">ETF 가이드</a>를 확인해 주세요. 그래도 궁금한 점은 이메일 제목 <code>[Method]</code>로 보내 주세요.</li>
   <li><b>서비스 의견 · 기능 제안</b> — 이메일 또는 X·Threads로 남겨 주세요. 티커 추가 요청은 유니버스 선별 기준(순자산·거래대금·카테고리)과 함께 검토합니다.</li>
   <li><b>제휴 · 광고 · 스폰서십</b> — 이메일 제목에 <code>[Partnership]</code>을 적어 주세요. 광고·제휴는 점수·등급 계산과 완전히 분리되어 있으며, 광고주는 등급에 영향을 줄 수 없습니다.</li>
-  <li><b>언론 · 인용</b> — 이메일 제목 <code>[Press]</code>로 요청 내용과 사용처를 적어 보내 주세요. 인용 시 출처(Stocktier ETF, stocktierglobal.com/etf/)를 표기해 주세요.</li>
+  <li><b>언론 · 인용</b> — 이메일 제목 <code>[Press]</code>로 요청 내용과 사용처를 적어 보내 주세요. 인용 시 출처(StockTier ETF, stocktierglobal.com/etf/)를 표기해 주세요.</li>
   <li><b>개인정보 · 계정</b> — 이메일 제목 <code>[Privacy]</code>로 요청해 주세요. ETF 사이트는 회원가입·댓글이 없고, 관심종목·언어 설정은 기기 로컬 저장소에만 저장됩니다. 자세한 내용은 <a href="/etf/privacy/">개인정보처리방침</a>에 있습니다.</li>
 </ul>
 
 <h2>운영 주체 · 데이터 출처</h2>
 <ul>
-  <li><b>운영 주체</b> — Stocktier Global 운영팀(독립 정량 연구 프로젝트). 공식 이메일 stocktierglobal@gmail.com · 공식 채널 X·Threads·Instagram @stocktierglobal.</li>
+  <li><b>운영 주체</b> — StockTier Global 운영팀(독립 정량 연구 프로젝트). 공식 이메일 stocktierglobal@gmail.com · 공식 채널 X·Threads·Instagram @stocktierglobal.</li>
   <li><b>데이터 출처</b> — 각국 거래소 정규장 종가와 Yahoo Finance(미국 ETF)·NAVER 증권(한국 ETF) 공개 데이터를 기반으로 산출하며, 장 마감 후 배치(batch)로 갱신합니다.</li>
   <li><b>이용 목적</b> — 비자문(non-advisory) 연구 목적의 공개 자료입니다. 점수·등급·참고선은 매매 추천이나 투자 자문이 아닙니다.</li>
   <li><b>산출 기준</b> — 9개 자산군 내 상대 평가, v8 TrendFlow 변형 A(95:5), 일반 ETF 120거래일·레버리지 60거래일 단순 보유 정산. <a href="/etf/methodology/">산출 방법론</a> · <a href="/etf/about/">소개</a> 참고.</li>
@@ -589,13 +594,13 @@ CONTACT["body"]["ko"] = '<a class="doc-crumb" href="/etf/">‹ ETF 티어보드<
 <ul>
   <li>접수 순서대로 확인 후 답변드립니다. 모든 메일에 답변드리지 못할 수 있는 점 양해 부탁드립니다.</li>
   <li>운영 언어는 한국어·영어입니다. 일본어·중국어·인도네시아어 문의도 받지만 답변이 늦어질 수 있습니다.</li>
-  <li>Stocktier Global·Stocktier ETF는 전화 상담이나 유료 메시지방을 운영하지 않습니다. 위 공식 채널 외의 연락을 받은 경우 Stocktier Global과 무관합니다.</li>
+  <li>StockTier Global·StockTier ETF는 전화 상담이나 유료 메시지방을 운영하지 않습니다. 위 공식 채널 외의 연락을 받은 경우 StockTier Global과 무관합니다.</li>
   <li>점수·등급·참고선은 공개 시세 기반 정량 계산 참고치이며 매매 추천·투자 자문이 아닙니다. 자세한 내용은 본 사이트의 <a href="/disclaimer/">투자 유의·면책</a>과 <a href="/terms/">이용약관</a>을 확인해 주세요.</li>
   <li><b>SNS 메시지 안내</b> — X·Threads·Instagram의 DM으로 받은 데이터 오류 제보나 산출 질문은 확인이 늦어질 수 있습니다. 시장·티커·기준일이 필요한 문의는 이메일로 보내 주시면 가장 정확하게 처리됩니다. SNS는 일일 등급 변동·스코어카드 확인과 짧은 소통 창구로 활용해 주세요.</li>
   <li><b>개인정보 요청 처리</b> — 열람·정정·삭제·처리 정지 요청은 본인 확인 후 지체 없이 처리하며, 처리 결과를 이메일로 회신합니다. 뉴스레터 해지 요청도 같은 창구에서 처리됩니다.</li>
   <li><b>제안이 채택되는 기준</b> — 기능 제안은 이용자 여러 명에게 도움이 되는지, 공개 데이터로 구현·검증이 가능한지, 비자문 원칙을 해치지 않는지를 기준으로 검토합니다. 채택 여부는 개별 회신이 어려울 수 있으며, 서비스 개선 사항으로 반영됩니다.</li>
 </ul>
-<p>Stocktier ETF는 “같은 기준으로 누구나 볼 수 있는 ETF 티어보드”를 목표로 합니다. 여러분의 데이터 제보와 의견은 그 기준을 더 정확하고 쓸모 있게 만드는 데 쓰입니다. 감사합니다.</p>
+<p>StockTier ETF는 “같은 기준으로 누구나 볼 수 있는 ETF 티어보드”를 목표로 합니다. 여러분의 데이터 제보와 의견은 그 기준을 더 정확하고 쓸모 있게 만드는 데 쓰입니다. 감사합니다.</p>
 
 <h2>문의 전에 먼저 확인해 보세요</h2>
 <p>많은 질문은 페이지에 이미 답이 있습니다. 아래를 먼저 확인하시면 더 빠르게 해결됩니다.</p>
@@ -614,8 +619,8 @@ CONTACT["body"]["ko"] = '<a class="doc-crumb" href="/etf/">‹ ETF 티어보드<
 <div class="tbl-wrap"><table>
   <thead><tr><th>항목</th><th>내용</th></tr></thead>
   <tbody>
-    <tr><td>서비스명</td><td>Stocktier ETF — 글로벌 ETF 정량 티어보드 (stocktierglobal.com/etf/)</td></tr>
-    <tr><td>운영 주체</td><td>Stocktier Global 운영팀 — 독립 정량 연구 프로젝트</td></tr>
+    <tr><td>서비스명</td><td>StockTier ETF — 글로벌 ETF 정량 티어보드 (stocktierglobal.com/etf/)</td></tr>
+    <tr><td>운영 주체</td><td>StockTier Global 운영팀 — 독립 정량 연구 프로젝트</td></tr>
     <tr><td>공개일</td><td>2026-12-29 (v8 TrendFlow 변형 A · 미국 120 · 한국 60 · 5개국어)</td></tr>
     <tr><td>운영 언어</td><td>한국어 · 영어 (답변 기준) / 페이지 제공 언어: 한국어·영어·일본어·중국어·인도네시아어</td></tr>
     <tr><td>공식 이메일</td><td><a href="mailto:stocktierglobal@gmail.com">stocktierglobal@gmail.com</a></td></tr>
@@ -651,9 +656,9 @@ CONTACT["body"]["ko"] = '<a class="doc-crumb" href="/etf/">‹ ETF 티어보드<
 
 <h2>보도 · 인용 안내</h2>
 <ul>
-  <li><b>인용 표기</b> — “출처: Stocktier ETF (stocktierglobal.com/etf/)”처럼 서비스명과 주소를 함께 표기해 주세요.</li>
+  <li><b>인용 표기</b> — “출처: StockTier ETF (stocktierglobal.com/etf/)”처럼 서비스명과 주소를 함께 표기해 주세요.</li>
   <li><b>사용 가능한 자료</b> — 티어보드 수치·등급, 상세 카드의 1080×1350 스코어카드 PNG, 성적표 수치, 산출 방법론의 공개 수식.</li>
-  <li><b>주의</b> — 등급·점수·문구를 임의로 바꾸거나, 특정 종목의 매수·매도를 권유하는 문맥에 Stocktier ETF의 이름을 사용하지 마세요. 데이터 기준일(예: 2026-12-28 종가)을 함께 밝혀 주시면 독자가 오해할 여지가 줄어듭니다.</li>
+  <li><b>주의</b> — 등급·점수·문구를 임의로 바꾸거나, 특정 종목의 매수·매도를 권유하는 문맥에 StockTier ETF의 이름을 사용하지 마세요. 데이터 기준일(예: 2026-12-28 종가)을 함께 밝혀 주시면 독자가 오해할 여지가 줄어듭니다.</li>
   <li><b>취재 요청</b> — 이메일 제목 <code>[Press]</code>로 매체명·주제·마감일을 적어 보내 주세요. 확인 가능한 범위에서 데이터와 코멘트를 드립니다.</li>
 </ul>
 
@@ -664,7 +669,7 @@ CONTACT["body"]["ko"] = '<a class="doc-crumb" href="/etf/">‹ ETF 티어보드<
   <details><summary>등급이 마음에 들지 않습니다. 바꿀 수 있나요?</summary><div class="faq-a">등급은 공개된 규칙으로 계산된 결과이므로 요청으로 바꿀 수 없습니다. 대신 입력 데이터(가격·거래량·보수율·배당률)에 오류가 있다고 판단되면 <code>[Data]</code>로 제보해 주세요. 확인 후 데이터가 수정되면 재계산됩니다.</div></details>
   <details><summary>티어보드에 없는 ETF를 추가해 주실 수 있나요?</summary><div class="faq-a">제안은 환영합니다. 현재 유니버스는 순자산(AUM)·평균 거래대금·카테고리 균형·대표성을 기준으로 정예 535개를 선별했습니다. 추가·교체는 정기 점검 시 검토하며, 결과는 <a href="/etf/about/">소개</a> 페이지와 티어보드에 공지합니다.</div></details>
   <details><summary>해외 ETF는 어디까지 열려 있나요?</summary><div class="faq-a">미국·한국·호주·캐나다·홍콩·유럽·인도·일본·대만 9개국 535개 ETF를 제공합니다. 인도네시아(ID) ETF는 거래대금이 매우 작아 유동성 부족으로 “준비 중”으로만 둡니다.</div></details>
-  <details><summary>스코어카드 이미지를 제 채널에 써도 되나요?</summary><div class="faq-a">네, 출처(Stocktier ETF, stocktierglobal.com/etf/)를 표기해 주시면 상세 카드의 1080×1350 스코어카드 PNG를 자유롭게 인용·공유할 수 있습니다. 등급이나 문구를 임의로 바꿔 재배포하는 것은 허용하지 않습니다.</div></details>
+  <details><summary>스코어카드 이미지를 제 채널에 써도 되나요?</summary><div class="faq-a">네, 출처(StockTier ETF, stocktierglobal.com/etf/)를 표기해 주시면 상세 카드의 1080×1350 스코어카드 PNG를 자유롭게 인용·공유할 수 있습니다. 등급이나 문구를 임의로 바꿔 재배포하는 것은 허용하지 않습니다.</div></details>
   <details><summary>뉴스레터를 중단하고 싶습니다.</summary><div class="faq-a">모든 뉴스레터 메일 하단의 Unsubscribe 링크로 언제든 해지할 수 있습니다. 또는 <code>[Privacy]</code>로 해지 요청을 보내 주셔도 처리해 드립니다. 자세한 내용은 <a href="/etf/privacy/">개인정보처리방침</a> 12항을 참고하세요.</div></details>
   <details><summary>데이터가 이상해 보입니다(예: 오늘 등급이 모두 C).</summary><div class="faq-a">시장 전체가 약세일 때는 자산군 내 상대 평가 구조상 S·A가 줄고 C가 많아집니다. 이는 오류가 아니라 설계된 특성입니다. 특정 종목의 값이 실제 시세와 다르다고 생각되면 시장·티커·기준일을 적어 <code>[Data]</code>로 보내 주세요.</div></details>
 </div>
@@ -682,7 +687,7 @@ CONTACT["body"]["en"] = '<a class="doc-crumb" href="/etf/">‹ ETF tier board</a
 <div class="doc-hero">
   <div class="doc-eyebrow">CONTACT</div>
   <h1>Contact</h1>
-  <p class="doc-lead">The official contact channels for Stocktier ETF. Send data corrections, methodology questions, feedback, partnership or advertising inquiries and privacy requests through the channels below.</p>
+  <p class="doc-lead">The official contact channels for StockTier ETF. Send data corrections, methodology questions, feedback, partnership or advertising inquiries and privacy requests through the channels below.</p>
   <div class="doc-meta"><span class="pill gold"><b>Languages: Korean · English</b></span><span class="pill">Answered in order of receipt</span></div>
 </div>
 <div class="callout warn"><b>We do not provide investment advice</b> — Requests for buy or sell timing on a specific ETF, or for investment advice, will not be answered. All scores, tiers and reference lines are quantitative references based on public market data, not trading recommendations or investment advice.</div>
@@ -703,12 +708,12 @@ CONTACT["body"]["en"] = '<a class="doc-crumb" href="/etf/">‹ ETF tier board</a
   <li><b>Methodology questions</b> — First see the <a href="/etf/methodology/">methodology</a>, <a href="/etf/glossary/">glossary</a> and <a href="/etf/guides/">ETF guides</a>. If still unclear, email with the subject <code>[Method]</code>.</li>
   <li><b>Feedback and feature requests</b> — Email or X·Threads. Ticker additions are reviewed against the universe criteria (AUM, turnover, category).</li>
   <li><b>Partnership · advertising · sponsorship</b> — Use the subject <code>[Partnership]</code>. Advertising and partnerships are fully separate from score and tier calculation; advertisers cannot influence tiers.</li>
-  <li><b>Press · citations</b> — Email <code>[Press]</code> with the request and intended use. Please credit Stocktier ETF (stocktierglobal.com/etf/).</li>
+  <li><b>Press · citations</b> — Email <code>[Press]</code> with the request and intended use. Please credit StockTier ETF (stocktierglobal.com/etf/).</li>
   <li><b>Privacy · account</b> — Email <code>[Privacy]</code>. The ETF site has no sign-up or comments; watchlist and language settings stay in your device's local storage. See the <a href="/etf/privacy/">privacy policy</a> for details.</li>
 </ul>
 <h2>Operator · data sources</h2>
 <ul>
-  <li><b>Operator</b> — Stocktier Global team (an independent quantitative research project). Official email stocktierglobal@gmail.com · official channels X, Threads and Instagram @stocktierglobal.</li>
+  <li><b>Operator</b> — <b>StockTier Global</b>, Independent Quantitative Market Research (an independent research publisher based in the Republic of Korea; all correspondence by email). Official email stocktierglobal@gmail.com · official channels X, Threads and Instagram @stocktierglobal.</li>
   <li><b>Data sources</b> — Regular-session exchange closes and public data from Yahoo Finance (US ETFs) and NAVER Finance (Korean ETFs), refreshed by a post-close batch.</li>
   <li><b>Purpose</b> — Public material for non-advisory research. Scores, tiers and reference lines are not trading recommendations or investment advice.</li>
   <li><b>Method</b> — Asset-class relative grading across 9 classes, v8 TrendFlow variant A (95:5), simple-hold settlement over 120 trading days (leverage 60). See the <a href="/etf/methodology/">methodology</a> and <a href="/etf/about/">about</a>.</li>
@@ -717,15 +722,15 @@ CONTACT["body"]["en"] = '<a class="doc-crumb" href="/etf/">‹ ETF tier board</a
 <ul>
   <li>We answer in order of receipt and may not be able to reply to every email.</li>
   <li>Working languages are Korean and English; Japanese, Chinese and Indonesian inquiries are welcome but replies may take longer.</li>
-  <li>Stocktier Global and Stocktier ETF do not operate phone support or paid chat rooms. Messages from channels other than those above are unrelated to Stocktier Global.</li>
+  <li>StockTier Global and StockTier ETF do not operate phone support or paid chat rooms. Messages from channels other than those above are unrelated to StockTier Global.</li>
   <li>Scores, tiers and reference lines are quantitative references from public prices, not trading or investment advice. See the <a href="/disclaimer/">disclaimer</a> and <a href="/terms/">terms</a>.</li>
 </ul>
 <h2>Operating details</h2>
 <div class="tbl-wrap"><table>
   <thead><tr><th>Item</th><th>Detail</th></tr></thead>
   <tbody>
-    <tr><td>Service</td><td>Stocktier ETF — global quantitative ETF tier board (stocktierglobal.com/etf/)</td></tr>
-    <tr><td>Operator</td><td>Stocktier Global team — an independent quantitative research project</td></tr>
+    <tr><td>Service</td><td>StockTier ETF — global quantitative ETF tier board (stocktierglobal.com/etf/)</td></tr>
+    <tr><td>Operator</td><td>StockTier Global — Independent Quantitative Market Research (based in the Republic of Korea)</td></tr>
     <tr><td>Launched</td><td>2026-12-29 (v8 TrendFlow variant A · 120 US · 60 Korean · five languages)</td></tr>
     <tr><td>Working languages</td><td>Korean and English for replies; pages in Korean, English, Japanese, Chinese and Indonesian</td></tr>
     <tr><td>Official email</td><td><a href="mailto:stocktierglobal@gmail.com">stocktierglobal@gmail.com</a></td></tr>
@@ -754,7 +759,7 @@ CONTACT["body"]["en"] = '<a class="doc-crumb" href="/etf/">‹ ETF tier board</a
   <details><summary>I disagree with a tier. Can it be changed?</summary><div class="faq-a">Tiers come from published rules, so they cannot be changed on request. If you believe the input data (price, volume, fee, yield) is wrong, report it with <code>[Data]</code>; corrected data is re-scored.</div></details>
   <details><summary>Can you add an ETF to the board?</summary><div class="faq-a">Suggestions are welcome. The universe is an elite 535 chosen for AUM, average turnover, category balance and recognisability. Additions or replacements are reviewed at regular checks and announced on the <a href="/etf/about/">about</a> page and the board.</div></details>
   <details><summary>Which global ETFs are covered?</summary><div class="faq-a">Nine markets: the US, Korea, Australia, Canada, Hong Kong, Europe, India, Japan and Taiwan — 535 ETFs in total. Indonesia (ID) is the only market still marked “soon”, because its ETF turnover is too small.</div></details>
-  <details><summary>May I use the scorecard images on my channel?</summary><div class="faq-a">Yes — credit Stocktier ETF (stocktierglobal.com/etf/) and the 1080×1350 scorecard PNG from detail cards may be quoted and shared freely. Redistributing with altered tiers or wording is not permitted.</div></details>
+  <details><summary>May I use the scorecard images on my channel?</summary><div class="faq-a">Yes — credit StockTier ETF (stocktierglobal.com/etf/) and the 1080×1350 scorecard PNG from detail cards may be quoted and shared freely. Redistributing with altered tiers or wording is not permitted.</div></details>
   <details><summary>I want to stop the newsletter.</summary><div class="faq-a">Use the Unsubscribe link at the bottom of every newsletter email, or send a request to <code>[Privacy]</code>. See section 12 of the <a href="/etf/privacy/">privacy policy</a>.</div></details>
   <details><summary>The data looks odd (e.g. every tier is C today).</summary><div class="faq-a">In a broad weak market, relative grading inside each asset class reduces S and A and increases C by design; that is not an error. If a specific value looks wrong against the actual quote, send market, ticker and base date with <code>[Data]</code>.</div></details>
 </div>
@@ -771,7 +776,7 @@ CONTACT["body"]["ja"] = '<a class="doc-crumb" href="/etf/">‹ ETFティアボ�
 <div class="doc-hero">
   <div class="doc-eyebrow">CONTACT</div>
   <h1>お問い合わせ</h1>
-  <p class="doc-lead">Stocktier ETF の公式窓口です。データの誤り、算出方法の質問、ご意見、提携・広告、個人情報に関するご依頼は下記チャネルまでお送りください。</p>
+  <p class="doc-lead">StockTier ETF の公式窓口です。データの誤り、算出方法の質問、ご意見、提携・広告、個人情報に関するご依頼は下記チャネルまでお送りください。</p>
   <div class="doc-meta"><span class="pill gold"><b>対応言語：韓国語・英語</b></span><span class="pill">受付順に回答</span></div>
 </div>
 <div class="callout warn"><b>投資相談は受け付けていません</b> — 特定のETFの売買タイミングや投資助言のご依頼には回答しません。すべてのスコア・ティア・参考線は公開相場に基づく定量参考値であり、売買推奨・投資助言ではありません。</div>
@@ -792,12 +797,12 @@ CONTACT["body"]["ja"] = '<a class="doc-crumb" href="/etf/">‹ ETFティアボ�
   <li><b>算出方法の質問</b> — まず<a href="/etf/methodology/">算出方法論</a>・<a href="/etf/glossary/">用語集</a>・<a href="/etf/guides/">ETFガイド</a>をご確認ください。それでも不明な点は件名 <code>[Method]</code> でどうぞ。</li>
   <li><b>ご意見・機能提案</b> — メールまたは X・Threads へ。ティッカー追加はユニバース基準（純資産・売買代金・カテゴリ）で検討します。</li>
   <li><b>提携・広告・スポンサー</b> — 件名 <code>[Partnership]</code>。広告・提携はスコア・ティアの算出と完全に分離し、広告主はティアに影響できません。</li>
-  <li><b>報道・引用</b> — 件名 <code>[Press]</code> に内容と用途を記載し、出典（Stocktier ETF, stocktierglobal.com/etf/）を表記してください。</li>
+  <li><b>報道・引用</b> — 件名 <code>[Press]</code> に内容と用途を記載し、出典（StockTier ETF, stocktierglobal.com/etf/）を表記してください。</li>
   <li><b>個人情報</b> — 件名 <code>[Privacy]</code>。ETFサイトには会員登録・コメントはなく、ウォッチリストと言語設定は端末のローカルストレージにのみ保存されます。詳細は<a href="/etf/privacy/">プライバシーポリシー</a>。</li>
 </ul>
 <h2>運営主体・データ出典</h2>
 <ul>
-  <li><b>運営主体</b> — Stocktier Global 運営チーム（独立した定量研究プロジェクト）。公式メール stocktierglobal@gmail.com・公式チャネル X・Threads・Instagram @stocktierglobal。</li>
+  <li><b>運営主体</b> — StockTier Global 運営チーム（独立した定量研究プロジェクト）。公式メール stocktierglobal@gmail.com・公式チャネル X・Threads・Instagram @stocktierglobal。</li>
   <li><b>データ出典</b> — 各取引所の通常取引終値と Yahoo Finance（米国ETF）・NAVER 証券（韓国ETF）の公開データ、取引終了後のバッチで更新。</li>
   <li><b>利用目的</b> — 非助言の研究目的の公開資料。スコア・ティア・参考線は売買推奨・投資助言ではありません。</li>
   <li><b>算出基準</b> — 9資産クラス内相対評価、v8 TrendFlow 変形A（95:5）、一般ETF120取引日・レバレッジ60取引日の単純保有精算。<a href="/etf/methodology/">算出方法論</a>・<a href="/etf/about/">紹介</a>参照。</li>
@@ -806,15 +811,15 @@ CONTACT["body"]["ja"] = '<a class="doc-crumb" href="/etf/">‹ ETFティアボ�
 <ul>
   <li>受付順に確認後回答します。すべてのメールに回答できない場合があります。</li>
   <li>対応言語は韓国語・英語です。日本語・中国語・インドネシア語の inquiries も受け付けますが、回答が遅れる場合があります。</li>
-  <li>電話相談や有料メッセージルームは運営していません。上記公式チャネル以外からの連絡は Stocktier Global と無関係です。</li>
+  <li>電話相談や有料メッセージルームは運営していません。上記公式チャネル以外からの連絡は StockTier Global と無関係です。</li>
   <li>スコア・ティア・参考線は公開相場に基づく定量参考値であり、売買推奨・投資助言ではありません。詳しくは<a href="/disclaimer/">投資上の注意・免責</a>と<a href="/terms/">利用規約</a>をご確認ください。</li>
 </ul>
 <h2>運営情報</h2>
 <div class="tbl-wrap"><table>
   <thead><tr><th>項目</th><th>内容</th></tr></thead>
   <tbody>
-    <tr><td>サービス</td><td>Stocktier ETF — グローバル ETF 定量ティアボード（stocktierglobal.com/etf/）</td></tr>
-    <tr><td>運営主体</td><td>Stocktier Global 運営チーム（独立した定量研究プロジェクト）</td></tr>
+    <tr><td>サービス</td><td>StockTier ETF — グローバル ETF 定量ティアボード（stocktierglobal.com/etf/）</td></tr>
+    <tr><td>運営主体</td><td>StockTier Global 運営チーム（独立した定量研究プロジェクト）</td></tr>
     <tr><td>公開日</td><td>2026-12-29（v8 TrendFlow 変形A・9か国535本（米国120・韓国60・豪州50・カナダ50・香港30・欧州60・インド45・日本60・台湾60）・5言語）</td></tr>
     <tr><td>対応言語</td><td>回答は韓国語・英語／ページは韓国語・英語・日本語・中国語・インドネシア語</td></tr>
     <tr><td>公式メール</td><td><a href="mailto:stocktierglobal@gmail.com">stocktierglobal@gmail.com</a></td></tr>
@@ -839,7 +844,7 @@ CONTACT["body"]["ja"] = '<a class="doc-crumb" href="/etf/">‹ ETFティアボ�
   <details><summary>特定の ETF を買ってもいいですか？</summary><div class="faq-a">投資相談は受け付けていません。代わりにティア・スコア・参考レンジ、<a href="/etf/track-record/">実績</a>の精算結果、<a href="/etf/guides/">ETFガイド</a>の解説が判断材料として公開されています。最終判断と責任は投資者ご本人にあります。</div></details>
   <details><summary>ティアは変えてもらえますか？</summary><div class="faq-a">ティアは公開ルールで計算された結果なので変更できません。入力データ（価格・出来高・信託報酬・配当利回り）の誤りと思われる場合は <code>[Data]</code> でお知らせください。修正後に再計算されます。</div></details>
   <details><summary>ティアボードにない ETF を追加できますか？</summary><div class="faq-a">ご提案は歓迎します。ユニバースは純資産・売買代金・カテゴリ均衡・代表性で選んだ精鋭535本です。追加・入替は定期点検で検討し、<a href="/etf/about/">紹介</a>ページとティアボードで告知します。</div></details>
-  <details><summary>スコアカード画像を自分のチャンネルで使えますか？</summary><div class="faq-a">はい。出典（Stocktier ETF, stocktierglobal.com/etf/）を表記すれば、詳細カードの 1080×1350 PNG を自由に引用・共有できます。ティアや文言を改変しての再配布は不可です。</div></details>
+  <details><summary>スコアカード画像を自分のチャンネルで使えますか？</summary><div class="faq-a">はい。出典（StockTier ETF, stocktierglobal.com/etf/）を表記すれば、詳細カードの 1080×1350 PNG を自由に引用・共有できます。ティアや文言を改変しての再配布は不可です。</div></details>
   <details><summary>データがおかしい気がします（例：今日は全部 C）。</summary><div class="faq-a">市場全体が弱い日は、資産クラス内相対評価の性質上 S・A が減り C が増えます。これは設計どおりです。特定の銘柄の値が実際の相場と違うときは市場・ティッカー・基準日を添えて <code>[Data]</code> へ。</div></details>
 </div>
 <div class="doc-cta">
@@ -855,7 +860,7 @@ CONTACT["body"]["zh"] = '<a class="doc-crumb" href="/etf/">‹ ETF 分级看板<
 <div class="doc-hero">
   <div class="doc-eyebrow">CONTACT</div>
   <h1>联系我们</h1>
-  <p class="doc-lead">Stocktier ETF 的官方联系渠道。数据错误反馈、计算方法疑问、意见建议、合作与广告、隐私请求请发送至下列渠道。</p>
+  <p class="doc-lead">StockTier ETF 的官方联系渠道。数据错误反馈、计算方法疑问、意见建议、合作与广告、隐私请求请发送至下列渠道。</p>
   <div class="doc-meta"><span class="pill gold"><b>工作语言：韩语 · 英语</b></span><span class="pill">按收到顺序回复</span></div>
 </div>
 <div class="callout warn"><b>不提供投资咨询</b> — 针对特定 ETF 的买卖时点或投资建议的请求将不予回答。所有评分、分级与参考线均为基于公开行情的量化参考，不构成买卖建议或投资咨询。</div>
@@ -876,12 +881,12 @@ CONTACT["body"]["zh"] = '<a class="doc-crumb" href="/etf/">‹ ETF 分级看板<
   <li><b>计算方法疑问</b> — 先查看<a href="/etf/methodology/">计算方法论</a>、<a href="/etf/glossary/">词典</a>与<a href="/etf/guides/">ETF 指南</a>。仍有疑问请以标题 <code>[Method]</code> 发送。</li>
   <li><b>意见与功能建议</b> — 邮件或 X·Threads。新增标的将按标的池标准（净资产·成交额·类别）审核。</li>
   <li><b>合作 · 广告 · 赞助</b> — 标题 <code>[Partnership]</code>。广告与合作与评分、分级计算完全分离，广告主不能影响分级。</li>
-  <li><b>媒体 · 引用</b> — 标题 <code>[Press]</code>，附用途与请求内容，并请注明来源（Stocktier ETF, stocktierglobal.com/etf/）。</li>
+  <li><b>媒体 · 引用</b> — 标题 <code>[Press]</code>，附用途与请求内容，并请注明来源（StockTier ETF, stocktierglobal.com/etf/）。</li>
   <li><b>隐私 · 账户</b> — 标题 <code>[Privacy]</code>。ETF 网站无注册与评论，自选与语言设置仅保存在设备本地存储。详见<a href="/etf/privacy/">隐私政策</a>。</li>
 </ul>
 <h2>运营主体 · 数据来源</h2>
 <ul>
-  <li><b>运营主体</b> — Stocktier Global 运营团队（独立量化研究项目）。官方邮箱 stocktierglobal@gmail.com · 官方渠道 X·Threads·Instagram @stocktierglobal。</li>
+  <li><b>运营主体</b> — StockTier Global 运营团队（独立量化研究项目）。官方邮箱 stocktierglobal@gmail.com · 官方渠道 X·Threads·Instagram @stocktierglobal。</li>
   <li><b>数据来源</b> — 各交易所常规收盘价及 Yahoo Finance（美国 ETF）、NAVER 证券（韩国 ETF）公开数据，收盘后批处理更新。</li>
   <li><b>使用目的</b> — 非顾问型研究用途的公开资料。评分、分级与参考线不构成买卖建议或投资咨询。</li>
   <li><b>计算标准</b> — 9 个资产类别内相对评价、v8 TrendFlow 变体A（95:5）、普通 ETF 120 个交易日·杠杆 60 个交易日简单持有结算。见<a href="/etf/methodology/">计算方法论</a>与<a href="/etf/about/">关于</a>。</li>
@@ -890,15 +895,15 @@ CONTACT["body"]["zh"] = '<a class="doc-crumb" href="/etf/">‹ ETF 分级看板<
 <ul>
   <li>按收到顺序核实回复，可能无法回复所有邮件。</li>
   <li>工作语言为韩语、英语；日文、中文、印尼文咨询也可接收，但回复可能较慢。</li>
-  <li>不运营电话咨询或付费聊天室。上述官方渠道以外的联系与 Stocktier Global 无关。</li>
+  <li>不运营电话咨询或付费聊天室。上述官方渠道以外的联系与 StockTier Global 无关。</li>
   <li>评分、分级与参考线均为基于公开行情的量化参考，不构成买卖建议或投资咨询。详见<a href="/disclaimer/">投资提示·免责声明</a>与<a href="/terms/">服务条款</a>。</li>
 </ul>
 <h2>运营信息</h2>
 <div class="tbl-wrap"><table>
   <thead><tr><th>项目</th><th>内容</th></tr></thead>
   <tbody>
-    <tr><td>服务名称</td><td>Stocktier ETF — 全球 ETF 量化分级看板（stocktierglobal.com/etf/）</td></tr>
-    <tr><td>运营主体</td><td>Stocktier Global 运营团队 — 独立量化研究项目</td></tr>
+    <tr><td>服务名称</td><td>StockTier ETF — 全球 ETF 量化分级看板（stocktierglobal.com/etf/）</td></tr>
+    <tr><td>运营主体</td><td>StockTier Global 运营团队 — 独立量化研究项目</td></tr>
     <tr><td>上线日期</td><td>2026-12-29（v8 TrendFlow 变体A · 美国 120 · 韩国 60 · 五种语言）</td></tr>
     <tr><td>语言</td><td>回复：韩语·英语／页面：韩语·英语·日语·中文·印尼语</td></tr>
     <tr><td>官方邮箱</td><td><a href="mailto:stocktierglobal@gmail.com">stocktierglobal@gmail.com</a></td></tr>
@@ -923,7 +928,7 @@ CONTACT["body"]["zh"] = '<a class="doc-crumb" href="/etf/">‹ ETF 分级看板<
   <details><summary>这只 ETF 可以买吗？现在该卖吗？</summary><div class="faq-a">不提供投资咨询。看板上的分级·评分·参考区间、<a href="/etf/track-record/">战绩</a>的结算结果以及<a href="/etf/guides/">ETF 指南</a>是公开的判断资料，仅供参考，最终决定与责任属于投资者本人。</div></details>
   <details><summary>我不认同分级，可以改吗？</summary><div class="faq-a">分级由公开规则计算，无法按要求更改。如认为输入数据（价格·成交量·费率·股息率）有误，请以 <code>[Data]</code> 反馈，更正后将重新计算。</div></details>
   <details><summary>能添加看板里没有的 ETF 吗？</summary><div class="faq-a">欢迎建议。标的池按净资产·成交额·类别均衡与代表性精选 535 只；定期检查时评估增补或替换，并在<a href="/etf/about/">关于</a>页面与看板公告。</div></details>
-  <details><summary>记分卡图片可以在我的频道使用吗？</summary><div class="faq-a">可以。注明来源（Stocktier ETF, stocktierglobal.com/etf/）即可自由引用详情卡的 1080×1350 PNG；修改分级或文字后重新分发不允许。</div></details>
+  <details><summary>记分卡图片可以在我的频道使用吗？</summary><div class="faq-a">可以。注明来源（StockTier ETF, stocktierglobal.com/etf/）即可自由引用详情卡的 1080×1350 PNG；修改分级或文字后重新分发不允许。</div></details>
   <details><summary>数据看起来异常（例如今天全是 C）。</summary><div class="faq-a">市场整体走弱时，资产类别内相对评价会使 S·A 减少、C 增多，这是设计特性而非错误。若某只数值与实际行情不符，请附市场·代码·基准日发送 <code>[Data]</code>。</div></details>
 </div>
 <div class="doc-cta">
@@ -935,23 +940,23 @@ CONTACT["body"]["zh"] = '<a class="doc-crumb" href="/etf/">‹ ETF 分级看板<
 <p class="doc-foot-note">相关：<a href="/etf/about/">关于</a> · <a href="/etf/methodology/">计算方法论</a> · <a href="/etf/glossary/">词典</a> · <a href="/terms/">服务条款</a> · <a href="/disclaimer/">投资提示·免责声明</a></p>
 """
 
-CONTACT["body"]["id"] = '<a class="doc-crumb" href="/etf/">‹ Papan tieri ETF</a>' + r"""
+CONTACT["body"]["id"] = '<a class="doc-crumb" href="/etf/">‹ Papan tier ETF</a>' + r"""
 <div class="doc-hero">
   <div class="doc-eyebrow">CONTACT</div>
   <h1>Kontak</h1>
-  <p class="doc-lead">Kanal kontak resmi Stocktier ETF. Kirim laporan kesalahan data, pertanyaan metodologi, masukan, permintaan kemitraan atau iklan, dan permintaan privasi melalui kanal berikut.</p>
+  <p class="doc-lead">Kanal kontak resmi StockTier ETF. Kirim laporan kesalahan data, pertanyaan metodologi, masukan, permintaan kemitraan atau iklan, dan permintaan privasi melalui kanal berikut.</p>
   <div class="doc-meta"><span class="pill gold"><b>Bahasa: Korea · Inggris</b></span><span class="pill">Dijawab sesuai urutan masuk</span></div>
 </div>
-<div class="callout warn"><b>Kami tidak memberikan nasihat investasi</b> — Permintaan saat beli atau jual ETF tertentu, atau nasihat investasi, tidak akan dijawab. Semua skor, tieri, dan garis referensi adalah acuan kuantitatif dari data pasar publik, bukan rekomendasi jual-beli atau nasihat investasi.</div>
+<div class="callout warn"><b>Kami tidak memberikan nasihat investasi</b> — Permintaan saat beli atau jual ETF tertentu, atau nasihat investasi, tidak akan dijawab. Semua skor, tier, dan garis referensi adalah acuan kuantitatif dari data pasar publik, bukan rekomendasi jual-beli atau nasihat investasi.</div>
 <h2>Kanal resmi</h2>
 <div class="tbl-wrap"><table>
   <thead><tr><th>Kanal</th><th>Kegunaan</th><th>Alamat</th></tr></thead>
   <tbody>
     <tr><td><b>Email</b></td><td>Kanal resmi tercepat — koreksi data, pertanyaan metodologi, masukan, kemitraan, pers, privasi</td><td><a href="mailto:stocktierglobal@gmail.com">stocktierglobal@gmail.com</a></td></tr>
-    <tr><td><b>X (Twitter)</b></td><td>Pergerakan tieri ETF harian dan kartu skor, pesan singkat</td><td><a href="https://x.com/Stocktierglobal" target="_blank" rel="noopener noreferrer">@Stocktierglobal</a></td></tr>
+    <tr><td><b>X (Twitter)</b></td><td>Pergerakan tier ETF harian dan kartu skor, pesan singkat</td><td><a href="https://x.com/Stocktierglobal" target="_blank" rel="noopener noreferrer">@Stocktierglobal</a></td></tr>
     <tr><td><b>Threads</b></td><td>Pergerakan harian dan kartu skor</td><td><a href="https://www.threads.net/@stocktierglobal" target="_blank" rel="noopener noreferrer">@stocktierglobal</a></td></tr>
     <tr><td><b>Instagram</b></td><td>Berita kartu dan gambar kartu skor</td><td><a href="https://www.instagram.com/stocktierglobal" target="_blank" rel="noopener noreferrer">@stocktierglobal</a></td></tr>
-    <tr><td><b>Papan tieri ETF</b></td><td>Tieri langsung, rekam jejak, kalkulator, metodologi</td><td><a href="/etf/">/etf/</a></td></tr>
+    <tr><td><b>Papan tier ETF</b></td><td>Tier langsung, rekam jejak, kalkulator, metodologi</td><td><a href="/etf/">/etf/</a></td></tr>
   </tbody>
 </table></div>
 <h2>Per topik</h2>
@@ -959,23 +964,23 @@ CONTACT["body"]["id"] = '<a class="doc-crumb" href="/etf/">‹ Papan tieri ETF</
   <li><b>Kesalahan data dan koreksi</b> — Tulis <code>[Data]</code> di subjek dan sertakan <b>pasar, ticker, tanggal dasar, dan metrik yang bermasalah</b>. Dokumen resmi penerbit atau bursa mempercepat verifikasi.</li>
   <li><b>Pertanyaan metodologi</b> — Lihat dulu <a href="/etf/methodology/">metodologi</a>, <a href="/etf/glossary/">glosarium</a>, dan <a href="/etf/guides/">panduan ETF</a>. Jika masih kurang jelas, kirim email bersubjek <code>[Method]</code>.</li>
   <li><b>Masukan dan usulan fitur</b> — Email atau X·Threads. Penambahan ticker ditinjau dengan kriteria universe (AUM, nilai transaksi, kategori).</li>
-  <li><b>Kemitraan · iklan · sponsor</b> — Subjek <code>[Partnership]</code>. Iklan dan kemitraan sepenuhnya terpisah dari perhitungan skor dan tieri; pengiklan tidak bisa memengaruhi tieri.</li>
-  <li><b>Pers · kutipan</b> — Email <code>[Press]</code> dengan isi permintaan dan penggunaan; sebutkan sumber (Stocktier ETF, stocktierglobal.com/etf/).</li>
+  <li><b>Kemitraan · iklan · sponsor</b> — Subjek <code>[Partnership]</code>. Iklan dan kemitraan sepenuhnya terpisah dari perhitungan skor dan tier; pengiklan tidak bisa memengaruhi tier.</li>
+  <li><b>Pers · kutipan</b> — Email <code>[Press]</code> dengan isi permintaan dan penggunaan; sebutkan sumber (StockTier ETF, stocktierglobal.com/etf/).</li>
   <li><b>Privasi · akun</b> — Email <code>[Privacy]</code>. Situs ETF tidak punya pendaftaran atau komentar; daftar pantau dan bahasa disimpan hanya di penyimpanan lokal perangkat. Selengkapnya di <a href="/etf/privacy/">kebijakan privasi</a>.</li>
 </ul>
 <h2>Operator · sumber data</h2>
 <ul>
-  <li><b>Operator</b> — Tim Stocktier Global (proyek riset kuantitatif independen). Email resmi stocktierglobal@gmail.com · kanal resmi X, Threads, Instagram @stocktierglobal.</li>
+  <li><b>Operator</b> — Tim StockTier Global (proyek riset kuantitatif independen). Email resmi stocktierglobal@gmail.com · kanal resmi X, Threads, Instagram @stocktierglobal.</li>
   <li><b>Sumber data</b> — Penutupan sesi reguler bursa dan data publik Yahoo Finance (ETF AS) serta NAVER Finance (ETF Korea), diperbarui lewat batch setelah penutupan.</li>
-  <li><b>Tujuan</b> — Materi publik untuk riset non-advisory. Skor, tieri, dan garis referensi bukan rekomendasi jual-beli atau nasihat investasi.</li>
+  <li><b>Tujuan</b> — Materi publik untuk riset non-advisory. Skor, tier, dan garis referensi bukan rekomendasi jual-beli atau nasihat investasi.</li>
   <li><b>Dasar perhitungan</b> — Penilaian relatif 9 kelas aset, v8 TrendFlow varian A (95:5), penyelesaian hold sederhana 120 hari bursa (leverage 60). Lihat <a href="/etf/methodology/">metodologi</a> dan <a href="/etf/about/">tentang</a>.</li>
 </ul>
 <h2>Catatan operasional</h2>
 <ul>
   <li>Kami menjawab sesuai urutan masuk dan mungkin tidak dapat membalas setiap email.</li>
   <li>Bahasa kerja: Korea dan Inggris. Pertanyaan Jepang, Mandarin, dan Indonesia diterima tetapi balasan bisa lebih lama.</li>
-  <li>Stocktier Global dan Stocktier ETF tidak mengoperasikan dukungan telepon atau ruang obrolan berbayar. Kontak di luar kanal resmi tidak berkaitan dengan Stocktier Global.</li>
-  <li>Skor, tieri, dan garis referensi adalah acuan kuantitatif dari harga publik, bukan rekomendasi jual-beli atau nasihat investasi. Lihat <a href="/disclaimer/">penafian</a> dan <a href="/terms/">ketentuan</a>.</li>
+  <li>StockTier Global dan StockTier ETF tidak mengoperasikan dukungan telepon atau ruang obrolan berbayar. Kontak di luar kanal resmi tidak berkaitan dengan StockTier Global.</li>
+  <li>Skor, tier, dan garis referensi adalah acuan kuantitatif dari harga publik, bukan rekomendasi jual-beli atau nasihat investasi. Lihat <a href="/disclaimer/">penafian</a> dan <a href="/terms/">ketentuan</a>.</li>
 </ul>
 <div class="doc-cta">
   <a class="primary" href="mailto:stocktierglobal@gmail.com">Kirim email</a>
@@ -991,20 +996,20 @@ CONTACT["body"]["id"] = '<a class="doc-crumb" href="/etf/">‹ Papan tieri ETF</
 # ===========================================================================
 PRIVACY = {
     "title": {
-        "ko": "개인정보처리방침 — Stocktier ETF",
-        "en": "Privacy Policy — Stocktier ETF",
-        "ja": "プライバシーポリシー — Stocktier ETF",
-        "zh": "隐私政策 — Stocktier ETF",
-        "id": "Kebijakan Privasi — Stocktier ETF",
+        "ko": "개인정보처리방침 — StockTier ETF",
+        "en": "Privacy Policy — StockTier ETF",
+        "ja": "プライバシーポリシー — StockTier ETF",
+        "zh": "隐私政策 — StockTier ETF",
+        "id": "Kebijakan Privasi — StockTier ETF",
     },
     "desc": {
-        "ko": "Stocktier ETF 개인정보처리방침: 수집 항목(자동 수집 정보·로컬 저장소·뉴스레터 이메일), 이용 목적, 보유 기간, 쿠키·로컬 저장소, Google Analytics·AdSense, 제3자 처리 위탁, 이용자 권리, 만 14세 미만 아동, 방침 변경 및 문의.",
-        "en": "Stocktier ETF privacy policy: what is collected (automatic data, local storage, newsletter email), purposes, retention, cookies and local storage, Google Analytics and AdSense, third-party processors, user rights, children under 14, changes and contact.",
-        "ja": "Stocktier ETF プライバシーポリシー：収集項目（自動収集情報・ローカルストレージ・ニュースレターのメール）、利用目的、保管期間、クッキー・ローカルストレージ、Google Analytics・AdSense、第三者への委託、利用者の権利、14歳未満の子ども、変更と問い合わせ。",
-        "zh": "Stocktier ETF 隐私政策：收集项目（自动收集信息·本地存储·新闻邮件邮箱）、使用目的、保存期限、Cookie 与本地存储、Google Analytics 与 AdSense、第三方委托、用户权利、14 岁以下儿童、政策变更与联系。",
-        "id": "Kebijakan privasi Stocktier ETF: data yang dikumpulkan (otomatis, penyimpanan lokal, email buletin), tujuan, retensi, cookie dan penyimpanan lokal, Google Analytics dan AdSense, pemroses pihak ketiga, hak pengguna, anak di bawah 14 tahun, perubahan dan kontak.",
+        "ko": "StockTier ETF 개인정보처리방침: 수집 항목(자동 수집 정보·로컬 저장소·뉴스레터 이메일), 이용 목적, 보유 기간, 쿠키·로컬 저장소, Google Analytics·AdSense, 제3자 처리 위탁, 이용자 권리, 만 14세 미만 아동, 방침 변경 및 문의.",
+        "en": "StockTier ETF privacy policy: what is collected (automatic data, local storage, newsletter email), purposes, retention, cookies and local storage, Google Analytics and AdSense, third-party processors, user rights, children under 14, changes and contact.",
+        "ja": "StockTier ETF プライバシーポリシー：収集項目（自動収集情報・ローカルストレージ・ニュースレターのメール）、利用目的、保管期間、クッキー・ローカルストレージ、Google Analytics・AdSense、第三者への委託、利用者の権利、14歳未満の子ども、変更と問い合わせ。",
+        "zh": "StockTier ETF 隐私政策：收集项目（自动收集信息·本地存储·新闻邮件邮箱）、使用目的、保存期限、Cookie 与本地存储、Google Analytics 与 AdSense、第三方委托、用户权利、14 岁以下儿童、政策变更与联系。",
+        "id": "Kebijakan privasi StockTier ETF: data yang dikumpulkan (otomatis, penyimpanan lokal, email buletin), tujuan, retensi, cookie dan penyimpanan lokal, Google Analytics dan AdSense, pemroses pihak ketiga, hak pengguna, anak di bawah 14 tahun, perubahan dan kontak.",
     },
-    "ld": {"@context": "https://schema.org", "@type": "WebPage", "name": "Privacy Policy — Stocktier ETF", "url": "https://stocktierglobal.com/etf/privacy/"},
+    "ld": {"@context": "https://schema.org", "@type": "WebPage", "name": "Privacy Policy — StockTier ETF", "url": "https://stocktierglobal.com/etf/privacy/"},
     "body": {},
 }
 
@@ -1012,12 +1017,12 @@ PRIVACY["body"]["ko"] = '<a class="doc-crumb" href="/etf/">‹ ETF 티어보드<
 <div class="doc-hero">
   <div class="doc-eyebrow">PRIVACY · 개인정보처리방침</div>
   <h1>개인정보처리방침</h1>
-  <p class="doc-lead">Stocktier Global(이하 “서비스”, stocktierglobal.com — ETF 섹션 /etf/ 포함)은 이용자의 개인정보를 소중히 여기며, 관련 법령과 본 방침에 따라 개인정보를 안전하게 처리합니다. 이 방침은 ETF 티어보드가 어떤 정보를 수집하고 어떻게 이용·보관·파기하는지 설명합니다.</p>
-  <div class="doc-meta"><span class="pill gold"><b>시행일 2026-12-29</b></span><span class="pill">운영 Stocktier Global</span></div>
+  <p class="doc-lead">StockTier Global(이하 “서비스”, stocktierglobal.com — ETF 섹션 /etf/ 포함)은 이용자의 개인정보를 소중히 여기며, 관련 법령과 본 방침에 따라 개인정보를 안전하게 처리합니다. 이 방침은 ETF 티어보드가 어떤 정보를 수집하고 어떻게 이용·보관·파기하는지 설명합니다.</p>
+  <div class="doc-meta"><span class="pill gold"><b>시행일 2026-12-29</b></span><span class="pill">운영 StockTier Global</span></div>
 </div>
 
 <h2>1. 수집하는 개인정보 항목</h2>
-<p>Stocktier ETF(/etf/)는 <b>회원가입 없이</b> 티어보드·종목 카드·성적표·계산기·가이드를 자유롭게 볼 수 있습니다. ETF 페이지에는 커뮤니티 댓글이나 로그인 기능이 없으며, 개인정보는 아래 기능을 이용할 때만 최소한으로 수집합니다.</p>
+<p>StockTier ETF(/etf/)는 <b>회원가입 없이</b> 티어보드·종목 카드·성적표·계산기·가이드를 자유롭게 볼 수 있습니다. ETF 페이지에는 커뮤니티 댓글이나 로그인 기능이 없으며, 개인정보는 아래 기능을 이용할 때만 최소한으로 수집합니다.</p>
 <div class="tbl-wrap"><table>
   <thead><tr><th>구분</th><th>수집 항목</th><th>수집 시점</th></tr></thead>
   <tbody>
@@ -1151,25 +1156,25 @@ PRIVACY["body"]["ko"] = '<a class="doc-crumb" href="/etf/">‹ ETF 티어보드<
 
 <h2>17. 개인정보 관련 자주 묻는 질문</h2>
 <div class="faq">
-  <details><summary>회원가입이나 로그인이 필요한가요?</summary><div class="faq-a">아니요. Stocktier ETF는 회원가입·로그인 없이 이용합니다. 관심종목·언어·시장 설정은 이용자 기기의 브라우저 로컬 저장소에만 저장되며 서버로 전송되지 않습니다.</div></details>
+  <details><summary>회원가입이나 로그인이 필요한가요?</summary><div class="faq-a">아니요. StockTier ETF는 회원가입·로그인 없이 이용합니다. 관심종목·언어·시장 설정은 이용자 기기의 브라우저 로컬 저장소에만 저장되며 서버로 전송되지 않습니다.</div></details>
   <details><summary>관심종목을 다른 기기에서도 보고 싶습니다.</summary><div class="faq-a">관심종목은 기기별로 저장되므로 다른 기기와 자동 동기화되지 않습니다. 계정 기반 동기화는 개인정보 수집을 늘리므로 현재 제공하지 않습니다.</div></details>
   <details><summary>제 이메일은 어디에 쓰이나요?</summary><div class="faq-a">뉴스레터 발송과 구독 관리에만 사용합니다. 제3자에게 판매·공유하지 않으며, 해지 시 즉시 발송 목록에서 제거합니다.</div></details>
   <details><summary>계산기에 입력한 금액은 저장되나요?</summary><div class="faq-a">아니요. 계산기 입력값은 이용자 화면 안에서만 계산에 쓰이며 서버로 전송하거나 저장하지 않습니다.</div></details>
   <details><summary>개인정보 삭제를 요청하려면?</summary><div class="faq-a">이메일 <a href="mailto:stocktierglobal@gmail.com">stocktierglobal@gmail.com</a> 제목 <code>[Privacy]</code>로 요청 유형을 적어 보내 주세요. 본인 확인 후 지체 없이 처리합니다. 기기 로컬 저장소는 브라우저에서 직접 지울 수 있습니다.</div></details>
 </div>
-<p class="doc-foot-note">공고일·시행일: 2026년 12월 29일 · Stocktier Global (stocktierglobal.com/etf/)</p>
+<p class="doc-foot-note">공고일·시행일: 2026년 12월 29일 · StockTier Global (stocktierglobal.com/etf/)</p>
 """
 
 PRIVACY["body"]["en"] = '<a class="doc-crumb" href="/etf/">‹ ETF tier board</a>' + r"""
 <div class="doc-hero">
   <div class="doc-eyebrow">PRIVACY</div>
   <h1>Privacy Policy</h1>
-  <p class="doc-lead">Stocktier Global ("the service", stocktierglobal.com — including the ETF section /etf/) takes your privacy seriously and processes personal information in line with applicable law and this policy. This page explains what the ETF tier board collects and how that information is used, stored and deleted.</p>
-  <div class="doc-meta"><span class="pill gold"><b>Effective 2026-12-29</b></span><span class="pill">Operator: Stocktier Global</span></div>
+  <p class="doc-lead">StockTier Global ("the service", stocktierglobal.com — including the ETF section /etf/) is an independent quantitative market research publication. We take your privacy seriously and process personal information in line with applicable privacy law — including the Personal Information Protection Act of the Republic of Korea (PIPA) — and this policy. This page explains what the ETF tier board collects and how that information is used, stored and deleted.</p>
+  <div class="doc-meta"><span class="pill gold"><b>Effective 2026-12-29</b></span><span class="pill">Operator: StockTier Global — Independent Quantitative Market Research</span></div>
 </div>
 
 <h2>1. Information we collect</h2>
-<p>Stocktier ETF (/etf/) can be used <b>without an account</b>: the tier board, cards, track record, calculator and guides are all open. ETF pages have no login or community comments, and personal information is collected only to the minimum needed for the features below.</p>
+<p>StockTier ETF (/etf/) can be used <b>without an account</b>: the tier board, cards, track record, calculator and guides are all open. ETF pages have no login or community comments, and personal information is collected only to the minimum needed for the features below.</p>
 <div class="tbl-wrap"><table>
   <thead><tr><th>Type</th><th>Items</th><th>When</th></tr></thead>
   <tbody>
@@ -1233,8 +1238,8 @@ PRIVACY["body"]["en"] = '<a class="doc-crumb" href="/etf/">‹ ETF tier board</a
   <li>You can unsubscribe from the newsletter at any time via the Unsubscribe link at the bottom of every email.</li>
 </ul>
 
-<h2>8. Children under 14</h2>
-<p>The service is not directed at children under 14 and does not knowingly collect their personal information. If we learn that such information has been collected, we will delete it without delay.</p>
+<h2>8. Children and minors</h2>
+<p>The service is not directed at children under 14 and does not knowingly collect their personal information. If we learn that such information has been collected, we will delete it without delay. Where the law of a visitor's own jurisdiction sets a higher age of consent for online services, that requirement applies to that visitor.</p>
 
 <h2>9. Security measures</h2>
 <ul>
@@ -1259,18 +1264,18 @@ PRIVACY["body"]["en"] = '<a class="doc-crumb" href="/etf/">‹ ETF tier board</a
   <li><b>Opt-out</b> — unsubscribe at any time via the link at the bottom of every newsletter email.</li>
   <li><b>Withdrawal of consent</b> — the newsletter is optional; the board, track record, calculator and all free content remain available without subscribing.</li>
 </ul>
-<p class="doc-foot-note">Announced and effective: 2026-12-29 · Stocktier Global (stocktierglobal.com/etf/)</p>
+<p class="doc-foot-note">Announced and effective: 2026-12-29 · StockTier Global (stocktierglobal.com/etf/)</p>
 """
 
 PRIVACY["body"]["ja"] = '<a class="doc-crumb" href="/etf/">‹ ETFティアボード</a>' + r"""
 <div class="doc-hero">
   <div class="doc-eyebrow">PRIVACY</div>
   <h1>プライバシーポリシー</h1>
-  <p class="doc-lead">Stocktier Global（以下「サービス」、stocktierglobal.com — ETF セクション /etf/ を含む）は利用者の個人情報を大切に扱い、関連法令と本ポリシーに従って安全に処理します。本ページは ETF ティアボードがどの情報を収集し、どのように利用・保管・破棄するかを説明します。</p>
-  <div class="doc-meta"><span class="pill gold"><b>施行日 2026-12-29</b></span><span class="pill">運営 Stocktier Global</span></div>
+  <p class="doc-lead">StockTier Global（以下「サービス」、stocktierglobal.com — ETF セクション /etf/ を含む）は利用者の個人情報を大切に扱い、関連法令と本ポリシーに従って安全に処理します。本ページは ETF ティアボードがどの情報を収集し、どのように利用・保管・破棄するかを説明します。</p>
+  <div class="doc-meta"><span class="pill gold"><b>施行日 2026-12-29</b></span><span class="pill">運営 StockTier Global</span></div>
 </div>
 <h2>1. 収集する項目</h2>
-<p>Stocktier ETF(/etf/) は<b>会員登録なしで</b>利用できます。ETF ページにはログインやコミュニティコメントはなく、下記の機能利用時にのみ最小限を収集します。</p>
+<p>StockTier ETF(/etf/) は<b>会員登録なしで</b>利用できます。ETF ページにはログインやコミュニティコメントはなく、下記の機能利用時にのみ最小限を収集します。</p>
 <div class="tbl-wrap"><table>
   <thead><tr><th>区分</th><th>項目</th><th>収集時点</th></tr></thead>
   <tbody>
@@ -1327,18 +1332,18 @@ PRIVACY["body"]["ja"] = '<a class="doc-crumb" href="/etf/">‹ ETFティアボ�
 <p>個人情報に関するお問い合わせ・苦情・権利行使はメール <a href="mailto:stocktierglobal@gmail.com">stocktierglobal@gmail.com</a>（件名 <code>[Privacy]</code>）へ。関連文書：<a href="/privacy/">本サイト プライバシーポリシー</a>・<a href="/terms/">利用規約</a>・<a href="/disclaimer/">投資上の注意・免責</a>・<a href="/etf/contact/">お問い合わせ</a></p>
 <h2>12. メールニュースレター（StockTier Daily）</h2>
 <p>収集項目はメールアドレス（購読確認・送信記録含む）、目的は相場日ごとの ETF ティア変動通知と購読管理、期間は解約まで（解約後は速やかに削除、法令保存は例外）、配信と購読管理は Buttondown に委託、解約は各メール下部の Unsubscribe リンクから、購読は任意で未購読でも全無料コンテンツを利用できます。</p>
-<p class="doc-foot-note">公告日・施行日：2026年12月29日 · Stocktier Global (stocktierglobal.com/etf/)</p>
+<p class="doc-foot-note">公告日・施行日：2026年12月29日 · StockTier Global (stocktierglobal.com/etf/)</p>
 """
 
 PRIVACY["body"]["zh"] = '<a class="doc-crumb" href="/etf/">‹ ETF 分级看板</a>' + r"""
 <div class="doc-hero">
   <div class="doc-eyebrow">PRIVACY</div>
   <h1>隐私政策</h1>
-  <p class="doc-lead">Stocktier Global（“本服务”，stocktierglobal.com — 含 ETF 板块 /etf/）重视您的个人信息，并依据相关法律与本政策安全处理个人信息。本页说明 ETF 分级看板收集哪些信息，以及如何利用、保存与删除。</p>
-  <div class="doc-meta"><span class="pill gold"><b>2026-12-29 施行</b></span><span class="pill">运营：Stocktier Global</span></div>
+  <p class="doc-lead">StockTier Global（“本服务”，stocktierglobal.com — 含 ETF 板块 /etf/）重视您的个人信息，并依据相关法律与本政策安全处理个人信息。本页说明 ETF 分级看板收集哪些信息，以及如何利用、保存与删除。</p>
+  <div class="doc-meta"><span class="pill gold"><b>2026-12-29 施行</b></span><span class="pill">运营：StockTier Global</span></div>
 </div>
 <h2>1. 收集的信息项目</h2>
-<p>Stocktier ETF（/etf/）<b>无需注册</b>即可使用。ETF 页面没有登录或社区评论，仅在下列功能中收集最低限度的信息。</p>
+<p>StockTier ETF（/etf/）<b>无需注册</b>即可使用。ETF 页面没有登录或社区评论，仅在下列功能中收集最低限度的信息。</p>
 <div class="tbl-wrap"><table>
   <thead><tr><th>类别</th><th>项目</th><th>收集时点</th></tr></thead>
   <tbody>
@@ -1429,24 +1434,24 @@ PRIVACY["body"]["zh"] = '<a class="doc-crumb" href="/etf/">‹ ETF 分级看板<
 
 <h2>17. 隐私常见问题</h2>
 <div class="faq">
-  <details><summary>需要注册或登录吗？</summary><div class="faq-a">不需要。Stocktier ETF 无需注册登录使用；自选·语言·市场设置仅保存在设备浏览器的本地存储中，不发送至服务器。</div></details>
+  <details><summary>需要注册或登录吗？</summary><div class="faq-a">不需要。StockTier ETF 无需注册登录使用；自选·语言·市场设置仅保存在设备浏览器的本地存储中，不发送至服务器。</div></details>
   <details><summary>自选能在其他设备查看吗？</summary><div class="faq-a">自选按设备保存，不会自动同步。基于账户的同步会增加个人信息收集，目前不提供。</div></details>
   <details><summary>我的邮箱用来做什么？</summary><div class="faq-a">仅用于新闻邮件发送与订阅管理，不向第三方出售或共享，退订后立即从发送列表移除。</div></details>
   <details><summary>计算器输入的金额会被保存吗？</summary><div class="faq-a">不会。输入值仅用于页面内计算，不发送或保存至服务器。</div></details>
   <details><summary>如何请求删除个人信息？</summary><div class="faq-a">发送邮件至 <a href="mailto:stocktierglobal@gmail.com">stocktierglobal@gmail.com</a>，标题 <code>[Privacy]</code>，写明请求类型；确认本人后及时处理。</div></details>
 </div>
-<p class="doc-foot-note">公告日·施行日：2026 年 12 月 29 日 · Stocktier Global (stocktierglobal.com/etf/)</p>
+<p class="doc-foot-note">公告日·施行日：2026 年 12 月 29 日 · StockTier Global (stocktierglobal.com/etf/)</p>
 """
 
-PRIVACY["body"]["id"] = '<a class="doc-crumb" href="/etf/">‹ Papan tieri ETF</a>' + r"""
+PRIVACY["body"]["id"] = '<a class="doc-crumb" href="/etf/">‹ Papan tier ETF</a>' + r"""
 <div class="doc-hero">
   <div class="doc-eyebrow">PRIVACY</div>
   <h1>Kebijakan Privasi</h1>
-  <p class="doc-lead">Stocktier Global ("layanan", stocktierglobal.com — termasuk bagian ETF /etf/) menghargai privasi Anda dan memproses informasi pribadi sesuai hukum yang berlaku serta kebijakan ini. Halaman ini menjelaskan apa yang dikumpulkan papan tieri ETF dan bagaimana informasi itu digunakan, disimpan, dan dihapus.</p>
-  <div class="doc-meta"><span class="pill gold"><b>Berlaku 2026-12-29</b></span><span class="pill">Operator: Stocktier Global</span></div>
+  <p class="doc-lead">StockTier Global ("layanan", stocktierglobal.com — termasuk bagian ETF /etf/) menghargai privasi Anda dan memproses informasi pribadi sesuai hukum yang berlaku serta kebijakan ini. Halaman ini menjelaskan apa yang dikumpulkan papan tier ETF dan bagaimana informasi itu digunakan, disimpan, dan dihapus.</p>
+  <div class="doc-meta"><span class="pill gold"><b>Berlaku 2026-12-29</b></span><span class="pill">Operator: StockTier Global</span></div>
 </div>
 <h2>1. Informasi yang kami kumpulkan</h2>
-<p>Stocktier ETF (/etf/) dapat dipakai <b>tanpa akun</b>. Halaman ETF tidak memiliki login atau komentar komunitas; informasi hanya dikumpulkan seminimal mungkin untuk fitur berikut.</p>
+<p>StockTier ETF (/etf/) dapat dipakai <b>tanpa akun</b>. Halaman ETF tidak memiliki login atau komentar komunitas; informasi hanya dikumpulkan seminimal mungkin untuk fitur berikut.</p>
 <div class="tbl-wrap"><table>
   <thead><tr><th>Jenis</th><th>Item</th><th>Kapan</th></tr></thead>
   <tbody>
@@ -1484,7 +1489,7 @@ PRIVACY["body"]["id"] = '<a class="doc-crumb" href="/etf/">‹ Papan tieri ETF</
 </table></div>
 <p>Anda dapat menolak atau menghapus cookie di pengaturan browser; beberapa fitur seperti pengingat bahasa dan daftar pantau mungkin tidak berfungsi normal.</p>
 <h2>5. Google Analytics, AdSense, dan iklan pihak ketiga</h2>
-<p>Layanan memakai <b>Google Analytics (GA4)</b> untuk statistik penggunaan dan dapat menayangkan iklan melalui jaringan pihak ketiga seperti <b>Google AdSense</b>. Pihak ketiga termasuk Google dapat memakai cookie untuk iklan personal berdasarkan kunjungan sebelumnya; dapat dimatikan di Setelan Iklan Google. Iklan dan konten (skor, tieri) berjalan independen; pengiklan tidak dapat memengaruhi tieri.</p>
+<p>Layanan memakai <b>Google Analytics (GA4)</b> untuk statistik penggunaan dan dapat menayangkan iklan melalui jaringan pihak ketiga seperti <b>Google AdSense</b>. Pihak ketiga termasuk Google dapat memakai cookie untuk iklan personal berdasarkan kunjungan sebelumnya; dapat dimatikan di Setelan Iklan Google. Iklan dan konten (skor, tier) berjalan independen; pengiklan tidak dapat memengaruhi tier.</p>
 <h2>6. Pembagian dan pemrosesan oleh pihak ketiga</h2>
 <p>Kami tidak membagikan informasi pribadi kecuali: atas persetujuan sebelumnya; atas permintaan hukum yang sah dari otoritas; atau saat pemroses seperti <b>Cloudflare</b> (hosting·transport), <b>Google</b> (analitik·iklan), <b>Buttondown</b> (buletin) memproses cookie, ID iklan, atau email menurut kebijakan mereka. Data harga·biaya·dividen ETF berasal dari sumber publik Yahoo Finance dan NAVER Finance; informasi pribadi Anda tidak dikirim ke sana.</p>
 <h2>7. Hak Anda</h2>
@@ -1503,6 +1508,6 @@ PRIVACY["body"]["id"] = '<a class="doc-crumb" href="/etf/">‹ Papan tieri ETF</
 <h2>11. Pertanyaan privasi</h2>
 <p>Pertanyaan, keluhan, dan permintaan hak dapat dikirim ke <a href="mailto:stocktierglobal@gmail.com">stocktierglobal@gmail.com</a> (subjek <code>[Privacy]</code>). Dokumen terkait: <a href="/privacy/">kebijakan privasi situs utama</a> · <a href="/terms/">Ketentuan</a> · <a href="/disclaimer/">Penafian</a> · <a href="/etf/contact/">Kontak</a></p>
 <h2>12. Buletin email (StockTier Daily)</h2>
-<p>Item: alamat email saat berlangganan (termasuk konfirmasi dan catatan pengiriman). Tujuan: pemberitahuan pergerakan tieri ETF harian dan pengelolaan langganan. Retensi: sampai berhenti berlangganan (dihapus segera, kecuali diwajibkan hukum). Pemroses: Buttondown. Berhenti: tautan Unsubscribe di setiap email. Langganan bersifat opsional; tanpa berlangganan semua konten gratis tetap dapat diakses.</p>
-<p class="doc-foot-note">Diumumkan dan berlaku: 2026-12-29 · Stocktier Global (stocktierglobal.com/etf/)</p>
+<p>Item: alamat email saat berlangganan (termasuk konfirmasi dan catatan pengiriman). Tujuan: pemberitahuan pergerakan tier ETF harian dan pengelolaan langganan. Retensi: sampai berhenti berlangganan (dihapus segera, kecuali diwajibkan hukum). Pemroses: Buttondown. Berhenti: tautan Unsubscribe di setiap email. Langganan bersifat opsional; tanpa berlangganan semua konten gratis tetap dapat diakses.</p>
+<p class="doc-foot-note">Diumumkan dan berlaku: 2026-12-29 · StockTier Global (stocktierglobal.com/etf/)</p>
 """

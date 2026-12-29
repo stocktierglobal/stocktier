@@ -1,21 +1,23 @@
-/* Stocktier Global — service worker (PWA install + offline fallback).
+/* StockTier Global — service worker (PWA install + offline fallback).
  *
  * Network-first for HTML pages and JSON data so live stock data is never stale;
  * static assets (icons, manifest) use stale-while-revalidate for instant loads.
  * /api/* (votes, comments, visitor stats) is never intercepted or cached.
  */
-const CACHE = 'stocktier-v2';
+const CACHE = 'stocktier-v3';
 const CORE = [
   '/',
   '/index.html',
-  '/manifest.webmanifest',
-  '/favicon.ico',
-  '/favicon-96x96.png',
-  '/favicon-32x32.png',
+  '/manifest.webmanifest?v=2',
+  '/favicon.ico?v=2',
+  '/favicon-96x96.png?v=2',
+  '/favicon-48x48.png?v=2',
+  '/favicon-32x32.png?v=2',
   '/logo.png',
-  '/favicon-192x192.png',
-  '/favicon-512x512.png',
-  '/apple-touch-icon.png'
+  '/favicon-192x192.png?v=2',
+  '/favicon-512x512.png?v=2',
+  '/icon-maskable-512.png?v=2',
+  '/apple-touch-icon.png?v=2'
 ];
 
 self.addEventListener('install', (event) => {

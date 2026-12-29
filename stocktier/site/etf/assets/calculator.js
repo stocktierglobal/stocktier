@@ -1,4 +1,4 @@
-/* Stocktier ETF — /etf/calculator/ front-end (compile · dividend reinvestment · tax accounts) */
+/* StockTier ETF — /etf/calculator/ front-end (compile · dividend reinvestment · tax accounts) */
 (function () {
   'use strict';
   var LANGS = ['ko', 'en', 'ja', 'zh', 'id'];

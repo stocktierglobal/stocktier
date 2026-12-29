@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Stocktier ETF — 에디토리얼·정책 서브페이지 빌더.
+"""StockTier ETF — 에디토리얼·정책 서브페이지 빌더.
 
   /etf/methodology/ · /etf/guides/ · /etf/glossary/ · /etf/about/ · /etf/contact/ · /etf/privacy/
 
@@ -65,7 +65,7 @@ def build_page(slug, active, content, boot):
     t = content["title"]
     d = content["desc"]
     # English is the static default (html lang="en" data-lang="en"); KO/JA/ZH/ID are one click away.
-    en_title = t["en"] + " | Stocktier ETF"
+    en_title = t["en"] + " | StockTier ETF"
     head = B.head_html(en_title, d["en"], url, boot)
     # language-aware <title> / description
     title_attr = " ".join(f'data-{lg}="{H.escape(t[lg], quote=True)}"' for lg in LANGS)
@@ -83,10 +83,10 @@ def build_page(slug, active, content, boot):
             ld["headline"] = t["en"]
             ld["description"] = d["en"]
         elif typ == "CollectionPage":
-            ld["name"] = "Stocktier ETF Guides"
+            ld["name"] = "StockTier ETF Guides"
             ld["description"] = d["en"]
         elif typ == "DefinedTermSet":
-            ld["name"] = "Stocktier ETF Glossary"
+            ld["name"] = "StockTier ETF Glossary"
             ld["inLanguage"] = ["en", "ko", "ja", "zh", "id"]
         else:
             ld["name"] = t["en"]

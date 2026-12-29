@@ -1,4 +1,4 @@
-/* Stocktier ETF — /etf/calculator/ (ivory theme; aliases map to the current etf.css tokens) */
+/* StockTier ETF — /etf/calculator/ (ivory theme; aliases map to the current etf.css tokens) */
 [hidden]{display:none!important}
 :root{
   --c-ground:var(--ground,#F5F2EB); --c-ground2:var(--ground-2,#EFECE3); --c-panel:var(--panel,#FFFFFF);

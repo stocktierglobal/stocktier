@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Stocktier Global — 일본어(ja) · 중국어 간체(zh) 텍스트 변환 모듈.
+"""StockTier Global — 일본어(ja) · 중국어 간체(zh) 텍스트 변환 모듈.
 
 스코어링 엔진(scoring.py)이 만드는 판정·게이트·안내 문구(영어 원문 기준)와
 섹터·업종·참고가격 산출 근거 라벨을 일본어·중국어 간체로 변환한다.

@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Stocktier Global — 심층 가이드 콘텐츠 2/2 (가이드 6~10)."""
+"""StockTier Global — 심층 가이드 콘텐츠 2/2 (가이드 6~10)."""
 
 GUIDES_B = [
     {
@@ -22,11 +22,11 @@ GUIDES_B = [
         "date": "2026-12-28",
         "related": ["ten-year-backtest-lessons", "avoiding-overfitting-in-stock-scoring", "atr-support-band-explained"],
         "body_en": """
-<p>A backtest is a story about the past, told by someone looking at the past. A forward-tested track record is different: the rules are written down first, the observations are recorded as they happen, and the results are published whether they look good or not. Stocktier Global's public <a href="../../track-record/">Track Record</a> page is the second kind — a live, daily settlement of every stock whose close lands inside its support zone across all 10 markets. This guide explains what the page counts, how each case settles, and how to read a young record honestly.</p>
+<p>A backtest is a story about the past, told by someone looking at the past. A forward-tested track record is different: the rules are written down first, the observations are recorded as they happen, and the results are published whether they look good or not. StockTier Global's public <a href="../../track-record/">Track Record</a> page is the second kind — a live, daily settlement of every stock whose close lands inside its support zone across all 10 markets. This guide explains what the page counts, how each case settles, and how to read a young record honestly.</p>
 
 <h2>What the Support-Zone Study is</h2>
 <ul>
-<li><b>Universe</b> — all 672 instruments across 10 markets, excluding leveraged and inverse products, ETFs and stocks listed for fewer than 120 sessions. Grades S, A, B and C are all included; the study records the tier but does not filter on it.</li>
+<li><b>Universe</b> — all 643 stocks across 10 markets (the main board lists stocks only; ETFs are graded on the separate StockTier ETF board), excluding stocks listed for fewer than 120 sessions. Grades S, A, B and C are all included; the study records the tier but does not filter on it.</li>
 <li><b>Rule</b> — when a stock's close falls inside its ATR-linked support zone (<code>support_min ≤ close ≤ support_max</code>), a case is opened with the entry price equal to that close.</li>
 <li><b>Settlement</b> — close ≥ entry × 1.10 → WIN; close ≤ entry × 0.90 → LOSS; 60 days after entry without either → EXPIRED at the close. All at the close, and the entry day's own data never settles a case.</li>
 <li><b>Dedupe</b> — no second case for the same market and ticker while one is open, or on the day a case closed.</li>
@@ -52,7 +52,7 @@ GUIDES_B = [
 <li><b>Small samples look dramatic.</b> With a few dozen closed cases, reach rate can swing wildly. The historical study needed thousands of cases (12,791 in the US, 4,186 in Korea) before its averages settled. Treat the first weeks as a progress report, not evidence.</li>
 <li><b>Open returns are not results.</b> A page full of OPEN cases showing +3% average is mark-to-market noise. Only WIN, LOSS and EXPIRED are settled.</li>
 <li><b>Selection bias is easy to introduce.</b> If a publisher dropped losing tickers, or started the record after a good month, the record would flatter. The safeguard is the fixed start date and the rule that every qualifying close is recorded — including C-tier cases.</li>
-<li><b>Survivorship and changing universes.</b> If the universe changes over time (new listings, removed names), the record should say so. Here the universe is the published 672-name board and every market's date is shown.</li>
+<li><b>Survivorship and changing universes.</b> If the universe changes over time (new listings, removed names), the record should say so. Here the universe is the published 643-stock board and every market's date is shown.</li>
 <li><b>Confusing a reach rate with an edge.</b> A 55–60% reach rate with a fixed 1.00 reward/risk is only profitable if losses stay capped; gaps below the study lower bound can make realized losses larger than −10%. The study settles at the close, so a gap through the study lower bound is recorded at the gap price. That is realistic, and it means live results can be worse than a clean backtest assumption.</li>
 </ol>
 
@@ -71,7 +71,7 @@ GUIDES_B = [
 
 <h2>지지 참고대 연구(Support-Zone Study)란</h2>
 <ul>
-<li><b>대상</b> — 10개국 672개 종목 중 레버리지·인버스, ETF, 상장 120거래일 미만 종목을 제외한 일반 주식. S·A·B·C 등급 모두 포함하며 등급으로 거르지 않습니다.</li>
+<li><b>대상</b> — 10개국 643개 주식(본 보드는 주식만 다루며 ETF 535개는 별도 ETF 티어보드에서 평가) 중 상장 120거래일 미만 종목을 제외한 일반 주식. S·A·B·C 등급 모두 포함하며 등급으로 거르지 않습니다.</li>
 <li><b>규칙</b> — 종가가 ATR 연동 지지 참고대(support_min ≤ 종가 ≤ support_max) 안에 들어오면 그 종가를 기준가로 관찰이 시작됩니다.</li>
 <li><b>정산</b> — 종가 ≥ 기준가×1.10 → WIN, 종가 ≤ 기준가×0.90 → LOSS, 60일 경과에도 해당 없으면 EXPIRED(종가 정산). 모두 종가 기준이며 관찰 당일 데이터로는 정산하지 않습니다.</li>
 <li><b>중복 방지</b> — 같은 시장·티커에 진행 중 관찰이 있거나 청산된 당일에는 재진입하지 않습니다.</li>
@@ -97,7 +97,7 @@ GUIDES_B = [
 <li><b>작은 표본은 극적으로 보입니다.</b> 청산이 수십 건이면 상단 도달률은 크게 출렁입니다. 과거 연구도 수천 건(미국 12,791·한국 4,186)을 쌓고 나서야 평균이 안정됐습니다. 첫 몇 주는 진행 보고서이지 증거가 아닙니다.</li>
 <li><b>평가 수익률은 결과가 아닙니다.</b> OPEN 건의 +3% 평균은 평가손익일 뿐입니다. WIN·LOSS·EXPIRED만 정산된 결과입니다.</li>
 <li><b>선택 편향은 쉽게 생깁니다.</b> 손실 종목을 빼거나 좋은 달 이후에 기록을 시작하면 성적표가 좋아 보입니다. 시작일 고정과 모든 조건 충족 종가( C등급 포함) 기록이 안전장치입니다.</li>
-<li><b>생존 편향·유니버스 변경.</b> 유니버스가 바뀌면 기록에 명시해야 합니다. 여기서는 공개된 672종목 보드이며 시장별 기준일이 표시됩니다.</li>
+<li><b>생존 편향·유니버스 변경.</b> 유니버스가 바뀌면 기록에 명시해야 합니다. 여기서는 공개된 643종목 보드이며 시장별 기준일이 표시됩니다.</li>
 <li><b>상단 도달률과 우위를 혼동.</b> 손익비 1.00에서 상단 도달률 55~60%는 손실이 −10%로 제한될 때만 이익입니다. 연구 기준 하단 아래 갭이 나면 실현 손실은 −10%보다 커질 수 있습니다. 연구는 종가 정산이므로 하단을 갭으로 뚫으면 갭 가격으로 기록됩니다. 현실적이며, 라이브 결과가 매끈한 백테스트 가정보다 나빠질 수 있다는 뜻입니다.</li>
 </ol>
 
@@ -122,23 +122,23 @@ GUIDES_B = [
         "title_zh": "比较十大全球股市：美国科技 vs 亚洲半导体与金融",
         "short_en": "Comparing 10 Global Equity Markets",
         "short_ko": "10개 글로벌 주식시장 비교",
-        "desc_en": "How the 672-name Stocktier universe is built across 10 markets — sector mix, benchmarks, currencies, and why Korea has its own z-statistics and grade floors while the other nine markets share the US ones.",
-        "desc_ko": "10개국 672종목 유니버스의 구성 — 업종 비중, 벤치마크, 통화, 그리고 한국만 자체 z통계량·등급 컷을 쓰고 나머지 9개 시장이 미국 기준을 공유하는 이유.",
-        "desc_ja": "10市場672銘柄のユニバース構成：業種構成、ベンチマーク、通貨、そして韓国のみ独自の z統計と評価境界を持ち、他の9市場が米国基準を共有する理由。",
-        "desc_zh": "10 个市场 672 只标的的构成：行业分布、基准指数、货币，以及为何仅韩国有独立 z 统计与分级门槛而其余九市共享美国标准。",
-        "card_en": "672 names, 10 markets, 10 benchmarks — the real sector mix from US Technology (55) to Taiwan semis and Indonesia coal.",
-        "card_ko": "672종목, 10개 시장, 10개 벤치마크 — 미국 기술(55종목)부터 대만 반도체, 인도네시아 석탄까지 실제 업종 비중.",
+        "desc_en": "How the 643-stock StockTier universe is built across 10 markets — sector mix, benchmarks, currencies, and why Korea has its own z-statistics and grade floors while the other nine markets share the US ones.",
+        "desc_ko": "10개국 643종목 유니버스의 구성 — 업종 비중, 벤치마크, 통화, 그리고 한국만 자체 z통계량·등급 컷을 쓰고 나머지 9개 시장이 미국 기준을 공유하는 이유.",
+        "desc_ja": "10市場643銘柄のユニバース構成：業種構成、ベンチマーク、通貨、そして韓国のみ独自の z統計と評価境界を持ち、他の9市場が米国基準を共有する理由。",
+        "desc_zh": "10 个市场 643 只标的的构成：行业分布、基准指数、货币，以及为何仅韩国有独立 z 统计与分级门槛而其余九市共享美国标准。",
+        "card_en": "643 names, 10 markets, 10 benchmarks — the real sector mix from US Technology (55) to Taiwan semis and Indonesia coal.",
+        "card_ko": "643종목, 10개 시장, 10개 벤치마크 — 미국 기술(55종목)부터 대만 반도체, 인도네시아 석탄까지 실제 업종 비중.",
         "read_min": 9,
         "date": "2026-12-28",
         "related": ["pe-pb-sector-comparison", "how-to-read-quant-tiers", "atr-support-band-explained"],
         "body_en": """
-<p>Stocktier Global applies one scoring rule set to 672 instruments in 10 markets: the United States, Korea, Japan, Hong Kong/China, Taiwan, India, Canada, Australia, Europe and Indonesia. One rule set does not mean the markets look alike. Their sector mixes, benchmark indices, currencies and volatility profiles are very different, and those differences explain much of what a reader sees on the tier board. This guide compares the markets and explains the two places where the rules are deliberately allowed to differ.</p>
+<p>StockTier Global applies one scoring rule set to 643 stocks in 10 markets: the United States, Korea, Japan, Hong Kong/China, Taiwan, India, Canada, Australia, Europe and Indonesia. One rule set does not mean the markets look alike. Their sector mixes, benchmark indices, currencies and volatility profiles are very different, and those differences explain much of what a reader sees on the tier board. This guide compares the markets and explains the two places where the rules are deliberately allowed to differ.</p>
 
-<h2>The 672-name universe by market</h2>
+<h2>The 643-stock universe by market</h2>
 <div class="table-wrap"><table>
 <thead><tr><th>Market</th><th class="num">Names</th><th>Benchmark index</th><th>Largest sector groups in the universe</th></tr></thead>
 <tbody>
-<tr><td><b>United States</b></td><td class="num">192</td><td>NASDAQ Composite (also NASDAQ-100, S&amp;P 500, PHLX Semiconductor for specific names)</td><td>Technology 55 (incl. 13 semiconductors, plus 23 ETFs), Financial Services 28</td></tr>
+<tr><td><b>United States</b></td><td class="num">163</td><td>NASDAQ Composite (also NASDAQ-100, S&amp;P 500, PHLX Semiconductor for specific names)</td><td>Technology 55 (incl. 13 semiconductors), Financial Services 28</td></tr>
 <tr><td><b>Korea</b></td><td class="num">89</td><td>KOSPI · KOSDAQ</td><td>Semiconductors &amp; equipment 6, Communications equipment 5, Electrical equipment 5, Auto parts 5, IT services 5</td></tr>
 <tr><td><b>Japan</b></td><td class="num">57</td><td>Nikkei 225</td><td>Technology 12, Industrials 11, Financial Services 7</td></tr>
 <tr><td><b>Hong Kong / China</b></td><td class="num">53</td><td>Hang Seng Index</td><td>Consumer Cyclical 15 (autos 5), Financial Services 10, Communication Services 7</td></tr>
@@ -149,10 +149,10 @@ GUIDES_B = [
 <tr><td><b>Europe</b></td><td class="num">55</td><td>STOXX Europe 600</td><td>Industrials 11, Financial Services 10, Healthcare 8 (6 drug makers), Aerospace &amp; Defense 5</td></tr>
 <tr><td><b>Indonesia</b></td><td class="num">38</td><td>IDX Composite</td><td>Basic Materials 9 (4 thermal coal), Consumer Defensive 6, Regional Banks 6</td></tr>
 </tbody></table></div>
-<p class="table-note">Counts from the 2026-12-24/25/28 market snapshots in the live global data. ETFs are included in the US count (23 index, dividend and sector funds).</p>
+<p class="table-note">Counts from the latest market snapshots in the live global data. The US count covers 163 common stocks only; its 29 ETFs were moved to the separate StockTier ETF board (535 ETFs across nine markets, 1,178 instruments across both boards).</p>
 
 <h2>US: a technology-heavy benchmark market</h2>
-<p>The US universe is the largest at 192 names, and Technology alone is 55 of them — more than a quarter — with semiconductors accounting for 13. The next cluster is financials, followed by a block of 23 ETFs (index, dividend and sector funds) that use the same six TrendFlow features but receive a neutral 50 on valuation. Because the benchmark is the NASDAQ Composite for most technology names, relative strength measures a stock against a benchmark that already contains the market's biggest technology companies. Beating it by 4 percentage points is a different achievement than beating the ASX 200 by 4 points.</p>
+<p>The US universe is the largest at 163 names, and Technology alone is 55 of them — more than a third — with semiconductors accounting for 13. The next cluster is financials with 28. The US board lists stocks only: its 29 ETFs (index, dividend, sector and leveraged funds) moved to the separate StockTier ETF board on 2026-12-29, where 535 ETFs from nine markets are graded inside their asset class. Because the benchmark is the NASDAQ Composite for most technology names, relative strength measures a stock against a benchmark that already contains the market's biggest technology companies. Beating it by 4 percentage points is a different achievement than beating the ASX 200 by 4 points.</p>
 
 <h2>Asia: semiconductors, banks and cyclicals</h2>
 <p>Taiwan is the most concentrated technology market in the set: 26 of 55 names are Technology and 10 are semiconductors, while 14 are financials — largely banks. Korea's board is built from industries rather than GICS sectors, and its largest groups are semiconductors and equipment (6), communications equipment (5), electrical equipment (5), auto parts (5) and IT services (5): an export-manufacturing economy from components to finished consumer electronics. Hong Kong/China leans to consumer cyclicals — five automakers — and financials; India to banks and IT services; Indonesia to basic materials including four thermal coal producers.</p>
@@ -165,23 +165,23 @@ GUIDES_B = [
 <p><b>One more difference sits in the data shown, not in the score.</b> Korea (KR) is the only market where <b>foreign and institutional net buying over the last 5 sessions (investor flow)</b> is collected after the close and displayed in the flow reference area of each stock detail page. That data is a supplementary display only: it is <b>not included in the v8 TrendFlow 95:5 score or tier</b>. The other nine markets have limited daily investor-level flow data, so they use only the 5d/20d turnover trend feature and show no separate flow figure. In short: the scoring features and the 95:5 structure are common to all 10 markets, and Korea alone adds a post-close flow reference display.</p>
 
 <h2>The distribution is not a quota</h2>
-<p>Because the cut-offs are absolute score floors, the share of names above a floor moves with market conditions. On the 2026-12-24 snapshots, Korea had 14 S-tier names out of 89 (15.7%), the US 14 out of 192 (7.3%), Taiwan 2 out of 55, Europe 6 out of 55 — and Australia and Indonesia had none. A market-wide pullback or a strong rally does not "fill" a tier. This is the correct behaviour of a percentile-frozen threshold, and it is why comparing the number of S-tier names between two markets tells you more about the market climate than about the scoring.</p>
+<p>Because the cut-offs are absolute score floors, the share of names above a floor moves with market conditions. On the latest snapshots (US 2026-12-28, Asia 2026-12-29), Korea had 18 S-tier names out of 89 (20.2%), the US 8 out of 163 (4.9%), Taiwan 4 out of 55, Europe 13 out of 55, Australia 6 out of 39 — and Indonesia had none. A market-wide pullback or a strong rally does not "fill" a tier. This is the correct behaviour of a percentile-frozen threshold, and it is why comparing the number of S-tier names between two markets tells you more about the market climate than about the scoring.</p>
 
 <h2>The same rule set, seen through different volatility</h2>
 <p>ATR-linked support band widths show the difference in a single number. A high-volatility semiconductor name regularly hits the 3.5% cap (NVIDIA at 6.1% ATR, SK hynix at 6.8%, Samsung Electronics at 5.1% on 2026-12-24), while a large health-care or industrial name can land at the 2.0% floor (Eli Lilly at 2.4% ATR). The scoring formula is identical in Taipei, Toronto and Jakarta, but the price behaviour that feeds it is not — which is why reading a market's sector mix first is the fastest way to understand its tier board.</p>
 
-<div class="callout warn"><b>Not advice.</b> Market descriptions are educational summaries of the Stocktier Global universe and are not investment advice.</div>
+<div class="callout warn"><b>Not advice.</b> Market descriptions are educational summaries of the StockTier Global universe and are not investment advice.</div>
 
 <p>Read next: <a href="../pe-pb-sector-comparison/">why P/E and P/B only make sense relative to sector peers</a>, or <a href="../atr-support-band-explained/">how ATR-linked support bands adapt to volatility</a>.</p>
 """,
         "body_ko": """
-<p>스톡티어 글로벌은 미국, 한국, 일본, 홍콩/중국, 대만, 인도, 캐나다, 호주, 유럽, 인도네시아 10개 시장 672개 종목에 하나의 점수 규칙을 적용합니다. 규칙이 하나라고 해서 시장이 비슷한 것은 아닙니다. 업종 구성, 벤치마크 지수, 통화, 변동성 특성이 크게 다르고, 그 차이가 티어보드에서 보이는 것의 상당 부분을 설명합니다. 이 글은 시장들을 비교하고, 규칙이 의도적으로 달라지는 두 지점을 설명합니다.</p>
+<p>스톡티어 글로벌은 미국, 한국, 일본, 홍콩/중국, 대만, 인도, 캐나다, 호주, 유럽, 인도네시아 10개 시장 643개 종목에 하나의 점수 규칙을 적용합니다. 규칙이 하나라고 해서 시장이 비슷한 것은 아닙니다. 업종 구성, 벤치마크 지수, 통화, 변동성 특성이 크게 다르고, 그 차이가 티어보드에서 보이는 것의 상당 부분을 설명합니다. 이 글은 시장들을 비교하고, 규칙이 의도적으로 달라지는 두 지점을 설명합니다.</p>
 
-<h2>시장별 672종목 유니버스</h2>
+<h2>시장별 643종목 유니버스</h2>
 <div class="table-wrap"><table>
 <thead><tr><th>시장</th><th class="num">종목</th><th>벤치마크</th><th>유니버스 내 주요 업종</th></tr></thead>
 <tbody>
-<tr><td><b>미국</b></td><td class="num">192</td><td>NASDAQ 종합(일부는 NASDAQ-100·S&amp;P 500·PHLX 반도체)</td><td>기술 55(반도체 13, ETF 23 포함), 금융 28</td></tr>
+<tr><td><b>미국</b></td><td class="num">163</td><td>NASDAQ 종합(일부는 NASDAQ-100·S&amp;P 500·PHLX 반도체)</td><td>기술 55(반도체 13), 금융 28</td></tr>
 <tr><td><b>한국</b></td><td class="num">89</td><td>KOSPI · KOSDAQ</td><td>반도체·장비 6, 통신장비 5, 전기장비 5, 자동차부품 5, IT서비스 5</td></tr>
 <tr><td><b>일본</b></td><td class="num">57</td><td>닛케이 225</td><td>기술 12, 산업재 11, 금융 7</td></tr>
 <tr><td><b>홍콩/중국</b></td><td class="num">53</td><td>항셍</td><td>경기소비재 15(자동차 5), 금융 10, 커뮤니케이션 7</td></tr>
@@ -192,10 +192,10 @@ GUIDES_B = [
 <tr><td><b>유럽</b></td><td class="num">55</td><td>STOXX Europe 600</td><td>산업재 11, 금융 10, 헬스케어 8(제약 6), 방산 5</td></tr>
 <tr><td><b>인도네시아</b></td><td class="num">38</td><td>IDX 종합</td><td>기초소재 9(열탄 4), 필수소비재 6, 지방은행 6</td></tr>
 </tbody></table></div>
-<p class="table-note">2026-12-24/25/28 글로벌 데이터 스냅샷 기준. 미국 23개 ETF(지수·배당·섹터)는 같은 6개 피처를 쓰되 가치 축은 중립 50입니다.</p>
+<p class="table-note">최신 글로벌 데이터 스냅샷 기준. 미국 숫자는 일반 주식 163종목만 세며, 미국 ETF 29종목은 2026-12-29 별도 StockTier ETF 보드(9개국 535개 ETF)로 이관했습니다. 두 보드 합산 1,178종목입니다.</p>
 
 <h2>미국: 기술 비중이 높은 대형주 시장</h2>
-<p>미국 유니버스는 192종목으로 가장 크고, 기술만 55종목으로 4분의 1이 넘으며 반도체가 13종목입니다. 다음은 금융, 그리고 23개 ETF입니다. 대부분 기술주는 나스닥 종합을 벤치마크로 삼기 때문에, 상대강도는 이미 시장 최대 기술 기업들을 품은 지수와 비교하는 것입니다. 4%포인트 초과는 ASX 200 대비 4%포인트와 다른 의미입니다.</p>
+<p>미국 유니버스는 163종목으로 가장 크고, 기술만 55종목으로 3분의 1이 넘으며 반도체가 13종목입니다. 다음은 금융 28종목입니다. 미국 보드는 일반 주식만 다루며, 지수·배당·섹터·레버리지 ETF 29종목은 2026-12-29 별도 StockTier ETF 보드(9개국 535개 ETF를 자산군 내 상대평가)로 옮겼습니다. 대부분 기술주는 나스닥 종합을 벤치마크로 삼기 때문에, 상대강도는 이미 시장 최대 기술 기업들을 품은 지수와 비교하는 것입니다. 4%포인트 초과는 ASX 200 대비 4%포인트와 다른 의미입니다.</p>
 
 <h2>아시아: 반도체, 은행, 경기소비재</h2>
 <p>대만은 가장 기술 집중도가 높습니다(55종목 중 기술 26, 반도체 10, 금융 14). 한국 보드는 업종 기준이며 반도체·장비(6), 통신장비(5), 전기장비(5), 자동차부품(5), IT서비스(5)가 큰 축으로, 부품에서 완제품 소비자 가전까지 이어지는 수출 제조 경제를 보여 줍니다. 홍콩/중국은 경기소비재(자동차 5)와 금융, 인도는 은행과 IT서비스, 인도네시아는 열탄 4개를 포함한 기초소재 비중이 큽니다.</p>
@@ -208,7 +208,7 @@ GUIDES_B = [
 <p><b>점수가 아니라 표시되는 데이터에서 다른 점이 하나 더 있습니다.</b> 한국(KR)은 장 마감 후 <b>최근 5거래일 외국인·기관 순매수(수급)</b>를 추가로 수집해 종목 상세의 수급 참고 영역에 표시하는 예외 시장입니다. 이 수급은 <b>보조 표시일 뿐 v8 TrendFlow 95:5 점수와 등급에는 포함되지 않습니다</b>. 나머지 9개 시장은 일별 투자자별 수급 데이터가 제한되어 5일/20일 거래대금 추세 지표만 쓰고 별도 수급 표시가 없습니다. 즉 “점수 피처와 95:5 구조는 10개 시장 공통, 한국만 장 마감 후 수급 참고 표시가 추가”입니다.</p>
 
 <h2>등급은 할당량이 아닙니다</h2>
-<p>컷이 절대 점수 하한이므로 하한을 넘는 종목 비중은 시장 상황에 따라 움직입니다. 2026-12-24 스냅샷에서 한국은 89종목 중 S 14개(15.7%), 미국은 192종목 중 14개(7.3%), 대만 2/55, 유럽 6/55였고 호주와 인도네시아는 없었습니다. 시장 전체가 조정이거나 강세라고 해서 등급이 "채워지지" 않습니다. 백분위 고정 임계값의 정상 작동이며, 두 시장의 S등급 개수를 비교하는 것은 점수보다 시장 분위기에 대해 더 많은 것을 알려 줍니다.</p>
+<p>컷이 절대 점수 하한이므로 하한을 넘는 종목 비중은 시장 상황에 따라 움직입니다. 최신 스냅샷(미국 2026-12-28·아시아 2026-12-29)에서 한국은 89종목 중 S 18개(20.2%), 미국은 163종목 중 8개(4.9%), 대만 4/55, 유럽 13/55, 호주 6/39였고 인도네시아는 없었습니다. 시장 전체가 조정이거나 강세라고 해서 등급이 "채워지지" 않습니다. 백분위 고정 임계값의 정상 작동이며, 두 시장의 S등급 개수를 비교하는 것은 점수보다 시장 분위기에 대해 더 많은 것을 알려 줍니다.</p>
 
 <h2>같은 규칙, 다른 변동성</h2>
 <p>ATR 연동 지지 밴드 폭이 그 차이를 한 숫자로 보여 줍니다. 변동성이 큰 반도체주는 3.5% 상한에 자주 걸리고(2026-12-24 엔비디아 ATR 6.1%, SK하이닉스 6.8%, 삼성전자 5.1%), 대형 헬스케어·산업재는 2.0% 하한에 닿을 수 있습니다(일라이 릴리 ATR 2.4%). 점수 공식은 타이베이·토론토·자카르타에서 같지만 그것에 들어가는 가격 행동은 다릅니다. 시장의 업종 구성을 먼저 보는 것이 티어보드를 이해하는 가장 빠른 길입니다.</p>
@@ -228,17 +228,17 @@ GUIDES_B = [
         "title_zh": "为何 P/E 与 P/B 只有相对行业同行比较才有意义",
         "short_en": "Why P/E and P/B Only Make Sense Relative to Sector Peers",
         "short_ko": "P/E·P/B와 업종 상대 비교",
-        "desc_en": "How Stocktier Global compares a stock's P/E and P/B with its sector or industry peer group, how that becomes a 0–100 valuation score floored at 15, and worked examples from NVIDIA, Lilly and Samsung.",
+        "desc_en": "How StockTier Global compares a stock's P/E and P/B with its sector or industry peer group, how that becomes a 0–100 valuation score floored at 15, and worked examples from NVIDIA, Lilly and Samsung.",
         "desc_ko": "스톡티어가 P/E·P/B를 업종 또는 산업 동종 기업과 비교하는 방식, 0~100 가치 점수(하한 15)로 바꾸는 식, 엔비디아·릴리·삼성전자 실제 예시.",
-        "desc_ja": "Stocktier が P/E・P/B を業種・産業の同業他社と比較する仕組み、0–100 のバリュエーションスコア（下限15）への変換、NVIDIA・リリー・サムスンの実例。",
-        "desc_zh": "Stocktier 如何将 P/E、P/B 与行业或产业同行比较，换算为 0–100 估值分（下限 15），以及英伟达、礼来、三星电子的实例。",
+        "desc_ja": "StockTier が P/E・P/B を業種・産業の同業他社と比較する仕組み、0–100 のバリュエーションスコア（下限15）への変換、NVIDIA・リリー・サムスンの実例。",
+        "desc_zh": "StockTier 如何将 P/E、P/B 与行业或产业同行比较，换算为 0–100 估值分（下限 15），以及英伟达、礼来、三星电子的实例。",
         "card_en": "rel = (P/E ÷ industry P/E + P/B ÷ industry P/B) ÷ 2 → VAL = (2.2 − rel) × 50, floored at 15. Real examples inside.",
         "card_ko": "rel = (P/E ÷ 업종 P/E + P/B ÷ 업종 P/B) ÷ 2 → VAL = (2.2 − rel) × 50, 하한 15. 실제 예시 포함.",
         "read_min": 9,
         "date": "2026-12-28",
         "related": ["relative-strength-momentum-valuation", "us-vs-global-market-structure", "how-to-read-quant-tiers"],
         "body_en": """
-<p>A P/E of 15 sounds cheap and a P/E of 45 sounds expensive — until you learn that the first is a semiconductor company and the second is a pharmaceutical company whose sector average is 33. Valuation multiples are only meaningful inside a peer group, because margins, capital intensity, growth expectations and accounting conventions differ structurally between industries. Stocktier Global therefore never compares a stock's P/E or P/B to the whole market. It compares both to the stock's own sector or industry peers, and turns the result into a 0–100 valuation gauge that carries 1.66% of the total score.</p>
+<p>A P/E of 15 sounds cheap and a P/E of 45 sounds expensive — until you learn that the first is a semiconductor company and the second is a pharmaceutical company whose sector average is 33. Valuation multiples are only meaningful inside a peer group, because margins, capital intensity, growth expectations and accounting conventions differ structurally between industries. StockTier Global therefore never compares a stock's P/E or P/B to the whole market. It compares both to the stock's own sector or industry peers, and turns the result into a 0–100 valuation gauge that carries 1.66% of the total score.</p>
 
 <h2>The formula</h2>
 <div class="formula">rel = (P/E ÷ industry P/E + P/B ÷ industry P/B) ÷ 2
@@ -254,7 +254,7 @@ VAL = clamp((2.2 − rel) × 50, 15, 95)</div>
 </tbody></table></div>
 
 <h2>Which peer group is used</h2>
-<p>The peer group depends on the market. For US stocks the comparison is against the <b>sector average</b> of the Stocktier universe — for example, the Technology sector average across 55 stocks. For Korean stocks it is against the <b>industry average of the top 15 companies by market capitalisation</b> in that industry, such as Semiconductors &amp; Semiconductor Equipment. The card names the exact peer group used ("Technology sector average (55 stocks)", "Semiconductors &amp; Semiconductor Equipment industry average (top 15 by market cap)"), because a sector average of 55 companies is a different benchmark from an industry average of 15.</p>
+<p>The peer group depends on the market. For US stocks the comparison is against the <b>sector average</b> of the StockTier universe — for example, the Technology sector average across 55 stocks. For Korean stocks it is against the <b>industry average of the top 15 companies by market capitalisation</b> in that industry, such as Semiconductors &amp; Semiconductor Equipment. The card names the exact peer group used ("Technology sector average (55 stocks)", "Semiconductors &amp; Semiconductor Equipment industry average (top 15 by market cap)"), because a sector average of 55 companies is a different benchmark from an industry average of 15.</p>
 <p>Why the difference? US market data give a clean sector classification across a broad set of names, while Korean listings are more concentrated in a few industries; matching Korean companies to their industry peers' top 15 by market cap produces a closer comparison group than a sector average dominated by unrelated businesses.</p>
 
 <h2>Worked examples (2026-12-24 close)</h2>
@@ -267,7 +267,7 @@ VAL = clamp((2.2 − rel) × 50, 15, 95)</div>
 <tr><td><b>Samsung Electronics</b> (005930)</td><td class="num">5.78 vs 4.94 (1.17×)</td><td class="num">1.98 vs 2.18 (0.91×)</td><td class="num">1.039</td><td class="num">58.0</td><td>Fair</td></tr>
 <tr><td><b>SK hynix</b> (000660)</td><td class="num">4.49 vs 4.94 (0.91×)</td><td class="num">2.71 vs 2.18 (1.24×)</td><td class="num">1.076</td><td class="num">56.2</td><td>Fair</td></tr>
 </tbody></table></div>
-<p class="table-note">US peer groups: sector averages of the Stocktier US universe. Korean peer groups: industry averages of the top 15 by market cap. Multiples are trailing figures from the market data feed.</p>
+<p class="table-note">US peer groups: sector averages of the StockTier US universe. Korean peer groups: industry averages of the top 15 by market cap. Multiples are trailing figures from the market data feed.</p>
 <p>Look at the Eli Lilly row. Its P/B is 4.4 times the healthcare peer average, so the blended rel reaches 2.86 and the valuation score lands at the 15-point floor. A naive whole-market comparison would be even harsher or, worse, misleading: a drug maker with a high return on equity naturally trades above book value, and comparing its P/B to a bank's would be meaningless. The sector-relative approach keeps that comparison within the group where book value means the same thing. Even so, the floor prevents a single expensive multiple from erasing the score — Lilly's trend bar was 85.8 and its total was still A 67.4.</p>
 
 <h2>Why cross-sector comparison breaks down</h2>
@@ -282,7 +282,7 @@ VAL = clamp((2.2 − rel) × 50, 15, 95)</div>
 <p>When earnings are negative the P/E is meaningless, and some names have no usable peer group. In those cases the valuation score is set to a neutral 50 — as it is for ETFs, whose valuation axis always stays neutral. A neutral value means the stock's total score is driven almost entirely by the 95% TrendFlow block, which is the intended behaviour: an ETF's job is to track a trend, and a loss-making growth company has no earnings multiple to judge.</p>
 
 <h2>How much should valuation move a decision?</h2>
-<p>Exactly 1.66% of the Stocktier score — by design. The historical test showed that increasing the auxiliary valuation, relative-strength and momentum weight to 10% inverted the US S &gt; A ordering. Valuation is a guardrail: it nudges a stock's rank within its tier neighbourhood and shows up as a gauge on the card, but it does not decide the tier. If you want to use valuation as a primary filter, treat it as a separate screen alongside the tier, not as a reason to ignore the score.</p>
+<p>Exactly 1.66% of the StockTier score — by design. The historical test showed that increasing the auxiliary valuation, relative-strength and momentum weight to 10% inverted the US S &gt; A ordering. Valuation is a guardrail: it nudges a stock's rank within its tier neighbourhood and shows up as a gauge on the card, but it does not decide the tier. If you want to use valuation as a primary filter, treat it as a separate screen alongside the tier, not as a reason to ignore the score.</p>
 
 <div class="callout info"><b>Reading the gauge.</b> A low valuation score on a high-trend stock is normal for a market leader. A high valuation score on a low-trend stock is the classic value-trap profile. The gauge tells you which of the two you are looking at — not what to buy.</div>
 
@@ -363,7 +363,7 @@ VAL = clamp((2.2 − rel) × 50, 15, 95)</div>
         "date": "2026-12-28",
         "related": ["atr-support-band-explained", "ten-year-backtest-lessons", "reading-forward-track-record"],
         "body_en": """
-<p>Most discussions of a trading rule focus on the entry. Stocktier Global's validation study is defined just as much by its settlement: a study upper bound of +10% from the entry close, a study lower bound of −10%, and a maximum observation window of 60 trading days. If neither price level is reached by then, the case is closed at the 60th-day close and labelled EXPIRED. This guide explains what a time stop does for a quantitative study, how those EXPIRED cases are counted, and why the 60-day bracket was chosen over wider or narrower alternatives.</p>
+<p>Most discussions of a trading rule focus on the entry. StockTier Global's validation study is defined just as much by its settlement: a study upper bound of +10% from the entry close, a study lower bound of −10%, and a maximum observation window of 60 trading days. If neither price level is reached by then, the case is closed at the 60th-day close and labelled EXPIRED. This guide explains what a time stop does for a quantitative study, how those EXPIRED cases are counted, and why the 60-day bracket was chosen over wider or narrower alternatives.</p>
 
 <h2>Why a study needs a time stop</h2>
 <p>Without a maximum holding period, every case that does not reach the study upper or lower bound would sit open indefinitely. That creates three problems:</p>
@@ -464,17 +464,17 @@ reward / risk = (study upper − entry) ÷ (entry − study lower) = 1.00</div>
         "title_zh": "样本外检验详解：防范股票模型中的曲线拟合",
         "short_en": "Out-of-Sample Testing Explained",
         "short_ko": "아웃오브샘플 검증과 과최적화",
-        "desc_en": "What curve-fitting is, how Stocktier Global freezes training statistics and percentile cut-offs, why look-ahead bias and data snooping creep in, and a checklist for judging any quant score.",
+        "desc_en": "What curve-fitting is, how StockTier Global freezes training statistics and percentile cut-offs, why look-ahead bias and data snooping creep in, and a checklist for judging any quant score.",
         "desc_ko": "곡선 맞추기란 무엇인지, 스톡티어가 학습 통계량과 백분위 컷을 고정하는 방식, 미래 정보 누출과 데이터 스누핑이 어디서 생기는지, 정량 점수를 판단하는 체크리스트.",
-        "desc_ja": "カーブフィッティングとは何か、Stocktier が学習統計量とパーセンタイル境界を固定する仕組み、先読みバイアスとデータスヌーピング、定量スコアを見極めるチェックリスト。",
-        "desc_zh": "何为曲线拟合、Stocktier 如何冻结训练统计量与百分位门槛、前视偏差与数据窥探从何而来，以及评判任何量化评分的清单。",
+        "desc_ja": "カーブフィッティングとは何か、StockTier が学習統計量とパーセンタイル境界を固定する仕組み、先読みバイアスとデータスヌーピング、定量スコアを見極めるチェックリスト。",
+        "desc_zh": "何为曲线拟合、StockTier 如何冻结训练统计量与百分位门槛、前视偏差与数据窥探从何而来，以及评判任何量化评分的清单。",
         "card_en": "Why 90:10 was rejected, how look-ahead bias is avoided, and a six-point checklist for judging any quant score.",
         "card_ko": "90:10이 기각된 이유, 미래 정보 누출을 피하는 법, 정량 점수를 판단하는 6가지 체크리스트.",
         "read_min": 9,
         "date": "2026-12-28",
         "related": ["ten-year-backtest-lessons", "how-to-read-quant-tiers", "reading-forward-track-record"],
         "body_en": """
-<p>A stock model that cannot be wrong is not a good model — it is an overfitted one. Curve-fitting (overfitting) means tuning a model until it explains the past very well, including the noise that was never going to repeat. The result looks impressive in a backtest and fails quietly in the real world. This guide explains the main ways overfitting enters stock scoring and how Stocktier Global's v8 TrendFlow engine is built to keep it out — and how to use the same checklist on any quantitative score you encounter.</p>
+<p>A stock model that cannot be wrong is not a good model — it is an overfitted one. Curve-fitting (overfitting) means tuning a model until it explains the past very well, including the noise that was never going to repeat. The result looks impressive in a backtest and fails quietly in the real world. This guide explains the main ways overfitting enters stock scoring and how StockTier Global's v8 TrendFlow engine is built to keep it out — and how to use the same checklist on any quantitative score you encounter.</p>
 
 <h2>What overfitting looks like in a stock model</h2>
 <ul>

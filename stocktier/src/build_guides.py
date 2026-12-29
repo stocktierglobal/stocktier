@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Stocktier Global — /guides/ 에디토리얼 가이드 허브 & 심층 아티클 빌더.
+"""StockTier Global — /guides/ 에디토리얼 가이드 허브 & 심층 아티클 빌더.
 
 stocktier/site/guides/index.html (허브) 와
 stocktier/site/guides/{slug}/index.html (심층 가이드 아티클 10편+) 을 생성한다.
@@ -36,20 +36,20 @@ FALLBACK_NOTE = {
 }
 GUIDE_UI = {
     "ko": {"hub": "가이드", "crumb_hub": "가이드", "read": "읽는 시간", "min": "분", "updated": "최신 업데이트",
-           "related": "함께 보면 좋은 가이드", "all": "전체 가이드 보기", "hub_title": "Stocktier Global 심층 가이드",
+           "related": "함께 보면 좋은 가이드", "all": "전체 가이드 보기", "hub_title": "StockTier Global 심층 가이드",
            "method": "산출 방법론", "track": "공개 성적표", "disclaimer": "이 가이드는 공개 시세 기반 정량 계산과 검증 방법을 설명하는 교육·정보 목적의 자료이며 매매 추천·투자 자문이 아닙니다.",
            "other_guides": "다른 가이드", "start": "스코어 읽기의 시작"},
     "en": {"hub": "Guides", "crumb_hub": "Guides", "read": "Read time", "min": "min", "updated": "Last updated",
-           "related": "Related guides", "all": "All guides", "hub_title": "Stocktier Global In-Depth Guides",
-           "method": "Methodology", "track": "Public Track Record", "disclaimer": "This guide explains the quantitative calculation and validation behind Stocktier Global for educational and informational purposes. It is not investment advice or a recommendation to buy or sell any security.",
+           "related": "Related guides", "all": "All guides", "hub_title": "StockTier Global In-Depth Guides",
+           "method": "Methodology", "track": "Public Track Record", "disclaimer": "This guide explains the quantitative calculation and validation behind StockTier Global for educational and informational purposes. It is not investment advice or a recommendation to buy or sell any security.",
            "other_guides": "More guides", "start": "Start here"},
     "ja": {"hub": "ガイド", "crumb_hub": "ガイド", "read": "読了時間", "min": "分", "updated": "最終更新",
-           "related": "関連ガイド", "all": "すべてのガイド", "hub_title": "Stocktier Global 詳細ガイド",
-           "method": "算出方法", "track": "公開実績", "disclaimer": "本ガイドは Stocktier Global の定量的な算出・検証方法を説明する教育・情報目的の資料であり、売買推奨・投資助言ではありません。",
+           "related": "関連ガイド", "all": "すべてのガイド", "hub_title": "StockTier Global 詳細ガイド",
+           "method": "算出方法", "track": "公開実績", "disclaimer": "本ガイドは StockTier Global の定量的な算出・検証方法を説明する教育・情報目的の資料であり、売買推奨・投資助言ではありません。",
            "other_guides": "他のガイド", "start": "はじめに"},
     "zh": {"hub": "研究指南", "crumb_hub": "研究指南", "read": "阅读时间", "min": "分钟", "updated": "最近更新",
-           "related": "相关指南", "all": "全部指南", "hub_title": "Stocktier Global 深度指南",
-           "method": "计算方法", "track": "公开成绩单", "disclaimer": "本指南用于说明 Stocktier Global 的量化计算方法与验证过程，仅供教育与信息参考，不构成买卖推荐或投资建议。",
+           "related": "相关指南", "all": "全部指南", "hub_title": "StockTier Global 深度指南",
+           "method": "计算方法", "track": "公开成绩单", "disclaimer": "本指南用于说明 StockTier Global 的量化计算方法与验证过程，仅供教育与信息参考，不构成买卖推荐或投资建议。",
            "other_guides": "其他指南", "start": "从这里开始"},
 }
 
@@ -129,7 +129,7 @@ def _head(prefix, title_attrs, desc_attrs, canonical, og_type, og_title, og_desc
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="{esc(canonical)}">
 <meta property="og:type" content="{og_type}">
-<meta property="og:site_name" content="Stocktier Global">
+<meta property="og:site_name" content="StockTier Global">
 <meta property="og:title" content="{esc(og_title)}">
 <meta property="og:description" content="{esc(og_desc)}">
 <meta property="og:url" content="{esc(canonical)}">
@@ -141,12 +141,12 @@ def _head(prefix, title_attrs, desc_attrs, canonical, og_type, og_title, og_desc
 <meta name="twitter:title" content="{esc(og_title)}">
 <meta name="twitter:description" content="{esc(og_desc)}">
 <meta name="twitter:image" content="https://stocktierglobal.com/og-cover.png">
-<link rel="icon" href="/favicon.ico" sizes="any">
-<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
-<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
-<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/favicon.ico?v=2" sizes="any">
+<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png?v=2">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png?v=2">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=2">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2">
+<link rel="manifest" href="/manifest.webmanifest?v=2">
 <link rel="stylesheet" href="{prefix}assets/site.css">
 <script src="{prefix}assets/site.js" defer></script>
 {GUIDE_CSS}
@@ -165,7 +165,7 @@ def article_page(g, index):
 
     slug = g["slug"]
     canonical = f"{bs.DOMAIN}/guides/{slug}/"
-    title_attrs = {lg: f'{g.get("title_" + lg) or g["title_en"]} | Stocktier Global' for lg in LANGS4}
+    title_attrs = {lg: f'{g.get("title_" + lg) or g["title_en"]} | StockTier Global' for lg in LANGS4}
     # 일본어·중국어 <title> 는 현지어 제목 + 사이트명
     desc_attrs = {lg: (g.get(f"desc_{lg}") or g["desc_en"]) for lg in LANGS4}
     ld_article = {
@@ -176,18 +176,18 @@ def article_page(g, index):
         "inLanguage": ["en", "ko"],
         "datePublished": g.get("date", GUIDE_UPDATED),
         "dateModified": GUIDE_UPDATED,
-        "author": {"@type": "Organization", "name": "Stocktier Global", "url": bs.DOMAIN + "/about/"},
-        "publisher": {"@type": "Organization", "name": "Stocktier Global", "url": bs.DOMAIN + "/",
+        "author": {"@type": "Organization", "name": "StockTier Global", "url": bs.DOMAIN + "/about/"},
+        "publisher": {"@type": "Organization", "name": "StockTier Global", "url": bs.DOMAIN + "/",
                       "logo": {"@type": "ImageObject", "url": bs.DOMAIN + "/favicon-512x512.png"}},
         "mainEntityOfPage": {"@type": "WebPage", "@id": canonical},
         "about": {"@type": "Thing", "name": g["topic_en"]},
-        "isPartOf": {"@type": "CollectionPage", "name": "Stocktier Global Guides", "url": bs.DOMAIN + "/guides/"},
+        "isPartOf": {"@type": "CollectionPage", "name": "StockTier Global Guides", "url": bs.DOMAIN + "/guides/"},
     }
     ld_crumb = {
         "@context": "https://schema.org",
         "@type": "BreadcrumbList",
         "itemListElement": [
-            {"@type": "ListItem", "position": 1, "name": "Stocktier Global", "item": bs.DOMAIN + "/"},
+            {"@type": "ListItem", "position": 1, "name": "StockTier Global", "item": bs.DOMAIN + "/"},
             {"@type": "ListItem", "position": 2, "name": "Guides", "item": bs.DOMAIN + "/guides/"},
             {"@type": "ListItem", "position": 3, "name": g["title_en"], "item": canonical},
         ],
@@ -217,7 +217,7 @@ def article_page(g, index):
 {bs.header_html("../../", "guides")}
 <main class="wrap narrow">
   <nav class="crumb" aria-label="Breadcrumb">
-    <a href="../../index.html">Stocktier Global</a><span aria-hidden="true">/</span>
+    <a href="../../index.html">StockTier Global</a><span aria-hidden="true">/</span>
     <a href="../">{_title_span(g, "crumb_hub", "") if False else "".join(f'<span data-lang="{lg}">{esc(ui[lg]["hub"])}</span>' for lg in LANGS4)}</a><span aria-hidden="true">/</span>
     <span>{_title_span(g, "short", "")}</span>
   </nav>
@@ -273,25 +273,25 @@ def hub_page():
 
     canonical = f"{bs.DOMAIN}/guides/"
     title_attrs = {
-        "en": "In-Depth Guides to Quantitative Stock Scoring | Stocktier Global",
-        "ko": "스톡티어 정량 스코어 심층 가이드 | Stocktier Global",
-        "ja": "クオンツ株式スコアリング詳細ガイド | Stocktier Global",
-        "zh": "量化股票评分深度指南 | Stocktier Global",
+        "en": "In-Depth Guides to Quantitative Stock Scoring | StockTier Global",
+        "ko": "스톡티어 정량 스코어 심층 가이드 | StockTier Global",
+        "ja": "クオンツ株式スコアリング詳細ガイド | StockTier Global",
+        "zh": "量化股票评分深度指南 | StockTier Global",
     }
     desc_attrs = {
-        "en": "Editorial guides to Stocktier Global's v8 TrendFlow 95:5 score: how to read S/A/B/C quant tiers, 200-day trend and volume features, ATR support bands, sector-relative valuation, out-of-sample testing and the public track record.",
+        "en": "Editorial guides to StockTier Global's v8 TrendFlow 95:5 score: how to read S/A/B/C quant tiers, 200-day trend and volume features, ATR support bands, sector-relative valuation, out-of-sample testing and the public track record.",
         "ko": "스톡티어 글로벌 v8 TrendFlow 95:5 점수를 이해하기 위한 심층 가이드 모음 — S·A·B·C 등급 읽는 법, 200일선·거래량 피처, ATR 지지 밴드, 업종 상대 밸류에이션, 아웃오브샘플 검증, 공개 성적표 읽는 법.",
-        "ja": "Stocktier Global の v8 TrendFlow 95:5 スコアを理解するための詳細ガイド：S/A/B/C ティアの読み方、200日線と出来高、ATR サポート帯、業種相対バリュエーション、アウトオブサンプル検証、公開実績。",
-        "zh": "解读 Stocktier Global v8 TrendFlow 95:5 评分的深度指南：S/A/B/C 分级、200日均线与成交量、ATR 支撑区、行业相对估值、样本外检验与公开成绩单。",
+        "ja": "StockTier Global の v8 TrendFlow 95:5 スコアを理解するための詳細ガイド：S/A/B/C ティアの読み方、200日線と出来高、ATR サポート帯、業種相対バリュエーション、アウトオブサンプル検証、公開実績。",
+        "zh": "解读 StockTier Global v8 TrendFlow 95:5 评分的深度指南：S/A/B/C 分级、200日均线与成交量、ATR 支撑区、行业相对估值、样本外检验与公开成绩单。",
     }
     ld_hub = {
         "@context": "https://schema.org",
         "@type": "CollectionPage",
-        "name": "Stocktier Global In-Depth Guides",
+        "name": "StockTier Global In-Depth Guides",
         "description": desc_attrs["en"],
         "url": canonical,
         "inLanguage": ["en", "ko"],
-        "isPartOf": {"@type": "WebSite", "name": "Stocktier Global", "url": bs.DOMAIN + "/"},
+        "isPartOf": {"@type": "WebSite", "name": "StockTier Global", "url": bs.DOMAIN + "/"},
         "hasPart": [{"@type": "Article", "headline": g["title_en"], "url": f"{bs.DOMAIN}/guides/{g['slug']}/"}
                     for g in GUIDES],
     }
@@ -299,7 +299,7 @@ def hub_page():
         "@context": "https://schema.org",
         "@type": "BreadcrumbList",
         "itemListElement": [
-            {"@type": "ListItem", "position": 1, "name": "Stocktier Global", "item": bs.DOMAIN + "/"},
+            {"@type": "ListItem", "position": 1, "name": "StockTier Global", "item": bs.DOMAIN + "/"},
             {"@type": "ListItem", "position": 2, "name": "Guides", "item": canonical},
         ],
     }
@@ -332,12 +332,12 @@ def hub_page():
 {bs.header_html("../", "guides")}
 <main class="wrap">
   <nav class="crumb" aria-label="Breadcrumb">
-    <a href="../index.html">Stocktier Global</a><span aria-hidden="true">/</span>
+    <a href="../index.html">StockTier Global</a><span aria-hidden="true">/</span>
     <span>{''.join(f'<span data-lang="{lg}">{esc(ui[lg]["hub"])}</span>' for lg in LANGS4)}</span>
   </nav>
 
   <div class="page-hero">
-    <span class="eyebrow">Guides · Stocktier Global</span>
+    <span class="eyebrow">Guides · StockTier Global</span>
     <h1>{''.join(f'<span data-lang="{lg}">{esc(ui[lg]["hub_title"])}</span>' for lg in LANGS4)}</h1>
     <p class="lead">{_title_span({"lead_en": HUB_LEAD_EN, "lead_ko": HUB_LEAD_KO}, "lead")}</p>
     <div class="meta-line"><span><b>{"".join(f'<span data-lang="{lg}">{esc(ui[lg]["updated"])}</span>' for lg in LANGS4)}</b> {GUIDE_UPDATED}</span>
@@ -373,11 +373,11 @@ def hub_page():
             "url": canonical, "title": title_attrs["en"], "description": desc_attrs["en"]}
 
 
-HUB_LEAD_EN = "Plain-English deep dives into how Stocktier Global turns public price and volume data into an S, A, B or C tier — and how to read those scores without over-claiming what they can tell you."
+HUB_LEAD_EN = "Plain-English deep dives into how StockTier Global turns public price and volume data into an S, A, B or C tier — and how to read those scores without over-claiming what they can tell you."
 HUB_LEAD_KO = "스톡티어 글로벌이 공개 시세·거래량 데이터를 S·A·B·C 등급으로 바꾸는 방식을 풀어 쓴 심층 가이드 모음입니다. 점수가 말해 주는 것과 말해 주지 않는 것을 구분해 읽는 법을 다룹니다."
 
 HUB_EN = """
-<p>Stocktier Global scores 672 instruments across 10 markets with one rule set. Every stock page shows a 0–100 score, a tier letter (S, A, B or C), five unified bars, three reference price lines and a short list of key points. Those numbers are the output of a fixed, published calculation — <a href="../methodology/">v8 TrendFlow</a> — not an analyst's opinion. This guide library exists to explain how each part of that calculation works, what the historical evidence behind it looks like, and where the limits are.</p>
+<p>StockTier Global scores 643 stocks across 10 markets with one rule set (535 ETFs are graded separately on the StockTier ETF board). Every stock page shows a 0–100 score, a tier letter (S, A, B or C), five unified bars, three reference price lines and a short list of key points. Those numbers are the output of a fixed, published calculation — <a href="../methodology/">v8 TrendFlow</a> — not an analyst's opinion. This guide library exists to explain how each part of that calculation works, what the historical evidence behind it looks like, and where the limits are.</p>
 
 <h3>What these guides are for</h3>
 <p>Quantitative scores are easy to misread in two opposite ways. One reader treats a C as a verdict that a company is weak and an S as a buy signal; another dismisses the whole thing as a black box. Neither is right. A tier tells you where a stock's long-term trend position and volume / turnover behaviour sit relative to its own market's historical distribution. That is genuinely useful information, and it is also genuinely narrow: the score does not know the news, the earnings date, the valuation story or your portfolio. The ten guides below spell out exactly where the line runs.</p>
@@ -390,11 +390,11 @@ HUB_EN = """
 <div class="callout info"><b>Data transparency.</b> Every figure quoted in these guides — feature means and standard deviations, percentile cut-offs, hit rates, average returns, profit factors — comes from the same frozen training windows used in production: Korea 2022–2024 and the nine other markets 2017–2023, tested out of sample on Korea 2025–2026 and the other markets 2024–2026. You can check the live, untouched forward-tracking results on the <a href="../track-record/">Track Record</a> page.</div>
 
 <h3>Who writes this</h3>
-<p>The guides are published by Stocktier Global as part of the product itself. They are editorial explanations of a mechanical system, not stock picks, and nothing here is investment advice. When a guide uses a real ticker as an example — NVIDIA's volatility band, Samsung Electronics' KOSPI distribution, a megacap whose valuation sits above its peer average — the stock's live numbers may already differ from the snapshot used in the text. Open the stock page or the tier board for today's values.</p>
+<p>The guides are published by StockTier Global as part of the product itself. They are editorial explanations of a mechanical system, not stock picks, and nothing here is investment advice. When a guide uses a real ticker as an example — NVIDIA's volatility band, Samsung Electronics' KOSPI distribution, a megacap whose valuation sits above its peer average — the stock's live numbers may already differ from the snapshot used in the text. Open the stock page or the tier board for today's values.</p>
 """
 
 HUB_KO = """
-<p>스톡티어 글로벌은 10개 시장 672개 종목에 하나의 규칙 세트를 적용해 점수를 매깁니다. 모든 종목 페이지에는 0~100점, 등급 문자(S·A·B·C), 5개 통합 바, 세 개의 가격 참고선, 핵심 포인트가 표시됩니다. 이 숫자들은 애널리스트의 의견이 아니라 공개된 고정 산식 — <a href="../methodology/">v8 TrendFlow</a> — 의 출력입니다. 이 가이드 라이브러리는 그 산식의 각 부분이 어떻게 작동하는지, 그 뒤에 있는 검증 근거는 무엇인지, 그리고 한계는 어디인지 설명합니다.</p>
+<p>스톡티어 글로벌은 10개 시장 643개 종목에 하나의 규칙 세트를 적용해 점수를 매깁니다. 모든 종목 페이지에는 0~100점, 등급 문자(S·A·B·C), 5개 통합 바, 세 개의 가격 참고선, 핵심 포인트가 표시됩니다. 이 숫자들은 애널리스트의 의견이 아니라 공개된 고정 산식 — <a href="../methodology/">v8 TrendFlow</a> — 의 출력입니다. 이 가이드 라이브러리는 그 산식의 각 부분이 어떻게 작동하는지, 그 뒤에 있는 검증 근거는 무엇인지, 그리고 한계는 어디인지 설명합니다.</p>
 
 <h3>이 가이드가 필요한 이유</h3>
 <p>정량 점수는 서로 반대 방향으로 쉽게 오해됩니다. 한쪽은 C를 기업이 약하다는 판정으로, S를 매수 신호로 받아들이고, 다른 쪽은 전체를 블랙박스로 치부합니다. 둘 다 틀렸습니다. 등급은 종목의 장기 추세 위치와 거래량·거래대금 흐름이 자기 시장의 과거 분포에서 어디에 있는지를 보여 줍니다. 분명 유용한 정보이지만, 범위는 분명히 좁습니다. 점수는 뉴스, 실적 발표일, 밸류에이션 스토리, 여러분의 포트폴리오를 알지 못합니다. 아래 10편의 가이드는 그 경계가 어디인지 구체적으로 짚습니다.</p>

@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Stocktier Global — 심층 가이드 콘텐츠 1/2 (가이드 1~5).
+"""StockTier Global — 심층 가이드 콘텐츠 1/2 (가이드 1~5).
 
 각 가이드: slug · category_en · topic_en · title_en/ko/ja/zh · short_en/ko ·
 desc_en/ko/ja/zh · card_en/ko · read_min · date · related · body_en · body_ko
@@ -10,7 +10,7 @@ GUIDES_A = [
     {
         "slug": "how-to-read-quant-tiers",
         "category_en": "Tier basics",
-        "topic_en": "Reading Stocktier Global S, A, B and C tiers",
+        "topic_en": "Reading StockTier Global S, A, B and C tiers",
         "title_en": "How to Read S, A, B, and C Quant Tiers (Why C Grades Are the Baseline)",
         "title_ko": "S·A·B·C 정량 등급 읽는 법 — C등급은 왜 기준선인가",
         "title_ja": "S・A・B・C 定量ティアの読み方（なぜ C が基準線なのか）",
@@ -27,7 +27,7 @@ GUIDES_A = [
         "date": "2026-12-28",
         "related": ["200-day-moving-average-and-volume", "atr-support-band-explained", "relative-strength-momentum-valuation"],
         "body_en": """
-<p>Every Stocktier Global stock page carries one letter and one number: an S, A, B or C tier and a score out of 100. The letter is not an analyst rating and it is not a verdict on the company. It is a position — where the stock's v8 TrendFlow score sits inside the distribution of scores in its own market, measured against cut-offs that were fixed once on a training window and have not moved since. Understanding that single idea removes most of the confusion around tiers.</p>
+<p>Every StockTier Global stock page carries one letter and one number: an S, A, B or C tier and a score out of 100. The letter is not an analyst rating and it is not a verdict on the company. It is a position — where the stock's v8 TrendFlow score sits inside the distribution of scores in its own market, measured against cut-offs that were fixed once on a training window and have not moved since. Understanding that single idea removes most of the confusion around tiers.</p>
 
 <h2>Four tiers, four fixed percentile bands</h2>
 <p>The cut-offs are the 15th, 35th and 65th percentiles of the 95:5 unified score in each market's training window: the top 15% become S, the next 20% A, the next 30% B, and the remaining 35% C. Those floors were frozen before the out-of-sample test windows were opened and are the same ones used in production today.</p>
@@ -145,7 +145,7 @@ GUIDES_A = [
         "date": "2026-12-28",
         "related": ["how-to-read-quant-tiers", "relative-strength-momentum-valuation", "avoiding-overfitting-in-stock-scoring"],
         "body_en": """
-<p>Stocktier Global's headline score is called <b>v8 TrendFlow 95:5</b>. The name is literal: 95% of the score comes from TrendFlow, which averages six features describing long-term trend position and volume/turnover behaviour, and 5% comes from a separate auxiliary score built from relative strength, momentum and valuation. This guide explains each of the six features, how they are combined, and why such a lopsided weighting was chosen over the more balanced models that look better on paper.</p>
+<p>StockTier Global's headline score is called <b>v8 TrendFlow 95:5</b>. The name is literal: 95% of the score comes from TrendFlow, which averages six features describing long-term trend position and volume/turnover behaviour, and 5% comes from a separate auxiliary score built from relative strength, momentum and valuation. This guide explains each of the six features, how they are combined, and why such a lopsided weighting was chosen over the more balanced models that look better on paper.</p>
 
 <h2>The six features</h2>
 <div class="table-wrap"><table>
@@ -261,7 +261,7 @@ GUIDES_A = [
         "date": "2026-12-28",
         "related": ["how-to-read-quant-tiers", "why-60-day-expiry-matters", "reading-forward-track-record"],
         "body_en": """
-<p>Under the score, every Stocktier Global card shows three price lines: a support zone, a resistance line and a downside exit line. Two of them are mechanically fixed — resistance is the latest close +10%, exit is the close −10% — and the third, the support zone, is the adaptive one. It is a 5-day/20-day moving-average band whose width is tied to the stock's own volatility, measured by the 14-day Average True Range (ATR). This guide explains the formula and what it means for stocks that move 1% a day versus stocks that move 6%.</p>
+<p>Under the score, every StockTier Global card shows three price lines: a support zone, a resistance line and a downside exit line. Two of them are mechanically fixed — resistance is the latest close +10%, exit is the close −10% — and the third, the support zone, is the adaptive one. It is a 5-day/20-day moving-average band whose width is tied to the stock's own volatility, measured by the 14-day Average True Range (ATR). This guide explains the formula and what it means for stocks that move 1% a day versus stocks that move 6%.</p>
 
 <h2>The formula in one line</h2>
 <p class="formula">band width = clamp(0.8 × ATR(14) ÷ close, 2.0%, 3.5%)</p>
@@ -364,7 +364,7 @@ GUIDES_A = [
         "date": "2026-12-28",
         "related": ["avoiding-overfitting-in-stock-scoring", "how-to-read-quant-tiers", "reading-forward-track-record"],
         "body_en": """
-<p>Stocktier Global's rules were not chosen because they sounded sensible. Each major design decision — the six features, the 95:5 weighting, the percentile cut-offs, the +10% / −10% / 60-day bracket and the add-ons that were left out — came from a validation study on daily bars covering ten years of US data (2017–2026) and five years of Korean data (2022–2026). The study splits each market into a training window and an untouched test window. This guide walks through what it showed and the lessons that generalize beyond this one model.</p>
+<p>StockTier Global's rules were not chosen because they sounded sensible. Each major design decision — the six features, the 95:5 weighting, the percentile cut-offs, the +10% / −10% / 60-day bracket and the add-ons that were left out — came from a validation study on daily bars covering ten years of US data (2017–2026) and five years of Korean data (2022–2026). The study splits each market into a training window and an untouched test window. This guide walks through what it showed and the lessons that generalize beyond this one model.</p>
 
 <h2>The study design</h2>
 <ul>
@@ -504,7 +504,7 @@ GUIDES_A = [
         "date": "2026-12-28",
         "related": ["pe-pb-sector-comparison", "200-day-moving-average-and-volume", "how-to-read-quant-tiers"],
         "body_en": """
-<p>Five percent does not sound like much, and in a 100-point score it is not: the auxiliary layer shifts a total score by at most five points. Yet it is the only part of the Stocktier Global score that looks at the index, at short-term momentum or at valuation, and it acts as a set of guardrails around the trend-and-volume engine. This guide explains the three components, their formulas, and what they are — and are not — meant to catch.</p>
+<p>Five percent does not sound like much, and in a 100-point score it is not: the auxiliary layer shifts a total score by at most five points. Yet it is the only part of the StockTier Global score that looks at the index, at short-term momentum or at valuation, and it acts as a set of guardrails around the trend-and-volume engine. This guide explains the three components, their formulas, and what they are — and are not — meant to catch.</p>
 
 <h2>The three components</h2>
 <div class="table-wrap"><table>

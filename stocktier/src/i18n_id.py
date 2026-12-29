@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Stocktier Global — 인도네시아어(id) 텍스트 변환 모듈.
+"""StockTier Global — 인도네시아어(id) 텍스트 변환 모듈.
 
 i18n_ja_zh.RULES 의 영어 원문 패턴 순서를 그대로 따라 인도네시아어 템플릿을 둔다.
 한국어(ko)·영어(en)는 기존 필드, 일본어(ja)·중국어(zh)는 i18n_ja_zh, 인도네시아어(id)는 이 모듈.

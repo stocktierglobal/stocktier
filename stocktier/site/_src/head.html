@@ -20,27 +20,27 @@
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5013525445530690" crossorigin="anonymous"></script>
 <!-- ADSENSE:END -->
 <meta name="st-runtime" content="site">
-<link rel="icon" href="/favicon.ico" sizes="any">
-<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
-<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
-<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/favicon.ico?v=2" sizes="any">
+<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png?v=2">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png?v=2">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=2">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2">
+<link rel="manifest" href="/manifest.webmanifest?v=2">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Stocktier">
-<meta name="description" content="Stocktier Global (stocktierglobal.com) — daily S·A·B·C quantitative tier board for __ST_TOTAL__ stocks across 10 markets: US __ST_US__, KR __ST_KR__, JP __ST_JP__, HK/China __ST_HK__, TW __ST_TW__, IN __ST_IN__, CA __ST_CA__, AU __ST_AU__, EU __ST_EU__ and ID __ST_ID__. Support, resistance, exit levels and key points in EN · KO · JA · ZH · ID.">
-<title>Stocktier Global — Daily Quant Stock Tiers</title>
+<meta name="apple-mobile-web-app-title" content="StockTier">
+<meta name="description" content="StockTier Global (stocktierglobal.com) — daily S·A·B·C quantitative tier board for __ST_TOTAL__ stocks across 10 markets: US __ST_US__, KR __ST_KR__, JP __ST_JP__, HK/China __ST_HK__, TW __ST_TW__, IN __ST_IN__, CA __ST_CA__, AU __ST_AU__, EU __ST_EU__ and ID __ST_ID__. Support, resistance, exit levels and key points in EN · KO · JA · ZH · ID.">
+<title>StockTier Global — Daily Quant Stock Tiers</title>
 <link rel="canonical" href="https://stocktierglobal.com/">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Stocktier Global">
-<meta property="og:title" content="Stocktier Global — Daily Quant Stock Tiers">
+<meta property="og:site_name" content="StockTier Global">
+<meta property="og:title" content="StockTier Global — Daily Quant Stock Tiers">
 <meta property="og:description" content="Daily S·A·B·C quantitative tier board for US · KR · JP · HK · TW · IN · CA · AU · EU · ID — __ST_TOTAL__ stocks scored every day with the same rules. Support, resistance and exit levels in English · 한국어 · 日本語 · 中文 · Bahasa Indonesia.">
 <meta property="og:url" content="https://stocktierglobal.com/">
 <meta property="og:image" content="https://stocktierglobal.com/og-cover.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Stocktier Global — daily S·A·B·C quantitative stock tier board">
+<meta property="og:image:alt" content="StockTier Global — daily S·A·B·C quantitative stock tier board">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="ko_KR">
 <meta property="og:locale:alternate" content="ja_JP">
@@ -49,10 +49,10 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@Stocktierglobal">
 <meta name="twitter:creator" content="@Stocktierglobal">
-<meta name="twitter:title" content="Stocktier Global — Daily Quant Stock Tiers">
+<meta name="twitter:title" content="StockTier Global — Daily Quant Stock Tiers">
 <meta name="twitter:description" content="Daily S·A·B·C quantitative tier board for US · KR · JP · HK · TW · IN · CA · AU · EU · ID — __ST_TOTAL__ stocks scored every day. Support, resistance and exit levels in 5 languages.">
 <meta name="twitter:image" content="https://stocktierglobal.com/og-cover.png">
-<meta name="twitter:image:alt" content="Stocktier Global — daily S·A·B·C quantitative stock tier board">
+<meta name="twitter:image:alt" content="StockTier Global — daily S·A·B·C quantitative stock tier board">
 <style>
   /* OKX-style deep dark — fixed default theme (no light-mode switch, no system tracking) */
   :root {
@@ -220,9 +220,11 @@
   .index-box .ix-close { font-size: 17px; font-weight: 800; letter-spacing: -0.02em; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .index-box .ix-chg { font-size: 11.5px; font-weight: 800; white-space: nowrap; letter-spacing: -0.01em; overflow: hidden; text-overflow: ellipsis; }
   /* 상단 안내 2줄 — 1줄: {기준일} 종가 기준 · 다음 갱신 {시각} */
-  .asof-line { margin-top: 7px; font-size: 11.5px; color: var(--quiet); line-height: 1.45; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 600; }
-  .asof-line .dot-live { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--brand); box-shadow: 0 0 8px rgba(250, 204, 21, .85); margin-right: 5px; vertical-align: 1px; }
+  .asof-line { margin-top: 7px; font-size: 11.5px; color: var(--quiet); line-height: 1.45; font-weight: 600; display: flex; flex-wrap: wrap; align-items: center; gap: 2px 4px; }
+  .asof-line .dot-live { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--brand); box-shadow: 0 0 8px rgba(250, 204, 21, .85); margin-right: 1px; flex: 0 0 auto; }
   .asof-line .asof-next::before { content: " · "; color: var(--faint); }
+  .asof-delay { display: inline-flex; align-items: center; padding: 1px 6px; border-radius: 999px; font-size: 10px; font-weight: 800; line-height: 1.35; letter-spacing: 0; color: #F59E0B; background: rgba(245, 158, 11, .14); border: 1px solid rgba(245, 158, 11, .38); white-space: nowrap; }
+  .asof-delay[hidden] { display: none !important; }
   /* 2줄: 셋업 등급 한 줄 (3초 가치 제안) */
   .valueprop { margin: 2px 2px 0; }
   .valueprop .vp-main { display: block; font-size: 12.5px; font-weight: 800; color: var(--text-2); line-height: 1.45; letter-spacing: -.01em; }
@@ -682,6 +684,11 @@
   }
   .basis-btn:active { transform: scale(.992); }
   .basis-btn .arr { color: var(--brand); font-weight: 900; flex: 0 0 auto; }
+  .fullpage-link { width: 100%; min-height: 44px; margin-top: 10px; padding: 0 14px; border-radius: 12px; display: flex; align-items: center; justify-content: center; gap: 6px; border: 1px solid var(--line-strong); background: var(--panel-2); color: var(--text-2); font-size: 13px; font-weight: 800; text-decoration: none; }
+  .fullpage-link:hover, .fullpage-link:focus-visible { border-color: var(--brand); color: var(--brand); }
+  .fullpage-link .arr { font-weight: 900; }
+  html[data-theme="light"] .fullpage-link { background: #fff; border-color: #D9D3C4; color: #334155; }
+  html[data-theme="light"] .asof-delay { color: #92400E; background: rgba(245, 158, 11, .16); border-color: rgba(180, 83, 9, .35); }
   .kv { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
   .kv .cell { background: var(--panel-2); border-radius: 10px; padding: 8px 10px; min-width: 0; }
   .kv .cell label { display: block; font-size: 11px; color: var(--quiet); }
@@ -1007,7 +1014,7 @@
   .trs-dot { flex: 0 0 auto; width: 8px; height: 8px; border-radius: 50%; background: #22C55E; box-shadow: 0 0 0 3px rgba(34,197,94,.18); animation: trsPulse 2.2s ease-in-out infinite; }
   @keyframes trsPulse { 0%, 100% { box-shadow: 0 0 0 3px rgba(34,197,94,.18); } 50% { box-shadow: 0 0 0 6px rgba(34,197,94,.05); } }
   @media (prefers-reduced-motion: reduce) { .trs-dot { animation: none; } }
-  .trs-txt { flex: 1 1 auto; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .trs-txt { flex: 1 1 auto; min-width: 0; white-space: normal; overflow-wrap: anywhere; line-height: 1.25; }
   .trs-go { flex: 0 0 auto; color: var(--brand); font-weight: 900; white-space: nowrap; font-size: 11.5px; }
   html[data-theme="light"] .trs-go { color: #8A5A06; }
   html[data-theme="light"] .tr-shortcut { background: linear-gradient(160deg, rgba(250,204,21,.18), var(--panel) 70%); border-color: rgba(202,158,62,.45); }
@@ -1029,7 +1036,7 @@
           <span class="site" id="brandSub">stocktierglobal.com · 12-24 종가</span>
         </div>
       </div>
-      <a class="brand-switch" id="brandEtf" href="etf/" aria-label="Stocktier ETF"><span id="brandEtfTxt">ETF 티어</span><span class="ar" aria-hidden="true">↗</span></a>
+      <a class="brand-switch" id="brandEtf" href="etf/" aria-label="StockTier ETF"><span id="brandEtfTxt">ETF 티어</span><span class="ar" aria-hidden="true">↗</span></a>
       <div class="lang-switch" id="langSwitch" role="group" aria-label="Language"></div>
       <button class="theme-toggle" id="themeToggle" type="button" data-theme-toggle aria-label="Switch theme" title="Switch theme"><span class="tt-ico" aria-hidden="true">☀️</span></button>
     </div>
@@ -1038,7 +1045,7 @@
       <div class="country-switch" id="countrySwitch" role="group" aria-label="Country / Market"></div>
     </div>
     <div class="index-bar" id="indexBar" aria-label="Market indices"></div>
-    <div class="asof-line"><span class="dot-live" aria-hidden="true"></span><span id="asOf"></span><span class="asof-next" id="nextUpdate"></span></div>
+    <div class="asof-line"><span class="dot-live" aria-hidden="true"></span><span id="asOf"></span><span class="asof-delay" id="asOfDelay" hidden></span><span class="asof-next" id="nextUpdate"></span></div>
     <p class="valueprop"><span class="vp-main" id="valueProp"></span></p>
   </header>
 
@@ -1113,6 +1120,7 @@
     <article class="card" id="card" aria-label="퀀트 스코어카드"></article>
     <section class="panel" id="verdict" aria-label="v8 TrendFlow 95:5 통합 판정"></section>
     <button class="basis-btn" id="basisBtn" type="button"><span id="basisBtnLabel"></span><span class="arr" aria-hidden="true">→</span></button>
+    <a class="fullpage-link" id="fullPageLink" href="#" target="_blank" rel="noopener"><span id="fullPageLabel">전체 페이지 열기</span><span class="arr" aria-hidden="true">↗</span></a>
     <section class="panel community" id="community" aria-label="커뮤니티 의견"></section>
     <section class="nl-card" id="newsletterDetail" aria-label="StockTier Daily newsletter"></section>
   </div>

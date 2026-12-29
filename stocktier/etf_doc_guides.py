@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Stocktier ETF — /etf/guides/ 본문 (5개국어 전체 섹션)."""
+"""StockTier ETF — /etf/guides/ 본문 (5개국어 전체 섹션)."""
 
 GUIDES = {
     "title": {
@@ -7,23 +7,23 @@ GUIDES = {
         "en": "ETF Guides — Reading Tiers, Costs, Leverage, Track Record and Tax-Sheltered Accounts",
         "ja": "ETFガイド — ティアの読み方・コスト・レバレッジ・実績・節税口座",
         "zh": "ETF 指南 — 读懂分级、成本、杠杆、战绩与节税账户",
-        "id": "Panduan ETF — Membaca Tieri, Biaya, Leverage, Rekam Jejak, dan Akun Hemat Pajak",
+        "id": "Panduan ETF — Membaca Tier, Biaya, Leverage, Rekam Jejak, dan Akun Hemat Pajak",
     },
     "desc": {
-        "ko": "Stocktier ETF 티어를 제대로 읽는 7편의 심층 가이드: 자산군 내 상대 등급과 C가 기준선인 이유, v8 TrendFlow 95:5 점수 계산 실례, 보수율·배당률·괴리율·추적오차, 레버리지 변동성 감쇠와 60일 정산, 성적표 읽는 법, ISA·연금저축·IRP·Roth IRA 절세 계좌 기초, 자산군별 ETF 선택 체크리스트.",
-        "en": "Seven in-depth guides to reading Stocktier ETF tiers properly: asset-class relative grades and why C is the baseline, a worked v8 TrendFlow 95:5 score example, expense ratios, dividend yields, premium/discount and tracking difference, leveraged ETF volatility decay and 60-day settlement, how to read the track record, ISA/pension/IRP/Roth IRA basics, and a selection checklist by asset class.",
-        "ja": "Stocktier ETF のティアを正しく読むための7つの詳細ガイド：資産クラス内の相対評価と C が基準線である理由、v8 TrendFlow 95:5 の計算実例、信託報酬・配当利回り・乖離率・追跡誤差、レバレッジの変動性減価と60日精算、実績の読み方、ISA・年金貯蓄・IRP・Roth IRA の節税口座、資産クラス別の選定チェックリスト。",
-        "zh": "七篇深度指南，教你正确解读 Stocktier ETF 分级：资产类别内相对评级与 C 为何是基准线、v8 TrendFlow 95:5 评分算例、费率·股息率·折溢价·跟踪误差、杠杆 ETF 波动损耗与 60 日结算、如何解读战绩、ISA·养老金·IRP·Roth IRA 节税账户基础，以及按资产类别的 ETF 筛选清单。",
-        "id": "Tujuh panduan mendalam untuk membaca tieri Stocktier ETF dengan benar: peringkat relatif kelas aset dan mengapa C adalah garis dasar, contoh perhitungan v8 TrendFlow 95:5, rasio biaya, dividen, premium/diskon, tracking difference, peluruhan volatilitas ETF leverage dan penyelesaian 60 hari, cara membaca rekam jejak, dasar akun hemat pajak ISA/pensiun/IRP/Roth IRA, dan daftar periksa per kelas aset.",
+        "ko": "StockTier ETF 티어를 제대로 읽는 7편의 심층 가이드: 자산군 내 상대 등급과 C가 기준선인 이유, v8 TrendFlow 95:5 점수 계산 실례, 보수율·배당률·괴리율·추적오차, 레버리지 변동성 감쇠와 60일 정산, 성적표 읽는 법, ISA·연금저축·IRP·Roth IRA 절세 계좌 기초, 자산군별 ETF 선택 체크리스트.",
+        "en": "Seven in-depth guides to reading StockTier ETF tiers properly: asset-class relative grades and why C is the baseline, a worked v8 TrendFlow 95:5 score example, expense ratios, dividend yields, premium/discount and tracking difference, leveraged ETF volatility decay and 60-day settlement, how to read the track record, ISA/pension/IRP/Roth IRA basics, and a selection checklist by asset class.",
+        "ja": "StockTier ETF のティアを正しく読むための7つの詳細ガイド：資産クラス内の相対評価と C が基準線である理由、v8 TrendFlow 95:5 の計算実例、信託報酬・配当利回り・乖離率・追跡誤差、レバレッジの変動性減価と60日精算、実績の読み方、ISA・年金貯蓄・IRP・Roth IRA の節税口座、資産クラス別の選定チェックリスト。",
+        "zh": "七篇深度指南，教你正确解读 StockTier ETF 分级：资产类别内相对评级与 C 为何是基准线、v8 TrendFlow 95:5 评分算例、费率·股息率·折溢价·跟踪误差、杠杆 ETF 波动损耗与 60 日结算、如何解读战绩、ISA·养老金·IRP·Roth IRA 节税账户基础，以及按资产类别的 ETF 筛选清单。",
+        "id": "Tujuh panduan mendalam untuk membaca tier StockTier ETF dengan benar: peringkat relatif kelas aset dan mengapa C adalah garis dasar, contoh perhitungan v8 TrendFlow 95:5, rasio biaya, dividen, premium/diskon, tracking difference, peluruhan volatilitas ETF leverage dan penyelesaian 60 hari, cara membaca rekam jejak, dasar akun hemat pajak ISA/pensiun/IRP/Roth IRA, dan daftar periksa per kelas aset.",
     },
     "ld": {
         "@context": "https://schema.org",
         "@type": "CollectionPage",
-        "name": "Stocktier ETF 가이드",
-        "description": "Stocktier ETF 티어·비용·레버리지·성적표·절세 계좌를 해설하는 심층 가이드 모음.",
+        "name": "StockTier ETF 가이드",
+        "description": "StockTier ETF 티어·비용·레버리지·성적표·절세 계좌를 해설하는 심층 가이드 모음.",
         "inLanguage": "ko",
         "url": "https://stocktierglobal.com/etf/guides/",
-        "publisher": {"@type": "Organization", "name": "Stocktier Global", "url": "https://stocktierglobal.com/"},
+        "publisher": {"@type": "Organization", "name": "StockTier Global", "url": "https://stocktierglobal.com/"},
     },
     "body": {},
 }
@@ -35,7 +35,7 @@ GUIDES["body"]["ko"] = '<a class="doc-crumb" href="/etf/">‹ ETF 티어보드</
 <div class="doc-hero">
   <div class="doc-eyebrow">ETF GUIDES · ETF 가이드</div>
   <h1>ETF 티어 읽기 — 심층 가이드</h1>
-  <p class="doc-lead">등급 배지와 점수 뒤에 무엇이 있는지, 보수율·배당률·레버리지·성적표를 어떻게 읽어야 하는지, 그리고 절세 계좌에서 ETF를 어떻게 활용하는지까지 — Stocktier ETF를 제대로 쓰기 위한 일곱 편의 가이드입니다. 각 편은 실제 데이터와 계산 예시로 바로 이어집니다.</p>
+  <p class="doc-lead">등급 배지와 점수 뒤에 무엇이 있는지, 보수율·배당률·레버리지·성적표를 어떻게 읽어야 하는지, 그리고 절세 계좌에서 ETF를 어떻게 활용하는지까지 — StockTier ETF를 제대로 쓰기 위한 일곱 편의 가이드입니다. 각 편은 실제 데이터와 계산 예시로 바로 이어집니다.</p>
   <div class="doc-meta">
     <span class="pill gold"><b>7편 심층 가이드</b></span>
     <span class="pill">실제 2026-12-28 데이터 예시</span>
@@ -57,7 +57,7 @@ GUIDES["body"]["ko"] = '<a class="doc-crumb" href="/etf/">‹ ETF 티어보드</
 <div class="guide-block" id="g-tiers">
   <div class="g-kick">01 · TIER BASICS</div>
   <h2>S·A·B·C 등급 읽는 법 — C는 기준선이다</h2>
-  <p>Stocktier ETF의 등급은 “이 ETF가 좋은가 나쁜가”를 절대적으로 말하지 않습니다. <b>같은 자산군 안에서 지금의 추세와 흐름이 어디에 있는가</b>를 S·A·B·C 네 칸으로 나타낸 상대 위치입니다. 그래서 카드 첫 줄에는 항상 “미국주식”, “채권형”, “레버리지·인버스”처럼 어느 자산군 기준인지가 함께 적혀 있습니다.</p>
+  <p>StockTier ETF의 등급은 “이 ETF가 좋은가 나쁜가”를 절대적으로 말하지 않습니다. <b>같은 자산군 안에서 지금의 추세와 흐름이 어디에 있는가</b>를 S·A·B·C 네 칸으로 나타낸 상대 위치입니다. 그래서 카드 첫 줄에는 항상 “미국주식”, “채권형”, “레버리지·인버스”처럼 어느 자산군 기준인지가 함께 적혀 있습니다.</p>
   <h3>C가 가장 흔한 이유</h3>
   <p>등급 경계는 학습 기간(2016~2021) 분포의 상위 15%·35%·65% 지점에서 정했고, 다시 적합하지 않습니다. 다시 말해 <b>과거 평균적인 시장에서 35%는 구조적으로 C</b>가 되도록 설계되어 있습니다. 시장이 약한 날에는 S·A가 줄고 C가 더 많아집니다. 2026-12-28 기준 미국 ETF 120개는 S 8 · A 13 · B 27 · C 72, 한국 60개는 S 0 · A 3 · B 11 · C 46이었습니다. C가 많다는 것은 대부분의 ETF가 자기 자산군의 200일선과 거래량 기준선 아래에 있다는 뜻이고, 그 자체로 시장 전체의 체온을 보여 줍니다.</p>
   <div class="tbl-wrap"><table>
@@ -160,7 +160,7 @@ aux = (RS 50.0 + RSI 56.58 + 가치 46.03) / 3 = 50.87
 같은 논리로 3배 ETF가 4분기 연속 제자리인 시장이면:
 (0.945)^4 ≈ 0.797 → 1년에 약 −20% (지수는 0%)</div>
   <p>반대로 한 방향으로 꾸준히 오르는 장에서는 레버리지가 유리합니다. 문제는 그 방향이 언제 꺾일지 아무도 모르고, 꺾이는 순간의 손실이 지수보다 훨씬 크다는 점입니다. 백테스트에서 레버리지 ETF의 S등급은 60거래일 기준 하위 10% 손실이 −33~−51%였습니다.</p>
-  <h3>Stocktier ETF의 두 가지 안전장치</h3>
+  <h3>StockTier ETF의 두 가지 안전장치</h3>
   <ul>
     <li><b>최대 B등급 상한</b> — 원점수가 S·A여도 표시 등급은 B를 넘지 않습니다. 2026-12-28 기준 미국 14개·한국 8개 레버리지·인버스 ETF 모두 “고위험 레버리지·감쇠 주의”와 “최대 B등급 상한” 배지를 달고 있습니다(현재 점수상 상한이 발동된 종목은 한국 418660 1개).</li>
     <li><b>60거래일 정산</b> — 성적표에서 레버리지·인버스는 일반 ETF(120거래일)의 절반인 60거래일 뒤에 만기 정산됩니다.</li>
@@ -178,7 +178,7 @@ aux = (RS 50.0 + RSI 56.58 + 가치 46.03) / 3 = 50.87
 <div class="guide-block" id="g-track">
   <div class="g-kick">05 · TRACK RECORD</div>
   <h2>성적표를 사후 편향 없이 읽는 법</h2>
-  <p>성적표(Track Record)는 Stocktier ETF가 <b>미래를 미리 맞힌 척하지 않기 위해</b> 만든 장치입니다. 매 거래일 종가에 전 종목 등급을 기록해 두고, 일반 ETF는 120거래일 뒤, 레버리지·인버스는 60거래일 뒤 조정 종가로 정산합니다. 기록은 사후에 고치지 않습니다.</p>
+  <p>성적표(Track Record)는 StockTier ETF가 <b>미래를 미리 맞힌 척하지 않기 위해</b> 만든 장치입니다. 매 거래일 종가에 전 종목 등급을 기록해 두고, 일반 ETF는 120거래일 뒤, 레버리지·인버스는 60거래일 뒤 조정 종가로 정산합니다. 기록은 사후에 고치지 않습니다.</p>
   <h3>표의 네 숫자</h3>
   <div class="tbl-wrap"><table>
     <thead><tr><th>지표</th><th>뜻</th><th>읽을 때 주의점</th></tr></thead>
@@ -190,7 +190,7 @@ aux = (RS 50.0 + RSI 56.58 + 가치 46.03) / 3 = 50.87
     </tbody>
   </table></div>
   <h3>오늘의 성적표를 정직하게 읽기</h3>
-  <p>2026-06-26 시드 이후 2026-12-28까지 누적 관측 22,500건 중 만기 정산은 2,220건, 진행 중은 20,280건입니다. 만기 정산 기준 평균 수익률은 <b>−11.24%</b>, 승률 29.8%였습니다. 등급별로는 S −4.44%(승률 48.0%) · A −12.70% · B −17.13% · C +0.39%였습니다. 시드 이후 기간이 전반적인 조정 국면이었고, 6개월 남짓의 기록으로 등급의 우열을 결론 내리기에는 아직 이릅니다. 기록을 숨기거나 좋은 구간만 골라 보여 주지 않는 것이 Stocktier ETF의 원칙입니다.</p>
+  <p>2026-06-26 시드 이후 2026-12-28까지 누적 관측 22,500건 중 만기 정산은 2,220건, 진행 중은 20,280건입니다. 만기 정산 기준 평균 수익률은 <b>−11.24%</b>, 승률 29.8%였습니다. 등급별로는 S −4.44%(승률 48.0%) · A −12.70% · B −17.13% · C +0.39%였습니다. 시드 이후 기간이 전반적인 조정 국면이었고, 6개월 남짓의 기록으로 등급의 우열을 결론 내리기에는 아직 이릅니다. 기록을 숨기거나 좋은 구간만 골라 보여 주지 않는 것이 StockTier ETF의 원칙입니다.</p>
   <div class="callout warn"><b>중첩 관측을 기억하세요.</b> 매일의 스냅샷은 120일 만기가 서로 겹칩니다. 그래서 22,500건이 서로 독립된 22,500번의 시험이 아니라, 사실상 6개월간의 시장 흐름을 여러 번 겹쳐 본 것에 가깝습니다. 통계적 유의성은 기간이 길어질수록 올라갑니다.</div>
   <ul>
     <li><b>왜 120일인가</b> — ETF는 적립·장기 보유가 많고, 백테스트에서 120일이 승률과 수익의 균형점이었습니다. 주식 티어보드의 60일과 다른 이유입니다.</li>
@@ -251,7 +251,7 @@ aux = (RS 50.0 + RSI 56.58 + 가치 46.03) / 3 = 50.87
 <div class="faq">
   <h2>자주 묻는 질문</h2>
   <details><summary>등급이 높은 ETF를 사면 무조건 이득인가요?</summary><div class="faq-a">아니요. 등급은 같은 자산군 안의 상대 위치이고 미래 수익을 보장하지 않습니다. 백테스트에서도 일부 자산군은 등급 간 차이가 통계적으로 뚜렷하지 않았고, 현재 성적표는 시드 이후 조정 국면을 그대로 보여 줍니다. 등급은 후보를 좁히는 출발점으로 쓰세요.</div></details>
-  <details><summary>같은 S&amp;P 500 ETF 중 무엇을 고르나요?</summary><div class="faq-a">VOO(보수율 0.03%)와 SPY(0.0945%)는 같은 지수를 따르지만 비용 차이가 있습니다. 장기 적립이라면 비용이 낮은 쪽이 유리하고, 옵션·유동성·거래 시간대를 중시한다면 SPY를 봅니다. Stocktier ETF 점수에서도 VOO가 59.1점 B, SPY가 48.4점 B로 가치 점수 차이 22점 가까이가 나타났습니다.</div></details>
+  <details><summary>같은 S&amp;P 500 ETF 중 무엇을 고르나요?</summary><div class="faq-a">VOO(보수율 0.03%)와 SPY(0.0945%)는 같은 지수를 따르지만 비용 차이가 있습니다. 장기 적립이라면 비용이 낮은 쪽이 유리하고, 옵션·유동성·거래 시간대를 중시한다면 SPY를 봅니다. StockTier ETF 점수에서도 VOO가 59.1점 B, SPY가 48.4점 B로 가치 점수 차이 22점 가까이가 나타났습니다.</div></details>
   <details><summary>배당률이 높은 ETF가 무조건 좋은가요?</summary><div class="faq-a">아니요. 커버드콜 ETF는 배당률이 12%를 넘는 경우가 있지만 그 대가로 상승 여력 일부를 포기합니다. 배당률은 가치 축의 절반(전체의 약 0.83%)일 뿐이고, 총수익(가격+분배)과 비용·추세를 함께 봐야 합니다.</div></details>
   <details><summary>성적표에서 C가 S보다 수익률이 높았던 이유는?</summary><div class="faq-a">2026-06-26 시드 이후의 짧은 기간에는 시장이 조정을 겪으면서, 이미 많이 떨어진 C등급 ETF가 일부 반등한 경우가 많았습니다. 이는 “C가 좋다”는 뜻이 아니라 표본 기간이 짧고 국면이 한쪽으로 치우쳤다는 신호입니다. 기간이 길어지면 이런 편차가 줄어드는지 지켜보는 것이 성적표를 읽는 방법입니다.</div></details>
 </div>
@@ -272,7 +272,7 @@ GUIDES["body"]["en"] = '<a class="doc-crumb" href="/etf/">‹ ETF tier board</a>
 <div class="doc-hero">
   <div class="doc-eyebrow">ETF GUIDES</div>
   <h1>ETF Guides — Reading Tiers, Costs, Leverage, Track Record and Tax-Sheltered Accounts</h1>
-  <p class="doc-lead">What sits behind a tier badge and a score, how to read expense ratios, dividend yields, leverage and the track record, and how to use ETFs inside tax-sheltered accounts: seven guides that make Stocktier ETF genuinely useful. Each one is anchored in real numbers and worked examples.</p>
+  <p class="doc-lead">What sits behind a tier badge and a score, how to read expense ratios, dividend yields, leverage and the track record, and how to use ETFs inside tax-sheltered accounts: seven guides that make StockTier ETF genuinely useful. Each one is anchored in real numbers and worked examples.</p>
   <div class="doc-meta">
     <span class="pill gold"><b>7 in-depth guides</b></span>
     <span class="pill">Real data examples · 2026-12-28 close</span>
@@ -294,7 +294,7 @@ GUIDES["body"]["en"] = '<a class="doc-crumb" href="/etf/">‹ ETF tier board</a>
 <div class="guide-block" id="g-tiers">
   <div class="g-kick">01 · TIER BASICS</div>
   <h2>How to read S, A, B and C — C is the baseline</h2>
-  <p>A Stocktier ETF tier does not say “this fund is good or bad” in absolute terms. It says <b>where this fund's trend and flow sit right now inside its own asset class</b>, in four slots: S, A, B, C. That is why the first line of every card always names the asset class — “US Equity”, “Bonds”, “Leveraged · Inverse”.</p>
+  <p>A StockTier ETF tier does not say “this fund is good or bad” in absolute terms. It says <b>where this fund's trend and flow sit right now inside its own asset class</b>, in four slots: S, A, B, C. That is why the first line of every card always names the asset class — “US Equity”, “Bonds”, “Leveraged · Inverse”.</p>
   <h3>Why C is the most common grade</h3>
   <p>Thresholds were set at the top 15% / 35% / 65% points of the training distribution (2016–2021) and never re-fitted. In an average historical market, <b>35% of funds are structurally C</b> by design. On weak days S and A shrink and C grows. As of 2026-12-28 the 120 US ETFs showed S 8 · A 13 · B 27 · C 72, and the 60 Korean ETFs S 0 · A 3 · B 11 · C 46. Many C grades mean most funds sit below their asset class's 200-day and volume baselines — a reading of the market's temperature in itself.</p>
   <div class="tbl-wrap"><table>
@@ -397,7 +397,7 @@ Same day: VOO (fee 0.03%) 59.13 + aux 58.57 → 59.1 B; QQQ → 10.9 C.</div>
 Four quarters of a flat market for a 3x fund:
 (0.945)^4 ≈ 0.797 → about −20% in a year while the index is 0%</div>
   <p>In a steady one-way trend leverage helps. The problem is nobody knows when the direction turns, and the loss at the turn is far larger than the index's. In the backtest, bottom-10% losses for S-rated leveraged ETFs over 60 trading days reached −33% to −51%.</p>
-  <h3>Two safety rails at Stocktier ETF</h3>
+  <h3>Two safety rails at StockTier ETF</h3>
   <ul>
     <li><b>Tier-B cap</b> — even when the raw score lands in S or A, the displayed tier stays at B or lower. As of 2026-12-28 all 14 US and 8 Korean leveraged/inverse funds carry the “High-risk leverage · decay warning” and “Capped at tier B” badges (one Korean fund, 418660, currently has the cap applied).</li>
     <li><b>60-day settlement</b> — the track record settles leveraged and inverse funds after 60 trading days, half the 120 used for standard ETFs.</li>
@@ -415,7 +415,7 @@ Four quarters of a flat market for a 3x fund:
 <div class="guide-block" id="g-track">
   <div class="g-kick">05 · TRACK RECORD</div>
   <h2>How to read the track record without hindsight bias</h2>
-  <p>The Track Record exists so Stocktier ETF <b>never pretends to have predicted the future</b>. Every trading day's close records a tier snapshot for every ETF; standard ETFs settle at the adjusted close 120 trading days later and leveraged/inverse funds after 60. Records are never edited afterwards.</p>
+  <p>The Track Record exists so StockTier ETF <b>never pretends to have predicted the future</b>. Every trading day's close records a tier snapshot for every ETF; standard ETFs settle at the adjusted close 120 trading days later and leveraged/inverse funds after 60. Records are never edited afterwards.</p>
   <h3>The four numbers in the table</h3>
   <div class="tbl-wrap"><table>
     <thead><tr><th>Metric</th><th>Meaning</th><th>Caution when reading</th></tr></thead>
@@ -427,7 +427,7 @@ Four quarters of a flat market for a 3x fund:
     </tbody>
   </table></div>
   <h3>Reading today's record honestly</h3>
-  <p>From the 2026-06-26 seed to 2026-12-28 there are 22,500 observations: 2,220 settled and 20,280 open. Settled average return is <b>−11.24%</b> with a 29.8% win rate. By tier: S −4.44% (win rate 48.0%) · A −12.70% · B −17.13% · C +0.39%. The seeded period was broadly a correction, and six months are too short to conclude which tier is better. Not hiding the record or cherry-picking the good stretch is a principle of Stocktier ETF.</p>
+  <p>From the 2026-06-26 seed to 2026-12-28 there are 22,500 observations: 2,220 settled and 20,280 open. Settled average return is <b>−11.24%</b> with a 29.8% win rate. By tier: S −4.44% (win rate 48.0%) · A −12.70% · B −17.13% · C +0.39%. The seeded period was broadly a correction, and six months are too short to conclude which tier is better. Not hiding the record or cherry-picking the good stretch is a principle of StockTier ETF.</p>
   <div class="callout warn"><b>Remember overlapping observations.</b> Daily snapshots overlap across the 120-day horizon. The 22,500 rows are not 22,500 independent trials; they are closer to viewing six months of market movement many times over. Statistical confidence grows with the length of the record.</div>
   <ul>
     <li><b>Why 120 days</b> — ETFs are held for regular investing and the long run; 120 days was the balance point between win rate and return in the backtest (the stock board uses 60).</li>
@@ -488,7 +488,7 @@ Four quarters of a flat market for a 3x fund:
 <div class="faq">
   <h2>Frequently asked questions</h2>
   <details><summary>Is buying a high-tier ETF guaranteed to make money?</summary><div class="faq-a">No. A tier is a relative position inside its asset class and does not guarantee future returns. Even in the backtest some classes showed no clear statistical gap between tiers, and the current track record shows the post-seed correction as it is. Use tiers as a way to shortlist, not as a signal to buy.</div></details>
-  <details><summary>Which S&amp;P 500 ETF should I choose?</summary><div class="faq-a">VOO (0.03%) and SPY (0.0945%) track the same index but differ in cost. For long-term regular investing, the cheaper one wins; those who care about options, liquidity or trading hours look to SPY. In Stocktier ETF's scores, VOO is 59.1 B and SPY 48.4 B, a value-score gap of about 22 points.</div></details>
+  <details><summary>Which S&amp;P 500 ETF should I choose?</summary><div class="faq-a">VOO (0.03%) and SPY (0.0945%) track the same index but differ in cost. For long-term regular investing, the cheaper one wins; those who care about options, liquidity or trading hours look to SPY. In StockTier ETF's scores, VOO is 59.1 B and SPY 48.4 B, a value-score gap of about 22 points.</div></details>
   <details><summary>Is a higher dividend yield always better?</summary><div class="faq-a">No. Covered-call ETFs can yield over 12% but give up part of the upside. Yield is only half of the value axis (about 0.83% of the total); look at total return, cost and trend together.</div></details>
   <details><summary>Why did C beat S in the track record?</summary><div class="faq-a">In the short period since the 2026-06-26 seed the market corrected, and some already-beaten C funds bounced. That does not mean C is better; it signals a short, one-sided sample. Watching whether the gap narrows as the record lengthens is how to read the track record.</div></details>
 </div>
@@ -509,7 +509,7 @@ GUIDES["body"]["ja"] = '<a class="doc-crumb" href="/etf/">‹ ETFティアボー
 <div class="doc-hero">
   <div class="doc-eyebrow">ETF GUIDES</div>
   <h1>ETFティアの読み方 — 詳細ガイド</h1>
-  <p class="doc-lead">ティアバッジとスコアの裏にあるもの、信託報酬・配当利回り・レバレッジ・実績の読み方、そして節税口座でのETF活用まで。Stocktier ETF をしっかり使うための7つのガイドです。各編は実際の数値と計算例につながっています。</p>
+  <p class="doc-lead">ティアバッジとスコアの裏にあるもの、信託報酬・配当利回り・レバレッジ・実績の読み方、そして節税口座でのETF活用まで。StockTier ETF をしっかり使うための7つのガイドです。各編は実際の数値と計算例につながっています。</p>
   <div class="doc-meta">
     <span class="pill gold"><b>7つの詳細ガイド</b></span>
     <span class="pill">2026-12-28 実データ例</span>
@@ -530,7 +530,7 @@ GUIDES["body"]["ja"] = '<a class="doc-crumb" href="/etf/">‹ ETFティアボー
 <div class="guide-block" id="g-tiers">
   <div class="g-kick">01 · TIER BASICS</div>
   <h2>S・A・B・C の読み方 — C は基準線</h2>
-  <p>Stocktier ETF のティアは「このETFは良い・悪い」を絶対的に言うものではありません。<b>同じ資産クラスの中で、いまのトレンドと流れがどこにあるか</b>を S・A・B・C の4枠で表した相対位置です。だからカードの最初の行には必ず「米国株」「債券」「レバレッジ・インバース」と資産クラスが書かれています。</p>
+  <p>StockTier ETF のティアは「このETFは良い・悪い」を絶対的に言うものではありません。<b>同じ資産クラスの中で、いまのトレンドと流れがどこにあるか</b>を S・A・B・C の4枠で表した相対位置です。だからカードの最初の行には必ず「米国株」「債券」「レバレッジ・インバース」と資産クラスが書かれています。</p>
   <p>境界は学習期間（2016〜2021）の上位15%・35%・65%の位置で定め、再適合しません。つまり<b>過去の平均的な相場では35%が構造的に C</b> になる設計です。弱い日は S・A が減り C が増えます。2026-12-28 時点で米国120本は S 8・A 13・B 27・C 72、韓国60本は S 0・A 3・B 11・C 46 でした。C が多いのは、多くのETFが自分の資産クラスの200日線・出来高の基準線の下にあるという意味で、それ自体が市場の体温を示します。</p>
   <div class="tbl-wrap"><table>
     <thead><tr><th>ティア</th><th>意味</th><th>一般的な特徴</th></tr></thead>
@@ -618,7 +618,7 @@ aux = (RS 50.0 + RSI 56.58 + バリュー 46.03) / 3 = 50.87
 <div class="guide-block" id="g-track">
   <div class="g-kick">05 · TRACK RECORD</div>
   <h2>実績を先読みバイアスなしで読む法</h2>
-  <p>実績（Track Record）は Stocktier ETF が<b>未来を当てたふりをしないため</b>の仕組みです。毎取引日の終値で全銘柄のティアを記録し、一般ETFは120取引日後、レバレッジは60取引日後の調整終値で精算します。記録は後から書き換えません。</p>
+  <p>実績（Track Record）は StockTier ETF が<b>未来を当てたふりをしないため</b>の仕組みです。毎取引日の終値で全銘柄のティアを記録し、一般ETFは120取引日後、レバレッジは60取引日後の調整終値で精算します。記録は後から書き換えません。</p>
   <div class="tbl-wrap"><table>
     <thead><tr><th>指標</th><th>意味</th><th>読むときの注意</th></tr></thead>
     <tbody>
@@ -695,7 +695,7 @@ GUIDES["body"]["zh"] = '<a class="doc-crumb" href="/etf/">‹ ETF 分级看板</
 <div class="doc-hero">
   <div class="doc-eyebrow">ETF GUIDES</div>
   <h1>ETF 分级阅读 — 深度指南</h1>
-  <p class="doc-lead">分级标签与评分背后是什么、费率·股息率·杠杆·战绩该怎么读、如何在节税账户中使用 ETF —— 用好 Stocktier ETF 的七篇指南。每篇都配有真实数据与计算示例。</p>
+  <p class="doc-lead">分级标签与评分背后是什么、费率·股息率·杠杆·战绩该怎么读、如何在节税账户中使用 ETF —— 用好 StockTier ETF 的七篇指南。每篇都配有真实数据与计算示例。</p>
   <div class="doc-meta">
     <span class="pill gold"><b>7 篇深度指南</b></span>
     <span class="pill">2026-12-28 真实数据示例</span>
@@ -716,7 +716,7 @@ GUIDES["body"]["zh"] = '<a class="doc-crumb" href="/etf/">‹ ETF 分级看板</
 <div class="guide-block" id="g-tiers">
   <div class="g-kick">01 · TIER BASICS</div>
   <h2>读懂 S·A·B·C —— C 是基准线</h2>
-  <p>Stocktier ETF 的分级不绝对地说“这只 ETF 好不好”，而是表示<b>在同类资产中，当下的趋势与量能处于什么位置</b>的四个格子。因此卡片第一行总写着“美国股票”“债券”“杠杆·反向”等所属资产类别。</p>
+  <p>StockTier ETF 的分级不绝对地说“这只 ETF 好不好”，而是表示<b>在同类资产中，当下的趋势与量能处于什么位置</b>的四个格子。因此卡片第一行总写着“美国股票”“债券”“杠杆·反向”等所属资产类别。</p>
   <p>门槛设在训练期（2016–2021）分布的前 15%·35%·65% 处，并且不再拟合。也就是说<b>在历史平均市场中约 35% 天然是 C</b>。行情弱的日子 S·A 减少、C 增多：截至 2026-12-28，美国 120 只为 S 8 · A 13 · B 27 · C 72，韩国 60 只为 S 0 · A 3 · B 11 · C 46。C 多意味着多数 ETF 位于其类别的 200 日线与量能基线下方，本身就是市场温度计。</p>
   <div class="tbl-wrap"><table>
     <thead><tr><th>分级</th><th>含义</th><th>常见特征</th></tr></thead>
@@ -802,7 +802,7 @@ aux = (RS 50.0 + RSI 56.58 + 估值 46.03) / 3 = 50.87
 <div class="guide-block" id="g-track">
   <div class="g-kick">05 · TRACK RECORD</div>
   <h2>如何不带后见之明地解读战绩</h2>
-  <p>战绩（Track Record）是 Stocktier ETF <b>不假装预测未来</b>的机制：每个交易日收盘记录全部 ETF 的分级快照，普通 ETF 在 120 个交易日后、杠杆在 60 个交易日后以调整收盘价结算，记录事后不改。</p>
+  <p>战绩（Track Record）是 StockTier ETF <b>不假装预测未来</b>的机制：每个交易日收盘记录全部 ETF 的分级快照，普通 ETF 在 120 个交易日后、杠杆在 60 个交易日后以调整收盘价结算，记录事后不改。</p>
   <div class="tbl-wrap"><table>
     <thead><tr><th>指标</th><th>含义</th><th>阅读注意</th></tr></thead>
     <tbody>
@@ -875,11 +875,11 @@ aux = (RS 50.0 + RSI 56.58 + 估值 46.03) / 3 = 50.87
 # ===========================================================================
 # ID
 # ===========================================================================
-GUIDES["body"]["id"] = '<a class="doc-crumb" href="/etf/">‹ Papan tieri ETF</a>' + r"""
+GUIDES["body"]["id"] = '<a class="doc-crumb" href="/etf/">‹ Papan tier ETF</a>' + r"""
 <div class="doc-hero">
   <div class="doc-eyebrow">ETF GUIDES</div>
-  <h1>Panduan ETF — Membaca Tieri, Biaya, Leverage, Rekam Jejak, dan Akun Hemat Pajak</h1>
-  <p class="doc-lead">Apa yang ada di balik lencana tieri dan skor, cara membaca rasio biaya, imbal hasil dividen, leverage, dan rekam jejak, serta cara memakai ETF di akun hemat pajak: tujuh panduan agar Stocktier ETF benar-benar berguna. Setiap panduan memakai angka dan contoh nyata.</p>
+  <h1>Panduan ETF — Membaca Tier, Biaya, Leverage, Rekam Jejak, dan Akun Hemat Pajak</h1>
+  <p class="doc-lead">Apa yang ada di balik lencana tier dan skor, cara membaca rasio biaya, imbal hasil dividen, leverage, dan rekam jejak, serta cara memakai ETF di akun hemat pajak: tujuh panduan agar StockTier ETF benar-benar berguna. Setiap panduan memakai angka dan contoh nyata.</p>
   <div class="doc-meta">
     <span class="pill gold"><b>7 panduan mendalam</b></span>
     <span class="pill">Contoh data nyata · penutupan 2026-12-28</span>
@@ -887,7 +887,7 @@ GUIDES["body"]["id"] = '<a class="doc-crumb" href="/etf/">‹ Papan tieri ETF</a
   </div>
 </div>
 <div class="gcards">
-  <a class="gcard" href="#g-tiers"><span class="g-eyebrow">01 · TIER BASICS</span><span class="g-title">Membaca S, A, B, C — C adalah garis dasar</span><span class="g-ex">Posisi relatif kelas aset, batas tetap, mengapa tieri berubah hari ini</span><span class="g-meta">5 mnt</span></a>
+  <a class="gcard" href="#g-tiers"><span class="g-eyebrow">01 · TIER BASICS</span><span class="g-title">Membaca S, A, B, C — C adalah garis dasar</span><span class="g-ex">Posisi relatif kelas aset, batas tetap, mengapa tier berubah hari ini</span><span class="g-meta">5 mnt</span></a>
   <a class="gcard" href="#g-engine"><span class="g-eyebrow">02 · SCORE ENGINE</span><span class="g-title">Cara skor v8 TrendFlow 95:5 dihitung</span><span class="g-ex">Ikuti perhitungan VIG 90,7 dan SPY 48,4</span><span class="g-meta">6 mnt</span></a>
   <a class="gcard" href="#g-costs"><span class="g-eyebrow">03 · COSTS</span><span class="g-title">Rasio biaya, dividen, premium/diskon, tracking difference</span><span class="g-ex">Beda 0,03% vs 0,75% setelah 20 tahun</span><span class="g-meta">5 mnt</span></a>
   <a class="gcard" href="#g-leverage"><span class="g-eyebrow">04 · LEVERAGE</span><span class="g-title">ETF leverage &amp; inverse — peluruhan volatilitas dan penyelesaian 60 hari</span><span class="g-ex">Mengapa ETF 3x rugi 5,5% saat indeks kembali datar</span><span class="g-meta">5 mnt</span></a>
@@ -900,10 +900,10 @@ GUIDES["body"]["id"] = '<a class="doc-crumb" href="/etf/">‹ Papan tieri ETF</a
 <div class="guide-block" id="g-tiers">
   <div class="g-kick">01 · TIER BASICS</div>
   <h2>Membaca S, A, B, C — C adalah garis dasar</h2>
-  <p>Tieri Stocktier ETF tidak berkata “dana ini bagus atau buruk” secara absolut. Tieri mengatakan <b>di mana tren dan arus dana ini berada sekarang di dalam kelas asetnya sendiri</b> dalam empat kotak S, A, B, C. Karena itu baris pertama setiap kartu selalu menyebut kelas asetnya — “Saham AS”, “Obligasi”, “Leverage · Inverse”.</p>
+  <p>Tier StockTier ETF tidak berkata “dana ini bagus atau buruk” secara absolut. Tier mengatakan <b>di mana tren dan arus dana ini berada sekarang di dalam kelas asetnya sendiri</b> dalam empat kotak S, A, B, C. Karena itu baris pertama setiap kartu selalu menyebut kelas asetnya — “Saham AS”, “Obligasi”, “Leverage · Inverse”.</p>
   <p>Ambang ditetapkan pada titik 15% / 35% / 65% teratas dari distribusi latih (2016–2021) dan tidak difit ulang. Artinya dalam pasar rata-rata historis, <b>35% dana secara struktural adalah C</b> menurut desain. Pada hari lemah S dan A mengecil dan C bertambah. Per 2026-12-28, 120 ETF AS mencatat S 8 · A 13 · B 27 · C 72 dan 60 ETF Korea S 0 · A 3 · B 11 · C 46. Banyak C berarti sebagian besar dana berada di bawah garis dasar 200 hari dan volume kelasnya — pembacaan suhu pasar itu sendiri.</p>
   <div class="tbl-wrap"><table>
-    <thead><tr><th>Tieri</th><th>Arti</th><th>Ciri umum</th></tr></thead>
+    <thead><tr><th>Tier</th><th>Arti</th><th>Ciri umum</th></tr></thead>
     <tbody>
       <tr><td><b>S</b></td><td>Mencapai ambang tetap di sekitar 15% teratas kelas</td><td>Di atas MA 200 hari · atas rentang 250 hari · volume dan nilai mendukung</td></tr>
       <tr><td><b>A</b></td><td>Di bawahnya, peringkat atas</td><td>Tren utuh tetapi arus atau kekuatan relatif sedikit kurang</td></tr>
@@ -911,16 +911,16 @@ GUIDES["body"]["id"] = '<a class="doc-crumb" href="/etf/">‹ Papan tieri ETF</a
       <tr><td><b>C</b></td><td>Di bawah garis dasar</td><td>Di bawah MA 200 hari, atau volume/nilai lemah. Default pasar lemah</td></tr>
     </tbody>
   </table></div>
-  <p>Huruf sama, arti berbeda: obligasi S berarti “terkuat di antara ETF obligasi”, saham AS S berarti “terkuat di antara ETF saham AS”. <b>Jangan membandingkan tieri lintas kelas aset.</b> Leverage dan inverse dibatasi B meski skor mentah S atau A, jadi “B dengan skor 80” itu normal; lencana “Batas tieri B · Batas B” menjelaskan alasannya.</p>
-  <p><b>Membaca pergerakan tieri</b>: peningkatan seperti A → S berarti skor melewati ambang dibanding penutupan sebelumnya; perubahan skor besar (mis. +23,7) menandakan arus bergeser tajam. Penurunan sebaliknya: tren patah atau volume mengering. Pergerakan tieri menunjukkan “apa yang sedang terjadi”; tieri sendiri adalah peta “di mana dana ini berdiri di kelasnya”. Bacalah keduanya bersama.</p>
-  <div class="callout brand"><b>Urutan membaca yang disarankan</b> — ① sempitkan dengan chip kelas aset → ② urutkan menurut AUM, skor, atau perubahan untuk daftar pendek → ③ buka kartu detail untuk lima skor terpadu dan rentang referensi → ④ periksa rekam jejak bagaimana tieri yang sama benar-benar diselesaikan.</div>
+  <p>Huruf sama, arti berbeda: obligasi S berarti “terkuat di antara ETF obligasi”, saham AS S berarti “terkuat di antara ETF saham AS”. <b>Jangan membandingkan tier lintas kelas aset.</b> Leverage dan inverse dibatasi B meski skor mentah S atau A, jadi “B dengan skor 80” itu normal; lencana “Batas tier B · Batas B” menjelaskan alasannya.</p>
+  <p><b>Membaca pergerakan tier</b>: peningkatan seperti A → S berarti skor melewati ambang dibanding penutupan sebelumnya; perubahan skor besar (mis. +23,7) menandakan arus bergeser tajam. Penurunan sebaliknya: tren patah atau volume mengering. Pergerakan tier menunjukkan “apa yang sedang terjadi”; tier sendiri adalah peta “di mana dana ini berdiri di kelasnya”. Bacalah keduanya bersama.</p>
+  <div class="callout brand"><b>Urutan membaca yang disarankan</b> — ① sempitkan dengan chip kelas aset → ② urutkan menurut AUM, skor, atau perubahan untuk daftar pendek → ③ buka kartu detail untuk lima skor terpadu dan rentang referensi → ④ periksa rekam jejak bagaimana tier yang sama benar-benar diselesaikan.</div>
 </div>
 
 <div class="guide-block" id="g-engine">
   <div class="g-kick">02 · SCORE ENGINE</div>
   <h2>Cara skor v8 TrendFlow 95:5 dihitung</h2>
   <p>Skor mengambil rata-rata z-score enam fitur inti, memetakannya lewat sigmoid ke 0–100, mengurangi penalti 8 poin pada satu kondisi, lalu mencampur tiga sumbu tambahan sebesar 5%. Mari ikuti dua ETF nyata (penutupan 2026-12-28).</p>
-  <h3>Contoh 1 — VIG, tieri S, 90,7 poin</h3>
+  <h3>Contoh 1 — VIG, tier S, 90,7 poin</h3>
   <div class="tbl-wrap"><table>
     <thead><tr><th>Fitur</th><th class="num">Mentah</th><th class="num">Dikoreksi median grup</th><th class="num">z-score</th></tr></thead>
     <tbody>
@@ -936,7 +936,7 @@ GUIDES["body"]["id"] = '<a class="doc-crumb" href="/etf/">‹ Papan tieri ETF</a
 aux = (RS 41,57 + RSI 58,1 + valuasi 76,98) / 3 = 58,88
 akhir = 0,95 × 92,39 + 0,05 × 58,88 = 90,71 → 90,7 → Saham AS S (≥71,77)</div>
   <p>Kekuatan relatif VIG (41,57) justru lemah: sebagai ETF pertumbuhan dividen, ia tertinggal dari S&amp;P 500 dalam 10 dan 20 hari terakhir. Namun di atas garis 200 hari dengan lonjakan volume dan nilai (z dibatasi 2,5), skor tren mengangkat dana ke 90,7. <b>Di sini bobot 95% tren dan arus terlihat pada satu dana.</b></p>
-  <h3>Contoh 2 — SPY, tieri B, 48,4 poin</h3>
+  <h3>Contoh 2 — SPY, tier B, 48,4 poin</h3>
   <div class="formula">z̄ = −0,031 → base = 48,31, penalti 0 → TrendFlow 48,31
 aux = (RS 50,0 + RSI 56,58 + valuasi 46,03) / 3 = 50,87
 akhir = 0,95 × 48,31 + 0,05 × 50,87 = 48,44 → 48,4 → Saham AS B (≥46,84, &lt;59,44)
@@ -970,9 +970,9 @@ Hari sama: VOO (biaya 0,03%) 59,13 + aux 58,57 → 59,1 B; QQQ → 10,9 C.</div>
 ETF 3x: (1 + 0,30) × (1 − 0,2727) = 0,945 → −5,5%
 ETF 2x: (1 + 0,20) × (1 − 0,1818) = 0,9818 → −1,8%
 Empat kuartal sideways untuk dana 3x: (0,945)^4 ≈ 0,797 → sekitar −20% dalam setahun (indeks 0%)</div>
-  <p>Dalam tren satu arah yang kuat leverage membantu, tetapi tak ada yang tahu kapan arah berbalik dan kerugian saat berbalik jauh lebih besar dari indeks. Dalam backtest, kerugian 10% terbawah ETF leverage ber-tieri S selama 60 hari mencapai −33% hingga −51%.</p>
+  <p>Dalam tren satu arah yang kuat leverage membantu, tetapi tak ada yang tahu kapan arah berbalik dan kerugian saat berbalik jauh lebih besar dari indeks. Dalam backtest, kerugian 10% terbawah ETF leverage ber-tier S selama 60 hari mencapai −33% hingga −51%.</p>
   <ul>
-    <li><b>Batas tieri B</b> — meski skor mentah S atau A, tieri tampil tetap B atau lebih rendah. Per 2026-12-28 semua 14 dana AS dan 8 dana Korea membawa lencana “Risiko leverage · perhatian peluruhan” dan “Batas tieri B” (satu dana Korea, 418660, sedang kena batas).</li>
+    <li><b>Batas tier B</b> — meski skor mentah S atau A, tier tampil tetap B atau lebih rendah. Per 2026-12-28 semua 14 dana AS dan 8 dana Korea membawa lencana “Risiko leverage · perhatian peluruhan” dan “Batas tier B” (satu dana Korea, 418660, sedang kena batas).</li>
     <li><b>Penyelesaian 60 hari</b> — rekam jejak menyelesaikan leverage/inverse setelah 60 hari bursa, separuh dari 120 untuk ETF biasa.</li>
   </ul>
   <ul class="checklist">
@@ -987,7 +987,7 @@ Empat kuartal sideways untuk dana 3x: (0,945)^4 ≈ 0,797 → sekitar −20% dal
 <div class="guide-block" id="g-track">
   <div class="g-kick">05 · TRACK RECORD</div>
   <h2>Membaca rekam jejak tanpa bias pandang-belakang</h2>
-  <p>Track Record ada agar Stocktier ETF <b>tidak pernah berpura-pura meramalkan masa depan</b>. Setiap penutupan hari bursa mencatat snapshot tieri semua ETF; ETF biasa diselesaikan pada penutupan disesuaikan 120 hari bursa kemudian, leverage/inverse setelah 60 hari. Catatan tidak pernah diedit belakangan.</p>
+  <p>Track Record ada agar StockTier ETF <b>tidak pernah berpura-pura meramalkan masa depan</b>. Setiap penutupan hari bursa mencatat snapshot tier semua ETF; ETF biasa diselesaikan pada penutupan disesuaikan 120 hari bursa kemudian, leverage/inverse setelah 60 hari. Catatan tidak pernah diedit belakangan.</p>
   <div class="tbl-wrap"><table>
     <thead><tr><th>Metrik</th><th>Arti</th><th>Perhatian saat membaca</th></tr></thead>
     <tbody>
@@ -997,7 +997,7 @@ Empat kuartal sideways untuk dana 3x: (0,945)^4 ≈ 0,797 → sekitar −20% dal
       <tr><td><b>Rata-rata 10% terbawah</b></td><td>Rata-rata 10% observasi terburuk.</td><td>Terbesar pada leverage dan komoditas.</td></tr>
     </tbody>
   </table></div>
-  <p><b>Membaca rekam jejak hari ini dengan jujur</b> — dari seed 2026-06-26 hingga 2026-12-28 ada 22.500 observasi: 2.220 selesai dan 20.280 terbuka. Rata-rata selesai <b>−11,24%</b> dengan win rate 29,8%. Per tieri: S −4,44% (win rate 48,0%) · A −12,70% · B −17,13% · C +0,39%. Periode seed umumnya koreksi, dan enam bulan terlalu singkat untuk menyimpulkan tieri mana lebih baik. Tidak menyembunyikan catatan atau memilih periode bagus saja adalah prinsip Stocktier ETF.</p>
+  <p><b>Membaca rekam jejak hari ini dengan jujur</b> — dari seed 2026-06-26 hingga 2026-12-28 ada 22.500 observasi: 2.220 selesai dan 20.280 terbuka. Rata-rata selesai <b>−11,24%</b> dengan win rate 29,8%. Per tier: S −4,44% (win rate 48,0%) · A −12,70% · B −17,13% · C +0,39%. Periode seed umumnya koreksi, dan enam bulan terlalu singkat untuk menyimpulkan tier mana lebih baik. Tidak menyembunyikan catatan atau memilih periode bagus saja adalah prinsip StockTier ETF.</p>
   <div class="callout warn"><b>Ingat observasi tumpang tindih.</b> Snapshot harian saling tumpang tindih selama horizon 120 hari. 22.500 baris bukan 22.500 percobaan independen, lebih mirip melihat pergerakan enam bulan berkali-kali. Kepercayaan statistik naik seiring panjang catatan. ETF memakai 120 hari dan leverage 60 hari karena 120 hari adalah titik seimbang win rate dan return dalam backtest.</div>
 </div>
 
@@ -1024,10 +1024,10 @@ Empat kuartal sideways untuk dana 3x: (0,945)^4 ≈ 0,797 → sekitar −20% dal
   <h2>Daftar periksa memilih ETF per kelas aset</h2>
   <div class="two-col">
     <div class="mini-card"><b>ETF saham AS (indeks · dividen · sektor)</b><p>Untuk indeks yang sama pilih biaya lebih rendah (VOO 0,03% vs SPY 0,0945%). Untuk dana dividen, cek pertumbuhan dividen dan biaya bersama imbal hasil. Untuk ETF sektor, baca garis 200 hari, posisi 250 hari, dan arus nilai di kartu detail.</p></div>
-    <div class="mini-card"><b>ETF saham internasional</b><p>Apakah kekuatan relatif terhadap benchmark (ACWI) bertahan di atas 50? Cek lindung nilai kurs, konsentrasi wilayah, dan likuiditas. Kelas ini paling baik menjaga urutan tieri di backtest OOS.</p></div>
+    <div class="mini-card"><b>ETF saham internasional</b><p>Apakah kekuatan relatif terhadap benchmark (ACWI) bertahan di atas 50? Cek lindung nilai kurs, konsentrasi wilayah, dan likuiditas. Kelas ini paling baik menjaga urutan tier di backtest OOS.</p></div>
     <div class="mini-card"><b>ETF obligasi · kas</b><p>Pahami bahwa level return absolutnya berbeda dari ETF saham. Sensitif arah suku bunga, jadi utamakan garis 200 hari dan posisi 250 hari. Dana Treasury jangka pendek dan CD-rate bergerak kecil dan jarang S.</p></div>
     <div class="mini-card"><b>ETF komoditas (emas · minyak · tembaga)</b><p>Kerugian 10% terbawah mencapai −20% hingga −30%. Cek posisi 250 hari, tren nilai, dan lebar rentang referensi. Dana emas dengan dividen 0% bisa berskor valuasi rendah.</p></div>
-    <div class="mini-card"><b>ETF leverage · inverse</b><p>Karena batas tieri B, bacalah skor mentah, tren, dan ATR daripada tierinya. Ingat penyelesaian 60 hari, biaya 0,5–1%, dan peluruhan volatilitas.</p></div>
+    <div class="mini-card"><b>ETF leverage · inverse</b><p>Karena batas tier B, bacalah skor mentah, tren, dan ATR daripada tiernya. Ingat penyelesaian 60 hari, biaya 0,5–1%, dan peluruhan volatilitas.</p></div>
     <div class="mini-card"><b>Pemeriksaan bersama — biaya dan likuiditas</b><p>Rasio biaya, AUM, nilai transaksi rata-rata, premium/diskon, dan spread. Dana besar yang diperdagangkan stabil unggul di spread dan tracking difference.</p></div>
   </div>
   <ul class="checklist">
@@ -1042,14 +1042,14 @@ Empat kuartal sideways untuk dana 3x: (0,945)^4 ≈ 0,797 → sekitar −20% dal
 
 <div class="faq">
   <h2>Pertanyaan umum</h2>
-  <details><summary>Apakah membeli ETF bertieri tinggi pasti untung?</summary><div class="faq-a">Tidak. Tieri adalah posisi relatif di dalam kelas asetnya dan tidak menjamin return masa depan. Di backtest pun sebagian kelas tak menunjukkan selisih statistik jelas antar tieri, dan rekam jejak saat ini menunjukkan koreksi pasca-seed apa adanya. Pakai tieri sebagai cara membuat daftar pendek, bukan sinyal beli.</div></details>
-  <details><summary>ETF S&amp;P 500 mana yang sebaiknya dipilih?</summary><div class="faq-a">VOO (0,03%) dan SPY (0,0945%) melacak indeks sama tetapi biaya berbeda. Untuk investasi rutin jangka panjang yang murah lebih unggul; yang peduli opsi, likuiditas, atau jam transaksi memilih SPY. Di skor Stocktier, VOO 59,1 B dan SPY 48,4 B — selisih skor valuasi sekitar 22 poin.</div></details>
+  <details><summary>Apakah membeli ETF bertier tinggi pasti untung?</summary><div class="faq-a">Tidak. Tier adalah posisi relatif di dalam kelas asetnya dan tidak menjamin return masa depan. Di backtest pun sebagian kelas tak menunjukkan selisih statistik jelas antar tier, dan rekam jejak saat ini menunjukkan koreksi pasca-seed apa adanya. Pakai tier sebagai cara membuat daftar pendek, bukan sinyal beli.</div></details>
+  <details><summary>ETF S&amp;P 500 mana yang sebaiknya dipilih?</summary><div class="faq-a">VOO (0,03%) dan SPY (0,0945%) melacak indeks sama tetapi biaya berbeda. Untuk investasi rutin jangka panjang yang murah lebih unggul; yang peduli opsi, likuiditas, atau jam transaksi memilih SPY. Di skor StockTier, VOO 59,1 B dan SPY 48,4 B — selisih skor valuasi sekitar 22 poin.</div></details>
   <details><summary>Apakah imbal hasil dividen tinggi selalu baik?</summary><div class="faq-a">Tidak. ETF covered-call bisa berimbal hasil di atas 12% tetapi melepas sebagian potensi kenaikan. Imbal hasil hanya separuh sumbu valuasi (sekitar 0,83% total); lihat total return, biaya, dan tren bersama.</div></details>
   <details><summary>Mengapa C mengalahkan S di rekam jejak?</summary><div class="faq-a">Dalam periode pendek sejak seed 2026-06-26 pasar mengalami koreksi dan sebagian dana C yang sudah turun banyak memantul. Itu bukan berarti C lebih baik; itu sinyal sampel pendek dan satu arah. Mengamati apakah selisih mengecil saat catatan bertambah panjang adalah cara membaca rekam jejak.</div></details>
 </div>
 
 <div class="doc-cta">
-  <a class="primary" href="/etf/">Papan tieri ETF</a>
+  <a class="primary" href="/etf/">Papan tier ETF</a>
   <a href="/etf/methodology/">Metodologi</a>
   <a href="/etf/glossary/">Glosarium</a>
   <a href="/etf/calculator/">Kalkulator bunga majemuk &amp; pajak</a>

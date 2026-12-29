@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Stocktier Global OG 커버 이미지(1200×630) 생성 — og-cover.png.
+"""StockTier Global OG 커버 이미지(1200×630) 생성 — og-cover.png.
 
 종목 수·구성 시장 수·지원 언어가 바뀌면 이 스크립트로 다시 그린다.
 사용법: python3 stocktier/scripts/make_og_cover.py [--out stocktier/site/og-cover.png]
@@ -137,15 +137,15 @@ def build(out_path: Path) -> None:
 
     # count + breakdown on the right
     rx = tx + 20
-    num = "672"
+    num = "643"
     f_num = bold(70)
     d.text((rx, ty0 + 4), num, font=f_num, fill=YELLOW, anchor="la")
     nw = f_num.getlength(num)
     f_cap = bold(25)
     d.text((rx + nw + 14, ty0 + 38), "stocks scored daily", font=f_cap, fill=WHITE, anchor="ls")
 
-    f_brk = fit_font("US 192 · KR 89 · JP 57 · HK 53 · +6 markets", reg, 20, W - 78 - rx - 4)
-    d.text((rx, ty0 + 88), "US 192 · KR 89 · JP 57 · HK 53 · +6 markets", font=f_brk, fill=MUTED, anchor="la")
+    f_brk = fit_font("US 163 · KR 89 · JP 57 · HK 53 · +6 markets", reg, 20, W - 78 - rx - 4)
+    d.text((rx, ty0 + 88), "US 163 · KR 89 · JP 57 · HK 53 · +6 markets", font=f_brk, fill=MUTED, anchor="la")
     d.text((rx, ty0 + 116), "Share on X  @Stocktierglobal", font=bold(22), fill=WHITE, anchor="la")
 
     # footer

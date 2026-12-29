@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Stocktier ETF — v8 TrendFlow 변형 A(95:5) 엔진 (9개국 535종목: US 120 · KR 60 · AU 50 · CA 50 · HK 30 · EU 60 · IN 45 · JP 60 · TW 60).
+"""StockTier ETF — v8 TrendFlow 변형 A(95:5) 엔진 (9개국 535종목: US 120 · KR 60 · AU 50 · CA 50 · HK 30 · EU 60 · IN 45 · JP 60 · TW 60).
 
   python3 etf_run.py --market us --check     # 미국 120종목 산출·검증 → site/etf/data/us_latest.json
   python3 etf_run.py --market kr --check     # 한국 60종목 산출·검증 → site/etf/data/kr_latest.json
@@ -980,7 +980,7 @@ def save_market(out, market):
 
 def print_summary(out):
     m = out["meta"]
-    print(f"\n[Stocktier ETF] {m['name']} · {m['base_date']} · {m['count']}종목 · 평균 {m['avg_score']}점")
+    print(f"\n[StockTier ETF] {m['name']} · {m['base_date']} · {m['count']}종목 · 평균 {m['avg_score']}점")
     for ix in out["indices"]:
         print(f"  {ix['name']}: {ix['close']:,.2f} ({ix['change_pct']:+.2f}%)  [{ix['grade']} {ix['score']}점 · 200일선 {ix['abv200']} · 범위 {ix['pos250']} · 50>200 {ix['a50']}]")
     d = m["distribution"]

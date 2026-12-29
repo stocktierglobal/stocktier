@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-스톡티어 글로벌(Stocktier Global) 10개국 지지선 진입 신호 포워드 테스트 트래커.
+스톡티어 글로벌(StockTier Global) 10개국 지지선 진입 신호 포워드 테스트 트래커.
 
 정본(canonical) 위치: stocktier_repo/signal_tracker/tracker.py — GitHub Actions(stocktier/run.py --check == ALL PASS 직후
 자동 호출)와 피클 스케줄이 같은 상태 파일(stocktier/data/processed/signal_tracker_signals.json)을 공유한다.

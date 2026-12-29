@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Stocktier ETF 계산기·절세 가이드 빌더 — /etf/calculator/.
+"""StockTier ETF 계산기·절세 가이드 빌더 — /etf/calculator/.
 
   etf_build.py build() 가 가장 마지막에 build_calculator(boot) 를 호출한다.
 출력: site/etf/calculator/index.html (정적 · 5개국어 data-lang spans · GA4)
@@ -688,7 +688,7 @@ def _guide_ca():
 # 페이지 빌더
 # ---------------------------------------------------------------------------
 def build_calculator(boot):
-    title = "ETF Compound & Tax Calculator — Compounding, Dividend Reinvestment & Tax-Advantaged Accounts | Stocktier ETF"
+    title = "ETF Compound & Tax Calculator — Compounding, Dividend Reinvestment & Tax-Advantaged Accounts | StockTier ETF"
     desc = ("ETF compounding and dividend-reinvestment simulator, plus a guide to tax-advantaged accounts in the US (Roth IRA, Traditional IRA, 401k), "
             "Korea (ISA, pension savings, IRP), Japan (NISA) and Canada (TFSA, RRSP). See the after-tax balance and cumulative asset curve in five languages.")
     head = B.head_html(title, desc, CALC_URL, boot)
@@ -839,11 +839,11 @@ def build_calculator(boot):
         "税法、税率与扣除限额可能因个人收入、居住地和时间而异。本计算器仅为参考性简化模拟，不保证投资收益，也不构成投资或税务建议。实际节税方案请咨询税务师、券商或官方机构。",
         "Aturan pajak, tarif, dan batas dapat berbeda menurut penghasilan, domisili, dan tahun pajak. Kalkulator ini hanya simulasi sederhana untuk referensi, tidak menjamin hasil, dan bukan nasihat investasi atau pajak. Konfirmasikan strategi Anda dengan konsultan pajak, broker, atau sumber resmi.")}</p>
       <p style="opacity:.85">{L(
-        "보수율·배당률 프리셋: Stocktier ETF 데이터(Yahoo Finance·Naver, 2026-12-29) · 한도 출처: IRS 2026 · CRA 2026 · 일본 국세청 2026",
-        "Fee and dividend presets: Stocktier ETF data (Yahoo Finance · Naver, 2026-12-29) · Limits: IRS 2026 · CRA 2026 · Japan NTA 2026",
-        "信託報酬・配当利回りプリセット: Stocktier ETFデータ（Yahoo Finance・Naver、2026-12-29）・限度出典: IRS 2026・CRA 2026・国税庁 2026",
-        "费率·股息率预设：Stocktier ETF 数据（Yahoo Finance·Naver，2026-12-29）· 限额来源：IRS 2026 · CRA 2026 · 日本国税厅 2026",
-        "Preset biaya & dividen: data Stocktier ETF (Yahoo Finance · Naver, 2026-12-29) · Batas: IRS 2026 · CRA 2026 · NTA Jepang 2026")}</p></div>'''
+        "보수율·배당률 프리셋: StockTier ETF 데이터(Yahoo Finance·Naver, 2026-12-29) · 한도 출처: IRS 2026 · CRA 2026 · 일본 국세청 2026",
+        "Fee and dividend presets: StockTier ETF data (Yahoo Finance · Naver, 2026-12-29) · Limits: IRS 2026 · CRA 2026 · Japan NTA 2026",
+        "信託報酬・配当利回りプリセット: StockTier ETFデータ（Yahoo Finance・Naver、2026-12-29）・限度出典: IRS 2026・CRA 2026・国税庁 2026",
+        "费率·股息率预设：StockTier ETF 数据（Yahoo Finance·Naver，2026-12-29）· 限额来源：IRS 2026 · CRA 2026 · 日本国税厅 2026",
+        "Preset biaya & dividen: data StockTier ETF (Yahoo Finance · Naver, 2026-12-29) · Batas: IRS 2026 · CRA 2026 · NTA Jepang 2026")}</p></div>'''
 
     body = f'''{B.header_html(active="calc")}
 <main class="calc-wrap">

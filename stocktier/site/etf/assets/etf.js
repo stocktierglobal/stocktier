@@ -1,4 +1,4 @@
-/* Stocktier ETF — light theme front-end (home · detail · track record · scorecard PNG) */
+/* StockTier ETF — light theme front-end (home · detail · track record · scorecard PNG) */
 (function () {
   'use strict';
   var G = null;
@@ -129,7 +129,7 @@
       tr_both: '전체 시장', tr_mkt_us: '미국', tr_mkt_kr: '한국',
       theme_to_light: '라이트 테마로 전환', theme_to_dark: '다크 테마로 전환',
       tr_st_new: '신규', tr_st_win: 'WIN', tr_st_loss: 'LOSS', tr_st_expired: '만료', tr_st_col: '상태',
-      tr_short: '오늘 지지 참고대 진입 {n}종목', tr_short_go: '성적표 LIVE 보기', tr_new_badge: '오늘 성적표 신규 진입',
+      tr_short: '오늘 전 시장 지지 참고대 진입 {n}종목', tr_short_go: '성적표 보기', tr_new_badge: '오늘 성적표 신규 진입', delay_badge: '휴장·지연 {n}일', delay_tip: '최근 거래일({d})보다 {n}일 이전 기준일입니다 — 시장 휴장·데이터 지연',
       tr_chart_group: '자산군별', tr_chart_grade: '등급별', tr_chart_market: '시장별',
       tr_mode_settled: '만기 정산 (120일 / 60일)', tr_mode_open: '진행 중 평가',
       tr_search_ph: '티커·ETF 이름 검색', tr_sort_label: '정렬',
@@ -199,7 +199,7 @@
       tr_both: 'All markets', tr_mkt_us: 'US', tr_mkt_kr: 'KR',
       theme_to_light: 'Switch to light theme', theme_to_dark: 'Switch to dark theme',
       tr_st_new: 'New', tr_st_win: 'WIN', tr_st_loss: 'LOSS', tr_st_expired: 'Expired', tr_st_col: 'Status',
-      tr_short: "Today's Support Zone entries: {n}", tr_short_go: 'View Track Record LIVE', tr_new_badge: "New in today's track record",
+      tr_short: "Today's Support Zone entries · all markets: {n}", tr_short_go: 'View Track Record', tr_new_badge: "New in today's track record", delay_badge: 'Holiday · {n}d behind', delay_tip: 'As of an earlier close than the latest session ({d}) — market holiday or delayed data',
       tr_chart_group: 'By asset class', tr_chart_grade: 'By tier', tr_chart_market: 'By market',
       tr_mode_settled: 'Settled (120D / 60D)', tr_mode_open: 'Open (mark-to-market)',
       tr_search_ph: 'Search ticker or ETF name', tr_sort_label: 'Sort',
@@ -270,7 +270,7 @@
     tr_both: '全市場', tr_mkt_us: '米国', tr_mkt_kr: '韓国',
     theme_to_light: 'ライトテーマに切替', theme_to_dark: 'ダークテーマに切替',
     tr_st_new: '新規', tr_st_win: 'WIN', tr_st_loss: 'LOSS', tr_st_expired: '満了', tr_st_col: '状態',
-    tr_short: '本日のサポートゾーン新規 {n}종목', tr_short_go: '実績 LIVE を見る', tr_new_badge: '本日の実績に新規登場',
+    tr_short: '本日 全市場サポートゾーン新規 {n}銘柄', tr_short_go: '実績を見る', tr_new_badge: '本日の実績に新規登場', delay_badge: '休場・遅延 {n}日', delay_tip: '直近の取引日（{d}）より {n}日古い基準日です — 休場・データ遅延',
     tr_chart_group: '資産クラス別', tr_chart_grade: 'ティア別', tr_chart_market: '市場別',
     tr_mode_settled: '満了精算（120日/60日）', tr_mode_open: '進行中（評価損益）',
     tr_search_ph: 'ティッカー・ETF名を検索', tr_sort_label: '並び替え',
@@ -340,7 +340,7 @@
     tr_both: '全部市场', tr_mkt_us: '美国', tr_mkt_kr: '韩国',
     theme_to_light: '切换到浅色主题', theme_to_dark: '切换到深色主题',
     tr_st_new: '新入', tr_st_win: 'WIN', tr_st_loss: 'LOSS', tr_st_expired: '到期', tr_st_col: '状态',
-    tr_short: '今日支撑区新进 {n}只', tr_short_go: '查看战绩 LIVE', tr_new_badge: '今日战绩新进',
+    tr_short: '今日全市场支撑区新进 {n}只', tr_short_go: '查看战绩', tr_new_badge: '今日战绩新进', delay_badge: '休市 · 延迟 {n} 天', delay_tip: '基准日比最近交易日（{d}）早 {n} 天 — 市场休市或数据延迟',
     tr_chart_group: '按资产类别', tr_chart_grade: '按分级', tr_chart_market: '按市场',
     tr_mode_settled: '到期结算（120日/60日）', tr_mode_open: '进行中（浮动盈亏）',
     tr_search_ph: '搜索代码或ETF名称', tr_sort_label: '排序',
@@ -354,27 +354,27 @@
     tier_empty: '没有符合筛选条件的{g}级ETF。', cnt_names: '只',
   };
   I18N.id = {
-    nav_board: 'Tieri ETF', nav_track: 'Rekam Jejak', nav_calc: 'Kalkulator · Pajak', nav_main: 'Situs utama ↗',
+    nav_board: 'Tier ETF', nav_track: 'Rekam Jejak', nav_calc: 'Kalkulator · Pajak', nav_main: 'Situs utama ↗',
     hero_kicker: 'STOCKTIER ETF · GLOBAL ETF TIER BOARD',
-    hero_title: 'Papan Tieri ETF Global Kuantitatif',
-    hero_lead: '535 ETF di sembilan pasar (AS 120 · KR 60 · AU 50 · CA 50 · HK 30 · EU 60 · IN 45 · JP 60 · TW 60) dinilai setiap hari dengan mesin v8 TrendFlow varian A (95:5) yang sama di dalam setiap kelas aset. Tieri adalah posisi relatif di kelas asetnya, bukan ramalan return absolut.',
+    hero_title: 'Papan Tier ETF Global Kuantitatif',
+    hero_lead: '535 ETF di sembilan pasar (AS 120 · KR 60 · AU 50 · CA 50 · HK 30 · EU 60 · IN 45 · JP 60 · TW 60) dinilai setiap hari dengan mesin v8 TrendFlow varian A (95:5) yang sama di dalam setiap kelas aset. Tier adalah posisi relatif di kelas asetnya, bukan ramalan return absolut.',
     asof: 'Per {d} · diperbarui {t}',
     pill_universe: 'US 120 · KR 60', pill_model: 'v8 TrendFlow varian A · 95:5', pill_rel: 'Relatif kelas aset', pill_horizon: 'Rekam jejak 120 hari · leverage 60 hari',
     tab_soon: 'segera',
-    idx_title: 'Tieri tren indeks pasar',
+    idx_title: 'Tier tren indeks pasar',
     grp_all: 'Semua kelas aset',
     search_ph: 'Cari ticker atau nama ETF',
     grade_all: 'Semua',
     sort_score: 'Skor tertinggi', sort_aum: 'AUM terbesar', sort_change: 'Kenaikan teratas', sort_name: 'Ticker',
     sp_aum: 'AUM', sp_score: 'Skor', sp_change: 'Ubah %', x_sort: 'Urutkan',
     bs_bond_relative: 'Relatif obligasi', bs_commodity_risk: 'Risiko komoditas', bs_leverage_risk: 'Risiko leverage', bs_leverage_cap: 'Leverage · maks B', bs_captured: 'Batas B',
-    dist_title: 'Distribusi tieri hari ini', dist_note: 'relatif kelas aset',
-    movers_title: 'Perubahan tieri', movers_sub: 'ETF yang tierinya berubah dari penutupan sebelumnya (T-1)', movers_empty: 'Tidak ada perubahan tieri dibanding penutupan sebelumnya.',
+    dist_title: 'Distribusi tier hari ini', dist_note: 'relatif kelas aset',
+    movers_title: 'Perubahan tier', movers_sub: 'ETF yang tiernya berubah dari penutupan sebelumnya (T-1)', movers_empty: 'Tidak ada perubahan tier dibanding penutupan sebelumnya.',
     result_all: 'Semua {n} ETF', result_shown: '{n} ditampilkan', no_result: 'Tidak ada hasil. Periksa ticker atau nama ETF.',
     loading: 'Memuat data ETF…', load_err: 'Gagal memuat data. Muat ulang halaman.',
-    bond_relative: 'Peringkat relatif kelas aset', commodity_risk: 'Komoditas volatil · kerugian ekstrem', leverage_risk: 'Leverage risiko tinggi · perhatian peluruhan', leverage_cap: 'Batas tieri B',
+    bond_relative: 'Peringkat relatif kelas aset', commodity_risk: 'Komoditas volatil · kerugian ekstrem', leverage_risk: 'Leverage risiko tinggi · perhatian peluruhan', leverage_cap: 'Batas tier B',
     captured: 'Batas B', pts: 'poin',
-    back: 'Papan tieri ETF',
+    back: 'Papan tier ETF',
     sec_unified: 'Lima skor terpadu', sec_unified_note: 'TrendFlow 95% + 3 sumbu tambahan 5%',
     u_trend: 'Posisi tren jangka panjang', u_trend_sub: 'MA 200 hari · rentang 250 hari · 50>200',
     u_flow: 'Arus volume & nilai transaksi', u_flow_sub: 'Volume 5/20 hari · tren nilai · volume hari ini',
@@ -387,41 +387,41 @@
     m_above: 'di atas', m_below: 'di bawah', m_of20: 'vs rata-rata 20 hari',
     rb_title: 'Rentang referensi', rb_kick: 'REFERENCE RANGE', rb_note: '±2×ATR(14)% · visual saja', rb_exit: 'Exit', rb_sup: 'Zona support', rb_now: 'Harga', rb_res: 'Resistance', rb_base: 'Dasar', rb_avg: 'Rata-rata {v}',
     rb_info: 'Exit / resistance = penutupan ± clip(2×ATR(14)%, 2%, 12%) · jika batas bawah zona support berada di bawah garis tersebut, exit = batas bawah zona support × (1 − rentang yang sama) · zona support = terendah 20 hari hingga lower Bollinger. Bilah rentang hanya referensi visual dan tidak dipakai untuk penyelesaian rekam jejak.',
-    save_png: 'Simpan PNG kartu skor', share_x: 'Bagikan di X', copy_link: 'Salin tautan', copied: 'Tautan disalin', saved_png: 'Kartu skor disimpan', save_fail: 'Gagal menyimpan', share_text: '{name} ({ticker}) · tieri {grade} {score} poin · biaya {fee} · dividen {dy}',
+    save_png: 'Simpan PNG kartu skor', share_x: 'Bagikan di X', copy_link: 'Salin tautan', copied: 'Tautan disalin', saved_png: 'Kartu skor disimpan', save_fail: 'Gagal menyimpan', share_text: '{name} ({ticker}) · tier {grade} {score} poin · biaya {fee} · dividen {dy}',
     save_hint: 'Simpan kartu skor PNG (1080×1350) untuk dibagikan', rb_range: 'Exit — Resistance', tier_word: 'TIER', as_of: 'Per', prev_close: 'Penutupan sblm', card_prev: 'Sblm', watch: 'Daftar pantau', watch_on: 'Ditambahkan ke daftar pantau', watch_off: 'Dihapus dari daftar pantau',
-    vol_high: 'Volatilitas tinggi', vol_med: 'Volatilitas sedang', vol_low: 'Volatilitas rendah', card_disc: 'Semua skor, tieri, dan garis referensi adalah acuan kuantitatif berbasis data harga publik, bukan rekomendasi jual-beli atau nasihat investasi.',
-    movers_short: 'vs T-1', movers_up: 'naik', movers_down: 'turun', idx_grade: 'tieri tren indeks', search_clear: 'Hapus pencarian',
-    basis_text: 'v8 TrendFlow varian A (95:5): rata-rata z dari tiga fitur tren jangka panjang (di atas MA 200 · posisi rentang 250 hari · 50>200) dan tiga fitur volume/nilai (rasio volume 5/20 hari · tren nilai transaksi · rasio volume hari ini) dipetakan dengan 100·sigmoid(2.2·z̄), −8 saat di bawah MA 200 di zona 30–60%, ditambah 5% tambahan (kekuatan relatif, momentum RSI, valuasi biaya/dividen). Batas tieri dibekukan per kelas aset dari periode latih; ETF leverage & inverse dibatasi tieri B.',
-    nl_eyebrow: 'STOCKTIER DAILY', nl_title: 'Tieri ETF di email setiap pagi', nl_desc: 'Ringkasan gratis kenaikan/penurunan tieri dan ETF teratas per kelas aset.', nl_btn: 'Langganan gratis', nl_ph: 'Alamat email', nl_note: 'Dikirim via Buttondown. Berhenti berlangganan kapan saja.',
-    disclaimer: 'Semua skor, tieri, dan garis referensi adalah acuan kuantitatif berbasis data harga publik, bukan rekomendasi jual-beli atau nasihat investasi. Tieri ETF adalah posisi relatif dalam kelas aset dan kinerja masa lalu tidak menjamin hasil di masa depan. ETF leverage dan inverse dapat merugi besar akibat peluruhan volatilitas.',
+    vol_high: 'Volatilitas tinggi', vol_med: 'Volatilitas sedang', vol_low: 'Volatilitas rendah', card_disc: 'Semua skor, tier, dan garis referensi adalah acuan kuantitatif berbasis data harga publik, bukan rekomendasi jual-beli atau nasihat investasi.',
+    movers_short: 'vs T-1', movers_up: 'naik', movers_down: 'turun', idx_grade: 'tier tren indeks', search_clear: 'Hapus pencarian',
+    basis_text: 'v8 TrendFlow varian A (95:5): rata-rata z dari tiga fitur tren jangka panjang (di atas MA 200 · posisi rentang 250 hari · 50>200) dan tiga fitur volume/nilai (rasio volume 5/20 hari · tren nilai transaksi · rasio volume hari ini) dipetakan dengan 100·sigmoid(2.2·z̄), −8 saat di bawah MA 200 di zona 30–60%, ditambah 5% tambahan (kekuatan relatif, momentum RSI, valuasi biaya/dividen). Batas tier dibekukan per kelas aset dari periode latih; ETF leverage & inverse dibatasi tier B.',
+    nl_eyebrow: 'STOCKTIER DAILY', nl_title: 'Tier ETF di email setiap pagi', nl_desc: 'Ringkasan gratis kenaikan/penurunan tier dan ETF teratas per kelas aset.', nl_btn: 'Langganan gratis', nl_ph: 'Alamat email', nl_note: 'Dikirim via Buttondown. Berhenti berlangganan kapan saja.',
+    disclaimer: 'Semua skor, tier, dan garis referensi adalah acuan kuantitatif berbasis data harga publik, bukan rekomendasi jual-beli atau nasihat investasi. Tier ETF adalah posisi relatif dalam kelas aset dan kinerja masa lalu tidak menjamin hasil di masa depan. ETF leverage dan inverse dapat merugi besar akibat peluruhan volatilitas.',
     foot_data: 'Data: Yahoo Finance harian · Yahoo info (US netExpenseRatio & dividendYield) · Naver integration API (KR totalFee & dividendYieldTtm)',
-    tr_kicker: 'TRACK RECORD', tr_title: 'Rekam Jejak ETF', tr_lead: 'Snapshot tieri dicatat setiap hari bursa dan diselesaikan sebagai hold sederhana: 120 hari bursa untuk ETF biasa dan 60 hari bursa untuk leverage/inverse. Return memakai penutupan disesuaikan (dividen diinvestasikan ulang).',
+    tr_kicker: 'TRACK RECORD', tr_title: 'Rekam Jejak ETF', tr_lead: 'Snapshot tier dicatat setiap hari bursa dan diselesaikan sebagai hold sederhana: 120 hari bursa untuk ETF biasa dan 60 hari bursa untuk leverage/inverse. Return memakai penutupan disesuaikan (dividen diinvestasikan ulang).',
     tr_update: 'Diperbarui {t}', tr_since: 'Seed sejak {d}', tr_rules_title: 'Aturan pelacakan',
-    tr_rule_1: 'Sinyal: setiap penutupan hari bursa, snapshot tieri semua ETF (entri = penutupan itu).',
+    tr_rule_1: 'Sinyal: setiap penutupan hari bursa, snapshot tier semua ETF (entri = penutupan itu).',
     tr_rule_2: 'Penyelesaian: hold sederhana ke penutupan disesuaikan 120 hari bursa kemudian (60 untuk leverage/inverse).',
     tr_rule_3: 'Return = (penutupan disesuaikan akhir ÷ penutupan disesuaikan awal − 1) × 100 · win rate = porsi return > 0.',
-    tr_rule_4: 'ETF leverage/inverse dibatasi tieri B · snapshot harian saling tumpang tindih, tidak independen secara statistik.',
+    tr_rule_4: 'ETF leverage/inverse dibatasi tier B · snapshot harian saling tumpang tindih, tidak independen secara statistik.',
     tr_kpi_total: 'Observasi', tr_kpi_closed: 'Selesai', tr_kpi_open: 'Terbuka', tr_kpi_avg: 'Rata-rata return selesai', tr_kpi_win: 'Win rate selesai',
-    tr_tab_grades: 'Per tieri', tr_tab_group: 'Per kelas aset', tr_tab_open: 'Terbuka (OPEN)', tr_tab_closed: 'Selesai',
-    tr_col_grade: 'Tieri', tr_col_group: 'Kelas aset', tr_col_market: 'Pasar', tr_col_n: 'Obs.', tr_col_avg: 'Rata-rata return', tr_col_win: 'Win rate', tr_col_tail: 'Rata-rata 10% bawah',
+    tr_tab_grades: 'Per tier', tr_tab_group: 'Per kelas aset', tr_tab_open: 'Terbuka (OPEN)', tr_tab_closed: 'Selesai',
+    tr_col_grade: 'Tier', tr_col_group: 'Kelas aset', tr_col_market: 'Pasar', tr_col_n: 'Obs.', tr_col_avg: 'Rata-rata return', tr_col_win: 'Win rate', tr_col_tail: 'Rata-rata 10% bawah',
     tr_col_date: 'Tanggal sinyal', tr_col_ticker: 'Ticker', tr_col_name: 'Nama', tr_col_entry: 'Masuk', tr_col_due: 'Jatuh tempo', tr_col_exit: 'Keluar', tr_col_ret: 'Return', tr_col_status: 'Status', tr_col_left: 'Sisa hari',
     tr_status_open: 'Terbuka', tr_status_closed: 'Selesai', tr_no_rows: 'Belum ada catatan.', tr_show: '{n} ditampilkan', tr_prev: 'Sebelumnya', tr_next: 'Berikutnya',
     tr_note: 'Return terbuka adalah mark-to-market terhadap penutupan terbaru (referensi). Snapshot harian saling tumpang tindih. ETF leverage/inverse dihitung hanya dengan aturan 60 hari.',
     tr_both: 'Semua pasar', tr_mkt_us: 'AS', tr_mkt_kr: 'Korea',
     theme_to_light: 'Ganti ke tema terang', theme_to_dark: 'Ganti ke tema gelap',
     tr_st_new: 'Baru', tr_st_win: 'WIN', tr_st_loss: 'LOSS', tr_st_expired: 'Kedaluwarsa', tr_st_col: 'Status',
-    tr_short: 'Entri Support Zone hari ini: {n}', tr_short_go: 'Lihat Track Record LIVE', tr_new_badge: 'Baru di track record hari ini',
-    tr_chart_group: 'Per kelas aset', tr_chart_grade: 'Per tieri', tr_chart_market: 'Per pasar',
+    tr_short: 'Entri Support Zone hari ini · semua pasar: {n}', tr_short_go: 'Lihat Rekam Jejak', tr_new_badge: 'Baru di track record hari ini', delay_badge: 'Libur · tertunda {n} hari', delay_tip: 'Tanggal dasar {n} hari lebih lama dari sesi terbaru ({d}) — libur pasar atau data tertunda',
+    tr_chart_group: 'Per kelas aset', tr_chart_grade: 'Per tier', tr_chart_market: 'Per pasar',
     tr_mode_settled: 'Selesai (120H / 60H)', tr_mode_open: 'Terbuka (mark-to-market)',
     tr_search_ph: 'Cari ticker atau nama ETF', tr_sort_label: 'Urutkan',
     tr_sort_ret_desc: 'Return: tertinggi', tr_sort_ret_asc: 'Return: terendah', tr_sort_date_desc: 'Terbaru dulu', tr_sort_score_desc: 'Skor: tertinggi', tr_sort_ticker: 'Ticker A–Z',
-    tr_all: 'Semua', tr_filter_grade: 'Tieri', tr_filter_market: 'Pasar', tr_reset: 'Atur ulang filter',
+    tr_all: 'Semua', tr_filter_grade: 'Tier', tr_filter_market: 'Pasar', tr_reset: 'Atur ulang filter',
     tr_more: 'Tampilkan lebih banyak', tr_count: '{shown} dari {total} ditampilkan', tr_days_left: '{n} hari lagi', tr_horizon: 'Hold {n}H', tr_col_open_avg: 'Rata-rata terbuka', tr_kpi_open_avg: 'Rata-rata return terbuka',
     tier_S_title: 'Kondisi TrendFlow kelas tertinggi', tier_A_title: 'Kondisi TrendFlow kuat', tier_B_title: 'Kondisi TrendFlow netral', tier_C_title: 'Kondisi TrendFlow lemah',
     tier_S_desc: 'Posisi tren jangka panjang dan tren volume/nilai transaksi sama-sama tertinggi', tier_A_desc: 'Tren dan arus volume yang baik',
     tier_B_desc: 'Netral — arah masih perlu konfirmasi', tier_C_desc: 'Tren lemah, minat volume menurun',
-    tier_S_empty: 'Tidak ada ETF tieri S hari ini. Tieri S perlu melampaui batas tetap kelas asetnya.',
-    tier_empty: 'Tidak ada ETF tieri {g} yang cocok dengan filter.', cnt_names: 'ETF',
+    tier_S_empty: 'Tidak ada ETF tier S hari ini. Tier S perlu melampaui batas tetap kelas asetnya.',
+    tier_empty: 'Tidak ada ETF tier {g} yang cocok dengan filter.', cnt_names: 'ETF',
   };
 
   /* ================= lang ================= */
@@ -450,11 +450,11 @@
       var ttEl = document.querySelector('title[data-ko]');
       if (ttEl) {
         var tv = ttEl.getAttribute('data-' + l) || ttEl.getAttribute('data-en');
-        if (tv) document.title = tv + ' | Stocktier ETF';
+        if (tv) document.title = tv + ' | StockTier ETF';
         var ogt = document.querySelector('meta[property="og:title"]');
-        if (ogt && tv) ogt.setAttribute('content', tv + ' | Stocktier ETF');
+        if (ogt && tv) ogt.setAttribute('content', tv + ' | StockTier ETF');
         var twt = document.querySelector('meta[name="twitter:title"]');
-        if (twt && tv) twt.setAttribute('content', tv + ' | Stocktier ETF');
+        if (twt && tv) twt.setAttribute('content', tv + ' | StockTier ETF');
       }
       var mdEl = document.querySelector('meta[name="description"][data-ko]');
       if (mdEl) {
@@ -476,6 +476,39 @@
     var s = (d[key] !== undefined ? d[key] : (I18N.en[key] !== undefined ? I18N.en[key] : key));
     if (vars) for (var k in vars) s = s.split('{' + k + '}').join(vars[k]);
     return s;
+  }
+  /* EN 화면 — 미국식 날짜(Dec 29, 2026)와 미국 동부시간(ET) */
+  var US_MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  function usDate(iso) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(iso || ''));
+    if (!m) return String(iso || '');
+    return US_MONTHS[Number(m[2]) - 1] + ' ' + Number(m[3]) + ', ' + m[1];
+  }
+  function fmtDate(iso) { return LANG === 'en' ? usDate(iso) : String(iso == null ? '' : iso); }
+  function enStamp(label) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2})/.exec(String(label || ''));
+    if (!m) return label;
+    var d = new Date(Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3]), Number(m[4]) - 9, Number(m[5])));
+    try {
+      var parts = new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit', hour12: true }).formatToParts(d);
+      var o = {};
+      for (var i = 0; i < parts.length; i++) o[parts[i].type] = parts[i].value;
+      return o.month + ' ' + o.day + ', ' + o.year + ', ' + o.hour + ':' + o.minute + ' ' + o.dayPeriod + ' ET';
+    } catch (e) { return label; }
+  }
+  function etfLatestDate() {
+    var bd = (cfg() || {}).baseDates || {}, mx = '';
+    for (var k in bd) if (bd[k] && bd[k] > mx) mx = bd[k];
+    return mx;
+  }
+  function etfDelayBadge(mk, meta) {
+    var el = document.getElementById('asOfDelay'); if (!el) return;
+    var b = meta && meta.base_date, latest = etfLatestDate(), n = 0;
+    if (b && latest) { try { n = Math.round((Date.parse(latest + 'T00:00:00Z') - Date.parse(b + 'T00:00:00Z')) / 86400000); } catch (e) { n = 0; } }
+    if (n < 2) { el.hidden = true; el.textContent = ''; return; }
+    el.hidden = false;
+    el.textContent = t('delay_badge', { n: n });
+    el.title = t('delay_tip', { n: n, d: fmtDate(latest) });
   }
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
@@ -712,7 +745,7 @@
     en: ['#Tier', '#Trend', '#Flow', '#RS', '#Value', '#Range', '#Bond', '#Commodity', '#Leverage'],
     ja: ['#ティア', '#トレンド', '#出来高', '#相対強度', '#バリュー', '#レンジ', '#債券', '#コモディティ', '#レバレッジ'],
     zh: ['#分级', '#趋势', '#成交', '#相对强度', '#估值', '#区间', '#债券', '#商品', '#杠杆'],
-    id: ['#Tieri', '#Tren', '#Arus', '#RS', '#Valuasi', '#Rentang', '#Obligasi', '#Komoditas', '#Leverage']
+    id: ['#Tier', '#Tren', '#Arus', '#RS', '#Valuasi', '#Rentang', '#Obligasi', '#Komoditas', '#Leverage']
   };
   function wrapLines(ctx, text, maxW, maxLines) {
     var words = String(text || '').split(/\s+/);
@@ -1298,7 +1331,7 @@
     ctx.textAlign = 'center'; ctx.fillStyle = '#1E293B'; ctx.font = '800 ' + m.scoreFs + 'px ' + MONO; ctx.fillText(scoreTxt, cx, scoreY);
     ctx.fillStyle = '#6E7A8A'; ctx.font = '700 ' + m.capFs + 'px ' + MONO; ctx.fillText('/ 100', cx, scoreY + Math.round(m.capFs * 1.3));
     ctx.textAlign = 'right'; ctx.fillStyle = '#6E7A8A'; ctx.font = '700 ' + m.asOfFs + 'px ' + MONO;
-    ctx.fillText(tt('as_of') + ' ' + item.base_date, W - PAD, plan.asOfY);
+    ctx.fillText(tt('as_of') + ' ' + fmtDate(item.base_date), W - PAD, plan.asOfY);
 
     /* ---- left column ---- */
     var lx = PAD;
@@ -1369,7 +1402,7 @@
     ctx.fillStyle = '#A16207'; ctx.fillText('ETF', PAD + wb + 8, H - 36);
     var wg = ctx.measureText('ETF').width;
     ctx.fillStyle = '#6E7A8A'; ctx.fillText(' · stocktierglobal.com/etf · X @Stocktierglobal', PAD + wb + wg + 8, H - 36);
-    ctx.fillStyle = '#6E7A8A'; ctx.textAlign = 'right'; ctx.fillText(tt('as_of') + ' ' + item.base_date, W - PAD, H - 36);
+    ctx.fillStyle = '#6E7A8A'; ctx.textAlign = 'right'; ctx.fillText(tt('as_of') + ' ' + fmtDate(item.base_date), W - PAD, H - 36);
     ctx.textAlign = 'left';
     ctx.restore();
     /* singleBorder: one clean rounded grade-coloured border (no double line, no outer glow) */
@@ -1476,11 +1509,12 @@
   }
   function renderHomeChrome() {
     var $ = function (id) { return document.getElementById(id); };
-    document.title = t('hero_title') + ' — Stocktier ETF';
+    document.title = t('hero_title') + ' — StockTier ETF';
     var set = function (id, txt) { var e = $(id); if (e) e.textContent = txt; };
     // as-of line
     var d = HOME.data[HOME.state.market] ? HOME.data[HOME.state.market].meta : null;
-    set('asOf', d ? t('asof', { d: d.base_date, t: (d.generated_label || '').replace(' KST', '') }) : '');
+    set('asOf', d ? t('asof', { d: fmtDate(d.base_date), t: (LANG === 'en' ? enStamp(d.generated_label || '') : (d.generated_label || '').replace(' KST', '')) }) : '');
+    etfDelayBadge(HOME.state.market, d);
     // static labels
     if ($('etfQ')) {
       $('etfQ').placeholder = t('search_ph'); $('etfQ').setAttribute('aria-label', t('search_ph'));
@@ -1496,7 +1530,8 @@
       var html = '';
       for (var i = 0; i < tabs.length; i++) {
         var mk = tabs[i]; var on = active.indexOf(mk) >= 0;
-        if (on) html += '<button type="button" data-mk="' + mk + '" aria-pressed="' + (HOME.state.market === mk ? 'true' : 'false') + '"><span class="flag" aria-hidden="true">' + flagHTML(mk) + '</span>' + esc(TAB_LABELS[mk] || mk) + '</button>';
+        var mn = ((cfg().marketNames || {})[mk] || {}); var mlabel = mn[LANG] || mn.en || (TAB_LABELS[mk] || mk);
+        if (on) html += '<button type="button" data-mk="' + mk + '" aria-pressed="' + (HOME.state.market === mk ? 'true' : 'false') + '" title="' + esc(mlabel) + '" aria-label="' + esc(mlabel) + '"><span class="flag" aria-hidden="true">' + flagHTML(mk) + '</span>' + esc(TAB_LABELS[mk] || mk) + '</button>';
         else html += '<button type="button" class="off" disabled aria-pressed="false" title="' + esc(t('tab_soon')) + '"><span class="flag" aria-hidden="true">' + flagHTML(mk) + '</span>' + esc(TAB_LABELS[mk] || mk) + '</button>';
       }
       tabsEl.innerHTML = html;
@@ -1539,7 +1574,8 @@
     var meta = d.meta || {};
     // as-of
     var asOf = $('asOf');
-    if (asOf) asOf.textContent = t('asof', { d: meta.base_date || '', t: (meta.generated_label || '').replace(' KST', '') });
+    if (asOf) asOf.textContent = t('asof', { d: fmtDate(meta.base_date || ''), t: (LANG === 'en' ? enStamp(meta.generated_label || '') : (meta.generated_label || '').replace(' KST', '')) });
+    etfDelayBadge(HOME.state.market, meta);
     // index bar (main site .index-bar / .index-box)
     var ix = $('idxGrid');
     if (ix) {
@@ -1761,7 +1797,7 @@
             if (!blob) { toast(t('save_fail')); return; }
             var a = document.createElement('a');
             a.href = URL.createObjectURL(blob);
-            a.download = 'StocktierETF_' + item.ticker + '_' + item.grade + '_' + item.base_date + '.png';
+            a.download = 'StockTierETF_' + item.ticker + '_' + item.grade + '_' + item.base_date + '.png';
             document.body.appendChild(a); a.click();
             setTimeout(function () { URL.revokeObjectURL(a.href); if (a.parentNode) a.parentNode.removeChild(a); }, 1500);
             toast(t('saved_png'));
@@ -1877,7 +1913,7 @@
 
     /* ---------- rendering: static text (5 languages from TR.i18n) ---------- */
     function renderStatic() {
-      document.title = TT('heroTitle') + ' | Stocktier ETF';
+      document.title = TT('heroTitle') + ' | StockTier ETF';
       var set = function (id, txt) { var e = $(id); if (e) e.textContent = txt; };
       set('trEyebrow', TT('eyebrow'));
       set('trHeroTitle', TT('heroTitle'));
@@ -1917,13 +1953,15 @@
     function renderHero() {
       var md = TR.market_dates || {};
       var dates = Object.keys(md).map(function (k) { return md[k]; }).filter(Boolean).sort();
-      var range = dates.length ? (dates[0] === dates[dates.length - 1] ? dates[0] : dates[0] + ' ~ ' + dates[dates.length - 1]) : '–';
-      var bits = [TT('metaUpdated', { when: TR.generated_label || TR.generated_at || '–' }), TT('metaBasis', { range: range })];
+      var range = dates.length ? (dates[0] === dates[dates.length - 1] ? fmtDate(dates[0]) : fmtDate(dates[0]) + ' ~ ' + fmtDate(dates[dates.length - 1])) : '–';
+      var whenRaw = TR.generated_label || TR.generated_at || '–';
+      if (LANG === 'en') whenRaw = enStamp(whenRaw);
+      var bits = [TT('metaUpdated', { when: whenRaw }), TT('metaBasis', { range: range })];
       if (TR.universe && TR.universe.total) bits.push(TT('metaScanned', { n: TR.universe.total }));
       var hm = $('trHeroMeta');
       if (hm) hm.innerHTML = bits.map(function (b) { return '<span class="pill">' + esc(b) + '</span>'; }).join('');
       var bt = $('trBannerText');
-      if (bt) bt.textContent = TT('banner', { start: TR.start_date || '–', expire: TR.expire_days || 120, lev: TR.leverage_expire_days || 60 });
+      if (bt) bt.textContent = TT('banner', { start: fmtDate(TR.start_date || '–'), expire: TR.expire_days || 120, lev: TR.leverage_expire_days || 60 });
     }
 
     /* ---------- rendering: KPIs (small-sample guard: 20 closed) ---------- */
@@ -2115,8 +2153,8 @@
       var rcls = retCls(ret);
       var held = TT('cardHeld', { d: s.days_held || 0 });
       var dateTxt = isOpen
-        ? TT('cardEntry') + ' ' + (s.entry_date || '–') + ' → ' + TT('cardOpenNow') + ' · ' + held
-        : TT('cardEntry') + ' ' + (s.entry_date || '–') + ' → ' + TT('cardExit') + ' ' + (s.exit_date || '–') + ' · ' + held;
+        ? TT('cardEntry') + ' ' + fmtDate(s.entry_date || '–') + ' → ' + TT('cardOpenNow') + ' · ' + held
+        : TT('cardEntry') + ' ' + fmtDate(s.entry_date || '–') + ' → ' + TT('cardExit') + ' ' + fmtDate(s.exit_date || '–') + ' · ' + held;
       var pxLabel = isOpen ? TT('cardNow') : TT('cardExitPx');
       var capTxt = (s.market_cap_usd !== null && s.market_cap_usd !== undefined) ? TT('cardMcap', { v: fmtCap(s.market_cap_usd) }) : '';
       var metaHtml = '<span>' + flagHtml(s.market) + ' ' + esc(marketLabel(s.market)) + '</span><span>' + esc(dateTxt) + '</span>' + (capTxt ? '<span>' + esc(capTxt) + '</span>' : '');

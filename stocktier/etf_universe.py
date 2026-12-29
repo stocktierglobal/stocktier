@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Stocktier ETF — 유니버스 정의 (미국 120 + 한국 60 + 7개국 355 = 535종목 · 정예 엄선).
+"""StockTier ETF — 유니버스 정의 (미국 120 + 한국 60 + 7개국 355 = 535종목 · 정예 엄선).
 
 자산군 분류:
   US: us_equity(미국주식) · foreign_equity(해외주식) · bond(채권) · commodity(원자재) · us_leverage(레버리지·인버스)
@@ -427,7 +427,7 @@ HORIZON_LEVERAGE = 60   # 레버리지·인버스 단순 보유 (거래일)
 BADGE_BOND = {"ko": "채권형 내 상대 등급", "en": "Asset-class relative", "ja": "債券内の相対評価", "zh": "债券内相对评级", "id": "Peringkat relatif kelas aset"}
 BADGE_COMMODITY = {"ko": "원자재 변동성 · 꼬리손실 주의", "en": "Commodity volatility · tail-loss caution", "ja": "コモディティ変動性・テールリスク注意", "zh": "商品波动·尾部损失注意", "id": "Komoditas volatil · kerugian ekstrem"}
 BADGE_LEVERAGE = {"ko": "고위험 레버리지 · 감쇠 주의", "en": "High-risk leverage · decay warning", "ja": "高リスク・レバレッジ減価注意", "zh": "高风险杠杆·损耗注意", "id": "Leverage risiko tinggi · perhatian peluruhan"}
-BADGE_LEVERAGE_CAP = {"ko": "최대 B등급 상한", "en": "Capped at tier B", "ja": "上限B評価", "zh": "最高B级上限", "id": "Batas tieri B"}
+BADGE_LEVERAGE_CAP = {"ko": "최대 B등급 상한", "en": "Capped at tier B", "ja": "上限B評価", "zh": "最高B级上限", "id": "Batas tier B"}
 
 
 def us_universe():

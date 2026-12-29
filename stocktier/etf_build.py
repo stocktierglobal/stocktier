@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Stocktier ETF 정적 사이트 빌더 — /etf/ · /etf/{market}/{ticker}/ · /etf/track-record/ (9개국 535종목).
+"""StockTier ETF 정적 사이트 빌더 — /etf/ · /etf/{market}/{ticker}/ · /etf/track-record/ (9개국 535종목).
 
   python3 etf_build.py            # 빌드 + 검증
 입력: site/etf/data/{us,au,ca,hk,eu,in,jp,kr,tw}_latest.json · track_record.json
@@ -111,7 +111,7 @@ def _load(p, default=None):
 # 정적 페이지용 5개국어 문구
 # ---------------------------------------------------------------------------
 PY = {
-    "nav_board": {"ko": "ETF 티어", "en": "ETF Tiers", "ja": "ETFティア", "zh": "ETF分级", "id": "Tieri ETF"},
+    "nav_board": {"ko": "ETF 티어", "en": "ETF Tiers", "ja": "ETFティア", "zh": "ETF分级", "id": "Tier ETF"},
     "nav_track": {"ko": "성적표", "en": "Track Record", "ja": "実績", "zh": "战绩", "id": "Rekam Jejak"},
     "nav_calc": {"ko": "계산기·절세", "en": "Calculator · Tax", "ja": "計算機・節税", "zh": "计算器·节税", "id": "Kalkulator · Pajak"},
     "nav_method": {"ko": "산출 방법론", "en": "Methodology", "ja": "算出方法", "zh": "计算方法", "id": "Metodologi"},
@@ -119,11 +119,11 @@ PY = {
     "nav_glossary": {"ko": "용어사전", "en": "Glossary", "ja": "用語集", "zh": "词典", "id": "Glosarium"},
     "nav_about": {"ko": "소개", "en": "About", "ja": "紹介", "zh": "关于", "id": "Tentang"},
     "nav_contact": {"ko": "문의", "en": "Contact", "ja": "お問い合わせ", "zh": "联系我们", "id": "Kontak"},
-    "switch_stock": {"ko": "주식 티어", "en": "Stock tiers", "ja": "株式ティア", "zh": "股票分级", "id": "Tieri saham"},
-    "nav_main": {"ko": "주식 티어 ↗", "en": "Stock tiers ↗", "ja": "株式ティア ↗", "zh": "股票分级 ↗", "id": "Tieri saham ↗"},
+    "switch_stock": {"ko": "주식 티어", "en": "Stock tiers", "ja": "株式ティア", "zh": "股票分级", "id": "Tier saham"},
+    "nav_main": {"ko": "주식 티어 ↗", "en": "Stock tiers ↗", "ja": "株式ティア ↗", "zh": "股票分级 ↗", "id": "Tier saham ↗"},
     "home_h1": {"ko": "지금 추세·수급 셋업이 강한 ETF에 S를 줍니다.", "en": "S goes to ETFs with the strongest trend & flow setup right now.", "ja": "今のトレンド・需給セットアップが強いETFにSを付けます。", "zh": "把 S 给当下趋势与量能结构最强的 ETF。", "id": "S diberikan kepada ETF dengan setup tren & arus terkuat saat ini."},
-    "nav_live": {"ko": "LIVE", "en": "LIVE", "ja": "LIVE", "zh": "LIVE", "id": "LIVE"},
-    "back": {"ko": "ETF 티어보드", "en": "ETF tier board", "ja": "ETFティアボード", "zh": "ETF分级看板", "id": "Papan tieri ETF"},
+    "nav_live": {"ko": "추적중", "en": "TRACKING", "ja": "追跡中", "zh": "追踪中", "id": "Melacak"},
+    "back": {"ko": "ETF 티어보드", "en": "ETF tier board", "ja": "ETFティアボード", "zh": "ETF分级看板", "id": "Papan tier ETF"},
     "asof": {"ko": "기준일 {d}", "en": "As of {d}", "ja": "基準日 {d}", "zh": "基准日 {d}", "id": "Per {d}"},
     "sec_unified": {"ko": "5대 통합 점수", "en": "Five unified scores", "ja": "5大統合スコア", "zh": "五大综合评分", "id": "Lima skor terpadu"},
     "sec_unified_note": {"ko": "TrendFlow 95% + 보조 3축 5%", "en": "TrendFlow 95% + 3 auxiliary axes 5%", "ja": "TrendFlow 95% + 補助3軸 5%", "zh": "TrendFlow 95% + 辅助3轴 5%", "id": "TrendFlow 95% + 3 sumbu tambahan 5%"},
@@ -170,15 +170,15 @@ PY = {
                   "en": "All scores, tiers and reference lines are quantitative references based on public price data, not trading recommendations or investment advice.",
                   "ja": "すべてのスコア・ティア・参考線は公開相場に基づく定量参考値であり、売買推奨・投資助言ではありません。",
                   "zh": "本页所有分数、分级与参考线均为基于公开行情的量化参考，不构成买卖建议或投资咨询。",
-                  "id": "Semua skor, tieri, dan garis referensi adalah acuan kuantitatif berbasis data harga publik, bukan rekomendasi jual-beli atau nasihat investasi."},
-    "dist_label": {"ko": "오늘의 등급 분포", "en": "Today's tier distribution", "ja": "本日のティア分布", "zh": "今日分级分布", "id": "Distribusi tieri hari ini"},
+                  "id": "Semua skor, tier, dan garis referensi adalah acuan kuantitatif berbasis data harga publik, bukan rekomendasi jual-beli atau nasihat investasi."},
+    "dist_label": {"ko": "오늘의 등급 분포", "en": "Today's tier distribution", "ja": "本日のティア分布", "zh": "今日分级分布", "id": "Distribusi tier hari ini"},
     "dist_note": {"ko": "자산군 내 상대 등급", "en": "asset-class relative", "ja": "資産クラス内相対評価", "zh": "资产类别内相对评级", "id": "relatif kelas aset"},
-    "movers_title": {"ko": "등급 변동", "en": "Tier movers", "ja": "ティア変動", "zh": "分级变动", "id": "Pergerakan tieri"},
+    "movers_title": {"ko": "등급 변동", "en": "Tier movers", "ja": "ティア変動", "zh": "分级变动", "id": "Pergerakan tier"},
     "movers_short": {"ko": "T-1 대비", "en": "vs T-1", "ja": "T-1比", "zh": "较T-1", "id": "vs T-1"},
     "movers_up": {"ko": "상향", "en": "up", "ja": "上昇", "zh": "上调", "id": "naik"},
     "movers_down": {"ko": "하향", "en": "down", "ja": "降格", "zh": "下调", "id": "turun"},
-    "movers_empty": {"ko": "전일 대비 등급이 바뀐 ETF가 없습니다.", "en": "No tier changes versus the previous close.", "ja": "前日比でティアが変わったETFはありません。", "zh": "较前一交易日无分级变动。", "id": "Tidak ada perubahan tieri dibanding penutupan sebelumnya."}, 
-    "idx_grade": {"ko": "지수 추세 등급", "en": "index trend grade", "ja": "指数トレンド評価", "zh": "指数趋势分级", "id": "tieri tren indeks"},
+    "movers_empty": {"ko": "전일 대비 등급이 바뀐 ETF가 없습니다.", "en": "No tier changes versus the previous close.", "ja": "前日比でティアが変わったETFはありません。", "zh": "较前一交易日无分级变动。", "id": "Tidak ada perubahan tier dibanding penutupan sebelumnya."}, 
+    "idx_grade": {"ko": "지수 추세 등급", "en": "index trend grade", "ja": "指数トレンド評価", "zh": "指数趋势分级", "id": "tier tren indeks"},
     "rb_note": {"ko": "±2×ATR(14)% · 표시용", "en": "±2×ATR(14)% · visual only", "ja": "±2×ATR(14)% · 表示用", "zh": "±2×ATR(14)% · 仅作参考", "id": "±2×ATR(14)% · visual saja"},
     "rb_exit": {"ko": "하방 이탈", "en": "Exit", "ja": "下値離脱", "zh": "下行离场", "id": "Exit"},
     "rb_sup": {"ko": "지지 참고대", "en": "Support zone", "ja": "サポート参考帯", "zh": "支撑参考区", "id": "Zona support"},
@@ -198,8 +198,8 @@ PY = {
     "share_x": {"ko": "X에 공유", "en": "Share on X", "ja": "Xでシェア", "zh": "分享到X", "id": "Bagikan di X"},
     "copy_link": {"ko": "링크 복사", "en": "Copy link", "ja": "リンクをコピー", "zh": "复制链接", "id": "Salin tautan"},
     "nl_eyebrow": {"ko": "STOCKTIER DAILY", "en": "STOCKTIER DAILY", "ja": "STOCKTIER DAILY", "zh": "STOCKTIER DAILY", "id": "STOCKTIER DAILY"},
-    "nl_title": {"ko": "매일 아침 ETF 티어를 메일로", "en": "ETF tiers in your inbox every morning", "ja": "毎朝、ETFティアをメールで", "zh": "每天早上把ETF分级发到邮箱", "id": "Tieri ETF di email setiap pagi"},
-    "nl_desc": {"ko": "S등급 상향·하향과 자산군별 상위 ETF 요약을 무료로 보내드립니다.", "en": "Free daily digest of tier upgrades, downgrades and top ETFs by asset class.", "ja": "Sティアの昇格・降格と資産クラス別トップETFを無料でお届けします。", "zh": "免费发送S级升降级与各资产类别领先ETF摘要。", "id": "Ringkasan gratis kenaikan/penurunan tieri dan ETF teratas per kelas aset."},
+    "nl_title": {"ko": "매일 아침 ETF 티어를 메일로", "en": "ETF tiers in your inbox every morning", "ja": "毎朝、ETFティアをメールで", "zh": "每天早上把ETF分级发到邮箱", "id": "Tier ETF di email setiap pagi"},
+    "nl_desc": {"ko": "S등급 상향·하향과 자산군별 상위 ETF 요약을 무료로 보내드립니다.", "en": "Free daily digest of tier upgrades, downgrades and top ETFs by asset class.", "ja": "Sティアの昇格・降格と資産クラス別トップETFを無料でお届けします。", "zh": "免费发送S级升降级与各资产类别领先ETF摘要。", "id": "Ringkasan gratis kenaikan/penurunan tier dan ETF teratas per kelas aset."},
     "nl_btn": {"ko": "무료 구독", "en": "Subscribe free", "ja": "無料購読", "zh": "免费订阅", "id": "Langganan gratis"},
     "nl_ph": {"ko": "이메일 주소", "en": "Email address", "ja": "メールアドレス", "zh": "邮箱地址", "id": "Alamat email"},
     "nl_note": {"ko": "Buttondown으로 발송하며 언제든 구독을 해지할 수 있습니다.", "en": "Delivered via Buttondown. Unsubscribe at any time.", "ja": "Buttondownで配信します。いつでも解除できます。", "zh": "通过Buttondown发送，可随时退订。", "id": "Dikirim via Buttondown. Berhenti berlangganan kapan saja."},
@@ -207,7 +207,7 @@ PY = {
                    "en": "All scores, tiers and reference lines are quantitative references based on public price data, not trading recommendations or investment advice. ETF tiers are relative positions inside an asset class and past results do not guarantee future returns. Leveraged and inverse ETFs can suffer large losses from volatility decay.",
                    "ja": "すべてのスコア・ティア・参考線は公開相場に基づく定量参考値であり、売買推奨・投資助言ではありません。ETFティアは資産クラス内の相対位置であり、過去の成果は将来の利益を保証しません。レバレッジ・インバースETFは変動性減価により長期保有で損失が拡大することがあります。",
                    "zh": "本页所有分数、分级与参考线均为基于公开行情的量化参考，不构成买卖建议或投资咨询。ETF分级是资产类别内的相对位置，过往表现不代表未来收益。杠杆及反向ETF可能因波动损耗在长期持有时扩大损失。",
-                   "id": "Semua skor, tieri, dan garis referensi adalah acuan kuantitatif berbasis data harga publik, bukan rekomendasi jual-beli atau nasihat investasi. Tieri ETF adalah posisi relatif dalam kelas aset dan kinerja masa lalu tidak menjamin hasil di masa depan. ETF leverage dan inverse dapat merugi besar akibat peluruhan volatilitas."},
+                   "id": "Semua skor, tier, dan garis referensi adalah acuan kuantitatif berbasis data harga publik, bukan rekomendasi jual-beli atau nasihat investasi. Tier ETF adalah posisi relatif dalam kelas aset dan kinerja masa lalu tidak menjamin hasil di masa depan. ETF leverage dan inverse dapat merugi besar akibat peluruhan volatilitas."},
     "foot_data": {"ko": "데이터: Yahoo Finance 일봉 · Yahoo info (US 보수율·배당률) · Naver 통합 API (KR totalFee·dividendYieldTtm) · 7개국 보수율·순자산 보완(reviewetf.com.au·JPX·CMoney·etfbees·stockanalysis)",
                   "en": "Data: Yahoo Finance daily bars · Yahoo info (US netExpenseRatio & dividendYield) · Naver integration API (KR totalFee & dividendYieldTtm) · 7-market fee & AUM supplements (reviewetf.com.au, JPX, CMoney, etfbees, stockanalysis)",
                   "ja": "データ: Yahoo Finance 日足 · Yahoo info (US netExpenseRatio・dividendYield) · Naver統合API (KR totalFee・dividendYieldTtm) · 7か国報酬率・純資産の補完（reviewetf.com.au・JPX・CMoney・etfbees・stockanalysis）",
@@ -217,13 +217,13 @@ PY = {
                    "en": "v8 TrendFlow variant A (95:5): the mean z-score of three long-term trend features (above 200D MA · position in the 250D range · 50>200) and three volume/turnover features (5d/20d volume ratio · turnover trend · today's volume ratio) is mapped by 100·sigmoid(2.2·z̄), −8 below the 200D MA in the 30–60% zone, plus 5% auxiliary (relative strength vs index, RSI momentum, fee/dividend value). Tier cut-offs are frozen per asset class from the training period; leveraged and inverse ETFs are capped at tier B. The three volume features are normalised by the group's daily median.",
                    "ja": "v8 TrendFlow 変形A(95:5)：長期トレンド3指標（200日線上・250日高安位置・50>200）と出来高・売買代金3指標（5/20日出来高比・売買代金トレンド・当日出来高比）のzスコア平均を 100·sigmoid(2.2·z̄) で採点し（200日線下かつ250日位置30〜60%は−8）、補助3軸（指数比相対強度・RSIモメンタム・信託報酬・配当のバリュー）を5%混ぜます。ティア境界は資産クラス別の訓練分位で固定、レバレッジ・インバースは上限Bです。出来高3指標はグループの日次中央値で正規化します。",
                    "zh": "v8 TrendFlow 变体A(95:5)：三大长期趋势指标（200日线上方·250日高低位置·50>200）与三大成交量·成交额指标（5/20日量比·成交额趋势·当日量比）的z分均值经 100·sigmoid(2.2·z̄) 映射（200日线下方且250日位置30~60%扣−8），再混入5%辅助三轴（相对指数强度·RSI动量·费率与股息估值）。分级边界按资产类别训练期分位数固定，杠杆与反向ETF最高B级。三个成交量指标按组内当日中位数归一。",
-                   "id": "v8 TrendFlow varian A (95:5): rata-rata z dari tiga fitur tren jangka panjang (di atas MA 200 · posisi rentang 250 hari · 50>200) dan tiga fitur volume/nilai (rasio volume 5/20 hari · tren nilai transaksi · rasio volume hari ini) dipetakan dengan 100·sigmoid(2.2·z̄), −8 saat di bawah MA 200 di zona 30–60%, ditambah 5% tambahan (kekuatan relatif, momentum RSI, valuasi biaya/dividen). Batas tieri dibekukan per kelas aset dari periode latih; ETF leverage & inverse dibatasi tieri B. Tiga fitur volume dinormalkan dengan median harian grup."},
+                   "id": "v8 TrendFlow varian A (95:5): rata-rata z dari tiga fitur tren jangka panjang (di atas MA 200 · posisi rentang 250 hari · 50>200) dan tiga fitur volume/nilai (rasio volume 5/20 hari · tren nilai transaksi · rasio volume hari ini) dipetakan dengan 100·sigmoid(2.2·z̄), −8 saat di bawah MA 200 di zona 30–60%, ditambah 5% tambahan (kekuatan relatif, momentum RSI, valuasi biaya/dividen). Batas tier dibekukan per kelas aset dari periode latih; ETF leverage & inverse dibatasi tier B. Tiga fitur volume dinormalkan dengan median harian grup."},
     # 핵심 포인트 템플릿
     "p_tier": {"ko": "{group} {gn}종목 중 {grank}위(상위 {pct}%) · v8 TrendFlow 95:5 통합 점수 {score}점 → {grade}티어.",
                "en": "Ranks #{grank} of {gn} in {group} (top {pct}%) · v8 TrendFlow 95:5 score {score} → {grade} tier.",
                "ja": "{group} {gn}銘柄中 {grank}位（上位{pct}%）· v8 TrendFlow 95:5 スコア {score}点 → {grade}ティア。",
                "zh": "{group} {gn}只中第{grank}位（前{pct}%）· v8 TrendFlow 95:5 综合分 {score} → {grade}级。",
-               "id": "Peringkat #{grank} dari {gn} di {group} (top {pct}%) · skor v8 TrendFlow 95:5 {score} → tieri {grade}."},
+               "id": "Peringkat #{grank} dari {gn} di {group} (top {pct}%) · skor v8 TrendFlow 95:5 {score} → tier {grade}."},
     "p_trend": {"ko": "장기 추세: 종가가 200일선 {abv} · 250일 고저 범위의 {pos}% 위치 · 50일선이 200일선 {a50txt} → 추세 점수 {trend}.",
                 "en": "Long-term trend: close {abv} the 200-day MA · {pos}% of the 250-day range · 50-day MA {a50txt} the 200-day MA → trend score {trend}.",
                 "ja": "長期トレンド：終値は200日線の{abv}・250日高安レンジの{pos}%位置・50日線は200日線の{a50txt} → トレンドスコア {trend}。",
@@ -263,7 +263,7 @@ PY = {
                    "en": "Leveraged · inverse: volatility decay can deepen losses over time, so the tier is capped at B and the track record only uses the 60-day horizon.",
                    "ja": "レバレッジ・インバース：変動性減価で長期保有の損失が拡大し得るため、ティアは上限Bで60取引日の実績のみで検証します。",
                    "zh": "杠杆·反向：波动损耗可能在长期持有时放大损失，因此分级最高B级并仅以60交易日战绩检验。",
-                   "id": "Leverage · inverse: peluruhan volatilitas dapat memperbesar kerugian, sehingga tieri dibatasi B dan rekam jejak hanya memakai horizon 60 hari."},
+                   "id": "Leverage · inverse: peluruhan volatilitas dapat memperbesar kerugian, sehingga tier dibatasi B dan rekam jejak hanya memakai horizon 60 hari."},
     # 성적표
     "captured": {"ko": "B상한 적용", "en": "B cap applied", "ja": "B上限適用", "zh": "应用B上限", "id": "Batas B diterapkan"},
     "badge_lev": {"ko": "레버리지 · 최대 B", "en": "Leveraged · B cap", "ja": "レバレッジ · 上限B", "zh": "杠杆 · 最高B", "id": "Leverage · maks B"},
@@ -273,24 +273,24 @@ PY = {
                 "en": "Tier snapshots are recorded every trading day and settled as a simple hold: 120 trading days for standard ETFs and 60 trading days for leveraged/inverse ETFs. Returns use dividend-reinvested adjusted closes.",
                 "ja": "毎取引日にティアのスナップショットを記録し、一般ETFは120取引日・レバレッジ/インバースは60取引日の単純保有（満了精算）で検証します。リターンは配当再投資の調整終値基準です。",
                 "zh": "每个交易日记录分级快照，普通ETF按120个交易日、杠杆/反向按60个交易日简单持有（到期结算）检验。收益按股息再投资调整收盘价计算。",
-                "id": "Snapshot tieri dicatat setiap hari bursa dan diselesaikan sebagai hold sederhana: 120 hari bursa untuk ETF biasa dan 60 hari bursa untuk leverage/inverse. Return memakai penutupan disesuaikan."},
+                "id": "Snapshot tier dicatat setiap hari bursa dan diselesaikan sebagai hold sederhana: 120 hari bursa untuk ETF biasa dan 60 hari bursa untuk leverage/inverse. Return memakai penutupan disesuaikan."},
     "tr_since": {"ko": "시드 {d}부터 · 스냅샷 {n}일", "en": "Seed from {d} · {n} snapshot days", "ja": "シード {d}から · スナップショット {n}日", "zh": "种子自 {d} · 快照 {n}日", "id": "Seed sejak {d} · {n} hari snapshot"},
     "tr_update": {"ko": "갱신 {t}", "en": "Updated {t}", "ja": "更新 {t}", "zh": "更新 {t}", "id": "Diperbarui {t}"},
     "tr_rules_title": {"ko": "트래킹 규칙", "en": "Tracking rules", "ja": "トラッキングルール", "zh": "追踪规则", "id": "Aturan pelacakan"},
-    "tr_rule_1": {"ko": "신호: 매 거래일 종가 기준 전 종목 등급 스냅샷(진입가 = 해당 종가).", "en": "Signal: every trading day's close, a tier snapshot for every ETF (entry = that close).", "ja": "シグナル：毎取引日の終値で全銘柄のティアをスナップショット（エントリー＝その終値）。", "zh": "信号：每个交易日收盘，全部ETF的分级快照（入场价=该收盘价）。", "id": "Sinyal: setiap penutupan hari bursa, snapshot tieri semua ETF (entri = penutupan itu)."},
+    "tr_rule_1": {"ko": "신호: 매 거래일 종가 기준 전 종목 등급 스냅샷(진입가 = 해당 종가).", "en": "Signal: every trading day's close, a tier snapshot for every ETF (entry = that close).", "ja": "シグナル：毎取引日の終値で全銘柄のティアをスナップショット（エントリー＝その終値）。", "zh": "信号：每个交易日收盘，全部ETF的分级快照（入场价=该收盘价）。", "id": "Sinyal: setiap penutupan hari bursa, snapshot tier semua ETF (entri = penutupan itu)."},
     "tr_rule_2": {"ko": "정산: 일반 ETF는 진입 후 120거래일, 레버리지·인버스는 60거래일째 조정 종가로 단순 보유 만료 정산.", "en": "Settlement: simple hold to the adjusted close 120 trading days later (60 for leveraged/inverse).", "ja": "精算：一般ETFは120取引日後、レバレッジ・インバースは60取引日後の調整終値で単純保有として満了精算。", "zh": "结算：普通ETF为入场后第120个交易日、杠杆/反向为第60个交易日的调整收盘价，简单持有到期结算。", "id": "Penyelesaian: hold sederhana ke penutupan disesuaikan 120 hari bursa kemudian (60 untuk leverage/inverse)."},
     "tr_rule_3": {"ko": "수익률 = (만기 조정 종가 ÷ 진입 조정 종가 − 1) × 100 · 승률 = 수익률 > 0 비중.", "en": "Return = (exit adjusted close ÷ entry adjusted close − 1) × 100 · win rate = share of observations with return > 0.", "ja": "リターン =（満了調整終値 ÷ エントリー調整終値 − 1）× 100 · 勝率 = リターン > 0 の割合。", "zh": "收益 =（到期调整收盘价 ÷ 入场调整收盘价 − 1）× 100 · 胜率 = 收益 > 0 的占比。", "id": "Return = (penutupan disesuaikan akhir ÷ penutupan disesuaikan awal − 1) × 100 · win rate = porsi return > 0."},
-    "tr_rule_4": {"ko": "레버리지·인버스는 최대 B등급 상한 · 매일 스냅샷이 겹쳐(중첩) 있어 통계적 독립성은 없습니다.", "en": "Leveraged/inverse ETFs are capped at tier B · overlapping daily snapshots are not statistically independent.", "ja": "レバレッジ・インバースは上限B · 毎日のスナップショットは重複しており統計的に独立ではありません。", "zh": "杠杆·反向最高B级 · 每日快照相互重叠，不具统计独立性。", "id": "ETF leverage/inverse dibatasi tieri B · snapshot harian saling tumpang tindih, tidak independen secara statistik."},
+    "tr_rule_4": {"ko": "레버리지·인버스는 최대 B등급 상한 · 매일 스냅샷이 겹쳐(중첩) 있어 통계적 독립성은 없습니다.", "en": "Leveraged/inverse ETFs are capped at tier B · overlapping daily snapshots are not statistically independent.", "ja": "レバレッジ・インバースは上限B · 毎日のスナップショットは重複しており統計的に独立ではありません。", "zh": "杠杆·反向最高B级 · 每日快照相互重叠，不具统计独立性。", "id": "ETF leverage/inverse dibatasi tier B · snapshot harian saling tumpang tindih, tidak independen secara statistik."},
     "tr_kpi_total": {"ko": "누적 관측", "en": "Observations", "ja": "累積観測", "zh": "累计观测", "id": "Observasi"},
     "tr_kpi_closed": {"ko": "만기 정산", "en": "Settled", "ja": "満了精算", "zh": "到期结算", "id": "Selesai"},
     "tr_kpi_open": {"ko": "진행 중", "en": "Open", "ja": "進行中", "zh": "进行中", "id": "Terbuka"},
     "tr_kpi_avg": {"ko": "만기 평균 수익률", "en": "Avg settled return", "ja": "満了平均リターン", "zh": "到期平均收益", "id": "Rata-rata return selesai"},
     "tr_kpi_win": {"ko": "만기 승률", "en": "Settled win rate", "ja": "満了勝率", "zh": "到期胜率", "id": "Win rate selesai"},
-    "tr_tab_grades": {"ko": "등급별 성과", "en": "By tier", "ja": "ティア別成果", "zh": "按分级", "id": "Per tieri"},
+    "tr_tab_grades": {"ko": "등급별 성과", "en": "By tier", "ja": "ティア別成果", "zh": "按分级", "id": "Per tier"},
     "tr_tab_group": {"ko": "자산군별 성과", "en": "By asset class", "ja": "資産クラス別成果", "zh": "按资产类别", "id": "Per kelas aset"},
     "tr_tab_open": {"ko": "진행 중(OPEN)", "en": "Open", "ja": "進行中(OPEN)", "zh": "进行中(OPEN)", "id": "Terbuka (OPEN)"},
     "tr_tab_closed": {"ko": "만기 완료", "en": "Settled", "ja": "満了完了", "zh": "到期完成", "id": "Selesai"},
-    "tr_col_grade": {"ko": "등급", "en": "Tier", "ja": "ティア", "zh": "分级", "id": "Tieri"},
+    "tr_col_grade": {"ko": "등급", "en": "Tier", "ja": "ティア", "zh": "分级", "id": "Tier"},
     "tr_col_group": {"ko": "자산군", "en": "Asset class", "ja": "資産クラス", "zh": "资产类别", "id": "Kelas aset"},
     "tr_col_market": {"ko": "시장", "en": "Market", "ja": "市場", "zh": "市场", "id": "Pasar"},
     "tr_col_n": {"ko": "관측", "en": "Obs.", "ja": "観測", "zh": "观测", "id": "Obs."},
@@ -310,7 +310,7 @@ PY = {
                   "en": "A tier snapshot is recorded every trading day's close and settled as a simple hold — 120 trading days for standard ETFs, 60 for leveraged/inverse. Results are published every day, good or bad.",
                   "ja": "毎取引日の終値基準でティアのスナップショットを記録し、一般ETFは120取引日・レバレッジ/インバースは60取引日の単純保有で満了精算します。結果の良し悪しにかかわらず毎日そのまま公開します。",
                   "zh": "每个交易日收盘记录分级快照，普通ETF按120个交易日、杠杆/反向按60个交易日简单持有到期结算。无论结果好坏，每天如实公布。",
-                  "id": "Snapshot tieri dicatat pada setiap penutupan hari bursa dan diselesaikan sebagai hold sederhana — 120 hari bursa untuk ETF biasa, 60 hari untuk leverage/inverse. Hasil dipublikasikan setiap hari, baik maupun buruk."},
+                  "id": "Snapshot tier dicatat pada setiap penutupan hari bursa dan diselesaikan sebagai hold sederhana — 120 hari bursa untuk ETF biasa, 60 hari untuk leverage/inverse. Hasil dipublikasikan setiap hari, baik maupun buruk."},
     "tr_kpi_open_win": {"ko": "진행 중 승률", "en": "Open win rate", "ja": "進行中勝率", "zh": "进行中胜率", "id": "Win rate terbuka"},
     "tr_kpi_open_avg": {"ko": "진행 중 평균 수익률", "en": "Open avg return", "ja": "進行中平均リターン", "zh": "进行中平均收益", "id": "Rata-rata return terbuka"},
     "tr_chart_title": {"ko": "한눈에 보는 성적", "en": "Results at a glance", "ja": "一目でわかる実績", "zh": "战绩一览", "id": "Hasil sekilas"},
@@ -318,9 +318,9 @@ PY = {
                     "en": "Average return and win rate by asset class, tier and market. Settled observations by default; toggle to mark-to-market open positions.",
                     "ja": "資産クラス・ティア・市場別の平均リターンと勝率。満了精算済みの観測が基準で、進行中（評価損益）に切り替えられます。",
                     "zh": "按资产类别、分级、市场的平均收益与胜率。默认使用到期结算观测，可切换为进行中（浮动盈亏）。",
-                    "id": "Rata-rata return dan win rate per kelas aset, tieri, dan pasar. Default observasi selesai; beralih ke posisi terbuka (mark-to-market)."},
+                    "id": "Rata-rata return dan win rate per kelas aset, tier, dan pasar. Default observasi selesai; beralih ke posisi terbuka (mark-to-market)."},
     "tr_chart_group": {"ko": "자산군별", "en": "By asset class", "ja": "資産クラス別", "zh": "按资产类别", "id": "Per kelas aset"},
-    "tr_chart_grade": {"ko": "등급별", "en": "By tier", "ja": "ティア別", "zh": "按分级", "id": "Per tieri"},
+    "tr_chart_grade": {"ko": "등급별", "en": "By tier", "ja": "ティア別", "zh": "按分级", "id": "Per tier"},
     "tr_chart_market": {"ko": "시장별", "en": "By market", "ja": "市場別", "zh": "按市场", "id": "Per pasar"},
     "tr_mode_settled": {"ko": "만기 정산", "en": "Settled (120D / 60D)", "ja": "満了精算（120日/60日）", "zh": "到期结算（120日/60日）", "id": "Selesai (120H / 60H)"},
     "tr_mode_open": {"ko": "진행 중 평가", "en": "Open (mark-to-market)", "ja": "進行中（評価損益）", "zh": "进行中（浮动盈亏）", "id": "Terbuka (mark-to-market)"},
@@ -336,8 +336,8 @@ PY = {
     "tr_count": {"ko": "{shown} / {total}건 표시", "en": "{shown} of {total} shown", "ja": "{shown} / {total}件を表示", "zh": "显示 {shown} / {total} 条", "id": "{shown} dari {total} ditampilkan"},
     "tr_disc_title": {"ko": "해석 시 유의사항", "en": "How to read this record", "ja": "解釈上の注意", "zh": "解读须知", "id": "Cara membaca rekam jejak ini"},
     "loading_etf": {"ko": "ETF 데이터를 불러오는 중…", "en": "Loading ETF data…", "ja": "ETFデータを読み込み中…", "zh": "正在加载ETF数据…", "id": "Memuat data ETF…"},
-    "tr_short": {"ko": "오늘 지지 참고대 진입 {n}종목", "en": "Today's Support Zone entries: {n}", "ja": "本日のサポートゾーン新規 {n}종목", "zh": "今日支撑区新进 {n}只", "id": "Entri Support Zone hari ini: {n}"},
-    "tr_short_go": {"ko": "성적표 LIVE 보기", "en": "View Track Record LIVE", "ja": "実績 LIVE を見る", "zh": "查看战绩 LIVE", "id": "Lihat Track Record LIVE"},
+    "tr_short": {"ko": "오늘 전 시장 지지 참고대 진입 {n}종목", "en": "Today's Support Zone entries · all markets: {n}", "ja": "本日 全市場サポートゾーン新規 {n}銘柄", "zh": "今日全市场支撑区新进 {n}只", "id": "Entri Support Zone hari ini · semua pasar: {n}"},
+    "tr_short_go": {"ko": "성적표 보기", "en": "View Track Record", "ja": "実績を見る", "zh": "查看战绩", "id": "Lihat Rekam Jejak"},
     "tr_new_badge": {"ko": "오늘 성적표 신규 진입", "en": "New in today's track record", "ja": "本日の実績に新規登場", "zh": "今日战绩新进", "id": "Baru di track record hari ini"},
 }
 
@@ -437,7 +437,7 @@ def head_html(title, desc, canonical, boot, og_title=None, og_desc=None, page_ty
 <meta name="description" content="{esc(desc)}">
 <link rel="canonical" href="{esc(canonical)}">
 <meta property="og:type" content="{page_type}">
-<meta property="og:site_name" content="Stocktier ETF">
+<meta property="og:site_name" content="StockTier ETF">
 <meta property="og:title" content="{ogt}">
 <meta property="og:description" content="{ogd}">
 <meta property="og:url" content="{esc(canonical)}">
@@ -452,15 +452,26 @@ def head_html(title, desc, canonical, boot, og_title=None, og_desc=None, page_ty
 <meta name="twitter:title" content="{ogt}">
 <meta name="twitter:description" content="{ogd}">
 <meta name="twitter:image" content="{DOMAIN}/og-cover.png">
-<link rel="icon" href="/favicon.ico" sizes="any">
-<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
-<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="icon" href="/favicon.ico?v=2" sizes="any">
+<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png?v=2">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=2">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2">
 <link rel="stylesheet" href="/etf/assets/etf.css">
 <script defer src="/etf/assets/etf.js"></script>
 <script id="etf-boot" type="application/json">{boot_json}</script>
 </head>
 <body>"""
+
+
+def _etf_base_dates():
+    """시장별 최근 거래일 기준일 — 홈 기준일 옆 지연·휴장 배지 계산용."""
+    out = {}
+    for mk in U.MARKET_TABS:
+        d = _load(os.path.join(DATA, f"{mk.lower()}_latest.json"), {}) or {}
+        bd = (d.get("meta") or {}).get("base_date")
+        if bd:
+            out[mk] = bd
+    return out
 
 
 def boot_obj():
@@ -479,6 +490,19 @@ def boot_obj():
         "tabs": U.MARKET_TABS,
         "active": U.ACTIVE_MARKETS,
         "enNames": KR_EN_NAMES,
+        "marketNames": {
+            "US": {"ko": "미국", "en": "United States", "ja": "米国", "zh": "美国", "id": "Amerika Serikat"},
+            "AU": {"ko": "호주", "en": "Australia", "ja": "オーストラリア", "zh": "澳大利亚", "id": "Australia"},
+            "CA": {"ko": "캐나다", "en": "Canada", "ja": "カナダ", "zh": "加拿大", "id": "Kanada"},
+            "HK": {"ko": "홍콩", "en": "Hong Kong", "ja": "香港", "zh": "香港", "id": "Hong Kong"},
+            "EU": {"ko": "유럽 (영국·스위스 포함)", "en": "Europe (incl. UK/CH)", "ja": "欧州（英国・スイス含む）", "zh": "欧洲（含英国·瑞士）", "id": "Eropa (termasuk Inggris/Swiss)"},
+            "ID": {"ko": "인도네시아", "en": "Indonesia", "ja": "インドネシア", "zh": "印度尼西亚", "id": "Indonesia"},
+            "IN": {"ko": "인도", "en": "India", "ja": "インド", "zh": "印度", "id": "India"},
+            "JP": {"ko": "일본", "en": "Japan", "ja": "日本", "zh": "日本", "id": "Jepang"},
+            "KR": {"ko": "한국", "en": "Korea", "ja": "韓国", "zh": "韩国", "id": "Korea"},
+            "TW": {"ko": "대만", "en": "Taiwan", "ja": "台湾", "zh": "台湾", "id": "Taiwan"},
+        },
+        "baseDates": _etf_base_dates(),
     }
 
 
@@ -490,18 +514,19 @@ def header_html(active=None, spans=True):
         c = f' class="{cls}"' if cls else ""
         return f'<a href="{href}"{cur}{c}>{inner}</a>'
     tr_cur = ' aria-current="page"' if active == "track" else ""
+    tr_badge = "".join(f'<span data-lang="{lg}">{esc(PY["nav_live"][lg])}</span>' for lg in LANGS)
     tr_live = (f'<a href="/etf/track-record/" class="tr-live"{tr_cur}>{sp("nav_track")}'
-               f'<span class="tr-live-badge" aria-hidden="true"><i></i>LIVE</span></a>')
+               f'<span class="tr-live-badge" aria-hidden="true"><i></i>{tr_badge}</span></a>')
     lang_btns = "".join(
         f'<button type="button" data-set-lang="{lg}" aria-pressed="{"true" if lg == "en" else "false"}">{lg.upper()}</button>'
         for lg in ("en", "ko", "ja", "zh", "id"))
     return f"""<header class="top">
   <div class="top-row">
-    <a class="brand" href="/etf/" aria-label="Stocktier ETF">
+    <a class="brand" href="/etf/" aria-label="StockTier ETF">
       <span class="brand-mark has-logo" aria-hidden="true"><img src="/logo.png" alt="" width="34" height="34" decoding="async"></span>
       <span class="brand-text"><span class="wordmark"><span class="wm-main">STOCKTIER</span><span class="wm-global">ETF</span></span><span class="site">stocktierglobal.com/etf</span></span>
     </a>
-    <a class="brand-switch" href="/" aria-label="Stocktier Global — stock tier board"><span>{sp('switch_stock')}</span><span class="ar" aria-hidden="true">↗</span></a>
+    <a class="brand-switch" href="/" aria-label="StockTier Global — stock tier board"><span>{sp('switch_stock')}</span><span class="ar" aria-hidden="true">↗</span></a>
     <div class="lang-switch" role="group" aria-label="Language">{lang_btns}</div>{THEME_BTN}
   </div>
   <nav class="main-nav" aria-label="Site menu">
@@ -537,14 +562,14 @@ def footer_html():
         lbl = "".join(f'<span data-lang="{lg}">{esc(PY[key][lg])}</span>' for lg in LANGS)
         parts.append(f'<a href="{href}">{lbl}</a>')
     parts.append('<a href="/etf/privacy/"><span data-lang="ko">개인정보처리방침</span><span data-lang="en">Privacy</span><span data-lang="ja">プライバシー</span><span data-lang="zh">隐私政策</span><span data-lang="id">Privasi</span></a>')
-    parts.append('<a href="/"><span data-lang="ko">주식 티어 ↗</span><span data-lang="en">Stock tiers ↗</span><span data-lang="ja">株式ティア ↗</span><span data-lang="zh">股票分级 ↗</span><span data-lang="id">Tieri saham ↗</span></a>')
+    parts.append('<a href="/"><span data-lang="ko">주식 티어 ↗</span><span data-lang="en">Stock tiers ↗</span><span data-lang="ja">株式ティア ↗</span><span data-lang="zh">股票分级 ↗</span><span data-lang="id">Tier saham ↗</span></a>')
     nav = '<span class="fn-dot" aria-hidden="true">·</span>'.join(parts)
     nav += '<span class="fn-dot" aria-hidden="true">·</span><a href="https://x.com/Stocktierglobal" target="_blank" rel="noopener noreferrer">𝕏 @Stocktierglobal</a>'
     return f"""<footer class="foot">
   <nav class="foot-nav" aria-label="Site links">
     {nav}
   </nav>
-  <p class="disclaimer">© 2026 Stocktier Global · Stocktier ETF · stocktierglobal.com/etf/</p>
+  <p class="disclaimer">© 2026 StockTier Global · StockTier ETF · stocktierglobal.com/etf/</p>
 </footer>"""
 
 
@@ -680,8 +705,8 @@ def build_home(boot, counts=None):
     counts = counts or {}
     total = sum(counts.values()) if counts else 535
     mk_txt = "US 120 · KR 60 · AU 50 · CA 50 · HK 30 · EU 60 · IN 45 · JP 60 · TW 60"
-    title = f"Stocktier ETF — Global ETF Quantitative Tier Board (9 markets · {total} ETFs)"
-    desc = (f"Stocktier ETF — {total} ETFs across nine markets ({mk_txt}) scored every day with the v8 TrendFlow 95:5 engine inside each asset class. "
+    title = f"StockTier ETF — Global ETF Quantitative Tier Board (9 markets · {total} ETFs)"
+    desc = (f"StockTier ETF — {total} ETFs across nine markets ({mk_txt}) scored every day with the v8 TrendFlow 95:5 engine inside each asset class. "
             "S·A·B·C tiers, light-theme reference range bar, 5 unified scores, 1080×1350 scorecard PNG and a 120-day (leverage 60-day) track record. 5 languages.")
     canonical = DOMAIN + "/etf/"
     search_svg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>'
@@ -690,7 +715,7 @@ def build_home(boot, counts=None):
 {header_html(active='board', spans=True)}
   <div class="top-row2"><div class="country-switch" id="mkTabs" role="group" aria-label="Market"></div></div>
   <div class="index-bar" id="idxGrid" aria-label="Market indices"></div>
-  <div class="asof-line"><span class="dot-live" aria-hidden="true"></span><span id="asOf"></span></div>
+  <div class="asof-line"><span class="dot-live" aria-hidden="true"></span><span id="asOf"></span><span class="asof-delay" id="asOfDelay" hidden></span></div>
   <h1 class="home-title">{sp('home_h1')}</h1>
   <div class="grp-chips" id="grpChips" role="group" aria-label="Asset class"></div>
   <div class="toolbar">
@@ -799,7 +824,7 @@ def detail_page(item, market_data, boot):
     name_en = en_name(item)
     grade = item["grade"]
     score_s = fmt_score(item["score"])
-    title = f"{tk} {name_en} — {grade} Tier · {score_s} pts | Stocktier ETF"
+    title = f"{tk} {name_en} — {grade} Tier · {score_s} pts | StockTier ETF"
     desc = (f"{tk} ({name_en}) — v8 TrendFlow 95:5 score {score_s}, {grade} tier inside {U.GROUP_LABELS[item['group']]['en']}. "
             f"Expense ratio {fmt_fee(item.get('expense_ratio'))}, dividend yield {0 if item.get('dividend_yield') is None else item.get('dividend_yield')}%. "
             f"Reference range bar, five unified scores and the 120-day track record.")
@@ -993,8 +1018,8 @@ def detail_page(item, market_data, boot):
 def track_page(tr, boot):
     from etf_track_i18n import TR_I18N
     url = DOMAIN + "/etf/track-record/"
-    title = "ETF Support-Zone Study — Track Record | Stocktier ETF"
-    desc = ("Stocktier ETF support-zone study: every trading day the 535 ETFs across nine markets (US, Korea, Australia, Canada, "
+    title = "ETF Support-Zone Study — Track Record | StockTier ETF"
+    desc = ("StockTier ETF support-zone study: every trading day the 535 ETFs across nine markets (US, Korea, Australia, Canada, "
             "Hong Kong, Europe, India, Japan, Taiwan) whose close falls inside the "
             "support zone are recorded and settled at the close — WIN at +10%, LOSS at −10%, expiry at 120 days "
             "(60 for leveraged/inverse) — with reach rate and average return by market and tier.")
@@ -1321,7 +1346,7 @@ def validate(boot, markets, tr, urls):
     add("홈 순서 본 사이트와 통일 (등급 변동 박스 위 → 종목 리스트 아래 · 분포 → 숏컷 → 변동 → 결과줄 → 보드)", movers_first, f"moversBox {htxt.find('id=\"moversBox\"')} < resultLine {htxt.find('id=\"resultLine\"')} < grid {htxt.find('id=\"grid\"')}")
     # 상단 전환 버튼 · LIVE 성적표 · 서브페이지 5종 + 개인정보처리방침 내비
     nav_ok = all(x in htxt for x in ('class="brand-switch"', '주식 티어', 'class="tr-live"', 'tr-live-badge', '/etf/track-record/', '/etf/calculator/', '/etf/methodology/', '/etf/guides/', '/etf/glossary/', '/etf/about/', '/etf/contact/'))
-    add("ETF 헤더 (브랜드 옆 [주식 티어 ↗] · LIVE 성적표 · 서브페이지 내비 5종)", nav_ok, "brand-switch · tr-live · method/guides/glossary/about/contact")
+    add("ETF 헤더 (브랜드 옆 [주식 티어 ↗] · 추적중 성적표 · 서브페이지 내비 5종)", nav_ok, "brand-switch · tr-live · method/guides/glossary/about/contact")
     try:
         bm = re.search(r'<script id="etf-boot" type="application/json">(.*?)</script>', htxt, re.S)
         bj = json.loads(bm.group(1).replace("<\\/", "</"))

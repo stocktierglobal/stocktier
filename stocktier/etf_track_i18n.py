@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Stocktier ETF 성적표(/etf/track-record/) 5개국어 문구 — 본 사이트 /track-record/ 와 같은 구성의
+"""StockTier ETF 성적표(/etf/track-record/) 5개국어 문구 — 본 사이트 /track-record/ 와 같은 구성의
 지지 참고대 진입 정량 성적표(Support-Zone Study) 용어를 ETF 유니버스(9 markets · 535)에 맞춘 것."""
 
 _SMALL_KO = "표본 축적 중"
@@ -8,7 +8,7 @@ TR_I18N = {
     "ko": {
         "eyebrow": "TRACK RECORD · 지지 참고대 진입 정량 성적표",
         "heroTitle": "ETF 지지 참고대 진입 정량 성적표",
-        "heroLead": "Stocktier ETF는 9개국 535개 ETF(미국 120 · 한국 60 · 호주 50 · 캐나다 50 · 홍콩 30 · 유럽 60 · 인도 45 · 일본 60 · 대만 60) 중 매 거래일 종가가 지지 참고대(support_min ~ support_max) 안에 들어온 ETF를 미리 정한 규칙대로 기록하고 종가에서 정산하는 공개 검증(Support-Zone Study)입니다. 매매 신호가 아니며, 처음 정한 규칙과 모든 결과를 사후에 고치지 않고 그대로 공개합니다.",
+        "heroLead": "StockTier ETF는 9개국 535개 ETF(미국 120 · 한국 60 · 호주 50 · 캐나다 50 · 홍콩 30 · 유럽 60 · 인도 45 · 일본 60 · 대만 60) 중 매 거래일 종가가 지지 참고대(support_min ~ support_max) 안에 들어온 ETF를 미리 정한 규칙대로 기록하고 종가에서 정산하는 공개 검증(Support-Zone Study)입니다. 매매 신호가 아니며, 처음 정한 규칙과 모든 결과를 사후에 고치지 않고 그대로 공개합니다.",
         "metaUpdated": "최종 갱신 {when}",
         "metaBasis": "시장 데이터 {range}",
         "metaScanned": "{n}개 ETF 스캔",
@@ -117,7 +117,7 @@ TR_I18N = {
     "en": {
         "eyebrow": "TRACK RECORD · Forward Test",
         "heroTitle": "ETF Support-Zone Study — Track Record",
-        "heroLead": "Stocktier ETF records, every trading day, ETFs listed in nine markets (535: 535 ETFs across nine markets (120 US, 60 Korean, 50 Australian, 50 Canadian, 30 Hong Kong, 60 European, 45 Indian, 60 Japanese, 60 Taiwanese), 50 Australian, 50 Canadian, 30 Hong Kong, 60 European, 45 Indian, 60 Japanese, 60 Taiwanese) whose close falls inside their support zone (support_min – support_max) and settles each case at the close under rules fixed in advance. It is a public quantitative reference study (Support-Zone Study), not a trading signal service; nothing is rewritten afterwards.",
+        "heroLead": "StockTier ETF records, every trading day, ETFs listed in nine markets (535 ETFs: 120 US, 60 Korean, 50 Australian, 50 Canadian, 30 Hong Kong, 60 European, 45 Indian, 60 Japanese, 60 Taiwanese) whose close falls inside their support zone (support_min – support_max) and settles each case at the close under rules fixed in advance. It is a public quantitative reference study (Support-Zone Study), not a trading signal service; nothing is rewritten afterwards.",
         "metaUpdated": "Last updated {when}",
         "metaBasis": "Market data {range}",
         "metaScanned": "{n} ETFs scanned",
@@ -210,9 +210,9 @@ TR_I18N = {
         "rules5": "<b>Reach rate · average</b> — closed upper-bound reach rate = WIN ÷ (WIN + LOSS) × 100 (EXPIRED excluded). When fewer than 20 cases are closed, the ratio is not shown as a headline number; the card shows “Accumulating” with the win/loss counts as a small note. Closed average return averages realized WIN·LOSS·EXPIRED returns; open average return averages the current return of OPEN cases. The closed average return is also shown as “Accumulating” when fewer than 20 cases are closed (WIN+LOSS), with a small note of the figure and “shown from 20 closed”.",
         "rules6": "<b>Return color</b> — in Korean mode gain (+) red · loss (−) blue; in English mode gain (+) green · loss (−) red.",
         "rules7": "<b>Net-asset sort</b> — the list is ordered by approximate USD net assets (KR net assets converted at a fixed reference 1,400 KRW/USD), highest first, and the same order applies inside every market and tier filter.",
-        "rules8": "<b>Update</b> — refreshed after the US close (Tue–Sat 07:30 KST) and the Korean close (weekdays 18:10 KST); new support-zone entries and settlements follow right after. Figures and ranks on this page are as of the last-updated time shown above.",
+        "rules8": "<b>Update</b> — refreshed after the US close (Tue–Fri 17:30 ET) and the Korean close (weekdays 04:10 ET); new support-zone entries and settlements follow right after. Figures and ranks on this page are as of the last-updated time shown above.",
         "discTitle": "Important notice & disclaimer",
-        "discBody": "This tracking record is not a recommendation to buy or sell, nor investment advice. It objectively records and maintains reference data for verifying the accuracy of the Stocktier ETF quantitative model and for its ongoing improvement. All investment decisions and responsibility rest with the investor.",
+        "discBody": "This tracking record is not a recommendation to buy or sell, nor investment advice. It objectively records and maintains reference data for verifying the accuracy of the StockTier ETF quantitative model and for its ongoing improvement. All investment decisions and responsibility rest with the investor.",
         "mktUs": "US",
         "mktAu": "AU",
         "mktCa": "CA",
@@ -226,7 +226,7 @@ TR_I18N = {
     "ja": {
         "eyebrow": "TRACK RECORD · サポート帯エントリー定量実績",
         "heroTitle": "ETF サポート帯エントリー定量実績",
-        "heroLead": "Stocktier ETF は9か国535本のETF（9か国535本（米国120・韓国60・豪州50・カナダ50・香港30・欧州60・インド45・日本60・台湾60）・豪州50・カナダ50・香港30・欧州60・インド45・日本60・台湾60）のうち、毎取引日の終値がサポート参考帯（support_min〜support_max）に入ったETFを、あらかじめ定めたルールどおり記録し終値で決済する公開検証（Support-Zone Study）です。売買シグナルではなく、最初のルールとすべての結果を後から書き換えずにそのまま公開します。",
+        "heroLead": "StockTier ETF は9か国535本のETF（9か国535本（米国120・韓国60・豪州50・カナダ50・香港30・欧州60・インド45・日本60・台湾60）・豪州50・カナダ50・香港30・欧州60・インド45・日本60・台湾60）のうち、毎取引日の終値がサポート参考帯（support_min〜support_max）に入ったETFを、あらかじめ定めたルールどおり記録し終値で決済する公開検証（Support-Zone Study）です。売買シグナルではなく、最初のルールとすべての結果を後から書き換えずにそのまま公開します。",
         "metaUpdated": "最終更新 {when}",
         "metaBasis": "市場データ {range}",
         "metaScanned": "対象 {n}本のETF",
@@ -321,7 +321,7 @@ TR_I18N = {
         "rules7": "<b>純資産順</b> — 銘柄リストは米国ETFはドル建て純資産、韓国ETFはウォン建て純資産を固定参考為替レート（1,400ウォン/ドル）でUSD換算した概算値の大きい順で、市場・ティアフィルター内でも純資産順に並びます。",
         "rules8": "<b>更新</b> — 米国市場の閉場後（火〜土 07:30 KST）と韓国市場の閉場後（平日 18:10 KST）に自動更新され、更新直後に新しいサポート帯のエントリー記録と決済が続きます。表示の数値と順位は上部の「最終更新」時点のものです。",
         "discTitle": "投資上の注意・免責",
-        "discBody": "本トラッキング記録は売買の勧誘や投資助言ではありません。Stocktier ETF のクオンツモデルの正確性の検証および継続的なモデル改善のため、参考データを客観的に記録・維持するものです。すべての投資判断と責任は投資家ご本人にあります。",
+        "discBody": "本トラッキング記録は売買の勧誘や投資助言ではありません。StockTier ETF のクオンツモデルの正確性の検証および継続的なモデル改善のため、参考データを客観的に記録・維持するものです。すべての投資判断と責任は投資家ご本人にあります。",
         "mktUs": "米国",
         "mktAu": "豪州",
         "mktCa": "カナダ",
@@ -335,7 +335,7 @@ TR_I18N = {
     "zh": {
         "eyebrow": "TRACK RECORD · 支撑区进入量化战绩",
         "heroTitle": "ETF 支撑区进入量化战绩",
-        "heroLead": "Stocktier ETF 在9个市场535只ETF（美国120、韩国60、澳大利亚50、加拿大50、香港30、欧洲60、印度45、日本60、台湾60）中，每天按事先定好的规则，记录收盘落入支撑参考区（support_min ~ support_max）的ETF，并以收盘价结算，作为公开验证（Support-Zone Study）。它并非交易信号，最初定下的规则与所有结果都不会事后修改，原样公开。",
+        "heroLead": "StockTier ETF 在9个市场535只ETF（美国120、韩国60、澳大利亚50、加拿大50、香港30、欧洲60、印度45、日本60、台湾60）中，每天按事先定好的规则，记录收盘落入支撑参考区（support_min ~ support_max）的ETF，并以收盘价结算，作为公开验证（Support-Zone Study）。它并非交易信号，最初定下的规则与所有结果都不会事后修改，原样公开。",
         "metaUpdated": "最近更新 {when}",
         "metaBasis": "市场数据 {range}",
         "metaScanned": "扫描 {n} 只ETF",
@@ -430,7 +430,7 @@ TR_I18N = {
         "rules7": "<b>净资产排序</b> — 列表按美国ETF美元净资产、韩国ETF韩元净资产以固定参考汇率（1,400韩元/美元）折算为美元的近似值从高到低排列，在市场·等级筛选内同样按净资产排序。",
         "rules8": "<b>更新</b> — 美国市场收盘后（周二至周六 07:30 KST）与韩国市场收盘后（平日 18:10 KST）自动更新，更新后随即记录新的支撑区进入并结算。页面数值与排名均以上方“最近更新”时间为准。",
         "discTitle": "投资提示与免责声明",
-        "discBody": "本追踪记录不构成买入·卖出邀约或投资建议，而是为了验证 Stocktier ETF 量化模型的准确性并持续改进模型，客观地记录与维护参考数据。所有投资判断与责任均由投资者本人承担。",
+        "discBody": "本追踪记录不构成买入·卖出邀约或投资建议，而是为了验证 StockTier ETF 量化模型的准确性并持续改进模型，客观地记录与维护参考数据。所有投资判断与责任均由投资者本人承担。",
         "mktUs": "美国",
         "mktAu": "澳大利亚",
         "mktCa": "加拿大",
@@ -444,7 +444,7 @@ TR_I18N = {
     "id": {
         "eyebrow": "TRACK RECORD · Rekam Jejak Studi Zona Support",
         "heroTitle": "Rekam Jejak Studi Zona Support ETF",
-        "heroLead": "Stocktier ETF setiap hari perdagangan mencatat ETF di sembilan pasar (535: 535 ETF di sembilan pasar (120 AS, 60 Korea, 50 Australia, 50 Kanada, 30 Hong Kong, 60 Eropa, 45 India, 60 Jepang, 60 Taiwan), 50 Australia, 50 Kanada, 30 Hong Kong, 60 Eropa, 45 India, 60 Jepang, 60 Taiwan) yang harga penutupannya masuk ke zona support (support_min–support_max), lalu menyelesaikan setiap observasi pada harga penutupan dengan aturan yang sudah ditetapkan di awal. Ini adalah studi referensi kuantitatif publik (Support-Zone Study), bukan layanan sinyal trading; tidak ada yang diubah setelahnya.",
+        "heroLead": "StockTier ETF setiap hari perdagangan mencatat ETF di sembilan pasar (535 ETF: 120 AS, 60 Korea, 50 Australia, 50 Kanada, 30 Hong Kong, 60 Eropa, 45 India, 60 Jepang, 60 Taiwan) yang harga penutupannya masuk ke zona support (support_min–support_max), lalu menyelesaikan setiap observasi pada harga penutupan dengan aturan yang sudah ditetapkan di awal. Ini adalah studi referensi kuantitatif publik (Support-Zone Study), bukan layanan sinyal trading; tidak ada yang diubah setelahnya.",
         "metaUpdated": "Pembaruan terakhir {when}",
         "metaBasis": "Data pasar {range}",
         "metaScanned": "{n} ETF dipindai",
@@ -539,7 +539,7 @@ TR_I18N = {
         "rules7": "<b>Urutan aset bersih</b> — daftar diurutkan berdasarkan perkiraan aset bersih USD (aset bersih KR dikonversi dengan kurs referensi tetap 1.400 KRW/USD) dari terbesar, dan berlaku juga di dalam filter tiap pasar dan tier.",
         "rules8": "<b>Pembaruan</b> — diperbarui setelah penutupan pasar AS (Sel–Sab 07:30 KST) dan pasar Korea (hari kerja 18:10 KST); setelah itu entri zona support baru dan penyelesaian berjalan. Angka dan peringkat di halaman ini sesuai waktu terbaru di atas.",
         "discTitle": "Perhatian investasi & penyangkalan",
-        "discBody": "Catatan pelacakan ini bukan ajakan untuk membeli atau menjual, dan bukan nasihat investasi. Catatan ini secara objektif merekam dan memelihara data referensi untuk memverifikasi akurasi model kuantitatif Stocktier ETF serta perbaikan model secara berkelanjutan. Semua keputusan dan tanggung jawab investasi ada pada investor sendiri.",
+        "discBody": "Catatan pelacakan ini bukan ajakan untuk membeli atau menjual, dan bukan nasihat investasi. Catatan ini secara objektif merekam dan memelihara data referensi untuk memverifikasi akurasi model kuantitatif StockTier ETF serta perbaikan model secara berkelanjutan. Semua keputusan dan tanggung jawab investasi ada pada investor sendiri.",
         "mktUs": "AS",
         "mktAu": "Australia",
         "mktCa": "Kanada",

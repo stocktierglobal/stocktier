@@ -1,7 +1,7 @@
 {
-  "name": "Stocktier Global — Daily Quant Stock Tiers",
-  "short_name": "Stocktier",
-  "description": "Daily S·A·B·C quantitative tier board for 672 stocks across 10 markets — support, resistance and exit reference levels in 5 languages.",
+  "name": "StockTier Global — Daily Quant Stock Tiers",
+  "short_name": "StockTier",
+  "description": "Daily S·A·B·C quantitative tier board for 643 stocks across 10 markets — support, resistance and exit reference levels in 5 languages.",
   "id": "/",
   "start_url": "/",
   "scope": "/",
@@ -13,9 +13,9 @@
   "dir": "ltr",
   "categories": ["finance", "business"],
   "icons": [
-    { "src": "/favicon-192x192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "/favicon-512x512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
-    { "src": "/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }
+    { "src": "/favicon-192x192.png?v=2", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/favicon-512x512.png?v=2", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-maskable-512.png?v=2", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "/apple-touch-icon.png?v=2", "sizes": "180x180", "type": "image/png" }
   ]
 }

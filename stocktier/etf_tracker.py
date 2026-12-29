@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Stocktier ETF 성적표 트래커 — 지지 참고대 진입 정량 성적표 (본 사이트 signal_tracker/tracker.py 와 동일 로직).
+"""StockTier ETF 성적표 트래커 — 지지 참고대 진입 정량 성적표 (본 사이트 signal_tracker/tracker.py 와 동일 로직).
 
   python3 etf_tracker.py --update            # 정산 · 신규 진입 포착 → state + site/etf/data/track_record.json
   python3 etf_tracker.py --update --dry-run  # 저장 없이 결과만 출력
@@ -644,7 +644,7 @@ def run(data_dir: str = DATA_DIR, state_path: str = STATE, out_path: str = OUT,
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(description="Stocktier ETF 지지 참고대 진입 성적표 트래커")
+    ap = argparse.ArgumentParser(description="StockTier ETF 지지 참고대 진입 성적표 트래커")
     ap.add_argument("--update", action="store_true")
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--reset", action="store_true", help="누적 상태를 비우고 최신 데이터로 새로 시작")
