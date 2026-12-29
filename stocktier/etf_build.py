@@ -121,7 +121,7 @@ PY = {
     "nav_contact": {"ko": "문의", "en": "Contact", "ja": "お問い合わせ", "zh": "联系我们", "id": "Kontak"},
     "switch_stock": {"ko": "주식 티어", "en": "Stock tiers", "ja": "株式ティア", "zh": "股票分级", "id": "Tieri saham"},
     "nav_main": {"ko": "주식 티어 ↗", "en": "Stock tiers ↗", "ja": "株式ティア ↗", "zh": "股票分级 ↗", "id": "Tieri saham ↗"},
-    "home_h1": {"ko": "글로벌 ETF 정량 티어보드", "en": "Global ETF Quantitative Tier Board", "ja": "グローバルETF定量ティアボード", "zh": "全球ETF量化分级看板", "id": "Papan Tieri ETF Global"},
+    "home_h1": {"ko": "지금 추세·수급 셋업이 강한 ETF에 S를 줍니다.", "en": "S goes to ETFs with the strongest trend & flow setup right now.", "ja": "今のトレンド・需給セットアップが強いETFにSを付けます。", "zh": "把 S 给当下趋势与量能结构最强的 ETF。", "id": "S diberikan kepada ETF dengan setup tren & arus terkuat saat ini."},
     "nav_live": {"ko": "LIVE", "en": "LIVE", "ja": "LIVE", "zh": "LIVE", "id": "LIVE"},
     "back": {"ko": "ETF 티어보드", "en": "ETF tier board", "ja": "ETFティアボード", "zh": "ETF分级看板", "id": "Papan tieri ETF"},
     "asof": {"ko": "기준일 {d}", "en": "As of {d}", "ja": "基準日 {d}", "zh": "基准日 {d}", "id": "Per {d}"},
@@ -263,6 +263,7 @@ PY = {
                    "id": "Leverage · inverse: peluruhan volatilitas dapat memperbesar kerugian, sehingga tieri dibatasi B dan rekam jejak hanya memakai horizon 60 hari."},
     # 성적표
     "captured": {"ko": "B상한 적용", "en": "B cap applied", "ja": "B上限適用", "zh": "应用B上限", "id": "Batas B diterapkan"},
+    "badge_lev": {"ko": "레버리지 · 최대 B", "en": "Leveraged · B cap", "ja": "レバレッジ · 上限B", "zh": "杠杆 · 最高B", "id": "Leverage · maks B"},
     "tr_kicker": {"ko": "TRACK RECORD", "en": "TRACK RECORD", "ja": "TRACK RECORD", "zh": "TRACK RECORD", "id": "TRACK RECORD"},
     "tr_title": {"ko": "ETF 성적표", "en": "ETF Track Record", "ja": "ETF実績", "zh": "ETF战绩", "id": "Rekam Jejak ETF"},
     "tr_lead": {"ko": "등급 스냅샷을 매 거래일 기록하고, 일반 ETF는 120거래일·레버리지·인버스는 60거래일 단순 보유(만료 정산)로 검증합니다. 수익률은 배당 재투자 조정 종가 기준입니다.",
@@ -460,7 +461,7 @@ def boot_obj():
                 "bond_relative": U.BADGE_BOND,
                 "commodity_risk": U.BADGE_COMMODITY,
                 "leverage_risk": U.BADGE_LEVERAGE,
-                "leverage_cap": U.BADGE_LEVERAGE_CAP,
+                "leverage_cap": PY["badge_lev"],
                 "captured": PY["captured"],
             },
         },
@@ -541,9 +542,19 @@ def grade_badge(g, cls=""):
 
 
 def badge_html(b):
-    labels = {"bond_relative": U.BADGE_BOND, "commodity_risk": U.BADGE_COMMODITY, "leverage_risk": U.BADGE_LEVERAGE, "leverage_cap": U.BADGE_LEVERAGE_CAP, "captured": PY["captured"]}[b]
+    labels = {"bond_relative": U.BADGE_BOND, "commodity_risk": U.BADGE_COMMODITY, "leverage_risk": U.BADGE_LEVERAGE, "leverage_cap": PY["badge_lev"], "captured": PY["captured"]}[b]
     spans = "".join(f'<span data-lang="{lg}">{esc(labels[lg])}</span>' for lg in LANGS)
     return f'<span class="badge {b}">{spans}</span>'
+
+
+def compact_badges(badges):
+    """레버리지·인버스 배지는 '레버리지 · 최대 B' 1개로 통합(leverage_risk+leverage_cap+captured → leverage_cap)."""
+    out = []
+    for b in (badges or []):
+        k = "leverage_cap" if b in ("leverage_risk", "leverage_cap", "captured") else b
+        if k not in out:
+            out.append(k)
+    return out
 
 
 def pct_close(n):
@@ -609,13 +620,14 @@ def range_bar_html(item):
     <span class="rb-range">{sp('rb_range')}</span>
   </div>
   <div class="rb-stage">
+    <div class="rb-nowcap" data-anchor="{pNow:.4f}" style="left:{pNow * 100:.2f}%"><span class="rb-nowcap-lab">{sp('rb_now')}</span><span class="rb-nowcap-px">{fmt_price(rg['now'], cur, dec)}</span></div>
     <div class="rb-glow" style="background:{grad}"></div>
     <div class="rb-track" style="background:{grad}"></div>
     <div class="rb-band" style="left:{pLo * 100:.2f}%;width:{max(0.0, (pHi - pLo) * 100):.2f}%"></div>
     <span class="rb-pt rb-exit" style="left:0%"></span>
     <span class="rb-pt rb-sup" style="left:{pAvg * 100:.2f}%"></span>
     <span class="rb-pt rb-res" style="left:100%"></span>
-    <span class="rb-pt rb-now" style="left:{pNow * 100:.2f}%"><span class="rb-halo"></span><span class="rb-core"></span><span class="rb-now-badge">NOW</span></span>
+    <span class="rb-pt rb-now" style="left:{pNow * 100:.2f}%"><span class="rb-halo"></span><span class="rb-core"></span></span>
   </div>
   <div class="rb-labels">
     <div class="rb-lab rb-exit" data-role="exit" data-anchor="0" data-align="left">
@@ -626,12 +638,7 @@ def range_bar_html(item):
     <div class="rb-lab rb-sup" data-role="sup" data-anchor="{pAvg:.4f}" data-align="center">
       <span class="rb-chip"><i></i>{sp('rb_sup')}</span>
       <span class="rb-price{' rb-sm' if not single else ''}">{esc(sup_txt)}</span>
-      <span class="rb-sub">{sup_sub if single else sup_sub}</span>
-    </div>
-    <div class="rb-lab rb-now" data-role="now" data-anchor="{pNow:.4f}" data-align="center">
-      <span class="rb-chip"><i></i>{sp('rb_now')}</span>
-      <span class="rb-price">{fmt_price(rg['now'], cur, dec)}</span>
-      <span class="rb-sub">{sp('rb_base')}</span>
+      <span class="rb-sub">{sup_sub}</span>
     </div>
     <div class="rb-lab rb-res" data-role="res" data-anchor="1" data-align="right">
       <span class="rb-chip"><i></i>{sp('rb_res')}</span>
@@ -808,8 +815,8 @@ def detail_page(item, market_data, boot):
     grp_lbl = U.GROUP_LABELS[item["group"]]
     catsp = "".join(f'<span data-lang="{lg}">{esc(cat_lbl[lg])}</span>' for lg in LANGS)
     grpsp = "".join(f'<span data-lang="{lg}">{esc(grp_lbl[lg])}</span>' for lg in LANGS)
-    theme_html = "" if all(cat_lbl[lg] == grp_lbl[lg] for lg in LANGS) else f'<span class="badge theme">{catsp}</span>'
-    badges_html = "".join(badge_html(b) for b in item.get("badges", []))
+    theme_html = "" if cat_lbl["ko"] == grp_lbl["ko"] else f'<span class="badge theme">{catsp}</span>'
+    badges_html = "".join(badge_html(b) for b in compact_badges(item.get("badges", [])))
     atr_pct = ind.get("atr_pct")
     vol_html = ""
     if atr_pct is not None:
@@ -847,6 +854,13 @@ def detail_page(item, market_data, boot):
             prev_line += f' · {sign}{fmt_price(abs(float(chg)), item["currency"], item["decimals"])}'
     share_text = f"{tk} ({name_en}) · {grade} tier {score_s} pts"
     share_href = "https://x.com/intent/post?text=" + urllib.parse.quote(share_text) + "&url=" + urllib.parse.quote(url)
+    # 한국(KR) ETF는 종목명을 크고 진하게 · 6자리 종목코드를 아래에 작고 연하게 (본 사이트 한국 주식 상세 카드와 동일). US는 티커 크게 유지.
+    if mk == "KR":
+        head_name = f'<h1 class="card-name kr">{nm_span(item)}</h1>\n        <div class="card-subname card-code">{esc(tk)}</div>'
+        exch_txt = esc(mk)
+    else:
+        head_name = f'<h1 class="card-name">{esc(tk)}</h1>\n        <div class="card-subname">{nm_span(item)}</div>'
+        exch_txt = f'{esc(mk)} · {esc(tk)}'
     body = f"""<main class="detail-inner" id="detail">
   <div class="detail-top">
     <a class="back" href="/etf/" aria-label="ETF tier board"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg><span>{sp('back')}</span></a>
@@ -865,9 +879,8 @@ def detail_page(item, market_data, boot):
   <article class="card {esc(grade)}" id="card" aria-label="ETF scorecard">
     <div class="card-head">
       <div class="card-left">
-        <div class="card-eyebrow"><span class="brandline">STOCKTIER ETF</span><span class="sep"></span><span class="exch mono">{esc(mk)} · {esc(tk)}</span></div>
-        <h1 class="card-name">{esc(tk)}</h1>
-        <div class="card-subname">{nm_span(item)}</div>
+        <div class="card-eyebrow"><span class="brandline">STOCKTIER ETF</span><span class="sep"></span><span class="exch mono">{exch_txt}</span></div>
+        {head_name}
         <div class="card-badges"><span class="badge">{grpsp}</span>{theme_html}{badges_html}{vol_html}{move_html}</div>
         <div class="card-price-row"><span class="card-price">{fmt_price(item['close'], item['currency'], item['decimals'])}</span><span class="card-chg {pc_cls}">{arrow} {fmt_pct(pc)}</span></div>
         <div class="card-sub">{prev_line}</div>
@@ -1156,11 +1169,14 @@ def validate(boot, markets, tr, urls):
                 titles[m.group(1)] = tk
             if not all(f'data-lang="{lg}"' in txt for lg in LANGS):
                 bad_lang.append(tk)
-            if f'<h1 class="card-name">{tk}</h1>' not in txt:
+            if mk == "KR":
+                if '<h1 class="card-name kr">' not in txt or f'<div class="card-subname card-code">{tk}</div>' not in txt:
+                    bad_h1.append(tk)
+            elif f'<h1 class="card-name">{tk}</h1>' not in txt:
                 bad_h1.append(tk)
             if txt.count('class="ubar" data-key') != 5 or txt.count('class="ubar-fill"') != 5:
                 bad_ubar.append(tk)
-            if txt.count('class="rb-lab ') != 4:
+            if txt.count('class="rb-lab ') != 3 or 'class="rb-nowcap"' not in txt or 'rb-now-badge' in txt:
                 bad_rb.append(tk)
             if 'id="saveBtn"' not in txt or 'id="shareXBtn"' not in txt or 'id="copyBtn"' not in txt:
                 bad_cta.append(tk)
@@ -1182,9 +1198,9 @@ def validate(boot, markets, tr, urls):
     add("GA4 단일 삽입(G-6FMZCMGSNY)", not bad_ga, f"{total - len(bad_ga)}/{total}")
     add("고유 title · meta description", not bad_title, f"title {len(titles)}종 · 이상 {len(bad_title)}")
     add("5개국어 정적 본문(ko·en·ja·zh·id data-lang)", not bad_lang, f"{total - len(bad_lang)}/{total}")
-    add("H1 티커 · 등급 배지 · etf-item JSON 정합", not bad_h1 and not bad_grade and not bad_item,
+    add("H1(KR 종목명·코드 분리 · US 티커) · 등급 배지 · etf-item JSON 정합", not bad_h1 and not bad_grade and not bad_item,
         f"h1 {total - len(bad_h1)} · 등급 {total - len(bad_grade)} · JSON {total - len(bad_item)}")
-    add("5대 통합 막대 5줄 · 감성 레인지 바 4라벨", not bad_ubar and not bad_rb, f"막대 {total - len(bad_ubar)}/{total} · 레인지 바 {total - len(bad_rb)}/{total}")
+    add("5대 통합 막대 5줄 · 감성 레인지 바(트랙 위 현재가 알약 1개 + 라벨 3개)", not bad_ubar and not bad_rb, f"막대 {total - len(bad_ubar)}/{total} · 레인지 바 {total - len(bad_rb)}/{total}")
     add("CTA(스코어카드 PNG 저장·공유·복사) · Buttondown 구독 폼", not bad_cta and not bad_nl, f"CTA {total - len(bad_cta)}/{total} · 구독 폼 {total - len(bad_nl)}/{total}")
 
     # 홈
@@ -1342,6 +1358,31 @@ def validate(boot, markets, tr, urls):
             bad_en.append(os.path.relpath(pf, ETF))
     add("모든 ETF 페이지 영어(en) 기본 — html lang=en · title/description/OG/JSON-LD 영문 · 미국 우선", not bad_en,
         f"{len(en_files) - len(bad_en)}/{len(en_files)} · 이상 {bad_en[:3]}")
+
+    # ---- v6: KR 타일 종목명 크게·코드 작게 · 등급변동 KR 이름 · 레버리지 배지 1개 통합 · 상세 배지 중복 제거 · 레인지 바 ----
+    tile_kr_ok = all(x in js_t for x in ("tk-name", "card-subrow", "tk-code", "mc-name", "compactBadges", "function moverName"))
+    lev_label_ok = all(s in js_t for s in ("레버리지 · 최대 B", "Leveraged · B cap", "レバレッジ · 上限B", "杠杆 · 最高B", "Leverage · maks B"))
+    add("KR 타일 종목명 크게·코드 작게 · 등급변동 KR 이름 · 레버리지 · 최대 B 배지 1개 통합(5개국어)",
+        tile_kr_ok and lev_label_ok,
+        f"tile KR {'OK' if tile_kr_ok else 'FAIL'} · 배지 라벨 5개국어 {'OK' if lev_label_ok else 'FAIL'}")
+    dup_theme, multi_lev, kr_code = [], [], []
+    for s in markets["KR"]["stocks"]:
+        pf = os.path.join(ETF, "kr", s["ticker"], "index.html")
+        if not os.path.exists(pf):
+            continue
+        tx = open(pf, encoding="utf-8").read()
+        if 'class="badge theme"' in tx and U.CATEGORY_LABELS[s["cat"]]["ko"] == U.GROUP_LABELS[s["group"]]["ko"]:
+            dup_theme.append(s["ticker"])
+        if tx.count('class="badge leverage_') > 1 or 'class="badge captured"' in tx:
+            multi_lev.append(s["ticker"])
+        if f'class="card-subname card-code">{s["ticker"]}<' not in tx or 'class="card-name kr"' not in tx:
+            kr_code.append(s["ticker"])
+    add("상세 카드 KR 종목명 크게·종목코드 작게 · 배지 중복 제거(그룹=카테고리 1개 · 레버리지 배지 1개)",
+        not dup_theme and not multi_lev and not kr_code,
+        f"KR {len(markets['KR']['stocks'])} · 중복테마 {len(dup_theme)} · 다중레버리지 {len(multi_lev)} · 코드불일치 {len(kr_code)}")
+    rb_css_ok = all(x in css_t for x in (".rb-nowcap", ".tile-card .tk-name", ".card-code", ".card-name.kr"))
+    add("레인지 바 새 구조 CSS (트랙 위 .rb-nowcap 현재가 알약 · 라벨 3개) · KR 타일/상세 스타일", rb_css_ok,
+        ".rb-nowcap · .tk-name · .card-code · .card-name.kr " + ("OK" if rb_css_ok else "FAIL"))
 
     ok = all(c[1] for c in checks)
     return ok, checks

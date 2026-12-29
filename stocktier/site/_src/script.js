@@ -624,7 +624,7 @@
   /* 가치 제안 · C등급 안내 · 다음 갱신 · 정렬 · 관심종목 · 통합검색 문구 (5개 언어). 기존 키는 덮어쓴다. */
   var I18N_EXT = {
     ko: {
-      vp: '좋은 회사가 아니라, 지금 추세·수급 셋업이 강한 종목에 S를 줍니다.',
+      vp: '지금 추세·수급 셋업이 강한 종목에 S를 줍니다.',
       asof_close: '{d} 종가 기준',
       nl_eyebrow: 'StockTier Daily',
       nl_home_title: '매일 등급이 바뀐 종목을 메일로 받아보세요.',
@@ -647,7 +647,7 @@
       m_hist: '분석에 사용한 거래일'
     },
     en: {
-      vp: 'We grade the setup, not the company. S = strongest trend & volume right now.',
+      vp: 'S goes to stocks with the strongest trend & flow setup right now.',
       asof_close: '{d} close',
       nl_eyebrow: 'StockTier Daily',
       nl_home_title: 'Daily tier movers, in your inbox.',
@@ -670,7 +670,7 @@
       m_hist: 'Trading days analyzed'
     },
     ja: {
-      vp: '企業の良し悪しではなく、今のトレンド・需給セットアップが強い銘柄にSを付けます。',
+      vp: '今のトレンド・需給セットアップが強い銘柄にSを付けます。',
       asof_close: '{d} 大引け基準',
       nl_eyebrow: 'StockTier Daily',
       nl_home_title: '毎日、ティアが変わった銘柄をメールで。',
@@ -693,7 +693,7 @@
       m_hist: '分析に使用した営業日'
     },
     zh: {
-      vp: '不看公司好坏，只给当下趋势与量能结构最强的标的 S。',
+      vp: '把 S 给当下趋势与量能结构最强的标的。',
       asof_close: '截至 {d} 收盘',
       nl_eyebrow: 'StockTier Daily',
       nl_home_title: '每天把等级变动的标的发到你的邮箱。',
@@ -716,7 +716,7 @@
       m_hist: '分析所用交易日'
     },
     id: {
-      vp: 'Kami menilai setup, bukan perusahaan. S = tren & volume terkuat saat ini.',
+      vp: 'S diberikan kepada saham dengan setup tren & arus terkuat saat ini.',
       asof_close: 'Penutupan {d}',
       nl_eyebrow: 'StockTier Daily',
       nl_home_title: 'Penggerak tieri harian, di inbox Anda.',
@@ -2284,13 +2284,14 @@
         '<span class="rb-range">' + esc(t('rb_range')) + '</span>' +
       '</div>' +
       '<div class="rb-stage">' +
+        '<div class="rb-nowcap" data-anchor="' + g.pNow.toFixed(4) + '" style="left:' + (g.pNow * 100).toFixed(2) + '%"><span class="rb-nowcap-lab">' + esc(t('rb_now')) + '</span><span class="rb-nowcap-px">' + esc(price(s.close, cur)) + '</span></div>' +
         '<div class="rb-glow" style="background:' + grad + '"></div>' +
         '<div class="rb-track" style="background:' + grad + '"></div>' +
         '<div class="rb-band" style="left:' + (g.pLo * 100).toFixed(2) + '%;width:' + ((g.pHi - g.pLo) * 100).toFixed(2) + '%"></div>' +
         '<span class="rb-pt rb-exit" style="left:0%"></span>' +
         '<span class="rb-pt rb-sup" style="left:' + (g.pAvg * 100).toFixed(2) + '%"></span>' +
         '<span class="rb-pt rb-res" style="left:100%"></span>' +
-        '<span class="rb-pt rb-now" style="left:' + (g.pNow * 100).toFixed(2) + '%"><span class="rb-halo"></span><span class="rb-core"></span><span class="rb-now-badge">NOW</span></span>' +
+        '<span class="rb-pt rb-now" style="left:' + (g.pNow * 100).toFixed(2) + '%"><span class="rb-halo"></span><span class="rb-core"></span></span>' +
       '</div>' +
       '<div class="rb-labels">' +
         '<div class="rb-lab rb-exit" data-role="exit" data-anchor="0" data-align="left">' +
@@ -2302,11 +2303,6 @@
           '<span class="rb-chip"><i></i>' + esc(t('rb_support')) + '</span>' +
           '<span class="rb-price' + (singleSup ? '' : ' rb-sm') + '">' + esc(supTxt) + '</span>' +
           '<span class="rb-sub">' + esc(supSub) + '</span>' +
-        '</div>' +
-        '<div class="rb-lab rb-now" data-role="now" data-anchor="' + g.pNow.toFixed(4) + '" data-align="center">' +
-          '<span class="rb-chip"><i></i>' + esc(t('rb_now')) + '</span>' +
-          '<span class="rb-price">' + esc(price(s.close, cur)) + '</span>' +
-          '<span class="rb-sub">' + esc(t('rb_base')) + '</span>' +
         '</div>' +
         '<div class="rb-lab rb-res" data-role="res" data-anchor="1" data-align="right">' +
           '<span class="rb-chip"><i></i>' + esc(t('rb_resistance')) + '</span>' +
@@ -2375,13 +2371,13 @@
     }
     if (bar.getAttribute('data-rb-fit')) { bar.removeAttribute('data-rb-fit'); bar.style.setProperty('--rb-f', '1'); }
     var fit = 1, items, order, out, ok = false;
-    for (var round = 0; round < 5; round++) {
+    for (var round = 0; round < 8; round++) {
       items = measure();
       var sumW = 0;
       for (var s = 0; s < items.length; s++) sumW += items[s].w;
       var usable = W - gap * (items.length - 1) - 2 * (items.length - 1);
-      if (sumW > usable + 0.5 && fit > 0.6) {
-        fit = Math.max(0.6, fit * (usable / sumW) * 0.985);
+      if (sumW > usable + 0.5 && fit > 0.5) {
+        fit = Math.max(0.5, fit * (usable / sumW) * 0.985);
         bar.style.setProperty('--rb-f', fit.toFixed(3));
         bar.setAttribute('data-rb-fit', fit.toFixed(3));
         continue;
@@ -2394,12 +2390,22 @@
         if (v > 0 && out[v] < out[v - 1] + order[v - 1].w + gap - 0.5) ok = false;
       }
       if (ok) break;
-      if (fit <= 0.6) break;
-      fit = Math.max(0.6, fit * 0.96);
+      if (fit <= 0.5) break;
+      fit = Math.max(0.5, fit * 0.96);
       bar.style.setProperty('--rb-f', fit.toFixed(3));
       bar.setAttribute('data-rb-fit', fit.toFixed(3));
     }
     for (var n = 0; n < order.length; n++) order[n].el.style.left = out[n].toFixed(1) + 'px';
+    /* 트랙 위 현재가 알약 — NOW 핀 위치 위에 놓고 좌우로 넘치지 않게 클램프 */
+    var cap = bar.querySelector('.rb-nowcap');
+    if (cap) {
+      var cw = cap.getBoundingClientRect().width;
+      var ca = parseFloat(cap.getAttribute('data-anchor')) || 0;
+      var cx = ca * W - cw / 2;
+      cx = Math.max(0, Math.min(W - cw, cx));
+      cap.style.left = cx.toFixed(1) + 'px';
+      cap.style.transform = 'none';
+    }
     bar.classList.add('rb-ready');
     return true;
   }
@@ -3063,36 +3069,35 @@
     cg.addColorStop(0, '#ffffff'); cg.addColorStop(.36, g.b); cg.addColorStop(1, g.c);
     ctx.beginPath(); ctx.arc(nowX, cy, 11 * k, 0, Math.PI * 2); ctx.fillStyle = cg; ctx.fill(); ctx.restore();
 
-    /* NOW badge */
-    var badgeH = Math.round(24 * k), badgeFs = FS(13);
-    var sp = 1.6 * k;
-    ctx.font = '800 ' + badgeFs + 'px ' + MONO;
-    var ntw = 0;
-    if (ctx.letterSpacing !== undefined) { ctx.letterSpacing = sp + 'px'; ntw = ctx.measureText('NOW').width; ctx.letterSpacing = '0px'; }
-    else { ntw = ctx.measureText('NOW').width + sp * 2; }
-    var badgeW = ntw + Math.round(24 * k);
-    var badgeX = nowX - badgeW / 2, badgeY = cy - Math.round(33 * k) - badgeH;
+    /* 현재가 알약 — 트랙 위 NOW 핀 위치 위에 '현재가 110,945원' 만 (NOW 중복 없음) */
+    var capLab = t('rb_now'), capPx = price(closeV, cur);
+    var capFsLab = FS(15), capFsPx = FS(22), capH = Math.round(28 * k), capPad = Math.round(14 * k), capGap = Math.round(8 * k);
+    ctx.font = '800 ' + capFsLab + 'px ' + FONT; var capLabW = ctx.measureText(capLab).width;
+    ctx.font = '900 ' + capFsPx + 'px ' + MONO; var capPxW = ctx.measureText(capPx).width;
+    var capW = capPad * 2 + capLabW + capGap + capPxW;
+    var capX = Math.max(boxX + 12, Math.min(boxX + boxW - capW - 12, nowX - capW / 2));
+    var capY = cy - Math.round(33 * k) - capH;
     ctx.save(); ctx.shadowColor = g.glow; ctx.shadowBlur = Math.round(16 * k);
-    rr(ctx, badgeX, badgeY, badgeW, badgeH, badgeH / 2);
-    var nbg = ctx.createLinearGradient(0, badgeY, 0, badgeY + badgeH);
-    nbg.addColorStop(0, g.b); nbg.addColorStop(1, g.c);
-    ctx.fillStyle = nbg; ctx.fill(); ctx.restore();
-    rr(ctx, badgeX + 1, badgeY + 1, badgeW - 2, badgeH - 2, badgeH / 2 - 1);
-    ctx.strokeStyle = 'rgba(255,255,255,.42)'; ctx.lineWidth = 1; ctx.stroke();
-    ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#04261C';
-    ctx.font = '800 ' + badgeFs + 'px ' + MONO;
-    if (ctx.letterSpacing !== undefined) { ctx.letterSpacing = sp + 'px'; ctx.fillText('NOW', nowX + sp / 2, badgeY + badgeH / 2 + 0.5); ctx.letterSpacing = '0px'; }
-    else { ctx.fillText('NOW', nowX, badgeY + badgeH / 2 + 0.5); }
+    rr(ctx, capX, capY, capW, capH, capH / 2); ctx.fillStyle = '#FFFFFF'; ctx.fill(); ctx.restore();
+    rr(ctx, capX, capY, capW, capH, capH / 2);
+    var nbg = ctx.createLinearGradient(0, capY, 0, capY + capH);
+    nbg.addColorStop(0, 'rgba(255,255,255,0)'); nbg.addColorStop(1, rbHexA(g.c, 0.18));
+    ctx.fillStyle = nbg; ctx.fill();
+    rr(ctx, capX + 0.8, capY + 0.8, capW - 1.6, capH - 1.6, capH / 2 - 0.8);
+    ctx.strokeStyle = g.c; ctx.lineWidth = 1.8; ctx.stroke();
+    ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+    var capMidY = capY + capH / 2 + Math.round(1 * k);
+    ctx.fillStyle = '#475569'; ctx.font = '800 ' + capFsLab + 'px ' + FONT; ctx.fillText(capLab, capX + capPad, capMidY);
+    ctx.fillStyle = '#0F172A'; ctx.font = '900 ' + capFsPx + 'px ' + MONO; ctx.fillText(capPx, capX + capPad + capLabW + capGap, capMidY);
     ctx.textBaseline = 'alphabetic';
 
-    /* labels */
+    /* labels — 트랙 아래 3개(하방 이탈 · 지지 참고대 · 상단 저항)만 */
     var singleSup = Math.round(supMin) === Math.round(supMax);
     var supPrice = singleSup ? price(supMin, cur) : (price(supMin, cur) + '~' + price(supMax, cur));
     var supSub = singleSup ? pctClose((supMin / closeV - 1) * 100) : t('lv_avg', { v: price(supAvg, cur) });
     var items = [
       { idx: 0, role: 'exit', align: 'left', anchor: railL, color: exitC, label: t('rb_exit'), price: price(exitV, cur), sub: pctClose(lv.pct_to_exit_from_close), subColor: exitC, range: false },
       { idx: 1, role: 'sup', align: 'center', anchor: railL + railW * pAvg, color: supC, label: t('rb_support'), price: supPrice, sub: supSub, subColor: '#94A3B8', range: !singleSup },
-      { idx: 2, role: 'now', align: 'center', anchor: nowX, color: nowC, label: t('rb_now'), price: price(closeV, cur), sub: t('rb_base'), subColor: '#94A3B8', range: false },
       { idx: 3, role: 'res', align: 'right', anchor: railR, color: resC, label: t('rb_resistance'), price: price(resV, cur), sub: pctClose(lv.pct_to_resistance_from_close), subColor: resC, range: false }
     ];
     var chipH = Math.round(21 * k), chipPad = Math.round(8 * k), dotR = Math.max(2, 2.3 * k), dotGap = Math.round(5 * k);

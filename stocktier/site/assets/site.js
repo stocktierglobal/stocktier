@@ -213,13 +213,13 @@
     }
     if (bar.getAttribute('data-rb-fit')) { bar.removeAttribute('data-rb-fit'); bar.style.setProperty('--rb-f', '1'); }
     var fit = 1, items, order, out, ok = false;
-    for (var round = 0; round < 5; round++) {
+    for (var round = 0; round < 8; round++) {
       items = measure();
       var sumW = 0;
       for (var s = 0; s < items.length; s++) sumW += items[s].w;
       var usable = W - gap * (items.length - 1) - 2 * (items.length - 1);
-      if (sumW > usable + 0.5 && fit > 0.6) {
-        fit = Math.max(0.6, fit * (usable / sumW) * 0.985);
+      if (sumW > usable + 0.5 && fit > 0.5) {
+        fit = Math.max(0.5, fit * (usable / sumW) * 0.985);
         bar.style.setProperty('--rb-f', fit.toFixed(3));
         bar.setAttribute('data-rb-fit', fit.toFixed(3));
         continue;
@@ -232,12 +232,22 @@
         if (v > 0 && out[v] < out[v - 1] + order[v - 1].w + gap - 0.5) ok = false;
       }
       if (ok) break;
-      if (fit <= 0.6) break;
-      fit = Math.max(0.6, fit * 0.96);
+      if (fit <= 0.5) break;
+      fit = Math.max(0.5, fit * 0.96);
       bar.style.setProperty('--rb-f', fit.toFixed(3));
       bar.setAttribute('data-rb-fit', fit.toFixed(3));
     }
     for (var n = 0; n < order.length; n++) order[n].el.style.left = out[n].toFixed(1) + 'px';
+    /* 트랙 위 현재가 알약 — NOW 핀 위치 위에 놓고 좌우로 넘치지 않게 클램프 */
+    var cap = bar.querySelector('.rb-nowcap');
+    if (cap) {
+      var cw = cap.getBoundingClientRect().width;
+      var ca = parseFloat(cap.getAttribute('data-anchor')) || 0;
+      var cx = ca * W - cw / 2;
+      cx = Math.max(0, Math.min(W - cw, cx));
+      cap.style.left = cx.toFixed(1) + 'px';
+      cap.style.transform = 'none';
+    }
     bar.classList.add('rb-ready');
     return true;
   }

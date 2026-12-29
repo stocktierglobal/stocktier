@@ -86,7 +86,7 @@
       grade_all: '전체',
       sort_score: '점수 높은 순', sort_aum: '순자산 큰 순', sort_change: '등락률 높은 순', sort_name: '티커순',
       sp_aum: '순자산', sp_score: '점수', sp_change: '등락률', x_sort: '정렬',
-      bs_bond_relative: '채권형 상대', bs_commodity_risk: '원자재 주의', bs_leverage_risk: '레버리지 주의', bs_leverage_cap: '최대 B', bs_captured: 'B상한',
+      bs_bond_relative: '채권형 상대', bs_commodity_risk: '원자재 주의', bs_leverage_risk: '레버리지 주의', bs_leverage_cap: '레버리지 · 최대 B', bs_captured: 'B상한',
       dist_title: '오늘의 등급 분포', dist_note: '자산군 내 상대 등급',
       movers_title: '등급 변동', movers_sub: '전일(T-1) 대비 등급이 바뀐 ETF', movers_empty: '전일 대비 등급이 바뀐 ETF가 없습니다.',
       result_all: '전체 {n}종목', result_shown: '{n}종목 표시', no_result: '검색 결과가 없어요. 티커나 ETF 이름을 확인해 주세요.',
@@ -156,7 +156,7 @@
       grade_all: 'All',
       sort_score: 'Highest score', sort_aum: 'Largest AUM', sort_change: 'Top gainers', sort_name: 'Ticker',
       sp_aum: 'AUM', sp_score: 'Score', sp_change: 'Change', x_sort: 'Sort',
-      bs_bond_relative: 'Bond-relative', bs_commodity_risk: 'Commodity risk', bs_leverage_risk: 'Leverage risk', bs_leverage_cap: 'Max B', bs_captured: 'B cap',
+      bs_bond_relative: 'Bond-relative', bs_commodity_risk: 'Commodity risk', bs_leverage_risk: 'Leverage risk', bs_leverage_cap: 'Leveraged · B cap', bs_captured: 'B cap',
       dist_title: 'Today\'s tier distribution', dist_note: 'asset-class relative',
       movers_title: 'Tier movers', movers_sub: 'ETFs whose tier changed vs the previous close (T-1)', movers_empty: 'No tier changes versus the previous close.',
       result_all: 'All {n} ETFs', result_shown: '{n} shown', no_result: 'No results. Check the ticker or ETF name.',
@@ -227,7 +227,7 @@
     grade_all: 'すべて',
     sort_score: 'スコア順', sort_aum: '純資産順', sort_change: '上昇率順', sort_name: 'ティッカー順',
     sp_aum: '純資産', sp_score: 'スコア', sp_change: '騰落率', x_sort: '並び替え',
-    bs_bond_relative: '債券内相対', bs_commodity_risk: 'コモディティ注意', bs_leverage_risk: 'レバレッジ注意', bs_leverage_cap: '上限B', bs_captured: 'B上限',
+    bs_bond_relative: '債券内相対', bs_commodity_risk: 'コモディティ注意', bs_leverage_risk: 'レバレッジ注意', bs_leverage_cap: 'レバレッジ · 上限B', bs_captured: 'B上限',
     dist_title: '本日のティア分布', dist_note: '資産クラス内相対評価',
     movers_title: 'ティア変動', movers_sub: '前日(T-1)終値からティアが変わったETF', movers_empty: '前日比でティアが変わったETFはありません。',
     result_all: '全{n}銘柄', result_shown: '{n}銘柄表示', no_result: '検索結果がありません。ティッカーやETF名を確認してください。',
@@ -297,7 +297,7 @@
     grade_all: '全部',
     sort_score: '按分数', sort_aum: '按规模', sort_change: '按涨幅', sort_name: '按代码',
     sp_aum: '净资产', sp_score: '分数', sp_change: '涨跌幅', x_sort: '排序',
-    bs_bond_relative: '债券内相对', bs_commodity_risk: '商品注意', bs_leverage_risk: '杠杆注意', bs_leverage_cap: '最高B', bs_captured: 'B上限',
+    bs_bond_relative: '债券内相对', bs_commodity_risk: '商品注意', bs_leverage_risk: '杠杆注意', bs_leverage_cap: '杠杆 · 最高B', bs_captured: 'B上限',
     dist_title: '今日分级分布', dist_note: '资产类别内相对评级',
     movers_title: '分级变动', movers_sub: '较前一交易日(T-1)分级发生变化的ETF', movers_empty: '前一日没有分级变化的ETF。',
     result_all: '全部 {n}只', result_shown: '显示 {n}只', no_result: '没有搜索结果，请检查代码或ETF名称。',
@@ -367,7 +367,7 @@
     grade_all: 'Semua',
     sort_score: 'Skor tertinggi', sort_aum: 'AUM terbesar', sort_change: 'Kenaikan teratas', sort_name: 'Ticker',
     sp_aum: 'AUM', sp_score: 'Skor', sp_change: 'Ubah %', x_sort: 'Urutkan',
-    bs_bond_relative: 'Relatif obligasi', bs_commodity_risk: 'Risiko komoditas', bs_leverage_risk: 'Risiko leverage', bs_leverage_cap: 'Maks B', bs_captured: 'Batas B',
+    bs_bond_relative: 'Relatif obligasi', bs_commodity_risk: 'Risiko komoditas', bs_leverage_risk: 'Risiko leverage', bs_leverage_cap: 'Leverage · maks B', bs_captured: 'Batas B',
     dist_title: 'Distribusi tieri hari ini', dist_note: 'relatif kelas aset',
     movers_title: 'Perubahan tieri', movers_sub: 'ETF yang tierinya berubah dari penutupan sebelumnya (T-1)', movers_empty: 'Tidak ada perubahan tieri dibanding penutupan sebelumnya.',
     result_all: 'Semua {n} ETF', result_shown: '{n} ditampilkan', no_result: 'Tidak ada hasil. Periksa ticker atau nama ETF.',
@@ -537,6 +537,25 @@
   function badgeClass(b) {
     return { bond_relative: 'bond_relative', commodity_risk: 'commodity_risk', leverage_risk: 'leverage_risk', leverage_cap: 'leverage_cap', captured: 'captured' }[b] || '';
   }
+  /* 레버리지·인버스 배지 3종(레버리지 주의 + 최대 B + B상한) → '레버리지 · 최대 B' 1개로 통합 */
+  function compactBadges(arr) {
+    var out = [];
+    (arr || []).forEach(function (b) {
+      var k = (b === 'leverage_risk' || b === 'leverage_cap' || b === 'captured') ? 'leverage_cap' : b;
+      if (out.indexOf(k) < 0) out.push(k);
+    });
+    return out;
+  }
+  function sameGroupCat(g, c) {
+    var l = cfg().labels || {};
+    var a = l.group && l.group[g], b = l.cat && l.cat[c];
+    if (!a || !b) return g === c;
+    return a.ko === b.ko;
+  }
+  function moverName(x, market) {
+    if (market === 'KR' && LANG !== 'ko') { var m = (cfg().enNames || {})[x.ticker]; return m || x.name || x.ticker; }
+    return x.name || x.ticker;
+  }
   function gradeBadge(g, cls) { return '<span class="gb ' + (cls || '') + ' ' + esc(g) + '">' + esc(g) + '</span>'; }
 
   /* ================= flags ================= */
@@ -601,13 +620,13 @@
     }
     if (bar.getAttribute('data-rb-fit')) { bar.removeAttribute('data-rb-fit'); bar.style.setProperty('--rb-f', '1'); }
     var fit = 1, items, order, out, ok = false;
-    for (var round = 0; round < 5; round++) {
+    for (var round = 0; round < 8; round++) {
       items = measure();
       var sumW = 0;
       for (var s = 0; s < items.length; s++) sumW += items[s].w;
       var usable = W - gap * (items.length - 1) - 2 * (items.length - 1);
-      if (sumW > usable + 0.5 && fit > 0.6) {
-        fit = Math.max(0.6, fit * (usable / sumW) * 0.985);
+      if (sumW > usable + 0.5 && fit > 0.5) {
+        fit = Math.max(0.5, fit * (usable / sumW) * 0.985);
         bar.style.setProperty('--rb-f', fit.toFixed(3));
         bar.setAttribute('data-rb-fit', fit.toFixed(3));
         continue;
@@ -620,12 +639,22 @@
         if (v > 0 && out[v] < out[v - 1] + order[v - 1].w + gap - 0.5) ok = false;
       }
       if (ok) break;
-      if (fit <= 0.6) break;
-      fit = Math.max(0.6, fit * 0.96);
+      if (fit <= 0.5) break;
+      fit = Math.max(0.5, fit * 0.96);
       bar.style.setProperty('--rb-f', fit.toFixed(3));
       bar.setAttribute('data-rb-fit', fit.toFixed(3));
     }
     for (var n = 0; n < order.length; n++) order[n].el.style.left = out[n].toFixed(1) + 'px';
+    /* 트랙 위 현재가 알약 — NOW 핀 위치 위에 놓고 좌우로 넘치지 않게 클램프 */
+    var cap = bar.querySelector('.rb-nowcap');
+    if (cap) {
+      var cw = cap.getBoundingClientRect().width;
+      var ca = parseFloat(cap.getAttribute('data-anchor')) || 0;
+      var cx = ca * W - cw / 2;
+      cx = Math.max(0, Math.min(W - cw, cx));
+      cap.style.left = cx.toFixed(1) + 'px';
+      cap.style.transform = 'none';
+    }
     bar.classList.add('rb-ready');
     return true;
   }
@@ -842,36 +871,34 @@
     cg.addColorStop(0, '#FFFFFF'); cg.addColorStop(.36, gc.b); cg.addColorStop(1, gc.c);
     ctx.beginPath(); ctx.arc(nowX, cy, 11 * k, 0, Math.PI * 2); ctx.fillStyle = cg; ctx.fill(); ctx.restore();
 
-    /* NOW badge */
-    var badgeH = Math.round(24 * k), badgeFs = FS(13);
-    var spx = 1.6 * k;
-    ctx.font = '800 ' + badgeFs + 'px ' + MONO;
-    var ntw = 0;
-    if (ctx.letterSpacing !== undefined) { ctx.letterSpacing = spx + 'px'; ntw = ctx.measureText('NOW').width; ctx.letterSpacing = '0px'; }
-    else { ntw = ctx.measureText('NOW').width + spx * 2; }
-    var badgeW = ntw + Math.round(24 * k);
-    var badgeX = nowX - badgeW / 2, badgeY = cy - Math.round(33 * k) - badgeH;
+    /* 현재가 알약 — 트랙 위 NOW 핀 위치 위에 '현재가 110,945원' 만 (NOW 중복 없음) */
+    var capLab = tt('rb_now'), capPx = tp(closeV);
+    var capFsLab = FS(15), capFsPx = FS(22), capH = Math.round(28 * k), capPad = Math.round(14 * k), capGap = Math.round(8 * k);
+    ctx.font = '800 ' + capFsLab + 'px ' + FONT; var capLabW = ctx.measureText(capLab).width;
+    ctx.font = '900 ' + capFsPx + 'px ' + MONO; var capPxW = ctx.measureText(capPx).width;
+    var capW = capPad * 2 + capLabW + capGap + capPxW;
+    var capX = Math.max(boxX + 12, Math.min(boxX + boxW - capW - 12, nowX - capW / 2));
+    var capY = cy - Math.round(33 * k) - capH;
     ctx.save(); ctx.shadowColor = gc.glow; ctx.shadowBlur = Math.round(14 * k);
-    rr(ctx, badgeX, badgeY, badgeW, badgeH, badgeH / 2);
-    var nbg = ctx.createLinearGradient(0, badgeY, 0, badgeY + badgeH);
+    rr(ctx, capX, capY, capW, capH, capH / 2);
+    var nbg = ctx.createLinearGradient(0, capY, 0, capY + capH);
     nbg.addColorStop(0, gc.b); nbg.addColorStop(1, gc.c);
     ctx.fillStyle = nbg; ctx.fill(); ctx.restore();
-    rr(ctx, badgeX + 1, badgeY + 1, badgeW - 2, badgeH - 2, badgeH / 2 - 1);
+    rr(ctx, capX + 1, capY + 1, capW - 2, capH - 2, capH / 2 - 1);
     ctx.strokeStyle = 'rgba(255,255,255,.65)'; ctx.lineWidth = 1; ctx.stroke();
-    ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#1F1600';
-    ctx.font = '800 ' + badgeFs + 'px ' + MONO;
-    if (ctx.letterSpacing !== undefined) { ctx.letterSpacing = spx + 'px'; ctx.fillText('NOW', nowX + spx / 2, badgeY + badgeH / 2 + 0.5); ctx.letterSpacing = '0px'; }
-    else { ctx.fillText('NOW', nowX, badgeY + badgeH / 2 + 0.5); }
+    ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#1F1600';
+    var capMidY = capY + capH / 2 + Math.round(1 * k);
+    ctx.font = '800 ' + capFsLab + 'px ' + FONT; ctx.fillText(capLab, capX + capPad, capMidY);
+    ctx.font = '900 ' + capFsPx + 'px ' + MONO; ctx.fillText(capPx, capX + capPad + capLabW + capGap, capMidY);
     ctx.textBaseline = 'alphabetic';
 
-    /* labels */
+    /* labels — 트랙 아래 3개(하방 이탈 · 지지 참고대 · 상단 저항)만 */
     var singleSup = Math.round(supMin) === Math.round(supMax);
     var supPrice = singleSup ? tp(supMin) : (tp(supMin) + '~' + tp(supMax));
     var supSub = singleSup ? relPct(supMin) : tt('rb_avg', { v: tp(supAvg) });
     var items = [
       { idx: 0, role: 'exit', align: 'left', anchor: railL, color: exitC, label: tt('rb_exit'), price: tp(exitV), sub: relPct(exitV), subColor: exitC, range: false },
       { idx: 1, role: 'sup', align: 'center', anchor: railL + railW * pAvg, color: supC, label: tt('rb_sup'), price: supPrice, sub: supSub, subColor: '#475569', range: !singleSup },
-      { idx: 2, role: 'now', align: 'center', anchor: nowX, color: nowC, label: tt('rb_now'), price: tp(closeV), sub: tt('rb_base'), subColor: '#475569', range: false },
       { idx: 3, role: 'res', align: 'right', anchor: railR, color: resC, label: tt('rb_res'), price: tp(resV), sub: relPct(resV), subColor: resC, range: false }
     ];
     var chipH = Math.round(21 * k), chipPad = Math.round(8 * k), dotR = Math.max(2, 2.3 * k), dotGap = Math.round(5 * k);
@@ -1011,13 +1038,17 @@
     ctx.textBaseline = 'alphabetic';
 
     /* ---- content strings ---- */
-    var nameTxt = String(item.ticker);
+    var isKr = item.market === 'KR';
+    var nameTxt = isKr
+      ? String((lang === 'ko') ? (item.name || item.ticker) : ((cfg().enNames || {})[item.ticker] || item.name || item.ticker))
+      : String(item.ticker);
     var longName = String(item.name || '');
+    var codeTxt = String(item.ticker);
     var catTxt = catLabel(item.cat), grpTxt = groupLabel(item.group);
     var pills = [];
     pills.push([grpTxt, '#475569', '#EFECE3', '#E2DDD2']);
-    if (catTxt && catTxt !== grpTxt) pills.push([catTxt, gc.d, gc.l2, rbHexA(gc.c, 0.55)]);
-    (item.badges || []).forEach(function (b) {
+    if (catTxt && !sameGroupCat(item.group, item.cat) && catTxt !== grpTxt) pills.push([catTxt, gc.d, gc.l2, rbHexA(gc.c, 0.55)]);
+    compactBadges(item.badges).forEach(function (b) {
       if (b === 'bond_relative') pills.push([badgeLabel(b), '#2356C9', '#EAF1FF', '#B9CDFF']);
       else if (b === 'commodity_risk') pills.push([badgeLabel(b), '#B45309', '#FFF4E0', '#FBD7A2']);
       else if (b === 'captured') pills.push([badgeLabel(b), '#A97A0E', '#FEF7DC', '#E8C768']);
@@ -1054,7 +1085,8 @@
         bs: I(156, 148), by: 104, bRad: I(32, 30), gradeFs: I(112, 104), tierFs: I(15, 14), tierGap: 5,
         GR: I(74, 66), ring: I(16, 14), scoreFs: I(48, 42), capFs: I(18, 16), asOfFs: I(23, 20), asOfPad: I(32, 28),
         railGap: I(24, 20),
-        nameFs: I(64, 58), pillFs: I(20, 19), pillH: I(38, 36), pillStep: I(44, 42), pillY: I(194, 192),
+        nameFs: I(64, 58), nameY: isKr ? I(160, 154) : 172, codeFs: I(24, 22), codeGap: I(31, 29),
+        pillFs: I(20, 19), pillH: I(38, 36), pillStep: I(44, 42), pillY: isKr ? I(214, 208) : I(194, 192),
         priceFs: I(58, 52), chgFs: I(27, 25), prevFs: I(21, 20), priceGap: I(50, 46), prevGap: I(28, 28), topPad: I(54, 46),
         boxH: I(232, 200), boxGap: I(18, 16),
         noteFs: I(20, 19),
@@ -1211,13 +1243,19 @@
     /* ---- left column ---- */
     var lx = PAD;
     ctx.textAlign = 'left'; ctx.fillStyle = '#1E293B';
-    ctx.font = '900 ' + plan.nameSize + 'px ' + FONT; ctx.fillText(nameTxt, lx, 172);
+    ctx.font = '900 ' + plan.nameSize + 'px ' + FONT; ctx.fillText(nameTxt, lx, m.nameY);
     var twName = ctx.measureText(nameTxt).width;
-    var nameRoom = plan.lw - twName - 18;
-    if (nameRoom > 90 && longName) {
-      var lnFit = fitEllipsis(ctx, longName, '700', 23, FONT, nameRoom);
-      ctx.fillStyle = '#475569'; ctx.font = '700 ' + lnFit.fs + 'px ' + FONT;
-      ctx.fillText(lnFit.text, lx + twName + 18, 166);
+    if (isKr) {
+      /* KR ETF: 종목명 크게 진하게 + 6자리 종목코드를 아래에 작고 연하게 */
+      ctx.fillStyle = '#6E7A8A'; ctx.font = '700 ' + m.codeFs + 'px ' + MONO;
+      ctx.fillText(codeTxt, lx, m.nameY + m.codeGap);
+    } else {
+      var nameRoom = plan.lw - twName - 18;
+      if (nameRoom > 90 && longName) {
+        var lnFit = fitEllipsis(ctx, longName, '700', 23, FONT, nameRoom);
+        ctx.fillStyle = '#475569'; ctx.font = '700 ' + lnFit.fs + 'px ' + FONT;
+        ctx.fillText(lnFit.text, lx + twName + 18, m.nameY - 6);
+      }
     }
     plan.pillPos.forEach(function (q) { drawPill(ctx, q.x, q.y, q.p[0], q.p[1], q.p[2], q.p[3], m.pillFs, m.pillH, plan.pillPad); });
     ctx.textAlign = 'left'; ctx.fillStyle = '#1E293B';
@@ -1504,10 +1542,13 @@
         });
         var rows = groups2.map(function (g) {
           var u = g.direction === 'up';
+          var isKrMk = HOME.state.market === 'KR';
           var chips = g.items.map(function (x) {
-            var href = (HOME.state.market === 'US' ? 'us/' : 'kr/') + encodeURIComponent(x.ticker) + '/';
+            var href = (isKrMk ? 'kr/' : 'us/') + encodeURIComponent(x.ticker) + '/';
             var dlt = Number(x.score_delta);
-            return '<a class="mchip" href="' + href + '" title="' + esc(x.name + ' · ' + x.prev_tier + '→' + x.tier) + '"><b>' + esc(x.ticker) + '</b><em>' + (dlt > 0 ? '+' : '') + dlt.toFixed(1) + '</em></a>';
+            var tip = (isKrMk ? (x.name + ' (' + x.ticker + ')') : (x.ticker + ' · ' + x.name)) + ' · ' + x.prev_tier + '→' + x.tier;
+            var lab = isKrMk ? '<b class="mc-name">' + esc(moverName(x, 'KR')) + '</b>' : '<b>' + esc(x.ticker) + '</b>';
+            return '<a class="mchip' + (isKrMk ? ' kr' : '') + '" href="' + href + '" title="' + esc(tip) + '">' + lab + '<em>' + (dlt > 0 ? '+' : '') + dlt.toFixed(1) + '</em></a>';
           }).join('');
           return '<div class="mrow ' + g.direction + '"><span class="mrow-lab"><i class="ar" aria-hidden="true">' + (u ? '▲' : '▼') + '</i><b class="gt ' + g.from + '">' + g.from + '</b><span class="to" aria-hidden="true">→</span><b class="gt ' + g.to + '">' + g.to + '</b></span><span class="mrow-chips">' + chips + '</span></div>';
         }).join('');
@@ -1580,12 +1621,20 @@
   function cardHTML(s) {
     var href = (s.market === 'US' ? 'us/' : 'kr/') + encodeURIComponent(s.ticker) + '/';
     var chg = s.change_pct == null ? '' : '<span class="chg ' + (s.change_pct > 0 ? 'up' : s.change_pct < 0 ? 'down' : 'flat') + '">' + fmtPct(s.change_pct) + '</span>';
-    /* asset-class pill removed — only caution / cap badges stay on one line */
-    var bd = (s.badges || []).map(function (b) { return '<span class="badge ' + badgeClass(b) + '">' + esc(badgeShort(b)) + '</span>'; }).join('');
+    /* 자산군 알약 제거 — 주의/상한 배지만 한 줄에 (레버리지는 1개 배지로 통합) */
+    var bd = compactBadges(s.badges).map(function (b) { return '<span class="badge ' + badgeClass(b) + '">' + esc(badgeShort(b)) + '</span>'; }).join('');
     var fresh = isTrNew(s) ? '<span class="tk-new" title="' + esc(t('tr_new_badge')) + '">🎯</span>' : '';
-    return '<a class="tile-card g-' + esc(s.grade) + '" href="' + href + '" data-ticker="' + esc(s.ticker) + '">' +
-      '<div class="card-top">' + gradeBadge(s.grade) + '<span class="tk">' + esc(s.ticker) + '</span><span class="cat">' + esc(catLabel(s.cat)) + '</span>' + fresh + '</div>' +
-      '<div class="card-name">' + esc(dispName(s)) + '</div>' +
+    /* 한국(KR) ETF는 종목명을 크게 진하게 + 종목코드를 아래에 작고 연하게 (미국 US는 티커 크게 + 풀네임 작게) */
+    var top, sub;
+    if (s.market === 'KR') {
+      top = '<div class="card-top">' + gradeBadge(s.grade) + '<span class="tk-name">' + esc(dispName(s)) + '</span>' + fresh + '</div>';
+      sub = '<div class="card-subrow"><span class="tk-code">' + esc(s.ticker) + '</span><span class="cat">' + esc(catLabel(s.cat)) + '</span></div>';
+    } else {
+      top = '<div class="card-top">' + gradeBadge(s.grade) + '<span class="tk">' + esc(s.ticker) + '</span><span class="cat">' + esc(catLabel(s.cat)) + '</span>' + fresh + '</div>';
+      sub = '<div class="card-name">' + esc(dispName(s)) + '</div>';
+    }
+    return '<a class="tile-card' + (s.market === 'KR' ? ' kr' : '') + ' g-' + esc(s.grade) + '" href="' + href + '" data-ticker="' + esc(s.ticker) + '">' +
+      top + sub +
       '<div class="card-mid"><div class="px"><span class="price">' + fmtPrice(s.close, s.currency, s.decimals) + '</span>' + chg + '</div>' +
       '<div class="score-wrap"><span class="score">' + Number(s.score).toFixed(1) + '<small>' + esc(t('pts')) + '</small></span><span class="tk-go" aria-hidden="true">›</span></div></div>' +
       (bd ? '<div class="badges">' + bd + '</div>' : '') +

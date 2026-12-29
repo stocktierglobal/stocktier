@@ -705,13 +705,14 @@ def levels_html(s, mk):
           <span class="rb-range">{sp5(RB_RANGE)}</span>
         </div>
         <div class="rb-stage">
+          <div class="rb-nowcap" data-anchor="{p_now:.4f}" style="left:{p_now * 100:.2f}%"><span class="rb-nowcap-lab">{sp5(RB_NOW)}</span><span class="rb-nowcap-px">{sp_price(s["close"])}</span></div>
           <div class="rb-glow" style="background:{grad}"></div>
           <div class="rb-track" style="background:{grad}"></div>
           <div class="rb-band" style="left:{p_lo * 100:.2f}%;width:{(p_hi - p_lo) * 100:.2f}%"></div>
           <span class="rb-pt rb-exit" style="left:0%"></span>
           <span class="rb-pt rb-sup" style="left:{p_avg * 100:.2f}%"></span>
           <span class="rb-pt rb-res" style="left:100%"></span>
-          <span class="rb-pt rb-now" style="left:{p_now * 100:.2f}%"><span class="rb-halo"></span><span class="rb-core"></span><span class="rb-now-badge">NOW</span></span>
+          <span class="rb-pt rb-now" style="left:{p_now * 100:.2f}%"><span class="rb-halo"></span><span class="rb-core"></span></span>
         </div>
         <div class="rb-labels">
           <div class="rb-lab rb-exit" data-role="exit" data-anchor="0" data-align="left">
@@ -723,11 +724,6 @@ def levels_html(s, mk):
             <span class="rb-chip"><i></i>{sp5(RB_SUP)}</span>
             <span class="rb-price{sup_cls}">{sup_price_html}</span>
             <span class="rb-sub">{sup_sub_html}</span>
-          </div>
-          <div class="rb-lab rb-now" data-role="now" data-anchor="{p_now:.4f}" data-align="center">
-            <span class="rb-chip"><i></i>{sp5(RB_NOW)}</span>
-            <span class="rb-price">{sp_price(s["close"])}</span>
-            <span class="rb-sub">{sp5(RB_BASE)}</span>
           </div>
           <div class="rb-lab rb-res" data-role="res" data-anchor="1" data-align="right">
             <span class="rb-chip"><i></i>{sp5(RB_RES)}</span>
