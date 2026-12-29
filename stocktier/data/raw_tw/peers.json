@@ -1,8 +1,8 @@
 {
  "source": "Yahoo Finance quoteSummary (trailingPE, priceToBook, marketCap)",
  "method": "시총 가중 조화평균 Σcap / Σ(cap/지표), 양수 값만",
- "universe_per_avg": 19.2781,
- "universe_pbr_avg": 3.8281,
+ "universe_per_avg": 19.6794,
+ "universe_pbr_avg": 3.9078,
  "sectors": {
   "Basic Materials": {
    "name": "Basic Materials",
@@ -13,8 +13,8 @@
     "2002.TW",
     "1101.TW"
    ],
-   "per_avg": 31.5285,
-   "pbr_avg": 0.6395,
+   "per_avg": 32.457,
+   "pbr_avg": 0.6583,
    "basis": "섹터 구성 종목 시총 가중 조화평균"
   },
   "Communication Services": {
@@ -24,8 +24,8 @@
     "2412.TW",
     "4904.TW"
    ],
-   "per_avg": 29.2671,
-   "pbr_avg": 3.5796,
+   "per_avg": 29.7052,
+   "pbr_avg": 3.6332,
    "basis": "섹터 구성 종목 시총 가중 조화평균"
   },
   "Consumer Cyclical": {
@@ -35,8 +35,8 @@
     "3045.TW",
     "2207.TW"
    ],
-   "per_avg": 17.6565,
-   "pbr_avg": 3.8265,
+   "per_avg": 17.8537,
+   "pbr_avg": 3.8692,
    "basis": "섹터 구성 종목 시총 가중 조화평균"
   },
   "Consumer Defensive": {
@@ -46,8 +46,8 @@
     "1216.TW",
     "2912.TW"
    ],
-   "per_avg": 18.2185,
-   "pbr_avg": 3.4163,
+   "per_avg": 18.2625,
+   "pbr_avg": 3.4246,
    "basis": "섹터 구성 종목 시총 가중 조화평균"
   },
   "Energy": {
@@ -56,8 +56,8 @@
    "members": [
     "6505.TW"
    ],
-   "per_avg": 19.2781,
-   "pbr_avg": 3.8281,
+   "per_avg": 19.6794,
+   "pbr_avg": 3.9078,
    "basis": "구성 종목 2개 미만 → 대만 전체 종목 평균으로 대체"
   },
   "Financial Services": {
@@ -79,8 +79,8 @@
     "2801.TW",
     "5880.TW"
    ],
-   "per_avg": 12.5445,
-   "pbr_avg": 1.386,
+   "per_avg": 12.7487,
+   "pbr_avg": 1.4085,
    "basis": "섹터 구성 종목 시총 가중 조화평균"
   },
   "Industrials": {
@@ -92,8 +92,8 @@
     "2615.TW",
     "2618.TW"
    ],
-   "per_avg": 7.0424,
-   "pbr_avg": 0.9215,
+   "per_avg": 7.161,
+   "pbr_avg": 0.937,
    "basis": "섹터 구성 종목 시총 가중 조화평균"
   },
   "Technology": {
@@ -127,8 +127,8 @@
     "6239.TW",
     "2408.TW"
    ],
-   "per_avg": 21.1583,
-   "pbr_avg": 5.8949,
+   "per_avg": 21.6084,
+   "pbr_avg": 6.0203,
    "basis": "섹터 구성 종목 시총 가중 조화평균"
   }
  }
