@@ -22,7 +22,9 @@ import argparse
 import copy
 import csv
 import json
+import math
 import os
+import statistics
 import sys
 import time
 
@@ -35,6 +37,7 @@ if SRC not in sys.path:
 
 import phrases as phrase_lib  # noqa: E402
 import scoring  # noqa: E402
+import indicators  # noqa: E402
 import i18n_ja_zh  # noqa: E402
 import i18n_id  # noqa: E402
 
@@ -166,6 +169,30 @@ def _r(v, nd):
     if v is None:
         return None
     return round(float(v), nd)
+
+
+# --------------------------------------------------------------------------
+# 변형 A (v8-trendflow-1.2) — 거래량 3피처 당일 시장 중앙값 정규화
+# --------------------------------------------------------------------------
+def _v8_volume_medians(items):
+    """items: [(localDate 'YYYYMMDD', features dict), ...] → {date: {"vr5": 중앙값, "tvt": 중앙값, "dayvol": 중앙값}}.
+
+    그 날짜에 봉이 있는 같은 시장(유니버스 전체 종목)의 유효한(>0) 거래량 3피처 중앙값.
+    백테스트의 np.nanmedian(x, axis=1) 과 같은 정의 — 결측(None)은 제외하고 남은 값 전체의 중앙값.
+    """
+    buckets = {}
+    for date, feats in items:
+        for ft in scoring.V8_VOLUME_FEATURES:
+            v = (feats or {}).get(ft)
+            if v is None:
+                continue
+            try:
+                fv = float(v)
+            except (TypeError, ValueError):
+                continue
+            if fv > 0 and math.isfinite(fv):
+                buckets.setdefault(date, {}).setdefault(ft, []).append(fv)
+    return {d: {ft: statistics.median(vals) for ft, vals in dct.items()} for d, dct in buckets.items()}
 
 
 # --------------------------------------------------------------------------
@@ -413,7 +440,8 @@ def build_kr(cfg, market_cfg):
         }
         indices_out.append(_apply_index_trend(index_obj, bars, cfg))
 
-    stocks = []
+    # 1차 패스: 종목 데이터 로드 + 거래량 3피처(변형 A 정규화용) 수집 → 날짜별 시장 중앙값
+    ctxs, vol_items = [], []
     for r in rows:
         ticker, mkt = r["ticker"], r["market"]
         bars = load_json(os.path.join(raw, "daily", f"{ticker}.json"))
@@ -425,17 +453,34 @@ def build_kr(cfg, market_cfg):
         bench = market_cfg["benchmark"][mkt]
         bench_names = market_cfg.get("benchmarks", {})
         bn = bench_names.get(bench, {"name": bench, "name_ko": bench})
+        ind_now = indicators.compute_indicators(bars)
+        vol_items.append((bars[-1]["localDate"], scoring.v8_features(ind_now)[0]))
+        ind_prev = None
+        if len(bars) >= 22:
+            ind_prev = indicators.compute_indicators(bars[:-1])
+            vol_items.append((bars[-2]["localDate"], scoring.v8_features(ind_prev)[0]))
+        ctxs.append(dict(r=r, ticker=ticker, mkt=mkt, bars=bars, integration=integration, basic=basic,
+                         ic=ic, industry=industry, bench=bench, bn=bn, ind_now=ind_now, ind_prev=ind_prev))
+    vol_medians = _v8_volume_medians(vol_items)
+
+    stocks = []
+    for c in ctxs:
+        r, ticker, mkt = c["r"], c["ticker"], c["mkt"]
+        bars, integration, basic = c["bars"], c["integration"], c["basic"]
+        ic, industry, bench, bn = c["ic"], c["industry"], c["bench"], c["bn"]
         scored = scoring.score_market("stock", bars, index_by_date[bench], cfg,
-                                      kr={"integration": integration, "industry": industry, "basic": basic}, decimals=0)
+                                      kr={"integration": integration, "industry": industry, "basic": basic}, decimals=0,
+                                      vol_medians=vol_medians.get(bars[-1]["localDate"]), ind=c["ind_now"])
 
         # T-1(직전 거래일) 평가 — 같은 엔진. 수급은 최근 스냅샷에서 당일을 제외한 4거래일 기준
         prev_scored = None
-        if len(bars) >= 22:
+        if c["ind_prev"] is not None:
             integration_prev = dict(integration)
             deal = integration.get("dealTrendInfos") or []
             integration_prev["dealTrendInfos"] = deal[1:6]
             prev_scored = scoring.score_market("stock", bars[:-1], index_by_date[bench], cfg,
-                                               kr={"integration": integration_prev, "industry": industry, "basic": basic}, decimals=0)
+                                               kr={"integration": integration_prev, "industry": industry, "basic": basic}, decimals=0,
+                                               vol_medians=vol_medians.get(bars[-2]["localDate"]), ind=c["ind_prev"])
 
         en_name = names_en.get(ticker, r["name"])
         meta = {
@@ -543,7 +588,8 @@ def build_overseas(cfg, market_cfg, key):
             bars = load_json(p)
             index_by_date[code] = {b["localDate"]: float(b["closePrice"]) for b in bars}
 
-    stocks = []
+    # 1차 패스: 종목 데이터 로드 + 거래량 3피처(변형 A 정규화용) 수집 → 날짜별 시장 중앙값
+    ctxs, vol_items = [], []
     for r in rows:
         t = r["ticker"]
         bars = load_json(os.path.join(raw, "daily", f"{t}.json"))
@@ -570,10 +616,33 @@ def build_overseas(cfg, market_cfg, key):
         bench_name = (bn.get("name_ko") or bn.get("name") or bench, bn.get("name") or bn.get("name_en") or bench)
         us_ctx = {"fundamentals": fund, "peers": peers, "sector": fund.get("sector"),
                   "benchmark_name": bench_name, "region": (rko, ren)}
-        scored = scoring.score_market(kind, bars, index_by_date[bench], cfg, us=us_ctx, decimals=stock_dec)
-        prev_scored = None
+        ind_now = indicators.compute_indicators(bars)
+        vol_items.append((bars[-1]["localDate"], scoring.v8_features(ind_now)[0]))
+        ind_prev = None
         if len(bars) >= 22:
-            prev_scored = scoring.score_market(kind, bars[:-1], index_by_date[bench], cfg, us=us_ctx, decimals=stock_dec)
+            ind_prev = indicators.compute_indicators(bars[:-1])
+            vol_items.append((bars[-2]["localDate"], scoring.v8_features(ind_prev)[0]))
+        ctxs.append(dict(r=r, t=t, bars=bars, fund=fund, stock_cur=stock_cur, stock_dec=stock_dec,
+                         stock_ind_nd=stock_ind_nd, stock_sym=stock_sym, sess=sess, vol_factor=vol_factor,
+                         bench=bench, bn=bn, kind=kind, bench_name=bench_name, us_ctx=us_ctx,
+                         ind_now=ind_now, ind_prev=ind_prev))
+    vol_medians = _v8_volume_medians(vol_items)
+
+    stocks = []
+    for c in ctxs:
+        r, t = c["r"], c["t"]
+        bars, fund = c["bars"], c["fund"]
+        stock_cur, stock_dec = c["stock_cur"], c["stock_dec"]
+        stock_ind_nd, stock_sym = c["stock_ind_nd"], c["stock_sym"]
+        sess, vol_factor = c["sess"], c["vol_factor"]
+        bench, bn, kind = c["bench"], c["bn"], c["kind"]
+        bench_name, us_ctx = c["bench_name"], c["us_ctx"]
+        scored = scoring.score_market(kind, bars, index_by_date[bench], cfg, us=us_ctx, decimals=stock_dec,
+                                      vol_medians=vol_medians.get(bars[-1]["localDate"]), ind=c["ind_now"])
+        prev_scored = None
+        if c["ind_prev"] is not None:
+            prev_scored = scoring.score_market(kind, bars[:-1], index_by_date[bench], cfg, us=us_ctx, decimals=stock_dec,
+                                               vol_medians=vol_medians.get(bars[-2]["localDate"]), ind=c["ind_prev"])
         vol_today = int(bars[-1].get("accumulatedTradingVolume") or 0)
         tv_today = float(bars[-1]["closePrice"]) * vol_today
         kind_label = scoring_kind_label(kind, key)
@@ -608,6 +677,13 @@ def build_overseas(cfg, market_cfg, key):
     # 기준일은 실제 최신 봉 거래일을 따른다 (조기 폐장일·휴장일에도 최신 종가일 유지).
     all_dates = [s["base_date"] for s in stocks] + [i["date"] for i in indices_out]
     base_date = max(set(all_dates), key=lambda d: (all_dates.count(d), d)) if all_dates else market_cfg["base_date"]
+    if key == "EU" and all_dates:
+        # 유럽은 거래소별 휴장일이 달라 종목·지수의 최신 봉 날짜가 섞일 수 있다(예: 런던 휴장).
+        # 가장 최근 날짜가 전체 항목의 20% 이상이면 그 날을 시장 기준일로 본다 —
+        # 일부 거래소의 수집 데이터가 전일 값으로 남아도 기준일이 뒤로 밀리지 않게 한다.
+        latest = max(all_dates)
+        if all_dates.count(latest) >= max(2, int(math.ceil(0.2 * len(all_dates)))):
+            base_date = latest
     tz_lab, tz_code, tz_ja, tz_zh = TZ_TEXT.get(key, ("(ET)", "ET", "米国東部時間", "美东时间"))
     dn = DATA_NOTE.get(key, DATA_NOTE["US"])
     meta_out = {
@@ -785,14 +861,32 @@ def run_check(out, cfg, market_cfg, market_key):
     all_dates = sorted(set([s["base_date"] for s in stocks] + [i["date"] for i in out["indices"]]))
     if market_key == "EU":
         allowed = set(all_dates[-2:])
-        bad_date = [s["ticker"] for s in stocks if s["base_date"] not in allowed]
+        latest_date = all_dates[-1]
+        bad_stocks = [s for s in stocks if s["base_date"] not in allowed]
         bad_idx = [i["code"] for i in out["indices"] if i["date"] not in allowed]
         stale_idx = [f"{i['code']} {i['date']}" for i in out["indices"] if i["date"] != base_date]
         detail = (f"교환소별 최신 거래일 {', '.join(sorted(allowed))} · 일봉 "
-                  f"{len(stocks) - len(bad_date)}/{len(stocks)}, 지수 {len(out['indices']) - len(bad_idx)}/{len(out['indices'])}"
-                  + (f" (휴장 거래소 지수 전 거래일 유지: {', '.join(stale_idx)})" if stale_idx else "")
-                  + (f", 이상: {bad_date[:5]}" if bad_date else ""))
-        add(f"기준일 정합(교환소별 최신 거래일 {base_date} 기준)", not bad_date and not bad_idx, detail)
+                  f"{len(stocks) - len(bad_stocks)}/{len(stocks)}, 지수 {len(out['indices']) - len(bad_idx)}/{len(out['indices'])}"
+                  + (f" (휴장 거래소 지수 전 거래일 유지: {', '.join(stale_idx)})" if stale_idx else ""))
+        if not bad_stocks and not bad_idx:
+            add(f"기준일 정합(교환소별 최신 거래일 {base_date} 기준)", True, detail)
+        else:
+            # 거래소(국가)별 부분 휴장으로 소수 종목이 직전 1~2거래일 종가를 유지하는 경우 → FAIL 대신 WARN으로 통과.
+            #   조건: ① 최신 2거래일 창에 속한 종목이 80% 이상
+            #         ② 나머지 소수 종목은 직전 2거래일 이내(최근 4개 관측 거래일 창) 날짜이고 종가 유효
+            #         ③ 지수도 최신 2거래일 창 안 / ④ 시장 기준일이 최신 거래일과 같음
+            recent_back = set(all_dates[-4:])
+            in_window = (len(stocks) - len(bad_stocks)) / max(1, len(stocks))
+            lag_ok = all(s["base_date"] in recent_back and (s.get("close") or 0) > 0 for s in bad_stocks)
+            warn_ok = in_window >= 0.8 and lag_ok and not bad_idx and base_date == latest_date
+            lag_txt = ", ".join(f"{s['ticker']} {s['base_date']}" for s in bad_stocks[:5])
+            if warn_ok:
+                detail += (f" — 최신 2거래일 창 {in_window * 100:.0f}% · 휴장 거래소 소수 {len(bad_stocks)}종목이 "
+                           f"직전 1~2거래일 종가 유지({lag_txt}) → WARN으로 통과")
+                add(f"기준일 정합(교환소별 최신 거래일 {base_date} 기준)", False, detail, warn=True)
+            else:
+                detail += f", 이상: {[s['ticker'] for s in bad_stocks][:5] + bad_idx[:5]}"
+                add(f"기준일 정합(교환소별 최신 거래일 {base_date} 기준)", False, detail)
     else:
         bad_date = [s["ticker"] for s in stocks if s["base_date"] != base_date]
         bad_idx = [i["code"] for i in out["indices"] if i["date"] != base_date]
@@ -819,7 +913,7 @@ def run_check(out, cfg, market_cfg, market_key):
         v = s.get("v8") or {}
         f = v.get("features") or {}
         try:
-            calc = scoring.v8_score_calc({k: f.get(k) for k in scoring.V8_FEATURES}, cfg, group)
+            calc = scoring.v8_score_calc(scoring.v8_feature_inputs(v), cfg, group)
             aux_p = v.get("aux") or {}
             exp_aux = (float(aux_p.get("rs", 50.0)) + float(aux_p.get("mom", 50.0)) + float(aux_p.get("val", 50.0))) / 3.0
             exp_final = max(0.0, min(100.0, tf_w * calc["score"] + aux_w * exp_aux))
@@ -848,7 +942,7 @@ def run_check(out, cfg, market_cfg, market_key):
     # 6) 등급 변동(T-1 vs T)
     no_prev = [s["ticker"] for s in stocks if not s.get("prev") or not s["prev"].get("grade")]
     bad_delta = [s["ticker"] for s in stocks if s.get("prev") and abs((s["score"] - s["prev"]["score"]) - s["prev"]["delta"]) > 1e-6]
-    bad_prev_date = [s["ticker"] for s in stocks if s.get("prev") and s["prev"]["date"] >= base_date]
+    bad_prev_date = [s["ticker"] for s in stocks if s.get("prev") and s["prev"]["date"] >= s["base_date"]]
     exp_movers = {(s["ticker"], s["prev"]["grade"], s["grade"]) for s in stocks if s.get("prev") and s["prev"]["grade"] != s["grade"]}
     got_movers = {(m["ticker"], m["prev_tier"], m["tier"]) for m in out["tier_movers"]}
     ok = not no_prev and not bad_delta and not bad_prev_date and exp_movers == got_movers

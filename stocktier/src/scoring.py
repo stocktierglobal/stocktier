@@ -723,6 +723,42 @@ def compute_levels(ind, grade, cfg, surge=False, leveraged=False, decimals=None)
 # 종합 평가 — v8 TrendFlow (+10% / -10% / 60일)
 # --------------------------------------------------------------------------
 V8_FEATURES = ("abv200", "pos250", "a50", "vr5", "tvt", "dayvol")
+V8_VOLUME_FEATURES = ("vr5", "tvt", "dayvol")
+
+
+def v8_apply_volume_median(feats, medians):
+    """v8-trendflow-1.2 (변형 A) — 거래량 3피처(vr5·tvt·dayvol)를 당일 시장(같은 시장 유니버스 전체) 중앙값으로 나눈 사본.
+
+    백테스트(backtest_v8_stability.md §1-2): x̃[t,i] = x[t,i] / median_j(x[t,j]) → z 는 Train 통계로 표준화.
+    중앙값이 없거나 0 이하면 원값을 유지한다.
+    """
+    out = dict(feats)
+    if not medians:
+        return out
+    for ft in V8_VOLUME_FEATURES:
+        x = out.get(ft)
+        m = medians.get(ft)
+        if x is None or m is None or m <= 0:
+            continue
+        try:
+            out[ft] = float(x) / float(m)
+        except (TypeError, ValueError):
+            continue
+    return out
+
+
+def v8_feature_inputs(v8_block):
+    """v8 블록(features·features_adj)에서 v8_score_calc 입력 6피처를 재구성한다.
+
+    거래량 3피처는 중앙값 보정값(features_adj)이 있으면 그것을 쓴다(변형 A). 그 외 피처는 features 그대로.
+    """
+    v8_block = v8_block or {}
+    f = dict(v8_block.get("features") or {})
+    fa = v8_block.get("features_adj") or {}
+    for ft in V8_VOLUME_FEATURES:
+        if fa.get(ft) is not None:
+            f[ft] = fa[ft]
+    return {k: f.get(k) for k in V8_FEATURES}
 
 
 def v8_features(ind):
@@ -999,16 +1035,18 @@ def compute_levels_v8(ind, cfg, decimals=None):
     return out
 
 
-def score_market(kind, bars, index_by_date, cfg, kr=None, us=None, decimals=None):
+def score_market(kind, bars, index_by_date, cfg, kr=None, us=None, decimals=None, vol_medians=None, ind=None):
     """v8 TrendFlow 종합 평가 (모든 종류의 주식·ETF 공통).
 
     kind: "stock" | "etf" | "lev" | "inv"
     kr  : {"integration":..., "industry":..., "basic":...}  (KR 주식)
     us  : {"fundamentals":..., "peers":..., "sector":..., "benchmark_name":(ko,en), "region":...}
+    vol_medians: {"vr5": m, "tvt": m, "dayvol": m} — 그 봉 날짜의 같은 시장 거래량 3피처 중앙값 (v8-trendflow-1.2 변형 A)
+    ind : 미리 계산한 compute_indicators(bars) 결과 (없으면 여기서 계산)
     """
-    from indicators import compute_indicators
-
-    ind = compute_indicators(bars)
+    if ind is None:
+        from indicators import compute_indicators
+        ind = compute_indicators(bars)
     n = ind["n"]
     group = "kr" if kr is not None else "default"
     invert = kind == "inv"
@@ -1017,7 +1055,10 @@ def score_market(kind, bars, index_by_date, cfg, kr=None, us=None, decimals=None
     notes, notes_en, notices, notices_en = [], [], [], []
 
     feats, extra = v8_features(ind)
-    calc = v8_score_calc(feats, cfg, group)
+    v8_cfg = cfg.get("v8") or {}
+    vol_norm = bool(v8_cfg.get("volume_median_norm", False)) and bool(vol_medians)
+    adj_feats = v8_apply_volume_median(feats, vol_medians) if vol_norm else feats
+    calc = v8_score_calc(adj_feats, cfg, group)
     tf_score_raw = calc["score"]
 
     # --- 보조 3축(상대강도 RS · 모멘텀 MOM · 가치 VAL) → 95:5 통합 점수 ---
@@ -1121,7 +1162,7 @@ def score_market(kind, bars, index_by_date, cfg, kr=None, us=None, decimals=None
         "missing": missing,
         "history_days": n,
         "v8": {
-            "engine": cfg.get("version", "v8-trendflow-1.1"),
+            "engine": cfg.get("version", "v8-trendflow-1.2"),
             "z_ref": group,
             "z": {ft: (round(z, 3) if z is not None else None) for ft, z in calc["z"].items()},
             "z_bar": round(calc["zbar"], 3), "base_score": round(calc["base"], 1), "penalty": calc["penalty"],
@@ -1141,6 +1182,12 @@ def score_market(kind, bars, index_by_date, cfg, kr=None, us=None, decimals=None
                 "low250": round(extra["low250"], 2) if extra["low250"] is not None else None,
                 "high250": round(extra["high250"], 2) if extra["high250"] is not None else None,
             },
+            # 변형 A(v8-trendflow-1.2): 거래량 3피처 중앙값 보정 — 표시용 features 는 원값, 점수는 features_adj 로 계산
+            "vol_median_norm": vol_norm,
+            "vol_median": ({ft: round(float(vol_medians[ft]), 4) for ft in V8_VOLUME_FEATURES
+                           if vol_medians.get(ft) is not None} if vol_norm else None),
+            "features_adj": ({ft: (round(float(adj_feats[ft]), 4) if adj_feats.get(ft) is not None else None)
+                              for ft in V8_VOLUME_FEATURES} if vol_norm else None),
             "thresholds": {"S": th["S"], "A": th["A"], "B": th["B"]},
             "target_pct": float(cfg["v8"].get("target_pct", 10.0)),
             "exit_pct": -float(cfg["v8"].get("exit_pct", 10.0)),
