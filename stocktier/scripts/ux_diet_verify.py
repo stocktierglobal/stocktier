@@ -193,10 +193,11 @@ def main():
         d = json.load(open(os.path.join(SITE, "data", "global_latest.json"), encoding="utf-8"))
         stocks = [s for m in d["markets"].values() for s in (m.get("stocks") or [])]
         slim = [{
-            "t": s["ticker"], "grade": s.get("grade"), "grade_changed": s.get("grade_changed"),
+            "ticker": s["ticker"], "grade": s.get("grade"), "grade_changed": s.get("grade_changed"),
             "prev": {"grade": (s.get("prev") or {}).get("grade")},
+            "unified": s.get("unified") or [],
             "levels": {"support_avg": (s.get("levels") or {}).get("support_avg"), "support_max": (s.get("levels") or {}).get("support_max")},
-            "indicators": {"rsi": (s.get("indicators") or {}).get("rsi"), "high250": (s.get("indicators") or {}).get("high250")},
+            "indicators": {"rsi": (s.get("indicators") or {}).get("rsi"), "high250": (s.get("indicators") or {}).get("high250"), "atr_pct": (s.get("indicators") or {}).get("atr_pct")},
             "v8": {"features": {"pos250": ((s.get("v8") or {}).get("features") or {}).get("pos250"), "abv200": ((s.get("v8") or {}).get("features") or {}).get("abv200")}},
             "flags": {"new_listing": (s.get("flags") or {}).get("new_listing"), "bear_align": (s.get("flags") or {}).get("bear_align")},
             "close": s.get("close"),

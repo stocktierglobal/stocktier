@@ -688,7 +688,7 @@ def _card_html(v):
     sup = price_by_lang(v["lv"]["sup"], v["cur"])
     ex = price_by_lang(v["lv"]["exit"], v["cur"])
     res = price_by_lang(v["lv"]["res"], v["cur"])
-    olt = oneliner.TEXTS.get(v["ol"]) or oneliner.TEXTS["b_mixed"]
+    olt = oneliner.TEXTS.get(v["ol"]) or oneliner.TEXTS[oneliner.DEFAULT_KEY]
     olt5 = {lg: olt[lg] for lg in LANGS}
     return f'''    <article class="cmp-card g-{e(g)}">
       <div class="cmp-card-top">

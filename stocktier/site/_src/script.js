@@ -2303,11 +2303,21 @@
   }
 
   /* ================= 심플 한줄평 (one-liner) =================
-     문구·라벨 표는 src/oneliner.py 가 단일 원천(build_template.py 가 아래 자리에 주입).
-     분류 규칙은 oneliner.classify_stock 과 같은 순서를 유지한다. */
+     문구·라벨·변주 수 표는 src/oneliner.py 가 단일 원천(build_template.py 가 아래 자리에 주입).
+     분류 규칙·임계값은 oneliner.py(_state_stock / _state_etf / TH_STOCK / TH_ETF) 과 동일하게 유지한다.
+     상태 분기 후 티커 해시(sum(charCode)) % 변주 수 로 최종 키("상태__index")를 고른다. */
   /* __ONELINER_JS__ */
+  var OL_STOCK_TH = { S: { flow_hi: 70, atr_lo: 1.9 }, A: { flow_hi: 60, rs_hi: 80, val_hi: 65 }, B: { rs_hi: 70, val_hi: 65, atr_lo: 2.0 }, C: { flow_hi: 60, flow_lo: 40, rs_lo: 25, atr_hi: 6.0 } };
+  var OL_ETF_TH = { S: { flow_hi: 90, atr_lo: 0.9 }, A: { flow_hi: 65, rs_hi: 65, val_hi: 68 }, B: { rs_hi: 65, val_hi: 65, atr_lo: 1.0 }, C: { flow_hi: 60, flow_lo: 30, rs_lo: 40, atr_hi: 3.5 } };
   function olNum(v) { var n = parseFloat(v); return isFinite(n) ? n : null; }
   function olRank(g) { var r = ({ S: 3, A: 2, B: 1, C: 0 })[String(g || '').toUpperCase()]; return r == null ? -1 : r; }
+  function olUni(s, key) {
+    var rows = (s && s.unified) || [];
+    for (var i = 0; i < rows.length; i++) { if (rows[i] && rows[i].key === key) return olNum(rows[i].score); }
+    return null;
+  }
+  function olGe(v, T, k) { return v != null && T[k] != null && v >= T[k]; }
+  function olLe(v, T, k) { return v != null && T[k] != null && v <= T[k]; }
   function olExtended(s) {
     var lv = s.levels || {}, ind = s.indicators || {}, feat = ((s.v8 || {}).features) || {};
     var close = olNum(s.close), supAvg = olNum(lv.support_avg), rsi = olNum(ind.rsi), pos = olNum(feat.pos250), hi = olNum(ind.high250);
@@ -2318,23 +2328,114 @@
     if (supAvg != null && supAvg > 0 && close >= supAvg * 1.07) return true;
     return false;
   }
-  function olKey(s) {
+  function olNearSup(s) {
+    var lv = s.levels || {}, close = olNum(s.close), sm = olNum(lv.support_max);
+    return close != null && sm != null && close <= sm * 1.005;
+  }
+  function olBaseStock(s) {
     var g = String(s.grade || '').toUpperCase(), prev = s.prev || {}, pg = String(prev.grade || '').toUpperCase();
-    var changed = !!s.grade_changed, lv = s.levels || {}, flags = s.flags || {}, feat = ((s.v8 || {}).features) || {};
-    var ind = s.indicators || {};
-    var close = olNum(s.close), supMax = olNum(lv.support_max);
-    var nearSup = close != null && supMax != null && close <= supMax * 1.005;
-    var ext = olExtended(s);
+    var changed = !!s.grade_changed, lv = s.levels || {}, ind = s.indicators || {}, feat = ((s.v8 || {}).features) || {}, flags = s.flags || {};
     if (flags.new_listing) return 'new_listing';
-    if (changed && (g === 'S' || g === 'A') && (pg === 'B' || pg === 'C')) return 'upgrade_jump';
-    if (changed && pg && g && olRank(pg) > olRank(g)) return 'downgrade';
-    if (g === 'S') { if (ext) return 's_extended'; if (nearSup) return 'sa_support'; return 's_strong'; }
-    if (g === 'A') { if (ext) return 'a_extended'; if (nearSup) return 'sa_support'; return 'a_steady'; }
-    if (g === 'B') { if (nearSup) return 'b_support'; return 'b_mixed'; }
-    if ((feat.abv200 != null && Number(feat.abv200) === 0) || flags.bear_align) return 'c_downtrend';
+    if (changed && g === 'S' && (pg === 'B' || pg === 'C')) return 's_jump';
+    if (changed && g === 'A' && (pg === 'B' || pg === 'C')) return 'a_jump';
+    if (changed && pg && g && olRank(pg) > olRank(g)) return ({ A: 'a_down', B: 'b_down', C: 'c_down' })[g] || 'c_down';
+    var atr = olNum(ind.atr_pct), abv = olNum(feat.abv200);
+    var ext = olExtended(s), ns = olNearSup(s), T = OL_STOCK_TH[g] || {};
+    var flow = olUni(s, 'flow'), rs = olUni(s, 'rs'), val = olUni(s, 'val');
+    if (g === 'S') {
+      if (ext) { if (olGe(flow, T, 'flow_hi')) return 's_ext_flow'; if (olLe(atr, T, 'atr_lo')) return 's_ext_calm'; return 's_ext'; }
+      if (ns) return 's_sup';
+      if (olGe(flow, T, 'flow_hi')) return 's_flow';
+      return 's_core';
+    }
+    if (g === 'A') {
+      if (ext) return 'a_ext';
+      if (ns) return 'a_sup';
+      if (olGe(flow, T, 'flow_hi')) return 'a_flow';
+      if (olGe(rs, T, 'rs_hi')) return 'a_rs';
+      if (olGe(val, T, 'val_hi')) return 'a_val';
+      return 'a_core';
+    }
+    if (g === 'B') {
+      if (ext) return 'b_ext';
+      if (ns) return 'b_sup';
+      if (abv != null && abv === 0) return 'b_below';
+      if (olGe(rs, T, 'rs_hi')) return 'b_rs';
+      if (olGe(val, T, 'val_hi')) return 'b_val';
+      if (olLe(atr, T, 'atr_lo')) return 'b_calm';
+      return 'b_core';
+    }
+    if (ext) { if (olGe(flow, T, 'flow_hi')) return 'c_ext_flow'; return 'c_ext'; }
+    if (ns) { if (olLe(flow, T, 'flow_lo')) return 'c_sup_dry'; return 'c_sup'; }
+    if (abv != null && abv === 0) {
+      if (olGe(atr, T, 'atr_hi')) return 'c_below_wild';
+      if (olLe(flow, T, 'flow_lo')) return 'c_below_dry';
+      if (olLe(rs, T, 'rs_lo')) return 'c_below_lag';
+      return 'c_below';
+    }
     return 'c_weak';
   }
+  function olBaseEtf(s) {
+    var g = String(s.grade || '').toUpperCase(), prev = s.prev || {}, pg = String(prev.grade || '').toUpperCase();
+    var changed = !!s.grade_changed, flags = s.flags || {}, grp = String(s.group || ''), cat = String(s.cat || ''), ind = s.indicators || {}, feat = ((s.v8 || {}).features) || {};
+    if (flags.new_listing) return 'new_listing';
+    if (changed && g === 'S' && (pg === 'B' || pg === 'C')) return 's_jump';
+    if (changed && g === 'A' && (pg === 'B' || pg === 'C')) return 'a_jump';
+    if (changed && pg && g && olRank(pg) > olRank(g)) return ({ A: 'a_down', B: 'b_down', C: 'c_down' })[g] || 'c_down';
+    if (flags.leveraged || cat === 'inverse') return 'etf_leverage';
+    if (cat === 'cash') return 'etf_cash';
+    if (flags.commodity || grp.indexOf('commodity') >= 0 || cat === 'commodity') return 'etf_commodity';
+    if (flags.bond || grp.indexOf('bond') >= 0 || cat.indexOf('bond') >= 0) return g === 'S' || g === 'A' ? 'etf_bond_sa' : 'etf_bond_weak';
+    var atr = olNum(ind.atr_pct), abv = olNum(feat.abv200);
+    var ext = olExtended(s), ns = olNearSup(s), T = OL_ETF_TH[g] || {};
+    var flow = olUni(s, 'flow'), rs = olUni(s, 'rs'), val = olUni(s, 'val');
+    if (g === 'S') {
+      if (ext) { if (olGe(flow, T, 'flow_hi')) return 's_ext_flow'; if (olLe(atr, T, 'atr_lo')) return 's_ext_calm'; return 's_ext'; }
+      if (ns) return 's_sup';
+      if (cat === 'dividend') return 'etf_dividend_sa';
+      if (olGe(flow, T, 'flow_hi')) return 's_flow';
+      return 's_core';
+    }
+    if (g === 'A') {
+      if (ext) return 'a_ext';
+      if (ns) return 'a_sup';
+      if (cat === 'dividend') return 'etf_dividend_sa';
+      if (olGe(flow, T, 'flow_hi')) return 'a_flow';
+      if (olGe(rs, T, 'rs_hi')) return 'a_rs';
+      if (olGe(val, T, 'val_hi')) return 'a_val';
+      return 'a_core';
+    }
+    if (g === 'B') {
+      if (ext) return 'b_ext';
+      if (ns) return 'b_sup';
+      if (abv != null && abv === 0) return 'b_below';
+      if (olGe(rs, T, 'rs_hi')) return 'b_rs';
+      if (olGe(val, T, 'val_hi')) return 'b_val';
+      if (olLe(atr, T, 'atr_lo')) return 'b_calm';
+      return 'b_core';
+    }
+    if (ext) { if (olGe(flow, T, 'flow_hi')) return 'c_ext_flow'; return 'c_ext'; }
+    if (ns) { if (olLe(flow, T, 'flow_lo')) return 'c_sup_dry'; return 'c_sup'; }
+    if (abv != null && abv === 0) {
+      if (olGe(atr, T, 'atr_hi')) return 'c_below_wild';
+      if (olLe(flow, T, 'flow_lo')) return 'c_below_dry';
+      if (olLe(rs, T, 'rs_lo')) return 'c_below_lag';
+      return 'c_below';
+    }
+    return 'c_weak';
+  }
+  function olHash(t) { var str = String(t == null ? '' : t), n = 0; for (var i = 0; i < str.length; i++) n += str.charCodeAt(i); return n; }
+  function olKeyFrom(base, s) {
+    var cnt = (OL_DATA.counts && OL_DATA.counts[base]) || 1;
+    var tk = (s && s.ticker != null) ? s.ticker : '';
+    return base + '__' + (olHash(tk) % cnt);
+  }
+  function olKey(s) { return olKeyFrom(olBaseStock(s), s); }
+  function olKeyEtf(s) { return olKeyFrom(olBaseEtf(s), s); }
   window.__stOneLiner = function (s) { var k = olKey(s); return { key: k, text: olText(k) }; };
+  window.__stOneLinerEtf = function (s) { var k = olKeyEtf(s); return { key: k, text: olText(k) }; };
+  window.__stOneLinerText = function (k, lang) { var row = OL_DATA.texts[k] || OL_DATA.texts[OL_DATA.fallback]; return row ? (row[lang] || row.en || '') : ''; };
+  window.__stOneLinerKeys = function () { return Object.keys(OL_DATA.texts || {}); };
 
   /* ================= detail: card + verdict + basis ================= */
   function lvVal(txt, extraCls) {
