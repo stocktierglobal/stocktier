@@ -665,11 +665,11 @@ def build_home(boot, n_us=120, n_kr=60):
       <div class="chips" id="gradeSeg" role="group" aria-label="Tier filter"></div>
     </div>
   </div>
-  <div class="result-line"><span id="resultLine"></span><div class="sort-switch" id="etfSort" role="group" aria-label="Sort"></div></div>
   <div class="dist dist-strip" id="distBox" aria-label="Tier distribution"></div>
   <a class="tr-shortcut" id="trShortcut" href="track-record/" hidden></a>
-  <div class="grid" id="grid"><div class="loading"><img class="ld-logo" src="/logo.png" alt="" width="60" height="60" decoding="async"><span>{sp('loading_etf')}</span></div></div>
   <section id="moversBox" aria-label="Tier movers"></section>
+  <div class="result-line"><span id="resultLine"></span><div class="sort-switch" id="etfSort" role="group" aria-label="Sort"></div></div>
+  <div class="tier-board" id="grid"><div class="loading"><img class="ld-logo" src="/logo.png" alt="" width="60" height="60" decoding="async"><span>{sp('loading_etf')}</span></div></div>
   {newsletter_html()}
   {disclaimer_html()}
   {footer_html()}
@@ -907,148 +907,88 @@ def detail_page(item, market_data, boot):
 
 
 # ---------------------------------------------------------------------------
-# 성적표 /etf/track-record/
+# 성적표 /etf/track-record/ — 지지 참고대 진입 정량 성적표 (본 사이트 /track-record/ 와 동일 구조)
 # ---------------------------------------------------------------------------
-def _pct_cell(v):
-    if v is None:
-        return '<td class="num">—</td>'
-    cls = "pos" if v >= 0 else "neg"
-    return f'<td class="num ret {cls}">{fmt_pct(v)}</td>'
-
-
 def track_page(tr, boot):
+    from etf_track_i18n import TR_I18N
     url = DOMAIN + "/etf/track-record/"
-    title = "ETF Track Record — Forward-Tested Tier Performance | Stocktier ETF"
-    desc = ("Stocktier ETF forward track record: every trading day's tier snapshots settled as a simple hold (120 trading days; leveraged/inverse 60 days) "
-            "with dividend-reinvested adjusted closes. Settled average return, win rate and tail loss by tier, asset class and market.")
-    s = tr["summary"]
-
-    def kpi(kkey, val, sub="", cls=""):
-        c = f" {cls}" if cls else ""
-        subh = f'<div class="ts">{esc(sub)}</div>' if sub else ""
-        return f'<div class="tr-kpi"><div class="tk">{sp(kkey)}</div><div class="tv{c}">{esc(val)}</div>{subh}</div>'
-
-    avg_c = s["avg_closed"]
-    avg_o = s.get("avg_open")
-    kpis = "".join([
-        kpi("tr_kpi_total", f'{s["total"]:,}', f'{tr.get("snapshots", 0)} snapshots'),
-        kpi("tr_kpi_closed", f'{s["closed"]:,}', "120D / 60D hold"),
-        kpi("tr_kpi_open", f'{s["open"]:,}', "mark-to-market"),
-        kpi("tr_kpi_avg", "—" if avg_c is None else fmt_pct(avg_c), "bottom 10% " + ("—" if s.get("tail10_closed") is None else fmt_pct(s["tail10_closed"])), "down" if (avg_c or 0) < 0 else "up"),
-        kpi("tr_kpi_win", "—" if s["win_closed"] is None else f'{s["win_closed"]:.1f}%', "return > 0"),
-        kpi("tr_kpi_open_avg", "—" if avg_o is None else fmt_pct(avg_o), "win rate " + (f'{s.get("win_open", 0):.1f}%' if s.get("win_open") is not None else "—"), "down" if (avg_o or 0) < 0 else "up"),
-    ])
-
-    # ---- aggregate tables (SSR · crawlable) ----
-    g_rows = []
-    for r in tr["by_grade"]:
-        g_rows.append(f'<tr><td>{grade_badge(r["grade"])}</td><td class="num">{r["n"]:,}</td>{_pct_cell(r["avg"])}<td class="num">{"—" if r["win"] is None else f"{r["win"]:.1f}%"}</td>{_pct_cell(r["tail10"])}<td class="num">{r["open_n"]:,}</td>{_pct_cell(r["open_avg"])}</tr>')
-    g_head = "".join(f"<th>{sp(k)}</th>" for k in ("tr_col_grade", "tr_col_n", "tr_col_avg", "tr_col_win", "tr_col_tail", "tr_kpi_open", "tr_col_open_avg"))
-    by_grade_html = f'<div class="tr-scroll"><table class="tr-table"><thead><tr>{g_head}</tr></thead><tbody>{"".join(g_rows)}</tbody></table></div>'
-
-    grp_rows = []
-    for r in tr["by_group"]:
-        gname = U.GROUP_LABELS[r["group"]]
-        gsp = "".join(f'<span data-lang="{lg}">{esc(gname[lg])}</span>' for lg in LANGS)
-        grp_rows.append(f'<tr><td>{r["market"]}</td><td>{gsp}</td><td class="num">{r["n"]:,}</td>{_pct_cell(r["avg"])}<td class="num">{"—" if r["win"] is None else f"{r["win"]:.1f}%"}</td>{_pct_cell(r["tail10"])}<td class="num">{r["open_n"]:,}</td>{_pct_cell(r["open_avg"])}</tr>')
-    grp_head = "".join(f"<th>{sp(k)}</th>" for k in ("tr_col_market", "tr_col_group", "tr_col_n", "tr_col_avg", "tr_col_win", "tr_col_tail", "tr_kpi_open", "tr_col_open_avg"))
-    by_group_html = f'<div class="tr-scroll"><table class="tr-table"><thead><tr>{grp_head}</tr></thead><tbody>{"".join(grp_rows)}</tbody></table></div>'
-
-    # ---- full data for JS charts & list ----
-    tr_payload = {
-        "summary": s, "by_grade": tr["by_grade"], "by_group": tr["by_group"], "by_market": tr.get("by_market", []),
-        "open": tr["open"], "closed": tr["closed"], "snapshots": tr.get("snapshots"), "seed_start": tr.get("seed_start"),
-        "last_date": tr.get("last_date"), "generated_label": tr.get("generated_label"), "horizons": tr.get("horizons"),
-    }
-    tr_json = json.dumps(tr_payload, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
-    search_svg = '<svg class="tr-search-ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>'
+    title = "ETF Support-Zone Study — Track Record | Stocktier ETF"
+    desc = ("Stocktier ETF support-zone study: every trading day the US and Korean ETFs (180) whose close falls inside the "
+            "support zone are recorded and settled at the close — WIN at +10%, LOSS at −10%, expiry at 120 days "
+            "(60 for leveraged/inverse) — with reach rate and average return by market and tier.")
+    payload = dict(tr)
+    payload["i18n"] = TR_I18N
+    tr_json = json.dumps(payload, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    search_svg = ('<svg class="tr-search-ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" '
+                  'stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/>'
+                  '<path d="M20 20l-3.6-3.6"/></svg>')
     body = f"""<div class="app" id="track-app">
 {header_html(active='track', spans=True)}
 <main class="tr-main">
   <section class="hero tr-hero">
-    <div class="kicker">{sp('tr_kicker')}</div>
-    <h1>{sp('tr_title')}</h1>
-    <p class="lead">{sp('tr_lead')}</p>
-    <div class="hero-meta">
-      <span class="pill gold"><i class="tr-live-dot" aria-hidden="true"></i><b>LIVE</b> · {sp('tr_update', {'t': tr['generated_label'].replace(' KST', '')})}</span>
-      <span class="pill">{sp('tr_since', {'d': tr['seed_start'], 'n': tr['snapshots']})}</span>
-      <span class="pill"><b>120D</b> · {sp('tr_mkt_us')}/{sp('tr_mkt_kr')} · <b>60D</b> leverage</span>
-    </div>
+    <div class="kicker" id="trEyebrow"></div>
+    <h1 id="trHeroTitle"></h1>
+    <p class="lead" id="trHeroLead"></p>
+    <div class="hero-meta" id="trHeroMeta"></div>
   </section>
 
   <div class="tr-banner" role="note">
     <span class="tr-live-dot" aria-hidden="true"></span>
-    <span>{sp('tr_banner')}</span>
+    <span id="trBannerText"></span>
   </div>
+  <div class="tr-state" id="trLoadState" role="status"></div>
 
   <section class="tr-sec" aria-labelledby="trKpiTitle">
     <h2 id="trKpiTitle" class="sr-only">Key figures</h2>
-    <div class="tr-kpis">{kpis}</div>
+    <div class="tr-kpis" id="trKpis"></div>
   </section>
 
   <section class="tr-sec" id="trCharts" aria-labelledby="trChartHeading">
     <div class="tr-sec-head">
       <div>
-        <h2 id="trChartHeading">{sp('tr_chart_title')}</h2>
-        <p class="tr-sec-sub">{sp('tr_chart_sub')}</p>
+        <h2 id="trChartHeading"></h2>
+        <p class="tr-sec-sub" id="trChartSub"></p>
       </div>
-      <div class="tr-toggle" id="trModeToggle" role="group">
-        <button type="button" data-tr-mode="settled" aria-pressed="true">{sp('tr_mode_settled')}</button>
-        <button type="button" data-tr-mode="open" aria-pressed="false">{sp('tr_mode_open')}</button>
-      </div>
+      <div class="tr-toggle" id="trModeToggle" role="group"></div>
     </div>
+    <div class="tr-mode-note" id="trModeNote" hidden></div>
     <div class="tr-charts">
       <article class="tr-panel">
-        <div class="tr-panel-head"><h3>{sp('tr_chart_group')}</h3></div>
-        <div class="tr-mgrid" id="trChartGroup"></div>
+        <div class="tr-panel-head"><h3 id="trChartByMarket"></h3></div>
+        <div class="tr-mgrid tr-mgrid-2" id="trChartMarket"></div>
       </article>
-      <div class="tr-charts-two">
-        <article class="tr-panel tr-tier-panel">
-          <div class="tr-panel-head"><h3>{sp('tr_chart_grade')}</h3></div>
-          <div class="tr-tierbar" id="trChartGrade"></div>
-        </article>
-        <article class="tr-panel tr-tier-panel">
-          <div class="tr-panel-head"><h3>{sp('tr_chart_market')}</h3></div>
-          <div class="tr-tierbar tr-mktbar" id="trChartMarket"></div>
-        </article>
-      </div>
+      <article class="tr-panel tr-tier-panel">
+        <div class="tr-panel-head"><h3 id="trChartByGrade"></h3></div>
+        <div class="tr-tierbar" id="trChartGrade"></div>
+      </article>
     </div>
+    <p class="tr-chart-hint" id="trChartHint"></p>
   </section>
 
   <section class="tr-sec" id="trDetails" aria-labelledby="trDetailsHeading">
     <div class="tr-sec-head">
       <div>
-        <h2 id="trDetailsHeading">{sp('tr_details_title')}</h2>
-        <p class="tr-sec-sub">{sp('tr_details_sub')}</p>
+        <h2 id="trDetailsHeading"></h2>
+        <p class="tr-sec-sub" id="trDetailsSub"></p>
       </div>
-      <button type="button" class="tr-reset" id="trReset" hidden>{sp('tr_reset')}</button>
+      <button type="button" class="tr-reset" id="trReset" hidden></button>
     </div>
-    <div class="tr-tabs" id="trTabs" role="tablist"></div>
-    <div id="trPanel-grades">{by_grade_html}</div>
-    <div id="trPanel-group" hidden>{by_group_html}</div>
-    <div id="trListArea" hidden>
-      <div class="tr-controls">
-        <div class="tr-search">{search_svg}<input id="trSearch" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Search ticker or ETF name" aria-label="Search ticker or ETF name"><button type="button" class="tr-search-clear" id="trSearchClear" hidden>&times;</button></div>
-        <label class="tr-sort"><span class="sr-only">Sort</span><select id="trSort"></select></label>
-      </div>
-      <div class="tr-chips" id="trFilterChips" role="group" aria-label="Filters"></div>
-      <p class="tr-count" id="trListCount" aria-live="polite"></p>
-      <div class="tr-list" id="trListHost"></div>
-      <button type="button" class="tr-more" id="trMore" hidden>{sp('tr_more')}</button>
+    <div class="tr-controls">
+      <div class="tr-search">{search_svg}<input id="trSearch" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Search ticker or ETF name" aria-label="Search ticker or ETF name"><button type="button" class="tr-search-clear" id="trSearchClear" hidden>&times;</button></div>
+      <label class="tr-sort"><span class="sr-only" id="trSortLabel">Sort</span><select id="trSort"></select></label>
     </div>
+    <div class="tr-chips" id="trFilterChips" role="group"></div>
+    <p class="tr-count" id="trListCount" aria-live="polite"></p>
+    <div class="tr-list" id="trListHost"></div>
+    <button type="button" class="tr-more" id="trMore" hidden></button>
   </section>
 
-  <section class="tr-sec" id="trRules" aria-labelledby="trRulesTitle">
-    <h2 id="trRulesTitle">{sp('tr_rules_title')}</h2>
-    <ul class="tr-rules">
-      <li>{sp('tr_rule_1')}</li>
-      <li>{sp('tr_rule_2')}</li>
-      <li>{sp('tr_rule_3')}</li>
-      <li>{sp('tr_rule_4')}</li>
-    </ul>
+  <section class="tr-sec" id="trRules" aria-labelledby="trRulesHeading">
+    <h2 id="trRulesHeading"></h2>
+    <ul class="tr-rules" id="trRulesList"></ul>
     <div class="tr-disclaimer" role="note">
-      <span class="tr-disc-title">{sp('tr_disc_title')}</span>
-      <span>{sp('tr_note')}</span>
+      <span class="tr-disc-title" id="trDiscTitle"></span>
+      <span id="trDiscBody"></span>
     </div>
   </section>
 
@@ -1150,11 +1090,18 @@ def build():
     if removed_pages:
         print(f"  정리: 유니버스 밖 상세 페이지 {removed_pages}개 디렉터리 삭제")
     build_home(boot, len(us["stocks"]), len(kr["stocks"]))
-    # track-record "new today" index for the home shortcut banner + 🎯 tile badges
-    _ld = tr.get("last_date")
-    _new_keys = [f"{r.get('market')}:{r.get('ticker')}" for r in (tr.get("open") or []) if r.get("date") == _ld]
+    # track-record "new today" index for the home shortcut banner + 🎯 tile badges (main site build_site.py 와 동일 규칙)
+    _md = tr.get("market_dates") or {}
+    _new_keys = []
+    for _s in (tr.get("signals") or []):
+        _mk = str(_s.get("market", "")).lower()
+        _is_new = bool(_md.get(_mk) and _s.get("entry_date") == _md.get(_mk)) or \
+            (_s.get("status") == "OPEN" and int(_s.get("days_held") or 0) == 0)
+        if _is_new:
+            _new_keys.append(f"{_mk.upper()}:{_s.get('ticker')}")
+    _tr_new_date = max([v for v in _md.values() if v] or [""])
     with open(os.path.join(DATA, "tr_new.json"), "w", encoding="utf-8") as f:
-        json.dump({"date": _ld, "n": len(_new_keys), "keys": _new_keys}, f, ensure_ascii=False, separators=(",", ":"))
+        json.dump({"date": _tr_new_date, "n": len(_new_keys), "keys": _new_keys}, f, ensure_ascii=False, separators=(",", ":"))
     track_page(tr, boot)
     import etf_calc
     etf_calc.build_calculator(boot)
@@ -1245,11 +1192,13 @@ def validate(boot, markets, tr, urls):
     htxt = open(hp, encoding="utf-8").read() if os.path.exists(hp) else ""
     h_ok = all(x in htxt for x in ('id="home-app"', 'id="etf-boot"', 'id="mkTabs"', 'id="idxGrid"', 'class="asof-line"', 'class="home-title"', 'id="grpChips"', 'id="gradeSeg"', 'id="etfQ"', 'id="etfSort"', 'id="distBox"', 'id="moversBox"', 'id="grid"',
                                    'etf.js', 'etf.css', "googletagmanager.com/gtag/js?id=G-6FMZCMGSNY"))
-    # 압축 첫 화면: 거대한 hero 블록 제거 · 순서(국가 → 지수 → 기준일 → 한 줄 타이틀 → 자산군) · 정렬은 알약 버튼
-    order_ok = (htxt.find('id="mkTabs"') < htxt.find('id="idxGrid"') < htxt.find('class="asof-line"') < htxt.find('class="home-title"') < htxt.find('id="grpChips"') < htxt.find('id="etfQ"') < htxt.find('id="etfSort"') < htxt.find('id="grid"')) if h_ok else False
+    # 압축 첫 화면: 거대한 hero 블록 제거 · 순서(국가 → 지수 → 기준일 → 타이틀 → 자산군 → 분포 → 성적표 배너 → 등급 변동 → 결과줄 → 티어 섹션)
+    order_ok = (htxt.find('id="mkTabs"') < htxt.find('id="idxGrid"') < htxt.find('class="asof-line"') < htxt.find('class="home-title"') < htxt.find('id="grpChips"') < htxt.find('id="etfQ"') < htxt.find('id="distBox"') < htxt.find('id="trShortcut"') < htxt.find('id="moversBox"') < htxt.find('id="resultLine"') < htxt.find('id="etfSort"') < htxt.find('id="grid"')) if h_ok else False
     hero_removed = ('<section class="hero"' not in htxt) and ('id="hKicker"' not in htxt) and ('id="hLead"' not in htxt) and ('id="hMeta"' not in htxt)
     add("홈 /etf/ (아이보리 · 국가 탭 · 지수 1줄 · 한 줄 타이틀 · 검색·필터 · 정렬 알약 · 분포·변동 · GA4)", h_ok, f"{len(htxt) / 1024:.0f} KB")
     add("홈 첫 화면 압축 (hero 제거 · 국가→지수→기준일→타이틀→자산군 순서)", order_ok and hero_removed, f"순서 {'OK' if order_ok else 'FAIL'} · hero 제거 {'OK' if hero_removed else 'FAIL'}")
+    movers_first = (htxt.find('id="moversBox"') < htxt.find('id="resultLine"') < htxt.find('id="grid"')) and htxt.find('id="moversBox"') >= 0
+    add("홈 순서 본 사이트와 통일 (등급 변동 박스 위 → 종목 리스트 아래 · 분포 → 숏컷 → 변동 → 결과줄 → 보드)", movers_first, f"moversBox {htxt.find('id=\"moversBox\"')} < resultLine {htxt.find('id=\"resultLine\"')} < grid {htxt.find('id=\"grid\"')}")
     # 상단 전환 버튼 · LIVE 성적표 · 서브페이지 5종 + 개인정보처리방침 내비
     nav_ok = all(x in htxt for x in ('class="brand-switch"', '주식 티어', 'class="tr-live"', 'tr-live-badge', '/etf/track-record/', '/etf/calculator/', '/etf/methodology/', '/etf/guides/', '/etf/glossary/', '/etf/about/', '/etf/contact/'))
     add("ETF 헤더 (브랜드 옆 [주식 티어 ↗] · LIVE 성적표 · 서브페이지 내비 5종)", nav_ok, "brand-switch · tr-live · method/guides/glossary/about/contact")
@@ -1264,15 +1213,25 @@ def validate(boot, markets, tr, urls):
     # 성적표
     tp = os.path.join(ETF, "track-record", "index.html")
     ttxt = open(tp, encoding="utf-8").read() if os.path.exists(tp) else ""
-    tr_ok = all(x in ttxt for x in ('id="etf-tr"', 'id="trTabs"', 'id="trPanel-grades"', 'id="trPanel-group"', 'id="trListArea"', 'id="trCharts"', 'id="trChartGroup"', 'id="trChartGrade"', 'id="trChartMarket"', 'id="trModeToggle"', 'id="trSearch"', 'id="trSort"', 'id="trFilterChips"', 'id="trMore"', 'id="trReset"', 'class="tr-banner"', 'class="tr-live-dot"', 'class="tr-kpis"', "data-lang=\"id\""))
+    tr_ok = all(x in ttxt for x in ('id="etf-tr"', 'id="trKpis"', 'id="trCharts"', 'id="trChartMarket"', 'id="trChartGrade"', 'id="trModeToggle"', 'id="trDetails"', 'id="trSearch"', 'id="trSort"', 'id="trFilterChips"', 'id="trMore"', 'id="trReset"', 'id="trRules"', 'class="tr-banner"', 'class="tr-live-dot"', 'class="tr-kpis"', "data-lang=\"id\""))
     try:
         tm = re.search(r'<script id="etf-tr" type="application/json">(.*?)</script>', ttxt, re.S)
         tj = json.loads(tm.group(1).replace("<\\/", "</"))
-        tr_json_ok = len(tj.get("open", [])) >= 100 and "closed" in tj and len(tj.get("by_grade", [])) == 4 and len(tj.get("by_group", [])) >= 5 and len(tj.get("by_market", [])) >= 2
+        so = (tj.get("summary") or {}).get("overall") or {}
+        sg = (tj.get("summary") or {}).get("by_grade") or {}
+        sm = (tj.get("summary") or {}).get("by_market") or {}
+        im = tj.get("i18n") or {}
+        i18n_ok = all(lg in im and im[lg].get("stNew") and im[lg].get("kpiOpenSub") and im[lg].get("kpiWinRateSub") and im[lg].get("rules2") for lg in LANGS)
+        tr_json_ok = ("signals" in tj and all(k in so for k in ("total", "open", "win", "loss", "expired", "closed", "win_rate"))
+                      and all(g in sg for g in ("S", "A", "B", "C")) and all(m in sm for m in ("us", "kr"))
+                      and tj.get("expire_days") == 120 and tj.get("leverage_expire_days") == 60 and i18n_ok)
     except Exception:  # noqa: BLE001
         tr_json_ok = False
-    add("ETF 성적표 /etf/track-record/ (본 사이트급: LIVE 배지·KPI·등급/자산군/시장 차트·검색·정렬·필터 칩·더 보기)", tr_ok and tr_json_ok,
-        f"스냅샷 {tr.get('snapshots')}일 · 관측 {tr['summary']['total']:,} (만기 {tr['summary']['closed']:,}) · open 목록 {len(tr.get('open', []))}건")
+    so = ((tr.get("summary") or {}).get("overall") or {})
+    add("ETF 성적표 /etf/track-record/ (지지 참고대 진입 정량 성적표 · 본 사이트와 동일 구조 · 5개국어 i18n)", tr_ok and tr_json_ok,
+        f"기준일 {tr.get('market_dates')} · 관측 {so.get('total', 0)} (진행 {so.get('open', 0)} · 청산 {so.get('closed', 0)}) · 신호 {len(tr.get('signals', []))}건")
+    tr_new_keys = all(x in ttxt for x in ('"stNew"', '"stOpen"', '"stWin"', '"stLoss"', '"stExpired"', '"kpiWinRateAccum"', 'mark-to-market', '"kpiWinRateSub"'))
+    add("ETF 성적표 필터 · 소표본 가드 (전체→신규→진행 중→WIN→LOSS→만료 · 청산 20건 미만 표본 축적 중 · 5개국어 부제)", tr_new_keys, "stNew/stOpen/stWin/stLoss/stExpired · accum guard · i18n subs")
 
     # 계산기 · 절세 가이드 /etf/calculator/
     cp = os.path.join(ETF, "calculator", "index.html")
@@ -1343,8 +1302,12 @@ def validate(boot, markets, tr, urls):
     add("아이보리 팔레트 토큰 (--ground #F5F2EB · --panel-2 #EFECE3 · --line #E2DDD2 · --text #1E293B · --quiet #475569)", ivory_ok,
         "etf.css :root" + ("" if ivory_ok else " — 토큰 누락"))
     tile_ok = (".ufive" not in js_t) and (".tile-card .ufive" not in css_t) and ("class=\"ufive\"" not in js_t) and ("flex-wrap:nowrap" in css_t.split(".tile-card .badges")[1][:160] if ".tile-card .badges" in css_t else False)
-    sort_ok = all(x in js_t for x in ("sp_aum", "sp_score", "sp_change", "renderSortSwitch", "sort: 'aum'")) and ("<select id=\"etfSort\"" not in htxt)
+    sort_ok = all(x in js_t for x in ("sp_aum", "sp_score", "sp_change", "renderSortSwitch", "sort: 'aum'", "function sortItems", "parseFloat")) and ("<select id=\"etfSort\"" not in htxt)
     add("타일 카드 압축 (5축 미니바 제거 · 배지 1줄) · 정렬 알약 [순자산][점수][등락률] 기본 순자산", tile_ok and sort_ok, f"미니바 제거 {'OK' if tile_ok else 'FAIL'} · 정렬 알약 {'OK' if sort_ok else 'FAIL'}")
+    tier_ok = all(x in js_t for x in ("tier-head", "tier-body", "tier-title", "tier-count", "class=\"tiles\"", "tier_S_title", "tier_S_desc", "is-zero")) and ('.tier{' in css_t.replace(" ", "") and '.tier-head{' in css_t.replace(" ", "") and '.tiles{' in css_t.replace(" ", ""))
+    add("홈 S·A·B·C 티어 섹션 (등급 헤더 설명 1줄 · 종목 수 · 접기/펼치기 · 섹션 내 정렬)", tier_ok, f"js {'OK' if tier_ok else 'FAIL'} · css .tier/.tier-head/.tiles {'OK' if tier_ok else 'FAIL'}")
+    small_tr_ok = ("SMALL_SAMPLE = 20" in js_t) and ("kpiWinRateAccum" in js_t) and ("accumShort" in js_t)
+    add("ETF 성적표 소표본(청산 20건 미만) 승률 강조 금지 · 표본 축적 중 문구", small_tr_ok, "SMALL_SAMPLE = 20 · kpiWinRateAccum · accumShort")
     idx_ok = ("flex-wrap:nowrap" in css_t.split(".index-bar{")[1][:220]) and ("overflow-x:auto" in css_t.split(".index-bar{")[1][:220]) and ("grid-template-columns:repeat(5,minmax(0,1fr))" in css_t)
     add("미국 지수 5개 가로 1줄 스와이프(모바일) · 데스크톱 5열", idx_ok, "flex-nowrap overflow-x-auto · ≥880px 5 columns")
     card_ok = ("border:2.5px solid color-mix(in srgb, var(--g) 62%, #FFFFFF)" in css_t) and ("CARD = { x: 14, y: 14" in js_t) and ("ctx.lineWidth = 7; ctx.strokeStyle = gc.c" in js_t)

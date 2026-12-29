@@ -136,6 +136,11 @@
       tr_sort_ret_desc: '수익률 높은 순', tr_sort_ret_asc: '수익률 낮은 순', tr_sort_date_desc: '최신순', tr_sort_score_desc: '점수 높은 순', tr_sort_ticker: '티커 알파벳순',
       tr_all: '전체', tr_filter_grade: '등급', tr_filter_market: '시장', tr_reset: '필터 초기화',
       tr_more: '더 보기', tr_count: '{shown} / {total}건 표시', tr_days_left: '{n}일 남음', tr_horizon: '{n}거래일 보유', tr_col_open_avg: '진행 평가', tr_kpi_open_avg: '진행 중 평균 수익률',
+      tier_S_title: 'TrendFlow 최상위 구간', tier_A_title: 'TrendFlow 양호 구간', tier_B_title: 'TrendFlow 중립 구간', tier_C_title: 'TrendFlow 약세 구간',
+      tier_S_desc: '장기 추세 위치와 거래량·거래대금 추세가 모두 최상위인 구간', tier_A_desc: '추세와 거래량 흐름이 양호한 구간',
+      tier_B_desc: '방향 확인이 필요한 중립 구간', tier_C_desc: '추세 약세·거래 관심 감소 구간',
+      tier_S_empty: '오늘은 S등급 ETF가 없습니다. S등급은 자산군별 고정 경계를 넘어야 합니다. 상위 등급에서 ETF를 확인해 보세요.',
+      tier_empty: '조건에 맞는 {g}등급 ETF가 없습니다.', cnt_names: '종목',
     },
     en: {
       nav_board: 'ETF Tiers', nav_track: 'Track Record', nav_calc: 'Calculator · Tax', nav_main: 'Main site ↗',
@@ -201,6 +206,11 @@
       tr_sort_ret_desc: 'Return: high to low', tr_sort_ret_asc: 'Return: low to high', tr_sort_date_desc: 'Newest first', tr_sort_score_desc: 'Score: high to low', tr_sort_ticker: 'Ticker A–Z',
       tr_all: 'All', tr_filter_grade: 'Tier', tr_filter_market: 'Market', tr_reset: 'Reset filters',
       tr_more: 'Show more', tr_count: '{shown} of {total} shown', tr_days_left: '{n} days left', tr_horizon: '{n}D hold', tr_col_open_avg: 'Open avg', tr_kpi_open_avg: 'Open avg return',
+      tier_S_title: 'Top-tier TrendFlow setup', tier_A_title: 'Favorable TrendFlow setup', tier_B_title: 'Neutral TrendFlow setup', tier_C_title: 'Weak TrendFlow setup',
+      tier_S_desc: 'Top-tier long-term trend position and volume / turnover trend', tier_A_desc: 'Favorable trend and volume flow',
+      tier_B_desc: 'Neutral setup — direction needs confirmation', tier_C_desc: 'Weak trend, fading volume interest',
+      tier_S_empty: 'No S-tier ETFs today. S requires crossing this asset class\'s fixed threshold. Check the top tiers below.',
+      tier_empty: 'No {g}-tier ETFs match the filter.', cnt_names: 'ETFs',
     }
   };
   I18N.ja = {
@@ -267,6 +277,11 @@
     tr_sort_ret_desc: 'リターン高い順', tr_sort_ret_asc: 'リターン低い順', tr_sort_date_desc: '新しい順', tr_sort_score_desc: 'スコア高い順', tr_sort_ticker: 'ティッカー順',
     tr_all: 'すべて', tr_filter_grade: 'ティア', tr_filter_market: '市場', tr_reset: 'フィルターをリセット',
     tr_more: 'もっと見る', tr_count: '{shown} / {total}件を表示', tr_days_left: '残り{n}日', tr_horizon: '{n}取引日保有', tr_col_open_avg: '進行評価', tr_kpi_open_avg: '進行中平均リターン',
+    tier_S_title: 'TrendFlow 最上位の局面', tier_A_title: 'TrendFlow 良好な局面', tier_B_title: 'TrendFlow 中立の局面', tier_C_title: 'TrendFlow 弱含みの局面',
+    tier_S_desc: '長期トレンドの位置と出来高・売買代金トレンドがともに最上位の局面', tier_A_desc: 'トレンドと出来高の流れが良好な局面',
+    tier_B_desc: '方向感の確認が必要な中立局面', tier_C_desc: 'トレンドが弱く、出来高の関心も低下した局面',
+    tier_S_empty: '本日はS評価のETFがありません。S評価は資産クラス別の固定境界以上である必要があります。',
+    tier_empty: '条件に合う{g}評価のETFがありません。', cnt_names: '銘柄',
   };
   I18N.zh = {
     nav_board: 'ETF分级', nav_track: '战绩', nav_calc: '计算器·节税', nav_main: '主站 ↗',
@@ -332,6 +347,11 @@
     tr_sort_ret_desc: '收益高到低', tr_sort_ret_asc: '收益低到高', tr_sort_date_desc: '最新优先', tr_sort_score_desc: '分数高到低', tr_sort_ticker: '代码A–Z',
     tr_all: '全部', tr_filter_grade: '分级', tr_filter_market: '市场', tr_reset: '重置筛选',
     tr_more: '查看更多', tr_count: '显示 {shown} / {total} 条', tr_days_left: '剩余{n}天', tr_horizon: '持有{n}个交易日', tr_col_open_avg: '进行中估值', tr_kpi_open_avg: '进行中平均收益',
+    tier_S_title: 'TrendFlow 最强区间', tier_A_title: 'TrendFlow 良好区间', tier_B_title: 'TrendFlow 中性区间', tier_C_title: 'TrendFlow 偏弱区间',
+    tier_S_desc: '长期趋势位置与成交量·成交额趋势均处于最强区间', tier_A_desc: '趋势与成交量流向良好',
+    tier_B_desc: '方向有待确认的中性区间', tier_C_desc: '趋势偏弱、成交量关注度下降的区间',
+    tier_S_empty: '今日没有S级ETF。S级需要达到该资产类别的固定门槛。',
+    tier_empty: '没有符合筛选条件的{g}级ETF。', cnt_names: '只',
   };
   I18N.id = {
     nav_board: 'Tieri ETF', nav_track: 'Rekam Jejak', nav_calc: 'Kalkulator · Pajak', nav_main: 'Situs utama ↗',
@@ -397,6 +417,11 @@
     tr_sort_ret_desc: 'Return: tertinggi', tr_sort_ret_asc: 'Return: terendah', tr_sort_date_desc: 'Terbaru dulu', tr_sort_score_desc: 'Skor: tertinggi', tr_sort_ticker: 'Ticker A–Z',
     tr_all: 'Semua', tr_filter_grade: 'Tieri', tr_filter_market: 'Pasar', tr_reset: 'Atur ulang filter',
     tr_more: 'Tampilkan lebih banyak', tr_count: '{shown} dari {total} ditampilkan', tr_days_left: '{n} hari lagi', tr_horizon: 'Hold {n}H', tr_col_open_avg: 'Rata-rata terbuka', tr_kpi_open_avg: 'Rata-rata return terbuka',
+    tier_S_title: 'Kondisi TrendFlow kelas tertinggi', tier_A_title: 'Kondisi TrendFlow kuat', tier_B_title: 'Kondisi TrendFlow netral', tier_C_title: 'Kondisi TrendFlow lemah',
+    tier_S_desc: 'Posisi tren jangka panjang dan tren volume/nilai transaksi sama-sama tertinggi', tier_A_desc: 'Tren dan arus volume yang baik',
+    tier_B_desc: 'Netral — arah masih perlu konfirmasi', tier_C_desc: 'Tren lemah, minat volume menurun',
+    tier_S_empty: 'Tidak ada ETF tieri S hari ini. Tieri S perlu melampaui batas tetap kelas asetnya.',
+    tier_empty: 'Tidak ada ETF tieri {g} yang cocok dengan filter.', cnt_names: 'ETF',
   };
 
   /* ================= lang ================= */
@@ -1492,9 +1517,21 @@
     renderChips();
     renderList();
   }
+  function numOr(v, d) { var n = parseFloat(v); return isFinite(n) ? n : d; }
+  /* 정렬: [순자산] 기본 = aum 숫자 내림차순(결측은 맨 뒤) · [점수] · [등락률] — 각 티어 섹션 안에서 적용 */
+  function sortItems(list) {
+    var k = HOME.state.sort || 'aum';
+    return list.slice().sort(function (a, b) {
+      if (k === 'change') return (numOr(b.change_pct, -1e9) - numOr(a.change_pct, -1e9)) || (numOr(b.score, 0) - numOr(a.score, 0)) || (numOr(b.aum, -1e9) - numOr(a.aum, -1e9)) || (a.ticker < b.ticker ? -1 : 1);
+      if (k === 'aum') return (numOr(b.aum, -1e9) - numOr(a.aum, -1e9)) || (numOr(b.score, 0) - numOr(a.score, 0)) || (a.ticker < b.ticker ? -1 : 1);
+      return (numOr(b.score, 0) - numOr(a.score, 0)) || (numOr(b.aum, -1e9) - numOr(a.aum, -1e9)) || (a.ticker < b.ticker ? -1 : 1);
+    });
+  }
   function renderList() {
     var d = HOME.data[HOME.state.market]; if (!d) return;
     var st = HOME.state;
+    if (!st.open) st.open = { S: true, A: true, B: true, C: true };
+    if (!st.emptyOpen) st.emptyOpen = {};
     var q = (st.q || '').trim().toLowerCase();
     var list = (d.stocks || []).filter(function (s) {
       if (st.grade !== 'all' && s.grade !== st.grade) return false;
@@ -1502,15 +1539,39 @@
       if (q && (s.ticker.toLowerCase().indexOf(q) < 0 && String(s.name).toLowerCase().indexOf(q) < 0 && String(dispName(s)).toLowerCase().indexOf(q) < 0 && String(catLabel(s.cat)).toLowerCase().indexOf(q) < 0)) return false;
       return true;
     });
-    if (st.sort === 'aum') list.sort(function (a, b) { return (b.aum || 0) - (a.aum || 0) || (b.score || 0) - (a.score || 0) || (a.ticker < b.ticker ? -1 : 1); });
-    else if (st.sort === 'change') list.sort(function (a, b) { return (b.change_pct == null ? -1e9 : b.change_pct) - (a.change_pct == null ? -1e9 : a.change_pct) || (b.score || 0) - (a.score || 0) || (b.aum || 0) - (a.aum || 0); });
-    else list.sort(function (a, b) { return (b.score || 0) - (a.score || 0) || (b.aum || 0) - (a.aum || 0) || (a.ticker < b.ticker ? -1 : 1); });
     var rl = document.getElementById('resultLine');
     if (rl) rl.textContent = (list.length === (d.stocks || []).length) ? t('result_all', { n: list.length }) : t('result_shown', { n: list.length });
     var grid = document.getElementById('grid');
     if (!grid) return;
     if (!list.length) { grid.innerHTML = '<div class="empty-note">' + esc(t('no_result')) + '</div>'; return; }
-    grid.innerHTML = list.map(cardHTML).join('');
+    /* 본 사이트와 동일: S · A · B · C 등급 섹션 헤더(설명 1줄 + 종목 수 + 접기/펼치기) + 섹션 내 타일 그리드 */
+    var chev = '<span class="chev" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>';
+    var html = '';
+    ['S', 'A', 'B', 'C'].forEach(function (g) {
+      if (st.grade !== 'all' && st.grade !== g) return;
+      var items = sortItems(list.filter(function (s) { return s.grade === g; }));
+      var zero = !items.length;
+      var isOpen = zero ? !!st.emptyOpen[g] : !!st.open[g];
+      var body = zero
+        ? '<div class="tier-body"' + (isOpen ? '' : ' hidden') + '><div class="tier-empty">' + esc(t(g === 'S' ? 'tier_S_empty' : 'tier_empty', { g: g })) + '</div></div>'
+        : '<div class="tier-body"' + (isOpen ? '' : ' hidden') + '><div class="tiles">' + items.map(cardHTML).join('') + '</div></div>';
+      html += '<section class="tier' + (zero ? ' is-zero' : '') + '" data-grade="' + g + '">' +
+        '<button class="tier-head" type="button" data-tier="' + g + '" aria-expanded="' + (isOpen ? 'true' : 'false') + '">' +
+        '<span class="grade-badge ' + g + '">' + g + '</span>' +
+        '<span class="tier-title"><b>' + esc(t('tier_' + g + '_title')) + '</b><small>' + esc(t('tier_' + g + '_desc')) + '</small></span>' +
+        '<span class="tier-count"><b>' + items.length + '</b> ' + esc(t('cnt_names')) + '</span>' + chev + '</button>' + body + '</section>';
+    });
+    grid.innerHTML = html;
+    var hs = grid.querySelectorAll('.tier-head');
+    for (var i = 0; i < hs.length; i++) hs[i].addEventListener('click', function () {
+      var g = this.getAttribute('data-tier');
+      var zero = this.parentNode.classList.contains('is-zero');
+      if (zero) st.emptyOpen[g] = !st.emptyOpen[g]; else st.open[g] = !st.open[g];
+      var isOpen = zero ? !!st.emptyOpen[g] : !!st.open[g];
+      this.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      var body = this.parentNode.querySelector('.tier-body');
+      if (body) body.hidden = !isOpen;
+    });
   }
   function badgeShort(b) {
     var key = 'bs_' + b; var s = t(key);
@@ -1610,241 +1671,438 @@
     });
   }
 
-  /* ================= track record page ================= */
+  /* ================= track record page — Support-Zone Study (main /track-record/ 와 동일 구조) ================= */
   var TR = null;
+  var SMALL_SAMPLE = 20;
   function initTrack() {
     wireLangButtons();
     var el = document.getElementById('etf-tr');
     if (!el) return;
     try { TR = JSON.parse(el.textContent); } catch (e) { return; }
-    var state = { tab: 'grades', mode: 'settled', grade: 'all', market: 'all', status: 'all', q: '', sort: 'ret_desc', shown: 20 };
-    function isClosedRow(r) { return typeof r.exit === 'number'; }
-    function isNewRow(r) { return !isClosedRow(r) && r.date === TR.last_date; }
-    function matchStatus(r, st) {
-      if (st === 'all') return true;
-      if (st === 'new') return isNewRow(r);
-      if (st === 'open') return !isClosedRow(r);
-      if (st === 'win') return isClosedRow(r) && Number(r.ret) > 0;
-      if (st === 'loss') return isClosedRow(r) && Number(r.ret) <= 0;
-      if (st === 'expired') return isClosedRow(r);
+    var MARKETS = ['us', 'kr'];
+    var GRADES = ['S', 'A', 'B', 'C'];
+    var STATUSES = ['OPEN', 'WIN', 'LOSS', 'EXPIRED'];
+    var GRADE_RANK = { S: 0, A: 1, B: 2, C: 3 };
+    var STATUS_RANK = { OPEN: 0, WIN: 1, LOSS: 2, EXPIRED: 3 };
+    var S = { market: 'ALL', grade: 'ALL', status: 'ALL' };
+    var Q = '', SORT = 'mcap', MODE = 'open', LIMIT = 60;
+    var ALL = Array.isArray(TR.signals) ? TR.signals : [];
+    var $ = function (id) { return document.getElementById(id); };
+    function TT(k, vars) {
+      var d = TR.i18n || {};
+      var lang = (typeof LANG === 'string' ? LANG : 'en');
+      var ld = d[lang] || d.en || {};
+      var s = (ld[k] !== undefined) ? ld[k] : ((d.en || {})[k] !== undefined ? d.en[k] : k);
+      if (vars) for (var v in vars) s = s.split('{' + v + '}').join(vars[v]);
+      return s;
+    }
+    function pctStr(v) { return (v === null || v === undefined || isNaN(v)) ? '—' : fmtPct(v); }
+    function retCls(v) { return (v === null || v === undefined || isNaN(v) || Number(v) === 0) ? 'flat' : (Number(v) > 0 ? 'up' : 'down'); }
+    function nfmt(n) { return Number(n || 0).toLocaleString('en-US'); }
+    function fmtCap(v) {
+      if (v === null || v === undefined || isNaN(v) || Number(v) <= 0) return '—';
+      var n = Number(v);
+      if (n >= 1e12) return '$' + (n / 1e12).toFixed(2) + 'T';
+      if (n >= 1e9) return '$' + (n / 1e9).toFixed(1) + 'B';
+      if (n >= 1e6) return '$' + (n / 1e6).toFixed(0) + 'M';
+      return '$' + Math.round(n);
+    }
+    function flagHtml(mk) { return flagHTML(String(mk || '').toUpperCase()); }
+    function marketLabel(mk) { return TT(mk === 'us' ? 'mktUs' : 'mktKr'); }
+    function nm(s) { var n = s.names || {}; return n[LANG] || n.en || n.ko || s.ticker; }
+    function capOf(s) { var c = s.market_cap_usd; return (c === null || c === undefined || isNaN(c)) ? -1 : Number(c); }
+    function haystack(s) {
+      var n = s.names || {};
+      return [s.ticker, n.ko, n.en, n.ja, n.zh, n.id].filter(function (x) { return x !== null && x !== undefined && x !== ''; }).join(' ').toLowerCase();
+    }
+    function matchesQuery(s, q) {
+      if (!q) return true;
+      var toks = String(q).toLowerCase().split(/\s+/).filter(Boolean);
+      if (!toks.length) return true;
+      var h = haystack(s);
+      for (var i = 0; i < toks.length; i++) if (h.indexOf(toks[i]) < 0) return false;
       return true;
     }
-    var PAGE = 20;
-    var $ = function (id) { return document.getElementById(id); };
-    function pct(v) { return v == null ? '—' : fmtPct(v); }
-    function retCls(v) { return v == null ? 'flat' : (v > 0 ? 'up' : (v < 0 ? 'down' : 'flat')); }
-    function nfmt(n) { return Number(n || 0).toLocaleString('en-US'); }
-
-    function renderModeToggle() {
-      var h = $('trModeToggle'); if (!h) return;
-      Array.prototype.forEach.call(h.querySelectorAll('[data-tr-mode]'), function (b) {
-        b.setAttribute('aria-pressed', b.getAttribute('data-tr-mode') === state.mode ? 'true' : 'false');
-      });
+    function isNew(s) {
+      var md = TR.market_dates || {};
+      var d = md[String(s.market || '').toLowerCase()];
+      return !!(d && s.entry_date === d) || (s.status === 'OPEN' && Number(s.days_held || 0) === 0);
+    }
+    function matchDim(s, dim, v) {
+      if (v === 'ALL') return true;
+      if (dim === 'status' && v === 'NEW') return isNew(s);
+      return s[dim] === v;
+    }
+    function passDim(s, dim) { return matchDim(s, dim, S[dim]); }
+    function passes(s) { return passDim(s, 'market') && passDim(s, 'grade') && passDim(s, 'status') && matchesQuery(s, Q); }
+    function tie(a, b) { return String(a.market + ':' + a.ticker).localeCompare(String(b.market + ':' + b.ticker)); }
+    function cmpSort(a, b) {
+      var ca = capOf(a), cb = capOf(b);
+      if (SORT === 'ret') {
+        var ra = (a.return_pct === null || a.return_pct === undefined) ? -1e9 : Number(a.return_pct);
+        var rb = (b.return_pct === null || b.return_pct === undefined) ? -1e9 : Number(b.return_pct);
+        if (rb !== ra) return rb - ra;
+        return (cb - ca) || tie(a, b);
+      }
+      if (SORT === 'entry') {
+        var ea = String(a.entry_date || ''), eb = String(b.entry_date || '');
+        if (ea !== eb) return ea < eb ? 1 : -1;
+        return (cb - ca) || tie(a, b);
+      }
+      if (SORT === 'grade') {
+        var ga = GRADE_RANK[a.grade] === undefined ? 9 : GRADE_RANK[a.grade];
+        var gb = GRADE_RANK[b.grade] === undefined ? 9 : GRADE_RANK[b.grade];
+        if (ga !== gb) return ga - gb;
+        return (cb - ca) || tie(a, b);
+      }
+      if (ca !== cb) return cb - ca;
+      var sa = STATUS_RANK[a.status] === undefined ? 9 : STATUS_RANK[a.status];
+      var sb = STATUS_RANK[b.status] === undefined ? 9 : STATUS_RANK[b.status];
+      if (sa !== sb) return sa - sb;
+      var qa = GRADE_RANK[a.grade] === undefined ? 9 : GRADE_RANK[a.grade];
+      var qb = GRADE_RANK[b.grade] === undefined ? 9 : GRADE_RANK[b.grade];
+      if (qa !== qb) return qa - qb;
+      return tie(a, b);
     }
 
+    /* ---------- rendering: static text (5 languages from TR.i18n) ---------- */
+    function renderStatic() {
+      document.title = TT('heroTitle') + ' | Stocktier ETF';
+      var set = function (id, txt) { var e = $(id); if (e) e.textContent = txt; };
+      set('trEyebrow', TT('eyebrow'));
+      set('trHeroTitle', TT('heroTitle'));
+      set('trHeroLead', TT('heroLead'));
+      set('trChartHeading', TT('chartHeading'));
+      set('trChartSub', TT('chartSub'));
+      set('trChartByMarket', TT('chartByMarket'));
+      set('trChartByGrade', TT('chartByGrade'));
+      set('trChartHint', TT('chartHint'));
+      set('trDetailsHeading', TT('detailsHeading'));
+      set('trRulesHeading', TT('rulesTitle'));
+      set('trDiscTitle', TT('discTitle'));
+      set('trDiscBody', TT('discBody'));
+      set('trSortLabel', TT('sortLabel'));
+      var sel = $('trSort');
+      if (sel) {
+        sel.setAttribute('aria-label', TT('sortLabel'));
+        sel.innerHTML = [['mcap', 'sortMcap'], ['ret', 'sortRet'], ['entry', 'sortEntry'], ['grade', 'sortGrade']].map(function (o) {
+          return '<option value="' + o[0] + '"' + (SORT === o[0] ? ' selected' : '') + '>' + esc(TT(o[1])) + '</option>';
+        }).join('');
+      }
+      var si = $('trSearch');
+      if (si) { si.setAttribute('placeholder', TT('searchPh')); si.setAttribute('aria-label', TT('searchAria')); }
+      var sc = $('trSearchClear');
+      if (sc) sc.setAttribute('aria-label', TT('searchClear'));
+      set('trReset', TT('resetFilters'));
+      var mt = $('trModeToggle'); if (mt) mt.setAttribute('aria-label', TT('modeToggleAria'));
+      var fc = $('trFilterChips'); if (fc) fc.setAttribute('aria-label', TT('filterChipsAria'));
+      var rl = $('trRulesList');
+      if (rl) {
+        var items = [];
+        for (var i = 1; i <= 8; i++) items.push('<li>' + TT('rules' + i) + '</li>');
+        rl.innerHTML = items.join('');
+      }
+    }
+
+    function renderHero() {
+      var md = TR.market_dates || {};
+      var dates = Object.keys(md).map(function (k) { return md[k]; }).filter(Boolean).sort();
+      var range = dates.length ? (dates[0] === dates[dates.length - 1] ? dates[0] : dates[0] + ' ~ ' + dates[dates.length - 1]) : '–';
+      var bits = [TT('metaUpdated', { when: TR.generated_label || TR.generated_at || '–' }), TT('metaBasis', { range: range })];
+      if (TR.universe && TR.universe.total) bits.push(TT('metaScanned', { n: TR.universe.total }));
+      var hm = $('trHeroMeta');
+      if (hm) hm.innerHTML = bits.map(function (b) { return '<span class="pill">' + esc(b) + '</span>'; }).join('');
+      var bt = $('trBannerText');
+      if (bt) bt.textContent = TT('banner', { start: TR.start_date || '–', expire: TR.expire_days || 120, lev: TR.leverage_expire_days || 60 });
+    }
+
+    /* ---------- rendering: KPIs (small-sample guard: 20 closed) ---------- */
+    function kpiCard(label, valHtml, sub, cls) {
+      return '<div class="tr-kpi"><div class="tk">' + esc(label) + '</div><div class="tv' + (cls || '') + '">' + valHtml + '</div><div class="ts">' + esc(sub) + '</div></div>';
+    }
+    function renderKpis() {
+      var o = (TR.summary || {}).overall || {};
+      var bg = (TR.summary || {}).by_grade || {};
+      var gsub = GRADES.map(function (g) { return g + ' ' + ((bg[g] || {}).total || 0); }).join(' · ');
+      var wl = (o.win || 0) + (o.loss || 0);
+      var winRateVal = (o.win_rate === null || o.win_rate === undefined) ? '–' : Number(o.win_rate).toFixed(1) + '%';
+      var winSmall = wl < SMALL_SAMPLE;
+      var winValHtml = winSmall ? esc(TT('kpiWinRateAccum')) : esc(winRateVal);
+      var winSub = wl === 0 ? TT('kpiWinRateNone') : (winSmall ? TT('kpiWinRateAccumSub', { w: o.win || 0, l: o.loss || 0, n: wl }) : TT('kpiWinRateSub', { w: o.win || 0, wl: wl }));
+      var avgC = o.avg_return_closed;
+      var smallC = (avgC !== null && avgC !== undefined) && wl < SMALL_SAMPLE;
+      var avgCTxt = (avgC === null || avgC === undefined) ? '–' : (smallC ? TT('kpiAvgClosedAccum') : pctStr(avgC));
+      var avgCCls = (avgC === null || avgC === undefined) ? '' : (smallC ? ' accum' : ' ' + retCls(avgC));
+      var avgCSub = (avgC === null || avgC === undefined) ? TT('kpiAvgClosedNone') : (smallC ? TT('kpiAvgClosedAccumSub', { n: wl, v: pctStr(avgC) }) : ((o.avg_win === null || o.avg_win === undefined) ? TT('kpiAvgClosedNone') : TT('kpiAvgClosedSub', { w: pctStr(o.avg_win), l: pctStr(o.avg_loss) })));
+      var avgOTxt = o.open ? pctStr(o.avg_return_open) : '–';
+      var avgOCls = o.open ? ' ' + retCls(o.avg_return_open) : '';
+      var u = TT('uSignals');
+      var unit = u ? '<span class="unit">' + esc(u) + '</span>' : '';
+      var host = $('trKpis');
+      if (host) host.innerHTML =
+        kpiCard(TT('kpiTotal'), String(o.total || 0) + unit, gsub, '') +
+        kpiCard(TT('kpiOpen'), String(o.open || 0) + unit, o.open ? TT('kpiOpenSub') : TT('kpiOpenNone'), '') +
+        kpiCard(TT('kpiClosed'), String(o.closed || 0) + unit, 'WIN ' + (o.win || 0) + ' · LOSS ' + (o.loss || 0) + ' · ' + TT('kpiClosedExpired') + ' ' + (o.expired || 0), '') +
+        kpiCard(TT('kpiWinRate'), winValHtml, winSub, winSmall ? ' accum' : '') +
+        kpiCard(TT('kpiAvgClosed'), avgCTxt, avgCSub, avgCCls) +
+        kpiCard(TT('kpiAvgOpen'), avgOTxt, o.open ? TT('kpiAvgOpenSub', { n: o.open }) : TT('kpiAvgOpenNone'), avgOCls);
+    }
+
+    /* ---------- rendering: charts (market cells + tier cells) ---------- */
+    function niceAbs(vals) {
+      var m = 0;
+      for (var i = 0; i < vals.length; i++) { var v = vals[i]; if (v !== null && v !== undefined && !isNaN(v)) m = Math.max(m, Math.abs(Number(v))); }
+      if (m <= 0) return 5;
+      var step = m > 30 ? 10 : 5;
+      return Math.max(step, Math.ceil(m / step) * step);
+    }
+    function statCells(st, mode) {
+      st = st || {};
+      if (mode === 'open') return { a: st.open || 0, b: (st.open ? st.avg_return_open : null) };
+      return { a: st.win_rate, b: st.avg_return_closed };
+    }
+    function rateTxt(v) { var has = v !== null && v !== undefined && !isNaN(v); return has ? Number(v).toFixed(1) + '%' : '–'; }
+    function marketCellHtml(mk, st, aVal, retVal, maxCount, maxAbs, openMode) {
+      var label = marketLabel(mk);
+      var countTxt = TT('rowCount', { n: st.total || 0 });
+      var countShort = TT('rowCountShort', { n: st.total || 0 });
+      var k1 = openMode ? TT('barShortOpen') : TT('barShortWin');
+      var k2 = TT('barShortRet');
+      var bar1, val1, aria1;
+      if (openMode) {
+        var n1 = aVal || 0;
+        var w1 = maxCount > 0 ? Math.max(0, Math.min(100, n1 / maxCount * 100)) : 0;
+        bar1 = '<span class="tr-mtrack"><span class="tr-mfill amber" style="width:' + w1.toFixed(1) + '%"></span></span>';
+        val1 = '<span class="tr-mm-v">' + String(n1) + '</span>';
+        aria1 = TT('barOpenCount') + ' ' + n1;
+      } else {
+        var hasA = aVal !== null && aVal !== undefined && !isNaN(aVal);
+        var wlCell = (st.win || 0) + (st.loss || 0);
+        var smallCell = hasA && wlCell < SMALL_SAMPLE;
+        var w1c = (hasA && !smallCell) ? Math.max(0, Math.min(100, Number(aVal))) : 0;
+        bar1 = '<span class="tr-mtrack"><span class="tr-mfill gold" style="width:' + w1c.toFixed(1) + '%"></span></span>';
+        val1 = '<span class="tr-mm-v">' + (smallCell ? esc(TT('accumShort')) : rateTxt(aVal)) + '</span>';
+        aria1 = TT('barWinRate') + ' ' + (smallCell ? TT('accumShort') + ' (' + wlCell + ')' : rateTxt(aVal));
+      }
+      var hasR = retVal !== null && retVal !== undefined && !isNaN(retVal);
+      var wlR = (st.win || 0) + (st.loss || 0);
+      var smallR = hasR && !openMode && wlR < SMALL_SAMPLE;
+      var hasBarR = hasR && !smallR;
+      var rn = hasR ? Number(retVal) : 0;
+      var rcls = retCls(rn);
+      var half = maxAbs > 0 ? Math.min(50, Math.abs(rn) / maxAbs * 50) : 0;
+      var rstyle = rn >= 0 ? 'left:50%;width:' + half.toFixed(1) + '%' : 'left:' + (50 - half).toFixed(1) + '%;width:' + half.toFixed(1) + '%';
+      var bar2 = '<span class="tr-mtrack"><span class="tr-mzero"></span>' + (hasBarR ? '<span class="tr-mfill ' + rcls + '" style="' + rstyle + '"></span>' : '') + '</span>';
+      var val2 = '<span class="tr-mm-v' + (hasR && !smallR ? ' ' + rcls : '') + '">' + (smallR ? esc(TT('accumShort')) : (hasR ? pctStr(rn) : '–')) + '</span>';
+      var aria2 = (openMode ? TT('barAvgOpen') : TT('barAvgClosed')) + ' ' + (smallR ? TT('accumShort') + ' (' + wlR + ')' : (hasR ? pctStr(rn) : '–'));
+      return '<button type="button" class="tr-mcell' + (S.market === mk ? ' on' : '') + '" data-dim="market" data-v="' + mk + '" aria-pressed="' + (S.market === mk ? 'true' : 'false') + '" aria-label="' + esc(label + ' · ' + countTxt + ' · ' + aria1 + ' · ' + aria2) + '">' +
+        '<span class="tr-mcell-top">' + flagHtml(mk) + '<span class="tr-mcell-name">' + esc(label) + '</span><span class="tr-mcell-n">' + esc(countShort) + '</span></span>' +
+        '<span class="tr-mm"><span class="tr-mm-k">' + esc(k1) + '</span>' + bar1 + val1 + '</span>' +
+        '<span class="tr-mm"><span class="tr-mm-k">' + esc(k2) + '</span>' + bar2 + val2 + '</span></button>';
+    }
+    function tierCellHtml(g, st, retVal, winRate, openMode) {
+      var label = TT('gradeN', { g: g });
+      var countTxt = TT('rowCount', { n: st.total || 0 });
+      var countShort = TT('rowCountShort', { n: st.total || 0 });
+      var hasR = retVal !== null && retVal !== undefined && !isNaN(retVal);
+      var wlT = (st.win || 0) + (st.loss || 0);
+      var smallRT = hasR && !openMode && wlT < SMALL_SAMPLE;
+      var rcls = hasR ? retCls(retVal) : 'flat';
+      var sub, ariaSub;
+      if (openMode) {
+        var op = st.open || 0;
+        sub = 'OPEN ' + TT('rowCountShort', { n: op });
+        ariaSub = TT('barOpenCount') + ' ' + op;
+      } else {
+        var smallT = (winRate !== null && winRate !== undefined && !isNaN(winRate)) && wlT < SMALL_SAMPLE;
+        sub = TT('barShortWin') + ' ' + (smallT ? TT('accumShort') + ' ' + wlT : rateTxt(winRate));
+        ariaSub = TT('barWinRate') + ' ' + (smallT ? TT('accumShort') + ' (' + wlT + ')' : rateTxt(winRate));
+      }
+      var ariaRet = (openMode ? TT('barAvgOpen') : TT('barAvgClosed')) + ' ' + (smallRT ? TT('accumShort') + ' (' + wlT + ')' : (hasR ? pctStr(retVal) : '–'));
+      return '<button type="button" class="tr-tcell' + (S.grade === g ? ' on' : '') + '" data-dim="grade" data-v="' + g + '" aria-pressed="' + (S.grade === g ? 'true' : 'false') + '" aria-label="' + esc(label + ' · ' + countTxt + ' · ' + ariaSub + ' · ' + ariaRet) + '">' +
+        '<span class="tr-tc-top"><span class="tr-gbadge g-' + g + '">' + g + '</span><span class="tr-tc-n">' + esc(countShort) + '</span></span>' +
+        '<span class="tr-tc-ret ' + (smallRT ? 'accum' : rcls) + '">' + (smallRT ? esc(TT('accumShort')) : (hasR ? esc(pctStr(retVal)) : '–')) + '</span>' +
+        '<span class="tr-tc-sub">' + esc(sub) + '</span></button>';
+    }
     function renderCharts() {
-      var open = state.mode === 'open';
-      var gh = $('trChartGrade');
-      if (gh) {
-        gh.innerHTML = (TR.by_grade || []).map(function (r) {
-          var v = open ? r.open_avg : r.avg;
-          var n = open ? r.open_n : r.n;
-          var win = open ? r.open_win : r.win;
-          return '<div class="tr-tcell"><span class="tr-tc-top">' + gradeBadge(r.grade) + '<span class="tr-tc-n">' + nfmt(n) + '</span></span>' +
-            '<span class="tr-tc-ret ' + retCls(v) + '">' + pct(v) + '</span>' +
-            '<span class="tr-tc-sub">' + esc(t('tr_col_win')) + ' ' + (win == null ? '—' : win.toFixed(1) + '%') + '</span></div>';
-        }).join('');
+      var overall = (TR.summary || {}).overall || {};
+      var closedN = overall.closed || 0;
+      var openMode = MODE === 'open';
+      var mt = $('trModeToggle');
+      if (mt) mt.innerHTML =
+        '<button type="button" data-mode="open" aria-pressed="' + (MODE === 'open' ? 'true' : 'false') + '">' + esc(TT('modeOpen')) + '</button>' +
+        '<button type="button" data-mode="closed" aria-pressed="' + (MODE === 'closed' ? 'true' : 'false') + '">' + esc(TT('modeClosed')) + '</button>';
+      var note = $('trModeNote');
+      if (note) {
+        if (MODE === 'closed' && closedN === 0) { note.textContent = TT('closedZeroNote'); note.hidden = false; }
+        else if (MODE === 'open' && closedN === 0) { note.textContent = TT('openFallbackNote'); note.hidden = false; }
+        else { note.hidden = true; note.textContent = ''; }
       }
+      var bm = (TR.summary || {}).by_market || {};
+      var mCells = MARKETS.map(function (mk) { return statCells(bm[mk] || {}, MODE); });
+      var mMaxCount = 1, mReturns = [];
+      mCells.forEach(function (c) { if (openMode) mMaxCount = Math.max(mMaxCount, c.a || 0); mReturns.push(c.b); });
+      var mMaxAbs = niceAbs(mReturns);
       var mh = $('trChartMarket');
-      if (mh) {
-        var rows = TR.by_market || [];
-        var mmax = 1;
-        rows.forEach(function (r) { var v = Math.abs(open ? (r.open_avg || 0) : (r.avg || 0)); if (v > mmax) mmax = v; });
-        mh.innerHTML = rows.map(function (r) {
-          var v = open ? r.open_avg : r.avg;
-          var n = open ? r.open : r.closed;
-          var win = open ? null : r.win;
-          var w = Math.min(100, Math.max(4, Math.abs(v || 0) / mmax * 100));
-          return '<div class="tr-tcell tr-tcell-mkt">' +
-            '<span class="tr-tc-top"><b class="tr-mkcode">' + esc(r.market) + '</b><span class="tr-tc-n">' + nfmt(n) + '</span></span>' +
-            '<span class="tr-tc-ret ' + retCls(v) + '">' + pct(v) + '</span>' +
-            '<span class="tr-mm-mini"><i class="tr-mfill ' + retCls(v) + '" style="width:' + w.toFixed(1) + '%"></i></span>' +
-            (win == null ? '' : '<span class="tr-tc-sub">' + esc(t('tr_col_win')) + ' ' + win.toFixed(1) + '%</span>') +
-            '</div>';
-        }).join('');
-      }
-      var grh = $('trChartGroup');
-      if (grh) {
-        var grows = TR.by_group || [];
-        var gmax = 1;
-        grows.forEach(function (r) { var v = Math.abs(open ? (r.open_avg || 0) : (r.avg || 0)); if (v > gmax) gmax = v; });
-        grh.innerHTML = grows.map(function (r) {
-          var v = open ? r.open_avg : r.avg;
-          var n = open ? r.open_n : r.n;
-          var win = open ? null : r.win;
-          var w = Math.min(100, Math.max(3, Math.abs(v || 0) / gmax * 100));
-          return '<div class="tr-mcell">' +
-            '<div class="tr-mcell-top"><span class="tr-mcell-name">' + esc(groupLabel(r.group)) + '</span><span class="tr-mcell-n">' + esc(r.market) + ' · ' + nfmt(n) + '</span></div>' +
-            '<div class="tr-mm"><span class="tr-mm-k">' + esc(t('tr_col_avg')) + '</span><span class="tr-mtrack"><i class="tr-mfill ' + retCls(v) + '" style="width:' + w.toFixed(1) + '%"></i></span><span class="tr-mm-v ' + retCls(v) + '">' + pct(v) + '</span></div>' +
-            (win == null ? '' : '<div class="tr-mm"><span class="tr-mm-k">' + esc(t('tr_col_win')) + '</span><span class="tr-mtrack"><i class="tr-mfill amber" style="width:' + Math.min(100, Math.max(0, win)).toFixed(1) + '%"></i></span><span class="tr-mm-v">' + win.toFixed(1) + '%</span></div>') +
-            '</div>';
-        }).join('');
-      }
-    }
-
-    function renderTabs() {
-      var tabs = $('trTabs'); if (!tabs) return;
-      var defs = [['grades', 'tr_tab_grades'], ['group', 'tr_tab_group'], ['open', 'tr_tab_open'], ['closed', 'tr_tab_closed']];
-      tabs.innerHTML = defs.map(function (d) {
-        return '<button type="button" class="tr-tab' + (state.tab === d[0] ? ' on' : '') + '" role="tab" aria-selected="' + (state.tab === d[0] ? 'true' : 'false') + '" data-tab="' + d[0] + '">' + esc(t(d[1])) + '</button>';
+      if (mh) mh.innerHTML = MARKETS.map(function (mk, i) { return marketCellHtml(mk, bm[mk] || {}, mCells[i].a, mCells[i].b, mMaxCount, mMaxAbs, openMode); }).join('');
+      var bg = (TR.summary || {}).by_grade || {};
+      var gh = $('trChartGrade');
+      if (gh) gh.innerHTML = GRADES.map(function (g) {
+        var st = bg[g] || {};
+        var c = statCells(st, MODE);
+        return tierCellHtml(g, st, c.b, c.a, openMode);
       }).join('');
-      Array.prototype.forEach.call(tabs.querySelectorAll('[data-tab]'), function (b) {
-        b.addEventListener('click', function () { state.tab = this.getAttribute('data-tab'); state.status = 'all'; state.shown = PAGE; renderTabs(); renderChips(); renderPanel(); });
-      });
     }
 
-    function renderSort() {
-      var sel = $('trSort'); if (!sel) return;
-      var opts = [['ret_desc', 'tr_sort_ret_desc'], ['ret_asc', 'tr_sort_ret_asc'], ['date_desc', 'tr_sort_date_desc']];
-      if (state.tab === 'open') opts.push(['score_desc', 'tr_sort_score_desc']);
-      opts.push(['ticker', 'tr_sort_ticker']);
-      if (!opts.some(function (o) { return o[0] === state.sort; })) state.sort = 'ret_desc';
-      sel.innerHTML = opts.map(function (o) { return '<option value="' + o[0] + '"' + (state.sort === o[0] ? ' selected' : '') + '>' + esc(t(o[1])) + '</option>'; }).join('');
-      sel.setAttribute('aria-label', t('tr_sort_label'));
+    /* ---------- rendering: filter chips (전체 → 신규 → 진행 중 → WIN → LOSS → 만료) ---------- */
+    function countFor(dim, v) {
+      var n = 0;
+      for (var i = 0; i < ALL.length; i++) {
+        var s = ALL[i];
+        if (dim !== 'market' && !passDim(s, 'market')) continue;
+        if (dim !== 'grade' && !passDim(s, 'grade')) continue;
+        if (dim !== 'status' && !passDim(s, 'status')) continue;
+        if (!matchesQuery(s, Q)) continue;
+        if (!matchDim(s, dim, v)) continue;
+        n++;
+      }
+      return n;
     }
-
+    function chipHtml(dim, v, labelHtml) {
+      var on = S[dim] === v;
+      return '<button type="button" class="tr-chip' + (dim === 'status' && v === 'NEW' ? ' st-new' : '') + (dim === 'grade' && v !== 'ALL' ? ' g-' + v : '') + '" data-dim="' + dim + '" data-v="' + esc(v) + '" aria-pressed="' + (on ? 'true' : 'false') + '">' +
+        labelHtml + '<span class="cnt">' + nfmt(countFor(dim, v)) + '</span></button>';
+    }
+    function stLabel(st) { return st === 'OPEN' ? TT('stOpen') : st === 'WIN' ? TT('stWin') : st === 'LOSS' ? TT('stLoss') : TT('stExpired'); }
     function renderChips() {
       var host = $('trFilterChips'); if (!host) return;
-      var g = ['all', 'S', 'A', 'B', 'C'].map(function (k) {
-        var on = state.grade === k;
-        return '<button type="button" class="tr-chip' + (k !== 'all' ? ' g-' + k : '') + '" data-tr-grade="' + k + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + (k === 'all' ? esc(t('tr_all')) : k) + '</button>';
-      }).join('');
-      var m = [['all', t('tr_all')], ['US', t('tr_mkt_us')], ['KR', t('tr_mkt_kr')]].map(function (o) {
-        var on = state.market === o[0];
-        return '<button type="button" class="tr-chip" data-tr-market="' + o[0] + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + esc(o[1]) + '</button>';
-      }).join('');
-      var allRows = (TR.open || []).concat(TR.closed || []);
-      var q = (state.q || '').trim().toLowerCase();
-      var base = allRows.filter(function (r) {
-        if (state.market !== 'all' && r.market !== state.market) return false;
-        if (state.grade !== 'all' && r.grade !== state.grade) return false;
-        if (q && (String(r.ticker).toLowerCase().indexOf(q) < 0 && String(r.name).toLowerCase().indexOf(q) < 0 && String(dispName(r)).toLowerCase().indexOf(q) < 0)) return false;
-        return true;
-      });
-      var sdefs = [['all', 'tr_all'], ['new', 'tr_st_new'], ['open', 'tr_status_open'], ['win', 'tr_st_win'], ['loss', 'tr_st_loss'], ['expired', 'tr_st_expired']];
-      var st = sdefs.map(function (o) {
-        var n = base.filter(function (r) { return matchStatus(r, o[0]); }).length;
-        var on = state.status === o[0];
-        return '<button type="button" class="tr-chip st-' + o[0] + '" data-tr-status="' + o[0] + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + esc(t(o[1])) + '<span class="cnt">' + nfmt(n) + '</span></button>';
-      }).join('');
-      host.innerHTML = '<div class="tr-chiprow"><span class="tr-chiplab">' + esc(t('tr_filter_grade')) + '</span>' + g + '</div>' +
-        '<div class="tr-chiprow"><span class="tr-chiplab">' + esc(t('tr_filter_market')) + '</span>' + m + '</div>' +
-        '<div class="tr-chiprow"><span class="tr-chiplab">' + esc(t('tr_st_col')) + '</span>' + st + '</div>';
+      var mkChips = chipHtml('market', 'ALL', esc(TT('filterAll'))) + MARKETS.map(function (mk) { return chipHtml('market', mk, flagHtml(mk) + esc(marketLabel(mk))); }).join('');
+      var grChips = chipHtml('grade', 'ALL', esc(TT('filterAll'))) + GRADES.map(function (g) { return chipHtml('grade', g, esc(TT('gradeN', { g: g }))); }).join('');
+      var stChips = chipHtml('status', 'ALL', esc(TT('filterAll'))) + chipHtml('status', 'NEW', esc(TT('stNew'))) + STATUSES.map(function (st) { return chipHtml('status', st, esc(stLabel(st))); }).join('');
+      host.innerHTML = '<div class="tr-chiprow" data-dim="market" role="group" aria-label="' + esc(TT('filterMarketAria')) + '">' + mkChips + '</div>' +
+        '<div class="tr-chiprow" data-dim="grade" role="group" aria-label="' + esc(TT('filterGradeAria')) + '">' + grChips + '</div>' +
+        '<div class="tr-chiprow" data-dim="status" role="group" aria-label="' + esc(TT('filterStatusAria')) + '">' + stChips + '</div>';
     }
 
-    function syncReset() {
-      var r = $('trReset'); if (!r) return;
-      r.hidden = !(state.grade !== 'all' || state.market !== 'all' || state.status !== 'all' || state.q);
-      r.textContent = t('tr_reset');
+    /* ---------- rendering: details list ---------- */
+    function activeFilterText() {
+      var parts = [];
+      if (S.market !== 'ALL') parts.push(marketLabel(S.market));
+      if (S.grade !== 'ALL') parts.push(TT('gradeN', { g: S.grade }));
+      if (S.status !== 'ALL') parts.push(S.status === 'NEW' ? TT('stNew') : stLabel(S.status));
+      if (Q) parts.push('"' + Q + '"');
+      return parts.length ? parts.join(' · ') : TT('filterAll');
     }
-
-    function cardHTML(r, isOpen) {
-      var href = '/etf/' + r.market.toLowerCase() + '/' + encodeURIComponent(r.ticker) + '/';
-      var cls = r.ret > 0 ? 'up' : (r.ret < 0 ? 'down' : 'flat');
-      var meta = '<div class="tr-cmeta"><span>' + esc(t('tr_col_date')) + ' ' + esc(r.date) + '</span>' +
-        (isOpen
-          ? '<span>' + esc(r.days_left == null ? t('tr_col_due') + ' —' : t('tr_days_left', { n: r.days_left })) + '</span>'
-          : '<span>' + esc(t('tr_col_exit')) + ' ' + esc(r.exit_date || '—') + '</span>') + '</div>';
-      var px = '<div class="tr-cpx"><span class="tr-cpx-v"><span class="tr-pxlab">' + esc(t('tr_col_entry')) + '</span>' + fmtPrice(r.entry, r.currency, r.decimals) +
-        (isOpen ? '' : '<span class="tr-arrow">→</span><span class="tr-pxlab">' + esc(t('tr_col_exit')) + '</span>' + fmtPrice(r.exit, r.currency, r.decimals)) +
-        '</span><span class="tr-cret ' + cls + '">' + fmtPct(r.ret) + '</span></div>';
-      return '<a class="tr-card" href="' + href + '">' +
-        '<div class="tr-card-top"><span class="tr-cname">' + esc(dispName(r)) + '</span><span class="tr-ctk">' + esc(r.ticker) + '</span>' +
-        '<span class="tr-badges">' + gradeBadge(r.grade) + (isOpen ? '<span class="tr-stag st-OPEN">' + esc(t('tr_horizon', { n: r.horizon })) + '</span>' : '') + '</span></div>' +
-        '<div class="tr-cmeta">' + esc(groupLabel(r.group)) + ' · ' + esc(r.market) + '</div>' + meta + px + '</a>';
+    function updateDetailsHead() {
+      var e = $('trDetailsSub');
+      if (e) e.textContent = TT('detailsSub', { filter: activeFilterText() });
     }
-
+    function cardHtml(s) {
+      var isOpen = s.status === 'OPEN';
+      var toPrice = isOpen ? (s.last_price !== null && s.last_price !== undefined ? s.last_price : s.entry_price)
+        : (s.exit_close !== null && s.exit_close !== undefined ? s.exit_close : s.last_price);
+      var ret = Number(s.return_pct || 0);
+      var rcls = retCls(ret);
+      var held = TT('cardHeld', { d: s.days_held || 0 });
+      var dateTxt = isOpen
+        ? TT('cardEntry') + ' ' + (s.entry_date || '–') + ' → ' + TT('cardOpenNow') + ' · ' + held
+        : TT('cardEntry') + ' ' + (s.entry_date || '–') + ' → ' + TT('cardExit') + ' ' + (s.exit_date || '–') + ' · ' + held;
+      var pxLabel = isOpen ? TT('cardNow') : TT('cardExitPx');
+      var capTxt = (s.market_cap_usd !== null && s.market_cap_usd !== undefined) ? TT('cardMcap', { v: fmtCap(s.market_cap_usd) }) : '';
+      var metaHtml = '<span>' + flagHtml(s.market) + ' ' + esc(marketLabel(s.market)) + '</span><span>' + esc(dateTxt) + '</span>' + (capTxt ? '<span>' + esc(capTxt) + '</span>' : '');
+      var href = '/etf/' + String(s.market).toLowerCase() + '/' + encodeURIComponent(s.ticker) + '/';
+      var pxOf = function (v) { return fmtPrice(v, s.currency, s.decimals); };
+      return '<a class="tr-card" href="' + esc(href) + '" aria-label="' + esc(nm(s) + ' ' + s.ticker + ' · ' + TT('cardOpenBoard')) + '">' +
+        '<span class="tr-card-top">' +
+          '<span class="tr-gbadge g-' + esc(s.grade) + '">' + esc(s.grade) + '</span>' +
+          '<span class="tr-cname">' + esc(nm(s)) + '</span>' +
+          '<span class="tr-ctk">' + esc(s.ticker) + '</span>' +
+          '<span class="tr-badges">' +
+            '<span class="tr-stag st-' + esc(s.status) + '">' + esc(s.status) + '</span>' +
+            '<span class="tr-board">→ ' + esc(TT('cardBoard')) + '</span>' +
+          '</span>' +
+        '</span>' +
+        '<span class="tr-cmeta">' + metaHtml + '</span>' +
+        '<span class="tr-cpx">' +
+          '<span class="tr-cpx-v"><span class="tr-pxlab">' + esc(TT('cardEntry')) + '</span> ' + esc(pxOf(s.entry_price)) +
+            ' <span class="tr-arrow">→</span> <span class="tr-pxlab">' + esc(pxLabel) + '</span> ' + esc(pxOf(toPrice)) + '</span>' +
+          '<span class="tr-cret ' + rcls + '">' + esc(pctStr(ret)) + '</span>' +
+        '</span>' +
+        '<span class="tr-clv">' +
+          '<span>' + esc(TT('cardTarget')) + ' <b>' + esc(pxOf(s.target_price)) + '</b></span>' +
+          '<span>' + esc(TT('cardExitLine')) + ' <b>' + esc(pxOf(s.exit_price)) + '</b></span>' +
+          '<span>' + esc(TT('cardSupport')) + ' <b>' + esc(pxOf(s.support_min)) + '~' + esc(pxOf(s.support_max)) + '</b></span>' +
+        '</span>' +
+      '</a>';
+    }
     function renderList() {
-      var host = $('trListHost'); if (!host) return;
-      var isOpen = state.tab === 'open';
-      var src = isOpen ? (TR.open || []) : (TR.closed || []);
-      var q = (state.q || '').trim().toLowerCase();
-      var rows = src.filter(function (r) {
-        if (state.market !== 'all' && r.market !== state.market) return false;
-        if (state.grade !== 'all' && r.grade !== state.grade) return false;
-        if (!matchStatus(r, state.status)) return false;
-        if (q && (String(r.ticker).toLowerCase().indexOf(q) < 0 && String(r.name).toLowerCase().indexOf(q) < 0 && String(dispName(r)).toLowerCase().indexOf(q) < 0 && String(groupLabel(r.group)).toLowerCase().indexOf(q) < 0)) return false;
-        return true;
-      });
-      if (state.sort === 'ret_desc') rows.sort(function (a, b) { return (b.ret || 0) - (a.ret || 0) || (a.ticker < b.ticker ? -1 : 1); });
-      else if (state.sort === 'ret_asc') rows.sort(function (a, b) { return (a.ret || 0) - (b.ret || 0) || (a.ticker < b.ticker ? -1 : 1); });
-      else if (state.sort === 'date_desc') rows.sort(function (a, b) { return (b.date < a.date ? -1 : b.date > a.date ? 1 : 0) || (b.ret || 0) - (a.ret || 0); });
-      else if (state.sort === 'score_desc') rows.sort(function (a, b) { return (b.score || 0) - (a.score || 0) || (a.ticker < b.ticker ? -1 : 1); });
-      else rows.sort(function (a, b) { return a.ticker < b.ticker ? -1 : a.ticker > b.ticker ? 1 : 0; });
+      var arr = ALL.filter(passes).sort(cmpSort);
+      var matched = arr.length;
+      var shown = arr.slice(0, LIMIT);
+      var list = $('trListHost');
+      if (list) list.innerHTML = matched ? shown.map(cardHtml).join('') : ('<div class="tr-state">' + esc(TT('emptyNoMatch')) + '</div>');
       var cnt = $('trListCount');
-      if (cnt) cnt.textContent = t('tr_count', { shown: Math.min(state.shown, rows.length), total: rows.length });
-      host.innerHTML = rows.length ? rows.slice(0, state.shown).map(function (r) { return cardHTML(r, isOpen); }).join('') : ('<div class="rules">' + esc(t('tr_no_rows')) + '</div>');
+      if (cnt) cnt.textContent = TT('listCount', { shown: shown.length, matched: matched, all: ALL.length });
       var more = $('trMore');
       if (more) {
-        more.hidden = rows.length <= state.shown;
-        more.textContent = t('tr_more');
+        if (matched > shown.length) { more.hidden = false; more.textContent = TT('moreBtn', { n: matched - shown.length }); }
+        else more.hidden = true;
       }
+      var reset = $('trReset');
+      if (reset) reset.hidden = !(S.market !== 'ALL' || S.grade !== 'ALL' || S.status !== 'ALL' || Q);
     }
-
-    function renderPanel() {
-      var panels = ['grades', 'group'];
-      panels.forEach(function (p) { var e = $('trPanel-' + p); if (e) e.hidden = (p !== state.tab); });
-      var la = $('trListArea');
-      var isList = (state.tab === 'open' || state.tab === 'closed');
-      if (la) la.hidden = !isList;
-      if (isList) { renderSort(); renderChips(); renderList(); }
-      syncReset();
-    }
-
     function renderAll() {
-      renderModeToggle(); renderCharts(); renderTabs(); renderPanel();
-      var si = $('trSearch');
-      if (si) { si.placeholder = t('tr_search_ph'); si.setAttribute('aria-label', t('tr_search_ph')); }
+      renderStatic();
+      renderHero();
+      renderKpis();
+      renderCharts();
+      renderChips();
+      updateDetailsHead();
+      renderList();
     }
 
+    /* ---------- events ---------- */
     var modeHost = $('trModeToggle');
     if (modeHost) modeHost.addEventListener('click', function (ev) {
-      var b = ev.target.closest ? ev.target.closest('[data-tr-mode]') : null; if (!b) return;
-      state.mode = b.getAttribute('data-tr-mode'); renderModeToggle(); renderCharts();
+      var b = ev.target.closest ? ev.target.closest('[data-mode]') : null; if (!b) return;
+      MODE = b.getAttribute('data-mode'); renderCharts();
     });
+    function onChartClick(ev) {
+      var btn = ev.target.closest ? ev.target.closest('[data-dim][data-v]') : null; if (!btn) return;
+      var dim = btn.getAttribute('data-dim'), v = btn.getAttribute('data-v');
+      S[dim] = (S[dim] === v) ? 'ALL' : v;
+      LIMIT = 60;
+      renderCharts(); renderChips(); updateDetailsHead(); renderList();
+    }
+    var cmh = $('trChartMarket'); if (cmh) cmh.addEventListener('click', onChartClick);
+    var cgh = $('trChartGrade'); if (cgh) cgh.addEventListener('click', onChartClick);
     var chips = $('trFilterChips');
     if (chips) chips.addEventListener('click', function (ev) {
-      var gb = ev.target.closest ? ev.target.closest('[data-tr-grade]') : null;
-      if (gb) { state.grade = gb.getAttribute('data-tr-grade'); state.shown = PAGE; renderChips(); renderList(); syncReset(); return; }
-      var mb = ev.target.closest ? ev.target.closest('[data-tr-market]') : null;
-      if (mb) { state.market = mb.getAttribute('data-tr-market'); state.shown = PAGE; renderChips(); renderList(); syncReset(); return; }
-      var sb = ev.target.closest ? ev.target.closest('[data-tr-status]') : null;
-      if (sb) {
-        state.status = sb.getAttribute('data-tr-status'); state.shown = PAGE;
-        if (state.status === 'new' || state.status === 'open') state.tab = 'open';
-        else if (state.status === 'win' || state.status === 'loss' || state.status === 'expired') state.tab = 'closed';
-        renderTabs(); renderChips(); renderPanel();
-      }
+      var b = ev.target.closest ? ev.target.closest('.tr-chip') : null; if (!b) return;
+      S[b.getAttribute('data-dim')] = b.getAttribute('data-v');
+      LIMIT = 60;
+      renderCharts(); renderChips(); updateDetailsHead(); renderList();
     });
     var si = $('trSearch'), sc = $('trSearchClear');
     if (si) si.addEventListener('input', function () {
-      state.q = this.value || ''; state.shown = PAGE;
-      if (sc) sc.hidden = !state.q;
-      renderChips(); renderList(); syncReset();
+      Q = this.value.trim(); LIMIT = 60;
+      if (sc) sc.hidden = !Q;
+      renderChips(); updateDetailsHead(); renderList();
     });
     if (sc) sc.addEventListener('click', function () {
       if (si) { si.value = ''; si.focus(); }
-      state.q = ''; sc.hidden = true; renderChips(); renderList(); syncReset();
+      Q = ''; sc.hidden = true;
+      renderChips(); updateDetailsHead(); renderList();
     });
     var sortSel = $('trSort');
-    if (sortSel) sortSel.addEventListener('change', function () { state.sort = this.value; state.shown = PAGE; renderList(); });
+    if (sortSel) sortSel.addEventListener('change', function () { SORT = this.value; LIMIT = 60; renderList(); });
     var more = $('trMore');
-    if (more) more.addEventListener('click', function () { state.shown += PAGE; renderList(); });
+    if (more) more.addEventListener('click', function () { LIMIT += 60; renderList(); });
     var reset = $('trReset');
     if (reset) reset.addEventListener('click', function () {
-      state.grade = 'all'; state.market = 'all'; state.status = 'all'; state.q = ''; state.sort = 'ret_desc'; state.shown = PAGE;
+      S.market = 'ALL'; S.grade = 'ALL'; S.status = 'ALL'; Q = ''; SORT = 'mcap'; LIMIT = 60;
       if (si) si.value = ''; if (sc) sc.hidden = true;
-      renderTabs(); renderSort(); renderChips(); renderList(); syncReset();
+      renderStatic(); renderCharts(); renderChips(); updateDetailsHead(); renderList();
     });
     document.addEventListener('etf-lang', function () { renderAll(); });
     renderAll();

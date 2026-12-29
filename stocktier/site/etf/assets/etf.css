@@ -765,3 +765,75 @@ html[data-theme="dark"] .tr-shortcut{background:linear-gradient(160deg,rgba(250,
 .tk-go{flex:0 0 auto;color:var(--faint);font-size:16px;font-weight:900;line-height:1;margin-left:1px;vertical-align:baseline}
 .tile-card:hover .tk-go,.tile-card:focus-visible .tk-go{color:var(--brand-text)}
 .tk-new{flex:0 0 auto;font-size:10.5px;line-height:1;padding:2px 4px;border-radius:6px;background:rgba(250,204,21,.18);border:1px solid rgba(217,164,0,.45)}
+
+/* ---------- home v5: S·A·B·C tier sections (same structure as main site) ---------- */
+.tier-board{display:block;margin-top:2px}
+.tier-board > .loading{display:flex}
+.tier{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);margin-bottom:12px;overflow:hidden;box-shadow:0 1px 2px rgba(72,58,32,.05)}
+.tier-head{width:100%;display:flex;align-items:center;gap:11px;padding:11px 13px;text-align:left;min-height:56px;cursor:pointer}
+.grade-badge{flex:0 0 auto;width:40px;height:40px;border-radius:11px;display:inline-flex;align-items:center;justify-content:center;font-size:21px;font-weight:900;border:1px solid transparent}
+.grade-badge.S{color:var(--g-S);background:var(--g-S-tint);border-color:var(--g-S-line)}
+.grade-badge.A{color:var(--g-A);background:var(--g-A-tint);border-color:var(--g-A-line)}
+.grade-badge.B{color:var(--g-B);background:var(--g-B-tint);border-color:var(--g-B-line)}
+.grade-badge.C{color:var(--g-C);background:var(--g-C-tint);border-color:var(--g-C-line)}
+.tier-title{display:flex;flex-direction:column;line-height:1.25;min-width:0}
+.tier-title b{font-size:14.5px}
+.tier-title small{font-size:12px;color:var(--quiet);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tier-count{margin-left:auto;font-size:12.5px;color:var(--quiet);white-space:nowrap;font-weight:700}
+.tier-count b{font-family:var(--mono);color:var(--text);font-size:14px}
+.chev{width:28px;height:28px;display:inline-flex;align-items:center;justify-content:center;color:var(--quiet);transition:transform .15s;flex:0 0 auto}
+.tier-head[aria-expanded="true"] .chev{transform:rotate(180deg)}
+.tier-body{padding:2px 10px 12px;border-top:1px solid var(--line)}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;padding-top:10px}
+.tier-empty{padding:14px 4px 6px;color:var(--quiet);font-size:13.5px;line-height:1.6}
+.tier.is-zero{margin-bottom:8px}
+.tier.is-zero .tier-head{min-height:42px;padding:6px 12px;gap:9px}
+.tier.is-zero .grade-badge{width:28px;height:28px;border-radius:8px;font-size:15px;opacity:.8}
+.tier.is-zero .tier-title b{font-size:13.5px;color:var(--text-2);white-space:nowrap}
+.tier.is-zero .tier-title small{font-size:11.5px}
+.tier.is-zero .tier-count{font-size:12px}
+.tier.is-zero .tier-count b{font-size:13px;color:var(--quiet)}
+.tier.is-zero .chev{width:24px;height:24px}
+.tier.is-zero .tier-body{padding:0 12px 10px}
+.tier.is-zero .tier-empty{padding:9px 2px 2px;font-size:12.5px;line-height:1.55}
+@media (min-width:560px){.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:880px){.tiles{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (min-width:1100px){.tiles{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media (max-width:420px){
+  .tier-head{gap:8px;padding:10px 10px;min-height:52px}
+  .grade-badge{width:34px;height:34px;border-radius:9px;font-size:18px}
+  .tier-title b{font-size:13px}
+  .tier-title small{font-size:11px}
+  .tier-count{font-size:11.5px}
+  .tier-body{padding:2px 8px 10px}
+}
+html[data-theme="dark"] .tier{box-shadow:0 1px 2px rgba(0,0,0,.35)}
+
+/* ---------- track record v5: Support-Zone Study (main /track-record/ components in ETF light theme) ---------- */
+.tr-state{padding:16px 8px;text-align:center;color:var(--quiet);font-size:13px;font-weight:700}
+.tr-mode-note{margin:0 0 8px;padding:9px 11px;border-radius:11px;background:var(--panel);border:1px solid var(--line-strong);color:var(--text-2);font-size:12.5px;line-height:1.5}
+.tr-chart-hint{margin:9px 2px 0;font-size:11.5px;color:var(--faint);line-height:1.55}
+.tr-mgrid.tr-mgrid-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.tr-mcell,.tr-tcell{cursor:pointer;text-align:left;font:inherit;color:inherit}
+.tr-tcell{text-align:center}
+.tr-mcell.on,.tr-tcell.on{border-color:var(--brand-text);box-shadow:0 0 0 2px rgba(250,204,21,.20)}
+.tr-mzero{position:absolute;left:50%;top:0;bottom:0;width:1px;background:var(--line-strong)}
+.tr-mfill.gold{background:rgba(217,164,0,.55)}
+.tr-kpi .tv.accum{font-size:clamp(15px,1.9vw,19px);letter-spacing:-.01em;color:var(--quiet);font-family:var(--font)}
+.tr-kpi .tv .unit{font-family:var(--font);font-size:12px;font-weight:800;color:var(--quiet);margin-left:3px;letter-spacing:0}
+.tr-tc-ret.accum{font-size:11px;color:var(--quiet);font-family:var(--font)}
+.tr-gbadge{flex:0 0 auto;width:22px;height:22px;border-radius:6px;display:inline-flex;align-items:center;justify-content:center;font-size:12.5px;font-weight:900;line-height:1;border:1px solid transparent}
+.tr-gbadge.g-S{color:var(--g-S);background:var(--g-S-tint);border-color:var(--g-S-line)}
+.tr-gbadge.g-A{color:var(--g-A);background:var(--g-A-tint);border-color:var(--g-A-line)}
+.tr-gbadge.g-B{color:var(--g-B);background:var(--g-B-tint);border-color:var(--g-B-line)}
+.tr-gbadge.g-C{color:var(--g-C);background:var(--g-C-tint);border-color:var(--g-C-line)}
+.tr-board{font-size:10.5px;font-weight:800;color:var(--brand-text);white-space:nowrap}
+.tr-stag.st-NEW{color:#065F46;background:rgba(52,211,153,.18);border:1px solid var(--g-A-line)}
+.tr-stag.st-WIN{color:#065F46;background:rgba(52,211,153,.20);border:1px solid var(--g-A-line)}
+.tr-stag.st-LOSS{color:#9F1239;background:rgba(251,113,133,.18);border:1px solid var(--g-C-line)}
+.tr-stag.st-EXPIRED{color:var(--quiet);background:var(--panel-2);border:1px solid var(--line)}
+.tr-clv{display:flex;flex-wrap:wrap;gap:3px 12px;font-size:11.5px;color:var(--quiet);line-height:1.5}
+.tr-clv b{font-family:var(--mono);font-weight:800;color:var(--text-2);font-size:11px}
+.tr-card .tr-cmeta span{display:inline-flex;align-items:center;gap:3px}
+.tr-chiprow[data-dim="status"] .tr-chip{font-family:var(--font)}
+html[data-theme="dark"] .tr-mode-note{background:var(--panel-2);border-color:var(--line-strong)}
