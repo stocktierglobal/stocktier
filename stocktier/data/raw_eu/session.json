@@ -1,69 +1,69 @@
 {
  "ASML.AS": {
-  "date": "20261229",
+  "date": "20261228",
   "session_hours": 8.5,
   "standard_hours": 8.5,
   "early_close": false,
   "volume_factor": 1.0
  },
  "SAP.DE": {
-  "date": "20261229",
+  "date": "20261228",
   "session_hours": 8.5,
   "standard_hours": 8.5,
   "early_close": false,
   "volume_factor": 1.0
  },
  "SIE.DE": {
-  "date": "20261229",
+  "date": "20261228",
   "session_hours": 8.5,
   "standard_hours": 8.5,
   "early_close": false,
   "volume_factor": 1.0
  },
  "SU.PA": {
-  "date": "20261229",
+  "date": "20261228",
   "session_hours": 8.5,
   "standard_hours": 8.5,
   "early_close": false,
   "volume_factor": 1.0
  },
  "AIR.PA": {
-  "date": "20261229",
+  "date": "20261228",
   "session_hours": 8.5,
   "standard_hours": 8.5,
   "early_close": false,
   "volume_factor": 1.0
  },
  "SAF.PA": {
-  "date": "20261229",
+  "date": "20261228",
   "session_hours": 8.5,
   "standard_hours": 8.5,
   "early_close": false,
   "volume_factor": 1.0
  },
  "RHM.DE": {
-  "date": "20261229",
+  "date": "20261228",
   "session_hours": 8.5,
   "standard_hours": 8.5,
   "early_close": false,
   "volume_factor": 1.0
  },
  "IFX.DE": {
-  "date": "20261229",
+  "date": "20261228",
   "session_hours": 8.5,
   "standard_hours": 8.5,
   "early_close": false,
   "volume_factor": 1.0
  },
  "ABBN.SW": {
-  "date": "20261229",
+  "date": "20261228",
   "session_hours": 8.5,
   "standard_hours": 8.5,
   "early_close": false,
   "volume_factor": 1.0
  },
  "ENR.DE": {
-  "date": "20261229",
+  "date": "20261228",
   "session_hours": 8.5,
   "standard_hours": 8.5,
   "early_close": false,
@@ -77,133 +77,133 @@
   "volume_factor": 1.0
  },
  "MC.PA": {
-  "date": "20261229",
+  "date": "20261228",
   "session_hours": 8.5,
   "standard_hours": 8.5,
   "early_close": false,
   "volume_factor": 1.0
  },
  "OR.PA": {
-  "date": "20261229",
+  "date": "20261228",
   "session_hours": 8.5,
   "standard_hours": 8.5,
   "early_close": false,
   "volume_factor": 1.0
  },
  "RMS.PA": {
-  "date": "20261229",
+  "date": "20261228",
   "session_hours": 8.5,
   "standard_hours": 8.5,
   "early_close": false,
   "volume_factor": 1.0
  },
  "EL.PA": {
-  "date": "20261229",
+  "date": "20261228",
   "session_hours": 8.5,
   "standard_hours": 8.5,
   "early_close": false,
   "volume_factor": 1.0
  },
  "BN.PA": {
-  "date": "20261229",
+  "date": "20261228",
   "session_hours": 8.5,
   "standard_hours": 8.5,
   "early_close": false,
   "volume_factor": 1.0
  },
  "HEIA.AS": {
-  "date": "20261229",
+  "date": "20261228",
   "session_hours": 8.5,
   "standard_hours": 8.5,
   "early_close": false,
   "volume_factor": 1.0
  },
  "AD.AS": {
-  "date": "20261229",
+  "date": "20261228",
   "session_hours": 8.5,
   "standard_hours": 8.5,
   "early_close": false,
   "volume_factor": 1.0
  },
  "DG.PA": {
-  "date": "20261229",
+  "date": "20261228",
   "session_hours": 8.5,
   "standard_hours": 8.5,
   "early_close": false,
   "volume_factor": 1.0
  },
  "RNO.PA": {
-  "date": "20261229",
+  "date": "20261228",
   "session_hours": 8.5,
   "standard_hours": 8.5,
   "early_close": false,
   "volume_factor": 1.0
  },
  "STLAP.PA": {
-  "date": "20261229",
+  "date": "20261228",
   "session_hours": 8.5,
   "standard_hours": 8.5,
   "early_close": false,
   "volume_factor": 1.0
  },
  "ALV.DE": {
-  "date": "20261229",
+  "date": "20261228",
   "session_hours": 8.5,
   "standard_hours": 8.5,
   "early_close": false,
   "volume_factor": 1.0
  },
  "MUV2.DE": {
-  "date": "20261229",
+  "date": "20261228",
   "session_hours": 8.5,
   "standard_hours": 8.5,
   "early_close": false,
   "volume_factor": 1.0
  },
  "CS.PA": {
-  "date": "20261229",
+  "date": "20261228",
   "session_hours": 8.5,
   "standard_hours": 8.5,
   "early_close": false,
   "volume_factor": 1.0
  },
  "BNP.PA": {
-  "date": "20261229",
+  "date": "20261228",
   "session_hours": 8.5,
   "standard_hours": 8.5,
   "early_close": false,
   "volume_factor": 1.0
  },
  "DBK.DE": {
-  "date": "20261229",
+  "date": "20261228",
   "session_hours": 8.5,
   "standard_hours": 8.5,
   "early_close": false,
   "volume_factor": 1.0
  },
  "DB1.DE": {
-  "date": "20261229",
+  "date": "20261228",
   "session_hours": 8.5,
   "standard_hours": 8.5,
   "early_close": false,
   "volume_factor": 1.0
  },
  "INGA.AS": {
-  "date": "20261229",
+  "date": "20261228",
   "session_hours": 8.5,
   "standard_hours": 8.5,
   "early_close": false,
   "volume_factor": 1.0
  },
  "UBSG.SW": {
-  "date": "20261229",
+  "date": "20261228",
   "session_hours": 8.5,
   "standard_hours": 8.5,
   "early_close": false,
   "volume_factor": 1.0
  },
  "ZURN.SW": {
-  "date": "20261229",
+  "date": "20261228",
   "session_hours": 8.5,
   "standard_hours": 8.5,
   "early_close": false,
@@ -217,35 +217,35 @@
   "volume_factor": 1.0
  },
  "NOVO-B.CO": {
-  "date": "20261229",
+  "date": "20261228",
   "session_hours": 8.0,
   "standard_hours": 8.5,
   "early_close": false,
   "volume_factor": 1.0
  },
  "SAN.PA": {
-  "date": "20261229",
+  "date": "20261228",
   "session_hours": 8.5,
   "standard_hours": 8.5,
   "early_close": false,
   "volume_factor": 1.0
  },
  "NOVN.SW": {
-  "date": "20261229",
+  "date": "20261228",
   "session_hours": 8.5,
   "standard_hours": 8.5,
   "early_close": false,
   "volume_factor": 1.0
  },
  "BAYN.DE": {
-  "date": "20261229",
+  "date": "20261228",
   "session_hours": 8.5,
   "standard_hours": 8.5,
   "early_close": false,
   "volume_factor": 1.0
  },
  "LONN.SW": {
-  "date": "20261229",
+  "date": "20261228",
   "session_hours": 8.5,
   "standard_hours": 8.5,
   "early_close": false,
@@ -266,49 +266,49 @@
   "volume_factor": 1.0
  },
  "TTE.PA": {
-  "date": "20261229",
+  "date": "20261228",
   "session_hours": 8.5,
   "standard_hours": 8.5,
   "early_close": false,
   "volume_factor": 1.0
  },
  "AI.PA": {
-  "date": "20261229",
+  "date": "20261228",
   "session_hours": 8.5,
   "standard_hours": 8.5,
   "early_close": false,
   "volume_factor": 1.0
  },
  "BAS.DE": {
-  "date": "20261229",
+  "date": "20261228",
   "session_hours": 8.5,
   "standard_hours": 8.5,
   "early_close": false,
   "volume_factor": 1.0
  },
  "SGO.PA": {
-  "date": "20261229",
+  "date": "20261228",
   "session_hours": 8.5,
   "standard_hours": 8.5,
   "early_close": false,
   "volume_factor": 1.0
  },
  "HEI.DE": {
-  "date": "20261229",
+  "date": "20261228",
   "session_hours": 8.5,
   "standard_hours": 8.5,
   "early_close": false,
   "volume_factor": 1.0
  },
  "RWE.DE": {
-  "date": "20261229",
+  "date": "20261228",
   "session_hours": 8.5,
   "standard_hours": 8.5,
   "early_close": false,
   "volume_factor": 1.0
  },
  "ENGI.PA": {
-  "date": "20261229",
+  "date": "20261228",
   "session_hours": 8.5,
   "standard_hours": 8.5,
   "early_close": false,
@@ -322,21 +322,21 @@
   "volume_factor": 1.0
  },
  "DTE.DE": {
-  "date": "20261229",
+  "date": "20261228",
   "session_hours": 8.5,
   "standard_hours": 8.5,
   "early_close": false,
   "volume_factor": 1.0
  },
  "ORA.PA": {
-  "date": "20261229",
+  "date": "20261228",
   "session_hours": 8.5,
   "standard_hours": 8.5,
   "early_close": false,
   "volume_factor": 1.0
  },
  "SCMN.SW": {
-  "date": "20261229",
+  "date": "20261228",
   "session_hours": 8.5,
   "standard_hours": 8.5,
   "early_close": false,
@@ -350,35 +350,35 @@
   "volume_factor": 1.0
  },
  "RACE.MI": {
-  "date": "20261229",
+  "date": "20261228",
   "session_hours": 8.5,
   "standard_hours": 8.5,
   "early_close": false,
   "volume_factor": 1.0
  },
  "DSY.PA": {
-  "date": "20261229",
+  "date": "20261228",
   "session_hours": 8.5,
   "standard_hours": 8.5,
   "early_close": false,
   "volume_factor": 1.0
  },
  "CFR.SW": {
-  "date": "20261229",
+  "date": "20261228",
   "session_hours": 8.5,
   "standard_hours": 8.5,
   "early_close": false,
   "volume_factor": 1.0
  },
  "MTX.DE": {
-  "date": "20261229",
+  "date": "20261228",
   "session_hours": 8.5,
   "standard_hours": 8.5,
   "early_close": false,
   "volume_factor": 1.0
  },
  "IBE.MC": {
-  "date": "20261229",
+  "date": "20261228",
   "session_hours": 8.5,
   "standard_hours": 8.5,
   "early_close": false,
