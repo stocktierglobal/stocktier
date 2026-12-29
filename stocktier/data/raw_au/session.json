@@ -1,272 +1,272 @@
 {
  "BHP.AX": {
-  "date": "20261224",
+  "date": "20261229",
   "session_hours": 6.2,
   "standard_hours": 6.0,
   "early_close": false,
   "volume_factor": 1.0
  },
  "RIO.AX": {
-  "date": "20261224",
+  "date": "20261229",
   "session_hours": 6.2,
   "standard_hours": 6.0,
   "early_close": false,
   "volume_factor": 1.0
  },
  "FMG.AX": {
-  "date": "20261224",
+  "date": "20261229",
   "session_hours": 6.2,
   "standard_hours": 6.0,
   "early_close": false,
   "volume_factor": 1.0
  },
  "WDS.AX": {
-  "date": "20261224",
+  "date": "20261229",
   "session_hours": 6.2,
   "standard_hours": 6.0,
   "early_close": false,
   "volume_factor": 1.0
  },
  "STO.AX": {
-  "date": "20261224",
+  "date": "20261229",
   "session_hours": 6.2,
   "standard_hours": 6.0,
   "early_close": false,
   "volume_factor": 1.0
  },
  "MIN.AX": {
-  "date": "20261224",
+  "date": "20261229",
   "session_hours": 6.2,
   "standard_hours": 6.0,
   "early_close": false,
   "volume_factor": 1.0
  },
  "PLS.AX": {
-  "date": "20261224",
+  "date": "20261229",
   "session_hours": 6.2,
   "standard_hours": 6.0,
   "early_close": false,
   "volume_factor": 1.0
  },
  "CBA.AX": {
-  "date": "20261224",
+  "date": "20261229",
   "session_hours": 6.2,
   "standard_hours": 6.0,
   "early_close": false,
   "volume_factor": 1.0
  },
  "NAB.AX": {
-  "date": "20261224",
+  "date": "20261229",
   "session_hours": 6.2,
   "standard_hours": 6.0,
   "early_close": false,
   "volume_factor": 1.0
  },
  "WBC.AX": {
-  "date": "20261224",
+  "date": "20261229",
   "session_hours": 6.2,
   "standard_hours": 6.0,
   "early_close": false,
   "volume_factor": 1.0
  },
  "ANZ.AX": {
-  "date": "20261224",
+  "date": "20261229",
   "session_hours": 6.2,
   "standard_hours": 6.0,
   "early_close": false,
   "volume_factor": 1.0
  },
  "MQG.AX": {
-  "date": "20261224",
+  "date": "20261229",
   "session_hours": 6.2,
   "standard_hours": 6.0,
   "early_close": false,
   "volume_factor": 1.0
  },
  "QBE.AX": {
-  "date": "20261224",
+  "date": "20261229",
   "session_hours": 6.2,
   "standard_hours": 6.0,
   "early_close": false,
   "volume_factor": 1.0
  },
  "SUN.AX": {
-  "date": "20261224",
+  "date": "20261229",
   "session_hours": 6.2,
   "standard_hours": 6.0,
   "early_close": false,
   "volume_factor": 1.0
  },
  "ASX.AX": {
-  "date": "20261224",
+  "date": "20261229",
   "session_hours": 6.2,
   "standard_hours": 6.0,
   "early_close": false,
   "volume_factor": 1.0
  },
  "CSL.AX": {
-  "date": "20261224",
+  "date": "20261229",
   "session_hours": 6.2,
   "standard_hours": 6.0,
   "early_close": false,
   "volume_factor": 1.0
  },
  "COH.AX": {
-  "date": "20261224",
+  "date": "20261229",
   "session_hours": 6.2,
   "standard_hours": 6.0,
   "early_close": false,
   "volume_factor": 1.0
  },
  "RMD.AX": {
-  "date": "20261224",
+  "date": "20261229",
   "session_hours": 6.2,
   "standard_hours": 6.0,
   "early_close": false,
   "volume_factor": 1.0
  },
  "SHL.AX": {
-  "date": "20261224",
+  "date": "20261229",
   "session_hours": 6.2,
   "standard_hours": 6.0,
   "early_close": false,
   "volume_factor": 1.0
  },
  "RHC.AX": {
-  "date": "20261224",
+  "date": "20261229",
   "session_hours": 6.2,
   "standard_hours": 6.0,
   "early_close": false,
   "volume_factor": 1.0
  },
  "FPH.AX": {
-  "date": "20261224",
+  "date": "20261229",
   "session_hours": 6.2,
   "standard_hours": 6.0,
   "early_close": false,
   "volume_factor": 1.0
  },
  "TLS.AX": {
-  "date": "20261224",
+  "date": "20261229",
   "session_hours": 6.2,
   "standard_hours": 6.0,
   "early_close": false,
   "volume_factor": 1.0
  },
  "WTC.AX": {
-  "date": "20261224",
+  "date": "20261229",
   "session_hours": 6.2,
   "standard_hours": 6.0,
   "early_close": false,
   "volume_factor": 1.0
  },
  "XRO.AX": {
-  "date": "20261224",
+  "date": "20261229",
   "session_hours": 6.2,
   "standard_hours": 6.0,
   "early_close": false,
   "volume_factor": 1.0
  },
  "REA.AX": {
-  "date": "20261224",
+  "date": "20261229",
   "session_hours": 6.2,
   "standard_hours": 6.0,
   "early_close": false,
   "volume_factor": 1.0
  },
  "NXT.AX": {
-  "date": "20261224",
+  "date": "20261229",
   "session_hours": 6.2,
   "standard_hours": 6.0,
   "early_close": false,
   "volume_factor": 1.0
  },
  "CPU.AX": {
-  "date": "20261224",
+  "date": "20261229",
   "session_hours": 6.2,
   "standard_hours": 6.0,
   "early_close": false,
   "volume_factor": 1.0
  },
  "ALL.AX": {
-  "date": "20261224",
+  "date": "20261229",
   "session_hours": 6.2,
   "standard_hours": 6.0,
   "early_close": false,
   "volume_factor": 1.0
  },
  "CAR.AX": {
-  "date": "20261224",
+  "date": "20261229",
   "session_hours": 6.2,
   "standard_hours": 6.0,
   "early_close": false,
   "volume_factor": 1.0
  },
  "WES.AX": {
-  "date": "20261224",
+  "date": "20261229",
   "session_hours": 6.2,
   "standard_hours": 6.0,
   "early_close": false,
   "volume_factor": 1.0
  },
  "WOW.AX": {
-  "date": "20261224",
+  "date": "20261229",
   "session_hours": 6.2,
   "standard_hours": 6.0,
   "early_close": false,
   "volume_factor": 1.0
  },
  "COL.AX": {
-  "date": "20261224",
+  "date": "20261229",
   "session_hours": 6.2,
   "standard_hours": 6.0,
   "early_close": false,
   "volume_factor": 1.0
  },
  "TCL.AX": {
-  "date": "20261224",
+  "date": "20261229",
   "session_hours": 6.2,
   "standard_hours": 6.0,
   "early_close": false,
   "volume_factor": 1.0
  },
  "ORG.AX": {
-  "date": "20261224",
+  "date": "20261229",
   "session_hours": 6.2,
   "standard_hours": 6.0,
   "early_close": false,
   "volume_factor": 1.0
  },
  "GMG.AX": {
-  "date": "20261224",
+  "date": "20261229",
   "session_hours": 6.2,
   "standard_hours": 6.0,
   "early_close": false,
   "volume_factor": 1.0
  },
  "QAN.AX": {
-  "date": "20261224",
+  "date": "20261229",
   "session_hours": 6.2,
   "standard_hours": 6.0,
   "early_close": false,
   "volume_factor": 1.0
  },
  "JHX.AX": {
-  "date": "20261224",
+  "date": "20261229",
   "session_hours": 6.2,
   "standard_hours": 6.0,
   "early_close": false,
   "volume_factor": 1.0
  },
  "IAG.AX": {
-  "date": "20261224",
+  "date": "20261229",
   "session_hours": 6.2,
   "standard_hours": 6.0,
   "early_close": false,
   "volume_factor": 1.0
  },
  "S32.AX": {
-  "date": "20261224",
+  "date": "20261229",
   "session_hours": 6.2,
   "standard_hours": 6.0,
   "early_close": false,
