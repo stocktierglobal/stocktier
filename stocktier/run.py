@@ -1159,16 +1159,17 @@ def run_signal_tracker_after_check():
 
 
 def run_etf_after_check(targets):
-    """GitHub Actions 전용: --check ALL PASS 직후 ETF 파이프라인을 실행한다 (KR·US 시장에서만).
+    """GitHub Actions 전용: --check ALL PASS 직후 ETF 파이프라인을 실행한다 (ETF 9개국: KR·US + AU·CA·HK·EU·IN·JP·TW).
 
-    워크플로 파일을 수정하지 않고 기존 KR/US 크론 뒤에 붙는 방식:
-      etf_run.py --market {kr|us} --check  →  etf_tracker.py --update  →  etf_build.py
+    워크플로 파일을 수정하지 않고 기존 시장별 크론 뒤에 붙는 방식:
+      etf_run.py --market {market} --check  →  etf_tracker.py --update  →  etf_build.py
     상태·공개 데이터가 `stocktier/site` · `stocktier/data/processed` 에 있으므로 같은 일일 커밋에 포함된다.
     ETF 스텝 실패는 본 주식 파이프라인을 막지 않도록 경고만 남기고 계속한다.
     """
     if os.environ.get("GITHUB_ACTIONS") != "true":
         return
-    mks = [t.lower() for t in targets if t in ("KR", "US")]
+    etf_markets = ("KR", "US", "AU", "CA", "HK", "EU", "IN", "JP", "TW")
+    mks = [t.lower() for t in targets if t in etf_markets]
     if not mks:
         return
     import subprocess

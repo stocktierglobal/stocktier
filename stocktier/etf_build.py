@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Stocktier ETF 정적 사이트 빌더 — /etf/ · /etf/us/{TICKER}/ · /etf/kr/{CODE}/ · /etf/track-record/.
+"""Stocktier ETF 정적 사이트 빌더 — /etf/ · /etf/{market}/{ticker}/ · /etf/track-record/ (9개국 535종목).
 
   python3 etf_build.py            # 빌드 + 검증
-입력: site/etf/data/us_latest.json · kr_latest.json · track_record.json
-출력: site/etf/index.html · site/etf/{us,kr}/{ticker}/index.html (180) · site/etf/track-record/index.html · site/etf/data/etf_pages.json
+입력: site/etf/data/{us,au,ca,hk,eu,in,jp,kr,tw}_latest.json · track_record.json
+출력: site/etf/index.html · site/etf/{market}/{ticker}/index.html (535) · site/etf/track-record/index.html · site/etf/data/etf_pages.json
 """
 from __future__ import annotations
 
@@ -205,11 +205,11 @@ PY = {
                    "ja": "すべてのスコア・ティア・参考線は公開相場に基づく定量参考値であり、売買推奨・投資助言ではありません。ETFティアは資産クラス内の相対位置であり、過去の成果は将来の利益を保証しません。レバレッジ・インバースETFは変動性減価により長期保有で損失が拡大することがあります。",
                    "zh": "本页所有分数、分级与参考线均为基于公开行情的量化参考，不构成买卖建议或投资咨询。ETF分级是资产类别内的相对位置，过往表现不代表未来收益。杠杆及反向ETF可能因波动损耗在长期持有时扩大损失。",
                    "id": "Semua skor, tieri, dan garis referensi adalah acuan kuantitatif berbasis data harga publik, bukan rekomendasi jual-beli atau nasihat investasi. Tieri ETF adalah posisi relatif dalam kelas aset dan kinerja masa lalu tidak menjamin hasil di masa depan. ETF leverage dan inverse dapat merugi besar akibat peluruhan volatilitas."},
-    "foot_data": {"ko": "데이터: Yahoo Finance 일봉 · Yahoo info (US 보수율·배당률) · Naver 통합 API (KR totalFee·dividendYieldTtm)",
-                  "en": "Data: Yahoo Finance daily bars · Yahoo info (US netExpenseRatio & dividendYield) · Naver integration API (KR totalFee & dividendYieldTtm)",
-                  "ja": "データ: Yahoo Finance 日足 · Yahoo info (US netExpenseRatio・dividendYield) · Naver統合API (KR totalFee・dividendYieldTtm)",
-                  "zh": "数据: Yahoo Finance 日线 · Yahoo info (US netExpenseRatio·dividendYield) · Naver 综合API (KR totalFee·dividendYieldTtm)",
-                  "id": "Data: Yahoo Finance harian · Yahoo info (US netExpenseRatio & dividendYield) · Naver integration API (KR totalFee & dividendYieldTtm)"},
+    "foot_data": {"ko": "데이터: Yahoo Finance 일봉 · Yahoo info (US 보수율·배당률) · Naver 통합 API (KR totalFee·dividendYieldTtm) · 7개국 보수율·순자산 보완(reviewetf.com.au·JPX·CMoney·etfbees·stockanalysis)",
+                  "en": "Data: Yahoo Finance daily bars · Yahoo info (US netExpenseRatio & dividendYield) · Naver integration API (KR totalFee & dividendYieldTtm) · 7-market fee & AUM supplements (reviewetf.com.au, JPX, CMoney, etfbees, stockanalysis)",
+                  "ja": "データ: Yahoo Finance 日足 · Yahoo info (US netExpenseRatio・dividendYield) · Naver統合API (KR totalFee・dividendYieldTtm) · 7か国報酬率・純資産の補完（reviewetf.com.au・JPX・CMoney・etfbees・stockanalysis）",
+                  "zh": "数据: Yahoo Finance 日线 · Yahoo info (US netExpenseRatio·dividendYield) · Naver 综合API (KR totalFee·dividendYieldTtm) · 七个市场费率与净资产补充（reviewetf.com.au·JPX·CMoney·etfbees·stockanalysis）",
+                  "id": "Data: Yahoo Finance harian · Yahoo info (US netExpenseRatio & dividendYield) · Naver integration API (KR totalFee & dividendYieldTtm) · suplemen biaya & AUM 7 pasar (reviewetf.com.au, JPX, CMoney, etfbees, stockanalysis)"},
     "basis_text": {"ko": "v8 TrendFlow 변형 A(95:5): 장기 추세 3지표(200일선 위 · 250일 고저 위치 · 50>200)와 거래량·대금 3지표(5/20일 거래량 비 · 거래대금 추세 · 당일 거래량 비)의 z점수 평균을 100·sigmoid(2.2·z̄)로 점수화하고(200일선 아래 & 250일 위치 30~60%면 −8), 보조 3축(지수 대비 상대강도 · RSI 모멘텀 · 보수율·배당률 가치)을 5% 섞습니다. 등급 경계는 자산군별 Train 분위수로 고정했고, 레버리지·인버스는 최대 B등급입니다. 거래량 3지표는 그룹 일별 중앙값으로 정규화합니다.",
                    "en": "v8 TrendFlow variant A (95:5): the mean z-score of three long-term trend features (above 200D MA · position in the 250D range · 50>200) and three volume/turnover features (5d/20d volume ratio · turnover trend · today's volume ratio) is mapped by 100·sigmoid(2.2·z̄), −8 below the 200D MA in the 30–60% zone, plus 5% auxiliary (relative strength vs index, RSI momentum, fee/dividend value). Tier cut-offs are frozen per asset class from the training period; leveraged and inverse ETFs are capped at tier B. The three volume features are normalised by the group's daily median.",
                    "ja": "v8 TrendFlow 変形A(95:5)：長期トレンド3指標（200日線上・250日高安位置・50>200）と出来高・売買代金3指標（5/20日出来高比・売買代金トレンド・当日出来高比）のzスコア平均を 100·sigmoid(2.2·z̄) で採点し（200日線下かつ250日位置30〜60%は−8）、補助3軸（指数比相対強度・RSIモメンタム・信託報酬・配当のバリュー）を5%混ぜます。ティア境界は資産クラス別の訓練分位で固定、レバレッジ・インバースは上限Bです。出来高3指標はグループの日次中央値で正規化します。",
@@ -370,7 +370,10 @@ def fmt_price(v, cur, dec):
         return "—"
     if cur == "KRW":
         return f"{float(v):,.0f}원"
-    return "$" + f"{float(v):,.{dec}f}"
+    sym = {"USD": "$", "AUD": "A$", "CAD": "C$", "HKD": "HK$", "INR": "₹", "JPY": "¥", "TWD": "NT$",
+           "EUR": "€", "GBP": "£", "CHF": "CHF "}.get(cur, "$")
+    d = 2 if dec is None else int(dec)
+    return sym + f"{float(v):,.{d}f}"
 
 
 def fmt_pct(v, dec=2):
@@ -389,21 +392,26 @@ def fmt_fee(v):
     return s + "%"
 
 
-def fmt_aum(v, market):
+AUM_SYM = {"USD": "$", "AUD": "A$", "CAD": "C$", "HKD": "HK$", "INR": "₹", "JPY": "¥", "TWD": "NT$",
+           "EUR": "€", "GBP": "£", "CHF": "CHF "}
+
+
+def fmt_aum(v, cur):
     if v is None or not v:
         return "—"
     n = float(v)
-    if market == "KR":
+    if cur in ("KRW", "KR"):
         if n >= 1e12:
             return f"{n / 1e12:.1f}조"
         return f"{round(n / 1e8):,.0f}억"
+    sym = AUM_SYM.get(cur, "$")
     if n >= 1e12:
-        return f"${n / 1e12:.2f}T"
+        return f"{sym}{n / 1e12:.2f}T"
     if n >= 1e9:
-        return f"${n / 1e9:.1f}B"
+        return f"{sym}{n / 1e9:.1f}B"
     if n >= 1e6:
-        return f"${n / 1e6:.0f}M"
-    return f"${n:,.0f}"
+        return f"{sym}{n / 1e6:.0f}M"
+    return f"{sym}{n:,.0f}"
 
 
 # ---------------------------------------------------------------------------
@@ -577,17 +585,38 @@ def _mono_stops(stops):
 
 
 def range_geom(item):
-    """Same geometry as the main site's rangeBarGeom: domain = exit(low) → resistance(high)."""
+    """Reference range bar domain = min(exit, support low, now) → max(resistance, support high, now) + 4% margin.
+    저변동성 종목에서 지지 참고대가 하방 이탈보다 아래일 때도 파란 점·밴드가 왼쪽에, 빨간 이탈 점이 그 오른쪽에 분리되어 그려진다."""
     rg = item["range"]
-    lo, hi = float(rg["low"]), float(rg["high"])
+    stopV, resV, nowV = float(rg["low"]), float(rg["high"]), float(rg["now"])
+    supMin, supMax = float(rg["support_low"]), float(rg["support_high"])
+    lo = min(stopV, supMin, nowV); hi = max(resV, supMax, nowV)
+    pad = (hi - lo) * 0.04 if hi > lo else 1.0
+    lo -= pad; hi += pad
     dom = hi - lo
     if abs(dom) < 1e-9:
         dom = 1.0
     def pos(x):
         v = (float(x) - lo) / dom
         return max(0.0, min(1.0, v)) if math.isfinite(v) else 0.0
-    return {"pLo": pos(rg["support_low"]), "pHi": pos(rg["support_high"]), "pNow": pos(rg["now"]),
-            "pAvg": pos((float(rg["support_low"]) + float(rg["support_high"])) / 2.0)}
+    pExit, pRes = pos(stopV), pos(resV)
+    return {"pLo": pos(supMin), "pHi": pos(supMax), "pNow": pos(nowV),
+            "pAvg": pos((supMin + supMax) / 2.0), "pExit": pExit, "pRes": pRes,
+            "exitAlign": "left" if pExit <= 0.07 else "center", "resAlign": "right" if pRes >= 0.93 else "center"}
+
+
+def range_grad_stops(g, now_color="var(--rb-now)"):
+    """Track gradient stops sorted by real price position: support band blue · exit red · now pin · resistance green."""
+    marks = [
+        ("#60A5FA", g["pLo"]), ("#60A5FA", g["pHi"]),
+        ("#FF5C6C", g["pExit"]), ("#22C55E", g["pRes"]), (now_color, g["pNow"]),
+    ]
+    marks.sort(key=lambda x: x[1])
+    stops = [(marks[0][0], 0.0)]
+    for c, p in marks:
+        stops.append((c, max(0.0, min(1.0, p))))
+    stops.append((marks[-1][0], 1.0))
+    return stops
 
 
 def range_bar_html(item):
@@ -595,16 +624,8 @@ def range_bar_html(item):
     rg = item["range"]; cur = item["currency"]; dec = item["decimals"]
     g = range_geom(item)
     pLo, pHi, pNow, pAvg = g["pLo"], g["pHi"], g["pNow"], g["pAvg"]
-    t2 = pNow + (1 - pNow) * 0.45
-    stops = _mono_stops([
-        ("#FF5C6C", 0.0),
-        ("#FB7185", max(0.02, min(pLo * 0.45, pLo - 0.01))),
-        ("#60A5FA", pLo),
-        ("#60A5FA", max(pLo + 0.001, pHi)),
-        ("var(--rb-now)", max(pHi + 0.001, pNow)),
-        ("#86EFAC", min(0.99, max(pNow + 0.001, t2))),
-        ("#22C55E", 1.0),
-    ])
+    pExit, pRes = g["pExit"], g["pRes"]
+    stops = _mono_stops(range_grad_stops(g))
     grad = "linear-gradient(90deg," + ",".join(f"{c} {p * 100:.2f}%" for c, p in stops) + ")"
     single = round(float(rg["support_low"])) == round(float(rg["support_high"]))
     sup_txt = fmt_price(rg["support_low"], cur, dec) if single else f"{fmt_price(rg['support_low'], cur, dec)} ~ {fmt_price(rg['support_high'], cur, dec)}"
@@ -624,13 +645,13 @@ def range_bar_html(item):
     <div class="rb-glow" style="background:{grad}"></div>
     <div class="rb-track" style="background:{grad}"></div>
     <div class="rb-band" style="left:{pLo * 100:.2f}%;width:{max(0.0, (pHi - pLo) * 100):.2f}%"></div>
-    <span class="rb-pt rb-exit" style="left:0%"></span>
+    <span class="rb-pt rb-exit" style="left:{pExit * 100:.2f}%"></span>
     <span class="rb-pt rb-sup" style="left:{pAvg * 100:.2f}%"></span>
-    <span class="rb-pt rb-res" style="left:100%"></span>
+    <span class="rb-pt rb-res" style="left:{pRes * 100:.2f}%"></span>
     <span class="rb-pt rb-now" style="left:{pNow * 100:.2f}%"><span class="rb-halo"></span><span class="rb-core"></span></span>
   </div>
   <div class="rb-labels">
-    <div class="rb-lab rb-exit" data-role="exit" data-anchor="0" data-align="left">
+    <div class="rb-lab rb-exit" data-role="exit" data-anchor="{pExit:.4f}" data-align="{g['exitAlign']}">
       <span class="rb-chip"><i></i>{sp('rb_exit')}</span>
       <span class="rb-price">{fmt_price(rg['low'], cur, dec)}</span>
       <span class="rb-sub rb-neg">{pct_exit}</span>
@@ -640,7 +661,7 @@ def range_bar_html(item):
       <span class="rb-price{' rb-sm' if not single else ''}">{esc(sup_txt)}</span>
       <span class="rb-sub">{sup_sub}</span>
     </div>
-    <div class="rb-lab rb-res" data-role="res" data-anchor="1" data-align="right">
+    <div class="rb-lab rb-res" data-role="res" data-anchor="{pRes:.4f}" data-align="{g['resAlign']}">
       <span class="rb-chip"><i></i>{sp('rb_res')}</span>
       <span class="rb-price">{fmt_price(rg['high'], cur, dec)}</span>
       <span class="rb-sub {'rb-pos' if float(rg['high']) >= now_v else 'rb-neg'}">{pct_res}</span>
@@ -652,9 +673,12 @@ def range_bar_html(item):
 # ---------------------------------------------------------------------------
 # 홈 /etf/
 # ---------------------------------------------------------------------------
-def build_home(boot, n_us=120, n_kr=60):
-    title = f"Stocktier ETF — Global ETF Quantitative Tier Board (US {n_us} · KR {n_kr} · {n_us + n_kr} ETFs)"
-    desc = (f"Stocktier ETF — {n_us} US and {n_kr} Korean ETFs scored every day with the v8 TrendFlow 95:5 engine inside each asset class. "
+def build_home(boot, counts=None):
+    counts = counts or {}
+    total = sum(counts.values()) if counts else 535
+    mk_txt = "US 120 · KR 60 · AU 50 · CA 50 · HK 30 · EU 60 · IN 45 · JP 60 · TW 60"
+    title = f"Stocktier ETF — Global ETF Quantitative Tier Board (9 markets · {total} ETFs)"
+    desc = (f"Stocktier ETF — {total} ETFs across nine markets ({mk_txt}) scored every day with the v8 TrendFlow 95:5 engine inside each asset class. "
             "S·A·B·C tiers, light-theme reference range bar, 5 unified scores, 1080×1350 scorecard PNG and a 120-day (leverage 60-day) track record. 5 languages.")
     canonical = DOMAIN + "/etf/"
     search_svg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>'
@@ -796,7 +820,7 @@ def detail_page(item, market_data, boot):
     cells = [
         cell("m_fee", fee_s),
         cell("m_div", dy_s),
-        cell("m_aum", fmt_aum(item.get("aum"), mk)),
+        cell("m_aum", fmt_aum(item.get("aum"), item.get("aum_currency") or item.get("currency") or mk)),
         cell("m_pos250", pos_txt, abv_lbl + " 200D"),
         cell("m_rsi", rsi_s),
         cell("m_atr", "—" if ind.get("atr_pct") is None else f"{float(ind['atr_pct']):.1f}%"),
@@ -926,7 +950,8 @@ def track_page(tr, boot):
     from etf_track_i18n import TR_I18N
     url = DOMAIN + "/etf/track-record/"
     title = "ETF Support-Zone Study — Track Record | Stocktier ETF"
-    desc = ("Stocktier ETF support-zone study: every trading day the US and Korean ETFs (180) whose close falls inside the "
+    desc = ("Stocktier ETF support-zone study: every trading day the 535 ETFs across nine markets (US, Korea, Australia, Canada, "
+            "Hong Kong, Europe, India, Japan, Taiwan) whose close falls inside the "
             "support zone are recorded and settled at the close — WIN at +10%, LOSS at −10%, expiry at 120 days "
             "(60 for leveraged/inverse) — with reach rate and average return by market and tier.")
     payload = dict(tr)
@@ -1064,10 +1089,10 @@ def _url_to_file(u):
 
 
 def cleanup_stale_pages(markets):
-    """현재 유니버스에 없는 ETF 상세 페이지 디렉터리(site/etf/{us,kr}/{ticker})를 제거한다."""
+    """현재 유니버스에 없는 ETF 상세 페이지 디렉터리(site/etf/{market}/{ticker})를 제거한다."""
     import shutil
     removed = 0
-    for mk in ("US", "KR"):
+    for mk in U.ACTIVE_MARKETS:
         base = os.path.join(ETF, mk.lower())
         if not os.path.isdir(base):
             continue
@@ -1082,27 +1107,32 @@ def cleanup_stale_pages(markets):
 
 def build():
     boot = boot_obj()
-    us = _load(os.path.join(DATA, "us_latest.json"))
-    kr = _load(os.path.join(DATA, "kr_latest.json"))
-    if not us or not kr:
-        raise SystemExit("site/etf/data/{us,kr}_latest.json 이 없습니다. 먼저 etf_run.py --market all --check 를 실행하세요.")
+    markets = {}
+    missing = []
+    for mk in U.ACTIVE_MARKETS:
+        d = _load(os.path.join(DATA, f"{mk.lower()}_latest.json"))
+        if not d:
+            missing.append(mk)
+        else:
+            markets[mk] = d
+    if missing:
+        raise SystemExit(f"site/etf/data/{{{','.join(m.lower() for m in missing)}}}_latest.json 이 없습니다. 먼저 etf_run.py --market all --check 를 실행하세요.")
     tr = _load(os.path.join(DATA, "track_record.json"))
     if not tr:
         raise SystemExit("site/etf/data/track_record.json 이 없습니다. 먼저 etf_tracker.py --update 를 실행하세요.")
-    markets = {"US": us, "KR": kr}
     urls = [DOMAIN + "/etf/", DOMAIN + "/etf/track-record/", DOMAIN + "/etf/calculator/"]
     pages = []
-    for mk in ("US", "KR"):
+    for mk in U.ACTIVE_MARKETS:
         for s in markets[mk]["stocks"]:
             pages.append((mk, s))
     for mk, s in pages:
         detail_page(s, markets[mk], boot)
         urls.append(f"{DOMAIN}/etf/{mk.lower()}/{s['ticker']}/")
-    # 유니버스에서 빠진 종목의 상세 페이지 잔여 디렉터리 정리 (US/KR)
+    # 유니버스에서 빠진 종목의 상세 페이지 잔여 디렉터리 정리 (9개국)
     removed_pages = cleanup_stale_pages(markets)
     if removed_pages:
         print(f"  정리: 유니버스 밖 상세 페이지 {removed_pages}개 디렉터리 삭제")
-    build_home(boot, len(us["stocks"]), len(kr["stocks"]))
+    build_home(boot, {mk: len(markets[mk]["stocks"]) for mk in U.ACTIVE_MARKETS})
     # track-record "new today" index for the home shortcut banner + 🎯 tile badges (main site build_site.py 와 동일 규칙)
     _md = tr.get("market_dates") or {}
     _new_keys = []
@@ -1141,13 +1171,14 @@ def validate(boot, markets, tr, urls):
     def add(name, ok, detail):
         checks.append((name, bool(ok), detail))
 
-    total = sum(len(markets[mk]["stocks"]) for mk in ("US", "KR"))
-    add("유니버스 데이터 (US 120 · KR 60+)", len(markets["US"]["stocks"]) == 120 and len(markets["KR"]["stocks"]) >= 60,
-        f"US {len(markets['US']['stocks'])} · KR {len(markets['KR']['stocks'])} · total {total}")
+    total = sum(len(markets[mk]["stocks"]) for mk in U.ACTIVE_MARKETS)
+    counts_ok = all(len(markets[mk]["stocks"]) == U.MARKET_INFO[mk]["target"] for mk in U.ACTIVE_MARKETS)
+    add("유니버스 데이터 (9개국 535: US 120 · KR 60 · AU 50 · CA 50 · HK 30 · EU 60 · IN 45 · JP 60 · TW 60)", counts_ok,
+        " · ".join(f"{mk} {len(markets[mk]['stocks'])}" for mk in U.ACTIVE_MARKETS) + f" · total {total}")
 
     missing, bad_canon, bad_ga, bad_title, bad_lang, bad_h1, bad_ubar, bad_rb, bad_cta, bad_nl, bad_item, bad_grade = [], [], [], [], [], [], [], [], [], [], [], []
     titles = {}
-    for mk in ("US", "KR"):
+    for mk in U.ACTIVE_MARKETS:
         mkl = mk.lower()
         for s in markets[mk]["stocks"]:
             tk = s["ticker"]
@@ -1221,10 +1252,10 @@ def validate(boot, markets, tr, urls):
     try:
         bm = re.search(r'<script id="etf-boot" type="application/json">(.*?)</script>', htxt, re.S)
         bj = json.loads(bm.group(1).replace("<\\/", "</"))
-        boot_ok = bj.get("active") == ["US", "KR"] and bj.get("tabs") == COUNTRY_ORDER and len(bj.get("tabs", [])) == 10 and "group" in bj.get("labels", {})
+        boot_ok = bj.get("active") == U.ACTIVE_MARKETS and bj.get("tabs") == COUNTRY_ORDER and len(bj.get("tabs", [])) == 10 and "group" in bj.get("labels", {})
     except Exception:  # noqa: BLE001
         boot_ok = False
-    add("부트 데이터(10개국 탭 = 본 사이트 COUNTRY_ORDER 순서 · US/KR 활성 · 5개국어 라벨)", boot_ok, "tabs US·AU·CA·HK·EU·ID·IN·JP·KR·TW · active US,KR")
+    add("부트 데이터(10개국 탭 = 본 사이트 COUNTRY_ORDER 순서 · 9개국 활성 · ID만 준비 중 · 5개국어 라벨)", boot_ok, "tabs US·AU·CA·HK·EU·ID·IN·JP·KR·TW · active US,AU,CA,HK,EU,IN,JP,KR,TW")
 
     # 성적표
     tp = os.path.join(ETF, "track-record", "index.html")
@@ -1270,12 +1301,12 @@ def validate(boot, markets, tr, urls):
         os.path.exists(cp) and not calc_missing and calc_langs and calc_h1 and calc_title and calc_nav,
         f"{len(ctxt) / 1024:.0f} KB · 누락 {len(calc_missing)}" + (f" ({calc_missing[:3]})" if calc_missing else "") + f" · 5개국어 {'OK' if calc_langs else 'FAIL'} · 내비 링크 {'OK' if calc_nav else 'FAIL'}")
 
-    # 내부 링크 무결성 (상세 180 + 홈 + 성적표 + 계산기)
+    # 내부 링크 무결성 (상세 535 + 홈 + 성적표 + 계산기)
     broken = []
     checked = 0
     import etf_pages
     doc_files = [os.path.join(ETF, slug, "index.html") for slug, _, _ in etf_pages.PAGES]
-    files = [hp, tp, cp] + doc_files + [os.path.join(ETF, mk.lower(), s["ticker"], "index.html") for mk in ("US", "KR") for s in markets[mk]["stocks"]]
+    files = [hp, tp, cp] + doc_files + [os.path.join(ETF, mk.lower(), s["ticker"], "index.html") for mk in U.ACTIVE_MARKETS for s in markets[mk]["stocks"]]
     for pf in files:
         if not os.path.exists(pf):
             continue
@@ -1343,7 +1374,7 @@ def validate(boot, markets, tr, urls):
     theme_ok = ('html[data-theme="dark"]' in css_t) and ('stg_theme' in js_t) and ('data-theme-toggle' in js_t) and ("data-theme-toggle" in htxt) and ("data-theme-toggle" in ttxt) and ("data-theme-toggle" in ctxt) and all('data-theme-toggle' in open(f, encoding='utf-8').read() for f in doc_files if os.path.exists(f))
     add("☀️/🌙 테마 토글 (ETF 기본 light · stg_theme 공유 · 다크 변수 html[data-theme=dark] · 모든 ETF 페이지 토글 버튼)", theme_ok,
         f"css dark {'OK' if 'html[data-theme=\"dark\"]' in css_t else 'FAIL'} · js stg_theme {'OK' if 'stg_theme' in js_t else 'FAIL'}")
-    en_files = [hp, tp, cp] + doc_files + [os.path.join(ETF, mk.lower(), s["ticker"], "index.html") for mk in ("US", "KR") for s in markets[mk]["stocks"]]
+    en_files = [hp, tp, cp] + doc_files + [os.path.join(ETF, mk.lower(), s["ticker"], "index.html") for mk in U.ACTIVE_MARKETS for s in markets[mk]["stocks"]]
     bad_en = []
     for pf in en_files:
         if not os.path.exists(pf):

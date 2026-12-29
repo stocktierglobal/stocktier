@@ -3,7 +3,7 @@
 
 # (id, 용어, 영문명, 태그, 본문 HTML)
 T_KO = [
- ("etf", "ETF (상장지수펀드)", "Exchange-Traded Fund", ["기초"], "<p>거래소에 상장되어 주식처럼 주문·체결되는 펀드입니다. 기초지수를 추종하는 인덱스형, 배당·섹터·테마형, 채권·원자재형, 레버리지·인버스형까지 상품 구조가 다양합니다. Stocktier ETF는 상장 ETF 중 대표 180종목을 다룹니다.</p>"),
+ ("etf", "ETF (상장지수펀드)", "Exchange-Traded Fund", ["기초"], "<p>거래소에 상장되어 주식처럼 주문·체결되는 펀드입니다. 기초지수를 추종하는 인덱스형, 배당·섹터·테마형, 채권·원자재형, 레버리지·인버스형까지 상품 구조가 다양합니다. Stocktier ETF는 상장 ETF 중 대표 535종목을 다룹니다.</p>"),
  ("aum", "순자산 (AUM)", "Assets Under Management", ["규모", "유동성"], "<p>펀드가 실제로 운용하고 있는 순자산 총액입니다. 클수록 호가 스프레드가 좁고 상장폐지·청산 위험이 낮으며 추적오차도 안정적입니다. Stocktier ETF는 순자산을 기본 정렬 기준으로 쓰고, 유니버스 선별에서도 0.5 × z(log AUM) 가중치를 줍니다.</p>"),
  ("nav", "순자산가치 (NAV)", "Net Asset Value", ["가격"], "<p>ETF가 보유한 자산의 순가치를 좌수로 나눈 값입니다. 시장 가격과 NAV가 벌어지면 괴리율이 생기며, 설정·환매(AP) 제도가 이 차이를 좁히는 역할을 합니다.</p>"),
  ("premium", "괴리율 (프리미엄·디스카운트)", "Premium / Discount", ["가격", "거래"], "<p>시장 가격이 NAV보다 얼마나 높은지(프리미엄) 또는 낮은지(디스카운트)를 백분율로 나타낸 값입니다. 장 마감 후나 해외 기초자산의 거래 시간대가 다를 때, 수급이 한쪽으로 몰릴 때 커집니다. 거래 전 증권사 호가와 운용사 공시를 확인하세요.</p>"),
@@ -34,12 +34,12 @@ T_KO = [
  ("trackrecord", "성적표 · 만기 정산", "Track Record / Settlement", ["검증"], "<p>매 거래일 종가에 전 종목 등급을 기록한 스냅샷을, 일반 ETF는 120거래일 뒤, 레버리지·인버스는 60거래일 뒤 조정 종가로 정산하는 공개 기록입니다. 승률 = 수익률 &gt; 0 비중, 하위 10% = 가장 나쁜 10% 관측의 평균입니다. 매일 스냅샷은 서로 겹쳐(중첩) 통계적으로 독립이 아닙니다.</p>"),
  ("spread", "스프레드 · 슬리피지", "Bid-Ask Spread / Slippage", ["거래"], "<p>스프레드는 매수·매도 호가 차이, 슬리피지는 주문 가격과 실제 체결 가격의 차이입니다. 거래량이 적거나 장 시작·마감 무렵에 커집니다. 순자산과 평균 거래대금이 큰 ETF가 유리합니다.</p>"),
  ("assetclass", "자산군 분류 (미국주식·해외주식·채권·원자재·레버리지)", "Asset Class", ["분류"], "<p>Stocktier ETF는 미국시장을 미국주식·해외주식·채권형·원자재형·레버리지·인버스 5개, 한국시장을 한국주식형·채권·파킹·원자재·레버리지·인버스 4개로 나눠 각각 안에서 채점합니다. 등급은 이 자산군 내 상대 위치입니다.</p>"),
- ("universe", "유니버스 (커버리지)", "Universe", ["분류"], "<p>티어보드가 채점 대상으로 삼는 ETF 목록입니다. 미국 120개·한국 60개 정예 180개로, 순자산(AUM)·평균 거래대금·카테고리 균형·대표성을 기준으로 선별하며 0.5 × z(log AUM) + 0.5 × z(log 20일 거래대금) 점수로 후보를 추립니다.</p>"),
+ ("universe", "유니버스 (커버리지)", "Universe", ["분류"], "<p>티어보드가 채점 대상으로 삼는 ETF 목록입니다. 9개국 535개(미국 120 · 한국 60 · 호주 50 · 캐나다 50 · 홍콩 30 · 유럽 60 · 인도 45 · 일본 60 · 대만 60) 정예 535개로, 순자산(AUM)·평균 거래대금·카테고리 균형·대표성을 기준으로 선별하며 0.5 × z(log AUM) + 0.5 × z(log 20일 거래대금) 점수로 후보를 추립니다.</p>"),
  ("excess", "초과수익 (excess return)", "Excess Return", ["보조축", "데이터"], "<p>ETF 수익률에서 같은 자산군 벤치마크 수익률을 뺀 값입니다. 10일(ex10)·20일(ex20) 초과수익 평균을 상대강도(RS)로 바꾸고, 보조 3축의 한 부분(전체 1.67%)으로 씁니다.</p>"),
 ]
 
 T_EN = [
- ("etf", "ETF", "Exchange-Traded Fund", ["Basics"], "<p>A fund listed on an exchange and bought and sold like a stock. Structures range from index trackers to dividend, sector and theme funds, bond and commodity funds, and leveraged or inverse products. Stocktier ETF covers 180 representative listed ETFs.</p>"),
+ ("etf", "ETF", "Exchange-Traded Fund", ["Basics"], "<p>A fund listed on an exchange and bought and sold like a stock. Structures range from index trackers to dividend, sector and theme funds, bond and commodity funds, and leveraged or inverse products. Stocktier ETF covers 535 representative listed ETFs.</p>"),
  ("aum", "Net Assets (AUM)", "Assets Under Management", ["Size", "Liquidity"], "<p>The total net assets a fund manages. Larger funds tend to have tighter spreads, lower delisting or closure risk and steadier tracking. Stocktier ETF uses AUM as its default sort and gives it 0.5 × z(log AUM) weight in universe selection.</p>"),
  ("nav", "Net Asset Value (NAV)", "Net Asset Value", ["Price"], "<p>The net value of the fund's holdings divided by shares outstanding. When the market price drifts from NAV a premium or discount appears; the creation and redemption mechanism keeps the gap in check.</p>"),
  ("premium", "Premium / Discount", "Premium / Discount", ["Price", "Trading"], "<p>How far the market price sits above (premium) or below (discount) NAV, in percent. It widens after the close, when the underlying market trades in another time zone, or when flow rushes to one side. Check broker quotes and issuer disclosures before trading.</p>"),
@@ -70,12 +70,12 @@ T_EN = [
  ("trackrecord", "Track Record · Settlement", "Track Record / Settlement", ["Validation"], "<p>The public record of daily tier snapshots settled as a simple hold: 120 trading days for standard ETFs, 60 for leveraged/inverse, at the adjusted close. Win rate = share of positive returns; bottom 10% = average of the weakest 10% of observations. Daily snapshots overlap and are not independent.</p>"),
  ("spread", "Spread · Slippage", "Bid-Ask Spread / Slippage", ["Trading"], "<p>Spread is the gap between bid and ask; slippage is the gap between order price and fill price. Both widen when volume is thin or near the open and close. Larger AUM and turnover funds are better off.</p>"),
  ("assetclass", "Asset Class (US equity · international · bonds · commodities · leverage)", "Asset Class", ["Classification"], "<p>Stocktier ETF grades five US classes (US equity, international equity, bonds, commodities, leveraged/inverse) and four Korean classes (Korea equity, bonds &amp; cash, commodities, leveraged/inverse) separately. A tier is the relative position within that class.</p>"),
- ("universe", "Universe", "Universe", ["Classification"], "<p>The list of ETFs the board grades: an elite 180 (120 US, 60 Korean) selected for AUM, average turnover, category balance and recognisability, scored as 0.5 × z(log AUM) + 0.5 × z(log 20-day turnover).</p>"),
+ ("universe", "Universe", "Universe", ["Classification"], "<p>The list of ETFs the board grades: an elite 535 (535 ETFs across nine markets (120 US, 60 Korean, 50 Australian, 50 Canadian, 30 Hong Kong, 60 European, 45 Indian, 60 Japanese, 60 Taiwanese)) selected for AUM, average turnover, category balance and recognisability, scored as 0.5 × z(log AUM) + 0.5 × z(log 20-day turnover).</p>"),
  ("excess", "Excess Return", "Excess Return", ["Aux axis", "Data"], "<p>ETF return minus its asset-class benchmark return. The average of 10-day (ex10) and 20-day (ex20) excess returns becomes relative strength (RS), part of the three auxiliary axes (1.67% of the total).</p>"),
 ]
 
 T_JA = [
- ("etf", "ETF（上場投資信託）", "Exchange-Traded Fund", ["基礎"], "<p>取引所に上場し株式のように売買される投資信託です。指数連動型、配当・セクター・テーマ型、債券・コモディティ型、レバレッジ・インバース型まで構造は多様です。Stocktier ETF は代表180本を扱います。</p>"),
+ ("etf", "ETF（上場投資信託）", "Exchange-Traded Fund", ["基礎"], "<p>取引所に上場し株式のように売買される投資信託です。指数連動型、配当・セクター・テーマ型、債券・コモディティ型、レバレッジ・インバース型まで構造は多様です。Stocktier ETF は代表535本を扱います。</p>"),
  ("aum", "純資産（AUM）", "Assets Under Management", ["規模", "流動性"], "<p>ファンドが運用する純資産の総額。大きいほど売買スプレッドが狭く、上場廃止・清算リスクが低く、追跡誤差も安定します。Stocktier ETF は純資産を既定の並び替えに使い、ユニバース選定でも 0.5 × z(log AUM) の重みを与えます。</p>"),
  ("nav", "純資産価値（NAV）", "Net Asset Value", ["価格"], "<p>保有資産の純価値を口数で割った値。市場価格と NAV が離れると乖離率が生じ、設定・解約の仕組みが差を縮めます。</p>"),
  ("premium", "乖離率（プレミアム・ディスカウント）", "Premium / Discount", ["価格", "取引"], "<p>市場価格が NAV より高い（プレミアム）か低い（ディスカウント）かを％で表した値。大引け後や原資産の取引時間帯が異なるとき、資金が片側に偏るときに広がります。取引前に証券会社の気配と開示を確認してください。</p>"),
@@ -106,12 +106,12 @@ T_JA = [
  ("trackrecord", "実績・満了精算", "Track Record / Settlement", ["検証"], "<p>毎取引日の終値で全銘柄のティアを記録し、一般 ETF は120取引日後、レバレッジ・インバースは60取引日後の調整終値で精算する公開記録。勝率 = リターン &gt; 0 の割合、下位10% = 最悪10%の平均。毎日のスナップショットは重複し統計的に独立ではありません。</p>"),
  ("spread", "スプレッド・スリッページ", "Bid-Ask Spread / Slippage", ["取引"], "<p>スプレッドは買値・売値の差、スリッページは注文価格と約定価格の差。出来高が薄いときや寄り付き・大引けに広がります。純資産と平均売買代金が大きい ETF が有利です。</p>"),
  ("assetclass", "資産クラス（米国株・海外株・債券・コモディティ・レバレッジ）", "Asset Class", ["分類"], "<p>Stocktier ETF は米国を米国株・海外株・債券・コモディティ・レバレッジ・インバースの5つ、韓国を韓国株・債券・待機・コモディティ・レバレッジ・インバースの4つに分けて採点します。ティアはそのクラス内の相対位置です。</p>"),
- ("universe", "ユニバース（カバレッジ）", "Universe", ["分類"], "<p>ティアボードが採点する ETF の一覧です。米国120・韓国60の精鋭180本で、純資産・平均売買代金・カテゴリ均衡・代表性で選定し、0.5 × z(log AUM) + 0.5 × z(log 20日売買代金) で候補を絞ります。</p>"),
+ ("universe", "ユニバース（カバレッジ）", "Universe", ["分類"], "<p>ティアボードが採点する ETF の一覧です。9か国535本（米国120・韓国60・豪州50・カナダ50・香港30・欧州60・インド45・日本60・台湾60）の精鋭535本で、純資産・平均売買代金・カテゴリ均衡・代表性で選定し、0.5 × z(log AUM) + 0.5 × z(log 20日売買代金) で候補を絞ります。</p>"),
  ("excess", "超過リターン（excess return）", "Excess Return", ["補助軸", "データ"], "<p>ETF リターンから同じ資産クラスのベンチマークリターンを引いた値。10日・20日の平均を相対強度（RS）に変え、補助3軸の一部（全体の1.67%）として使います。</p>"),
 ]
 
 T_ZH = [
- ("etf", "ETF（交易型开放式指数基金）", "Exchange-Traded Fund", ["基础"], "<p>在交易所上市、像股票一样买卖的基金。结构包括指数型、股息·行业·主题型、债券·商品型以及杠杆·反向型。Stocktier ETF 覆盖 180 只代表性 ETF。</p>"),
+ ("etf", "ETF（交易型开放式指数基金）", "Exchange-Traded Fund", ["基础"], "<p>在交易所上市、像股票一样买卖的基金。结构包括指数型、股息·行业·主题型、债券·商品型以及杠杆·反向型。Stocktier ETF 覆盖 535 只代表性 ETF。</p>"),
  ("aum", "净资产（AUM）", "Assets Under Management", ["规模", "流动性"], "<p>基金实际管理的净资产总额。规模越大，买卖价差越窄、退市清算风险越低、跟踪误差越稳定。Stocktier ETF 以净资产为默认排序，并在标的池筛选中赋予 0.5 × z(log AUM) 权重。</p>"),
  ("nav", "单位净值（NAV）", "Net Asset Value", ["价格"], "<p>基金持有资产的净值除以份额。市价与 NAV 偏离就产生折溢价，申购赎回机制使二者收敛。</p>"),
  ("premium", "折溢价（溢价·折价）", "Premium / Discount", ["价格", "交易"], "<p>市价高于 NAV（溢价）或低于 NAV（折价）的百分比。收盘后、基础市场交易时段不同或资金集中时扩大。交易前请查看券商报价与发行方公告。</p>"),
@@ -142,12 +142,12 @@ T_ZH = [
  ("trackrecord", "战绩 · 到期结算", "Track Record / Settlement", ["验证"], "<p>每个交易日收盘记录全部 ETF 分级快照，普通 ETF 120 个交易日后、杠杆·反向 60 个交易日后以调整收盘价结算的公开记录。胜率 = 收益 &gt; 0 的占比，后 10% = 最差 10% 观测均值。每日快照相互重叠，统计上不独立。</p>"),
  ("spread", "价差 · 滑点", "Bid-Ask Spread / Slippage", ["交易"], "<p>价差是买卖报价之差，滑点是委托价与成交价之差。成交稀薄或开盘收盘前后扩大。净资产与日均成交额大的 ETF 更有利。</p>"),
  ("assetclass", "资产类别（美国股票·海外股票·债券·商品·杠杆）", "Asset Class", ["分类"], "<p>Stocktier ETF 将美国市场分为美国股票、海外股票、债券、商品、杠杆·反向五类，韩国市场分为韩国股票、债券·现金、商品、杠杆·反向四类分别打分。分级即该类内部的相对位置。</p>"),
- ("universe", "标的池（覆盖范围）", "Universe", ["分类"], "<p>看板打分的 ETF 清单：美国 120 只与韩国 60 只精选 180 只，按净资产·日均成交额·类别均衡与代表性选出，以 0.5 × z(log AUM) + 0.5 × z(log 20 日成交额) 评分筛选。</p>"),
+ ("universe", "标的池（覆盖范围）", "Universe", ["分类"], "<p>看板打分的 ETF 清单：九国 535 只（美国 120、韩国 60、澳大利亚 50、加拿大 50、香港 30、欧洲 60、印度 45、日本 60、台湾 60），按净资产·日均成交额·类别均衡与代表性选出，以 0.5 × z(log AUM) + 0.5 × z(log 20 日成交额) 评分筛选。</p>"),
  ("excess", "超额收益（excess return）", "Excess Return", ["辅助轴", "数据"], "<p>ETF 收益减去同类基准收益。10 日与 20 日超额收益的平均转为相对强度（RS），作为辅助三轴的一部分（占总 1.67%）。</p>"),
 ]
 
 T_ID = [
- ("etf", "ETF (Exchange-Traded Fund)", "Exchange-Traded Fund", ["Dasar"], "<p>Dana yang tercatat di bursa dan diperdagangkan seperti saham. Strukturnya beragam: pelacak indeks, dana dividen, sektor dan tema, obligasi dan komoditas, hingga leverage dan inverse. Stocktier ETF mencakup 180 ETF representatif.</p>"),
+ ("etf", "ETF (Exchange-Traded Fund)", "Exchange-Traded Fund", ["Dasar"], "<p>Dana yang tercatat di bursa dan diperdagangkan seperti saham. Strukturnya beragam: pelacak indeks, dana dividen, sektor dan tema, obligasi dan komoditas, hingga leverage dan inverse. Stocktier ETF mencakup 535 ETF representatif.</p>"),
  ("aum", "Aset bersih (AUM)", "Assets Under Management", ["Ukuran", "Likuiditas"], "<p>Total aset bersih yang dikelola dana. Semakin besar, spread biasanya lebih sempit, risiko delisting/penutupan lebih rendah, dan pelacakan lebih stabil. Stocktier ETF memakai AUM sebagai urutan default dan bobot 0,5 × z(log AUM) dalam seleksi universe.</p>"),
  ("nav", "Nilai aset bersih (NAV)", "Net Asset Value", ["Harga"], "<p>Nilai bersih aset dana dibagi jumlah unit. Saat harga pasar menjauh dari NAV muncul premium atau diskon; mekanisme creation/redemption menariknya kembali.</p>"),
  ("premium", "Premium / diskon", "Premium / Discount", ["Harga", "Transaksi"], "<p>Seberapa jauh harga pasar di atas (premium) atau di bawah (diskon) NAV dalam persen. Melebar setelah penutupan, saat pasar dasar beda zona waktu, atau arus membanjir ke satu sisi. Cek kuotasi broker dan keterbukaan penerbit sebelum bertransaksi.</p>"),
@@ -178,7 +178,7 @@ T_ID = [
  ("trackrecord", "Rekam jejak · penyelesaian", "Track Record / Settlement", ["Validasi"], "<p>Catatan publik snapshot tieri harian yang diselesaikan sebagai hold sederhana: 120 hari bursa untuk ETF biasa, 60 untuk leverage/inverse, pada penutupan disesuaikan. Win rate = porsi return positif; 10% terbawah = rata-rata 10% observasi terlemah. Snapshot harian tumpang tindih dan tidak independen.</p>"),
  ("spread", "Spread · slippage", "Bid-Ask Spread / Slippage", ["Transaksi"], "<p>Spread adalah selisih bid–ask; slippage selisih harga order dan harga eksekusi. Keduanya melebar saat volume tipis atau dekat pembukaan/penutupan. Dana dengan AUM dan nilai transaksi besar lebih diuntungkan.</p>"),
  ("assetclass", "Kelas aset (saham AS · internasional · obligasi · komoditas · leverage)", "Asset Class", ["Klasifikasi"], "<p>Stocktier ETF menilai lima kelas AS (saham AS, saham internasional, obligasi, komoditas, leverage/inverse) dan empat kelas Korea (saham Korea, obligasi &amp; kas, komoditas, leverage/inverse) secara terpisah. Tieri adalah posisi relatif di dalam kelas itu.</p>"),
- ("universe", "Universe (cakupan)", "Universe", ["Klasifikasi"], "<p>Daftar ETF yang dinilai papan: 180 pilihan (120 AS, 60 Korea) yang dipilih berdasarkan AUM, nilai transaksi rata-rata, keseimbangan kategori, dan keterkenalan; skor seleksi 0,5 × z(log AUM) + 0,5 × z(log nilai transaksi 20 hari).</p>"),
+ ("universe", "Universe (cakupan)", "Universe", ["Klasifikasi"], "<p>Daftar ETF yang dinilai papan: 535 pilihan (535 ETF di sembilan pasar (120 AS, 60 Korea, 50 Australia, 50 Kanada, 30 Hong Kong, 60 Eropa, 45 India, 60 Jepang, 60 Taiwan)) yang dipilih berdasarkan AUM, nilai transaksi rata-rata, keseimbangan kategori, dan keterkenalan; skor seleksi 0,5 × z(log AUM) + 0,5 × z(log nilai transaksi 20 hari).</p>"),
  ("excess", "Excess return", "Excess Return", ["Sumbu tambahan", "Data"], "<p>Return ETF dikurangi return benchmark kelasnya. Rata-rata excess return 10 hari (ex10) dan 20 hari (ex20) menjadi kekuatan relatif (RS), bagian dari tiga sumbu tambahan (1,67% total).</p>"),
 ]
 

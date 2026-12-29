@@ -1,15 +1,18 @@
 #!/usr/bin/env python3
-"""Stocktier ETF — v8 TrendFlow 변형 A(95:5) 엔진 (🇺🇸 US 120 · 🇰🇷 KR 60 = 180종목).
+"""Stocktier ETF — v8 TrendFlow 변형 A(95:5) 엔진 (9개국 535종목: US 120 · KR 60 · AU 50 · CA 50 · HK 30 · EU 60 · IN 45 · JP 60 · TW 60).
 
   python3 etf_run.py --market us --check     # 미국 120종목 산출·검증 → site/etf/data/us_latest.json
   python3 etf_run.py --market kr --check     # 한국 60종목 산출·검증 → site/etf/data/kr_latest.json
+  python3 etf_run.py --market au --check     # 호주 50종목 (ca · hk · eu · in · jp · tw 동일)
   python3 etf_run.py --market all --check
 
 데이터:
   · 가격 일봉: Yahoo Finance (yfinance) — 2015-01-01~ (200일선·250일 범위 워밍업)
   · US 보수율 `netExpenseRatio` · 배당률 `dividendYield`: Yahoo Finance info
   · KR 보수율 `totalFee` · 배당률 `dividendYieldTtm`: Naver 통합 API (m.stock.naver.com/api/stock/{code}/integration)
-  · 메타 캐시: data/processed/etf_meta_us.json · etf_meta_kr.json (조회 실패 시 직전 캐시 유지)
+  · 7개국 보수율·배당률·순자산: config/etf_meta_global.json (AU reviewetf · JP JPX · TW CMoney · IN etfbees · CA stockanalysis + Yahoo 단위 정규화)
+    — 런던 상장 ETF의 펜스(GBp) 시세는 파운드(GBP)로 환산(×0.01), 순자산은 aum_currency 기준 현지 통화 숫자.
+  · 메타 캐시(US·KR): data/processed/etf_meta_us.json · etf_meta_kr.json (조회 실패 시 직전 캐시 유지)
 
 점수 (자산군 내 상대평가 — 그룹별 Train 동결 z 통계·경계, etf_universe.GROUP_PARAMS):
   TrendFlow 6피처 z 평균 → 100·sigmoid(2.2·z̄) − 8·penalty (200일선 아래 & 250일 위치 30~60%)
@@ -153,6 +156,36 @@ def fetch_daily(symbols, offline_dir=None):
     return out
 
 
+def _fix_stray_rows(df):
+    """Yahoo가 가끔 0거래량·다른 통화 스케일의 행을 섞는다 (예: 3472.HK 12-18·12-28 519.76 vs 4,080 — 위안 카운터 시세).
+    직전 종가와 40% 이상 어긋나고 거래량이 0인 행은 전일 종가 기준으로 비례 보정한다."""
+    if df is None or len(df) < 3:
+        return df
+    c = df["close"].astype(float).values.copy()
+    v = df["volume"].astype(float).values if "volume" in df.columns else None
+    n = len(c)
+    fixed = 0
+    df = df.copy()
+    for i in range(1, n):
+        prev = c[i - 1]
+        if not (prev > 0) or not (c[i] > 0):
+            continue
+        if abs(c[i] / prev - 1.0) <= 0.4 or (v is not None and v[i] != 0):
+            continue
+        nxt = c[i + 1] if i + 1 < n else None
+        if nxt is not None and not (abs(nxt / prev - 1.0) < 0.4):
+            continue
+        f = prev / c[i]
+        for col in ("open", "high", "low", "close", "adj_close"):
+            if col in df.columns:
+                df.iloc[i, df.columns.get_loc(col)] = float(df.iloc[i][col]) * f
+        c[i] = prev
+        fixed += 1
+    if fixed:
+        print(f"  [fix] Yahoo 이상 행 {fixed}개 보정 ({df['date'].iloc[0]}~{df['date'].iloc[-1]})", flush=True)
+    return df
+
+
 def _yf_info(t):
     import yfinance as yf
     for k in range(3):
@@ -218,9 +251,11 @@ US_META_FIELDS = ["netExpenseRatio", "dividendYield", "totalAssets", "shortName"
 
 
 def load_metadata(market, offline_dir=None, refresh=True):
-    """US: Yahoo info / KR: Naver 통합 API. data/processed/etf_meta_*.json 캐시와 병합(누락 시 직전 캐시 유지)."""
-    os.makedirs(PROC, exist_ok=True)
+    """US: Yahoo info / KR: Naver 통합 API / 7개국: config/etf_meta_global.json 메타."""
     market = market.upper()
+    if market not in ("US", "KR"):
+        return U.market_meta(market)
+    os.makedirs(PROC, exist_ok=True)
     cache_path = os.path.join(PROC, "etf_meta_us.json" if market == "US" else "etf_meta_kr.json")
     cache = {}
     if os.path.exists(cache_path):
@@ -393,19 +428,27 @@ def _clip(x, lo, hi):
 
 
 def compute_market(market, frames, metas, cfg):
-    """market: 'US'|'KR' → {meta, indices, stocks, tier_movers}."""
+    """market: 활성 9개국 코드 → {meta, indices, stocks, tier_movers}."""
     market = market.upper()
+    info = U.MARKET_INFO[market]
     entries = U.market_universe(market)
     params = U.GROUP_PARAMS
-    bench_map = U.BENCH_US if market == "US" else U.BENCH_KR
-    currency = "USD" if market == "US" else "KRW"
-    decimals = 2 if market == "US" else 0
+    bench_map = info["bench"]
+    currency = info["currency"]
+    decimals = int(info["decimals"])
+    key_attr = info["key"]
+
+    def ekey(e):
+        return e["ticker"] if key_attr == "ticker" else e["code"]
+
+    def ecur(e):
+        return e.get("currency") or currency
 
     # 각 종목 프레임의 마지막 행(T)과 직전 행(T-1)
     cur = {}
     prev = {}
     for e in entries:
-        key = e["ticker"] if market == "US" else e["code"]
+        key = ekey(e)
         fr = frames.get(key)
         if fr is None or len(fr) < 30:
             continue
@@ -426,7 +469,7 @@ def compute_market(market, frames, metas, cfg):
     # 그룹별 분류
     groups = {}
     for e in entries:
-        key = e["ticker"] if market == "US" else e["code"]
+        key = ekey(e)
         if key in cur:
             groups.setdefault(e["group"], []).append(e)
 
@@ -437,7 +480,7 @@ def compute_market(market, frames, metas, cfg):
         """그룹 종목 리스트·행 dict → {key: scoring dict}."""
         p = params[group]
         stats = p["stats"]
-        ids = [e["ticker"] if market == "US" else e["code"] for e in items]
+        ids = [ekey(e) for e in items]
         rows = {k: row_of[k] for k in ids if k in row_of and row_of[k] is not None}
         ids = [k for k in ids if k in rows]
         # 변형 A: 거래량 3피처 그룹 일별 중앙값 정규화
@@ -452,10 +495,13 @@ def compute_market(market, frames, metas, cfg):
             if market == "US":
                 fees.append(m.get("netExpenseRatio"))
                 dys.append(m.get("dividendYield"))
-            else:
+            elif market == "KR":
                 nv = m.get("naver") or {}
                 fees.append(nv.get("totalFee"))
                 dys.append(nv.get("dividendYieldTtm"))
+            else:
+                fees.append(m.get("fee"))
+                dys.append(m.get("dividend_yield"))
         fees = [float(x) if x is not None else None for x in fees]
         dys = [float(x) if x is not None else None for x in dys]
         fee_sc = _avg_tie_rank_score(fees, higher_better=False)
@@ -552,7 +598,7 @@ def compute_market(market, frames, metas, cfg):
     # 종목 레코드 조립
     stocks = []
     for e in entries:
-        key = e["ticker"] if market == "US" else e["code"]
+        key = ekey(e)
         if key not in scored_T:
             continue
         r = cur[key]
@@ -570,11 +616,16 @@ def compute_market(market, frames, metas, cfg):
         sup_lo, sup_hi = min(low20, bbl), max(low20, bbl)
         sup_avg = (sup_lo + sup_hi) / 2.0
         m = metas.get(key) or {}
+        scur = ecur(e)
+        sdec = 0 if scur == "KRW" else 2
+        acur = None
         if market == "US":
-            fee = m.get("netExpenseRatio"); dy = m.get("dividendYield"); aum = m.get("totalAssets")
-        else:
+            fee = m.get("netExpenseRatio"); dy = m.get("dividendYield"); aum = m.get("totalAssets"); acur = "USD"
+        elif market == "KR":
             nv = m.get("naver") or {}
-            fee = nv.get("totalFee"); dy = nv.get("dividendYieldTtm"); aum = _parse_aum_krw(nv.get("marketValue"))
+            fee = nv.get("totalFee"); dy = nv.get("dividendYieldTtm"); aum = _parse_aum_krw(nv.get("marketValue")); acur = "KRW"
+        else:
+            fee = m.get("fee"); dy = m.get("dividend_yield"); aum = m.get("aum"); acur = m.get("aum_currency")
         flags = {
             "leveraged": e["group"] in U.LEVERAGE_GROUPS,
             "bond": e["group"] in U.BOND_GROUPS,
@@ -601,10 +652,10 @@ def compute_market(market, frames, metas, cfg):
             }
         rec = {
             "ticker": key, "market": market, "name": e["name"], "group": e["group"], "cat": e["cat"],
-            "currency": currency, "decimals": decimals,
+            "currency": scur, "decimals": sdec, "aum_currency": acur,
             "base_date": str(r["date"]), "prev_date": prev_obj["date"] if prev_obj else "",
-            "close": _round_price(close, decimals), "prev_close": _round_price(r.get("prev_close"), decimals),
-            "change": _round_price(close - float(r["prev_close"]), decimals) if r.get("prev_close") is not None else None,
+            "close": _round_price(close, sdec), "prev_close": _round_price(r.get("prev_close"), sdec),
+            "change": _round_price(close - float(r["prev_close"]), sdec) if r.get("prev_close") is not None else None,
             "change_pct": _r(r.get("change_pct"), 2),
             "grade": sc["grade"], "score": sc["score"], "grade_raw": sc["grade_raw"], "capped": sc["capped"],
             "prev": prev_obj, "grade_changed": bool(prev_obj and prev_obj["grade_changed"]),
@@ -618,28 +669,28 @@ def compute_market(market, frames, metas, cfg):
                    "subs": sc["subs"]},
             "aux": sc["aux"], "unified": sc["unified"],
             "levels": {
-                "support_min": _round_price(sup_lo, decimals), "support_max": _round_price(sup_hi, decimals),
-                "support_avg": _round_price(sup_avg, decimals),
-                "resistance": _round_price(upper_line, decimals), "exit": _round_price(exit_line, decimals),
+                "support_min": _round_price(sup_lo, sdec), "support_max": _round_price(sup_hi, sdec),
+                "support_avg": _round_price(sup_avg, sdec),
+                "resistance": _round_price(upper_line, sdec), "exit": _round_price(exit_line, sdec),
                 "band_pct": round(band * 100.0, 2),
             },
             "range": {
-                "low": _round_price(exit_line, decimals), "high": _round_price(upper_line, decimals),
+                "low": _round_price(exit_line, sdec), "high": _round_price(upper_line, sdec),
                 "band_pct": round(band * 100.0, 2),
-                "support_low": _round_price(sup_lo, decimals), "support_high": _round_price(sup_hi, decimals),
-                "support_avg": _round_price(sup_avg, decimals), "now": _round_price(close, decimals),
-                "low20": _round_price(low20, decimals), "bb_lower": _round_price(bbl, decimals),
+                "support_low": _round_price(sup_lo, sdec), "support_high": _round_price(sup_hi, sdec),
+                "support_avg": _round_price(sup_avg, sdec), "now": _round_price(close, sdec),
+                "low20": _round_price(low20, sdec), "bb_lower": _round_price(bbl, sdec),
             },
             "indicators": {
                 "rsi": _r(r.get("rsi"), 1), "atr": _r(r.get("atr"), 4 if market == "US" else 2), "atr_pct": _r(r.get("atr_pct") * 100.0 if r.get("atr_pct") is not None else None, 2),
-                "ma5": _round_price(r.get("ma5"), decimals), "ma20": _round_price(r.get("ma20"), decimals),
-                "ma50": _round_price(r.get("ma50"), decimals), "ma60": _round_price(r.get("ma60"), decimals),
-                "ma120": _round_price(r.get("ma120"), decimals), "ma200": _round_price(r.get("ma200"), decimals),
+                "ma5": _round_price(r.get("ma5"), sdec), "ma20": _round_price(r.get("ma20"), sdec),
+                "ma50": _round_price(r.get("ma50"), sdec), "ma60": _round_price(r.get("ma60"), sdec),
+                "ma120": _round_price(r.get("ma120"), sdec), "ma200": _round_price(r.get("ma200"), sdec),
                 "vol_ratio": _r(r.get("vol_ratio"), 2),
-                "bb_mid": _round_price(r.get("bb_mid"), decimals), "bb_lower": _round_price(bbl, decimals), "bb_upper": _round_price(r.get("bb_upper"), decimals),
-                "high60": _round_price(r.get("high60"), decimals), "low20": _round_price(low20, decimals),
-                "high20": _round_price(r.get("high20"), decimals),
-                "low250": _round_price(r.get("low250"), decimals), "high250": _round_price(r.get("high250"), decimals),
+                "bb_mid": _round_price(r.get("bb_mid"), sdec), "bb_lower": _round_price(bbl, sdec), "bb_upper": _round_price(r.get("bb_upper"), sdec),
+                "high60": _round_price(r.get("high60"), sdec), "low20": _round_price(low20, sdec),
+                "high20": _round_price(r.get("high20"), sdec),
+                "low250": _round_price(r.get("low250"), sdec), "high250": _round_price(r.get("high250"), sdec),
                 "drawdown_60": _r((close / float(r["high60"]) - 1.0) * 100.0 if r.get("high60") else None, 2),
             },
             "history_days": int(r.get("nhist") or 0),
@@ -671,7 +722,7 @@ def compute_market(market, frames, metas, cfg):
 
     # 지수 요약 (v8 추세 3지표 등급 — 본 사이트 지수와 동일 규칙)
     indices = []
-    idx_defs = U.US_INDICES if market == "US" else U.KR_INDICES
+    idx_defs = info["indices"]
     for ix in idx_defs:
         fr = frames.get(ix["symbol"])
         if fr is None or len(fr) < 60:
@@ -705,13 +756,13 @@ def compute_market(market, frames, metas, cfg):
             "ma50": _r(ma50, 2), "ma200": _r(ma200, 2),
         })
 
-    group_counts = {g: sum(1 for s in stocks if s["group"] == g) for g in (U.US_GROUPS if market == "US" else U.KR_GROUPS)}
+    group_counts = {g: sum(1 for s in stocks if s["group"] == g) for g in info["groups"]}
     cat_counts = {}
     for s in stocks:
         cat_counts[s["cat"]] = cat_counts.get(s["cat"], 0) + 1
 
     meta = {
-        "market": market, "name": "US ETF" if market == "US" else "KR ETF",
+        "market": market, "name": info["name"],
         "base_date": base_date, "prev_date": prev_date,
         "generated_at": dt.datetime.now(NOW_KST).strftime("%Y-%m-%dT%H:%M:%S+09:00"),
         "generated_label": dt.datetime.now(NOW_KST).strftime("%Y-%m-%d %H:%M KST"),
@@ -728,6 +779,7 @@ def compute_market(market, frames, metas, cfg):
         "daily_ok": len(stocks),
         "fee_ok": sum(1 for s in stocks if s.get("expense_ratio") is not None),
         "div_ok": sum(1 for s in stocks if s.get("dividend_yield") is not None),
+        "aum_ok": sum(1 for s in stocks if s.get("aum")),
     }
     return {"meta": meta, "indices": indices, "stocks": stocks, "tier_movers": movers}
 
@@ -742,7 +794,8 @@ def run_check(out, market):
         checks.append((name, bool(ok), detail))
 
     m = out["meta"]; stocks = out["stocks"]
-    target = 120 if market == "US" else 60
+    info = U.MARKET_INFO[market]
+    target = int(info["target"])
     ids = U.ids_of(market)
     got = [s["ticker"] for s in stocks]
     add(f"유니버스 완전성 ({market} {target}/{target})", len(stocks) == target and set(got) == set(ids) and len(got) == len(set(got)),
@@ -753,10 +806,23 @@ def run_check(out, market):
 
     no_fee = [s["ticker"] for s in stocks if s.get("expense_ratio") is None]
     no_dy = [s["ticker"] for s in stocks if s.get("dividend_yield") is None]
-    src_txt = "Yahoo netExpenseRatio" if market == "US" else "Naver totalFee"
-    src_txt2 = "Yahoo dividendYield" if market == "US" else "Naver dividendYieldTtm"
-    add(f"보수율·배당률 100% ({src_txt} · {src_txt2})", not no_fee and not no_dy,
-        f"보수율 {len(stocks) - len(no_fee)}/{len(stocks)} · 배당률 {len(stocks) - len(no_dy)}/{len(stocks)}" + (f", 이상: {(no_fee + no_dy)[:5]}" if (no_fee or no_dy) else ""))
+    if market == "US":
+        src_txt = "Yahoo netExpenseRatio"; src_txt2 = "Yahoo dividendYield"
+    elif market == "KR":
+        src_txt = "Naver totalFee"; src_txt2 = "Naver dividendYieldTtm"
+    else:
+        src_txt = "config/etf_meta_global.json 보수율(src_fee 보완)"; src_txt2 = "배당률"
+    if market == "IN":
+        # IN은 배당률 원천 공백(Yahoo 메타 전무 · etfbees 배당 없음) → 표시 — 고정
+        add(f"보수율 100% ({src_txt}) · 배당률은 원천 공백(— 표시)", not no_fee,
+            f"보수율 {len(stocks) - len(no_fee)}/{len(stocks)} · 배당률 {len(stocks) - len(no_dy)}/{len(stocks)} (IN은 — 표시)")
+    elif market in ("US", "KR"):
+        add(f"보수율·배당률 100% ({src_txt} · {src_txt2})", not no_fee and not no_dy,
+            f"보수율 {len(stocks) - len(no_fee)}/{len(stocks)} · 배당률 {len(stocks) - len(no_dy)}/{len(stocks)}" + (f", 이상: {(no_fee + no_dy)[:5]}" if (no_fee or no_dy) else ""))
+    else:
+        dy_ok = (len(stocks) - len(no_dy)) >= 0.8 * len(stocks)
+        add(f"보수율 100% ({src_txt}) · 배당률 80%+ (원천 공백은 —)", not no_fee and dy_ok,
+            f"보수율 {len(stocks) - len(no_fee)}/{len(stocks)} · 배당률 {len(stocks) - len(no_dy)}/{len(stocks)}" + (f", 보수율 이상: {no_fee[:5]}" if no_fee else ""))
 
     # v8 점수·등급 재계산 정합
     bad = []
@@ -812,10 +878,22 @@ def run_check(out, market):
     add("등급 변동(T-1 vs T) 산출", not no_prev and not bad_delta and exp_movers == got_movers,
         f"전일 비교 {len(stocks) - len(no_prev)}/{len(stocks)} · 변동 {len(out['tier_movers'])}종목(상향 {m['tier_movers_count']['up']}·하향 {m['tier_movers_count']['down']})" + (f", 이상: {(no_prev + bad_delta)[:5]}" if (no_prev or bad_delta) else ""))
 
-    # 기준일
+    # 기준일 (시장 최신 거래일). 휴장·미거래로 7일 이내 이전 봉인 종목은 허용 (카드에는 종목별 기준일 표시)
     bd = m["base_date"]
-    bad_date = [s["ticker"] for s in stocks if s["base_date"] != bd]
-    add(f"기준일 일치({bd})", not bad_date and bool(bd), f"일봉 {len(stocks) - len(bad_date)}/{len(stocks)}")
+    bdd = dt.date.fromisoformat(bd) if bd else None
+    bad_date = []
+    stale = []
+    for s in stocks:
+        try:
+            sd = dt.date.fromisoformat(str(s["base_date"]))
+        except Exception:  # noqa: BLE001
+            bad_date.append(s["ticker"]); continue
+        if bdd is None or sd > bdd or (bdd - sd).days > 7:
+            bad_date.append(s["ticker"])
+        elif sd < bdd:
+            stale.append(f"{s['ticker']}({s['base_date']})")
+    add(f"기준일 일치({bd} · 7일 이내 미거래 허용)", not bad_date and bool(bd),
+        f"일봉 {len(stocks) - len(bad_date)}/{len(stocks)} · 최신 {len(stocks) - len(stale)}/{len(stocks)}" + (f" · 이전 봉: {stale[:5]}" if stale else ""))
 
     # 레인지 바
     rbad = []
@@ -827,7 +905,7 @@ def run_check(out, market):
 
     # 지수
     ix_ok = all(i.get("grade") in "SABC" and i.get("score") is not None for i in out["indices"])
-    add("지수 요약 트렌드 등급", ix_ok and len(out["indices"]) >= 2, ", ".join(f"{i['name']} {i['grade']} {i['score']}" for i in out["indices"]))
+    add("지수 요약 트렌드 등급", ix_ok and len(out["indices"]) >= 1, ", ".join(f"{i['name']} {i['grade']} {i['score']}" for i in out["indices"]))
 
     ok = all(c[1] for c in checks)
     return ok, checks
@@ -839,11 +917,14 @@ def run_check(out, market):
 def run_market(market, offline_dir=None, refresh=True, cfg=None, frames=None, metas=None):
     cfg = cfg or _load_cfg()
     market = market.upper()
+    info = U.MARKET_INFO[market]
     ids = U.ids_of(market)
-    symbols = ids if market == "US" else [c + ".KS" for c in ids]
-    idx_syms = [i["symbol"] for i in (U.US_INDICES if market == "US" else U.KR_INDICES)]
-    bench = list((U.BENCH_US if market == "US" else U.BENCH_KR).values())
+    symbols = ids if market != "KR" else [c + ".KS" for c in ids]
+    idx_syms = [i["symbol"] for i in info["indices"]]
+    bench = list(info["bench"].values())
     need = list(dict.fromkeys(symbols + idx_syms + bench))
+    meta_map = U.market_meta(market) if market not in ("US", "KR") else {}
+    pence = {t for t, m in meta_map.items() if m.get("pence")}   # GBp 시세 → GBP ×0.01
     if frames is None:
         print(f"[{market}] 일봉 {len(need)}심볼 다운로드…", flush=True)
         raw = fetch_daily(need, offline_dir=offline_dir)
@@ -851,6 +932,12 @@ def run_market(market, offline_dir=None, refresh=True, cfg=None, frames=None, me
         for sym, df in raw.items():
             if len(df) < 30:
                 continue
+            df = _fix_stray_rows(df)
+            if sym in pence:
+                df = df.copy()
+                for col in ("open", "high", "low", "close", "adj_close"):
+                    if col in df.columns:
+                        df[col] = df[col].astype(float) * 0.01
             if market == "KR" and sym.endswith(".KS") and not sym.startswith("^"):
                 frames[sym[:-3]] = build_frame(df)
             else:
@@ -865,7 +952,7 @@ def run_market(market, offline_dir=None, refresh=True, cfg=None, frames=None, me
         frames = trim_intraday_kr(frames)
     if metas is None:
         metas = load_metadata(market, offline_dir=offline_dir, refresh=refresh)
-        # metas 키: US ticker / KR code
+        # metas 키: US ticker / KR code / 7개국 ticker
     return compute_market(market, frames, metas, cfg)
 
 
@@ -894,14 +981,14 @@ def print_summary(out):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--market", default="all", choices=["us", "kr", "all"])
+    ap.add_argument("--market", default="all", choices=[m.lower() for m in U.ACTIVE_MARKETS] + ["all"])
     ap.add_argument("--check", action="store_true")
     ap.add_argument("--offline-dir", default=None, help="개발용: 기존 CSV 캐시 폴더 사용")
     ap.add_argument("--no-refresh", action="store_true", help="메타 재조회 없이 캐시 사용")
     args = ap.parse_args()
 
     cfg = _load_cfg()
-    targets = ["us", "kr"] if args.market == "all" else [args.market]
+    targets = [m.lower() for m in U.ACTIVE_MARKETS] if args.market == "all" else [args.market]
     all_ok = True
     outs = {}
     for mk in targets:

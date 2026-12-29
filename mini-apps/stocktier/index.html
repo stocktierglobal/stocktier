@@ -3406,24 +3406,26 @@
     var lv = s.levels;
     var exitV = Number(lv.exit), resV = Number(lv.resistance), closeV = Number(s.close);
     var supMin = Number(lv.support_min), supMax = Number(lv.support_max), supAvg = Number(lv.support_avg);
-    var dom = resV - exitV;
+    /* 트랙 범위 = min(이탈, 지지 하단, 현재) ~ max(저항, 지지 상단, 현재) + 4% 여유
+       — 지지 참고대가 하방 이탈보다 아래인 저변동성 종목에서도 파란 점·밴드가 왼쪽, 빨간 이탈 점이 그 오른쪽에 분리된다. */
+    var lo = Math.min(exitV, supMin, closeV), hi = Math.max(resV, supMax, closeV);
+    var pad = (hi - lo) * 0.04 || 1; lo -= pad; hi += pad;
+    var dom = hi - lo;
     if (!isFinite(dom) || Math.abs(dom) < 1e-9) dom = 1;
-    function pos(v) { var p = (Number(v) - exitV) / dom; return isFinite(p) ? Math.max(0, Math.min(1, p)) : 0; }
+    function pos(v) { var p = (Number(v) - lo) / dom; return isFinite(p) ? Math.max(0, Math.min(1, p)) : 0; }
+    var pExit = pos(exitV), pRes = pos(resV);
     return { exitV: exitV, resV: resV, closeV: closeV, supMin: supMin, supMax: supMax, supAvg: supAvg,
-      pLo: pos(supMin), pAvg: pos(supAvg), pHi: pos(supMax), pNow: pos(closeV) };
+      pLo: pos(supMin), pAvg: pos(supAvg), pHi: pos(supMax), pNow: pos(closeV), pExit: pExit, pRes: pRes,
+      exitAlign: pExit <= 0.07 ? 'left' : 'center', resAlign: pRes >= 0.93 ? 'right' : 'center' };
   }
   function rangeBarHTML(s) {
     var lv = s.levels, cur = s.currency, g = rangeBarGeom(s);
     function pc(v) { return (Math.max(0, Math.min(1, v)) * 100).toFixed(2) + '%'; }
-    /* gradient stops follow the real price ratios: exit → support band → now (pin colour) → resistance */
-    var grad = 'linear-gradient(90deg,' +
-      '#FF5C6C 0%,' +
-      '#FB7185 ' + pc(Math.max(0.02, Math.min(g.pLo * 0.45, g.pLo - 0.01))) + ',' +
-      '#60A5FA ' + pc(g.pLo) + ',' +
-      '#60A5FA ' + pc(Math.max(g.pLo + 0.001, g.pHi)) + ',' +
-      'var(--rb-now) ' + pc(Math.max(g.pHi + 0.001, g.pNow)) + ',' +
-      '#86EFAC ' + pc(Math.min(0.99, Math.max(g.pNow + 0.001, g.pNow + (1 - g.pNow) * 0.45))) + ',' +
-      '#22C55E 100%)';
+    /* gradient stops follow the real price positions: support blue · exit red · now pin · resistance green */
+    var marks = [[g.pLo, '#60A5FA'], [g.pHi, '#60A5FA'], [g.pExit, '#FF5C6C'], [g.pRes, '#22C55E'], [g.pNow, 'var(--rb-now)']];
+    marks.sort(function (a, b) { return a[0] - b[0]; });
+    var gstops = [[marks[0][1], 0]].concat(marks).concat([[marks[marks.length - 1][1], 1]]);
+    var grad = 'linear-gradient(90deg,' + gstops.map(function (x) { return x[1] + ' ' + pc(x[0]); }).join(',') + ')';
     var singleSup = isSingleSupport(lv);
     var supTxt = singleSup ? price(g.supMin, cur) : (price(g.supMin, cur) + '~' + price(g.supMax, cur));
     var supSub = singleSup ? pctClose((g.supMin / g.closeV - 1) * 100) : t('lv_avg', { v: price(g.supAvg, cur) });
@@ -3438,13 +3440,13 @@
         '<div class="rb-glow" style="background:' + grad + '"></div>' +
         '<div class="rb-track" style="background:' + grad + '"></div>' +
         '<div class="rb-band" style="left:' + (g.pLo * 100).toFixed(2) + '%;width:' + ((g.pHi - g.pLo) * 100).toFixed(2) + '%"></div>' +
-        '<span class="rb-pt rb-exit" style="left:0%"></span>' +
+        '<span class="rb-pt rb-exit" style="left:' + (g.pExit * 100).toFixed(2) + '%"></span>' +
         '<span class="rb-pt rb-sup" style="left:' + (g.pAvg * 100).toFixed(2) + '%"></span>' +
-        '<span class="rb-pt rb-res" style="left:100%"></span>' +
+        '<span class="rb-pt rb-res" style="left:' + (g.pRes * 100).toFixed(2) + '%"></span>' +
         '<span class="rb-pt rb-now" style="left:' + (g.pNow * 100).toFixed(2) + '%"><span class="rb-halo"></span><span class="rb-core"></span></span>' +
       '</div>' +
       '<div class="rb-labels">' +
-        '<div class="rb-lab rb-exit" data-role="exit" data-anchor="0" data-align="left">' +
+        '<div class="rb-lab rb-exit" data-role="exit" data-anchor="' + g.pExit.toFixed(4) + '" data-align="' + g.exitAlign + '">' +
           '<span class="rb-chip"><i></i>' + esc(t('rb_exit')) + '</span>' +
           '<span class="rb-price">' + esc(price(lv.exit, cur)) + '</span>' +
           '<span class="rb-sub rb-neg">' + esc(pctClose(lv.pct_to_exit_from_close)) + '</span>' +
@@ -3454,7 +3456,7 @@
           '<span class="rb-price' + (singleSup ? '' : ' rb-sm') + '">' + esc(supTxt) + '</span>' +
           '<span class="rb-sub">' + esc(supSub) + '</span>' +
         '</div>' +
-        '<div class="rb-lab rb-res" data-role="res" data-anchor="1" data-align="right">' +
+        '<div class="rb-lab rb-res" data-role="res" data-anchor="' + g.pRes.toFixed(4) + '" data-align="' + g.resAlign + '">' +
           '<span class="rb-chip"><i></i>' + esc(t('rb_resistance')) + '</span>' +
           '<span class="rb-price">' + esc(price(lv.resistance, cur)) + '</span>' +
           '<span class="rb-sub ' + (lv.pct_to_resistance_from_close >= 0 ? 'rb-pos' : 'rb-neg') + '">' + esc(pctClose(lv.pct_to_resistance_from_close)) + '</span>' +
@@ -3471,6 +3473,7 @@
       if (it.al === 'left') want[i] = 0;
       else if (it.al === 'right') want[i] = W - it.w;
       else want[i] = it.a * W - it.w / 2;
+      want[i] = Math.max(0, Math.min(W - it.w, want[i]));
     }
     /* 왼쪽 → 오른쪽: 왼쪽 이웃과 부딪히면 오른쪽으로 민다 (왼쪽 고정 라벨은 0에 고정) */
     for (i = 0; i < n; i++) {
@@ -3481,6 +3484,15 @@
     for (i = n - 1; i >= 0; i--) {
       if (order[i].al === 'right') out[i] = W - order[i].w;
       else if (i < n - 1) out[i] = Math.min(out[i], out[i + 1] - order[i].w - gap);
+    }
+    /* 가장 왼쪽 라벨이 화면 밖이면 전체를 오른쪽으로, 오른쪽 라벨이 넘치면 왼쪽으로 민다 (가운데 정렬 라벨 포함) */
+    if (out[0] < 0) {
+      var sh0 = -out[0];
+      for (i = 0; i < n; i++) out[i] += sh0;
+    }
+    if (out[n - 1] + order[n - 1].w > W) {
+      var sh1 = out[n - 1] + order[n - 1].w - W;
+      for (i = 0; i < n; i++) out[i] -= sh1;
     }
     /* now 라벨이 핀보다 오른쪽으로 밀렸으면 왼쪽 이웃 라벨들과 함께 최대한 왼쪽으로 당겨 핀 위로 되돌린다 */
     var iNow = -1;
@@ -4108,10 +4120,13 @@
     function FS(v) { return Math.max(10, Math.round(v * k)); }
     var exitV = Number(lv.exit), resV = Number(lv.resistance), closeV = Number(s.close);
     var supMin = Number(lv.support_min), supMax = Number(lv.support_max), supAvg = Number(lv.support_avg);
-    var dom = resV - exitV;
+    /* 트랙 범위 = min(이탈, 지지 하단, 현재) ~ max(저항, 지지 상단, 현재) + 4% 여유 (지지대<이탈 분리) */
+    var domLo = Math.min(exitV, supMin, closeV), domHi = Math.max(resV, supMax, closeV);
+    var pad = (domHi - domLo) * 0.04 || 1; domLo -= pad; domHi += pad;
+    var dom = domHi - domLo;
     if (!isFinite(dom) || Math.abs(dom) < 1e-9) dom = 1;
-    function pos(v) { var p = (Number(v) - exitV) / dom; return isFinite(p) ? Math.max(0, Math.min(1, p)) : 0; }
-    var pLo = pos(supMin), pAvg = pos(supAvg), pHi = pos(supMax), pNow = pos(closeV);
+    function pos(v) { var p = (Number(v) - domLo) / dom; return isFinite(p) ? Math.max(0, Math.min(1, p)) : 0; }
+    var pLo = pos(supMin), pAvg = pos(supAvg), pHi = pos(supMax), pNow = pos(closeV), pExit = pos(exitV), pRes = pos(resV);
 
     var headBase = boxY + Math.round(boxH * 0.166);
     var cy = boxY + Math.round(boxH * 0.455);
@@ -4160,16 +4175,13 @@
     ctx.textAlign = 'right'; ctx.fillStyle = '#64748B'; ctx.font = '700 ' + FS(15.5) + 'px ' + FONT;
     ctx.fillText(rangeTxt, x1, headBase);
 
-    /* gradient stops follow the real price ratios */
+    /* gradient stops follow the real price positions: support blue · exit red · now pin · resistance green */
     var grad = ctx.createLinearGradient(railL, 0, railR, 0);
-    grad.addColorStop(0, '#FF5C6C');
-    grad.addColorStop(Math.max(0.02, Math.min(pLo * 0.45, pLo - 0.01)), '#FB7185');
-    grad.addColorStop(pLo, '#60A5FA');
-    grad.addColorStop(Math.max(pLo + 0.001, pHi), '#60A5FA');
-    grad.addColorStop(Math.max(pHi + 0.001, pNow), nowC);
-    var t2 = pNow + (1 - pNow) * 0.45;
-    grad.addColorStop(Math.min(0.99, Math.max(pNow + 0.001, t2)), '#86EFAC');
-    grad.addColorStop(1, '#22C55E');
+    var gmarks = [[pLo, '#60A5FA'], [pHi, '#60A5FA'], [pExit, '#FF5C6C'], [pRes, '#22C55E'], [pNow, nowC]];
+    gmarks.sort(function (a, b) { return a[0] - b[0]; });
+    grad.addColorStop(0, gmarks[0][1]);
+    gmarks.forEach(function (mk) { grad.addColorStop(Math.max(0, Math.min(1, mk[0])), mk[1]); });
+    grad.addColorStop(1, gmarks[gmarks.length - 1][1]);
 
     /* track glow */
     ctx.save();
@@ -4202,9 +4214,9 @@
       ctx.save(); ctx.shadowColor = glowCol; ctx.shadowBlur = Math.round(18 * k);
       ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.fillStyle = color; ctx.fill(); ctx.restore();
     }
-    rbDot(railL, 7.5 * k, exitC, 'rgba(251,113,133,.9)');
+    rbDot(railL + railW * pExit, 7.5 * k, exitC, 'rgba(251,113,133,.9)');
     rbDot(railL + railW * pAvg, 8.5 * k, supC, 'rgba(96,165,250,.9)');
-    rbDot(railR, 7.5 * k, resC, 'rgba(74,222,128,.9)');
+    rbDot(railL + railW * pRes, 7.5 * k, resC, 'rgba(74,222,128,.9)');
 
     /* NOW pin: halo ring + core */
     var haloR = Math.round(27 * k);
@@ -4250,9 +4262,9 @@
     var supPrice = singleSup ? price(supMin, cur) : (price(supMin, cur) + '~' + price(supMax, cur));
     var supSub = singleSup ? pctClose((supMin / closeV - 1) * 100) : t('lv_avg', { v: price(supAvg, cur) });
     var items = [
-      { idx: 0, role: 'exit', align: 'left', anchor: railL, color: exitC, label: t('rb_exit'), price: price(exitV, cur), sub: pctClose(lv.pct_to_exit_from_close), subColor: exitC, range: false },
+      { idx: 0, role: 'exit', align: pExit <= 0.07 ? 'left' : 'center', anchor: railL + railW * pExit, color: exitC, label: t('rb_exit'), price: price(exitV, cur), sub: pctClose(lv.pct_to_exit_from_close), subColor: exitC, range: false },
       { idx: 1, role: 'sup', align: 'center', anchor: railL + railW * pAvg, color: supC, label: t('rb_support'), price: supPrice, sub: supSub, subColor: '#94A3B8', range: !singleSup },
-      { idx: 3, role: 'res', align: 'right', anchor: railR, color: resC, label: t('rb_resistance'), price: price(resV, cur), sub: pctClose(lv.pct_to_resistance_from_close), subColor: resC, range: false }
+      { idx: 3, role: 'res', align: pRes >= 0.93 ? 'right' : 'center', anchor: railL + railW * pRes, color: resC, label: t('rb_resistance'), price: price(resV, cur), sub: pctClose(lv.pct_to_resistance_from_close), subColor: resC, range: false }
     ];
     var chipH = Math.round(21 * k), chipPad = Math.round(8 * k), dotR = Math.max(2, 2.3 * k), dotGap = Math.round(5 * k);
     var chipFs = FS(14), priceFs = FS(24), rangeFs = FS(19.5), subFs = FS(16);
@@ -4281,9 +4293,11 @@
     /* left → right in real price order — when close < support the NOW label sits left of the support label */
     var order = items.slice().sort(function (a, b) { return a.anchor - b.anchor || a.idx - b.idx; });
     var wantX = order.map(function (it) {
-      if (it.align === 'left') return it.anchor;
-      if (it.align === 'right') return it.anchor - it.w;
-      return it.anchor - it.w / 2;
+      var wx;
+      if (it.align === 'left') wx = it.anchor;
+      else if (it.align === 'right') wx = it.anchor - it.w;
+      else wx = it.anchor - it.w / 2;
+      return Math.max(boxX + 4, Math.min(boxX + boxW - it.w - 4, wx));
     });
     for (var ii = 0; ii < order.length; ii++) {
       if (order[ii].align === 'left') order[ii].x = order[ii].anchor;
@@ -4292,6 +4306,11 @@
     for (var jj = order.length - 1; jj >= 0; jj--) {
       if (order[jj].align === 'right') order[jj].x = order[jj].anchor - order[jj].w;
       else if (jj < order.length - 1) order[jj].x = Math.min(order[jj].x, order[jj + 1].x - order[jj].w - gap);
+    }
+    if (order[0].x < boxX + 4) { var sh0 = boxX + 4 - order[0].x; for (var q0 = 0; q0 < order.length; q0++) order[q0].x += sh0; }
+    if (order[order.length - 1].x + order[order.length - 1].w > boxX + boxW - 4) {
+      var sh1 = order[order.length - 1].x + order[order.length - 1].w - (boxX + boxW - 4);
+      for (var q1 = 0; q1 < order.length; q1++) order[q1].x -= sh1;
     }
     /* pull the NOW label (with its centre-aligned neighbours) back toward its pin when it was pushed right */
     var iNow = 0;

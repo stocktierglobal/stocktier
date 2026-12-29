@@ -163,6 +163,7 @@
       if (it.al === 'left') want[i] = 0;
       else if (it.al === 'right') want[i] = W - it.w;
       else want[i] = it.a * W - it.w / 2;
+      want[i] = Math.max(0, Math.min(W - it.w, want[i]));
     }
     /* 왼쪽 → 오른쪽: 왼쪽 이웃과 부딪히면 오른쪽으로 민다 (왼쪽 고정 라벨은 0에 고정) */
     for (i = 0; i < n; i++) {
@@ -173,6 +174,15 @@
     for (i = n - 1; i >= 0; i--) {
       if (order[i].al === 'right') out[i] = W - order[i].w;
       else if (i < n - 1) out[i] = Math.min(out[i], out[i + 1] - order[i].w - gap);
+    }
+    /* 가장 왼쪽 라벨이 화면 밖이면 전체를 오른쪽으로, 오른쪽 라벨이 넘치면 왼쪽으로 민다 (가운데 정렬 라벨 포함) */
+    if (out[0] < 0) {
+      var sh0 = -out[0];
+      for (i = 0; i < n; i++) out[i] += sh0;
+    }
+    if (out[n - 1] + order[n - 1].w > W) {
+      var sh1 = out[n - 1] + order[n - 1].w - W;
+      for (i = 0; i < n; i++) out[i] -= sh1;
     }
     /* now 라벨이 핀보다 오른쪽으로 밀렸으면 왼쪽 이웃 라벨들과 함께 최대한 왼쪽으로 당겨 핀 위로 되돌린다 */
     var iNow = -1;

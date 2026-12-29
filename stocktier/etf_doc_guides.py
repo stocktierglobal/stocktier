@@ -183,7 +183,7 @@ aux = (RS 50.0 + RSI 56.58 + 가치 46.03) / 3 = 50.87
   <div class="tbl-wrap"><table>
     <thead><tr><th>지표</th><th>뜻</th><th>읽을 때 주의점</th></tr></thead>
     <tbody>
-      <tr><td><b>관측</b></td><td>기록된 스냅샷 수. 매 거래일 180개 ETF 전부를 기록하므로 하루 180건씩 늘어납니다.</td><td>관측이 많다고 결과가 성숙한 것은 아닙니다. 만기 전 관측은 진행 중입니다.</td></tr>
+      <tr><td><b>관측</b></td><td>기록된 스냅샷 수. 매 거래일 535개 ETF 전부를 기록하므로 하루 535건씩 늘어납니다.</td><td>관측이 많다고 결과가 성숙한 것은 아닙니다. 만기 전 관측은 진행 중입니다.</td></tr>
       <tr><td><b>만기 정산</b></td><td>120거래일(레버리지 60거래일)이 지나 수익률이 확정된 관측.</td><td>진짜 성적은 이 칸으로 봅니다.</td></tr>
       <tr><td><b>평균 수익률·승률</b></td><td>만기 수익률 평균과 0 초과 비중.</td><td>승률이 높아도 평균이 낮으면 지고 이기는 폭이 다르다는 뜻입니다.</td></tr>
       <tr><td><b>하위 10% 평균</b></td><td>가장 나빴던 10% 관측의 평균.</td><td>레버리지·원자재에서 특히 커집니다.</td></tr>
@@ -420,7 +420,7 @@ Four quarters of a flat market for a 3x fund:
   <div class="tbl-wrap"><table>
     <thead><tr><th>Metric</th><th>Meaning</th><th>Caution when reading</th></tr></thead>
     <tbody>
-      <tr><td><b>Observations</b></td><td>Recorded snapshots. All 180 ETFs every trading day means 180 new rows a day.</td><td>Many observations do not mean a mature result; unsettled ones are still open.</td></tr>
+      <tr><td><b>Observations</b></td><td>Recorded snapshots. All 535 ETFs every trading day means 535 new rows a day.</td><td>Many observations do not mean a mature result; unsettled ones are still open.</td></tr>
       <tr><td><b>Settled</b></td><td>Observations whose 120-day (leverage 60-day) return is final.</td><td>Judge performance by this column.</td></tr>
       <tr><td><b>Avg return · win rate</b></td><td>Mean settled return and the share above zero.</td><td>A high win rate with a low average means losses are bigger than gains.</td></tr>
       <tr><td><b>Bottom 10% avg</b></td><td>Average of the worst 10% of settled observations.</td><td>Largest for leverage and commodities.</td></tr>
@@ -622,7 +622,7 @@ aux = (RS 50.0 + RSI 56.58 + バリュー 46.03) / 3 = 50.87
   <div class="tbl-wrap"><table>
     <thead><tr><th>指標</th><th>意味</th><th>読むときの注意</th></tr></thead>
     <tbody>
-      <tr><td><b>観測</b></td><td>記録されたスナップショット数。毎日180本すべてなので1日180件増えます。</td><td>観測が多い＝成熟した結果ではありません。満了前は進行中です。</td></tr>
+      <tr><td><b>観測</b></td><td>記録されたスナップショット数。毎日535本すべてなので1日535件増えます。</td><td>観測が多い＝成熟した結果ではありません。満了前は進行中です。</td></tr>
       <tr><td><b>満了精算</b></td><td>120取引日（レバレッジ60日）が経過しリターンが確定した観測。</td><td>本当の成績はこの列で見ます。</td></tr>
       <tr><td><b>平均リターン・勝率</b></td><td>満了リターンの平均と0超の割合。</td><td>勝率が高くても平均が低ければ、負けと勝ちの幅が違うという意味です。</td></tr>
       <tr><td><b>下位10%平均</b></td><td>最悪10%の平均。</td><td>レバレッジ・コモディティで特に大きくなります。</td></tr>
@@ -806,7 +806,7 @@ aux = (RS 50.0 + RSI 56.58 + 估值 46.03) / 3 = 50.87
   <div class="tbl-wrap"><table>
     <thead><tr><th>指标</th><th>含义</th><th>阅读注意</th></tr></thead>
     <tbody>
-      <tr><td><b>观测</b></td><td>已记录的快照，每天 180 只全部记录，每日增加 180 条。</td><td>观测多不等于结果成熟，未到期者仍在进行。</td></tr>
+      <tr><td><b>观测</b></td><td>已记录的快照，每天 535 只全部记录，每日增加 535 条。</td><td>观测多不等于结果成熟，未到期者仍在进行。</td></tr>
       <tr><td><b>到期结算</b></td><td>已过 120 日（杠杆 60 日）收益确定的观测。</td><td>真正的成绩看这一列。</td></tr>
       <tr><td><b>平均收益·胜率</b></td><td>到期收益均值与大于 0 的占比。</td><td>胜率高但均值低，说明赢亏幅度不同。</td></tr>
       <tr><td><b>后 10% 平均</b></td><td>最差 10% 的均值。</td><td>杠杆·商品尤为突出。</td></tr>
@@ -991,7 +991,7 @@ Empat kuartal sideways untuk dana 3x: (0,945)^4 ≈ 0,797 → sekitar −20% dal
   <div class="tbl-wrap"><table>
     <thead><tr><th>Metrik</th><th>Arti</th><th>Perhatian saat membaca</th></tr></thead>
     <tbody>
-      <tr><td><b>Observasi</b></td><td>Snapshot tercatat. Semua 180 ETF tiap hari bursa → 180 baris baru sehari.</td><td>Banyak observasi bukan berarti hasil matang; yang belum jatuh tempo masih terbuka.</td></tr>
+      <tr><td><b>Observasi</b></td><td>Snapshot tercatat. Semua 535 ETF tiap hari bursa → 535 baris baru sehari.</td><td>Banyak observasi bukan berarti hasil matang; yang belum jatuh tempo masih terbuka.</td></tr>
       <tr><td><b>Selesai</b></td><td>Observasi yang return 120 hari (leverage 60 hari) sudah final.</td><td>Nilai kinerja dari kolom ini.</td></tr>
       <tr><td><b>Rata-rata · win rate</b></td><td>Rata-rata return selesai dan porsi di atas nol.</td><td>Win rate tinggi dengan rata-rata rendah berarti rugi lebih besar dari untung.</td></tr>
       <tr><td><b>Rata-rata 10% terbawah</b></td><td>Rata-rata 10% observasi terburuk.</td><td>Terbesar pada leverage dan komoditas.</td></tr>

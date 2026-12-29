@@ -10,17 +10,17 @@ METHODOLOGY = {
         "id": "Metodologi Tieri ETF — v8 TrendFlow Varian A (95:5) dan Peringkat Relatif Kelas Aset",
     },
     "desc": {
-        "ko": "Stocktier ETF가 180개 ETF(미국 120·한국 60)를 자산군 안에서 채점하는 방식을 전부 공개합니다: 6대 TrendFlow 피처의 z-표준화 시그모이드 점수식, −8점 페널티, 보조 3축(상대강도·RSI·보수율·배당률) 5%, 자산군별 고정 등급 경계, 레버리지 B등급 상한, 참고 구간 산식, 120거래일(레버리지 60거래일) 단순 보유 성적표, Train·OOS 백테스트 검증 결과와 한계.",
-        "en": "The full method behind Stocktier ETF's scores for 180 ETFs (120 US, 60 Korean), graded inside each asset class: the six TrendFlow features, z-score sigmoid formula and −8 penalty, the 5% auxiliary layer (relative strength, RSI, expense ratio and dividend yield), frozen asset-class grade thresholds, the tier-B leverage cap, the reference range bar, the 120-day (60-day for leverage) simple-hold track record, train/out-of-sample backtest evidence and its limits.",
-        "ja": "Stocktier ETF が180本のETF（米国120・韓国60）を資産クラス内で採点する方法をすべて公開：6つの TrendFlow ファクターの z 標準化シグモイド式、−8点ペナルティ、補助3軸（相対強度・RSI・信託報酬・配当利回り）5%、資産クラス別固定のティア境界、レバレッジの上限B、参考レンジの式、120取引日（レバレッジは60取引日）の単純保有実績、Train・OOS バックテストの検証と限界。",
-        "zh": "全面公开 Stocktier ETF 为 180 只 ETF（美国 120、韩国 60）在各自资产类别内打分的方法：六大 TrendFlow 因子的 z 标准化 sigmoid 公式与 −8 分罚分、5% 辅助三轴（相对强度、RSI、费率与股息率）、按资产类别冻结的分级门槛、杠杆最高 B 级上限、参考区间公式、120 个交易日（杠杆 60 日）简单持有战绩，以及训练/样本外回测证据与局限。",
-        "id": "Metode lengkap di balik skor Stocktier ETF untuk 180 ETF (120 AS, 60 Korea) yang dinilai di dalam kelas asetnya: enam fitur TrendFlow, rumus sigmoid z-score dan penalti −8, lapisan tambahan 5% (kekuatan relatif, RSI, rasio biaya, imbal hasil dividen), batas tieri tetap per kelas aset, batas tieri B untuk leverage, bilah rentang referensi, rekam jejak hold sederhana 120 hari (60 hari leverage), bukti backtest train/out-of-sample, dan keterbatasannya.",
+        "ko": "Stocktier ETF가 535개 ETF(9개국 535개(미국 120·한국 60·호주 50·캐나다 50·홍콩 30·유럽 60·인도 45·일본 60·대만 60))를 자산군 안에서 채점하는 방식을 전부 공개합니다: 6대 TrendFlow 피처의 z-표준화 시그모이드 점수식, −8점 페널티, 보조 3축(상대강도·RSI·보수율·배당률) 5%, 자산군별 고정 등급 경계, 레버리지 B등급 상한, 참고 구간 산식, 120거래일(레버리지 60거래일) 단순 보유 성적표, Train·OOS 백테스트 검증 결과와 한계.",
+        "en": "The full method behind Stocktier ETF's scores for 535 ETFs (535 ETFs across nine markets (120 US, 60 Korean, 50 Australian, 50 Canadian, 30 Hong Kong, 60 European, 45 Indian, 60 Japanese, 60 Taiwanese)), graded inside each asset class: the six TrendFlow features, z-score sigmoid formula and −8 penalty, the 5% auxiliary layer (relative strength, RSI, expense ratio and dividend yield), frozen asset-class grade thresholds, the tier-B leverage cap, the reference range bar, the 120-day (60-day for leverage) simple-hold track record, train/out-of-sample backtest evidence and its limits.",
+        "ja": "Stocktier ETF が535本のETF（9か国535本（米国120・韓国60・豪州50・カナダ50・香港30・欧州60・インド45・日本60・台湾60））を資産クラス内で採点する方法をすべて公開：6つの TrendFlow ファクターの z 標準化シグモイド式、−8点ペナルティ、補助3軸（相対強度・RSI・信託報酬・配当利回り）5%、資産クラス別固定のティア境界、レバレッジの上限B、参考レンジの式、120取引日（レバレッジは60取引日）の単純保有実績、Train・OOS バックテストの検証と限界。",
+        "zh": "全面公开 Stocktier ETF 为 535 只 ETF（九国 535 只（美国 120、韩国 60、澳大利亚 50、加拿大 50、香港 30、欧洲 60、印度 45、日本 60、台湾 60））在各自资产类别内打分的方法：六大 TrendFlow 因子的 z 标准化 sigmoid 公式与 −8 分罚分、5% 辅助三轴（相对强度、RSI、费率与股息率）、按资产类别冻结的分级门槛、杠杆最高 B 级上限、参考区间公式、120 个交易日（杠杆 60 日）简单持有战绩，以及训练/样本外回测证据与局限。",
+        "id": "Metode lengkap di balik skor Stocktier ETF untuk 535 ETF (535 ETF di sembilan pasar (120 AS, 60 Korea, 50 Australia, 50 Kanada, 30 Hong Kong, 60 Eropa, 45 India, 60 Jepang, 60 Taiwan)) yang dinilai di dalam kelas asetnya: enam fitur TrendFlow, rumus sigmoid z-score dan penalti −8, lapisan tambahan 5% (kekuatan relatif, RSI, rasio biaya, imbal hasil dividen), batas tieri tetap per kelas aset, batas tieri B untuk leverage, bilah rentang referensi, rekam jejak hold sederhana 120 hari (60 hari leverage), bukti backtest train/out-of-sample, dan keterbatasannya.",
     },
     "ld": {
         "@context": "https://schema.org",
         "@type": "Article",
         "headline": "Stocktier ETF 티어 산출 방법론 — v8 TrendFlow 변형 A(95:5)",
-        "description": "180개 ETF를 자산군 내 상대평가로 채점하는 v8 TrendFlow 변형 A(95:5) 방식과 등급 경계, 레버리지 상한, 성적표 정산, 백테스트 검증.",
+        "description": "535개 ETF를 자산군 내 상대평가로 채점하는 v8 TrendFlow 변형 A(95:5) 방식과 등급 경계, 레버리지 상한, 성적표 정산, 백테스트 검증.",
         "inLanguage": "ko",
         "mainEntityOfPage": "https://stocktierglobal.com/etf/methodology/",
         "publisher": {"@type": "Organization", "name": "Stocktier Global", "url": "https://stocktierglobal.com/"},
@@ -38,10 +38,10 @@ METHODOLOGY["body"]["ko"] = _CRUMB + r"""
 <div class="doc-hero">
   <div class="doc-eyebrow">METHODOLOGY · 산출 방법론</div>
   <h1>ETF 티어 산출 방법론</h1>
-  <p class="doc-lead">Stocktier ETF는 미국 120개·한국 60개, 총 180개 ETF를 매 거래일 <b>같은 자산군 안에서</b> 같은 규칙으로 채점해 S·A·B·C 등급을 매깁니다. 이 페이지는 점수식의 구성 요소부터 등급 경계, 레버리지 상한, 성적표 정산 규칙, 백테스트 검증 결과와 한계까지 전부 공개합니다.</p>
+  <p class="doc-lead">Stocktier ETF는 9개국 535개 ETF(미국 120 · 한국 60 · 호주 50 · 캐나다 50 · 홍콩 30 · 유럽 60 · 인도 45 · 일본 60 · 대만 60)를 매 거래일 <b>같은 자산군 안에서</b> 같은 규칙으로 채점해 S·A·B·C 등급을 매깁니다. 이 페이지는 점수식의 구성 요소부터 등급 경계, 레버리지 상한, 성적표 정산 규칙, 백테스트 검증 결과와 한계까지 전부 공개합니다.</p>
   <div class="doc-meta">
     <span class="pill gold"><b>v8 TrendFlow 변형 A · 95:5</b></span>
-    <span class="pill">US 120 · KR 60</span>
+    <span class="pill">9 markets · 535</span>
     <span class="pill">등급: 자산군 내 상대 · 고정 경계</span>
     <span class="pill">정리 <b>2026-12-29</b></span>
   </div>
@@ -58,7 +58,7 @@ METHODOLOGY["body"]["ko"] = _CRUMB + r"""
     <li><a href="#range">참고 구간(레인지 바) 산식</a></li>
     <li><a href="#track">성적표 — 120거래일 단순 보유</a></li>
     <li><a href="#backtest">백테스트 검증 근거</a></li>
-    <li><a href="#universe">유니버스 — US 120 · KR 60 선별 기준</a></li>
+    <li><a href="#universe">유니버스 — 9 markets · 535 선별 기준</a></li>
     <li><a href="#data">데이터 출처와 갱신</a></li>
     <li><a href="#limits">한계와 유의사항</a></li>
     <li><a href="#faq">자주 묻는 질문</a></li>
@@ -163,8 +163,8 @@ NOW 핀 = 현재 종가의 구간 내 위치</div>
 <div class="callout info"><b>레버리지 검증.</b> 60거래일 기준 OOS에서 미국 레버리지는 S 3.56%(하위 10% −37.8%) · A 5.17% · B −2.56% · C −3.86%로 S가 A보다 낮았고, 한국 레버리지는 S 22.86% &gt; A 9.32% &gt; B −4.52% &gt; C −5.43%로 서열이 유지됐습니다. 이 결과가 레버리지에 B등급 상한과 60일 정산을 따로 둔 근거입니다.</div>
 <p>검증의 한계도 함께 공개합니다. ① 가치 축의 보수율·배당률 메타데이터는 2026-12-29 시점 값이라 과거 구간에 후향 편향이 있을 수 있고, ② 전방수익이 120일씩 겹치는(중첩) 표본이라 유효 표본이 작아 통계적 유의성 검정은 하지 않았으며, ③ 미국·한국 주식이 모두 강세장일 때 나온 것이라 약세장에서의 서열은 달라질 수 있고, ④ 한국은 Train 구간의 유효 종목 수가 적어 단조성이 더 쉽게 깨집니다. 이 모든 한계를 감안해 Stocktier ETF는 등급을 <b>"정량적 참고 위치"</b>로만 제시합니다.</p>
 
-<h2 id="universe">9. 유니버스 — US 120 · KR 60 선별 기준</h2>
-<p>모든 ETF를 다 넣으면 찾기도 비교하기도 어렵습니다. 그래서 실제로 개인·기관이 가장 많이 찾고 거래하는 <b>정예 180종목</b>만 남겼습니다. 순자산(AUM)이 크고 일평균 거래대금이 많은 ETF를 중심으로, 카테고리 균형과 대중적 대표성을 함께 반영했습니다.</p>
+<h2 id="universe">9. 유니버스 — 9 markets · 535 선별 기준</h2>
+<p>모든 ETF를 다 넣으면 찾기도 비교하기도 어렵습니다. 그래서 실제로 개인·기관이 가장 많이 찾고 거래하는 <b>정예 535종목</b>만 남겼습니다. 순자산(AUM)이 크고 일평균 거래대금이 많은 ETF를 중심으로, 카테고리 균형과 대중적 대표성을 함께 반영했습니다.</p>
 <ul>
   <li><b>정량 점수</b>: 시장별로 0.5 × z(log AUM) + 0.5 × z(log 20거래일 평균 거래대금)을 계산해 상위 후보를 고릅니다.</li>
   <li><b>카테고리 쿼터</b>: 지수·배당·팩터·섹터·테마·해외지수·채권·원자재·레버리지를 균형 있게 채우고, 같은 기초지수·테마 중복은 상한을 둡니다.</li>
@@ -175,7 +175,7 @@ NOW 핀 = 현재 종가의 구간 내 위치</div>
   <div class="dtile"><div class="t-k">US 120</div><div class="t-v">120</div><div class="t-s">미국주식 64 · 해외주식 16 · 채권 16 · 원자재 10 · 레버리지 14</div></div>
   <div class="dtile"><div class="t-k">KR 60</div><div class="t-v">60</div><div class="t-s">한국주식형 39 · 채권·파킹 8 · 원자재 5 · 레버리지 8</div></div>
 </div>
-<p>시장 확장은 검증이 끝난 나라부터 차례로 엽니다. 티어보드의 국가 탭에는 일본·홍콩/중국·대만·인도·캐나다·호주·유럽·인도네시아가 "준비 중"으로 표시되며, 지표 검증과 데이터 수집이 끝난 시장부터 순차적으로 활성화합니다.</p>
+<p>미국·한국·호주·캐나다·홍콩·유럽·인도·일본·대만 9개국 535개 ETF를 활성화했습니다. 인도네시아(ID) ETF는 일평균 거래대금이 매우 작아(최상위 ETF도 하루 $1천 미만) 유동성 부족으로 국가 탭에 "준비 중"으로만 둡니다.</p>
 
 <h2 id="data">10. 데이터 출처와 갱신</h2>
 <div class="tbl-wrap"><table>
@@ -207,7 +207,7 @@ NOW 핀 = 현재 종가의 구간 내 위치</div>
   <details><summary>보수율이 낮은 ETF가 무조건 유리한가요?</summary><div class="faq-a">보수율은 가치 축(전체의 1.66%)과 비용 관리에 중요하지만, 등급의 대부분은 추세와 거래량 흐름이 결정합니다. 비용이 싸도 추세가 무너진 ETF는 C가 되고, 비용이 조금 높아도 추세와 흐름이 강하면 높은 등급을 받습니다.</div></details>
   <details><summary>레버리지 ETF는 왜 S·A를 받지 못하나요?</summary><div class="faq-a">레버리지·인버스는 원점수로 S·A에 해당할 수 있지만 변동성 감쇠와 60거래일 기준 −33~−51%의 하위 10% 손실 때문에 표시 등급을 최대 B로 제한합니다. 원점수와 상한 적용 여부는 카드의 "최대 B등급 상한 · B상한 적용" 배지와 지표에서 확인할 수 있습니다.</div></details>
   <details><summary>ETF 등급과 주식 등급(Stocktier Global)을 비교해도 되나요?</summary><div class="faq-a">아니요. 점수 계보는 같은 v8 TrendFlow 계열이지만, ETF 등급은 자산군별로 따로 고정한 경계와 z통계량을 쓰는 상대 위치입니다. 주식 티어보드는 <a href="/">Stocktier Global</a>에서, 주식 산출 방법론은 <a href="/methodology/">본 사이트 방법론</a>에서 확인할 수 있습니다.</div></details>
-  <details><summary>성적표 관측 수가 매일 증가하는 이유는?</summary><div class="faq-a">매 거래일 180개 ETF 전부의 등급 스냅샷을 기록하기 때문에 관측이 하루 180건씩 늘어납니다. 일반 ETF는 120거래일 뒤, 레버리지는 60거래일 뒤에 만기 정산되므로, 만기 정산 수는 관측 수보다 훨씬 천천히 늘어납니다.</div></details>
+  <details><summary>성적표 관측 수가 매일 증가하는 이유는?</summary><div class="faq-a">매 거래일 535개 ETF 전부의 등급 스냅샷을 기록하기 때문에 관측이 하루 535건씩 늘어납니다. 일반 ETF는 120거래일 뒤, 레버리지는 60거래일 뒤에 만기 정산되므로, 만기 정산 수는 관측 수보다 훨씬 천천히 늘어납니다.</div></details>
 </div>
 
 <div class="doc-cta">
@@ -226,10 +226,10 @@ METHODOLOGY["body"]["en"] = '<a class="doc-crumb" href="/etf/">‹ ETF tier boar
 <div class="doc-hero">
   <div class="doc-eyebrow">METHODOLOGY</div>
   <h1>ETF Tier Methodology</h1>
-  <p class="doc-lead">Stocktier ETF scores 180 exchange-traded funds — 120 US and 60 Korean — every trading day with the same rule set <b>inside each asset class</b>, and assigns S, A, B or C tiers. This page opens up the whole method: the score formula, the auxiliary layer, frozen grade thresholds, the leverage cap, the reference range bar, how the track record settles, and the train/out-of-sample backtest evidence together with its limits.</p>
+  <p class="doc-lead">Stocktier ETF scores 535 exchange-traded funds — 535 ETFs across nine markets (120 US, 60 Korean, 50 Australian, 50 Canadian, 30 Hong Kong, 60 European, 45 Indian, 60 Japanese, 60 Taiwanese) — every trading day with the same rule set <b>inside each asset class</b>, and assigns S, A, B or C tiers. This page opens up the whole method: the score formula, the auxiliary layer, frozen grade thresholds, the leverage cap, the reference range bar, how the track record settles, and the train/out-of-sample backtest evidence together with its limits.</p>
   <div class="doc-meta">
     <span class="pill gold"><b>v8 TrendFlow variant A · 95:5</b></span>
-    <span class="pill">US 120 · KR 60</span>
+    <span class="pill">9 markets · 535</span>
     <span class="pill">Tier: asset-class relative · frozen thresholds</span>
     <span class="pill">Updated <b>2026-12-29</b></span>
   </div>
@@ -352,7 +352,7 @@ bottom 10% = average of the weakest 10% of settled returns</div>
 <p>The limits are disclosed too: ① expense-ratio and dividend-yield metadata are as of 2026-12-29, so the value axis can carry look-ahead bias in historical tests; ② forward 120-day returns overlap, so the effective sample is small and no significance test was run; ③ both US and Korean equities spent most of the test in bull phases, so the ordering may differ in a bear market; ④ Korea has few valid names in Train, so monotonicity breaks more easily. With all of this, Stocktier ETF presents tiers as a <b>quantitative reference position</b> only.</p>
 
 <h2 id="universe">9. The universe — how US 120 and KR 60 were selected</h2>
-<p>Scoring every listed ETF would make the board hard to search and compare. We kept an <b>elite 180</b> — the funds individual and institutional investors actually look for and trade most. Large net assets (AUM) and high average dollar volume led the screen, balanced by category quotas and recognisability.</p>
+<p>Scoring every listed ETF would make the board hard to search and compare. We kept an <b>elite 535</b> — the funds individual and institutional investors actually look for and trade most. Large net assets (AUM) and high average dollar volume led the screen, balanced by category quotas and recognisability.</p>
 <ul>
   <li><b>Quantitative score</b>: per market, 0.5 × z(log AUM) + 0.5 × z(log 20-day average turnover) selects top candidates.</li>
   <li><b>Category quotas</b>: index, dividend, factor, sector, theme, international, bond, commodity and leverage are filled in balance, with caps on duplicate underlying indices or themes.</li>
@@ -363,7 +363,7 @@ bottom 10% = average of the weakest 10% of settled returns</div>
   <div class="dtile"><div class="t-k">US 120</div><div class="t-v">120</div><div class="t-s">US equity 64 · international 16 · bonds 16 · commodities 10 · leverage 14</div></div>
   <div class="dtile"><div class="t-k">KR 60</div><div class="t-v">60</div><div class="t-s">Korea equity 39 · bonds &amp; cash 8 · commodities 5 · leverage 8</div></div>
 </div>
-<p>New markets open only after validation: Japan, Hong Kong/China, Taiwan, India, Canada, Australia, Europe and Indonesia appear as “soon” on the country tabs and will be activated one by one once their data collection and indicator tests are complete.</p>
+<p>Nine markets are live — the US, Korea, Australia, Canada, Hong Kong, Europe, India, Japan and Taiwan (535 ETFs). Indonesia (ID) stays “soon” only because its ETF turnover is too small (even the top fund trades under US$1,000 a day).</p>
 
 <h2 id="data">10. Data sources and updates</h2>
 <div class="tbl-wrap"><table>
@@ -395,7 +395,7 @@ bottom 10% = average of the weakest 10% of settled returns</div>
   <details><summary>Is a cheaper ETF always better?</summary><div class="faq-a">Expense ratio matters for cost and feeds the value axis (1.66% of the total), but trend and flow decide most of the score. A cheap ETF with a broken trend is C; a slightly pricier one with a strong trend and flow can rank high.</div></details>
   <details><summary>Why can't leveraged ETFs get S or A?</summary><div class="faq-a">Leveraged and inverse funds can score in S/A on the raw formula, but volatility decay and bottom-10% losses of −33% to −51% over 60 days cap the displayed tier at B. The raw grade and the cap are visible in the “Capped at tier B · B cap applied” badges.</div></details>
   <details><summary>Can I compare ETF tiers with stock tiers (Stocktier Global)?</summary><div class="faq-a">No. The scoring lineage is the same v8 TrendFlow family, but ETF tiers use asset-class-specific frozen thresholds and z-statistics. Stock tiers are on <a href="/">Stocktier Global</a>; the stock methodology is on the <a href="/methodology/">main site methodology</a>.</div></details>
-  <details><summary>Why do track-record observations grow every day?</summary><div class="faq-a">Every trading day takes a snapshot for all 180 ETFs, adding 180 observations. Standard ETFs settle 120 trading days later and leverage after 60, so settled counts grow much more slowly than observations.</div></details>
+  <details><summary>Why do track-record observations grow every day?</summary><div class="faq-a">Every trading day takes a snapshot for all 535 ETFs, adding 535 observations. Standard ETFs settle 120 trading days later and leverage after 60, so settled counts grow much more slowly than observations.</div></details>
 </div>
 
 <div class="doc-cta">
@@ -414,10 +414,10 @@ METHODOLOGY["body"]["ja"] = '<a class="doc-crumb" href="/etf/">‹ ETFティア�
 <div class="doc-hero">
   <div class="doc-eyebrow">METHODOLOGY</div>
   <h1>ETFティア算出方法論</h1>
-  <p class="doc-lead">Stocktier ETF は米国120本・韓国60本、計180本のETFを毎取引日、<b>同じ資産クラスの中で</b>同じルールで採点し S・A・B・C のティアを付けます。このページでは6つの TrendFlow ファクターの式から、補助3軸、資産クラス別の固定ティア境界、レバレッジの上限B、参考レンジ、実績の精算ルール、Train／OOS のバックテスト検証と限界までを公開します。</p>
+  <p class="doc-lead">Stocktier ETF は9か国535本のETF（9か国535本（米国120・韓国60・豪州50・カナダ50・香港30・欧州60・インド45・日本60・台湾60）・豪州50・カナダ50・香港30・欧州60・インド45・日本60・台湾60）を毎取引日、<b>同じ資産クラスの中で</b>同じルールで採点し S・A・B・C のティアを付けます。このページでは6つの TrendFlow ファクターの式から、補助3軸、資産クラス別の固定ティア境界、レバレッジの上限B、参考レンジ、実績の精算ルール、Train／OOS のバックテスト検証と限界までを公開します。</p>
   <div class="doc-meta">
     <span class="pill gold"><b>v8 TrendFlow 変形A · 95:5</b></span>
-    <span class="pill">US 120 · KR 60</span>
+    <span class="pill">9 markets · 535</span>
     <span class="pill">ティア: 資産クラス内相対・固定境界</span>
     <span class="pill">更新 <b>2026-12-29</b></span>
   </div>
@@ -538,7 +538,7 @@ NOW ピン = レンジ内の現在値位置</div>
 <p>限界も公開します。①信託報酬・配当のメタは 2026-12-29 時点値で過去検証に後読みバイアスがあり得る、②120日先リターンが重複するため有効標本が小さく有意性検定は未実施、③米国・韓国とも検証期間の多くが強気相場で、弱気相場では順序が変わり得る、④韓国は Train の有効銘柄が少なく単調性が崩れやすい。</p>
 
 <h2 id="universe">9. ユニバース — US 120・KR 60 の選定基準</h2>
-<p>上場ETFをすべて載せると探しにくく比べにくくなります。そこで個人・機関が実際に最も探し取引する<b>精鋭180本</b>だけを残しました。純資産（AUM）が大きく平均売買代金が多いETFを中心に、カテゴリの均衡と代表性を加味しています。</p>
+<p>上場ETFをすべて載せると探しにくく比べにくくなります。そこで個人・機関が実際に最も探し取引する<b>精鋭535本</b>だけを残しました。純資産（AUM）が大きく平均売買代金が多いETFを中心に、カテゴリの均衡と代表性を加味しています。</p>
 <ul>
   <li><b>定量スコア</b>: 市場別に 0.5 × z(log AUM) + 0.5 × z(log 20日平均売買代金) で上位候補を選びます。</li>
   <li><b>カテゴリ枠</b>: 指数・配当・ファクター・セクター・テーマ・海外指数・債券・コモディティ・レバレッジを均衡させ、同じ指数・テーマの重複に上限を置きます。</li>
@@ -549,7 +549,7 @@ NOW ピン = レンジ内の現在値位置</div>
   <div class="dtile"><div class="t-k">US 120</div><div class="t-v">120</div><div class="t-s">米国株 64 · 海外株 16 · 債券 16 · コモディティ 10 · レバレッジ 14</div></div>
   <div class="dtile"><div class="t-k">KR 60</div><div class="t-v">60</div><div class="t-s">韓国株 39 · 債券・待機 8 · コモディティ 5 · レバレッジ 8</div></div>
 </div>
-<p>日本・香港/中国・台湾・インド・カナダ・オーストラリア・欧州・インドネシアは「準備中」として国タブに表示し、検証とデータ収集が終わった市場から順に有効化します。</p>
+<p>米国・韓国・豪州・カナダ・香港・欧州・インド・日本・台湾の9か国535本を有効化しました。インドネシア（ID）のみ流動性不足のため国タブに「準備中」として表示しています。</p>
 
 <h2 id="data">10. データ出典と更新</h2>
 <div class="tbl-wrap"><table>
@@ -599,10 +599,10 @@ METHODOLOGY["body"]["zh"] = '<a class="doc-crumb" href="/etf/">‹ ETF分级看�
 <div class="doc-hero">
   <div class="doc-eyebrow">METHODOLOGY</div>
   <h1>ETF 分级计算方法</h1>
-  <p class="doc-lead">Stocktier ETF 每个交易日用同一套规则，在<b>各自资产类别内部</b>为 180 只 ETF（美国 120 只、韩国 60 只）打分并给出 S·A·B·C 分级。本页公开完整方法：六大 TrendFlow 因子与评分公式、5% 辅助三轴、按资产类别冻结的分级门槛、杠杆最高 B 级上限、参考区间公式、战绩结算规则，以及训练/样本外回测证据与局限。</p>
+  <p class="doc-lead">Stocktier ETF 每个交易日用同一套规则，在<b>各自资产类别内部</b>为 535 只 ETF（九国 535 只（美国 120、韩国 60、澳大利亚 50、加拿大 50、香港 30、欧洲 60、印度 45、日本 60、台湾 60））打分并给出 S·A·B·C 分级。本页公开完整方法：六大 TrendFlow 因子与评分公式、5% 辅助三轴、按资产类别冻结的分级门槛、杠杆最高 B 级上限、参考区间公式、战绩结算规则，以及训练/样本外回测证据与局限。</p>
   <div class="doc-meta">
     <span class="pill gold"><b>v8 TrendFlow 变体A · 95:5</b></span>
-    <span class="pill">US 120 · KR 60</span>
+    <span class="pill">9 markets · 535</span>
     <span class="pill">分级：资产类别内相对 · 固定门槛</span>
     <span class="pill">更新 <b>2026-12-29</b></span>
   </div>
@@ -618,7 +618,7 @@ METHODOLOGY["body"]["zh"] = '<a class="doc-crumb" href="/etf/">‹ ETF分级看�
     <li><a href="#range">参考区间公式</a></li>
     <li><a href="#track">战绩 — 120 个交易日简单持有</a></li>
     <li><a href="#backtest">回测验证证据</a></li>
-    <li><a href="#universe">标的池 — US 120 · KR 60 筛选标准</a></li>
+    <li><a href="#universe">标的池 — 9 markets · 535 筛选标准</a></li>
     <li><a href="#data">数据来源与更新</a></li>
     <li><a href="#limits">局限与注意事项</a></li>
     <li><a href="#faq">常见问题</a></li>
@@ -722,8 +722,8 @@ NOW 指针 = 收盘价在区间内的位置</div>
 <div class="callout info"><b>杠杆验证。</b>60 日 OOS 中，美国杠杆 S 3.56%（后 10% −37.8%）· A 5.17% · B −2.56% · C −3.86%，S 低于 A；韩国杠杆 S 22.86% &gt; A 9.32% &gt; B −4.52% &gt; C −5.43%。这正是对杠杆设置 B 级上限与 60 日结算的依据。</div>
 <p>局限同样公开：①费率与股息元数据为 2026-12-29 时点值，历史检验可能存在前视偏差；②120 日前瞻收益重叠导致有效样本小，未做显著性检验；③美韩验证期多为牛市，熊市排序可能不同；④韩国 Train 有效标的小，单调性更易打破。</p>
 
-<h2 id="universe">9. 标的池 — US 120 · KR 60 筛选标准</h2>
-<p>把全部上市 ETF 都放进来会难以查找与比较，因此只保留个人与机构实际最常查找和交易的<b>精选 180 只</b>。以净资产（AUM）大、日均成交额高的 ETF 为主，兼顾类别均衡与代表性。</p>
+<h2 id="universe">9. 标的池 — 9 markets · 535 筛选标准</h2>
+<p>把全部上市 ETF 都放进来会难以查找与比较，因此只保留个人与机构实际最常查找和交易的<b>精选 535 只</b>。以净资产（AUM）大、日均成交额高的 ETF 为主，兼顾类别均衡与代表性。</p>
 <ul>
   <li><b>定量评分</b>：按市场计算 0.5 × z(log AUM) + 0.5 × z(log 20 日平均成交额) 选出候选。</li>
   <li><b>类别配额</b>：指数、股息、因子、行业、主题、海外指数、债券、商品、杠杆均衡配置，对重复底层指数或主题设置上限。</li>
@@ -734,7 +734,7 @@ NOW 指针 = 收盘价在区间内的位置</div>
   <div class="dtile"><div class="t-k">US 120</div><div class="t-v">120</div><div class="t-s">美国股票 64 · 海外股票 16 · 债券 16 · 商品 10 · 杠杆 14</div></div>
   <div class="dtile"><div class="t-k">KR 60</div><div class="t-v">60</div><div class="t-s">韩国股票 39 · 债券·现金 8 · 商品 5 · 杠杆 8</div></div>
 </div>
-<p>日本、香港/中国、台湾、印度、加拿大、澳大利亚、欧洲、印度尼西亚在国家标签中显示为“即将上线”，完成验证与数据收集后依次启用。</p>
+<p>美国、韩国、澳大利亚、加拿大、香港、欧洲、印度、日本、台湾九个市场共 535 只 ETF 已启用；仅印度尼西亚（ID）因流动性不足在国家标签中保留“即将上线”。</p>
 
 <h2 id="data">10. 数据来源与更新</h2>
 <div class="tbl-wrap"><table>
@@ -784,10 +784,10 @@ METHODOLOGY["body"]["id"] = '<a class="doc-crumb" href="/etf/">‹ Papan tieri E
 <div class="doc-hero">
   <div class="doc-eyebrow">METHODOLOGY</div>
   <h1>Metodologi Tieri ETF</h1>
-  <p class="doc-lead">Stocktier ETF menilai 180 ETF — 120 AS dan 60 Korea — setiap hari bursa dengan aturan yang sama <b>di dalam kelas asetnya masing-masing</b>, lalu memberi tieri S, A, B, atau C. Halaman ini membuka seluruh metodenya: rumus skor enam fitur TrendFlow, lapisan tambahan 5%, batas tieri tetap per kelas aset, batas B untuk leverage, bilah rentang referensi, penyelesaian rekam jejak, serta bukti backtest train/out-of-sample beserta keterbatasannya.</p>
+  <p class="doc-lead">Stocktier ETF menilai 535 ETF — 535 ETF di sembilan pasar (535 ETF di sembilan pasar (120 AS, 60 Korea, 50 Australia, 50 Kanada, 30 Hong Kong, 60 Eropa, 45 India, 60 Jepang, 60 Taiwan), 50 Australia, 50 Kanada, 30 Hong Kong, 60 Eropa, 45 India, 60 Jepang, 60 Taiwan) — setiap hari bursa dengan aturan yang sama <b>di dalam kelas asetnya masing-masing</b>, lalu memberi tieri S, A, B, atau C. Halaman ini membuka seluruh metodenya: rumus skor enam fitur TrendFlow, lapisan tambahan 5%, batas tieri tetap per kelas aset, batas B untuk leverage, bilah rentang referensi, penyelesaian rekam jejak, serta bukti backtest train/out-of-sample beserta keterbatasannya.</p>
   <div class="doc-meta">
     <span class="pill gold"><b>v8 TrendFlow varian A · 95:5</b></span>
-    <span class="pill">US 120 · KR 60</span>
+    <span class="pill">9 markets · 535</span>
     <span class="pill">Tieri: relatif kelas aset · batas tetap</span>
     <span class="pill">Diperbarui <b>2026-12-29</b></span>
   </div>
@@ -908,7 +908,7 @@ win rate = porsi observasi dengan return &gt; 0 / 10% terbawah = rata-rata 10% t
 <p>Keterbatasan juga diumumkan: ① metadata rasio biaya dan dividen bertanggal 2026-12-29 sehingga sumbu valuasi dapat mengandung bias pandang-depan dalam uji historis; ② return 120 hari ke depan tumpang tindih sehingga sampel efektif kecil dan uji signifikansi tidak dilakukan; ③ pasar AS dan Korea sebagian besar berada di fase naik sehingga urutan bisa berbeda saat bear market; ④ Korea punya sedikit nama valid di Train sehingga monotonisitas lebih mudah pecah.</p>
 
 <h2 id="universe">9. Universe — cara US 120 dan KR 60 dipilih</h2>
-<p>Menyertakan semua ETF yang tercatat akan membuat papan sulit dicari dan dibandingkan. Kami menyimpan <b>180 dana pilihan</b> — yang paling sering dicari dan diperdagangkan investor ritel maupun institusi. Aset bersih (AUM) besar dan nilai transaksi harian tinggi memimpin seleksi, diseimbangkan dengan kuota kategori dan keterkenalan.</p>
+<p>Menyertakan semua ETF yang tercatat akan membuat papan sulit dicari dan dibandingkan. Kami menyimpan <b>535 dana pilihan</b> — yang paling sering dicari dan diperdagangkan investor ritel maupun institusi. Aset bersih (AUM) besar dan nilai transaksi harian tinggi memimpin seleksi, diseimbangkan dengan kuota kategori dan keterkenalan.</p>
 <ul>
   <li><b>Skor kuantitatif</b>: per pasar, 0,5 × z(log AUM) + 0,5 × z(log nilai transaksi rata-rata 20 hari) memilih kandidat teratas.</li>
   <li><b>Kuota kategori</b>: indeks, dividen, faktor, sektor, tema, internasional, obligasi, komoditas, dan leverage diisi berimbang, dengan batas untuk duplikasi indeks atau tema yang sama.</li>
@@ -919,7 +919,7 @@ win rate = porsi observasi dengan return &gt; 0 / 10% terbawah = rata-rata 10% t
   <div class="dtile"><div class="t-k">US 120</div><div class="t-v">120</div><div class="t-s">Saham AS 64 · internasional 16 · obligasi 16 · komoditas 10 · leverage 14</div></div>
   <div class="dtile"><div class="t-k">KR 60</div><div class="t-v">60</div><div class="t-s">Saham Korea 39 · obligasi &amp; kas 8 · komoditas 5 · leverage 8</div></div>
 </div>
-<p>Jepang, Hong Kong/Tiongkok, Taiwan, India, Kanada, Australia, Eropa, dan Indonesia tampil sebagai “segera” di tab negara dan akan diaktifkan satu per satu setelah validasi serta pengumpulan data selesai.</p>
+<p>Sembilan pasar — AS, Korea, Australia, Kanada, Hong Kong, Eropa, India, Jepang, dan Taiwan (535 ETF) — sudah aktif. Hanya Indonesia (ID) yang tetap bertanda “segera” karena likuiditasnya terlalu kecil.</p>
 
 <h2 id="data">10. Sumber data dan pembaruan</h2>
 <div class="tbl-wrap"><table>

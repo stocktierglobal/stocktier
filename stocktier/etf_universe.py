@@ -1,9 +1,13 @@
 #!/usr/bin/env python3
-"""Stocktier ETF — 유니버스 정의 (미국 120 + 한국 60 = 180종목 · 정예 엄선).
+"""Stocktier ETF — 유니버스 정의 (미국 120 + 한국 60 + 7개국 355 = 535종목 · 정예 엄선).
 
 자산군 분류:
   US: us_equity(미국주식) · foreign_equity(해외주식) · bond(채권) · commodity(원자재) · us_leverage(레버리지·인버스)
   KR: kr_equity(한국주식) · kr_bond(채권·파킹) · kr_commodity(원자재) · kr_leverage(레버리지·인버스)
+  7개국(AU·CA·HK·EU·IN·JP·TW): <mk>_equity(국가 주식) · <mk>_bond(채권형) · <mk>_commodity(원자재형) · <mk>_leverage(레버리지·인버스, 최대 B)
+      → 로컬 유니버스는 config/etf_meta_global.json (2026-12-29 스캔 권장 정예: AU 50 · CA 50 · HK 30 · EU 60 · IN 45 · JP 60 · TW 60).
+        보수율은 src_fee(AU reviewetf · JP JPX · TW CMoney · IN etfbees)＋수동 보완 16종목, 순자산은 src_aum(CA stockanalysis · IN etfbees · TW CMoney · AU reviewetf)또는
+        Yahoo totalAssets 단위 정규화(현지 통화 → aum_currency)로 채운다. IN은 배당률 원천 공백(표시 —).
 
 등급은 각 자산군(그룹) 내부에서 v8 TrendFlow 변형 A(95:5) 점수(z 통계·경계는 백테스트 Train 동결값)로 매긴다.
   - 채권형(bond·kr_bond): '채권형 내 상대 등급(Asset-class relative)'
@@ -18,6 +22,9 @@ AI/반도체/빅테크·미 국채/회사채·금/은/원유·대표 레버리�
 
 `python3 etf_universe.py --check` 로 그룹별 개수(120/60)를 확인한다.
 """
+import json
+import os
+
 
 US_ETFS = [
     # us_equity · index (17)
@@ -222,14 +229,58 @@ KR_ETFS = [
 
 US_GROUPS = ["us_equity", "foreign_equity", "bond", "commodity", "us_leverage"]
 KR_GROUPS = ["kr_equity", "kr_bond", "kr_commodity", "kr_leverage"]
-ALL_GROUPS = US_GROUPS + KR_GROUPS
-LEVERAGE_GROUPS = {"us_leverage", "kr_leverage"}
-BOND_GROUPS = {"bond", "kr_bond"}
-COMMODITY_GROUPS = {"commodity", "kr_commodity"}
 
-# 그룹별 벤치마크(상대강도 RS 보조축 기준)
+# ---------------------------------------------------------------------------
+# 7개국( AU·CA·HK·EU·IN·JP·TW ) — config/etf_meta_global.json (2026-12-29 스캔 권장 정예 355종목)
+# ---------------------------------------------------------------------------
+_GLOBAL_META_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "config", "etf_meta_global.json")
+GLOBAL_ORDER = ["AU", "CA", "HK", "EU", "IN", "JP", "TW"]
+GLOBAL_TARGETS = {"AU": 50, "CA": 50, "HK": 30, "EU": 60, "IN": 45, "JP": 60, "TW": 60}
+GLOBAL_CURRENCY = {"AU": "AUD", "CA": "CAD", "HK": "HKD", "EU": "USD", "IN": "INR", "JP": "JPY", "TW": "TWD"}
+GLOBAL_MARKET_NAME = {
+    "AU": "Australia ETF", "CA": "Canada ETF", "HK": "Hong Kong ETF", "EU": "Europe ETF",
+    "IN": "India ETF", "JP": "Japan ETF", "TW": "Taiwan ETF",
+}
+
+
+def _load_global_meta():
+    if not os.path.exists(_GLOBAL_META_PATH):
+        return {}
+    with open(_GLOBAL_META_PATH, encoding="utf-8") as f:
+        return (json.load(f) or {}).get("markets") or {}
+
+
+GLOBAL_ETFS = _load_global_meta()
+GLOBAL_MARKETS = [mk for mk in GLOBAL_ORDER if GLOBAL_ETFS.get(mk)]
+
+
+def _global_groups(mk):
+    out = []
+    for suffix in ("equity", "bond", "commodity", "leverage"):
+        g = f"{mk.lower()}_{suffix}"
+        if any(e.get("group") == g for e in GLOBAL_ETFS.get(mk, [])):
+            out.append(g)
+    return out
+
+
+GLOBAL_GROUPS = {mk: _global_groups(mk) for mk in GLOBAL_MARKETS}
+ALL_GROUPS = US_GROUPS + KR_GROUPS + [g for mk in GLOBAL_MARKETS for g in GLOBAL_GROUPS[mk]]
+LEVERAGE_GROUPS = {"us_leverage", "kr_leverage"} | {f"{mk.lower()}_leverage" for mk in GLOBAL_MARKETS}
+BOND_GROUPS = {"bond", "kr_bond"} | {f"{mk.lower()}_bond" for mk in GLOBAL_MARKETS}
+COMMODITY_GROUPS = {"commodity", "kr_commodity"} | {f"{mk.lower()}_commodity" for mk in GLOBAL_MARKETS}
+
+# 그룹별 벤치마크(상대강도 RS 보조축 기준) — 7개국: 시장 대표 지수 + 채권·원자재는 글로벌 프록시(AGG · DBC)
 BENCH_US = {"us_equity": "SPY", "foreign_equity": "ACWI", "bond": "AGG", "commodity": "DBC", "us_leverage": "SPY"}
 BENCH_KR = {"kr_equity": "069500", "kr_bond": "114260", "kr_commodity": "411060", "kr_leverage": "069500"}
+BENCH_GLOBAL = {
+    "AU": {"au_equity": "^AXJO", "au_bond": "AGG", "au_commodity": "DBC", "au_leverage": "^AXJO"},
+    "CA": {"ca_equity": "^GSPTSE", "ca_bond": "AGG", "ca_commodity": "DBC", "ca_leverage": "^GSPTSE"},
+    "HK": {"hk_equity": "^HSI", "hk_bond": "AGG", "hk_commodity": "DBC"},
+    "EU": {"eu_equity": "^STOXX50E", "eu_bond": "AGG", "eu_commodity": "DBC"},
+    "IN": {"in_equity": "^NSEI", "in_bond": "AGG", "in_commodity": "DBC"},
+    "JP": {"jp_equity": "^N225", "jp_bond": "AGG", "jp_commodity": "DBC"},
+    "TW": {"tw_equity": "^TWII", "tw_bond": "AGG", "tw_leverage": "^TWII"},
+}
 
 US_INDICES = [
     {"symbol": "^GSPC", "name": "S&P 500", "name_ko": "S&P 500"},
@@ -242,11 +293,39 @@ KR_INDICES = [
     {"symbol": "^KS11", "name": "KOSPI", "name_ko": "코스피"},
     {"symbol": "^KQ11", "name": "KOSDAQ", "name_ko": "코스닥"},
 ]
+GLOBAL_INDICES = {
+    "AU": [{"symbol": "^AXJO", "name": "S&P/ASX 200", "name_ko": "S&P/ASX 200"}],
+    "CA": [{"symbol": "^GSPTSE", "name": "S&P/TSX Composite", "name_ko": "S&P/TSX 종합"}],
+    "HK": [{"symbol": "^HSI", "name": "Hang Seng", "name_ko": "항셍"}],
+    "EU": [
+        {"symbol": "^STOXX50E", "name": "EURO STOXX 50", "name_ko": "유로 스톡스 50"},
+        {"symbol": "^FTSE", "name": "FTSE 100", "name_ko": "FTSE 100"},
+        {"symbol": "^GDAXI", "name": "DAX", "name_ko": "DAX"},
+    ],
+    "IN": [
+        {"symbol": "^NSEI", "name": "NIFTY 50", "name_ko": "니프티 50"},
+        {"symbol": "^BSESN", "name": "BSE SENSEX", "name_ko": "센섹스"},
+    ],
+    "JP": [{"symbol": "^N225", "name": "Nikkei 225", "name_ko": "닛케이 225"}],
+    "TW": [{"symbol": "^TWII", "name": "TAIEX", "name_ko": "대만 가권지수"}],
+}
+
+# 시장별 메타 — name · 보유 종목 수 target · 기본 통화 · 벤치마크 · 지수 · 키(ticker/code)
+MARKET_INFO = {
+    "US": {"name": "US ETF", "target": 120, "currency": "USD", "decimals": 2, "key": "ticker", "groups": US_GROUPS, "bench": BENCH_US, "indices": US_INDICES},
+    "KR": {"name": "KR ETF", "target": 60, "currency": "KRW", "decimals": 0, "key": "code", "groups": KR_GROUPS, "bench": BENCH_KR, "indices": KR_INDICES},
+}
+for _mk in GLOBAL_MARKETS:
+    MARKET_INFO[_mk] = {
+        "name": GLOBAL_MARKET_NAME.get(_mk, f"{_mk} ETF"), "target": GLOBAL_TARGETS.get(_mk, 0),
+        "currency": GLOBAL_CURRENCY.get(_mk, "USD"), "decimals": 2, "key": "ticker",
+        "groups": GLOBAL_GROUPS[_mk], "bench": BENCH_GLOBAL.get(_mk, {}), "indices": GLOBAL_INDICES.get(_mk, []),
+    }
 
 # 10개국 탭 배치 — 본 사이트 site/_src/script.js 의 COUNTRY_ORDER 와 100% 동일
-# (US 먼저, 나머지는 표시 라벨 알파벳순: AU · CA · CN/HK · EU · ID · IN · JP · KR · TW). US·KR만 활성.
+# (US 먼저, 나머지는 표시 라벨 알파벳순: AU · CA · CN/HK · EU · ID · IN · JP · KR · TW). ID만 준비 중.
 MARKET_TABS = ["US", "AU", "CA", "HK", "EU", "ID", "IN", "JP", "KR", "TW"]
-ACTIVE_MARKETS = ["US", "KR"]
+ACTIVE_MARKETS = [t for t in MARKET_TABS if t != "ID"]
 
 GROUP_LABELS = {
     "us_equity": {"ko": "미국주식", "en": "US Equity", "ja": "米国株式", "zh": "美国股票", "id": "Saham AS"},
@@ -259,6 +338,21 @@ GROUP_LABELS = {
     "kr_commodity": {"ko": "원자재", "en": "Commodities", "ja": "コモディティ", "zh": "商品", "id": "Komoditas"},
     "kr_leverage": {"ko": "레버리지·인버스", "en": "Leveraged · Inverse", "ja": "レバレッジ・インバース", "zh": "杠杆·反向", "id": "Leveraged · Inverse"},
 }
+
+_COUNTRY_EQUITY_LABELS = {
+    "AU": {"ko": "호주주식", "en": "Australian Equity", "ja": "オーストラリア株式", "zh": "澳大利亚股票", "id": "Saham Australia"},
+    "CA": {"ko": "캐나다주식", "en": "Canadian Equity", "ja": "カナダ株式", "zh": "加拿大股票", "id": "Saham Kanada"},
+    "HK": {"ko": "홍콩주식", "en": "Hong Kong Equity", "ja": "香港株式", "zh": "香港股票", "id": "Saham Hong Kong"},
+    "EU": {"ko": "유럽주식", "en": "European Equity", "ja": "欧州株式", "zh": "欧洲股票", "id": "Saham Eropa"},
+    "IN": {"ko": "인도주식", "en": "Indian Equity", "ja": "インド株式", "zh": "印度股票", "id": "Saham India"},
+    "JP": {"ko": "일본주식", "en": "Japanese Equity", "ja": "日本株式", "zh": "日本股票", "id": "Saham Jepang"},
+    "TW": {"ko": "대만주식", "en": "Taiwanese Equity", "ja": "台湾株式", "zh": "台湾股票", "id": "Saham Taiwan"},
+}
+for _mk in GLOBAL_MARKETS:
+    GROUP_LABELS[f"{_mk.lower()}_equity"] = _COUNTRY_EQUITY_LABELS.get(_mk, {"ko": f"{_mk}주식", "en": f"{_mk} Equity", "ja": f"{_mk}株式", "zh": f"{_mk}股票", "id": f"Saham {_mk}"})
+    GROUP_LABELS[f"{_mk.lower()}_bond"] = {"ko": "채권형", "en": "Bonds", "ja": "債券", "zh": "债券", "id": "Obligasi"}
+    GROUP_LABELS[f"{_mk.lower()}_commodity"] = {"ko": "원자재형", "en": "Commodities", "ja": "コモディティ", "zh": "商品", "id": "Komoditas"}
+    GROUP_LABELS[f"{_mk.lower()}_leverage"] = {"ko": "레버리지·인버스", "en": "Leveraged · Inverse", "ja": "レバレッジ・インバース", "zh": "杠杆·反向", "id": "Leveraged · Inverse"}
 
 CATEGORY_LABELS = {
     "index": {"ko": "지수", "en": "Index", "ja": "指数", "zh": "指数", "id": "Indeks"},
@@ -276,10 +370,36 @@ CATEGORY_LABELS = {
     "kr_bond": {"ko": "채권·파킹", "en": "Bond · Cash", "ja": "債券・待機", "zh": "债券·现金", "id": "Obligasi · Tunai"},
     "kr_commodity": {"ko": "원자재", "en": "Commodity", "ja": "コモディティ", "zh": "商品", "id": "Komoditas"},
     "kr_leverage": {"ko": "레버리지·인버스", "en": "Leveraged · Inverse", "ja": "レバレッジ・インバース", "zh": "杠杆·反向", "id": "Leveraged · Inverse"},
+    # 7개국 — 주식 지역 태그
+    "au": {"ko": "호주", "en": "Australia", "ja": "オーストラリア", "zh": "澳大利亚", "id": "Australia"},
+    "ca": {"ko": "캐나다", "en": "Canada", "ja": "カナダ", "zh": "加拿大", "id": "Kanada"},
+    "hk": {"ko": "홍콩", "en": "Hong Kong", "ja": "香港", "zh": "香港", "id": "Hong Kong"},
+    "china": {"ko": "중국", "en": "China", "ja": "中国", "zh": "中国", "id": "Tiongkok"},
+    "jp": {"ko": "일본", "en": "Japan", "ja": "日本", "zh": "日本", "id": "Jepang"},
+    "tw": {"ko": "대만", "en": "Taiwan", "ja": "台湾", "zh": "台湾", "id": "Taiwan"},
+    "in": {"ko": "인도", "en": "India", "ja": "インド", "zh": "印度", "id": "India"},
+    "us": {"ko": "미국", "en": "United States", "ja": "米国", "zh": "美国", "id": "Amerika Serikat"},
+    "europe": {"ko": "유럽", "en": "Europe", "ja": "欧州", "zh": "欧洲", "id": "Eropa"},
+    "uk": {"ko": "영국", "en": "United Kingdom", "ja": "英国", "zh": "英国", "id": "Inggris"},
+    "asia": {"ko": "아시아", "en": "Asia", "ja": "アジア", "zh": "亚洲", "id": "Asia"},
+    "world": {"ko": "글로벌", "en": "Global", "ja": "グローバル", "zh": "全球", "id": "Global"},
+    "em": {"ko": "신흥국", "en": "Emerging Markets", "ja": "新興国", "zh": "新兴市场", "id": "Pasar Berkembang"},
+    "other": {"ko": "기타 지역", "en": "Other", "ja": "その他", "zh": "其他", "id": "Lainnya"},
+    # 7개국 — 비주식 세부 유형
+    "cash": {"ko": "현금·파킹", "en": "Cash · Money Market", "ja": "現金・待機", "zh": "现金·货币市场", "id": "Tunai · Pasar Uang"},
+    "bond_gov": {"ko": "국채", "en": "Government Bond", "ja": "国債", "zh": "国债", "id": "Obligasi Negara"},
+    "bond_corp": {"ko": "회사채", "en": "Corporate Bond", "ja": "社債", "zh": "公司债", "id": "Obligasi Korporasi"},
+    "bond_hybrid": {"ko": "하이브리드 채권", "en": "Hybrid Bond", "ja": "ハイブリッド債", "zh": "混合债券", "id": "Obligasi Hibrida"},
+    "reit": {"ko": "리츠·부동산", "en": "REITs · Real Estate", "ja": "REIT・不動産", "zh": "REITs·房地产", "id": "REIT · Properti"},
+    "multi_asset": {"ko": "멀티에셋(올인원)", "en": "Multi-Asset (All-in-One)", "ja": "マルチアセット（オールインワン）", "zh": "多资产（一站式）", "id": "Multi-Aset (All-in-One)"},
+    "crypto": {"ko": "크립토", "en": "Crypto", "ja": "クリプト", "zh": "加密资产", "id": "Kripto"},
+    "miners": {"ko": "광업·금광", "en": "Miners", "ja": "鉱業・金鉱", "zh": "矿业·金矿", "id": "Pertambangan"},
+    "inverse": {"ko": "인버스", "en": "Inverse", "ja": "インバース", "zh": "反向", "id": "Inverse"},
 }
 
 # 자산군별 v8 TrendFlow 변형 A(95:5) 동결 파라미터 — 백테스트 Train(2016~2021) z 통계·등급 경계(Q 85/60/35%)
 #   thr = [S, A, B] 경계, stats = {feature: [mean, std]} (변형 A: 거래량 3피처는 그룹 일별 중앙값으로 나눈 뒤 표준화)
+#   7개국 그룹은 같은 자산군의 동결 파라미터를 공용한다: 주식=foreign_equity · 채권=bond · 원자재=commodity · 레버리지=us_leverage.
 GROUP_PARAMS = {
     'us_equity': {"thr": [71.77, 59.44, 46.84], "stats": {"vr5":[1.0172,0.1876],"tvt":[1.0436,0.3649],"dayvol":[1.0812,0.7018],"abv200":[0.8196,0.3845],"pos250":[79.3098,22.9099],"a50":[0.8112,0.3914]}},
     'foreign_equity': {"thr": [75.77, 59.75, 39.64], "stats": {"vr5":[1.0173,0.1827],"tvt":[1.0391,0.2659],"dayvol":[1.0785,0.444],"abv200":[0.6899,0.4625],"pos250":[67.5264,28.6206],"a50":[0.6858,0.4642]}},
@@ -291,6 +411,11 @@ GROUP_PARAMS = {
     'kr_leverage': {"thr": [77.34, 56.76, 30.18], "stats": {"vr5":[1.0145,0.1831],"tvt":[1.0444,0.3699],"dayvol":[1.0433,0.3863],"abv200":[0.4182,0.4933],"pos250":[39.6845,33.2381],"a50":[0.4326,0.4954]}},
     'kr_commodity': {"thr": [76.44, 58.8, 30.9], "stats": {"vr5":[1.0251,0.2549],"tvt":[1.0731,0.4807],"dayvol":[1.1128,0.6643],"abv200":[0.5226,0.4995],"pos250":[51.0118,29.5938],"a50":[0.5147,0.4998]}},
 }
+for _mk in GLOBAL_MARKETS:
+    GROUP_PARAMS[f"{_mk.lower()}_equity"] = GROUP_PARAMS["foreign_equity"]
+    GROUP_PARAMS[f"{_mk.lower()}_bond"] = GROUP_PARAMS["bond"]
+    GROUP_PARAMS[f"{_mk.lower()}_commodity"] = GROUP_PARAMS["commodity"]
+    GROUP_PARAMS[f"{_mk.lower()}_leverage"] = GROUP_PARAMS["us_leverage"]
 
 GRADE_RANK = {"S": 0, "A": 1, "B": 2, "C": 3}
 V8_FEATURES = ("abv200", "pos250", "a50", "vr5", "tvt", "dayvol")
@@ -314,25 +439,64 @@ def kr_universe():
 
 
 def market_universe(market):
-    return us_universe() if str(market).upper() == "US" else kr_universe()
+    m = str(market).upper()
+    if m == "US":
+        return list(US_ETFS)
+    if m == "KR":
+        return list(KR_ETFS)
+    return [dict(e) for e in GLOBAL_ETFS.get(m, [])]
+
+
+def market_meta(market):
+    """7개국 유니버스 메타 {ticker: {fee, dividend_yield, aum, aum_currency, currency}} (US·KR은 빈 dict → 런타임 메타)."""
+    m = str(market).upper()
+    if m in ("US", "KR"):
+        return {}
+    return {e["ticker"]: e for e in GLOBAL_ETFS.get(m, [])}
 
 
 def ids_of(market):
     m = str(market).upper()
-    return [e["ticker"] for e in US_ETFS] if m == "US" else [e["code"] for e in KR_ETFS]
+    if m == "US":
+        return [e["ticker"] for e in US_ETFS]
+    if m == "KR":
+        return [e["code"] for e in KR_ETFS]
+    return [e["ticker"] for e in GLOBAL_ETFS.get(m, [])]
+
+
+def groups_of(market):
+    return list(MARKET_INFO.get(str(market).upper(), {}).get("groups") or [])
+
+
+def total_expected():
+    return sum(MARKET_INFO[mk]["target"] for mk in ACTIVE_MARKETS)
 
 
 if __name__ == "__main__":
     import sys
     if "--check" in sys.argv:
         ok = True
-        print("US %d종목: " % len(US_ETFS) + " · ".join("%s %d" % (g, sum(1 for e in US_ETFS if e["group"] == g)) for g in US_GROUPS))
-        print("KR %d종목: " % len(KR_ETFS) + " · ".join("%s %d" % (g, sum(1 for e in KR_ETFS if e["group"] == g)) for g in KR_GROUPS))
-        if len(US_ETFS) != 120 or len(KR_ETFS) != 60:
-            ok = False
-            print("  [FAIL] 목표 US 120 / KR 60 불일치")
-        for mk, lst, key in (("US", US_ETFS, "ticker"), ("KR", KR_ETFS, "code")):
+        total = 0
+        for mk in ACTIVE_MARKETS:
+            info = MARKET_INFO[mk]
+            lst = market_universe(mk)
+            key = info["key"]
             ids = [e[key] for e in lst]
+            total += len(lst)
+            gc = " · ".join("%s %d" % (g, sum(1 for e in lst if e["group"] == g)) for g in info["groups"])
+            extra = ""
+            if mk not in ("US", "KR"):
+                nf = sum(1 for e in lst if e.get("fee") is None)
+                nd = sum(1 for e in lst if e.get("dividend_yield") is None)
+                na = sum(1 for e in lst if not e.get("aum"))
+                extra = " · 보수율 %d/%d · 배당 %d/%d · 순자산 %d/%d" % (len(lst) - nf, len(lst), len(lst) - nd, len(lst), len(lst) - na, len(lst))
+                if nf:
+                    ok = False
+                    print("  [FAIL] %s 보수율 누락 %d" % (mk, nf))
+            print("%s %d종목: %s%s" % (mk, len(lst), gc, extra))
+            if len(lst) != info["target"]:
+                ok = False
+                print("  [FAIL] %s 목표 %d종목 불일치 (%d)" % (mk, info["target"], len(lst)))
             if len(ids) != len(set(ids)):
                 ok = False
                 print("  [FAIL] %s 중복 티커" % mk)
@@ -340,10 +504,21 @@ if __name__ == "__main__":
                 if e["group"] not in GROUP_PARAMS:
                     ok = False
                     print("  [FAIL] %s %s 그룹 파라미터 없음: %s" % (mk, e[key], e["group"]))
+                if e["group"] not in info["bench"]:
+                    ok = False
+                    print("  [FAIL] %s %s 벤치마크 없음: %s" % (mk, e[key], e["group"]))
                 if e["cat"] not in CATEGORY_LABELS:
                     ok = False
                     print("  [FAIL] %s %s 카테고리 라벨 없음: %s" % (mk, e[key], e["cat"]))
+                if e["group"] not in GROUP_LABELS:
+                    ok = False
+                    print("  [FAIL] %s %s 그룹 라벨 없음: %s" % (mk, e[key], e["group"]))
+        print("합계: %d종목 (목표 %d)" % (total, total_expected()))
+        if total != total_expected() or total != 535:
+            ok = False
+            print("  [FAIL] 전체 535종목 불일치")
+        print("활성 시장:", ",".join(ACTIVE_MARKETS), "· 준비 중:", ",".join(t for t in MARKET_TABS if t not in ACTIVE_MARKETS))
         print("결과:", "ALL PASS" if ok else "FAIL")
         sys.exit(0 if ok else 1)
     else:
-        print("US", len(US_ETFS), "KR", len(KR_ETFS))
+        print("US", len(US_ETFS), "KR", len(KR_ETFS), "global", {mk: len(GLOBAL_ETFS.get(mk, [])) for mk in GLOBAL_MARKETS})

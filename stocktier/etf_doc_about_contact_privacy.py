@@ -13,11 +13,11 @@ ABOUT = {
         "id": "Tentang Stocktier ETF — Papan Tieri ETF Global yang Dinilai di Dalam Kelas Aset",
     },
     "desc": {
-        "ko": "Stocktier ETF 소개: 미국 120·한국 60 총 180개 ETF를 9개 자산군 내 상대 평가로 매일 S·A·B·C 채점하는 무료 글로벌 ETF 티어보드입니다. 제공 기능, 주식 티어보드(Stocktier Global)와의 차이, 커버리지, 데이터 출처, 운영 원칙을 안내합니다.",
-        "en": "About Stocktier ETF: a free daily tier board that grades 180 ETFs (120 US, 60 Korean) as S·A·B·C inside nine asset classes. Covers what it offers, how it differs from the Stocktier Global stock board, coverage, data sources and principles.",
-        "ja": "Stocktier ETF の紹介：米国120・韓国60の計180本のETFを9つの資産クラス内の相対評価で毎日 S・A・B・C 採点する無料のグローバルETFティアボード。機能、株式ティアボード（Stocktier Global）との違い、カバレッジ、データ出典、運営方針を案内します。",
-        "zh": "关于 Stocktier ETF：在 9 个资产类别内为 180 只 ETF（美国 120、韩国 60）每日评定 S·A·B·C 的免费全球 ETF 分级看板。介绍提供的功能、与股票分级看板（Stocktier Global）的区别、覆盖率、数据来源与运营原则。",
-        "id": "Tentang Stocktier ETF: papan tieri global gratis yang menilai 180 ETF (120 AS, 60 Korea) sebagai S·A·B·C di dalam sembilan kelas aset setiap hari. Mencakup fitur, perbedaan dengan papan saham Stocktier Global, cakupan, sumber data, dan prinsip.",
+        "ko": "Stocktier ETF 소개: 9개국 535개 ETF(미국 120 · 한국 60 · 호주 50 · 캐나다 50 · 홍콩 30 · 유럽 60 · 인도 45 · 일본 60 · 대만 60)를 9개 자산군 내 상대 평가로 매일 S·A·B·C 채점하는 무료 글로벌 ETF 티어보드입니다. 제공 기능, 주식 티어보드(Stocktier Global)와의 차이, 커버리지, 데이터 출처, 운영 원칙을 안내합니다.",
+        "en": "About Stocktier ETF: a free daily tier board that grades 535 ETFs (535 ETFs across nine markets (120 US, 60 Korean, 50 Australian, 50 Canadian, 30 Hong Kong, 60 European, 45 Indian, 60 Japanese, 60 Taiwanese)) as S·A·B·C inside nine asset classes. Covers what it offers, how it differs from the Stocktier Global stock board, coverage, data sources and principles.",
+        "ja": "Stocktier ETF の紹介：9か国535本のETF（9か国535本（米国120・韓国60・豪州50・カナダ50・香港30・欧州60・インド45・日本60・台湾60）・豪州50・カナダ50・香港30・欧州60・インド45・日本60・台湾60）を9つの資産クラス内の相対評価で毎日 S・A・B・C 採点する無料のグローバルETFティアボード。機能、株式ティアボード（Stocktier Global）との違い、カバレッジ、データ出典、運営方針を案内します。",
+        "zh": "关于 Stocktier ETF：在 9 个资产类别内为 535 只 ETF（九国 535 只（美国 120、韩国 60、澳大利亚 50、加拿大 50、香港 30、欧洲 60、印度 45、日本 60、台湾 60））每日评定 S·A·B·C 的免费全球 ETF 分级看板。介绍提供的功能、与股票分级看板（Stocktier Global）的区别、覆盖率、数据来源与运营原则。",
+        "id": "Tentang Stocktier ETF: papan tieri global gratis yang menilai 535 ETF (535 ETF di sembilan pasar (120 AS, 60 Korea, 50 Australia, 50 Kanada, 30 Hong Kong, 60 Eropa, 45 India, 60 Jepang, 60 Taiwan)) sebagai S·A·B·C di dalam sembilan kelas aset setiap hari. Mencakup fitur, perbedaan dengan papan saham Stocktier Global, cakupan, sumber data, dan prinsip.",
     },
     "ld": {
         "@context": "https://schema.org",
@@ -33,9 +33,9 @@ ABOUT["body"]["ko"] = '<a class="doc-crumb" href="/etf/">‹ ETF 티어보드</a
 <div class="doc-hero">
   <div class="doc-eyebrow">ABOUT · 소개</div>
   <h1>Stocktier ETF 소개</h1>
-  <p class="doc-lead">stocktierglobal.com/etf/ 는 미국 120개·한국 60개, 총 180개 ETF를 매 거래일 <b>같은 자산군 안에서</b> 같은 정량 규칙으로 평가해 S·A·B·C 티어와 근거 지표로 정리하는 무료 데일리 ETF 티어보드입니다. 감이나 소문이 아니라, 공개된 가격·거래량·비용·분배 데이터를 누구나 같은 기준으로 볼 수 있게 만드는 것이 목표입니다.</p>
+  <p class="doc-lead">stocktierglobal.com/etf/ 는 9개국 535개 ETF(미국 120 · 한국 60 · 호주 50 · 캐나다 50 · 홍콩 30 · 유럽 60 · 인도 45 · 일본 60 · 대만 60)를 매 거래일 <b>같은 자산군 안에서</b> 같은 정량 규칙으로 평가해 S·A·B·C 티어와 근거 지표로 정리하는 무료 데일리 ETF 티어보드입니다. 감이나 소문이 아니라, 공개된 가격·거래량·비용·분배 데이터를 누구나 같은 기준으로 볼 수 있게 만드는 것이 목표입니다.</p>
   <div class="doc-meta">
-    <span class="pill gold"><b>180 ETFs · 9 asset classes</b></span>
+    <span class="pill gold"><b>535 ETFs · 9 markets</b></span>
     <span class="pill">v8 TrendFlow 변형 A · 95:5</span>
     <span class="pill">한국어·영어·일본어·중국어·인도네시아어</span>
     <span class="pill">무료</span>
@@ -43,7 +43,7 @@ ABOUT["body"]["ko"] = '<a class="doc-crumb" href="/etf/">‹ ETF 티어보드</a
 </div>
 
 <div class="tiles">
-  <div class="dtile"><div class="t-k">Coverage</div><div class="t-v">180</div><div class="t-s">US 120 · KR 60</div></div>
+  <div class="dtile"><div class="t-k">Coverage</div><div class="t-v">535</div><div class="t-s">9 markets · 535</div></div>
   <div class="dtile"><div class="t-k">Asset classes</div><div class="t-v">9</div><div class="t-s">미국 5 · 한국 4</div></div>
   <div class="dtile"><div class="t-k">Indices</div><div class="t-v">7</div><div class="t-s">S&amp;P 500·NASDAQ 100·Dow·Russell 2000·PHLX 반도체·코스피·코스닥</div></div>
   <div class="dtile"><div class="t-k">Languages</div><div class="t-v">5</div><div class="t-s">KO · EN · JA · ZH · ID</div></div>
@@ -51,7 +51,7 @@ ABOUT["body"]["ko"] = '<a class="doc-crumb" href="/etf/">‹ ETF 티어보드</a
 
 <h2>무엇을 제공하나요</h2>
 <ul>
-  <li><b>글로벌 ETF 데일리 티어보드</b> — 180개 ETF를 자산군 내 상대 평가로 100점 기준 채점한 S·A·B·C 티어와 전일 대비 등급 변동(Tier Movers).</li>
+  <li><b>글로벌 ETF 데일리 티어보드</b> — 535개 ETF를 자산군 내 상대 평가로 100점 기준 채점한 S·A·B·C 티어와 전일 대비 등급 변동(Tier Movers).</li>
   <li><b>v8 TrendFlow 스코어카드</b> — 장기 추세 3지표(200일선 위 · 250일 범위 위치 · 50&gt;200)와 거래량·거래대금 3지표(5/20일 거래량 비 · 거래대금 추세 · 당일 거래량 비)에 보조 3축(상대강도·RSI 모멘텀·보수율·배당률 가치)을 5% 더한 5대 통합 점수와 핵심 포인트.</li>
   <li><b>참고 구간(레인지 바)</b> — ATR(14)과 20일 저가·볼린저 하단으로 계산한 하방 이탈·상단 저항·지지 참고대. 표시용 참고선이며 성적표 정산에는 쓰지 않습니다.</li>
   <li><b>스코어카드 PNG 저장</b> — 상세 카드를 등급색 둥근 테두리의 1080×1350 PNG로 저장해 기록·공유할 수 있습니다.</li>
@@ -65,7 +65,7 @@ ABOUT["body"]["ko"] = '<a class="doc-crumb" href="/etf/">‹ ETF 티어보드</a
 <div class="tbl-wrap"><table>
   <thead><tr><th>항목</th><th>Stocktier Global (주식)</th><th>Stocktier ETF (ETF)</th></tr></thead>
   <tbody>
-    <tr><td>커버리지</td><td>10개 시장 672종목(주식+일부 ETF)</td><td>미국 120 · 한국 60 ETF (180)</td></tr>
+    <tr><td>커버리지</td><td>10개 시장 672종목(주식+일부 ETF)</td><td>9개국 535 ETF</td></tr>
     <tr><td>등급 기준</td><td>시장별 분위수(한국·미국 분리)</td><td><b>9개 자산군별</b> 분위수(미국주식·해외주식·채권·원자재·레버리지 등)</td></tr>
     <tr><td>점수 엔진</td><td>v8 TrendFlow 95:5</td><td>v8 TrendFlow <b>변형 A(95:5)</b> — 거래량 3지표를 그룹 일별 중앙값으로 정규화</td></tr>
     <tr><td>가치 축</td><td>업종 상대 PER·PBR</td><td><b>보수율·배당률</b> 자산군 내 순위</td></tr>
@@ -75,8 +75,8 @@ ABOUT["body"]["ko"] = '<a class="doc-crumb" href="/etf/">‹ ETF 티어보드</a
   </tbody>
 </table></div>
 
-<h2>커버리지 — 180개 ETF를 어떻게 골랐나</h2>
-<p>순자산(AUM)·일평균 거래대금·카테고리 균형·대중적 대표성을 함께 반영해 정예 180개를 선별했습니다. 미국 120개는 기존 250개 유니버스의 순자산 91.0%·20일 거래대금 92.4%를, 한국 60개는 100개 중 순자산 87.5%·거래대금 96.5%를 덮습니다.</p>
+<h2>커버리지 — 535개 ETF를 어떻게 골랐나</h2>
+<p>순자산(AUM)·일평균 거래대금·카테고리 균형·대중적 대표성을 함께 반영해 정예 535개를 선별했습니다. 미국 120개는 기존 250개 유니버스의 순자산 91.0%·20일 거래대금 92.4%를, 한국 60개는 100개 중 순자산 87.5%·거래대금 96.5%를 덮습니다.</p>
 <div class="tbl-wrap"><table>
   <thead><tr><th>자산군</th><th class="num">종목 수</th><th>대표 종목 예시</th></tr></thead>
   <tbody>
@@ -91,7 +91,7 @@ ABOUT["body"]["ko"] = '<a class="doc-crumb" href="/etf/">‹ ETF 티어보드</a
     <tr><td>한국 레버리지·인버스</td><td class="num">8</td><td>KODEX 레버리지, KODEX 코스닥150레버리지, KODEX 인버스, KODEX 200선물인버스2X, TIGER 미국나스닥100레버리지, KODEX 2차전지산업레버리지, KODEX 반도체레버리지, TIGER 반도체TOP10레버리지</td></tr>
   </tbody>
 </table></div>
-<p>일본·홍콩/중국·대만·인도·캐나다·호주·유럽·인도네시아 ETF는 국가 탭에 “준비 중”으로 표시되며, 지표 검증과 데이터 수집이 끝난 시장부터 순차적으로 엽니다. 시장·종목이 추가·교체되면 이 페이지와 티어보드에서 안내합니다.</p>
+<p>미국·한국·호주·캐나다·홍콩·유럽·인도·일본·대만 9개국 535개 ETF를 국가 탭에서 바로 볼 수 있습니다. 인도네시아(ID) ETF만 일평균 거래대금이 매우 작아(최상위 ETF도 하루 $1천 미만) 유동성 부족으로 “준비 중”으로 둡니다. 시장·종목이 추가·교체되면 이 페이지와 티어보드에서 안내합니다.</p>
 
 <h2>운영 원칙</h2>
 <div class="two-col">
@@ -113,8 +113,8 @@ ABOUT["body"]["ko"] = '<a class="doc-crumb" href="/etf/">‹ ETF 티어보드</a
 
 <h2>연혁</h2>
 <ul>
-  <li><b>2026-12-29</b> — <b>Stocktier ETF 오픈.</b> v8 TrendFlow 변형 A(95:5) 엔진, 180개 ETF(미국 120·한국 60)를 9개 자산군 내 상대 평가로 채점. 성적표 LIVE·복리·절세 계산기·산출 방법론·가이드·용어사전·소개·문의·개인정보처리방침 5개국어 제공.</li>
-  <li><b>이전 준비 과정</b> — 10년 ETF 데이터로 지표 10여 버전을 비교 검증(OOS), 자산군 내 상대 평가와 120거래일·레버리지 60거래일 정산 규칙 확정, 유니버스를 350종목에서 정예 180종목으로 압축.</li>
+  <li><b>2026-12-29</b> — <b>Stocktier ETF 오픈.</b> v8 TrendFlow 변형 A(95:5) 엔진, 535개 ETF(9개국 535개(미국 120·한국 60·호주 50·캐나다 50·홍콩 30·유럽 60·인도 45·일본 60·대만 60))를 9개 자산군 내 상대 평가로 채점. 성적표 LIVE·복리·절세 계산기·산출 방법론·가이드·용어사전·소개·문의·개인정보처리방침 5개국어 제공.</li>
+  <li><b>이전 준비 과정</b> — 10년 ETF 데이터로 지표 10여 버전을 비교 검증(OOS), 자산군 내 상대 평가와 120거래일·레버리지 60거래일 정산 규칙 확정, 유니버스를 350종목에서 정예 535종목으로 압축.</li>
 </ul>
 
 <h2>왜 ETF를 이렇게 평가하나 — 지수·비용·추세의 세 관점</h2>
@@ -149,7 +149,7 @@ ABOUT["body"]["ko"] = '<a class="doc-crumb" href="/etf/">‹ ETF 티어보드</a
   <details><summary>Stocktier ETF는 무료인가요?</summary><div class="faq-a">네. 티어보드·상세 카드·스코어카드 PNG·성적표·계산기·가이드·용어사전 모두 무료입니다. 유료 등급이나 순위 상품은 운영하지 않으며, 운영 비용은 광고·제휴로 충당합니다. 광고와 점수·등급 계산은 완전히 분리되어 있습니다.</div></details>
   <details><summary>하루에 몇 번 갱신되나요?</summary><div class="faq-a">각 시장 정규장 종가 후 배치로 한 번 갱신합니다. 한국은 오후 3시 30분 마감 후, 미국은 서머타임 기준 오전 6시 경 마감 후 반영되며, 휴장일에는 직전 최신 종가일을 유지합니다.</div></details>
   <details><summary>왜 한국 ETF에는 S등급이 없나요?</summary><div class="faq-a">등급 경계는 학습 기간 분포에서 정해진 고정값입니다. 2026-12-28 기준 한국 ETF 60개 중 S는 0개였는데, 이는 한국 ETF의 추세·거래대금 점수 분포가 그날 경계를 넘을 만큼 강하지 않았다는 뜻입니다. 경계를 억지로 낮춰 S를 만들지 않습니다.</div></details>
-  <details><summary>티커를 추가해 주실 수 있나요?</summary><div class="faq-a">제안은 <a href="/etf/contact/">문의</a>로 받습니다. 순자산·거래대금·카테고리 균형과 대표성을 기준으로 검토하며, 추가·교체 시 이 페이지와 티어보드에서 공지합니다. 일본·홍콩·대만·인도 등 다른 시장 ETF는 준비 중입니다.</div></details>
+  <details><summary>티커를 추가해 주실 수 있나요?</summary><div class="faq-a">제안은 <a href="/etf/contact/">문의</a>로 받습니다. 순자산·거래대금·카테고리 균형과 대표성을 기준으로 검토하며, 추가·교체 시 이 페이지와 티어보드에서 공지합니다. 미국·한국을 포함해 호주·캐나다·홍콩·유럽·인도·일본·대만까지 9개국 535개 ETF를 다룹니다(인도네시아 ID만 유동성 부족으로 준비 중).</div></details>
   <details><summary>점수와 등급은 투자 권유인가요?</summary><div class="faq-a">아닙니다. 공개 시세로 계산한 정량 참고치이며 매매 추천·투자 자문이 아닙니다. 과거 성적과 백테스트는 미래 수익을 보장하지 않으며, 투자 판단과 책임은 투자자 본인에게 있습니다.</div></details>
 </div>
 
@@ -166,9 +166,9 @@ ABOUT["body"]["en"] = '<a class="doc-crumb" href="/etf/">‹ ETF tier board</a>'
 <div class="doc-hero">
   <div class="doc-eyebrow">ABOUT</div>
   <h1>About Stocktier ETF</h1>
-  <p class="doc-lead">stocktierglobal.com/etf/ is a free daily ETF tier board that scores 180 exchange-traded funds — 120 US and 60 Korean — each trading day with one quantitative rule set <b>inside each asset class</b>, and lays them out as S·A·B·C tiers with supporting indicators. The goal is simple: let anyone see public price, volume, cost and distribution data by the same standard rather than by tips or gut feel.</p>
+  <p class="doc-lead">stocktierglobal.com/etf/ is a free daily ETF tier board that scores 535 exchange-traded funds — 535 ETFs across nine markets (120 US, 60 Korean, 50 Australian, 50 Canadian, 30 Hong Kong, 60 European, 45 Indian, 60 Japanese, 60 Taiwanese) — each trading day with one quantitative rule set <b>inside each asset class</b>, and lays them out as S·A·B·C tiers with supporting indicators. The goal is simple: let anyone see public price, volume, cost and distribution data by the same standard rather than by tips or gut feel.</p>
   <div class="doc-meta">
-    <span class="pill gold"><b>180 ETFs · 9 asset classes</b></span>
+    <span class="pill gold"><b>535 ETFs · 9 markets</b></span>
     <span class="pill">v8 TrendFlow variant A · 95:5</span>
     <span class="pill">English · 한국어 · 日本語 · 中文 · Bahasa Indonesia</span>
     <span class="pill">Free</span>
@@ -176,7 +176,7 @@ ABOUT["body"]["en"] = '<a class="doc-crumb" href="/etf/">‹ ETF tier board</a>'
 </div>
 
 <div class="tiles">
-  <div class="dtile"><div class="t-k">Coverage</div><div class="t-v">180</div><div class="t-s">US 120 · KR 60</div></div>
+  <div class="dtile"><div class="t-k">Coverage</div><div class="t-v">535</div><div class="t-s">9 markets · 535</div></div>
   <div class="dtile"><div class="t-k">Asset classes</div><div class="t-v">9</div><div class="t-s">5 US · 4 Korean</div></div>
   <div class="dtile"><div class="t-k">Indices</div><div class="t-v">7</div><div class="t-s">S&amp;P 500 · NASDAQ 100 · Dow · Russell 2000 · PHLX Semiconductor · KOSPI · KOSDAQ</div></div>
   <div class="dtile"><div class="t-k">Languages</div><div class="t-v">5</div><div class="t-s">KO · EN · JA · ZH · ID</div></div>
@@ -184,7 +184,7 @@ ABOUT["body"]["en"] = '<a class="doc-crumb" href="/etf/">‹ ETF tier board</a>'
 
 <h2>What it offers</h2>
 <ul>
-  <li><b>Global ETF daily tier board</b> — 180 ETFs scored 0–100 inside their asset class, graded S·A·B·C, with tier movers versus the previous close.</li>
+  <li><b>Global ETF daily tier board</b> — 535 ETFs scored 0–100 inside their asset class, graded S·A·B·C, with tier movers versus the previous close.</li>
   <li><b>v8 TrendFlow scorecard</b> — five unified scores from three trend features (above 200-day MA · 250-day range position · 50&gt;200), three volume/turnover features (5d/20d volume ratio · turnover trend · today's volume ratio) and a 5% auxiliary layer (relative strength, RSI momentum, expense-ratio and dividend-yield value), plus key points.</li>
   <li><b>Reference range bar</b> — exit and resistance from ATR(14), support zone from the 20-day low and the lower Bollinger band. Display only; it never settles the track record.</li>
   <li><b>Scorecard PNG</b> — save the detail card as a 1080×1350 PNG with a rounded, grade-coloured border for records and sharing.</li>
@@ -198,7 +198,7 @@ ABOUT["body"]["en"] = '<a class="doc-crumb" href="/etf/">‹ ETF tier board</a>'
 <div class="tbl-wrap"><table>
   <thead><tr><th>Item</th><th>Stocktier Global (stocks)</th><th>Stocktier ETF</th></tr></thead>
   <tbody>
-    <tr><td>Coverage</td><td>672 names across 10 markets (stocks + some ETFs)</td><td>120 US + 60 Korean ETFs (180)</td></tr>
+    <tr><td>Coverage</td><td>672 names across 10 markets (stocks + some ETFs)</td><td>535 ETFs across nine markets</td></tr>
     <tr><td>Grade basis</td><td>Percentiles by market (Korea and US separately)</td><td><b>Percentiles by 9 asset classes</b> (US equity, international, bonds, commodities, leverage …)</td></tr>
     <tr><td>Score engine</td><td>v8 TrendFlow 95:5</td><td>v8 TrendFlow <b>variant A (95:5)</b> — the three volume features normalised by the group's daily median</td></tr>
     <tr><td>Value axis</td><td>Sector-relative P/E and P/B</td><td><b>Expense ratio and dividend yield</b> rank inside the asset class</td></tr>
@@ -208,8 +208,8 @@ ABOUT["body"]["en"] = '<a class="doc-crumb" href="/etf/">‹ ETF tier board</a>'
   </tbody>
 </table></div>
 
-<h2>Coverage — how the 180 ETFs were chosen</h2>
-<p>The elite 180 combine net assets (AUM), average daily turnover, category balance and recognisability. The 120 US funds cover 91.0% of the previous 250-name universe's AUM and 92.4% of its 20-day turnover; the 60 Korean funds cover 87.5% of AUM and 96.5% of turnover of the previous 100.</p>
+<h2>Coverage — how the 535 ETFs were chosen</h2>
+<p>The elite 535 combine net assets (AUM), average daily turnover, category balance and recognisability. The 120 US funds cover 91.0% of the previous 250-name universe's AUM and 92.4% of its 20-day turnover; the 60 Korean funds cover 87.5% of AUM and 96.5% of turnover of the previous 100.</p>
 <div class="tbl-wrap"><table>
   <thead><tr><th>Asset class</th><th class="num">Count</th><th>Examples</th></tr></thead>
   <tbody>
@@ -224,7 +224,7 @@ ABOUT["body"]["en"] = '<a class="doc-crumb" href="/etf/">‹ ETF tier board</a>'
     <tr><td>Korea Leveraged · Inverse</td><td class="num">8</td><td>KODEX Leverage, KODEX KOSDAQ 150 Leverage, KODEX Inverse, KODEX 200 Futures Inverse 2X, TIGER US Nasdaq 100 Leverage, KODEX Battery Industry Leverage, KODEX Semiconductor Leverage, TIGER Semiconductor TOP 10 Leverage</td></tr>
   </tbody>
 </table></div>
-<p>ETFs for Japan, Hong Kong/China, Taiwan, India, Canada, Australia, Europe and Indonesia appear as “soon” on the country tabs and will open one by one once their indicator validation and data collection are complete. Additions or replacements will be announced on this page and on the board.</p>
+<p>ETFs from nine markets — the US, Korea, Australia, Canada, Hong Kong, Europe, India, Japan and Taiwan — are live on the country tabs (535 funds in total). Indonesia (ID) alone stays marked “soon” because its most liquid ETFs trade under US$1,000 a day. Additions or replacements will be announced on this page and on the board.</p>
 
 <h2>Principles</h2>
 <div class="two-col">
@@ -246,8 +246,8 @@ ABOUT["body"]["en"] = '<a class="doc-crumb" href="/etf/">‹ ETF tier board</a>'
 
 <h2>History</h2>
 <ul>
-  <li><b>2026-12-29</b> — <b>Stocktier ETF opened.</b> v8 TrendFlow variant A (95:5), 180 ETFs (120 US, 60 Korean) graded inside nine asset classes, with Track Record LIVE, compound &amp; tax calculator, methodology, guides, glossary, about, contact and privacy in five languages.</li>
-  <li><b>Preparation</b> — about ten indicator variants backtested out of sample on ten years of ETF data, asset-class relative grading and 120-day (leverage 60-day) settlement fixed, and the universe compressed from 350 names to an elite 180.</li>
+  <li><b>2026-12-29</b> — <b>Stocktier ETF opened.</b> v8 TrendFlow variant A (95:5), 535 ETFs (535 ETFs across nine markets (120 US, 60 Korean, 50 Australian, 50 Canadian, 30 Hong Kong, 60 European, 45 Indian, 60 Japanese, 60 Taiwanese)) graded inside nine asset classes, with Track Record LIVE, compound &amp; tax calculator, methodology, guides, glossary, about, contact and privacy in five languages.</li>
+  <li><b>Preparation</b> — about ten indicator variants backtested out of sample on ten years of ETF data, asset-class relative grading and 120-day (leverage 60-day) settlement fixed, and the universe compressed from 350 names to an elite 535.</li>
 </ul>
 
 <div class="doc-cta">
@@ -263,23 +263,23 @@ ABOUT["body"]["ja"] = '<a class="doc-crumb" href="/etf/">‹ ETFティアボー�
 <div class="doc-hero">
   <div class="doc-eyebrow">ABOUT</div>
   <h1>Stocktier ETF 紹介</h1>
-  <p class="doc-lead">stocktierglobal.com/etf/ は米国120本・韓国60本、計180本のETFを毎取引日、<b>同じ資産クラスの中で</b>同じ定量ルールで評価し S・A・B・C のティアと根拠指標にまとめる無料のデイリーETFティアボードです。公開された価格・出来高・コスト・分配データを誰もが同じ基準で見られるようにすることが目標です。</p>
+  <p class="doc-lead">stocktierglobal.com/etf/ は9か国535本のETF（9か国535本（米国120・韓国60・豪州50・カナダ50・香港30・欧州60・インド45・日本60・台湾60）・豪州50・カナダ50・香港30・欧州60・インド45・日本60・台湾60）を毎取引日、<b>同じ資産クラスの中で</b>同じ定量ルールで評価し S・A・B・C のティアと根拠指標にまとめる無料のデイリーETFティアボードです。公開された価格・出来高・コスト・分配データを誰もが同じ基準で見られるようにすることが目標です。</p>
   <div class="doc-meta">
-    <span class="pill gold"><b>180 ETFs · 9 asset classes</b></span>
+    <span class="pill gold"><b>535 ETFs · 9 markets</b></span>
     <span class="pill">v8 TrendFlow 変形A · 95:5</span>
     <span class="pill">韓国語・英語・日本語・中国語・インドネシア語</span>
     <span class="pill">無料</span>
   </div>
 </div>
 <div class="tiles">
-  <div class="dtile"><div class="t-k">Coverage</div><div class="t-v">180</div><div class="t-s">US 120 · KR 60</div></div>
+  <div class="dtile"><div class="t-k">Coverage</div><div class="t-v">535</div><div class="t-s">9 markets · 535</div></div>
   <div class="dtile"><div class="t-k">Asset classes</div><div class="t-v">9</div><div class="t-s">米国5 · 韓国4</div></div>
   <div class="dtile"><div class="t-k">Indices</div><div class="t-v">7</div><div class="t-s">S&amp;P 500・NASDAQ 100・Dow・Russell 2000・PHLX 半導体・KOSPI・KOSDAQ</div></div>
   <div class="dtile"><div class="t-k">Languages</div><div class="t-v">5</div><div class="t-s">KO · EN · JA · ZH · ID</div></div>
 </div>
 <h2>提供しているもの</h2>
 <ul>
-  <li><b>グローバル ETF デイリーティアボード</b> — 180本を資産クラス内相対評価で100点基準採点した S・A・B・C と前日比のティア変動。</li>
+  <li><b>グローバル ETF デイリーティアボード</b> — 535本を資産クラス内相対評価で100点基準採点した S・A・B・C と前日比のティア変動。</li>
   <li><b>v8 TrendFlow スコアカード</b> — 長期トレンド3指標・出来高/売買代金3指標に補助3軸（相対強度・RSI・信託報酬・配当利回り）を5%混ぜた5大統合スコアと主なポイント。</li>
   <li><b>参考レンジ</b> — ATR(14)と20日安値・ボリンジャー下限による下値離脱・上値抵抗・サポート帯。表示用で実績精算には使いません。</li>
   <li><b>スコアカード PNG</b> — 詳細カードをティア色の丸い枠付き 1080×1350 PNG として保存可能。</li>
@@ -291,7 +291,7 @@ ABOUT["body"]["ja"] = '<a class="doc-crumb" href="/etf/">‹ ETFティアボー�
 <div class="tbl-wrap"><table>
   <thead><tr><th>項目</th><th>Stocktier Global（株式）</th><th>Stocktier ETF</th></tr></thead>
   <tbody>
-    <tr><td>カバレッジ</td><td>10市場 672銘柄</td><td>米国120・韓国60 ETF（180）</td></tr>
+    <tr><td>カバレッジ</td><td>10市場 672銘柄</td><td>9か国 535 ETF</td></tr>
     <tr><td>評価基準</td><td>市場別分位（韓国・米国を分離）</td><td><b>9資産クラス別</b>分位</td></tr>
     <tr><td>エンジン</td><td>v8 TrendFlow 95:5</td><td>v8 TrendFlow <b>変形A（95:5）</b></td></tr>
     <tr><td>バリュー軸</td><td>業種相対 PER・PBR</td><td><b>信託報酬・配当利回り</b>のクラス内順位</td></tr>
@@ -300,8 +300,8 @@ ABOUT["body"]["ja"] = '<a class="doc-crumb" href="/etf/">‹ ETFティアボー�
     <tr><td>追加機能</td><td>コミュニティ投票・コメント</td><td>複利・節税シミュレーター、節税口座ガイド</td></tr>
   </tbody>
 </table></div>
-<h2>カバレッジ — 180本の選び方</h2>
-<p>純資産（AUM）・平均売買代金・カテゴリ均衡・大衆的な代表性を考慮し精鋭180本を選びました。米国120本は従来250本のAUM 91.0%・売買代金 92.4%を、韓国60本は100本のAUM 87.5%・売買代金 96.5%をカバーします。日本・香港/中国・台湾・インド・カナダ・オーストラリア・欧州・インドネシアは「準備中」で、検証とデータ収集が終わった市場から順に有効化します。</p>
+<h2>カバレッジ — 535本の選び方</h2>
+<p>純資産（AUM）・平均売買代金・カテゴリ均衡・大衆的な代表性を考慮し精鋭535本を選びました。米国120本は従来250本のAUM 91.0%・売買代金 92.4%を、韓国60本は100本のAUM 87.5%・売買代金 96.5%をカバーします。米国・韓国・豪州・カナダ・香港・欧州・インド・日本・台湾の9か国・535本を利用できます。インドネシア（ID）のみ流動性不足のため「準備中」としています。</p>
 <h2>運営方針</h2>
 <div class="two-col">
   <div class="mini-card"><b>① 資産クラス内の相対評価</b><p>債券ETFを株式ETFと並べません。すべてのティアは同クラス内の相対位置で、カードに基準を明記します。</p></div>
@@ -318,8 +318,8 @@ ABOUT["body"]["ja"] = '<a class="doc-crumb" href="/etf/">‹ ETFティアボー�
 </ul>
 <h2>沿革</h2>
 <ul>
-  <li><b>2026-12-29</b> — <b>Stocktier ETF 公開。</b>v8 TrendFlow 変形A（95:5）、180本（米国120・韓国60）、9資産クラス内相対評価、実績LIVE・複利節税シミュレーター・方法論・ガイド・用語集・紹介・お問い合わせ・プライバシーを5言語で。</li>
-  <li><b>準備</b> — 10年のETFデータで指標10版を OOS 検証、資産クラス内相対評価と120日（レバレッジ60日）精算を確定、ユニバースを350本から精鋭180本に圧縮。</li>
+  <li><b>2026-12-29</b> — <b>Stocktier ETF 公開。</b>v8 TrendFlow 変形A（95:5）、535本（9か国535本（米国120・韓国60・豪州50・カナダ50・香港30・欧州60・インド45・日本60・台湾60））、9資産クラス内相対評価、実績LIVE・複利節税シミュレーター・方法論・ガイド・用語集・紹介・お問い合わせ・プライバシーを5言語で。</li>
+  <li><b>準備</b> — 10年のETFデータで指標10版を OOS 検証、資産クラス内相対評価と120日（レバレッジ60日）精算を確定、ユニバースを350本から精鋭535本に圧縮。</li>
 </ul>
 <h2>なぜこのように ETF を評価するのか</h2>
 <p>ETF は株式と異なります。1つの ETF が数百銘柄を抱えるため、「この会社は安いか」よりも<b>「このバスケットは今どんな状態か」「いくらで買うのか」</b>が重要です。Stocktier ETF は三つの視点で見ます。</p>
@@ -357,23 +357,23 @@ ABOUT["body"]["zh"] = '<a class="doc-crumb" href="/etf/">‹ ETF 分级看板</a
 <div class="doc-hero">
   <div class="doc-eyebrow">ABOUT</div>
   <h1>关于 Stocktier ETF</h1>
-  <p class="doc-lead">stocktierglobal.com/etf/ 是一个免费的每日 ETF 分级看板：每个交易日用同一套定量规则，在<b>各自资产类别内部</b>为 180 只 ETF（美国 120、韩国 60）评分，并给出 S·A·B·C 分级与依据指标。目标是让公开的价格、成交量、成本与分配数据都能用同一标准被任何人看到。</p>
+  <p class="doc-lead">stocktierglobal.com/etf/ 是一个免费的每日 ETF 分级看板：每个交易日用同一套定量规则，在<b>各自资产类别内部</b>为 535 只 ETF（九国 535 只（美国 120、韩国 60、澳大利亚 50、加拿大 50、香港 30、欧洲 60、印度 45、日本 60、台湾 60））评分，并给出 S·A·B·C 分级与依据指标。目标是让公开的价格、成交量、成本与分配数据都能用同一标准被任何人看到。</p>
   <div class="doc-meta">
-    <span class="pill gold"><b>180 ETFs · 9 asset classes</b></span>
+    <span class="pill gold"><b>535 ETFs · 9 markets</b></span>
     <span class="pill">v8 TrendFlow 变体A · 95:5</span>
     <span class="pill">韩语·英语·日语·中文·印尼语</span>
     <span class="pill">免费</span>
   </div>
 </div>
 <div class="tiles">
-  <div class="dtile"><div class="t-k">Coverage</div><div class="t-v">180</div><div class="t-s">US 120 · KR 60</div></div>
+  <div class="dtile"><div class="t-k">Coverage</div><div class="t-v">535</div><div class="t-s">9 markets · 535</div></div>
   <div class="dtile"><div class="t-k">Asset classes</div><div class="t-v">9</div><div class="t-s">美国 5 · 韩国 4</div></div>
   <div class="dtile"><div class="t-k">Indices</div><div class="t-v">7</div><div class="t-s">S&amp;P 500·NASDAQ 100·Dow·Russell 2000·PHLX 半导体·KOSPI·KOSDAQ</div></div>
   <div class="dtile"><div class="t-k">Languages</div><div class="t-v">5</div><div class="t-s">KO · EN · JA · ZH · ID</div></div>
 </div>
 <h2>提供什么</h2>
 <ul>
-  <li><b>全球 ETF 每日分级看板</b> — 180 只 ETF 按资产类别内相对评价以 100 分制评分，给出 S·A·B·C 与前收盘分级变动。</li>
+  <li><b>全球 ETF 每日分级看板</b> — 535 只 ETF 按资产类别内相对评价以 100 分制评分，给出 S·A·B·C 与前收盘分级变动。</li>
   <li><b>v8 TrendFlow 记分卡</b> — 三大趋势指标与三大成交量·成交额指标，再加 5% 辅助三轴（相对强度·RSI·费率与股息率估值）构成的五大综合评分与要点。</li>
   <li><b>参考区间（区间条）</b> — 以 ATR(14) 与 20 日最低、布林带下轨计算下行离场·上方阻力·支撑参考区。仅作展示，不用于战绩结算。</li>
   <li><b>记分卡 PNG</b> — 可将详情卡保存为带分级色圆角边框的 1080×1350 PNG。</li>
@@ -385,7 +385,7 @@ ABOUT["body"]["zh"] = '<a class="doc-crumb" href="/etf/">‹ ETF 分级看板</a
 <div class="tbl-wrap"><table>
   <thead><tr><th>项目</th><th>Stocktier Global（股票）</th><th>Stocktier ETF</th></tr></thead>
   <tbody>
-    <tr><td>覆盖</td><td>10 个市场 672 只</td><td>美国 120 · 韩国 60 ETF（180）</td></tr>
+    <tr><td>覆盖</td><td>10 个市场 672 只</td><td>九国 535 ETF</td></tr>
     <tr><td>分级依据</td><td>按市场分位（韩国·美国分开）</td><td><b>按 9 个资产类别</b>分位</td></tr>
     <tr><td>评分引擎</td><td>v8 TrendFlow 95:5</td><td>v8 TrendFlow <b>变体A（95:5）</b></td></tr>
     <tr><td>估值轴</td><td>行业相对 PER·PBR</td><td><b>费率·股息率</b>在类别内排名</td></tr>
@@ -394,8 +394,8 @@ ABOUT["body"]["zh"] = '<a class="doc-crumb" href="/etf/">‹ ETF 分级看板</a
     <tr><td>附加功能</td><td>社区投票·评论</td><td>复利与节税计算器、节税账户指南</td></tr>
   </tbody>
 </table></div>
-<h2>覆盖 — 180 只如何选出</h2>
-<p>综合净资产（AUM）、日均成交额、类别均衡与代表性选出精选 180 只。美国 120 只覆盖原 250 只的净资产 91.0%·20 日成交额 92.4%；韩国 60 只覆盖原 100 只的 87.5%·96.5%。日本·香港/中国·台湾·印度·加拿大·澳大利亚·欧洲·印度尼西亚在国家标签中显示“即将上线”，完成验证与数据收集后依次启用。</p>
+<h2>覆盖 — 535 只如何选出</h2>
+<p>综合净资产（AUM）、日均成交额、类别均衡与代表性选出精选 535 只。美国 120 只覆盖原 250 只的净资产 91.0%·20 日成交额 92.4%；韩国 60 只覆盖原 100 只的 87.5%·96.5%。美国、韩国、澳大利亚、加拿大、香港、欧洲、印度、日本、台湾九个市场共 535 只 ETF 已上线；仅印度尼西亚（ID）因流动性不足保留“即将上线”。</p>
 <h2>运营原则</h2>
 <div class="two-col">
   <div class="mini-card"><b>① 资产类别内相对评价</b><p>债券 ETF 从不与股票 ETF 混排。所有分级都是同类内的相对位置，卡片上写明参照。</p></div>
@@ -412,8 +412,8 @@ ABOUT["body"]["zh"] = '<a class="doc-crumb" href="/etf/">‹ ETF 分级看板</a
 </ul>
 <h2>沿革</h2>
 <ul>
-  <li><b>2026-12-29</b> — <b>Stocktier ETF 上线。</b>v8 TrendFlow 变体A（95:5）、180 只（美国 120·韩国 60）、9 个资产类别内相对评价，战绩 LIVE·复利节税计算器·方法论·指南·词典·介绍·联系·隐私政策五种语言。</li>
-  <li><b>准备</b> — 用十年 ETF 数据样本外验证约十个指标版本，确定资产类别内相对评价与 120 日（杠杆 60 日）结算，并把标的池从 350 只压缩为精选 180 只。</li>
+  <li><b>2026-12-29</b> — <b>Stocktier ETF 上线。</b>v8 TrendFlow 变体A（95:5）、535 只（美国 120·韩国 60）、9 个资产类别内相对评价，战绩 LIVE·复利节税计算器·方法论·指南·词典·介绍·联系·隐私政策五种语言。</li>
+  <li><b>准备</b> — 用十年 ETF 数据样本外验证约十个指标版本，确定资产类别内相对评价与 120 日（杠杆 60 日）结算，并把标的池从 350 只压缩为精选 535 只。</li>
 </ul>
 <h2>为什么这样评价 ETF</h2>
 <p>ETF 与股票不同：一只 ETF 持有数百只标的，比起“这家公司便宜吗”，<b>“这个篮子现在状态如何”</b>与<b>“以什么成本持有”</b>更重要。Stocktier ETF 从三个视角观察。</p>
@@ -451,23 +451,23 @@ ABOUT["body"]["id"] = '<a class="doc-crumb" href="/etf/">‹ Papan tieri ETF</a>
 <div class="doc-hero">
   <div class="doc-eyebrow">ABOUT</div>
   <h1>Tentang Stocktier ETF</h1>
-  <p class="doc-lead">stocktierglobal.com/etf/ adalah papan tieri ETF harian gratis yang menilai 180 ETF — 120 AS dan 60 Korea — setiap hari bursa dengan satu aturan kuantitatif <b>di dalam masing-masing kelas asetnya</b>, lalu menyajikannya sebagai tieri S·A·B·C beserta indikator pendukung. Tujuannya sederhana: publik dapat melihat data harga, volume, biaya, dan distribusi dengan standar yang sama, bukan dari rumor atau feeling.</p>
+  <p class="doc-lead">stocktierglobal.com/etf/ adalah papan tieri ETF harian gratis yang menilai 535 ETF — 535 ETF di sembilan pasar (535 ETF di sembilan pasar (120 AS, 60 Korea, 50 Australia, 50 Kanada, 30 Hong Kong, 60 Eropa, 45 India, 60 Jepang, 60 Taiwan), 50 Australia, 50 Kanada, 30 Hong Kong, 60 Eropa, 45 India, 60 Jepang, 60 Taiwan) — setiap hari bursa dengan satu aturan kuantitatif <b>di dalam masing-masing kelas asetnya</b>, lalu menyajikannya sebagai tieri S·A·B·C beserta indikator pendukung. Tujuannya sederhana: publik dapat melihat data harga, volume, biaya, dan distribusi dengan standar yang sama, bukan dari rumor atau feeling.</p>
   <div class="doc-meta">
-    <span class="pill gold"><b>180 ETFs · 9 asset classes</b></span>
+    <span class="pill gold"><b>535 ETFs · 9 markets</b></span>
     <span class="pill">v8 TrendFlow varian A · 95:5</span>
     <span class="pill">Korea · Inggris · Jepang · Mandarin · Indonesia</span>
     <span class="pill">Gratis</span>
   </div>
 </div>
 <div class="tiles">
-  <div class="dtile"><div class="t-k">Coverage</div><div class="t-v">180</div><div class="t-s">US 120 · KR 60</div></div>
+  <div class="dtile"><div class="t-k">Coverage</div><div class="t-v">535</div><div class="t-s">9 markets · 535</div></div>
   <div class="dtile"><div class="t-k">Asset classes</div><div class="t-v">9</div><div class="t-s">5 AS · 4 Korea</div></div>
   <div class="dtile"><div class="t-k">Indices</div><div class="t-v">7</div><div class="t-s">S&amp;P 500 · NASDAQ 100 · Dow · Russell 2000 · PHLX Semiconductor · KOSPI · KOSDAQ</div></div>
   <div class="dtile"><div class="t-k">Languages</div><div class="t-v">5</div><div class="t-s">KO · EN · JA · ZH · ID</div></div>
 </div>
 <h2>Isi layanan</h2>
 <ul>
-  <li><b>Papan tieri ETF harian global</b> — 180 ETF dinilai 0–100 di dalam kelas asetnya, bertieri S·A·B·C, dengan pergerakan tieri dibanding penutupan sebelumnya.</li>
+  <li><b>Papan tieri ETF harian global</b> — 535 ETF dinilai 0–100 di dalam kelas asetnya, bertieri S·A·B·C, dengan pergerakan tieri dibanding penutupan sebelumnya.</li>
   <li><b>Kartu skor v8 TrendFlow</b> — lima skor terpadu dari tiga fitur tren, tiga fitur volume/nilai, dan lapisan tambahan 5% (kekuatan relatif, momentum RSI, valuasi rasio biaya·dividen), plus poin utama.</li>
   <li><b>Bilah rentang referensi</b> — exit dan resistance dari ATR(14), zona support dari terendah 20 hari dan lower Bollinger band. Hanya tampilan; tidak dipakai menyelesaikan rekam jejak.</li>
   <li><b>PNG kartu skor</b> — simpan kartu detail sebagai PNG 1080×1350 dengan bingkai sudut membulat berwarna tieri.</li>
@@ -479,7 +479,7 @@ ABOUT["body"]["id"] = '<a class="doc-crumb" href="/etf/">‹ Papan tieri ETF</a>
 <div class="tbl-wrap"><table>
   <thead><tr><th>Item</th><th>Stocktier Global (saham)</th><th>Stocktier ETF</th></tr></thead>
   <tbody>
-    <tr><td>Cakupan</td><td>672 nama di 10 pasar</td><td>120 AS + 60 Korea ETF (180)</td></tr>
+    <tr><td>Cakupan</td><td>672 nama di 10 pasar</td><td>535 ETF di sembilan pasar</td></tr>
     <tr><td>Dasar peringkat</td><td>Persentil per pasar</td><td><b>Persentil per 9 kelas aset</b></td></tr>
     <tr><td>Mesin skor</td><td>v8 TrendFlow 95:5</td><td>v8 TrendFlow <b>varian A (95:5)</b></td></tr>
     <tr><td>Sumbu valuasi</td><td>PER·PBR relatif sektor</td><td><b>Rasio biaya·imbal hasil dividen</b> peringkat di kelas</td></tr>
@@ -488,8 +488,8 @@ ABOUT["body"]["id"] = '<a class="doc-crumb" href="/etf/">‹ Papan tieri ETF</a>
     <tr><td>Tambahan</td><td>Voting &amp; komentar komunitas</td><td>Kalkulator bunga majemuk &amp; pajak, panduan akun pajak</td></tr>
   </tbody>
 </table></div>
-<h2>Cakupan — bagaimana 180 ETF dipilih</h2>
-<p>Kami memilih 180 pilihan dengan AUM, nilai transaksi harian, keseimbangan kategori, dan keterkenalan. 120 dana AS mencakup 91,0% AUM dan 92,4% nilai transaksi dari 250 sebelumnya; 60 dana Korea mencakup 87,5% AUM dan 96,5% nilai transaksi dari 100. Jepang, Hong Kong/Tiongkok, Taiwan, India, Kanada, Australia, Eropa, dan Indonesia tampil sebagai “segera” dan akan diaktifkan bertahap setelah validasi serta pengumpulan data selesai.</p>
+<h2>Cakupan — bagaimana 535 ETF dipilih</h2>
+<p>Kami memilih 535 pilihan dengan AUM, nilai transaksi harian, keseimbangan kategori, dan keterkenalan. 120 dana AS mencakup 91,0% AUM dan 92,4% nilai transaksi dari 250 sebelumnya; 60 dana Korea mencakup 87,5% AUM dan 96,5% nilai transaksi dari 100. Sembilan pasar — AS, Korea, Australia, Kanada, Hong Kong, Eropa, India, Jepang, dan Taiwan (535 ETF) — sudah aktif. Hanya Indonesia (ID) yang tetap bertanda “segera” karena likuiditasnya terlalu kecil.</p>
 <h2>Prinsip</h2>
 <div class="two-col">
   <div class="mini-card"><b>① Penilaian relatif per kelas aset</b><p>ETF obligasi tidak pernah disejajarkan dengan ETF saham. Semua tieri adalah posisi relatif di kelasnya dan kartu menyebut acuannya.</p></div>
@@ -506,8 +506,8 @@ ABOUT["body"]["id"] = '<a class="doc-crumb" href="/etf/">‹ Papan tieri ETF</a>
 </ul>
 <h2>Riwayat</h2>
 <ul>
-  <li><b>2026-12-29</b> — <b>Stocktier ETF dibuka.</b> v8 TrendFlow varian A (95:5), 180 ETF (120 AS, 60 Korea), 9 kelas aset relatif, Track Record LIVE, kalkulator bunga majemuk &amp; pajak, metodologi, panduan, glosarium, tentang, kontak, privasi dalam lima bahasa.</li>
-  <li><b>Persiapan</b> — sekitar sepuluh varian indikator diuji out-of-sample pada data ETF sepuluh tahun, penilaian relatif kelas aset dan penyelesaian 120 hari (leverage 60 hari) ditetapkan, universe dipadatkan dari 350 menjadi 180 pilihan.</li>
+  <li><b>2026-12-29</b> — <b>Stocktier ETF dibuka.</b> v8 TrendFlow varian A (95:5), 535 ETF (535 ETF di sembilan pasar (120 AS, 60 Korea, 50 Australia, 50 Kanada, 30 Hong Kong, 60 Eropa, 45 India, 60 Jepang, 60 Taiwan)), 9 kelas aset relatif, Track Record LIVE, kalkulator bunga majemuk &amp; pajak, metodologi, panduan, glosarium, tentang, kontak, privasi dalam lima bahasa.</li>
+  <li><b>Persiapan</b> — sekitar sepuluh varian indikator diuji out-of-sample pada data ETF sepuluh tahun, penilaian relatif kelas aset dan penyelesaian 120 hari (leverage 60 hari) ditetapkan, universe dipadatkan dari 350 menjadi 535 pilihan.</li>
 </ul>
 <div class="doc-cta">
   <a class="primary" href="/etf/">Papan tieri ETF</a>
@@ -662,8 +662,8 @@ CONTACT["body"]["ko"] = '<a class="doc-crumb" href="/etf/">‹ ETF 티어보드<
   <details><summary>이메일 답변은 얼마나 걸리나요?</summary><div class="faq-a">접수 순서대로 확인해 보통 영업일 기준 2~3일 안에 답변드립니다. 데이터 오류 신고나 개인정보 요청은 우선 처리합니다. 모든 메일에 답변드리지 못할 수 있는 점 양해 부탁드립니다.</div></details>
   <details><summary>특정 ETF를 사도 될까요? 지금 팔아야 할까요?</summary><div class="faq-a">투자 상담은 받지 않습니다. 대신 티어보드의 등급·점수·참고 구간과 <a href="/etf/track-record/">성적표</a>의 정산 결과, <a href="/etf/guides/">ETF 가이드</a>의 해설이 판단에 필요한 공개 자료입니다. 모든 자료는 참고용이며 최종 판단과 책임은 투자자 본인에게 있습니다.</div></details>
   <details><summary>등급이 마음에 들지 않습니다. 바꿀 수 있나요?</summary><div class="faq-a">등급은 공개된 규칙으로 계산된 결과이므로 요청으로 바꿀 수 없습니다. 대신 입력 데이터(가격·거래량·보수율·배당률)에 오류가 있다고 판단되면 <code>[Data]</code>로 제보해 주세요. 확인 후 데이터가 수정되면 재계산됩니다.</div></details>
-  <details><summary>티어보드에 없는 ETF를 추가해 주실 수 있나요?</summary><div class="faq-a">제안은 환영합니다. 현재 유니버스는 순자산(AUM)·평균 거래대금·카테고리 균형·대표성을 기준으로 정예 180개를 선별했습니다. 추가·교체는 정기 점검 시 검토하며, 결과는 <a href="/etf/about/">소개</a> 페이지와 티어보드에 공지합니다.</div></details>
-  <details><summary>언제 해외(일본·홍콩·대만 등) ETF가 열리나요?</summary><div class="faq-a">국가 탭에 “준비 중”으로 표시된 시장은 지표 검증과 데이터 수집이 끝난 곳부터 순차적으로 엽니다. 일본·홍콩/중국·대만·인도·캐나다·호주·유럽·인도네시아를 계획하고 있으며, 일정이 확정되면 공지합니다.</div></details>
+  <details><summary>티어보드에 없는 ETF를 추가해 주실 수 있나요?</summary><div class="faq-a">제안은 환영합니다. 현재 유니버스는 순자산(AUM)·평균 거래대금·카테고리 균형·대표성을 기준으로 정예 535개를 선별했습니다. 추가·교체는 정기 점검 시 검토하며, 결과는 <a href="/etf/about/">소개</a> 페이지와 티어보드에 공지합니다.</div></details>
+  <details><summary>해외 ETF는 어디까지 열려 있나요?</summary><div class="faq-a">미국·한국·호주·캐나다·홍콩·유럽·인도·일본·대만 9개국 535개 ETF를 제공합니다. 인도네시아(ID) ETF는 거래대금이 매우 작아 유동성 부족으로 “준비 중”으로만 둡니다.</div></details>
   <details><summary>스코어카드 이미지를 제 채널에 써도 되나요?</summary><div class="faq-a">네, 출처(Stocktier ETF, stocktierglobal.com/etf/)를 표기해 주시면 상세 카드의 1080×1350 스코어카드 PNG를 자유롭게 인용·공유할 수 있습니다. 등급이나 문구를 임의로 바꿔 재배포하는 것은 허용하지 않습니다.</div></details>
   <details><summary>뉴스레터를 중단하고 싶습니다.</summary><div class="faq-a">모든 뉴스레터 메일 하단의 Unsubscribe 링크로 언제든 해지할 수 있습니다. 또는 <code>[Privacy]</code>로 해지 요청을 보내 주셔도 처리해 드립니다. 자세한 내용은 <a href="/etf/privacy/">개인정보처리방침</a> 12항을 참고하세요.</div></details>
   <details><summary>데이터가 이상해 보입니다(예: 오늘 등급이 모두 C).</summary><div class="faq-a">시장 전체가 약세일 때는 자산군 내 상대 평가 구조상 S·A가 줄고 C가 많아집니다. 이는 오류가 아니라 설계된 특성입니다. 특정 종목의 값이 실제 시세와 다르다고 생각되면 시장·티커·기준일을 적어 <code>[Data]</code>로 보내 주세요.</div></details>
@@ -752,8 +752,8 @@ CONTACT["body"]["en"] = '<a class="doc-crumb" href="/etf/">‹ ETF tier board</a
   <details><summary>How long does an email reply take?</summary><div class="faq-a">We review in order of receipt and usually reply within 2–3 business days. Data-error reports and privacy requests are prioritised. We may not be able to reply to every message.</div></details>
   <details><summary>Should I buy this ETF? Should I sell now?</summary><div class="faq-a">We do not provide investment advice. Instead, the board's tiers, scores and reference range, the <a href="/etf/track-record/">track record</a> settlements and the <a href="/etf/guides/">ETF guides</a> are the public material for your own judgement. All of it is reference only; the decision and responsibility are the investor's.</div></details>
   <details><summary>I disagree with a tier. Can it be changed?</summary><div class="faq-a">Tiers come from published rules, so they cannot be changed on request. If you believe the input data (price, volume, fee, yield) is wrong, report it with <code>[Data]</code>; corrected data is re-scored.</div></details>
-  <details><summary>Can you add an ETF to the board?</summary><div class="faq-a">Suggestions are welcome. The universe is an elite 180 chosen for AUM, average turnover, category balance and recognisability. Additions or replacements are reviewed at regular checks and announced on the <a href="/etf/about/">about</a> page and the board.</div></details>
-  <details><summary>When will Japan, Hong Kong, Taiwan and other ETFs open?</summary><div class="faq-a">Markets shown as “soon” on the country tabs open one by one once indicator validation and data collection are complete. Japan, Hong Kong/China, Taiwan, India, Canada, Australia, Europe and Indonesia are planned.</div></details>
+  <details><summary>Can you add an ETF to the board?</summary><div class="faq-a">Suggestions are welcome. The universe is an elite 535 chosen for AUM, average turnover, category balance and recognisability. Additions or replacements are reviewed at regular checks and announced on the <a href="/etf/about/">about</a> page and the board.</div></details>
+  <details><summary>Which global ETFs are covered?</summary><div class="faq-a">Nine markets: the US, Korea, Australia, Canada, Hong Kong, Europe, India, Japan and Taiwan — 535 ETFs in total. Indonesia (ID) is the only market still marked “soon”, because its ETF turnover is too small.</div></details>
   <details><summary>May I use the scorecard images on my channel?</summary><div class="faq-a">Yes — credit Stocktier ETF (stocktierglobal.com/etf/) and the 1080×1350 scorecard PNG from detail cards may be quoted and shared freely. Redistributing with altered tiers or wording is not permitted.</div></details>
   <details><summary>I want to stop the newsletter.</summary><div class="faq-a">Use the Unsubscribe link at the bottom of every newsletter email, or send a request to <code>[Privacy]</code>. See section 12 of the <a href="/etf/privacy/">privacy policy</a>.</div></details>
   <details><summary>The data looks odd (e.g. every tier is C today).</summary><div class="faq-a">In a broad weak market, relative grading inside each asset class reduces S and A and increases C by design; that is not an error. If a specific value looks wrong against the actual quote, send market, ticker and base date with <code>[Data]</code>.</div></details>
@@ -815,7 +815,7 @@ CONTACT["body"]["ja"] = '<a class="doc-crumb" href="/etf/">‹ ETFティアボ�
   <tbody>
     <tr><td>サービス</td><td>Stocktier ETF — グローバル ETF 定量ティアボード（stocktierglobal.com/etf/）</td></tr>
     <tr><td>運営主体</td><td>Stocktier Global 運営チーム（独立した定量研究プロジェクト）</td></tr>
-    <tr><td>公開日</td><td>2026-12-29（v8 TrendFlow 変形A・米国120・韓国60・5言語）</td></tr>
+    <tr><td>公開日</td><td>2026-12-29（v8 TrendFlow 変形A・9か国535本（米国120・韓国60・豪州50・カナダ50・香港30・欧州60・インド45・日本60・台湾60）・5言語）</td></tr>
     <tr><td>対応言語</td><td>回答は韓国語・英語／ページは韓国語・英語・日本語・中国語・インドネシア語</td></tr>
     <tr><td>公式メール</td><td><a href="mailto:stocktierglobal@gmail.com">stocktierglobal@gmail.com</a></td></tr>
     <tr><td>公式 SNS</td><td>X・Threads・Instagram すべて <b>@stocktierglobal</b></td></tr>
@@ -838,7 +838,7 @@ CONTACT["body"]["ja"] = '<a class="doc-crumb" href="/etf/">‹ ETFティアボ�
   <details><summary>返信にはどのくらいかかりますか？</summary><div class="faq-a">受付順に確認し、通常は営業日2〜3日以内に返信します。データ訂正・個人情報のご依頼は優先します。すべてのメールに返信できない場合があります。</div></details>
   <details><summary>特定の ETF を買ってもいいですか？</summary><div class="faq-a">投資相談は受け付けていません。代わりにティア・スコア・参考レンジ、<a href="/etf/track-record/">実績</a>の精算結果、<a href="/etf/guides/">ETFガイド</a>の解説が判断材料として公開されています。最終判断と責任は投資者ご本人にあります。</div></details>
   <details><summary>ティアは変えてもらえますか？</summary><div class="faq-a">ティアは公開ルールで計算された結果なので変更できません。入力データ（価格・出来高・信託報酬・配当利回り）の誤りと思われる場合は <code>[Data]</code> でお知らせください。修正後に再計算されます。</div></details>
-  <details><summary>ティアボードにない ETF を追加できますか？</summary><div class="faq-a">ご提案は歓迎します。ユニバースは純資産・売買代金・カテゴリ均衡・代表性で選んだ精鋭180本です。追加・入替は定期点検で検討し、<a href="/etf/about/">紹介</a>ページとティアボードで告知します。</div></details>
+  <details><summary>ティアボードにない ETF を追加できますか？</summary><div class="faq-a">ご提案は歓迎します。ユニバースは純資産・売買代金・カテゴリ均衡・代表性で選んだ精鋭535本です。追加・入替は定期点検で検討し、<a href="/etf/about/">紹介</a>ページとティアボードで告知します。</div></details>
   <details><summary>スコアカード画像を自分のチャンネルで使えますか？</summary><div class="faq-a">はい。出典（Stocktier ETF, stocktierglobal.com/etf/）を表記すれば、詳細カードの 1080×1350 PNG を自由に引用・共有できます。ティアや文言を改変しての再配布は不可です。</div></details>
   <details><summary>データがおかしい気がします（例：今日は全部 C）。</summary><div class="faq-a">市場全体が弱い日は、資産クラス内相対評価の性質上 S・A が減り C が増えます。これは設計どおりです。特定の銘柄の値が実際の相場と違うときは市場・ティッカー・基準日を添えて <code>[Data]</code> へ。</div></details>
 </div>
@@ -922,7 +922,7 @@ CONTACT["body"]["zh"] = '<a class="doc-crumb" href="/etf/">‹ ETF 分级看板<
   <details><summary>邮件多久回复？</summary><div class="faq-a">按收到顺序核实，通常 2~3 个工作日内回复；数据更正与隐私请求优先处理。可能无法回复所有邮件。</div></details>
   <details><summary>这只 ETF 可以买吗？现在该卖吗？</summary><div class="faq-a">不提供投资咨询。看板上的分级·评分·参考区间、<a href="/etf/track-record/">战绩</a>的结算结果以及<a href="/etf/guides/">ETF 指南</a>是公开的判断资料，仅供参考，最终决定与责任属于投资者本人。</div></details>
   <details><summary>我不认同分级，可以改吗？</summary><div class="faq-a">分级由公开规则计算，无法按要求更改。如认为输入数据（价格·成交量·费率·股息率）有误，请以 <code>[Data]</code> 反馈，更正后将重新计算。</div></details>
-  <details><summary>能添加看板里没有的 ETF 吗？</summary><div class="faq-a">欢迎建议。标的池按净资产·成交额·类别均衡与代表性精选 180 只；定期检查时评估增补或替换，并在<a href="/etf/about/">关于</a>页面与看板公告。</div></details>
+  <details><summary>能添加看板里没有的 ETF 吗？</summary><div class="faq-a">欢迎建议。标的池按净资产·成交额·类别均衡与代表性精选 535 只；定期检查时评估增补或替换，并在<a href="/etf/about/">关于</a>页面与看板公告。</div></details>
   <details><summary>记分卡图片可以在我的频道使用吗？</summary><div class="faq-a">可以。注明来源（Stocktier ETF, stocktierglobal.com/etf/）即可自由引用详情卡的 1080×1350 PNG；修改分级或文字后重新分发不允许。</div></details>
   <details><summary>数据看起来异常（例如今天全是 C）。</summary><div class="faq-a">市场整体走弱时，资产类别内相对评价会使 S·A 减少、C 增多，这是设计特性而非错误。若某只数值与实际行情不符，请附市场·代码·基准日发送 <code>[Data]</code>。</div></details>
 </div>

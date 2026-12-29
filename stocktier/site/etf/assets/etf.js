@@ -76,7 +76,7 @@
       nav_board: 'ETF 티어', nav_track: '성적표', nav_calc: '계산기·절세', nav_main: '본 사이트 ↗',
       hero_kicker: 'STOCKTIER ETF · GLOBAL ETF TIER BOARD',
       hero_title: '글로벌 ETF 정량 티어보드',
-      hero_lead: '미국 120 · 한국 60 대표 ETF를 자산군별로 같은 v8 TrendFlow 변형 A(95:5) 기준으로 채점해 매일 S·A·B·C 등급으로 정리합니다. 등급은 절대 수익률이 아니라 같은 자산군 안에서의 상대 위치입니다.',
+      hero_lead: '9개국 535개 ETF(US 120 · KR 60 · AU 50 · CA 50 · HK 30 · EU 60 · IN 45 · JP 60 · TW 60)를 자산군별로 같은 v8 TrendFlow 변형 A(95:5) 기준으로 채점해 매일 S·A·B·C 등급으로 정리합니다. 등급은 절대 수익률이 아니라 같은 자산군 안에서의 상대 위치입니다.',
       asof: '기준일 {d} · 갱신 {t}',
       pill_universe: 'US 120 · KR 60', pill_model: 'v8 TrendFlow 변형 A · 95:5', pill_rel: '자산군 내 상대 등급', pill_horizon: '성적표 120일 보유 · 레버리지 60일',
       tab_soon: '준비 중',
@@ -146,7 +146,7 @@
       nav_board: 'ETF Tiers', nav_track: 'Track Record', nav_calc: 'Calculator · Tax', nav_main: 'Main site ↗',
       hero_kicker: 'STOCKTIER ETF · GLOBAL ETF TIER BOARD',
       hero_title: 'Global ETF Quantitative Tier Board',
-      hero_lead: '120 US and 60 Korean ETFs scored every day with the same v8 TrendFlow variant A (95:5) engine within each asset class. A tier is a relative position inside its own asset class, not an absolute return forecast.',
+      hero_lead: '535 ETFs across nine markets (US 120 · KR 60 · AU 50 · CA 50 · HK 30 · EU 60 · IN 45 · JP 60 · TW 60) scored every day with the same v8 TrendFlow variant A (95:5) engine within each asset class. A tier is a relative position inside its own asset class, not an absolute return forecast.',
       asof: 'As of {d} · updated {t}',
       pill_universe: 'US 120 · KR 60', pill_model: 'v8 TrendFlow variant A · 95:5', pill_rel: 'Asset-class relative', pill_horizon: 'Track record: 120-day hold · leverage 60-day',
       tab_soon: 'soon',
@@ -217,7 +217,7 @@
     nav_board: 'ETFティア', nav_track: '実績', nav_calc: '計算機・節税', nav_main: '本サイト ↗',
     hero_kicker: 'STOCKTIER ETF · GLOBAL ETF TIER BOARD',
     hero_title: 'グローバルETF定量ティアボード',
-    hero_lead: '米国120・韓国60の代表的ETFを資産クラスごとに同じ v8 TrendFlow 変形A(95:5) で採点し、毎日 S・A・B・C に整理します。ティアは絶対リターンではなく同じ資産クラス内の相対位置です。',
+    hero_lead: '9か国535本のETF（米国120・韓国60・豪州50・カナダ50・香港30・欧州60・インド45・日本60・台湾60）を資産クラスごとに同じ v8 TrendFlow 変形A(95:5) で採点し、毎日 S・A・B・C に整理します。ティアは絶対リターンではなく同じ資産クラス内の相対位置です。',
     asof: '基準日 {d} · 更新 {t}',
     pill_universe: 'US 120 · KR 60', pill_model: 'v8 TrendFlow 変形A · 95:5', pill_rel: '資産クラス内相対評価', pill_horizon: '実績 120日保有 · レバレッジ60日',
     tab_soon: '準備中',
@@ -287,7 +287,7 @@
     nav_board: 'ETF分级', nav_track: '战绩', nav_calc: '计算器·节税', nav_main: '主站 ↗',
     hero_kicker: 'STOCKTIER ETF · GLOBAL ETF TIER BOARD',
     hero_title: '全球ETF量化分级看板',
-    hero_lead: '对美国120只、韩国60只代表性ETF，在每个资产类别内用同一套 v8 TrendFlow 变体A(95:5) 每日打分，给出 S·A·B·C 分级。分级是同一资产类别内的相对位置，不是绝对收益预测。',
+    hero_lead: '对九国535只ETF（美国120、韩国60、澳大利亚50、加拿大50、香港30、欧洲60、印度45、日本60、台湾60），在每个资产类别内用同一套 v8 TrendFlow 变体A(95:5) 每日打分，给出 S·A·B·C 分级。分级是同一资产类别内的相对位置，不是绝对收益预测。',
     asof: '基准日 {d} · 更新 {t}',
     pill_universe: 'US 120 · KR 60', pill_model: 'v8 TrendFlow 变体A · 95:5', pill_rel: '资产类别内相对评级', pill_horizon: '战绩 120日持有 · 杠杆60日',
     tab_soon: '即将上线',
@@ -357,7 +357,7 @@
     nav_board: 'Tieri ETF', nav_track: 'Rekam Jejak', nav_calc: 'Kalkulator · Pajak', nav_main: 'Situs utama ↗',
     hero_kicker: 'STOCKTIER ETF · GLOBAL ETF TIER BOARD',
     hero_title: 'Papan Tieri ETF Global Kuantitatif',
-    hero_lead: '120 ETF AS dan 60 ETF Korea dinilai setiap hari dengan mesin v8 TrendFlow varian A (95:5) yang sama di dalam setiap kelas aset. Tieri adalah posisi relatif di kelas asetnya, bukan ramalan return absolut.',
+    hero_lead: '535 ETF di sembilan pasar (AS 120 · KR 60 · AU 50 · CA 50 · HK 30 · EU 60 · IN 45 · JP 60 · TW 60) dinilai setiap hari dengan mesin v8 TrendFlow varian A (95:5) yang sama di dalam setiap kelas aset. Tieri adalah posisi relatif di kelas asetnya, bukan ramalan return absolut.',
     asof: 'Per {d} · diperbarui {t}',
     pill_universe: 'US 120 · KR 60', pill_model: 'v8 TrendFlow varian A · 95:5', pill_rel: 'Relatif kelas aset', pill_horizon: 'Rekam jejak 120 hari · leverage 60 hari',
     tab_soon: 'segera',
@@ -488,6 +488,12 @@
     try { return n.toLocaleString(LANG === 'en' ? 'en-US' : (LANG === 'ko' ? 'ko-KR' : 'en-US'), { minimumFractionDigits: dec, maximumFractionDigits: dec }); }
     catch (e) { return n.toFixed(dec); }
   }
+  /* 통화별 표시 — 미국 기본 + 7개국 (AUD·CAD·HKD·INR·JPY·TWD) + 유럽 거래통화(EUR·GBP·CHF) */
+  var CUR = {
+    USD: { sym: '$', d: 2 }, KRW: { sym: '₩', d: 0 }, AUD: { sym: 'A$', d: 2 }, CAD: { sym: 'C$', d: 2 },
+    HKD: { sym: 'HK$', d: 2 }, INR: { sym: '₹', d: 2 }, JPY: { sym: '¥', d: 2 }, TWD: { sym: 'NT$', d: 2 },
+    EUR: { sym: '€', d: 2 }, GBP: { sym: '£', d: 2 }, CHF: { sym: 'CHF ', d: 2 }
+  };
   function fmtPrice(v, cur, dec) {
     if (v == null || isNaN(v)) return '—';
     dec = dec == null ? 2 : dec;
@@ -496,7 +502,9 @@
       if (LANG === 'ko') return s + '원';
       return '₩' + s;
     }
-    return '$' + fmtNum(v, dec);
+    var cm = CUR[cur];
+    if (!cm) return '$' + fmtNum(v, dec);
+    return cm.sym + fmtNum(v, dec);
   }
   function fmtPct(v) {
     if (v == null || isNaN(v)) return '—';
@@ -514,10 +522,10 @@
     var d = n < 0.01 ? 4 : (n < 0.1 ? 3 : 2);
     return (Math.round(n * Math.pow(10, d)) / Math.pow(10, d)).toFixed(d).replace(/0+$/, '').replace(/\.$/, '') + '%';
   }
-  function fmtAum(v, market) {
+  function fmtAum(v, cur) {
     if (v == null || isNaN(v) || v <= 0) return '—';
     var n = Number(v);
-    if (market === 'KR') {
+    if (cur === 'KRW' || cur === 'KR') {
       if (LANG === 'ko') {
         if (n >= 1e12) return (n / 1e12).toFixed(1) + '조';
         return Math.round(n / 1e8).toLocaleString() + '억';
@@ -525,10 +533,11 @@
       if (n >= 1e12) return '₩' + (n / 1e12).toFixed(1) + 'T';
       return '₩' + (n / 1e8).toFixed(0) + '100M';
     }
-    if (n >= 1e12) return '$' + (n / 1e12).toFixed(2) + 'T';
-    if (n >= 1e9) return '$' + (n / 1e9).toFixed(1) + 'B';
-    if (n >= 1e6) return '$' + (n / 1e6).toFixed(0) + 'M';
-    return '$' + Math.round(n).toLocaleString();
+    var cm = CUR[cur] || CUR.USD, pre = cm.sym;
+    if (n >= 1e12) return pre + (n / 1e12).toFixed(2) + 'T';
+    if (n >= 1e9) return pre + (n / 1e9).toFixed(1) + 'B';
+    if (n >= 1e6) return pre + (n / 1e6).toFixed(0) + 'M';
+    return pre + Math.round(n).toLocaleString();
   }
   function groupLabel(g) { var c = cfg().labels || {}; var x = c.group && c.group[g]; return x ? x[LANG] || x.en : g; }
   function dispName(s) { if (s && s.market === 'KR' && LANG !== 'ko') { var m = (cfg().enNames || {})[s.ticker]; if (m) return m; } return s ? s.name : ''; }
@@ -573,6 +582,7 @@
       if (it.al === 'left') want[i] = 0;
       else if (it.al === 'right') want[i] = W - it.w;
       else want[i] = it.a * W - it.w / 2;
+      want[i] = Math.max(0, Math.min(W - it.w, want[i]));
     }
     for (i = 0; i < n; i++) {
       if (order[i].al === 'left') out[i] = 0;
@@ -581,6 +591,15 @@
     for (i = n - 1; i >= 0; i--) {
       if (order[i].al === 'right') out[i] = W - order[i].w;
       else if (i < n - 1) out[i] = Math.min(out[i], out[i + 1] - order[i].w - gap);
+    }
+    /* 가장 왼쪽 라벨이 화면 밖이면 전체를 오른쪽으로, 오른쪽 라벨이 넘치면 왼쪽으로 민다 (가운데 정렬 라벨 포함) */
+    if (out[0] < 0) {
+      var sh0 = -out[0];
+      for (i = 0; i < n; i++) out[i] += sh0;
+    }
+    if (out[n - 1] + order[n - 1].w > W) {
+      var sh1 = out[n - 1] + order[n - 1].w - W;
+      for (i = 0; i < n; i++) out[i] -= sh1;
     }
     var iNow = -1;
     for (i = 0; i < n; i++) if (order[i].role === 'now') { iNow = i; break; }
@@ -762,10 +781,14 @@
     var rg = item.range;
     var exitV = Number(rg.low), resV = Number(rg.high), closeV = Number(rg.now);
     var supMin = Number(rg.support_low), supMax = Number(rg.support_high), supAvg = Number(rg.support_avg);
-    var dom = resV - exitV;
+    /* 트랙 범위 = min(이탈, 지지 하단, 현재) ~ max(저항, 지지 상단, 현재) + 4% 여유
+       — 지지 참고대가 이탈보다 아래인 저변동성 종목에서도 파란 점·밴드가 왼쪽, 빨간 이탈 점이 그 오른쪽에 분리된다. */
+    var domLo = Math.min(exitV, supMin, closeV), domHi = Math.max(resV, supMax, closeV);
+    var pad = (domHi - domLo) * 0.04 || 1; domLo -= pad; domHi += pad;
+    var dom = domHi - domLo;
     if (!isFinite(dom) || Math.abs(dom) < 1e-9) dom = 1;
-    function pos(v) { var p = (Number(v) - exitV) / dom; return isFinite(p) ? Math.max(0, Math.min(1, p)) : 0; }
-    var pLo = pos(supMin), pAvg = pos(supAvg), pHi = pos(supMax), pNow = pos(closeV);
+    function pos(v) { var p = (Number(v) - domLo) / dom; return isFinite(p) ? Math.max(0, Math.min(1, p)) : 0; }
+    var pLo = pos(supMin), pAvg = pos(supAvg), pHi = pos(supMax), pNow = pos(closeV), pExit = pos(exitV), pRes = pos(resV);
     function tp(v) { return fmtPrice(v, item.currency, item.decimals); }
     function relPct(v) { return pctCloseTxt((Number(v) / closeV - 1) * 100); }
 
@@ -813,16 +836,13 @@
     ctx.textAlign = 'right'; ctx.fillStyle = '#6E7A8A'; ctx.font = '700 ' + FS(15.5) + 'px ' + FONT;
     ctx.fillText(rangeTxt, x1, headBase);
 
-    /* gradient stops follow the real price ratios */
+    /* gradient stops follow the real price position: support blue · exit red · now pin · resistance green */
     var grad = ctx.createLinearGradient(railL, 0, railR, 0);
-    grad.addColorStop(0, '#FF5C6C');
-    grad.addColorStop(Math.max(0.02, Math.min(pLo * 0.45, pLo - 0.01)), '#FB7185');
-    grad.addColorStop(pLo, '#60A5FA');
-    grad.addColorStop(Math.max(pLo + 0.001, pHi), '#60A5FA');
-    grad.addColorStop(Math.max(pHi + 0.001, pNow), nowC);
-    var t2 = pNow + (1 - pNow) * 0.45;
-    grad.addColorStop(Math.min(0.99, Math.max(pNow + 0.001, t2)), '#86EFAC');
-    grad.addColorStop(1, '#22C55E');
+    var gmarks = [[pLo, '#60A5FA'], [pHi, '#60A5FA'], [pExit, '#FF5C6C'], [pRes, '#22C55E'], [pNow, nowC]];
+    gmarks.sort(function (a, b) { return a[0] - b[0]; });
+    grad.addColorStop(0, gmarks[0][1]);
+    gmarks.forEach(function (mk) { grad.addColorStop(Math.max(0, Math.min(1, mk[0])), mk[1]); });
+    grad.addColorStop(1, gmarks[gmarks.length - 1][1]);
 
     /* track glow */
     ctx.save();
@@ -854,9 +874,9 @@
       ctx.save(); ctx.shadowColor = glowCol; ctx.shadowBlur = Math.round(14 * k);
       ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.fillStyle = color; ctx.fill(); ctx.restore();
     }
-    rbDot(railL, 7.5 * k, exitC, 'rgba(225,29,72,.55)');
+    rbDot(railL + railW * pExit, 7.5 * k, exitC, 'rgba(225,29,72,.55)');
     rbDot(railL + railW * pAvg, 8.5 * k, supC, 'rgba(37,99,235,.55)');
-    rbDot(railR, 7.5 * k, resC, 'rgba(22,163,74,.55)');
+    rbDot(railL + railW * pRes, 7.5 * k, resC, 'rgba(22,163,74,.55)');
 
     /* NOW pin: halo ring + core */
     var haloR = Math.round(27 * k);
@@ -901,9 +921,9 @@
     var supPrice = singleSup ? tp(supMin) : (tp(supMin) + '~' + tp(supMax));
     var supSub = singleSup ? relPct(supMin) : tt('rb_avg', { v: tp(supAvg) });
     var items = [
-      { idx: 0, role: 'exit', align: 'left', anchor: railL, color: exitC, label: tt('rb_exit'), price: tp(exitV), sub: relPct(exitV), subColor: exitC, range: false },
+      { idx: 0, role: 'exit', align: pExit <= 0.07 ? 'left' : 'center', anchor: railL + railW * pExit, color: exitC, label: tt('rb_exit'), price: tp(exitV), sub: relPct(exitV), subColor: exitC, range: false },
       { idx: 1, role: 'sup', align: 'center', anchor: railL + railW * pAvg, color: supC, label: tt('rb_sup'), price: supPrice, sub: supSub, subColor: '#475569', range: !singleSup },
-      { idx: 3, role: 'res', align: 'right', anchor: railR, color: resC, label: tt('rb_res'), price: tp(resV), sub: relPct(resV), subColor: resC, range: false }
+      { idx: 3, role: 'res', align: pRes >= 0.93 ? 'right' : 'center', anchor: railL + railW * pRes, color: resC, label: tt('rb_res'), price: tp(resV), sub: relPct(resV), subColor: resC, range: false }
     ];
     var chipH = Math.round(21 * k), chipPad = Math.round(8 * k), dotR = Math.max(2, 2.3 * k), dotGap = Math.round(5 * k);
     var chipFs = FS(14), priceFs = FS(24), rangeFs = FS(19.5), subFs = FS(16);
@@ -930,9 +950,11 @@
     }
     var order = items.slice().sort(function (a, b) { return a.anchor - b.anchor || a.idx - b.idx; });
     var wantX = order.map(function (it) {
-      if (it.align === 'left') return it.anchor;
-      if (it.align === 'right') return it.anchor - it.w;
-      return it.anchor - it.w / 2;
+      var wx;
+      if (it.align === 'left') wx = it.anchor;
+      else if (it.align === 'right') wx = it.anchor - it.w;
+      else wx = it.anchor - it.w / 2;
+      return Math.max(boxX + 4, Math.min(boxX + boxW - it.w - 4, wx));
     });
     for (var ii = 0; ii < order.length; ii++) {
       if (order[ii].align === 'left') order[ii].x = order[ii].anchor;
@@ -941,6 +963,11 @@
     for (var jj = order.length - 1; jj >= 0; jj--) {
       if (order[jj].align === 'right') order[jj].x = order[jj].anchor - order[jj].w;
       else if (jj < order.length - 1) order[jj].x = Math.min(order[jj].x, order[jj + 1].x - order[jj].w - gap);
+    }
+    if (order[0].x < boxX + 4) { var sh0 = boxX + 4 - order[0].x; for (var q0 = 0; q0 < order.length; q0++) order[q0].x += sh0; }
+    if (order[order.length - 1].x + order[order.length - 1].w > boxX + boxW - 4) {
+      var sh1 = order[order.length - 1].x + order[order.length - 1].w - (boxX + boxW - 4);
+      for (var q1 = 0; q1 < order.length; q1++) order[q1].x -= sh1;
     }
     var iNow = 0;
     for (var q = 0; q < order.length; q++) if (order[q].role === 'now') { iNow = q; break; }
@@ -1368,9 +1395,11 @@
   function initHome() {
     HOME = { data: {}, boot: cfg(), state: { market: 'US', grade: 'all', group: 'all', q: '', sort: 'aum' }, loadToken: 0 };
     try {
+      var act = cfg().active || ['US', 'KR'];
       var qm = new URLSearchParams(location.search).get('market');
-      if (qm && (qm.toUpperCase() === 'KR' || qm.toUpperCase() === 'US')) HOME.state.market = qm.toUpperCase();
-      else { var sm = localStorage.getItem('etf_market'); if (sm === 'KR' || sm === 'US') HOME.state.market = sm; }
+      var qmu = qm ? String(qm).toUpperCase() : '';
+      if (qmu && act.indexOf(qmu) >= 0) HOME.state.market = qmu;
+      else { var sm = String(localStorage.getItem('etf_market') || '').toUpperCase(); if (act.indexOf(sm) >= 0) HOME.state.market = sm; }
     } catch (e) {}
     var $ = function (id) { return document.getElementById(id); };
     var qEl = $('etfQ'), sortEl = $('etfSort'), clearBtn = $('searchClear');
@@ -1548,7 +1577,7 @@
           var u = g.direction === 'up';
           var isKrMk = HOME.state.market === 'KR';
           var chips = g.items.map(function (x) {
-            var href = (isKrMk ? 'kr/' : 'us/') + encodeURIComponent(x.ticker) + '/';
+            var href = HOME.state.market.toLowerCase() + '/' + encodeURIComponent(x.ticker) + '/';
             var tip = (isKrMk ? (x.name + ' (' + x.ticker + ')') : (x.ticker + ' · ' + x.name)) + ' · ' + x.prev_tier + '→' + x.tier;
             var lab = isKrMk ? '<b class="mc-name">' + esc(moverName(x, 'KR')) + '</b>' : '<b>' + esc(x.ticker) + '</b>';
             return '<a class="mchip' + (isKrMk ? ' kr' : '') + '" href="' + href + '" title="' + esc(tip) + '">' + lab + '</a>';
@@ -1622,7 +1651,7 @@
     return s === key ? badgeLabel(b) : s;
   }
   function cardHTML(s) {
-    var href = (s.market === 'US' ? 'us/' : 'kr/') + encodeURIComponent(s.ticker) + '/';
+    var href = String(s.market).toLowerCase() + '/' + encodeURIComponent(s.ticker) + '/';
     var chg = s.change_pct == null ? '' : '<span class="chg ' + (s.change_pct > 0 ? 'up' : s.change_pct < 0 ? 'down' : 'flat') + '">' + fmtPct(s.change_pct) + '</span>';
     /* 자산군 알약 제거 — 주의/상한 배지만 한 줄에 (레버리지는 1개 배지로 통합) */
     var bd = compactBadges(s.badges).map(function (b) { return '<span class="badge ' + badgeClass(b) + '">' + esc(badgeShort(b)) + '</span>'; }).join('');
@@ -1731,7 +1760,7 @@
     var el = document.getElementById('etf-tr');
     if (!el) return;
     try { TR = JSON.parse(el.textContent); } catch (e) { return; }
-    var MARKETS = ['us', 'kr'];
+    var MARKETS = ['us', 'au', 'ca', 'hk', 'eu', 'in', 'jp', 'kr', 'tw'];
     var GRADES = ['S', 'A', 'B', 'C'];
     var STATUSES = ['OPEN', 'WIN', 'LOSS', 'EXPIRED'];
     var GRADE_RANK = { S: 0, A: 1, B: 2, C: 3 };
@@ -1760,7 +1789,7 @@
       return '$' + Math.round(n);
     }
     function flagHtml(mk) { return flagHTML(String(mk || '').toUpperCase()); }
-    function marketLabel(mk) { return TT(mk === 'us' ? 'mktUs' : 'mktKr'); }
+    function marketLabel(mk) { return TT('mkt' + String(mk || '').toUpperCase()); }
     function nm(s) { var n = s.names || {}; return n[LANG] || n.en || n.ko || s.ticker; }
     function capOf(s) { var c = s.market_cap_usd; return (c === null || c === undefined || isNaN(c)) ? -1 : Number(c); }
     function haystack(s) {

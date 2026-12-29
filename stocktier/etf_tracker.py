@@ -6,7 +6,7 @@
   python3 etf_tracker.py --update --reset    # 누적 상태를 비우고 최신 데이터 기준으로 새로 시작
 
 규칙 (본 사이트 /track-record/ 와 동일):
-  · 유니버스: US 120 + KR 60 = 180 ETF (etf_universe.py)
+  · 유니버스: 9개국 535 ETF — US 120 · KR 60 · AU 50 · CA 50 · HK 30 · EU 60 · IN 45 · JP 60 · TW 60 (etf_universe.py)
   · 진입     : 최신 종가가 지지 참고대 구간(support_min <= close <= support_max) 안에 들어온 ETF 를 OPEN 으로 신규 등록
                (상장 120거래일 이상 · 등급 S/A/B/C 유효 · 진입가 = 그날 종가)
   · 목표/이탈: 목표 상단 target_price = 종가 × 1.10 (+10%) · 하방 이탈 exit_price = 종가 × 0.90 (−10%)
@@ -43,15 +43,16 @@ STATE = os.path.join(ROOT, "data", "processed", "etf_tracker_signals.json")
 OUT = os.path.join(DATA_DIR, "track_record.json")
 TR_NEW = os.path.join(DATA_DIR, "tr_new.json")
 
-MARKETS = [("us", "미국"), ("kr", "한국")]
+MARKETS = [("us", "미국"), ("au", "호주"), ("ca", "캐나다"), ("hk", "홍콩"), ("eu", "유럽"), ("in", "인도"), ("jp", "일본"), ("kr", "한국"), ("tw", "대만")]
 GRADES = ["S", "A", "B", "C"]
 STATUSES = ["OPEN", "WIN", "LOSS", "EXPIRED"]
 EXPIRE_DEFAULT = U.HORIZON_DEFAULT      # 120일 (일반 ETF)
 EXPIRE_LEVERAGE = U.HORIZON_LEVERAGE    # 60일 (레버리지·인버스)
 MIN_HISTORY_DAYS = 120
 
-FX_TO_USD = {"USD": 1.0, "KRW": 1.0 / 1400.0}
-SYMBOL = {"USD": "$", "KRW": "₩"}
+FX_TO_USD = {"USD": 1.0, "KRW": 1.0 / 1400.0, "AUD": 0.6522, "CAD": 0.6960, "HKD": 0.12759, "INR": 0.010695,
+             "JPY": 0.0061487, "TWD": 0.030292, "EUR": 1.0676, "GBP": 1.27, "CHF": 1.13}
+SYMBOL = {"USD": "$", "KRW": "₩", "AUD": "A$", "CAD": "C$", "HKD": "HK$", "INR": "₹", "JPY": "¥", "TWD": "NT$", "EUR": "€", "GBP": "£", "CHF": "CHF "}
 
 RULES = {
     "entry": "v8 TrendFlow 등급 ETF(상장 120거래일 이상) · support_min <= close <= support_max (종가 기준, 진입가 = 해당 종가)",
@@ -211,7 +212,7 @@ def enrich_signals(signals, market_data):
             sig.setdefault("rank", None)
             continue
         sig["market_cap"] = _num_or_none(stock.get("aum"))
-        sig["market_cap_usd"] = to_usd_market_cap(stock.get("aum"), stock.get("currency") or sig.get("currency"))
+        sig["market_cap_usd"] = to_usd_market_cap(stock.get("aum"), stock.get("aum_currency") or stock.get("currency") or sig.get("currency"))
         sig["rank"] = stock.get("rank")
         sig["group"] = stock.get("group") or sig.get("group")
         sig["cat"] = stock.get("cat") or sig.get("cat")
@@ -371,7 +372,7 @@ def apply_step(signals: list, market_data: dict, now_iso: str):
                 "symbol": SYMBOL.get(currency, ""),
                 "decimals": int(decimals),
                 "market_cap": _num_or_none(st.get("aum")),
-                "market_cap_usd": to_usd_market_cap(st.get("aum"), currency),
+                "market_cap_usd": to_usd_market_cap(st.get("aum"), st.get("aum_currency") or currency),
                 "rank": st.get("rank"),
                 "entry_date": bdate_s,
                 "entry_price": entry_price,
