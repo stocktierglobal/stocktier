@@ -29,13 +29,13 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="StockTier">
-<meta name="description" content="StockTier Global (stocktierglobal.com) — daily S·A·B·C quantitative tier board for __ST_TOTAL__ stocks across 10 markets: US __ST_US__, KR __ST_KR__, JP __ST_JP__, HK/China __ST_HK__, TW __ST_TW__, IN __ST_IN__, CA __ST_CA__, AU __ST_AU__, EU __ST_EU__ and ID __ST_ID__. Support, resistance, downside reference levels and key points in EN · KO · JA · ZH · ID.">
+<meta name="description" content="StockTier Global (stocktierglobal.com) — daily S·A·B·C quantitative tier board for __ST_TOTAL__ stocks &amp; 535 ETFs across 10 global markets: US __ST_US__, KR __ST_KR__, JP __ST_JP__, HK/China __ST_HK__, TW __ST_TW__, IN __ST_IN__, CA __ST_CA__, AU __ST_AU__, EU __ST_EU__ and ID __ST_ID__, plus 535 ETFs across nine markets. Reference levels and key points in EN · KO · JA · ZH · ID.">
 <title>StockTier Global — Daily Quant Stock Tiers</title>
 <link rel="canonical" href="https://stocktierglobal.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="StockTier Global">
 <meta property="og:title" content="StockTier Global — Daily Quant Stock Tiers">
-<meta property="og:description" content="Daily S·A·B·C quantitative tier board for US · KR · JP · HK · TW · IN · CA · AU · EU · ID — __ST_TOTAL__ stocks scored every day with the same rules. Support, resistance and downside reference levels in English · 한국어 · 日本語 · 中文 · Bahasa Indonesia.">
+<meta property="og:description" content="Daily S·A·B·C quantitative tier board for US · KR · JP · HK · TW · IN · CA · AU · EU · ID — __ST_TOTAL__ stocks &amp; 535 ETFs across 10 global markets scored every day with the same rules. Reference levels in English · 한국어 · 日本語 · 中文 · Bahasa Indonesia.">
 <meta property="og:url" content="https://stocktierglobal.com/">
 <meta property="og:image" content="https://stocktierglobal.com/og-cover.png">
 <meta property="og:image:width" content="1200">
@@ -50,7 +50,7 @@
 <meta name="twitter:site" content="@Stocktierglobal">
 <meta name="twitter:creator" content="@Stocktierglobal">
 <meta name="twitter:title" content="StockTier Global — Daily Quant Stock Tiers">
-<meta name="twitter:description" content="Daily S·A·B·C quantitative tier board for US · KR · JP · HK · TW · IN · CA · AU · EU · ID — __ST_TOTAL__ stocks scored every day. Support, resistance and downside reference levels in 5 languages.">
+<meta name="twitter:description" content="Daily S·A·B·C quantitative tier board for __ST_TOTAL__ stocks &amp; 535 ETFs across 10 global markets — scored every day with the same rules. Reference levels in 5 languages.">
 <meta name="twitter:image" content="https://stocktierglobal.com/og-cover.png">
 <meta name="twitter:image:alt" content="StockTier Global — daily S·A·B·C quantitative stock tier board">
 <style>
@@ -1057,11 +1057,11 @@
           <span class="site" id="brandSub">stocktierglobal.com · __ST_ASOF__</span>
         </div>
       </div>
-      <a class="brand-switch" id="brandEtf" href="etf/" aria-label="StockTier ETF"><span id="brandEtfTxt">ETF 티어</span><span class="ar" aria-hidden="true">↗</span></a>
+      <a class="brand-switch" id="brandEtf" href="etf/" aria-label="StockTier ETF — ETF Tiers"><span id="brandEtfTxt">ETF Tiers</span><span class="ar" aria-hidden="true">↗</span></a>
       <div class="lang-switch" id="langSwitch" role="group" aria-label="Language"></div>
       <button class="theme-toggle" id="themeToggle" type="button" data-theme-toggle aria-label="Switch theme" title="Switch theme"><span class="tt-ico" aria-hidden="true">☀️</span></button>
     </div>
-    <nav class="main-nav" id="mainNav" aria-label="사이트 메뉴"></nav>
+    <nav class="main-nav" id="mainNav" aria-label="Site menu"></nav>
     <div class="top-row2">
       <div class="country-switch" id="countrySwitch" role="group" aria-label="Country / Market"></div>
     </div>
@@ -1074,39 +1074,39 @@
     <div class="toolbar-inner">
       <div class="search-wrap">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-        <input id="search" type="search" inputmode="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="10개 시장 검색: 종목명 또는 티커" aria-label="10개 시장 검색: 종목명 또는 티커">
-        <button class="search-clear" id="searchClear" type="button" aria-label="검색어 지우기">✕</button>
+        <input id="search" type="search" inputmode="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Search 10 markets: name or ticker" aria-label="Search 10 markets: name or ticker">
+        <button class="search-clear" id="searchClear" type="button" aria-label="Clear search">✕</button>
       </div>
-      <div class="chips" id="gradeChips" role="group" aria-label="티어 필터"></div>
+      <div class="chips" id="gradeChips" role="group" aria-label="Tier filter"></div>
     </div>
   </div>
 
   <main>
-    <div class="dist dist-strip" id="distBar" aria-label="등급 분포"></div>
+    <div class="dist dist-strip" id="distBar" aria-label="Today’s tier mix"></div>
     <a class="tr-shortcut" id="trShortcut" href="track-record/" hidden></a>
-    <section id="moversSection" aria-label="등급 변동"></section>
+    <section id="moversSection" aria-label="Tier Movers"></section>
     <div class="result-line"><span id="resultLine"></span><div class="sort-switch" id="sortSwitch" role="group"></div></div>
     <div id="board">__ST_PRERENDER__</div>
     <section class="nl-card" id="newsletter" aria-label="StockTier Daily newsletter"></section>
   </main>
 
-  <section class="rules" id="rules" aria-label="산정 기준"></section>
+  <section class="rules" id="rules" aria-label="Scoring rules"></section>
 
   <footer class="foot">
     <!-- 공개 방문자 수 뱃지는 UI에서 숨김 — /api/stats 집계는 renderVisitors가 계속 호출 -->
     <div class="visitors" id="visitors" aria-live="polite" hidden></div>
-    <nav class="foot-nav" id="footNav" aria-label="사이트 안내"></nav>
-    <p class="disclaimer" id="footDisclaimer"></p>
+    <nav class="foot-nav" id="footNav" aria-label="Site guides"><span class="fn-title">STOCKTIER GUIDES</span><a href="track-record/">Track Record</a><span class="fn-dot" aria-hidden="true">·</span><a href="guides/">Guides</a><span class="fn-dot" aria-hidden="true">·</span><a href="methodology/">Methodology</a><span class="fn-dot" aria-hidden="true">·</span><a href="glossary/">Glossary</a><span class="fn-dot" aria-hidden="true">·</span><a href="about/">About</a><span class="fn-dot" aria-hidden="true">·</span><a href="contact/">Contact</a><span class="fn-dot" aria-hidden="true">·</span><a href="privacy/">Privacy</a><span class="fn-dot" aria-hidden="true">·</span><a href="terms/">Terms</a><span class="fn-dot" aria-hidden="true">·</span><a href="disclaimer/">Disclaimer</a><span class="fn-dot" aria-hidden="true">·</span><a class="fn-charttier" href="https://stocktierglobal.com/charttier/">🎮 ChartTier</a></nav>
+    <p class="disclaimer" id="footDisclaimer">Grades are quantitative reference values based on public market data, not investment advice or a recommendation. Final decisions and responsibility rest with the investor.</p>
   </footer>
 </div>
 
 <!-- 종목 상세 -->
-<section class="detail" id="detail" hidden aria-label="종목 상세">
+<section class="detail" id="detail" hidden aria-label="Stock detail">
   <div class="detail-inner">
     <div class="detail-top">
-      <button class="back" id="backBtn" type="button" aria-label="티어보드로 돌아가기">
+      <button class="back" id="backBtn" type="button" aria-label="Back to tier board">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
-        <span id="backLabel">티어보드</span>
+        <span id="backLabel">Tier board</span>
       </button>
       <select class="dlang" id="detailLang" aria-label="Language">
         <option value="en">English</option>
@@ -1116,14 +1116,14 @@
         <option value="zh-hant">繁體中文</option>
         <option value="id">Bahasa Indonesia</option>
       </select>
-      <button class="detail-star" id="detailStar" type="button" aria-pressed="false" aria-label="관심종목">☆</button>
+      <button class="detail-star" id="detailStar" type="button" aria-pressed="false" aria-label="Watchlist">☆</button>
       <button class="save-btn" id="saveBtn" type="button">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 19h16"/></svg>
-        <span id="saveLabel">스코어카드 PNG 저장</span>
+        <span id="saveLabel">Save scorecard PNG</span>
       </button>
       <button class="motion-btn" id="motionBtn" type="button">
         <span class="mt-ico" aria-hidden="true">🎬</span>
-        <span id="motionLabel">모션 카드</span>
+        <span id="motionLabel">Motion card</span>
       </button>
     </div>
     <div class="share-row">
@@ -1138,42 +1138,42 @@
     </div>
     <div class="save-hint" id="saveHint"></div>
     <a class="motion-file" id="motionFile" download hidden></a>
-    <article class="card" id="card" aria-label="퀀트 스코어카드"></article>
-    <section class="panel" id="verdict" aria-label="v8 TrendFlow 95:5 통합 판정"></section>
+    <article class="card" id="card" aria-label="Quant scorecard"></article>
+    <section class="panel" id="verdict" aria-label="v8 TrendFlow 95:5 Unified Verdict"></section>
     <button class="basis-btn" id="basisBtn" type="button"><span id="basisBtnLabel"></span><span class="arr" aria-hidden="true">→</span></button>
-    <a class="fullpage-link" id="fullPageLink" href="#" target="_blank" rel="noopener"><span id="fullPageLabel">전체 페이지 열기</span><span class="arr" aria-hidden="true">↗</span></a>
-    <section class="panel community" id="community" aria-label="커뮤니티 의견"></section>
+    <a class="fullpage-link" id="fullPageLink" href="#" target="_blank" rel="noopener"><span id="fullPageLabel">Open full page</span><span class="arr" aria-hidden="true">↗</span></a>
+    <section class="panel community" id="community" aria-label="Community"></section>
     <section class="nl-card" id="newsletterDetail" aria-label="StockTier Daily newsletter"></section>
   </div>
 </section>
 
 <!-- 산출 근거 모달 -->
-<div class="modal" id="basisModal" hidden role="dialog" aria-modal="true" aria-label="산출 근거">
+<div class="modal" id="basisModal" hidden role="dialog" aria-modal="true" aria-label="Calculation basis">
   <div class="sheet">
-    <div class="sheet-head"><h2 id="basisTitle"></h2><button class="sheet-close" type="button" data-close="basisModal" aria-label="닫기">✕</button></div>
+    <div class="sheet-head"><h2 id="basisTitle"></h2><button class="sheet-close" type="button" data-close="basisModal" aria-label="Close">✕</button></div>
     <div class="sheet-body" id="basisBody"></div>
   </div>
 </div>
 
 <!-- 사이트 안내 모달 (미니앱에서 정적 가이드·정책 페이지로 안내) -->
-<div class="modal" id="infoModal" hidden role="dialog" aria-modal="true" aria-label="사이트 안내">
+<div class="modal" id="infoModal" hidden role="dialog" aria-modal="true" aria-label="Site guides">
   <div class="sheet">
-    <div class="sheet-head"><h2 id="infoTitle"></h2><button class="sheet-close" type="button" data-close="infoModal" aria-label="닫기">✕</button></div>
+    <div class="sheet-head"><h2 id="infoTitle"></h2><button class="sheet-close" type="button" data-close="infoModal" aria-label="Close">✕</button></div>
     <div class="sheet-body" id="infoBody"></div>
   </div>
 </div>
 
 <!-- 간편로그인 모달 -->
-<div class="modal" id="loginModal" hidden role="dialog" aria-modal="true" aria-label="간편로그인">
+<div class="modal" id="loginModal" hidden role="dialog" aria-modal="true" aria-label="Quick sign-in">
   <div class="sheet">
-    <div class="sheet-head"><h2 id="loginTitle"></h2><button class="sheet-close" type="button" data-close="loginModal" aria-label="닫기">✕</button></div>
+    <div class="sheet-head"><h2 id="loginTitle"></h2><button class="sheet-close" type="button" data-close="loginModal" aria-label="Close">✕</button></div>
     <div class="sheet-body">
       <p class="login-lead" id="loginLead"></p>
-      <div class="providers" id="providers" role="group" aria-label="로그인 제공자">
+      <div class="providers" id="providers" role="group" aria-label="Sign-in providers">
         <button class="prov x" type="button" data-provider="x" aria-pressed="false">𝕏 X</button>
         <button class="prov google" type="button" data-provider="google" aria-pressed="false">G Google</button>
-        <button class="prov kakao" type="button" data-provider="kakao" aria-pressed="false">💬 카카오</button>
-        <button class="prov naver" type="button" data-provider="naver" aria-pressed="false">N 네이버</button>
+        <button class="prov kakao" type="button" data-provider="kakao" aria-pressed="false">💬 Kakao</button>
+        <button class="prov naver" type="button" data-provider="naver" aria-pressed="false">N Naver</button>
         <button class="prov apple" type="button" data-provider="apple" aria-pressed="false" hidden> Apple</button>
       </div>
       <div class="field">

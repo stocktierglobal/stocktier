@@ -187,7 +187,7 @@ TR_I18N = {
         "listCount": "Showing {shown} of {matched} matching · {all} total",
         "emptyNoMatch": "No cases match these filters. Try another search or filter.",
         "moreBtn": "Show more ({n} left)",
-        "cardEntry": "Start",
+        "cardEntry": "Recorded close",
         "cardExit": "Settled",
         "cardOpenNow": "Open",
         "cardHeld": "{d}d elapsed",

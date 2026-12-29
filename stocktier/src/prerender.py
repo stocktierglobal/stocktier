@@ -126,6 +126,23 @@ def home_prerender(data, initial="US"):
         out.append(f'<tr><td>{e(MARKET_EN.get(mk, mk))}</td><td>{e(us_date((mm.get(mk) or {}).get("base_date")))}</td>'
                    f'<td>{len(ss)}</td><td>{cnt["S"]}</td><td>{cnt["A"]}</td><td>{cnt["B"]}</td><td>{cnt["C"]}</td><td>{links}</td></tr>')
     out.append('</tbody></table>')
+    # 2b) 전 종목 티어별 내부 링크 — C티어(294개)를 포함해 sitemap 단독 고아 페이지를 없앤다
+    out.append('<h3>Full tier list by market (S · A · B · C)</h3>')
+    for mk in order:
+        m = markets.get(mk)
+        if not m:
+            continue
+        ss = m.get("stocks") or []
+        if not ss:
+            continue
+        parts = []
+        for g in ("S", "A", "B", "C"):
+            gs = [s for s in sorted(ss, key=lambda x: str(x.get("ticker") or "")) if s.get("grade") == g]
+            if not gs:
+                continue
+            links = " · ".join(f'<a href="/{mk.lower()}/{e(s["ticker"])}/">{e(s["ticker"])}</a>' for s in gs)
+            parts.append(f'<span class="pr-g">{g} ({len(gs)}):</span> {links}')
+        out.append(f'<p class="pr-ctier"><b>{e(MARKET_EN.get(mk, mk))}</b> — ' + ' | '.join(parts) + '</p>')
     out.append('<p class="pr-more"><a href="/track-record/">Track Record — forward Support-Zone Study</a> · '
                '<a href="/methodology/">Methodology</a> · <a href="/guides/">Guides</a> · '
                '<a href="/etf/">StockTier ETF — 535 ETFs across 9 markets</a></p>')
@@ -175,7 +192,7 @@ def track_record_prerender(tr):
     # 최근 관측(최신 진입일 순)
     recent = sorted(sigs, key=lambda s: (str(s.get("entry_date") or ""), str(s.get("market") or "")), reverse=True)[:12]
     if recent:
-        out.append('<h3>Recent entries</h3><table class="pr-table"><thead><tr><th>Date</th><th>Market</th><th>Ticker</th><th>Name</th><th>Grade</th><th>Status</th><th>Entry</th><th>Return</th></tr></thead><tbody>')
+        out.append('<h3>Recent entries</h3><table class="pr-table"><thead><tr><th>Date</th><th>Market</th><th>Ticker</th><th>Name</th><th>Grade</th><th>Status</th><th>Recorded close</th><th>Return</th></tr></thead><tbody>')
         for s in recent:
             mk = str(s.get("market") or "").lower()
             tk = str(s.get("ticker") or "")

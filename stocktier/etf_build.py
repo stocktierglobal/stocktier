@@ -1134,7 +1134,7 @@ def track_page(tr, boot):
         _mk = str(_s.get("market") or "").lower()
         _ret = _s.get("return_pct")
         pre_rows.append(f'<div class="tr-row"><a href="/etf/{esc(_mk)}/{esc(_s.get("ticker"))}/"><b>{esc(_s.get("ticker"))}</b></a> · {esc((_s.get("names") or {}).get("en") or "")} · '
-                        f'{esc(_s.get("grade"))} {fmt_score(_s.get("score"))} · {esc(str(_s.get("status") or ""))} · entry {esc(_us_date(_s.get("entry_date")))} · '
+                        f'{esc(_s.get("grade"))} {fmt_score(_s.get("score"))} · {esc(str(_s.get("status") or ""))} · recorded close {esc(_us_date(_s.get("entry_date")))} · '
                         f'{("—" if _ret is None else f"{float(_ret):+.2f}%")}</div>')
     pre_list = "".join(pre_rows)
     search_svg = ('<svg class="tr-search-ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" '

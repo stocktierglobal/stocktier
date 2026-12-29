@@ -239,24 +239,25 @@
   html[data-theme="light"] .tr-stag.st-EXPIRED { color: #B45309; }
   html[data-theme="light"] .tr-disc-title { color: #92400E; }
 </style>
+<meta name="st-i18n" content="/data/i18n/track-record.json">
 </head>
 <body>
 <header class="site-head">
   <div class="wrap head-row">
-    <a class="brand" href="../index.html" aria-label="StockTier Global 홈">
+    <a class="brand" href="../index.html" aria-label="StockTier Global home">
       <span class="brand-mark has-logo" aria-hidden="true"><img src="/logo.png" alt="" width="30" height="30" decoding="async"></span>
       <span class="brand-text"><span class="wordmark"><span class="wm-main">STOCKTIER</span><span class="wm-global">GLOBAL</span></span><span class="site-url">stocktierglobal.com</span></span>
     </a>
-    <a class="brand-switch has-id" href="../etf/" aria-label="StockTier ETF — ETF tier board"><span data-lang="ko">ETF 티어</span><span data-lang="en">ETF tiers</span><span data-lang="ja">ETFティア</span><span data-lang="zh">ETF分级</span><span data-lang="id">Tier ETF</span><span class="ar" aria-hidden="true">↗</span></a>
-    <nav class="site-nav" aria-label="사이트 메뉴">
-      <a href="../index.html"><span data-lang="ko">티어보드</span><span data-lang="en">Tier board</span><span data-lang="ja">ティアボード</span><span data-lang="zh">分级看板</span></a>
-      <a href="../track-record/" class="has-id tr-live" aria-current="page"><span data-lang="ko">성적표</span><span data-lang="en">Track Record</span><span data-lang="ja">実績</span><span data-lang="zh">战绩</span><span data-lang="id">Rekam Jejak</span><span class="tr-live-badge" aria-hidden="true"><i></i><span data-lang="ko">추적중</span><span data-lang="en">TRACKING</span><span data-lang="ja">追跡中</span><span data-lang="zh">追踪中</span><span data-lang="id">Melacak</span></span></a>
-      <a href="../guides/"><span data-lang="ko">가이드</span><span data-lang="en">Guides</span><span data-lang="ja">ガイド</span><span data-lang="zh">研究指南</span></a>
-      <a href="../methodology/"><span data-lang="ko">방법론</span><span data-lang="en">Methodology</span><span data-lang="ja">方法論</span><span data-lang="zh">计算方法</span></a>
-      <a href="../glossary/"><span data-lang="ko">용어사전</span><span data-lang="en">Glossary</span><span data-lang="ja">用語集</span><span data-lang="zh">指标词典</span></a>
-      <a href="../about/"><span data-lang="ko">소개</span><span data-lang="en">About</span><span data-lang="ja">紹介</span><span data-lang="zh">关于</span></a>
+    <a class="brand-switch has-id" href="../etf/" aria-label="StockTier ETF — ETF tier board"><span data-i18n="0">ETF tiers</span><span class="ar" aria-hidden="true">↗</span></a>
+    <nav class="site-nav" aria-label="Site menu">
+      <a href="../index.html"><span data-i18n="1">Tier board</span></a>
+      <a href="../track-record/" class="has-id tr-live" aria-current="page"><span data-i18n="2">Track Record</span><span class="tr-live-badge" aria-hidden="true"><i></i><span data-i18n="3">TRACKING</span></span></a>
+      <a href="../guides/"><span data-i18n="4">Guides</span></a>
+      <a href="../methodology/"><span data-i18n="5">Methodology</span></a>
+      <a href="../glossary/"><span data-i18n="6">Glossary</span></a>
+      <a href="../about/"><span data-i18n="7">About</span></a>
     
-      <a href="../contact/" class="has-id"><span data-lang="ko">문의</span><span data-lang="en">Contact</span><span data-lang="ja">お問い合わせ</span><span data-lang="zh">联系我们</span><span data-lang="id">Kontak</span></a>
+      <a href="../contact/" class="has-id"><span data-i18n="8">Contact</span></a>
 
     </nav>
     <div class="lang-switch" role="group" aria-label="Language">
@@ -292,7 +293,7 @@
 <p>Every trading day, stocks whose close falls inside their support zone are recorded and settled at the close under fixed rules (+10% study upper bound, −10% lower bound, 60-day maximum observation). This is a public quantitative reference record, not a trading signal or investment advice.</p>
 <ul class="pr-kpis"><li><b>242</b><span>Total cases</span></li><li><b>240</b><span>Open</span></li><li><b>2</b><span>Closed</span></li><li><b>Accumulating (fewer than 20 closed cases)</b><span>Win rate (closed)</span></li><li><b>Accumulating</b><span>Avg return (closed)</span></li><li><b>+0.36%</b><span>Avg return (open, mark-to-market)</span></li></ul>
 <p>By tier: S 9 · A 24 · B 62 · C 147</p>
-<h3>Recent entries</h3><table class="pr-table"><thead><tr><th>Date</th><th>Market</th><th>Ticker</th><th>Name</th><th>Grade</th><th>Status</th><th>Entry</th><th>Return</th></tr></thead><tbody>
+<h3>Recent entries</h3><table class="pr-table"><thead><tr><th>Date</th><th>Market</th><th>Ticker</th><th>Name</th><th>Grade</th><th>Status</th><th>Recorded close</th><th>Return</th></tr></thead><tbody>
 <tr><td>2026-12-29</td><td>US</td><td><a href="/?market=us&stock=MSFT">MSFT</a></td><td>Microsoft</td><td>B</td><td>OPEN</td><td>$461.84</td><td>+0.00%</td></tr>
 <tr><td>2026-12-29</td><td>US</td><td><a href="/?market=us&stock=SKHY">SKHY</a></td><td>SK hynix (ADR)</td><td>C</td><td>OPEN</td><td>$117.32</td><td>+0.00%</td></tr>
 <tr><td>2026-12-29</td><td>US</td><td><a href="/?market=us&stock=INTC">INTC</a></td><td>Intel</td><td>C</td><td>OPEN</td><td>$57.50</td><td>+0.00%</td></tr>
@@ -382,22 +383,22 @@
 <footer class="site-foot">
   <div class="wrap">
     <nav class="foot-nav" aria-label="Footer">
-      <a href="../index.html"><span data-lang="ko">티어보드</span><span data-lang="en">Tier board</span><span data-lang="ja">ティアボード</span><span data-lang="zh">分级看板</span></a><span class="dot">·</span>
-      <a href="../track-record/" class="has-id"><span data-lang="ko">성적표</span><span data-lang="en">Track Record</span><span data-lang="ja">実績</span><span data-lang="zh">战绩</span><span data-lang="id">Rekam Jejak</span></a><span class="dot">·</span>
-      <a href="../guides/"><span data-lang="ko">가이드</span><span data-lang="en">Guides</span><span data-lang="ja">ガイド</span><span data-lang="zh">研究指南</span></a><span class="dot">·</span>
-      <a href="../methodology/"><span data-lang="ko">산출 방법론</span><span data-lang="en">Methodology</span><span data-lang="ja">算出方法</span><span data-lang="zh">计算方法</span></a><span class="dot">·</span>
-      <a href="../glossary/"><span data-lang="ko">지표 용어사전</span><span data-lang="en">Glossary</span><span data-lang="ja">指標用語集</span><span data-lang="zh">指标词典</span></a><span class="dot">·</span>
-      <a href="../about/"><span data-lang="ko">소개</span><span data-lang="en">About</span><span data-lang="ja">紹介</span><span data-lang="zh">关于</span></a><span class="dot">·</span>
-      <a href="../contact/" class="has-id"><span data-lang="ko">문의</span><span data-lang="en">Contact</span><span data-lang="ja">お問い合わせ</span><span data-lang="zh">联系我们</span><span data-lang="id">Kontak</span></a><span class="dot">·</span>
-      <a href="../privacy/"><span data-lang="ko">개인정보처리방침</span><span data-lang="en">Privacy</span><span data-lang="ja">プライバシーポリシー</span><span data-lang="zh">隐私政策</span></a><span class="dot">·</span>
-      <a href="../terms/"><span data-lang="ko">이용약관</span><span data-lang="en">Terms</span><span data-lang="ja">利用規約</span><span data-lang="zh">服务条款</span></a><span class="dot">·</span>
-      <a href="../disclaimer/"><span data-lang="ko">투자 유의·면책</span><span data-lang="en">Disclaimer</span><span data-lang="ja">投資上の注意・免責</span><span data-lang="zh">投资提示·免责声明</span></a><span class="dot">·</span>
+      <a href="../index.html"><span data-i18n="9">Tier board</span></a><span class="dot">·</span>
+      <a href="../track-record/" class="has-id"><span data-i18n="10">Track Record</span></a><span class="dot">·</span>
+      <a href="../guides/"><span data-i18n="11">Guides</span></a><span class="dot">·</span>
+      <a href="../methodology/"><span data-i18n="12">Methodology</span></a><span class="dot">·</span>
+      <a href="../glossary/"><span data-i18n="13">Glossary</span></a><span class="dot">·</span>
+      <a href="../about/"><span data-i18n="14">About</span></a><span class="dot">·</span>
+      <a href="../contact/" class="has-id"><span data-i18n="15">Contact</span></a><span class="dot">·</span>
+      <a href="../privacy/"><span data-i18n="16">Privacy</span></a><span class="dot">·</span>
+      <a href="../terms/"><span data-i18n="17">Terms</span></a><span class="dot">·</span>
+      <a href="../disclaimer/"><span data-i18n="18">Disclaimer</span></a><span class="dot">·</span>
       <a href="../charttier/">🎮 ChartTier</a><span class="dot">·</span>
       <a href="https://x.com/Stocktierglobal" target="_blank" rel="noopener noreferrer">𝕏 @Stocktierglobal</a>
     
-    <p class="foot-disc"><span data-lang="ko">본 페이지는 공개 시세 기반 정량 계산 참고치이며 매매 추천·투자 자문이 아닙니다. 최종 판단과 책임은 투자자 본인에게 있습니다.</span><span data-lang="en">Reference figures are quantitative calculations from public market data, not investment advice or a recommendation. Final decisions and responsibility rest with the investor.</span><span data-lang="ja">本ページは公開相場に基づく定量的な計算の参考値であり、売買推奨・投資助言ではありません。最終判断と責任は投資家ご本人にあります。</span><span data-lang="zh">本页面为基于公开行情的量化计算参考值，不构成买卖推荐或投资建议。最终判断与责任由投资者本人承担。</span></p>
+    <p class="foot-disc"><span data-i18n="19">Reference figures are quantitative calculations from public market data, not investment advice or a recommendation. Final decisions and responsibility rest with the investor.</span></p>
     <div class="foot-copy"><span>© 2026 StockTier Global · stocktierglobal.com</span></div>
-  </div>
+  </nav></div>
 </footer>
 
 <script>
@@ -548,7 +549,7 @@
       listCount: "Showing {shown} of {matched} matching · {all} total",
       emptyNoMatch: "No cases match these filters. Try another search or filter.",
       moreBtn: "Show more ({n} left)",
-      cardEntry: "Start", cardExit: "Settled", cardOpenNow: "Open", cardHeld: "{d}d elapsed",
+      cardEntry: "Recorded close", cardExit: "Settled", cardOpenNow: "Open", cardHeld: "{d}d elapsed",
       cardNow: "now", cardExitPx: "settled", cardTarget: "Upper reference", cardExitLine: "Downside reference", cardSupport: "Support zone",
       cardMcap: "Mkt cap ≈{v}", cardOpenBoard: "View on tier board →", cardBoard: "Tier board",
       loading: "Loading data…", loadError: "Could not load the data. Please try again in a moment.", retry: "Retry",
@@ -797,6 +798,31 @@
     } catch (e) { return label; }
   }
 
+  /* header/footer language pack (EN baked into HTML · other languages from /data/i18n/track-record.json) */
+  var hfPack = null, hfLoading = null, hfOrig = {};
+  function hfPackSrc() { var m = document.querySelector('meta[name="st-i18n"]'); return m ? m.getAttribute('content') : null; }
+  function applyHfPack() {
+    if (!hfPack) return;
+    var els = document.querySelectorAll('[data-i18n]');
+    for (var i = 0; i < els.length; i++) {
+      var el = els[i], id = el.getAttribute('data-i18n');
+      if (!(id in hfOrig)) hfOrig[id] = el.innerHTML;
+      var row = hfPack[id];
+      var v = row ? row[LANG] : null;
+      el.innerHTML = (v != null) ? v : hfOrig[id];
+    }
+    collectHantNodes();
+    applyHantToHF();
+  }
+  function loadHfPack() {
+    if (hfPack) { applyHfPack(); return; }
+    var src = hfPackSrc();
+    if (!src) { applyHantToHF(); return; }
+    if (!hfLoading) {
+      hfLoading = fetch(src).then(function (r) { return r.ok ? r.json() : {}; }).then(function (d) { hfPack = d || {}; }).catch(function () { hfPack = {}; });
+    }
+    hfLoading.then(function () { if (hfPack) applyHfPack(); });
+  }
   /* 繁體 conversion for the header/footer static spans (originals kept for reversibility) */
   var hfNodes = null;
   function collectHantNodes() {
@@ -1298,7 +1324,7 @@
     if (hantParam === "1" || hantParam === "0") { HANT_PREF = hantParam; try { localStorage.setItem(HANT_KEY, hantParam); } catch (e) {} }
     HANT_ON = resolveHant(l, hantParam);
     updateLangButtons();
-    applyHantToHF();
+    loadHfPack();
     if (persist) { try { localStorage.setItem(KEY, l); localStorage.removeItem(LEGACY_KEY); } catch (e) {} }
     if (DATA) renderAll(); else renderStatic();
   }

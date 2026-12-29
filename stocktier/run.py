@@ -1219,6 +1219,36 @@ def run_etf_after_check(targets):
                 break
 
 
+def run_charttier_after_check(targets):
+    """GitHub Actions 전용: US 파이프라인(--check ALL PASS) 뒤 ChartTier(/charttier/)를 갱신한다.
+
+    - 문제 은행(data/charttier/quiz_data.json)이 build/generated 기준 7일 넘게 오래됐으면 최신 Yahoo 데이터로
+      다시 빌드(212문제 고정 + 208문제 새로 채움 · 약 90초)하고, 매 실행마다 Daily Challenge(최신 거래일 기준
+      10문제 · 날짜 해시와 동일한 결정론적 선택)와 정적 카드 날짜(rcDate)를 site/charttier/index.html 에 심는다.
+    - 실패는 경고만 남기고 본 파이프라인을 막지 않는다(스텝 실패 시 기존 페이지 유지).
+    """
+    if os.environ.get("GITHUB_ACTIONS") != "true":
+        return
+    if "US" not in [str(t).upper() for t in targets]:
+        return
+    script = os.path.join(ROOT, "scripts", "charttier_refresh.py")
+    if not os.path.exists(script):
+        print("\n  [warn] scripts/charttier_refresh.py 없음 — ChartTier 갱신을 건너뜁니다.")
+        return
+    import subprocess
+    print("\n=== ChartTier — Daily Challenge·문제 은행 갱신 (/charttier/) ===")
+    try:
+        res = subprocess.run([sys.executable, script, "--if-stale-days", "7", "--quiet"], cwd=ROOT, timeout=900)
+        rc = res.returncode
+    except Exception as exc:  # noqa: BLE001
+        print(f"  [warn] ChartTier 갱신 실행 오류: {exc}")
+        return
+    if rc != 0:
+        print(f"  [warn] ChartTier 갱신 실패(종료코드 {rc}) — 기존 페이지를 유지합니다.")
+    else:
+        print("  [OK] ChartTier 문제 은행·Daily Challenge 갱신 완료")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--market", default="kr", choices=["kr", "us", "jp", "hk", "tw", "in", "ca", "au", "eu", "id", "all"])
@@ -1264,6 +1294,8 @@ def main():
             run_signal_tracker_after_check()
             # 같은 Actions 실행에서 KR·US 시장이면 ETF 파이프라인(/etf/)도 갱신한다.
             run_etf_after_check(targets)
+            # US 마감 후 실행이면 ChartTier(/charttier/) 문제 은행(7일 주기)·Daily Challenge 를 갱신한다.
+            run_charttier_after_check(targets)
         else:
             print("\n  --check 실패로 build_seo.py 실행을 건너뜁니다.")
             sys.exit(1)

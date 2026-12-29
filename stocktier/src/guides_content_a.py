@@ -69,7 +69,7 @@ GUIDES_A = [
 </ol>
 
 <h2>What the tiers have delivered historically</h2>
-<p>In the validation study — entries when a common stock closed inside its support zone, settlement fixed at a study upper bound of +10%, lower bound of −10% and a 60-trading-day maximum observation window — S-tier names produced the best results while keeping the S &gt; A &gt; B &gt; C ordering in both markets. Korea (2022–2026, 5 years): S tier 1,070 trades, reach rate 56.9%, average +2.27%, profit factor 1.47, and in the out-of-sample test window 59.3%, +3.12%, PF 1.65. United States (2017–2026, 10 years): S tier 1,857 trades, reach rate 60.2%, average +2.22%, PF 1.59, test window 59.7%, +2.21%, PF 1.52. All-market averages were 54.4% (Korea) and 54.5% (US). These are backtests on past daily bars, they do not include commissions or taxes, and they do not guarantee future returns.</p>
+<p>In the validation study — entries when a common stock closed inside its support zone, settlement fixed at a study upper bound of +10%, lower bound of −10% and a 60-trading-day maximum observation window — S-tier names produced the best full-period results in both markets; in the US the S &gt; A &gt; B &gt; C ordering also held out of sample, while in Korea only the S lead is confirmed (the A·B·C order remains statistically unstable). Korea (2022–2026, 5 years): S tier 1,032 trades, reach rate 57.2%, average +2.35%, profit factor 1.49, and in the out-of-sample test window 58.8%, +2.98%, PF 1.62. United States (2017–2026, 10 years): S tier 1,860 trades, reach rate 60.5%, average +2.30%, PF 1.63, test window 58.1%, +2.05%, PF 1.48. All-market averages were 54.4% (Korea) and 54.5% (US). These are backtests on past daily bars, they do not include commissions or taxes, and they do not guarantee future returns.</p>
 
 <div class="callout warn"><b>Reference figures, not advice.</b> Scores, tiers and price lines are quantitative reference values calculated from public market data. They are not investment advice or a recommendation to buy or sell any security.</div>
 
@@ -118,7 +118,7 @@ GUIDES_A = [
 </ol>
 
 <h2>등급이 역사적으로 보여 준 것</h2>
-<p>일반 주식의 종가가 지지 참고대 안에 들어오면 관찰을 시작하고 +10% 연구 기준 상단·−10% 하단·최대 60거래일 관찰로 정산한 검증 연구에서, S등급이 두 시장 모두에서 가장 좋은 결과를 냈고 S&gt;A&gt;B&gt;C 순서가 유지됐습니다. 한국(2022~2026년, 5년): S등급 1,070건, 상단 도달률 56.9%, 평균 +2.27%, 손익비(PF) 1.47, 아웃오브샘플 검증 구간 59.3%·+3.12%·PF 1.65. 미국(2017~2026년, 10년): S등급 1,857건, 상단 도달률 60.2%, 평균 +2.22%, PF 1.59, 검증 구간 59.7%·+2.21%·PF 1.52. 전체 평균 상단 도달률은 한국 54.4%, 미국 54.5%였습니다. 과거 일봉 백테스트이며 수수료·세금은 반영하지 않았고, 미래 수익을 보장하지 않습니다.</p>
+<p>일반 주식의 종가가 지지 참고대 안에 들어오면 관찰을 시작하고 +10% 연구 기준 상단·−10% 하단·최대 60거래일 관찰로 정산한 검증 연구에서, S등급이 두 시장 모두에서 전체 기간 기준 가장 좋은 결과를 냈고, 미국은 아웃오브샘플에서도 S&gt;A&gt;B&gt;C 순서가 유지됐으며 한국은 S등급 우위만 확인됩니다(A·B·C 순서는 통계적으로 불안정). 한국(2022~2026년, 5년): S등급 1,032건, 상단 도달률 57.2%, 평균 +2.35%, 손익비(PF) 1.49, 아웃오브샘플 검증 구간 58.8%·+2.98%·PF 1.62. 미국(2017~2026년, 10년): S등급 1,860건, 상단 도달률 60.5%, 평균 +2.30%, PF 1.63, 검증 구간 58.1%·+2.05%·PF 1.48. 전체 평균 상단 도달률은 한국 54.4%, 미국 54.5%였습니다. 과거 일봉 백테스트이며 수수료·세금은 반영하지 않았고, 미래 수익을 보장하지 않습니다.</p>
 
 <div class="callout warn"><b>참고치이며 투자 자문이 아닙니다.</b> 점수·등급·가격선은 공개 시세로 계산한 정량 참고치이며, 매매 추천이나 투자 자문이 아닙니다.</div>
 
@@ -393,10 +393,10 @@ GUIDES_A = [
 <div class="table-wrap"><table>
 <thead><tr><th>S tier (95:5 unified)</th><th class="num">Trades</th><th class="num">Reach rate</th><th class="num">Avg return</th><th class="num">PF</th><th>Test window</th></tr></thead>
 <tbody>
-<tr><td>Korea — full</td><td class="num">1,070</td><td class="num">56.9%</td><td class="num">+2.27%</td><td class="num">1.47</td><td>59.3% · +3.12% · PF 1.65</td></tr>
-<tr><td>US — full</td><td class="num">1,857</td><td class="num">60.2%</td><td class="num">+2.22%</td><td class="num">1.59</td><td>59.7% · +2.21% · PF 1.52</td></tr>
+<tr><td>Korea — full</td><td class="num">1,032</td><td class="num">57.2%</td><td class="num">+2.35%</td><td class="num">1.49</td><td>58.8% · +2.98% · PF 1.62</td></tr>
+<tr><td>US — full</td><td class="num">1,860</td><td class="num">60.5%</td><td class="num">+2.30%</td><td class="num">1.63</td><td>58.1% · +2.05% · PF 1.48</td></tr>
 </tbody></table></div>
-<p>The S tier clearly led in both markets and in both test windows, and the ordering S &gt; A &gt; B &gt; C held. This is the property that matters for a tier system: if S did not beat A, the grade letter would be decoration. The spread is meaningful but not enormous — roughly 3–5 percentage points of reach rate between S and the market average — which is what a robust, simple signal looks like over thousands of trades.</p>
+<p>The S tier was the strongest tier over the full periods in both markets (US 60.5% reach rate and +2.30% average against an all-market 54.5% and +1.47%; Korea 57.2% and +2.35% against 54.4% and +1.56%). In the US the S &gt; A &gt; B &gt; C ordering also held in the unseen test window (S 58.1% · +2.05% · PF 1.48 vs all-market 53.8% · +1.41%). In Korea only the S-tier lead is confirmed (full period 57.2% · +2.35% · PF 1.49; test window 58.8% · +2.98% · PF 1.62) — the A·B·C order remains statistically unstable, as stated on the Methodology page. This is the property that matters for a tier system: if S did not beat A over the full period, the grade letter would be decoration. The spread is meaningful but not enormous — roughly 3–6 percentage points of reach rate between S and the market average — which is what a robust, simple signal looks like over thousands of trades.</p>
 
 <h2>What was tested and thrown out</h2>
 <p>The most useful part of any backtest is what it rejects. Three add-ons were tried and left out of production:</p>
@@ -456,10 +456,10 @@ GUIDES_A = [
 <div class="table-wrap"><table>
 <thead><tr><th>S등급(95:5 통합)</th><th class="num">관찰</th><th class="num">상단 도달률</th><th class="num">평균</th><th class="num">PF</th><th>검증 구간</th></tr></thead>
 <tbody>
-<tr><td>한국 — 전체</td><td class="num">1,070</td><td class="num">56.9%</td><td class="num">+2.27%</td><td class="num">1.47</td><td>59.3% · +3.12% · PF 1.65</td></tr>
-<tr><td>미국 — 전체</td><td class="num">1,857</td><td class="num">60.2%</td><td class="num">+2.22%</td><td class="num">1.59</td><td>59.7% · +2.21% · PF 1.52</td></tr>
+<tr><td>한국 — 전체</td><td class="num">1,032</td><td class="num">57.2%</td><td class="num">+2.35%</td><td class="num">1.49</td><td>58.8% · +2.98% · PF 1.62</td></tr>
+<tr><td>미국 — 전체</td><td class="num">1,860</td><td class="num">60.5%</td><td class="num">+2.30%</td><td class="num">1.63</td><td>58.1% · +2.05% · PF 1.48</td></tr>
 </tbody></table></div>
-<p>S등급은 두 시장, 두 검증 구간 모두에서 앞섰고 S&gt;A&gt;B&gt;C 순서가 유지됐습니다. 등급제에서 중요한 성질입니다. S가 A를 앞서지 못하면 등급 문자는 장식이 됩니다. 차이는 의미 있지만 거대하지는 않습니다. S와 시장 평균의 상단 도달률 차이가 대략 3~5%포인트 수준이며, 수천 건을 거친 견고하고 단순한 신호의 전형적인 모습입니다.</p>
+<p>S등급은 두 시장 모두 전체 기간 기준 가장 앞선 등급이었습니다(미국 도달률 60.5%·평균 +2.30% 대 전체 평균 54.5%·+1.47%, 한국 57.2%·+2.35% 대 54.4%·+1.56%). 미국은 검증 구간에서도 S&gt;A&gt;B&gt;C 순서가 유지됐습니다(검증 구간 S 58.1%·+2.05%·PF 1.48, 전체 평균 53.8%·+1.41%). 한국은 S등급 우위만 확인됐습니다(전체 57.2%·+2.35%·PF 1.49, 검증 구간 58.8%·+2.98%·PF 1.62). A·B·C 순서는 통계적으로 불안정하며, 산출 방법론 페이지에 그대로 적혀 있습니다. 등급제에서 중요한 성질입니다. 전체 기간에 S가 A를 앞서지 못하면 등급 문자는 장식이 됩니다. 차이는 의미 있지만 거대하지는 않습니다. S와 시장 평균의 상단 도달률 차이가 대략 3~5%포인트 수준이며, 수천 건을 거친 견고하고 단순한 신호의 전형적인 모습입니다.</p>
 
 <h2>테스트하고 버린 것</h2>
 <ol>

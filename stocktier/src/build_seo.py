@@ -1344,12 +1344,18 @@ def quant_summary(s, mk, nm, industry_l, market_l, cur, base_date, count):
                 parts.append(f"市盈率 {_ratio(per, lg)}、市净率 {_ratio(pbr, lg)}，为比较平均（{_ratio(iper, lg)} · {_ratio(ipbr, lg)}）的 {_ratio2(rel, lg)}，处于{vstate}区间。")
             else:
                 parts.append(f"PER {_ratio(per, lg)} dan PBR {_ratio(pbr, lg)} setara {_ratio2(rel, lg)} rata-rata pembanding ({_ratio(iper, lg)} · {_ratio(ipbr, lg)}), menempatkan valuasi di zona {vstate}.")
+        elif is_etf_kind:
+            parts.append({"ko": "ETF는 P/E·P/B 밸류에이션 대신 배당수익률·보수율을 쓰므로, 밸류에이션 축은 중립(50)으로 처리됩니다.",
+                          "en": "As an ETF, valuation is read from dividend yield and expense ratio rather than P/E and P/B, so the valuation axis is treated as neutral (50).",
+                          "ja": "ETF は P/E・P/B の代わりに配当利回り・信託報酬率を用いるため、バリュエーション軸は中立（50）として扱います。",
+                          "zh": "ETF 采用股息率与费率而非市盈率、市净率，因此估值轴按中性（50）处理。",
+                          "id": "Sebagai ETF, valuasi dibaca dari imbal hasil dividen dan rasio biaya alih-alih P/E dan P/B, sehingga sumbu valuasi dianggap netral (50)."}[lg])
         else:
-            parts.append({"ko": "ETF 또는 결측 데이터로 밸류에이션 축은 중립(50)으로 처리됩니다.",
-                          "en": "As an ETF or on missing data, the valuation axis is treated as neutral (50).",
-                          "ja": "ETF または欠損データのため、バリュエーション軸は中立（50）として扱います。",
-                          "zh": "因属 ETF 或数据缺失，估值轴按中性（50）处理。",
-                          "id": "Sebagai ETF atau data tidak lengkap, sumbu valuasi dianggap netral (50)."}[lg])
+            parts.append({"ko": "적자(순이익 마이너스)로 P/E가 산출되지 않거나 일부 지표가 비어 있어 밸류에이션 비교가 제한되며, 이 축은 중립(50)으로 처리됩니다.",
+                          "en": "Because earnings are negative (P/E n/a) or some inputs are unavailable, the P/E and P/B comparison is limited and the valuation axis is treated as neutral (50).",
+                          "ja": "赤字で PER が算出されない、または一部指標が欠損しているため P/E・P/B 比較が限定的となり、バリュエーション軸は中立（50）として扱います。",
+                          "zh": "因亏损（市盈率不适用）或部分指标缺失，市盈率、市净率对比受限，估值轴按中性（50）处理。",
+                          "id": "Karena merugi (P/E tidak berlaku) atau sebagian input tidak tersedia, perbandingan P/E dan P/B terbatas dan sumbu valuasi dianggap netral (50)."}[lg])
         # 6) 모멘텀 · 상대강도
         if rsi is not None and ret20 is not None and ex20 is not None:
             if lg == "ko":
@@ -1486,6 +1492,16 @@ def stock_page(s, mk, meta, stocks):
         "ja": s.get("industry_ja") or s.get("industry_en") or "",
         "zh": z(s.get("industry_zh") or s.get("industry_en") or "", mk),
     }
+    # 실제 섹터(GICS) 라벨 — US "Big Tech · Platforms · High-Vol Growth"(채점 그룹명)가 AMC(Communication Services)·
+    # NIO(Auto Manufacturers) 같은 종목에까지 붙던 오분류를 막는다. 섹터가 없으면 채점 그룹 라벨로 폴백.
+    sector_l = {
+        "ko": s.get("sector") or s.get("sector_en") or group_l["ko"],
+        "en": s.get("sector_en") or s.get("sector") or group_l["en"],
+        "ja": s.get("sector_ja") or s.get("sector_en") or group_l["ja"],
+        "zh": z(s.get("sector_zh") or s.get("sector_en") or group_l["zh"], mk),
+    }
+    if mk != "KR" and s.get("sector_en"):
+        group_l = sector_l
     uz = ui(mk, "zh")
     tv_url = tv_symbol_url(s, mk)
     yh_url = yahoo_symbol_url(s, mk)
@@ -1698,6 +1714,25 @@ def stock_page(s, mk, meta, stocks):
 ETF_PAGES_JSON = os.path.join(SITE, "etf", "data", "etf_pages.json")
 
 
+def ensure_track_record_i18n():
+    """site/track-record/index.html 이 아직 옛 data-lang 5개국어 span 을 그대로 담고 있으면
+    EN 기본 HTML + /data/i18n/track-record.json 언어팩으로 분리한다(멱등).
+    이 페이지는 자체 인라인 스크립트(setLang/loadHfPack)로 언어를 전환한다."""
+    p = os.path.join(SITE, "track-record", "index.html")
+    if not os.path.exists(p):
+        return False
+    txt = open(p, encoding="utf-8").read()
+    if 'data-i18n="' in txt or not re.search(r'<[a-zA-Z][^<>]*\sdata-lang="(?:ko|en|ja|zh|id)"', txt):
+        return False
+    new_html, tr, _st = langsplit.split_html(txt)
+    langsplit.write_json(os.path.join(I18N_DIR, "track-record.json"), tr)
+    if 'name="st-i18n"' not in new_html:
+        new_html = new_html.replace("</head>", '<meta name="st-i18n" content="/data/i18n/track-record.json">\n</head>', 1)
+    with open(p, "w", encoding="utf-8") as f:
+        f.write(new_html)
+    return True
+
+
 def _etf_urls():
     """StockTier ETF(/etf/) 페이지 URL 목록 — etf_build.py 가 남긴 site/etf/data/etf_pages.json."""
     try:
@@ -1802,6 +1837,8 @@ def build(global_json_path=None):
     with open(os.path.join(SITE, "ads.txt"), "w", encoding="utf-8") as f:
         f.write(ADS_TXT_BLOCK)
 
+    if ensure_track_record_i18n():
+        print("  /track-record/: data-lang 5개국어 span → EN 기본 HTML + 언어팩으로 분리")
     print(f"  SEO: 종목 페이지 {len(pages)}개 (" + " · ".join(f"{mk} {counts.get(mk, 0)}" for mk in order if mk in counts) + f") · guides {len(guide_urls)} URL · sitemap {len(sitemap_urls)} URL · robots.txt · ads.txt")
     ok, checks = validate_site(data, pages, sitemap_urls, guide_res, etf_urls)
     print("\n=== SEO 정적 페이지 검증 ===")
@@ -2136,12 +2173,21 @@ def validate_site(data, pages, sitemap_urls, guide_res=None, etf_urls=None):
         tr_metas = {m.get("name") or m.get("property"): (m.get("content") or "") for m in tr_c.metas if m.get("name") or m.get("property")}
         tr_canon = next((v for t, a, v in tr_c.links if t == "link" and a == "href" and v.startswith("https://")), "")
         tr_mf = any(t == "link" and a == "href" and v.startswith("/manifest.webmanifest") for t, a, v in tr_c.links)
-        tr_nav = 'href="../track-record/"' in tr_txt and "data-lang=\"id\">Rekam Jejak" in tr_txt
+        tr_pack = load_i18n_pack("track-record")
+        tr_pack_txt = pack_text(tr_pack)
+        tr_span_overlap = bool(re.search(r'<[a-zA-Z][^<>]*\sdata-lang="(?:ko|en|ja|zh|id)"', tr_txt))
+        tr_nav = ('href="../track-record/"' in tr_txt and 'data-i18n="' in tr_txt
+                  and 'name="st-i18n" content="/data/i18n/track-record.json"' in tr_txt
+                  and "Rekam Jejak" in tr_pack_txt and not tr_span_overlap)
         tr_ok = bool(tr_canon == TRACK_RECORD_URL and tr_metas.get("og:url") == TRACK_RECORD_URL
                      and tr_mf and has_single_ga4(tr_txt) and has_single_adsense(tr_txt) and tr_nav
                      and all((f'data-set-lang="{lg}"' in tr_txt) for lg in ("ko", "en", "ja", "zh", "id")))
         tr_detail = (f"{os.path.getsize(tr_path) / 1024:.0f} KB · canonical/OG {tr_canon == TRACK_RECORD_URL} · manifest {tr_mf} · "
-                     f"GA4 {has_single_ga4(tr_txt)} · AdSense {has_single_adsense(tr_txt)} · 상단 메뉴 링크 {tr_nav}")
+                     f"GA4 {has_single_ga4(tr_txt)} · AdSense {has_single_adsense(tr_txt)} · 상단 메뉴 링크 {tr_nav} · "
+                     f"EN 기본+언어팩 {('data-i18n' in tr_txt)} · data-lang 겹침 span {0 if not tr_span_overlap else '있음'}")
+        add("Track Record 초기 HTML 다국어 겹침 0 (EN 기본 + 언어팩 · data-lang span 없음)",
+            (not tr_span_overlap) and 'data-i18n="' in tr_txt and all(lg in _pack_langs(tr_pack) for lg in ("ko", "ja", "zh", "id")),
+            f"data-lang span {0 if not tr_span_overlap else '>0'} · data-i18n {tr_txt.count('data-i18n=')} · pack keys {len(tr_pack)} (ko·ja·zh·id)")
     add("Track Record 페이지 /track-record/ (canonical·OG·manifest·GA4·AdSense·메뉴 링크)", tr_ok, tr_detail)
 
     # 3-4b) 신뢰도·애드센스 보완 (정량 요약 · 외부 차트 버튼 · 종가 기준 표시 · 표본 축적 중 · 운영 주체/출처)
