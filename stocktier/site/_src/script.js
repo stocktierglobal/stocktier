@@ -548,9 +548,6 @@
       nl_home_btn: '데일리 무버 받기',
       nl_ph: '이메일 주소',
       nl_note: '구독하면 StockTier Daily 데일리 메일을 받습니다. Buttondown이 발송을 처리하며, 메일 하단에서 언제든 구독을 해지할 수 있습니다.',
-      why_sa: '{T}의 등급은 {G}등급입니다 — 지금 추세가 정렬돼 있고 거래량이 평균의 {V}배이기 때문이며, 기업이 강해서가 아닙니다. 이 등급은 셋업을 봅니다, 회사를 보지 않습니다.',
-      why_b: '{T}의 등급은 B등급입니다 — 방향 확인이 필요한 중립 셋업(거래량 평균의 {V}배)이며, 기업의 평가가 아닙니다. 이 등급은 셋업을 봅니다, 회사를 보지 않습니다.',
-      why_c: '{T}의 등급은 C등급입니다 — 단기 추세와 거래량 흐름이 식는 중(평균 거래량의 {V}배)이라서이지, 나쁜 회사라서가 아닙니다. 이 등급은 셋업을 봅니다, 회사를 보지 않습니다.',
       vol_low: '저변동성', vol_med: '중변동성', vol_high: '고변동성 주의',
       vp_disc: '공개 시세 기반 정량 참고치이며 투자 자문·매매 추천이 아닙니다.',
       c_note: 'C등급이 많은 것은 정상입니다 — 등급은 시장별 고정 점수 경계로 정해지며, 경계를 넘는 종목만 A·S가 됩니다.',
@@ -574,9 +571,6 @@
       nl_home_btn: 'Get the daily movers',
       nl_ph: 'you@example.com',
       nl_note: 'By subscribing you get the StockTier Daily email. Buttondown handles delivery; you can unsubscribe anytime from the link at the bottom of each email.',
-      why_sa: '{T} is {G} tier because its trend is aligned and volume is {V}x the average right now — not because the business is strong. This grades the setup, not the company.',
-      why_b: '{T} is B tier — a mixed, neutral setup with volume at {V}x the average right now, not a verdict on the company. This grades the setup, not the company.',
-      why_c: '{T} is C tier because short-term trend and volume flow are cooling off ({V}x avg volume) — not because it\'s a bad company. This grades the setup, not the company.',
       vol_low: 'Low Volatility', vol_med: 'Medium Volatility', vol_high: 'High Volatility',
       vp_disc: 'Quantitative reference from public market data — not investment advice or a recommendation.',
       c_note: 'Many C grades are normal — tiers use fixed score cut-offs per market, so only names above the cut-off reach A or S.',
@@ -600,9 +594,6 @@
       nl_home_btn: 'デイリームーバーを受け取る',
       nl_ph: 'メールアドレス',
       nl_note: '登録すると StockTier Daily のメールが届きます。配信は Buttondown が行い、メール下部のリンクからいつでも配信停止できます。',
-      why_sa: '{T} は{G}評価です — 今トレンドが整列し、出来高が平均の{V}倍だからであり、企業が強いからではありません。この評価はセットアップを見ており、会社を見ていません。',
-      why_b: '{T} はB評価 — 方向確認が必要な中立セットアップ（出来高は平均の{V}倍）であり、企業の評価ではありません。この評価はセットアップを見ており、会社を見ていません。',
-      why_c: '{T} はC評価です — 短期トレンドと出来高の流れが冷えているため（平均出来高の{V}倍）であり、悪い会社だからではありません。この評価はセットアップを見ており、会社を見ていません。',
       vol_low: '低ボラティリティ', vol_med: '中ボラティリティ', vol_high: '高ボラティリティ注意',
       vp_disc: '公開相場に基づく定量参考値であり、投資助言・売買推奨ではありません。',
       c_note: 'C評価が多いのは正常です — 評価は市場別の固定スコア境界で決まり、境界を超えた銘柄だけがA・Sになります。',
@@ -626,9 +617,6 @@
       nl_home_btn: '获取每日异动',
       nl_ph: '邮箱地址',
       nl_note: '订阅后将收到 StockTier Daily 邮件，由 Buttondown 负责发送；可随时通过邮件底部的链接退订。',
-      why_sa: '{T} 为 {G} 级——因为其趋势正对齐、成交量为均量的 {V} 倍，而不是因为公司强大。本评级看的是走势结构，不是公司。',
-      why_b: '{T} 为 B 级——方向待确认的中性结构（成交量为均量的 {V} 倍），并非对公司本身的评价。本评级看的是走势结构，不是公司。',
-      why_c: '{T} 为 C 级——短期趋势与量能正在降温（成交量为均量的 {V} 倍），并非因为公司不好。本评级看的是走势结构，不是公司。',
       vol_low: '低波动', vol_med: '中等波动', vol_high: '高波动注意',
       vp_disc: '基于公开行情的量化参考值，不构成投资建议或买卖推荐。',
       c_note: 'C 级偏多属于正常 — 等级按各市场固定分数门槛划分，只有超过门槛的标的才进入 A/S。',
@@ -652,9 +640,6 @@
       nl_home_btn: 'Dapatkan penggerak harian',
       nl_ph: 'alamat email',
       nl_note: 'Dengan mendaftar Anda menerima email StockTier Daily. Pengiriman ditangani Buttondown; Anda bisa berhenti kapan saja lewat tautan di bagian bawah email.',
-      why_sa: '{T} bertier {G} karena trennya selaras dan volume {V}x rata-rata saat ini — bukan karena perusahaannya kuat. Kami menilai setup, bukan perusahaan.',
-      why_b: '{T} bertier B — setup netral yang arahnya masih perlu dikonfirmasi (volume {V}x rata-rata), bukan penilaian atas perusahaan. Kami menilai setup, bukan perusahaan.',
-      why_c: '{T} bertier C karena tren jangka pendek dan arus volume mendingin ({V}x volume rata-rata) — bukan karena perusahaannya buruk. Kami menilai setup, bukan perusahaan.',
       vol_low: 'Volatilitas Rendah', vol_med: 'Volatilitas Sedang', vol_high: 'Volatilitas Tinggi',
       vp_disc: 'Referensi kuantitatif dari data pasar publik — bukan nasihat investasi.',
       c_note: 'Banyak tieri C itu normal — tieri memakai batas skor tetap per pasar, hanya saham di atas batas yang mencapai A atau S.',
@@ -2168,20 +2153,6 @@
   function unifiedJudgeRowHTML(s, u) {
     return '<div class="judge-row"><span class="j-label">' + esc(u.label) + '</span><span class="j-desc">' + esc(unifiedJudgeText(s, u)) + '</span><span class="j-score">' + fmtScore(u.score) + '/100</span></div>';
   }
-  /* 종목 데이터 기반 자동 근거 1줄 — '셋업을 봅니다, 회사를 보지 않습니다' */
-  function stockVolRatio(s) {
-    var f = (s && s.v8 && s.v8.features) || {};
-    if (f.dayvol != null && isFinite(Number(f.dayvol))) return Number(f.dayvol);
-    if (s && s.flow && s.flow.volume_ratio_pct != null && isFinite(Number(s.flow.volume_ratio_pct))) return Number(s.flow.volume_ratio_pct) / 100;
-    return null;
-  }
-  function setupWhy(s) {
-    var v = stockVolRatio(s);
-    var vt = v == null ? '—' : (Math.round(v * 10) / 10).toFixed(1);
-    var g = s.grade || '';
-    var key = (g === 'S' || g === 'A') ? 'why_sa' : (g === 'B' ? 'why_b' : 'why_c');
-    return esc(t(key, { T: s.ticker, G: g, V: vt }));
-  }
   function volInfo(s) {
     var ind = (s && s.indicators) || {};
     var a = (ind.atr_pct != null && isFinite(Number(ind.atr_pct))) ? Number(ind.atr_pct) : null;
@@ -2245,7 +2216,6 @@
         '<div class="card-asof mono">' + esc(t('as_of')) + ' ' + esc(s.base_date) + '</div>' +
       '</div>' +
     '</div>' +
-    '<div class="card-why">' + setupWhy(s) + '</div>' +
     '<div class="card-levels">' +
       '<div class="lv lv-sup"><label>' + esc(t('lv_support')) + '</label>' + supportLines(lv, cur).map(function (ln) { return lvVal(ln); }).join('') + (isSingleSupport(lv) ? '' : '<small class="lv-avg" style="font-size:' + lvAvgFs(supAvgTxt) + 'px">' + esc(supAvgTxt) + '</small>') + '</div>' +
       '<div class="lv"><label>' + esc(t('lv_resistance')) + '</label>' + lvVal(price(lv.resistance, cur)) + '<small class="' + (lv.pct_to_resistance_from_close >= 0 ? 'pct-pos' : 'pct-neg') + '">' + pctClose(lv.pct_to_resistance_from_close) + '</small></div>' +

@@ -553,31 +553,8 @@ def footer_html(prefix):
 
 
 # ---------------------------------------------------------------------------
-# 6번: 셋업 등급 자동 근거 1줄 · 변동성 배지 · StockTier Daily 뉴스레터 폼 (5개국어)
+# 6번: 변동성 배지 · StockTier Daily 뉴스레터 폼 (5개국어)
 # ---------------------------------------------------------------------------
-RATIONALE = {
-    "sa": {
-        "ko": "{T}의 등급은 {G}등급입니다 — 지금 추세가 정렬돼 있고 거래량이 평균의 {V}배이기 때문이며, 기업이 강해서가 아닙니다. 이 등급은 셋업을 봅니다, 회사를 보지 않습니다.",
-        "en": "{T} is {G} tier because its trend is aligned and volume is {V}x the average right now — not because the business is strong. This grades the setup, not the company.",
-        "ja": "{T} は{G}評価です — 今トレンドが整列し、出来高が平均の{V}倍だからであり、企業が強いからではありません。この評価はセットアップを見ており、会社を見ていません。",
-        "zh": "{T} 为 {G} 级——因为其趋势正对齐、成交量为均量的 {V} 倍，而不是因为公司强大。本评级看的是走势结构，不是公司。",
-        "id": "{T} bertier {G} karena trennya selaras dan volume {V}x rata-rata saat ini — bukan karena perusahaannya kuat. Kami menilai setup, bukan perusahaan.",
-    },
-    "b": {
-        "ko": "{T}의 등급은 B등급입니다 — 방향 확인이 필요한 중립 셋업(거래량 평균의 {V}배)이며, 기업의 평가가 아닙니다. 이 등급은 셋업을 봅니다, 회사를 보지 않습니다.",
-        "en": "{T} is B tier — a mixed, neutral setup with volume at {V}x the average right now, not a verdict on the company. This grades the setup, not the company.",
-        "ja": "{T} はB評価 — 方向確認が必要な中立セットアップ（出来高は平均の{V}倍）であり、企業の評価ではありません。この評価はセットアップを見ており、会社を見ていません。",
-        "zh": "{T} 为 B 级——方向待确认的中性结构（成交量为均量的 {V} 倍），并非对公司本身的评价。本评级看的是走势结构，不是公司。",
-        "id": "{T} bertier B — setup netral yang arahnya masih perlu dikonfirmasi (volume {V}x rata-rata), bukan penilaian atas perusahaan. Kami menilai setup, bukan perusahaan.",
-    },
-    "c": {
-        "ko": "{T}의 등급은 C등급입니다 — 단기 추세와 거래량 흐름이 식는 중(평균 거래량의 {V}배)이라서이지, 나쁜 회사라서가 아닙니다. 이 등급은 셋업을 봅니다, 회사를 보지 않습니다.",
-        "en": "{T} is C tier because short-term trend and volume flow are cooling off ({V}x avg volume) — not because it's a bad company. This grades the setup, not the company.",
-        "ja": "{T} はC評価です — 短期トレンドと出来高の流れが冷えているため（平均出来高の{V}倍）であり、悪い会社だからではありません。この評価はセットアップを見ており、会社を見ていません。",
-        "zh": "{T} 为 C 级——短期趋势与量能正在降温（成交量为均量的 {V} 倍），并非因为公司不好。本评级看的是走势结构，不是公司。",
-        "id": "{T} bertier C karena tren jangka pendek dan arus volume mendingin ({V}x volume rata-rata) — bukan karena perusahaannya buruk. Kami menilai setup, bukan perusahaan.",
-    },
-}
 VOL_LABEL = {
     "high": {"ko": "고변동성 주의", "en": "High Volatility", "ja": "高ボラティリティ注意", "zh": "高波动注意", "id": "Volatilitas Tinggi"},
     "medium": {"ko": "중변동성", "en": "Medium Volatility", "ja": "中ボラティリティ", "zh": "中等波动", "id": "Volatilitas Sedang"},
@@ -622,21 +599,6 @@ def vol_badge_html(s, mk):
     lvl = "high" if a >= 6 else ("medium" if a >= 3 else "low")
     spans = "".join(f'<span data-lang="{lg}">{e(_zh5(VOL_LABEL[lvl][lg], mk))}</span>' for lg in LANGS5)
     return f'<span class="vol-badge {lvl} has-id" title="ATR(14) {a:.1f}%">{spans}<b>ATR {a:.1f}%</b></span>'
-
-
-def grade_rationale(s, mk):
-    """등급 옆 1줄 자동 근거 — 종목 데이터(등급·티커·당일 거래량 배수)로 생성."""
-    g = s.get("grade") or ""
-    key = "sa" if g in ("S", "A") else ("b" if g == "B" else "c")
-    v = None
-    f = ((s.get("v8") or {}).get("features") or {})
-    if f.get("dayvol") is not None:
-        v = float(f["dayvol"])
-    elif (s.get("flow") or {}).get("volume_ratio_pct") is not None:
-        v = float(s["flow"]["volume_ratio_pct"]) / 100.0
-    vt = "—" if v is None else f"{round(v, 1):.1f}"
-    ticker = s.get("ticker") or ""
-    return {lg: RATIONALE[key][lg].replace("{T}", ticker).replace("{G}", g).replace("{V}", vt) for lg in LANGS5}
 
 
 def newsletter_html_stock(ticker, mk):
@@ -1470,9 +1432,6 @@ def stock_page(s, mk, meta, stocks):
     def sp_raw(lg_d):
         return "".join(f'<span data-lang="{lg}">{lg_d[lg]}</span>' for lg in LANGS4)
 
-    def sp5z(lg_d, _mk):
-        return "".join(f'<span data-lang="{lg}">{e(_zh5(lg_d[lg], _mk))}</span>' for lg in LANGS5)
-
     rank_line = "".join(f'<span data-lang="{lg}">{e(ui(mk, lg)["rank"].format(rank=rank, count=count, bench=bench_l[lg]))} · {e(base_label[lg])}</span>' for lg in LANGS4)
     h2 = lambda title_d: "".join(f'<span data-lang="{lg}">{e(title_d[lg])}</span>' for lg in LANGS4)
     hd = {lg: ui(mk, lg) for lg in LANGS4}
@@ -1556,7 +1515,6 @@ def stock_page(s, mk, meta, stocks):
       {vol_badge_html(s, mk)}
     </div>
   </section>
-  <p class="grade-rationale has-id">{sp5z(grade_rationale(s, mk), mk)}</p>
 
   <h2>{h2({"ko": "지지 · 저항 · 이탈 참고선", "en": "Support · Resistance · Exit", "ja": "サポート・レジスタンス・離脱参考線", "zh": z("支撑 · 阻力 · 离场参考线", mk)})}</h2>
   {levels_html(s, mk)}
@@ -2125,16 +2083,16 @@ def validate_site(data, pages, sitemap_urls, guide_res=None):
     add("AdSense 스크립트 삽입(홈 index.html · 미니앱 제외)", site_ads and not mini_ads,
         f"홈 블록 정확히 1개 {'OK' if site_ads else 'FAIL'} · 미니앱 사본 {'포함됨(FAIL)' if mini_ads else '0개(OK)'}")
 
-    # 6) 6번(셋업 서사·비교 그래프·종목 자동 근거·변동성 배지) · 7번(뉴스레터 3곳·개인정보) · 원형 로고
+    # 6) 6번(셋업 서사·비교 그래프·변동성 배지) · 7번(뉴스레터 3곳·개인정보) · 원형 로고
     bad_sw = []
     for p in pages:
         if not os.path.exists(p["path"]):
             bad_sw.append(p["url"]); continue
         pt = open(p["path"], encoding="utf-8").read()
-        if ("grade-rationale" not in pt or "vol-badge" not in pt
+        if ("vol-badge" not in pt
                 or "embed-subscribe/stocktierdaily" not in pt or "nl-box" not in pt):
             bad_sw.append(p["url"])
-    add("종목 페이지 셋업 자동 근거 1줄 · 변동성 배지 · StockTier Daily 구독 폼", not bad_sw,
+    add("종목 페이지 변동성 배지 · StockTier Daily 구독 폼", not bad_sw,
         f"{len(pages) - len(bad_sw)}/{len(pages)} 페이지" + (f" · 이상 {bad_sw[:3]}" if bad_sw else ""))
     me_txt2 = _guide_txt("methodology")
     me_ok = (me_txt2.count('class="why-setup"') >= 5 and me_txt2.count("cmp-card") >= 10
