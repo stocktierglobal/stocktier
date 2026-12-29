@@ -128,7 +128,26 @@
   @media (max-width: 420px) { .main-nav a.tr-live { padding: 4px 6px; gap: 4px; } }
   @media (min-width: 760px) { .main-nav { margin-top: 3px; } .main-nav a { font-size: 12.5px; padding: 6px 10px; } }
   @media (max-width: 420px) { .main-nav { gap: 0; } .main-nav a { font-size: 11.5px; padding: 5px 6px; letter-spacing: -0.01em; } }
+  @media (max-width: 420px) { .main-nav .tr-live-badge { display: none; } }
   @media (max-width: 360px) { .main-nav a { font-size: 11px; padding: 5px 4px; } }
+  /* 상단 메뉴 다이어트 — More ▾ 드롭다운 (핵심 4개 옆, 나머지 5개는 여기와 푸터에 일반 <a href> 로 존재) */
+  .main-nav { position: relative; }
+  .main-nav:has(.nav-more[open]) { overflow: visible; }
+  .nav-more { position: relative; flex: 0 0 auto; }
+  .nav-more-btn { list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 3px; color: var(--quiet); font-size: 12px; font-weight: 800; padding: 5px 8px; border-radius: 999px; white-space: nowrap; user-select: none; transition: color .12s, background .12s; }
+  .nav-more-btn::-webkit-details-marker { display: none; }
+  .nav-more-btn:hover, .nav-more[open] .nav-more-btn { color: var(--text); background: var(--panel-2); }
+  .nav-more-btn .nm-caret { font-size: 10px; color: var(--brand); line-height: 1; }
+  .nav-more-menu { position: absolute; top: calc(100% + 4px); left: 0; z-index: 60; min-width: 190px; display: flex; flex-direction: column; gap: 1px; padding: 6px; background: var(--panel); border: 1px solid var(--line-strong); border-radius: 13px; box-shadow: 0 16px 38px -12px rgba(0, 0, 0, .60); }
+  .main-nav .nav-more-menu a { display: block; padding: 7px 10px; border-radius: 9px; font-size: 12.5px; font-weight: 800; color: var(--quiet); white-space: nowrap; }
+  .main-nav .nav-more-menu a:hover, .main-nav .nav-more-menu a:focus-visible { color: var(--text); background: var(--panel-2); }
+  .main-nav .nav-more-menu a[aria-current="page"] { color: var(--brand); background: rgba(250, 204, 21, .09); }
+  @media (min-width: 760px) { .nav-more-btn { font-size: 12.5px; padding: 6px 10px; } }
+  @media (max-width: 640px) { .nav-more-menu { left: auto; right: 0; } }
+  @media (max-width: 420px) { .nav-more-btn { font-size: 11.5px; padding: 5px 6px; } .nav-more-menu { min-width: 170px; } .main-nav .nav-more-menu a { font-size: 12px; padding: 7px 9px; } }
+  @media (max-width: 360px) { .nav-more-btn { font-size: 11px; padding: 5px 4px; } }
+  html[data-theme="light"] .nav-more-menu { box-shadow: 0 16px 38px -16px rgba(72, 58, 32, .35); }
+  html[data-theme="light"] .main-nav .nav-more-menu a[aria-current="page"] { color: #8A5A06; background: rgba(250, 204, 21, .16); }
   .brand { display: flex; align-items: center; gap: 6px; min-width: 0; flex: 0 1 auto; }
   .brand-mark {
     width: 25px; height: 25px; border-radius: 7px; flex: 0 0 auto;
@@ -294,6 +313,14 @@
   .mchip:hover, .mchip:focus-visible { border-color: rgba(250, 204, 21, .55); background: var(--panel-3); color: var(--text); }
   .mchip:active { transform: scale(.97); }
   .movers-empty { padding: 14px; border: 1px dashed var(--line-strong); border-radius: 13px; color: var(--quiet); font-size: 13.5px; text-align: center; margin-bottom: 16px; }
+  /* 등급 변동 접기 — 대표 8개 뒤 나머지 칩(.mrow-more)·그룹행(.mrow-rest)은 '전체 N개 변동 보기 ▾'로 펼친다 */
+  .mrow-more { display: contents; }
+  .movers-toggle { display: block; margin: -6px 2px 14px; padding: 5px 10px; border-radius: 999px; border: 1px solid var(--line); background: var(--panel); color: var(--quiet); font-size: 11.5px; font-weight: 800; line-height: 1.3; cursor: pointer; transition: color .12s, border-color .12s, background .12s; }
+  .movers-toggle:hover, .movers-toggle:focus-visible { color: var(--text); border-color: var(--line-strong); background: var(--panel-2); }
+  /* 정적 프리렌더 색인(SEO 링크 유지용 접힘) */
+  .seo-index { margin: 18px 2px 0; padding: 10px 13px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); color: var(--quiet); font-size: 12.5px; }
+  .seo-index > summary { cursor: pointer; font-weight: 800; color: var(--quiet); }
+  .seo-index .prerender { padding: 8px 0 2px; }
 
   /* ---------- Board ---------- */
   .result-line { font-size: 12.5px; color: var(--quiet); margin: 2px 2px 10px; display: flex; justify-content: space-between; align-items: center; gap: 6px 10px; flex-wrap: wrap; }
@@ -431,6 +458,12 @@
   .detail-star:active { transform: scale(.93); }
   .detail-star[aria-pressed="true"] { color: var(--brand); border-color: var(--brand); background: rgba(250, 204, 21, .10); }
   .save-hint { font-size: 11.5px; color: var(--faint); text-align: right; margin: -6px 4px 10px; }
+  /* 심플 한줄평 — 모달 최상단(점수·레인지바 위) */
+  .onetake { margin: 2px 2px 12px; padding: 11px 14px 12px 15px; border: 1px solid var(--line-strong); border-left: 4px solid var(--brand); border-radius: 13px; background: var(--panel-2); }
+  .onetake .ot-lab { display: inline-flex; align-items: center; gap: 5px; font-size: 10px; font-weight: 900; letter-spacing: .10em; text-transform: uppercase; color: var(--brand); line-height: 1.2; }
+  .onetake .ot-text { margin: 3px 0 0; font-size: clamp(15px, 2.3vw, 17.5px); font-weight: 800; line-height: 1.45; letter-spacing: -.01em; color: var(--text); word-break: keep-all; }
+  html[data-theme="light"] .onetake { background: rgba(250, 204, 21, .10); border-color: rgba(202, 158, 62, .42); }
+  html[data-theme="light"] .onetake .ot-lab { color: #8A5A06; }
   .motion-btn { margin-left: 0; height: 42px; padding: 0 14px; border-radius: 11px; background: linear-gradient(180deg, #2A2F3D 0%, #1A1D27 100%); color: #F8FAFC; border: 1px solid rgba(250, 204, 21, .55); font-size: 13.5px; font-weight: 900; display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; box-shadow: 0 6px 18px rgba(0, 0, 0, .28); }
   .motion-btn .mt-ico { font-size: 15px; line-height: 1; }
   .motion-btn:active { transform: scale(.98); }
@@ -1061,7 +1094,22 @@
       <div class="lang-switch" id="langSwitch" role="group" aria-label="Language"></div>
       <button class="theme-toggle" id="themeToggle" type="button" data-theme-toggle aria-label="Switch theme" title="Switch theme"><span class="tt-ico" aria-hidden="true">☀️</span></button>
     </div>
-    <nav class="main-nav" id="mainNav" aria-label="Site menu"></nav>
+    <nav class="main-nav" id="mainNav" aria-label="Site menu">
+      <a href="index.html" aria-current="page">Tier Board</a>
+      <a href="etf/">ETF Tiers</a>
+      <a href="track-record/" class="tr-live" data-foot="track-record">Track Record<span class="tr-live-badge" aria-hidden="true"><i></i>TRACKING</span></a>
+      <a href="charttier/" data-foot="charttier">🎮 ChartTier</a>
+      <details class="nav-more">
+        <summary class="nav-more-btn" aria-haspopup="true">More <span class="nm-caret" aria-hidden="true">▾</span></summary>
+        <div class="nav-more-menu">
+          <a href="guides/" data-foot="guides">Guides</a>
+          <a href="methodology/" data-foot="methodology">Methodology</a>
+          <a href="glossary/" data-foot="glossary">Glossary</a>
+          <a href="about/" data-foot="about">About</a>
+          <a href="contact/" data-foot="contact">Contact</a>
+        </div>
+      </details>
+    </nav>
     <div class="top-row2">
       <div class="country-switch" id="countrySwitch" role="group" aria-label="Country / Market"></div>
     </div>
@@ -1138,6 +1186,7 @@
     </div>
     <div class="save-hint" id="saveHint"></div>
     <a class="motion-file" id="motionFile" download hidden></a>
+    <div class="onetake" id="detailOnetake" data-state="" hidden></div>
     <article class="card" id="card" aria-label="Quant scorecard"></article>
     <section class="panel" id="verdict" aria-label="v8 TrendFlow 95:5 Unified Verdict"></section>
     <button class="basis-btn" id="basisBtn" type="button"><span id="basisBtnLabel"></span><span class="arr" aria-hidden="true">→</span></button>

@@ -96,13 +96,20 @@ html[lang="id"] .g-note[data-lang="id"] { display: block; }
     </a>
     <a class="brand-switch has-id" href="../../etf/" aria-label="StockTier ETF — ETF tier board"><span data-i18n="0">ETF tiers</span><span class="ar" aria-hidden="true">↗</span></a>
     <nav class="site-nav" aria-label="Site menu" data-aria-ko="사이트 메뉴" data-aria-en="Site menu">
-      <a href="../../index.html"><span data-i18n="1">Tier board</span></a>
-      <a href="../../track-record/" class="has-id tr-live"><span data-i18n="2">Track Record</span><span class="tr-live-badge" aria-hidden="true"><i></i><span data-i18n="3">TRACKING</span></span></a>
-      <a href="../../guides/" aria-current="page"><span data-i18n="4">Guides</span></a>
-      <a href="../../methodology/"><span data-i18n="5">Methodology</span></a>
-      <a href="../../glossary/"><span data-i18n="6">Glossary</span></a>
-      <a href="../../about/"><span data-i18n="7">About</span></a>
-      <a href="../../contact/" class="has-id"><span data-i18n="8">Contact</span></a>
+      <a href="../../index.html"><span data-i18n="1">Tier Board</span></a>
+      <a href="../../etf/"><span data-i18n="2">ETF Tiers</span></a>
+      <a href="../../track-record/" class="has-id tr-live"><span data-i18n="3">Track Record</span><span class="tr-live-badge" aria-hidden="true"><i></i><span data-i18n="4">TRACKING</span></span></a>
+      <a href="../../charttier/">🎮 ChartTier</a>
+      <details class="nav-more">
+        <summary class="nav-more-btn" aria-haspopup="true"><span data-i18n="5">More</span> <span class="nm-caret" aria-hidden="true">▾</span></summary>
+        <div class="nav-more-menu">
+          <a href="../../guides/" aria-current="page"><span data-i18n="6">Guides</span></a>
+          <a href="../../methodology/"><span data-i18n="7">Methodology</span></a>
+          <a href="../../glossary/"><span data-i18n="8">Glossary</span></a>
+          <a href="../../about/"><span data-i18n="9">About</span></a>
+          <a href="../../contact/" class="has-id"><span data-i18n="10">Contact</span></a>
+        </div>
+      </details>
     </nav>
     <div class="lang-switch" role="group" aria-label="Language">
       <button type="button" data-set-lang="en" aria-pressed="true">EN</button>
@@ -118,24 +125,24 @@ html[lang="id"] .g-note[data-lang="id"] { display: block; }
 <main class="wrap narrow">
   <nav class="crumb" aria-label="Breadcrumb">
     <a href="../../index.html">StockTier Global</a><span aria-hidden="true">/</span>
-    <a href="../"><span data-i18n="9">Guides</span></a><span aria-hidden="true">/</span>
-    <span><span data-i18n="10">How ATR-Linked Support Bands Adapt to Volatility</span></span>
+    <a href="../"><span data-i18n="11">Guides</span></a><span aria-hidden="true">/</span>
+    <span><span data-i18n="12">How ATR-Linked Support Bands Adapt to Volatility</span></span>
   </nav>
 
   <div class="page-hero">
     <span class="eyebrow">Price levels</span>
-    <h1><span data-i18n="11">How ATR-Linked Support Bands Adapt to High vs. Low Volatility Stocks</span></h1>
-    <p class="lead"><span data-i18n="12">The support zone formula: band width = clamp(0.8 × ATR(14)/close, 2.0%, 3.5%), why it sits on the 5/20-day MA and Bollinger bands, and how it interacts with the fixed +10%/−10% levels.</span></p>
+    <h1><span data-i18n="13">How ATR-Linked Support Bands Adapt to High vs. Low Volatility Stocks</span></h1>
+    <p class="lead"><span data-i18n="14">The support zone formula: band width = clamp(0.8 × ATR(14)/close, 2.0%, 3.5%), why it sits on the 5/20-day MA and Bollinger bands, and how it interacts with the fixed +10%/−10% levels.</span></p>
     <div class="meta-line">
-      <span><b><span data-i18n="13">Last updated</span></b> 2026-12-29</span>
-      <span><b><span data-i18n="14">Read time</span></b> 8 <span data-i18n="15">min</span></span>
+      <span><b><span data-i18n="15">Last updated</span></b> 2026-12-29</span>
+      <span><b><span data-i18n="16">Read time</span></b> 8 <span data-i18n="17">min</span></span>
       <span class="mono">Price levels</span>
     </div>
   </div>
 
-  <p class="g-note" data-i18n="16" data-i18n-only="1"></p>
+  <p class="g-note" data-i18n="18" data-i18n-only="1"></p>
 
-  <article class="guide-body guide-en" data-i18n="17">
+  <article class="guide-body guide-en" data-i18n="19">
 
 <p>Under the score, every StockTier Global card shows three price lines: a support zone, a resistance line and a downside reference line. Two of them are mechanically fixed — resistance is the latest close +10%, the downside reference is the close −10% — and the third, the support zone, is the adaptive one. It is a 5-day/20-day moving-average band whose width is tied to the stock's own volatility, measured by the 14-day Average True Range (ATR). This guide explains the formula and what it means for stocks that move 1% a day versus stocks that move 6%.</p>
 
@@ -183,16 +190,16 @@ html[lang="id"] .g-note[data-lang="id"] { display: block; }
 
   </article>
 
-  <div class="callout" style="margin-top:22px"><span data-i18n="18">This guide explains the quantitative calculation and validation behind StockTier Global for educational and informational purposes. It is not investment advice or a recommendation to buy or sell any security.</span></div>
+  <div class="callout" style="margin-top:22px"><span data-i18n="20">This guide explains the quantitative calculation and validation behind StockTier Global for educational and informational purposes. It is not investment advice or a recommendation to buy or sell any security.</span></div>
 
-  <h2><span data-i18n="19">Related guides</span></h2>
-  <div class="rel-guides"><a href="../how-to-read-quant-tiers/"><span data-i18n="20">How to Read S, A, B, and C Quant Tiers (Why C Grades Are the Baseline)</span><small>Tier basics · 8 min</small></a><a href="../reading-forward-track-record/"><span data-i18n="21">How to Read a Forward-Tested Track Record Without Hindsight Bias</span><small>Evidence · 8 min</small></a><a href="../why-60-day-expiry-matters/"><span data-i18n="22">Time Stops in Quantitative Studies: Why a 60-Trading-Day Horizon Matters</span><small>Method · 8 min</small></a></div>
+  <h2><span data-i18n="21">Related guides</span></h2>
+  <div class="rel-guides"><a href="../how-to-read-quant-tiers/"><span data-i18n="22">How to Read S, A, B, and C Quant Tiers (Why C Grades Are the Baseline)</span><small>Tier basics · 8 min</small></a><a href="../reading-forward-track-record/"><span data-i18n="23">How to Read a Forward-Tested Track Record Without Hindsight Bias</span><small>Evidence · 8 min</small></a><a href="../why-60-day-expiry-matters/"><span data-i18n="24">Time Stops in Quantitative Studies: Why a 60-Trading-Day Horizon Matters</span><small>Method · 8 min</small></a></div>
 
   <div class="cta-box">
     <div class="btn-row">
-      <a class="btn ghost" href="../"><span data-i18n="23">All guides</span></a>
-      <a class="btn ghost" href="../../methodology/"><span data-i18n="24">Methodology</span></a>
-      <a class="btn ghost" href="../../track-record/"><span data-i18n="25">Public Track Record</span></a>
+      <a class="btn ghost" href="../"><span data-i18n="25">All guides</span></a>
+      <a class="btn ghost" href="../../methodology/"><span data-i18n="26">Methodology</span></a>
+      <a class="btn ghost" href="../../track-record/"><span data-i18n="27">Public Track Record</span></a>
     </div>
   </div>
   <p class="quiet" style="font-size:12.5px;margin-top:18px">
@@ -202,9 +209,9 @@ html[lang="id"] .g-note[data-lang="id"] { display: block; }
 <footer class="site-foot">
   <div class="wrap">
     <nav class="foot-nav" aria-label="Footer">
-      <a href="../../index.html"><span data-i18n="26">Tier board</span></a><span class="dot">·</span><a href="../../track-record/" class="has-id"><span data-i18n="27">Track Record</span></a><span class="dot">·</span><a href="../../guides/"><span data-i18n="28">Guides</span></a><span class="dot">·</span><a href="../../methodology/"><span data-i18n="29">Methodology</span></a><span class="dot">·</span><a href="../../glossary/"><span data-i18n="30">Glossary</span></a><span class="dot">·</span><a href="../../about/"><span data-i18n="31">About</span></a><span class="dot">·</span><a href="../../contact/" class="has-id"><span data-i18n="32">Contact</span></a><span class="dot">·</span><a href="../../privacy/"><span data-i18n="33">Privacy</span></a><span class="dot">·</span><a href="../../terms/"><span data-i18n="34">Terms</span></a><span class="dot">·</span><a href="../../disclaimer/"><span data-i18n="35">Disclaimer</span></a><span class="dot">·</span><a href="../../charttier/">🎮 ChartTier</a><span class="dot">·</span><a href="https://x.com/Stocktierglobal" target="_blank" rel="noopener noreferrer">𝕏 @Stocktierglobal</a>
+      <a href="../../index.html"><span data-i18n="28">Tier Board</span></a><span class="dot">·</span><a href="../../track-record/" class="has-id"><span data-i18n="29">Track Record</span></a><span class="dot">·</span><a href="../../guides/"><span data-i18n="30">Guides</span></a><span class="dot">·</span><a href="../../methodology/"><span data-i18n="31">Methodology</span></a><span class="dot">·</span><a href="../../glossary/"><span data-i18n="32">Glossary</span></a><span class="dot">·</span><a href="../../about/"><span data-i18n="33">About</span></a><span class="dot">·</span><a href="../../contact/" class="has-id"><span data-i18n="34">Contact</span></a><span class="dot">·</span><a href="../../privacy/"><span data-i18n="35">Privacy</span></a><span class="dot">·</span><a href="../../terms/"><span data-i18n="36">Terms</span></a><span class="dot">·</span><a href="../../disclaimer/"><span data-i18n="37">Disclaimer</span></a><span class="dot">·</span><a href="../../charttier/">🎮 ChartTier</a><span class="dot">·</span><a href="https://x.com/Stocktierglobal" target="_blank" rel="noopener noreferrer">𝕏 @Stocktierglobal</a>
     </nav>
-    <p class="foot-disc"><span data-i18n="36">Reference figures are quantitative calculations from public market data, not investment advice or a recommendation. Final decisions and responsibility rest with the investor.</span></p>
+    <p class="foot-disc"><span data-i18n="38">Reference figures are quantitative calculations from public market data, not investment advice or a recommendation. Final decisions and responsibility rest with the investor.</span></p>
     <div class="foot-copy"><span>© 2026 StockTier Global · stocktierglobal.com</span></div>
   </div>
 </footer>

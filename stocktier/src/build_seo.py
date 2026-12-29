@@ -28,6 +28,7 @@ from ga4 import GA4_BLOCK, has_single_ga4, strip_ga4
 from adsense import ADSENSE_BLOCK, ADSENSE_CLIENT, ADS_TXT_BLOCK, ADS_TXT_LINE, has_single_adsense, strip_adsense
 from zh_hant import to_traditional  # 중국어 간체→번체(繁體) 간이 변환 (홍콩/중국 시장 정적 페이지용)
 import langsplit  # 다국어 data-lang -> EN 기본 HTML + /data/i18n/{key}.json 언어팩
+import oneliner  # 심플 한줄평 — 상태 분류·5개국어 문구 (src/oneliner.py 단일 원천)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = os.path.join(ROOT, "site")
@@ -357,7 +358,7 @@ UI = {
         "og_alt": "StockTier Global 스코어카드",
     },
     "en": {
-        "nav_board": "Tier board", "nav_etf": "ETF Tiers", "nav_guides": "Guides", "nav_methodology": "Methodology", "nav_glossary": "Glossary", "nav_about": "About",
+        "nav_board": "Tier Board", "nav_etf": "ETF Tiers", "nav_guides": "Guides", "nav_methodology": "Methodology", "nav_glossary": "Glossary", "nav_about": "About",
         "anchor_home": "StockTier Global home", "anchor_menu": "Site menu",
         "foot_disc": "Reference figures are quantitative calculations from public market data, not investment advice or a recommendation. Final decisions and responsibility rest with the investor.",
         "h_levels": "Support · Resistance · Downside reference", "lv_support": "Support zone", "lv_resistance": "Resistance line", "lv_exit": "Downside reference line",
@@ -545,8 +546,16 @@ def contact_link(prefix):
     return f'<a href="{prefix}contact/" class="has-id">{spans}</a>'
 
 
+ETF_NAV_LABELS = {"ko": "ETF 티어", "en": "ETF Tiers", "ja": "ETFティア", "zh": "ETF分级", "id": "Tier ETF"}
+NAV_MORE_LABELS = {"ko": "더보기", "en": "More", "ja": "その他", "zh": "更多", "id": "Lainnya"}
+NAV_MORE_SLUGS = ("guides", "methodology", "glossary", "about", "contact")
+
+
 def header_html(prefix, active=None):
-    def nav(slug, href):
+    """상단 메뉴 다이어트 — 핵심 4개(Tier Board · ETF Tiers · Track Record · ChartTier)만 노출,
+    Guides · Methodology · Glossary · About · Contact 는 작은 `More ▾` 드롭다운 + 푸터 일반 <a href> 링크.
+    (드롭다운은 <details> — HTML 안에 일반 <a href> 로 그대로 존재해 크롤러·JS 없는 방문자도 링크를 본다)"""
+    def nav(slug, href, cur=None):
         cur = ' aria-current="page"' if active == slug else ""
         spans = "".join(f'<span data-lang="{lg}">{e(ui("KR", lg)["nav_" + slug])}</span>' for lg in LANGS4)
         return f'<a href="{href}"{cur}>{spans}</a>'
@@ -554,6 +563,12 @@ def header_html(prefix, active=None):
     tr_badge = "".join(f'<span data-lang="{lg}">{e(TRACK_RECORD_BADGE[lg])}</span>' for lg in ("ko", "en", "ja", "zh", "id"))
     tr_link = (f'<a href="{prefix}track-record/" class="has-id tr-live"{tr_cur}>{_track_record_spans()}'
                f'<span class="tr-live-badge" aria-hidden="true"><i></i>{tr_badge}</span></a>')
+    etf_spans = "".join(f'<span data-lang="{lg}">{e(ETF_NAV_LABELS[lg])}</span>' for lg in ("ko", "en", "ja", "zh", "id"))
+    more_spans = "".join(f'<span data-lang="{lg}">{e(NAV_MORE_LABELS[lg])}</span>' for lg in ("ko", "en", "ja", "zh", "id"))
+    more_links = "\n          ".join(
+        (contact_link(prefix) if slug == "contact" else nav(slug, prefix + slug + "/"))
+        for slug in NAV_MORE_SLUGS
+    )
     return f'''<header class="site-head">
   <div class="wrap head-row">
     <a class="brand" href="{prefix}index.html" aria-label="StockTier Global 홈" data-aria-ko="StockTier Global 홈" data-aria-en="StockTier Global home">
@@ -563,12 +578,15 @@ def header_html(prefix, active=None):
     <a class="brand-switch has-id" href="{prefix}etf/" aria-label="StockTier ETF — ETF tier board"><span data-lang="ko">ETF 티어</span><span data-lang="en">ETF tiers</span><span data-lang="ja">ETFティア</span><span data-lang="zh">ETF分级</span><span data-lang="id">Tier ETF</span><span class="ar" aria-hidden="true">↗</span></a>
     <nav class="site-nav" aria-label="Site menu" data-aria-ko="사이트 메뉴" data-aria-en="Site menu">
       {nav("board", prefix + "index.html")}
+      <a href="{prefix}etf/">{etf_spans}</a>
       {tr_link}
-      {nav("guides", prefix + "guides/")}
-      {nav("methodology", prefix + "methodology/")}
-      {nav("glossary", prefix + "glossary/")}
-      {nav("about", prefix + "about/")}
-      {contact_link(prefix)}
+      <a href="{prefix}charttier/">🎮 ChartTier</a>
+      <details class="nav-more">
+        <summary class="nav-more-btn" aria-haspopup="true">{more_spans} <span class="nm-caret" aria-hidden="true">▾</span></summary>
+        <div class="nav-more-menu">
+          {more_links}
+        </div>
+      </details>
     </nav>
     <div class="lang-switch" role="group" aria-label="Language">
       <button type="button" data-set-lang="en" aria-pressed="true">EN</button>
@@ -1591,6 +1609,10 @@ def stock_page(s, mk, meta, stocks):
     noscript = sp_raw({lg: ui(mk, lg)["noscript"].format(dir=dir_, ticker=ticker) for lg in LANGS4})
     related_h = sp({lg: ui(mk, lg)["h_related"].format(market=market_l[lg]) for lg in LANGS4})
     quiet = sp_raw({lg: ui(mk, lg)["quiet"].format(date=(us_date(base_date) if lg == "en" else base_date)) for lg in LANGS4})
+    # 심플 한줄평 — 정적 상세 페이지 상단(점수·레인지바·히어로 위) 1줄
+    ol_key, ol_txt = oneliner.stock_one_liner(s)
+    ol_lab = {lg: oneliner.LABEL[lg] for lg in LANGS4}
+    ol_body = {lg: (z(ol_txt[lg], mk) if lg == "zh" else ol_txt[lg]) for lg in LANGS4}
 
     html_doc = f'''<!DOCTYPE html>
 <html lang="en" data-theme="dark" data-theme-default="dark">
@@ -1639,6 +1661,8 @@ def stock_page(s, mk, meta, stocks):
     <a href="{board_url}">{sp({lg: f"{market_l[lg]} " + ("티어보드" if lg == "ko" else ("tier board" if lg == "en" else ("ティアボード" if lg == "ja" else "看板"))) for lg in LANGS4})}</a><span aria-hidden="true">/</span>
     {sp(nm)}
   </nav>
+
+  <div class="onetake" data-state="{e(ol_key)}"><span class="ot-lab">{sp(ol_lab)}</span><p class="ot-text">{sp(ol_body)}</p></div>
 
   <section class="stock-hero" aria-label="Stock summary">
     <div>

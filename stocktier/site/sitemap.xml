@@ -1201,79 +1201,7 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://stocktierglobal.com/etf/ca/VCN.TO/</loc>
-    <lastmod>2026-12-29</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://stocktierglobal.com/etf/ca/CBIL.TO/</loc>
-    <lastmod>2026-12-29</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://stocktierglobal.com/etf/ca/XEF.TO/</loc>
-    <lastmod>2026-12-29</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
     <loc>https://stocktierglobal.com/etf/ca/VGRO.TO/</loc>
-    <lastmod>2026-12-29</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://stocktierglobal.com/etf/ca/XEI.TO/</loc>
-    <lastmod>2026-12-29</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://stocktierglobal.com/etf/ca/PSA.TO/</loc>
-    <lastmod>2026-12-29</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://stocktierglobal.com/etf/ca/VFV.TO/</loc>
-    <lastmod>2026-12-29</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://stocktierglobal.com/etf/ca/ZCN.TO/</loc>
-    <lastmod>2026-12-29</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://stocktierglobal.com/etf/ca/XIU.TO/</loc>
-    <lastmod>2026-12-29</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://stocktierglobal.com/etf/ca/XDIV.TO/</loc>
-    <lastmod>2026-12-29</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://stocktierglobal.com/etf/ca/TQCD.TO/</loc>
-    <lastmod>2026-12-29</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://stocktierglobal.com/etf/ca/ZMMK.TO/</loc>
-    <lastmod>2026-12-29</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://stocktierglobal.com/etf/ca/VUN.TO/</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
@@ -1285,37 +1213,7 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://stocktierglobal.com/etf/ca/VXC.TO/</loc>
-    <lastmod>2026-12-29</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://stocktierglobal.com/etf/ca/VDY.TO/</loc>
-    <lastmod>2026-12-29</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://stocktierglobal.com/etf/ca/DLR.TO/</loc>
-    <lastmod>2026-12-29</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://stocktierglobal.com/etf/ca/XAW.TO/</loc>
-    <lastmod>2026-12-29</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://stocktierglobal.com/etf/ca/CASH.TO/</loc>
-    <lastmod>2026-12-29</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://stocktierglobal.com/etf/ca/TCSH.TO/</loc>
+    <loc>https://stocktierglobal.com/etf/ca/VCN.TO/</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
@@ -1327,7 +1225,67 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://stocktierglobal.com/etf/ca/VDY.TO/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://stocktierglobal.com/etf/ca/XEI.TO/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://stocktierglobal.com/etf/ca/XEF.TO/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://stocktierglobal.com/etf/ca/ZMMK.TO/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://stocktierglobal.com/etf/ca/XAW.TO/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://stocktierglobal.com/etf/ca/CBIL.TO/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://stocktierglobal.com/etf/ca/XEQT.TO/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://stocktierglobal.com/etf/ca/ZCN.TO/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://stocktierglobal.com/etf/ca/CASH.TO/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://stocktierglobal.com/etf/ca/VXC.TO/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://stocktierglobal.com/etf/ca/XDIV.TO/</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
@@ -1339,7 +1297,25 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://stocktierglobal.com/etf/ca/XUS.TO/</loc>
+    <loc>https://stocktierglobal.com/etf/ca/VFV.TO/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://stocktierglobal.com/etf/ca/TQCD.TO/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://stocktierglobal.com/etf/ca/PSA.TO/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://stocktierglobal.com/etf/ca/TCSH.TO/</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
@@ -1351,31 +1327,19 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://stocktierglobal.com/etf/ca/XEG.TO/</loc>
+    <loc>https://stocktierglobal.com/etf/ca/DLR.TO/</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://stocktierglobal.com/etf/ca/VIU.TO/</loc>
+    <loc>https://stocktierglobal.com/etf/ca/XUS.TO/</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://stocktierglobal.com/etf/ca/XIC.TO/</loc>
-    <lastmod>2026-12-29</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://stocktierglobal.com/etf/ca/XST.TO/</loc>
-    <lastmod>2026-12-29</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://stocktierglobal.com/etf/ca/XRE.TO/</loc>
+    <loc>https://stocktierglobal.com/etf/ca/VUN.TO/</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
@@ -1387,49 +1351,13 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://stocktierglobal.com/etf/ca/XBB.TO/</loc>
+    <loc>https://stocktierglobal.com/etf/ca/XIC.TO/</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://stocktierglobal.com/etf/ca/XWD.TO/</loc>
-    <lastmod>2026-12-29</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://stocktierglobal.com/etf/ca/VSP.TO/</loc>
-    <lastmod>2026-12-29</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://stocktierglobal.com/etf/ca/XFN.TO/</loc>
-    <lastmod>2026-12-29</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://stocktierglobal.com/etf/ca/ZEB.TO/</loc>
-    <lastmod>2026-12-29</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://stocktierglobal.com/etf/ca/FBTC.TO/</loc>
-    <lastmod>2026-12-29</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://stocktierglobal.com/etf/ca/QQU.TO/</loc>
-    <lastmod>2026-12-29</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://stocktierglobal.com/etf/ca/XSP.TO/</loc>
+    <loc>https://stocktierglobal.com/etf/ca/XIU.TO/</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
@@ -1441,25 +1369,49 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://stocktierglobal.com/etf/ca/QQC.TO/</loc>
+    <loc>https://stocktierglobal.com/etf/ca/VSP.TO/</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://stocktierglobal.com/etf/ca/RING.TO/</loc>
+    <loc>https://stocktierglobal.com/etf/ca/VIU.TO/</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://stocktierglobal.com/etf/ca/XCHP.TO/</loc>
+    <loc>https://stocktierglobal.com/etf/ca/XEG.TO/</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://stocktierglobal.com/etf/ca/ZEO.TO/</loc>
+    <loc>https://stocktierglobal.com/etf/ca/XFN.TO/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://stocktierglobal.com/etf/ca/XBB.TO/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://stocktierglobal.com/etf/ca/XST.TO/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://stocktierglobal.com/etf/ca/ZEB.TO/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://stocktierglobal.com/etf/ca/XWD.TO/</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
@@ -1471,7 +1423,37 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://stocktierglobal.com/etf/ca/XGD.TO/</loc>
+    <loc>https://stocktierglobal.com/etf/ca/QQC.TO/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://stocktierglobal.com/etf/ca/XRE.TO/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://stocktierglobal.com/etf/ca/QQU.TO/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://stocktierglobal.com/etf/ca/RING.TO/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://stocktierglobal.com/etf/ca/ZEO.TO/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://stocktierglobal.com/etf/ca/XCHP.TO/</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
@@ -1483,7 +1465,25 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://stocktierglobal.com/etf/ca/FBTC.TO/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://stocktierglobal.com/etf/ca/XQQ.TO/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://stocktierglobal.com/etf/ca/XSP.TO/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://stocktierglobal.com/etf/ca/XGD.TO/</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>

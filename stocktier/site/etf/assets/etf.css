@@ -71,6 +71,23 @@ mark{background:#FDE68A;color:inherit;border-radius:3px;padding:0 1px}
 .main-nav a[aria-current="page"]{color:var(--brand-text);background:rgba(250,204,21,.16)}
 .main-nav a.ext{color:var(--faint)}
 .main-nav a.ext:hover{color:var(--text)}
+/* 상단 메뉴 다이어트 — More ▾ 드롭다운 (핵심 4개: Tier Board · ETF Tiers · Track Record · ChartTier) */
+.main-nav{position:relative}
+.main-nav:has(.nav-more[open]){overflow:visible}
+.nav-more{position:relative;flex:0 0 auto}
+.nav-more-btn{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:3px;color:var(--quiet);font-size:12px;font-weight:800;padding:5px 8px;border-radius:999px;white-space:nowrap;user-select:none;transition:color .12s,background .12s}
+.nav-more-btn::-webkit-details-marker{display:none}
+.nav-more-btn:hover,.nav-more[open] .nav-more-btn{color:var(--text);background:var(--panel-3)}
+.nav-more-btn.nav-more-active{color:var(--brand-text);background:rgba(250,204,21,.16)}
+.nav-more-btn .nm-caret{font-size:10px;color:var(--brand-text);line-height:1}
+.nav-more-menu{position:absolute;top:calc(100% + 4px);left:0;z-index:70;min-width:200px;display:flex;flex-direction:column;gap:1px;padding:6px;background:var(--panel);border:1px solid var(--line-strong);border-radius:13px;box-shadow:0 16px 38px -14px rgba(72,58,32,.38)}
+.main-nav .nav-more-menu a{display:block;padding:7px 10px;border-radius:9px;font-size:12.5px;font-weight:800;color:var(--quiet);white-space:nowrap}
+.main-nav .nav-more-menu a:hover,.main-nav .nav-more-menu a:focus-visible{color:var(--text);background:var(--panel-2)}
+.main-nav .nav-more-menu a[aria-current="page"]{color:var(--brand-text);background:rgba(250,204,21,.16)}
+html[data-theme="dark"] .nav-more-menu{box-shadow:0 16px 38px -12px rgba(0,0,0,.6)}
+@media (max-width:640px){.nav-more-menu{left:auto;right:0}}
+@media (max-width:420px){.nav-more-btn{font-size:11.5px;padding:5px 6px}.nav-more-menu{min-width:176px}}
+@media (max-width:360px){.nav-more-btn{font-size:11px;padding:5px 4px}}
 .main-nav a.tr-live{display:inline-flex;align-items:center;gap:4px;color:var(--brand-text);border:1px solid rgba(202,158,62,.42);background:rgba(250,204,21,.10);padding:4px 8px}
 .main-nav a.tr-live:hover{color:#6B4705;background:rgba(250,204,21,.18);border-color:rgba(202,158,62,.62)}
 .main-nav a.tr-live[aria-current="page"]{color:#5C4205;background:rgba(250,204,21,.22);border-color:rgba(202,158,62,.75)}
@@ -78,6 +95,7 @@ mark{background:#FDE68A;color:inherit;border-radius:3px;padding:0 1px}
 .main-nav .tr-live-badge i{width:5px;height:5px;border-radius:50%;background:#22C55E;box-shadow:0 0 6px rgba(34,197,94,.9);animation:tr-live-pulse 1.8s ease-in-out infinite}
 @keyframes tr-live-pulse{0%,100%{opacity:1}50%{opacity:.35}}
 @media (prefers-reduced-motion:reduce){.main-nav .tr-live-badge i{animation:none}}
+@media (max-width:420px){.main-nav .tr-live-badge{display:none}}
 /* Brand-adjacent cross-site switch pill: [주식 티어 ↗] (mirrors the main site's [ETF 티어 ↗]) */
 .brand-switch{flex:0 0 auto;display:inline-flex;align-items:center;gap:3px;height:26px;padding:0 9px 0 10px;border-radius:999px;border:1px solid var(--line-strong);background:var(--panel);color:var(--text);font-size:11.5px;font-weight:900;letter-spacing:-.01em;line-height:1;text-decoration:none;white-space:nowrap;box-shadow:0 1px 2px rgba(72,58,32,.06);transition:border-color .12s,background .12s,color .12s}
 .brand-switch:hover,.brand-switch:focus-visible{border-color:var(--brand-text);color:var(--brand-text);background:#FFFDF4}
@@ -206,6 +224,19 @@ html[data-theme="dark"] .asof-delay{color:#F59E0B;background:rgba(245,158,11,.14
 .mchip .gb{width:16px;height:16px;border-radius:4px;font-size:9px;border-width:1px}
 .mchip .to{color:var(--faint);font-size:9.5px}
 .movers-empty{padding:14px;border:1px dashed var(--line-strong);border-radius:13px;color:var(--quiet);font-size:13.5px;text-align:center;margin-bottom:16px}
+/* 등급 변동 접기 — 대표 8개 뒤 나머지는 '전체 N개 변동 보기 ▾' */
+.mrow-more{display:contents}
+.movers-toggle{display:block;margin:-6px 2px 14px;padding:5px 10px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--quiet);font-size:11.5px;font-weight:800;line-height:1.3;cursor:pointer;transition:color .12s,border-color .12s,background .12s}
+.movers-toggle:hover,.movers-toggle:focus-visible{color:var(--text);border-color:var(--line-strong);background:var(--panel-2)}
+/* 정적 프리렌더 색인(SEO 링크 유지용 접힘) */
+.seo-index{margin:18px 2px 0;padding:10px 13px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--quiet);font-size:12.5px}
+.seo-index > summary{cursor:pointer;font-weight:800;color:var(--quiet)}
+.seo-index .prerender{padding:8px 0 2px}
+/* 심플 한줄평 — 상세 페이지 상단(점수·레인지바 위) */
+.onetake{margin:2px 2px 12px;padding:11px 14px 12px 15px;border:1px solid var(--line-strong);border-left:4px solid var(--brand);border-radius:13px;background:rgba(250,204,21,.10)}
+.onetake .ot-lab{display:inline-flex;align-items:center;gap:5px;font-size:10px;font-weight:900;letter-spacing:.10em;text-transform:uppercase;color:var(--brand-text);line-height:1.2}
+.onetake .ot-text{margin:3px 0 0;font-size:clamp(15px,2.3vw,17.5px);font-weight:800;line-height:1.45;letter-spacing:-.01em;color:var(--text);word-break:keep-all}
+html[data-theme="dark"] .onetake{background:rgba(250,204,21,.07);border-color:var(--line-strong);border-left-color:var(--brand)}
 
 /* ---------- Grade badges (3D gradient box) ---------- */
 .gb{display:inline-flex;align-items:center;justify-content:center;width:23px;height:23px;border-radius:7px;font-size:12.5px;font-weight:900;flex:none;line-height:1;border:1px solid transparent;letter-spacing:0}

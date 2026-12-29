@@ -115,7 +115,26 @@
   @media (max-width: 420px) { .main-nav a.tr-live { padding: 4px 6px; gap: 4px; } }
   @media (min-width: 760px) { .main-nav { margin-top: 3px; } .main-nav a { font-size: 12.5px; padding: 6px 10px; } }
   @media (max-width: 420px) { .main-nav { gap: 0; } .main-nav a { font-size: 11.5px; padding: 5px 6px; letter-spacing: -0.01em; } }
+  @media (max-width: 420px) { .main-nav .tr-live-badge { display: none; } }
   @media (max-width: 360px) { .main-nav a { font-size: 11px; padding: 5px 4px; } }
+  /* 상단 메뉴 다이어트 — More ▾ 드롭다운 (핵심 4개 옆, 나머지 5개는 여기와 푸터에 일반 <a href> 로 존재) */
+  .main-nav { position: relative; }
+  .main-nav:has(.nav-more[open]) { overflow: visible; }
+  .nav-more { position: relative; flex: 0 0 auto; }
+  .nav-more-btn { list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 3px; color: var(--quiet); font-size: 12px; font-weight: 800; padding: 5px 8px; border-radius: 999px; white-space: nowrap; user-select: none; transition: color .12s, background .12s; }
+  .nav-more-btn::-webkit-details-marker { display: none; }
+  .nav-more-btn:hover, .nav-more[open] .nav-more-btn { color: var(--text); background: var(--panel-2); }
+  .nav-more-btn .nm-caret { font-size: 10px; color: var(--brand); line-height: 1; }
+  .nav-more-menu { position: absolute; top: calc(100% + 4px); left: 0; z-index: 60; min-width: 190px; display: flex; flex-direction: column; gap: 1px; padding: 6px; background: var(--panel); border: 1px solid var(--line-strong); border-radius: 13px; box-shadow: 0 16px 38px -12px rgba(0, 0, 0, .60); }
+  .main-nav .nav-more-menu a { display: block; padding: 7px 10px; border-radius: 9px; font-size: 12.5px; font-weight: 800; color: var(--quiet); white-space: nowrap; }
+  .main-nav .nav-more-menu a:hover, .main-nav .nav-more-menu a:focus-visible { color: var(--text); background: var(--panel-2); }
+  .main-nav .nav-more-menu a[aria-current="page"] { color: var(--brand); background: rgba(250, 204, 21, .09); }
+  @media (min-width: 760px) { .nav-more-btn { font-size: 12.5px; padding: 6px 10px; } }
+  @media (max-width: 640px) { .nav-more-menu { left: auto; right: 0; } }
+  @media (max-width: 420px) { .nav-more-btn { font-size: 11.5px; padding: 5px 6px; } .nav-more-menu { min-width: 170px; } .main-nav .nav-more-menu a { font-size: 12px; padding: 7px 9px; } }
+  @media (max-width: 360px) { .nav-more-btn { font-size: 11px; padding: 5px 4px; } }
+  html[data-theme="light"] .nav-more-menu { box-shadow: 0 16px 38px -16px rgba(72, 58, 32, .35); }
+  html[data-theme="light"] .main-nav .nav-more-menu a[aria-current="page"] { color: #8A5A06; background: rgba(250, 204, 21, .16); }
   .brand { display: flex; align-items: center; gap: 6px; min-width: 0; flex: 0 1 auto; }
   .brand-mark {
     width: 25px; height: 25px; border-radius: 7px; flex: 0 0 auto;
@@ -281,6 +300,14 @@
   .mchip:hover, .mchip:focus-visible { border-color: rgba(250, 204, 21, .55); background: var(--panel-3); color: var(--text); }
   .mchip:active { transform: scale(.97); }
   .movers-empty { padding: 14px; border: 1px dashed var(--line-strong); border-radius: 13px; color: var(--quiet); font-size: 13.5px; text-align: center; margin-bottom: 16px; }
+  /* 등급 변동 접기 — 대표 8개 뒤 나머지 칩(.mrow-more)·그룹행(.mrow-rest)은 '전체 N개 변동 보기 ▾'로 펼친다 */
+  .mrow-more { display: contents; }
+  .movers-toggle { display: block; margin: -6px 2px 14px; padding: 5px 10px; border-radius: 999px; border: 1px solid var(--line); background: var(--panel); color: var(--quiet); font-size: 11.5px; font-weight: 800; line-height: 1.3; cursor: pointer; transition: color .12s, border-color .12s, background .12s; }
+  .movers-toggle:hover, .movers-toggle:focus-visible { color: var(--text); border-color: var(--line-strong); background: var(--panel-2); }
+  /* 정적 프리렌더 색인(SEO 링크 유지용 접힘) */
+  .seo-index { margin: 18px 2px 0; padding: 10px 13px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); color: var(--quiet); font-size: 12.5px; }
+  .seo-index > summary { cursor: pointer; font-weight: 800; color: var(--quiet); }
+  .seo-index .prerender { padding: 8px 0 2px; }
 
   /* ---------- Board ---------- */
   .result-line { font-size: 12.5px; color: var(--quiet); margin: 2px 2px 10px; display: flex; justify-content: space-between; align-items: center; gap: 6px 10px; flex-wrap: wrap; }
@@ -418,6 +445,12 @@
   .detail-star:active { transform: scale(.93); }
   .detail-star[aria-pressed="true"] { color: var(--brand); border-color: var(--brand); background: rgba(250, 204, 21, .10); }
   .save-hint { font-size: 11.5px; color: var(--faint); text-align: right; margin: -6px 4px 10px; }
+  /* 심플 한줄평 — 모달 최상단(점수·레인지바 위) */
+  .onetake { margin: 2px 2px 12px; padding: 11px 14px 12px 15px; border: 1px solid var(--line-strong); border-left: 4px solid var(--brand); border-radius: 13px; background: var(--panel-2); }
+  .onetake .ot-lab { display: inline-flex; align-items: center; gap: 5px; font-size: 10px; font-weight: 900; letter-spacing: .10em; text-transform: uppercase; color: var(--brand); line-height: 1.2; }
+  .onetake .ot-text { margin: 3px 0 0; font-size: clamp(15px, 2.3vw, 17.5px); font-weight: 800; line-height: 1.45; letter-spacing: -.01em; color: var(--text); word-break: keep-all; }
+  html[data-theme="light"] .onetake { background: rgba(250, 204, 21, .10); border-color: rgba(202, 158, 62, .42); }
+  html[data-theme="light"] .onetake .ot-lab { color: #8A5A06; }
   .motion-btn { margin-left: 0; height: 42px; padding: 0 14px; border-radius: 11px; background: linear-gradient(180deg, #2A2F3D 0%, #1A1D27 100%); color: #F8FAFC; border: 1px solid rgba(250, 204, 21, .55); font-size: 13.5px; font-weight: 900; display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; box-shadow: 0 6px 18px rgba(0, 0, 0, .28); }
   .motion-btn .mt-ico { font-size: 15px; line-height: 1; }
   .motion-btn:active { transform: scale(.98); }
@@ -1048,7 +1081,22 @@
       <div class="lang-switch" id="langSwitch" role="group" aria-label="Language"></div>
       <button class="theme-toggle" id="themeToggle" type="button" data-theme-toggle aria-label="Switch theme" title="Switch theme"><span class="tt-ico" aria-hidden="true">☀️</span></button>
     </div>
-    <nav class="main-nav" id="mainNav" aria-label="Site menu"></nav>
+    <nav class="main-nav" id="mainNav" aria-label="Site menu">
+      <a href="index.html" aria-current="page">Tier Board</a>
+      <a href="etf/">ETF Tiers</a>
+      <a href="track-record/" class="tr-live" data-foot="track-record">Track Record<span class="tr-live-badge" aria-hidden="true"><i></i>TRACKING</span></a>
+      <a href="charttier/" data-foot="charttier">🎮 ChartTier</a>
+      <details class="nav-more">
+        <summary class="nav-more-btn" aria-haspopup="true">More <span class="nm-caret" aria-hidden="true">▾</span></summary>
+        <div class="nav-more-menu">
+          <a href="guides/" data-foot="guides">Guides</a>
+          <a href="methodology/" data-foot="methodology">Methodology</a>
+          <a href="glossary/" data-foot="glossary">Glossary</a>
+          <a href="about/" data-foot="about">About</a>
+          <a href="contact/" data-foot="contact">Contact</a>
+        </div>
+      </details>
+    </nav>
     <div class="top-row2">
       <div class="country-switch" id="countrySwitch" role="group" aria-label="Country / Market"></div>
     </div>
@@ -1178,6 +1226,7 @@
     </div>
     <div class="save-hint" id="saveHint"></div>
     <a class="motion-file" id="motionFile" download hidden></a>
+    <div class="onetake" id="detailOnetake" data-state="" hidden></div>
     <article class="card" id="card" aria-label="Quant scorecard"></article>
     <section class="panel" id="verdict" aria-label="v8 TrendFlow 95:5 Unified Verdict"></section>
     <button class="basis-btn" id="basisBtn" type="button"><span id="basisBtnLabel"></span><span class="arr" aria-hidden="true">→</span></button>
@@ -1444,6 +1493,7 @@
       foot_extra: '등급 변동(Tier Movers)은 최신 종가일(T)과 직전 거래일(T-1)을 같은 엔진으로 계산한 결과입니다.',
       foot_nav_title: 'STOCKTIER 안내',
       nav_board: '티어보드', nav_etf: 'ETF 티어', nav_track_record: '성적표', nav_guides: '가이드', nav_methodology: '산출 방법론', nav_glossary: '지표 용어사전', nav_about: '소개', nav_contact: '문의', nav_privacy: '개인정보처리방침', nav_terms: '이용약관', nav_disclaimer: '투자 유의·면책',
+      nav_more: '더보기', nav_charttier: '🎮 ChartTier', movers_show_all: '전체 {n}개 변동 보기 ▾', movers_show_less: '변동 접기 ▴', seo_index_title: '전체 종목 색인 보기',
       info_lead: '{name} 페이지는 StockTier Global 웹사이트(stocktierglobal.com)에서 확인하실 수 있어요. 티어보드 앱에서는 요약만 제공합니다.',
       info_open: '{name} 웹사이트에서 열기',
       info_note: '새 창으로 웹사이트의 같은 페이지가 열립니다. 지금 보던 앱 화면은 그대로 유지됩니다.',
@@ -1538,7 +1588,8 @@
       card_disclaimer: 'Quantitative reference from public market data, not investment advice or a recommendation. Final decisions rest with the investor.',
       foot_extra: 'Tier Movers compares the latest close (T) with the previous session (T-1) using the same engine.',
       foot_nav_title: 'STOCKTIER GUIDES',
-      nav_board: 'Tier board', nav_etf: 'ETF Tiers', nav_track_record: 'Track Record', nav_guides: 'Guides', nav_methodology: 'Methodology', nav_glossary: 'Glossary', nav_about: 'About', nav_contact: 'Contact', nav_privacy: 'Privacy', nav_terms: 'Terms', nav_disclaimer: 'Disclaimer',
+      nav_board: 'Tier Board', nav_etf: 'ETF Tiers', nav_track_record: 'Track Record', nav_guides: 'Guides', nav_methodology: 'Methodology', nav_glossary: 'Glossary', nav_about: 'About', nav_contact: 'Contact', nav_privacy: 'Privacy', nav_terms: 'Terms', nav_disclaimer: 'Disclaimer',
+      nav_more: 'More', nav_charttier: '🎮 ChartTier', movers_show_all: 'Show all {n} movers ▾', movers_show_less: 'Show fewer ▴', seo_index_title: 'Full stock index',
       info_lead: 'The {name} page is available on the StockTier Global website (stocktierglobal.com). The tier-board app shows only the summary.',
       info_open: 'Open {name} on the website',
       info_note: 'Opens the same page of the website in a new window. Your current app screen stays as it is.',
@@ -1634,6 +1685,7 @@
       foot_extra: '格付変動(Tier Movers)は最新終値日(T)と前営業日(T-1)を同じエンジンで計算した結果です。',
       foot_nav_title: 'STOCKTIER 案内',
       nav_board: 'ティアボード', nav_etf: 'ETFティア', nav_track_record: '実績', nav_guides: 'ガイド', nav_methodology: '算出方法', nav_glossary: '指標用語集', nav_about: '紹介', nav_contact: 'お問い合わせ', nav_privacy: 'プライバシーポリシー', nav_terms: '利用規約', nav_disclaimer: '投資上の注意・免責',
+      nav_more: 'その他', nav_charttier: '🎮 ChartTier', movers_show_all: '全{n}件の変動を見る ▾', movers_show_less: '変動を閉じる ▴', seo_index_title: '全銘柄インデックスを見る',
       info_lead: '{name} ページは StockTier Global ウェブサイト(stocktierglobal.com)でご覧いただけます。ティアボードアプリでは要約のみを提供します。',
       info_open: '{name} をウェブサイトで開く',
       info_note: '新しいウィンドウでウェブサイトの同じページが開きます。ご覧中のアプリ画面はそのまま保持されます。',
@@ -1729,6 +1781,7 @@
       foot_extra: '等级变动(Tier Movers)为最新收盘日(T)与上一交易日(T-1)用同一引擎计算的结果。',
       foot_nav_title: 'STOCKTIER 指南',
       nav_board: '分级看板', nav_etf: 'ETF分级', nav_track_record: '战绩', nav_guides: '研究指南', nav_methodology: '计算方法', nav_glossary: '指标词典', nav_about: '关于', nav_contact: '联系我们', nav_privacy: '隐私政策', nav_terms: '服务条款', nav_disclaimer: '投资提示·免责声明',
+      nav_more: '更多', nav_charttier: '🎮 ChartTier', movers_show_all: '查看全部 {n} 个变动 ▾', movers_show_less: '收起变动 ▴', seo_index_title: '查看全部标的索引',
       info_lead: '{name} 页面可在 StockTier Global 网站(stocktierglobal.com)查看。分级看板应用仅提供摘要。',
       info_open: '在网站打开 {name}',
       info_note: '将在新窗口打开网站的同一页面，当前应用画面保持不变。',
@@ -1824,6 +1877,7 @@
       foot_extra: 'Pergeseran Tier membandingkan penutupan terbaru (T) dengan sesi sebelumnya (T-1) memakai mesin yang sama.',
       foot_nav_title: 'PANDUAN STOCKTIER',
       nav_board: 'Papan Tier', nav_etf: 'Tier ETF', nav_track_record: 'Rekam Jejak', nav_guides: 'Panduan', nav_methodology: 'Metodologi', nav_glossary: 'Glosarium', nav_about: 'Tentang', nav_contact: 'Kontak', nav_privacy: 'Privasi', nav_terms: 'Ketentuan', nav_disclaimer: 'Penafian',
+      nav_more: 'Lainnya', nav_charttier: '🎮 ChartTier', movers_show_all: 'Lihat semua {n} perubahan ▾', movers_show_less: 'Tutup perubahan ▴', seo_index_title: 'Lihat indeks saham lengkap',
       info_lead: 'Halaman {name} tersedia di situs StockTier Global (stocktierglobal.com). Aplikasi papan tier hanya menampilkan ringkasan.',
       info_open: 'Buka {name} di situs web',
       info_note: 'Membuka halaman yang sama di situs web pada jendela baru. Layar aplikasi Anda tetap seperti saat ini.',
@@ -2914,6 +2968,10 @@
     return groups;
   }
   function moverName(m) { return nmOf(m); }
+  function moverChipHTML(m) {
+    var label = moverName(m);
+    return '<button class="mchip" type="button" data-mk="' + esc(m.market_key) + '" data-ticker="' + esc(m.ticker) + '" title="' + esc(label + ' · ' + m.prev_tier + '→' + m.tier) + '" aria-label="' + esc(label + ' ' + m.prev_tier + '→' + m.tier) + '">' + esc(label) + '</button>';
+  }
   function renderMovers() {
     var sec = $('moversSection');
     var list = curMovers();
@@ -2922,18 +2980,54 @@
     var head = '<div class="section-head" title="' + esc(t('movers_sub')) + '"><h2>' + esc(t('movers_title')) + '</h2><span class="sub">' + esc(t('movers_short')) + '</span>' +
       '<span class="cnt">' + (list.length ? '▲ ' + esc(t('movers_up')) + ' <b>' + up + '</b> · ▼ ' + esc(t('movers_down')) + ' <i>' + down + '</i>' : '') + '</span></div>';
     if (!list.length) { sec.innerHTML = head + '<div class="movers-empty">' + esc(t('movers_empty')) + '</div>'; return; }
+    if (state.moversOpen == null) state.moversOpen = false;
     var groups = moverGroups(list);
+    /* 첫 화면 압축 — 대표 1~2줄( S·A 주요 변동 최대 8개 칩 )만 보이고 나머지는 '전체 N개 변동 보기 ▾' 로 접어 둔다 */
+    var MAXF = 8, fidx = 0, featured = {};
+    groups.forEach(function (g) {
+      var sa = g.from === 'S' || g.from === 'A' || g.to === 'S' || g.to === 'A';
+      if (!sa) return;
+      var take = [];
+      g.items.forEach(function (m) { if (fidx < MAXF) { take.push(m); fidx++; } });
+      if (take.length) featured[g.key] = take;
+    });
+    if (!fidx) {
+      groups.forEach(function (g) {
+        var take = [];
+        g.items.forEach(function (m) { if (fidx < MAXF) { take.push(m); fidx++; } });
+        if (take.length) featured[g.key] = take;
+      });
+    }
+    var restN = list.length - fidx;
+    var open = !!state.moversOpen;
     var rows = groups.map(function (g) {
       var u = g.direction === 'up';
-      var chips = g.items.map(function (m) {
-        var label = moverName(m);
-        return '<button class="mchip" type="button" data-mk="' + esc(m.market_key) + '" data-ticker="' + esc(m.ticker) + '" title="' + esc(label + ' · ' + m.prev_tier + '→' + m.tier) + '" aria-label="' + esc(label + ' ' + m.prev_tier + '→' + m.tier) + '">' + esc(label) + '</button>';
-      }).join('');
-      return '<div class="mrow ' + g.direction + '">' +
-        '<span class="mrow-lab"><i class="ar" aria-hidden="true">' + (u ? '▲' : '▼') + '</i><b class="gt ' + g.from + '">' + g.from + '</b><span class="to" aria-hidden="true">→</span><b class="gt ' + g.to + '">' + g.to + '</b></span>' +
-        '<span class="mrow-chips">' + chips + '</span></div>';
+      var f = featured[g.key] || [];
+      var r = g.items.slice(f.length);
+      var lab = '<span class="mrow-lab"><i class="ar" aria-hidden="true">' + (u ? '▲' : '▼') + '</i><b class="gt ' + g.from + '">' + g.from + '</b><span class="to" aria-hidden="true">→</span><b class="gt ' + g.to + '">' + g.to + '</b></span>';
+      if (!f.length) {
+        var chipsAll = r.map(moverChipHTML).join('');
+        return '<div class="mrow mrow-rest ' + g.direction + '"' + (open ? '' : ' hidden') + '>' + lab + '<span class="mrow-chips">' + chipsAll + '</span></div>';
+      }
+      var fchips = f.map(moverChipHTML).join('');
+      var rchips = r.length ? '<span class="mrow-more"' + (open ? '' : ' hidden') + '>' + r.map(moverChipHTML).join('') + '</span>' : '';
+      return '<div class="mrow ' + g.direction + '">' + lab + '<span class="mrow-chips">' + fchips + rchips + '</span></div>';
     }).join('');
-    sec.innerHTML = head + '<div class="movers">' + rows + '</div>';
+    var toggle = restN ? '<button class="movers-toggle" id="moversToggle" type="button" aria-expanded="' + (open ? 'true' : 'false') + ' aria-controls="moversBox">' +
+      esc(t(open ? 'movers_show_less' : 'movers_show_all', { n: list.length })) + '</button>' : '';
+    sec.innerHTML = head + '<div class="movers" id="moversBox">' + rows + '</div>' + toggle;
+    var tg = $('moversToggle');
+    if (tg) tg.addEventListener('click', function () {
+      state.moversOpen = !state.moversOpen;
+      var on = !!state.moversOpen;
+      var box = $('moversBox');
+      if (box) {
+        var more = box.querySelectorAll('.mrow-more, .mrow-rest');
+        for (var i = 0; i < more.length; i++) more[i].hidden = !on;
+      }
+      tg.setAttribute('aria-expanded', on ? 'true' : 'false');
+      tg.textContent = t(on ? 'movers_show_less' : 'movers_show_all', { n: list.length });
+    });
   }
 
   /* ================= board ================= */
@@ -2986,7 +3080,27 @@
     }
     board.innerHTML = '<div class="stock-list" role="list">' + items.map(rowHTML).join('') + '</div>';
   }
+  /* 정적 프리렌더(.prerender)는 JS 하이드레이션 뒤에도 DOM 에 남겨 둔다 —
+     B·C 접힘이 섹션 링크·정적 요약을 지워 SEO 가 빠지지 않도록, 처음 한 번만 <details> 색인으로 옮긴다. */
+  function stashPrerender() {
+    var pr = document.getElementById('prerender');
+    if (!pr) return;
+    var host = document.getElementById('seoIndex');
+    if (!host) {
+      host = document.createElement('details');
+      host.id = 'seoIndex';
+      host.className = 'seo-index';
+      var sum = document.createElement('summary');
+      sum.textContent = t('seo_index_title');
+      host.appendChild(sum);
+      var main = document.querySelector('main');
+      if (!main) return;
+      main.appendChild(host);
+    }
+    if (pr.parentNode !== host) host.appendChild(pr);
+  }
   function renderBoard() {
+    stashPrerender();
     var board = $('board'); board.innerHTML = '';
     if (isListMode()) { renderListBoard(board); return; }
     var allStocks = curStocks();
@@ -3087,23 +3201,32 @@
       bs.setAttribute('href', (mini ? SITE_ORIGIN + 'etf/' : 'etf/') + q);
       bs.setAttribute('aria-label', 'StockTier ETF — ' + t('nav_etf'));
     }
-    var items = [
-      { key: 'nav_board', href: mini ? '#' : 'index.html', cur: true },
-      { key: 'nav_track_record', href: 'track-record/' + q, foot: 'track-record' },
+    /* 상단 메뉴 다이어트 — 핵심 4개(Tier Board · ETF Tiers · Track Record · ChartTier)만 노출,
+       Guides · Methodology · Glossary · About · Contact 는 작은 More ▾ 드롭다운(DOM 에는 일반 <a href> 로 그대로 존재) */
+    function navLink(href, labelHtml, o) {
+      o = o || {};
+      return '<a href="' + esc(href) + '"' + (o.cur ? ' aria-current="page"' : '') + (o.foot ? ' data-foot="' + o.foot + '"' : '') +
+        (o.cls ? ' class="' + o.cls + '"' : '') + '>' + labelHtml +
+        (o.live ? '<span class="tr-live-badge" aria-hidden="true"><i></i>' + esc(t('tr_badge')) + '</span>' : '') + '</a>';
+    }
+    var html = '';
+    html += navLink(mini ? '#' : 'index.html', esc(t('nav_board')), { cur: true });
+    html += navLink((mini ? SITE_ORIGIN + 'etf/' : 'etf/') + q, esc(t('nav_etf')), { foot: 'etf' });
+    html += navLink('track-record/' + q, esc(t('nav_track_record')), { foot: 'track-record', cls: 'tr-live', live: true });
+    html += navLink((mini ? SITE_ORIGIN + 'charttier/' : 'charttier/') + q, esc(t('nav_charttier')), { foot: 'charttier' });
+    var moreItems = [
       { key: 'nav_guides', href: 'guides/' + q, foot: 'guides' },
       { key: 'nav_methodology', href: 'methodology/' + q, foot: 'methodology' },
       { key: 'nav_glossary', href: 'glossary/' + q, foot: 'glossary' },
       { key: 'nav_about', href: 'about/' + q, foot: 'about' },
       { key: 'nav_contact', href: 'contact/' + q, foot: 'contact' }
     ];
-    var html = '';
-    for (var i = 0; i < items.length; i++) {
-      var it = items[i];
-      var trLive = it.foot === 'track-record';
-      html += '<a href="' + esc(it.href) + '"' + (it.cur ? ' aria-current="page"' : '') + (it.foot ? ' data-foot="' + it.foot + '"' : '') +
-        (trLive ? ' class="tr-live"' : '') + '>' + esc(t(it.key)) +
-        (trLive ? '<span class="tr-live-badge" aria-hidden="true"><i></i>' + esc(t('tr_badge')) + '</span>' : '') + '</a>';
+    html += '<details class="nav-more"><summary class="nav-more-btn" aria-haspopup="true">' + esc(t('nav_more')) +
+      ' <span class="nm-caret" aria-hidden="true">▾</span></summary><div class="nav-more-menu">';
+    for (var i = 0; i < moreItems.length; i++) {
+      html += navLink(moreItems[i].href, esc(t(moreItems[i].key)), { foot: moreItems[i].foot });
     }
+    html += '</div></details>';
     el.innerHTML = html;
   }
   function renderFootNav() {
@@ -3463,6 +3586,44 @@
       var cc2 = $('cmtEditCount'); if (cc2) cc2.textContent = (tgt.value || '').length + ' / 500';
     });
   }
+
+  /* ================= 심플 한줄평 (one-liner) =================
+     문구·라벨 표는 src/oneliner.py 가 단일 원천(build_template.py 가 아래 자리에 주입).
+     분류 규칙은 oneliner.classify_stock 과 같은 순서를 유지한다. */
+  /* oneliner.js — src/oneliner.py 에서 build_template.py 가 자동 주입 (직접 고치지 말 것) */
+  var OL_DATA = {"label":{"ko":"한 줄평","en":"One-liner","ja":"ひとこと評価","zh":"一句话点评","id":"Ringkasan singkat"},"texts":{"upgrade_jump":{"ko":"거래량 붙으며 상위권으로 치고 올라온 흐름, 단기 숨 고르기만 체크","en":"Climbing fast on volume — watch for a brief breather before any follow-through","ja":"出来高を伴って上位へ駆け上がった流れ、短期的な一服だけ確認を","zh":"成交量放大、快速冲进上位区间，只需留意短线喘口气","id":"Naik cepat dengan volume — cukup perhatikan jeda singkat sebelum lanjut"},"s_extended":{"ko":"힘은 센데 이미 많이 올라서 추격 시 윗꼬리 물리기 쉬움","en":"Strong trend, but already extended — chasing here risks getting wicked","ja":"勢いは強いがすでに上がりすぎ、追いかけると上ヒゲを食らいやすい","zh":"力度很强但已涨了不少，追击容易吃到上影线","id":"Tren kuat tapi sudah tinggi — mengejar di sini rawan kena sumbu atas"},"sa_support":{"ko":"큰 추세는 살아있고 지지 참고대 부근으로 눈길이 가는 구간","en":"Primary trend intact and now testing its support zone — worth a close look","ja":"大きなトレンドは維持、サポート参考帯付近で注目したい局面","zh":"主趋势仍在，已到支撑参考区附近，值得重点留意","id":"Tren utama masih hidup dan kini di sekitar zona support — layak dicermati"},"downgrade":{"ko":"등급이 한 칸 내려앉은 흐름, 반등이 나와도 추세 회복부터 확인이 먼저","en":"Knocked down a tier — even on a bounce, check that the trend has recovered first","ja":"格付が一段下がった流れ、反発してもトレンド回復の確認が先","zh":"等级下滑一档，即便反弹也要先确认趋势是否恢复","id":"Tier turun satu tingkat — meski memantul, pastikan dulu trennya pulih"},"s_strong":{"ko":"추세와 수급이 모두 앞서가는 자리, 흔들림만 관리하면 되는 구간","en":"Trend and flow both lead the pack — just manage the wobble from here","ja":"トレンドも需給も先行する位置、揺れの管理だけ意識したい局面","zh":"趋势与资金流都处于前列，只需管理好波动","id":"Tren dan arus sama-sama terdepan — cukup kelola gejolaknya"},"a_extended":{"ko":"흐름은 좋지만 단기 과열 기색, 추격보다 호흡을 보는 편이 낫겠음","en":"Good trend but stretched short-term — better to catch your breath than chase","ja":"流れは良いが短期的にやや過熱、追うより一呼吸置きたい","zh":"走势不错但短线略过热，比起追击更宜先缓一缓","id":"Tren bagus tapi jangka pendek agak panas — lebih baik menunggu napas"},"a_steady":{"ko":"흐름은 양호하게 버티는 중, 거래량이 받쳐주는지 한 번 더 보면 좋은 구간","en":"Holding up well — worth one more look at whether volume backs it up","ja":"流れは良好に維持、出来高が支えているかもう一度確認したい局面","zh":"走势保持良好，值得再确认成交量是否跟上","id":"Bertahan dengan baik — layak cek lagi apakah volume ikut mendukung"},"b_support":{"ko":"지지 참고대 부근까지 내려왔지만, 방향 확인 전엔 성급한 판단은 이르다","en":"Back near the support zone, but too early to call it until direction clears up","ja":"サポート参考帯付近まで下がったが、方向確認前に早計は禁物","zh":"已回落到支撑参考区附近，方向确认前不宜操之过急","id":"Sudah dekat zona support, tapi terlalu dini sebelum arahnya jelas"},"b_mixed":{"ko":"방향은 아직 반반, 수급이 한쪽으로 쏠리는지 확인이 먼저","en":"Setup is still split — wait for flow to pick a side","ja":"方向感はまだ半々、需給がどちらかに寄るか確認が先","zh":"方向仍五五开，先看资金流往哪边靠拢","id":"Arah masih imbang — tunggu arus memilih satu sisi dulu"},"c_downtrend":{"ko":"이름값만 보고 들어가기엔 아직 바닥 다진 신호 부족","en":"Big name alone isn't enough yet — no clear base or reversal footprint","ja":"知名度だけで入るにはまだ底固めの兆しが足りない","zh":"只看名气还太早，低位筑底信号仍不足","id":"Nama besar saja belum cukup — belum ada jejak pembentukan dasar"},"c_weak":{"ko":"약세 흐름이 이어지는 자리, 회복 신호가 보일 때까지는 지켜보는 쪽","en":"Still stuck in a weak drift — better to watch until a recovery sign shows","ja":"弱さが続く局面、回復の兆しが見えるまで様子見が無難","zh":"弱势仍在延续，见到回暖信号前先观望更稳妥","id":"Masih terombang-ambing lemah — lebih aman menunggu tanda pemulihan"},"new_listing":{"ko":"상장 이력이 짧은 종목, 추세가 자리 잡을 시간을 조금 더 두고 볼 구간","en":"Short trading history — give the trend a bit more time to settle","ja":"上場からの期間が短く、トレンドが固まるまで少し時間を見たい局面","zh":"上市时间尚短，先给趋势多一点站稳的时间","id":"Riwayat perdagangan masih singkat — beri waktu trennya mapan dulu"},"etf_leverage":{"ko":"레버리지·인버스는 변동성 잠식이 커서 장기 보유와는 거리 있음","en":"Leverage or inverse — volatility decay makes it a short-term tool at best","ja":"レバレッジ・インバースは変動性の目減りが大きく、長期保有向きではない","zh":"杠杆·反向产品波动损耗大，不适合长期持有","id":"Leverage atau inverse — peluruhan volatilitas membuatnya hanya untuk jangka pendek"},"etf_cash_sa":{"ko":"현금성·단기채라 변동성은 낮지만 자본 차익 성격과는 다름","en":"Cash-like or short-term bond — low volatility, not built for capital gains","ja":"現金・短期債タイプで変動は低いが、値上がり益向けの性格ではない","zh":"现金类·短债品种波动低，但并非追求资本利得的产品","id":"Seperti kas atau obligasi jangka pendek — volatilitas rendah, bukan untuk capital gain"},"etf_cash":{"ko":"현금성·단기채라 등급보다는 이자·파킹 용도로 보는 상품","en":"Cash-like or short-term bond — think of it as a parking spot, not a growth play","ja":"現金・短期債タイプで、格付より利息・一時避難の用途で見る商品","zh":"现金类·短债品种，比起分级更适合当利息·停泊用途来看","id":"Seperti kas atau obligasi jangka pendek — lebih sebagai tempat parkir dana"},"etf_bond_sa":{"ko":"금리 흐름을 타는 채권형, 주식처럼 오르내리지 않는다는 점 참고","en":"Driven by rates rather than equities — a different engine from stocks","ja":"金利の流れに沿う債券型、株式とは値動きの理由が違う点に留意","zh":"跟随利率走势的债券型，与股票涨跌逻辑不同需留意","id":"Obligasi yang digerakkan suku bunga — mesinnya berbeda dari saham"},"etf_bond_weak":{"ko":"금리가 버텨주지 못한 채권형, 방향 확인 전엔 지켜보는 편","en":"Rates aren't lending a hand — better to watch until the direction clears","ja":"金利が追い風になっていない債券型、方向確認までは様子見が無難","zh":"利率未能给力的债券型，方向确认前先观望更稳妥","id":"Suku bunga belum menopang — lebih baik menunggu arahnya jelas"},"etf_commodity":{"ko":"원자재 가격에 그대로 얹혀가는 상품, 주식과 움직이는 이유가 다름","en":"Moves with the commodity itself — a different driver from equities","ja":"商品価格にそのまま連動する商品、株式とは動く理由が違う","zh":"直接跟随商品价格的产品，与股票涨跌的驱动因素不同","id":"Bergerak mengikuti harga komoditas — pemicunya berbeda dari saham"},"etf_dividend_sa":{"ko":"배당·인컴 성격이 짙은 흐름, 시세 차익보다 꾸준함 쪽으로 보는 상품","en":"Leans on dividends and income — judge it by consistency, not just price","ja":"配当・インカムの性格が強い流れ、値上がりより安定感で見る商品","zh":"股息·收益属性更明显，比起价差更看重持续性","id":"Kental unsur dividen dan pendapatan — nilainya dari konsistensi, bukan sekadar harga"},"etf_s_strong":{"ko":"자산군 안에서 추세·수급이 가장 앞선 자리, 핵심 축으로 볼 수 있는 구간","en":"Top of its asset class on trend and flow — a reasonable core sleeve","ja":"資産クラス内でトレンド・需給が最も先行、中核として見られる局面","zh":"在同资产类别中趋势与资金流领先，可作为核心配置看待","id":"Teratas di kelas asetnya untuk tren dan arus — layak jadi porsi inti"},"etf_a_steady":{"ko":"자산군 안에서 양호한 흐름, 거래대금이 받쳐주는지 한 번 더 보면 좋은 구간","en":"Solid within its asset class — worth one more check on volume support","ja":"資産クラス内で良好な流れ、売買代金の支えをもう一度確認したい局面","zh":"在同类资产中表现良好，值得再确认成交量能否跟上","id":"Cukup baik di kelas asetnya — layak cek lagi dukungan volumenya"}}};
+  function olLabel() { return (OL_DATA.label && (OL_DATA.label[state.lang] || OL_DATA.label.en)) || 'One-liner'; }
+  function olText(key) { var row = OL_DATA.texts[key] || OL_DATA.texts.b_mixed || OL_DATA.texts.c_weak; return row ? (row[state.lang] || row.en) : ''; }
+
+  function olNum(v) { var n = parseFloat(v); return isFinite(n) ? n : null; }
+  function olRank(g) { var r = ({ S: 3, A: 2, B: 1, C: 0 })[String(g || '').toUpperCase()]; return r == null ? -1 : r; }
+  function olExtended(s) {
+    var lv = s.levels || {}, ind = s.indicators || {}, feat = ((s.v8 || {}).features) || {};
+    var close = olNum(s.close), supAvg = olNum(lv.support_avg), rsi = olNum(ind.rsi), pos = olNum(feat.pos250), hi = olNum(ind.high250);
+    if (close == null) return false;
+    if (pos != null && pos >= 80) return true;
+    if (rsi != null && rsi >= 70) return true;
+    if (hi != null && hi > 0 && close >= hi * 0.98) return true;
+    if (supAvg != null && supAvg > 0 && close >= supAvg * 1.07) return true;
+    return false;
+  }
+  function olKey(s) {
+    var g = String(s.grade || '').toUpperCase(), prev = s.prev || {}, pg = String(prev.grade || '').toUpperCase();
+    var changed = !!s.grade_changed, lv = s.levels || {}, flags = s.flags || {}, feat = ((s.v8 || {}).features) || {};
+    var ind = s.indicators || {};
+    var close = olNum(s.close), supMax = olNum(lv.support_max);
+    var nearSup = close != null && supMax != null && close <= supMax * 1.005;
+    var ext = olExtended(s);
+    if (flags.new_listing) return 'new_listing';
+    if (changed && (g === 'S' || g === 'A') && (pg === 'B' || pg === 'C')) return 'upgrade_jump';
+    if (changed && pg && g && olRank(pg) > olRank(g)) return 'downgrade';
+    if (g === 'S') { if (ext) return 's_extended'; if (nearSup) return 'sa_support'; return 's_strong'; }
+    if (g === 'A') { if (ext) return 'a_extended'; if (nearSup) return 'sa_support'; return 'a_steady'; }
+    if (g === 'B') { if (nearSup) return 'b_support'; return 'b_mixed'; }
+    if ((feat.abv200 != null && Number(feat.abv200) === 0) || flags.bear_align) return 'c_downtrend';
+    return 'c_weak';
+  }
+  window.__stOneLiner = function (s) { var k = olKey(s); return { key: k, text: olText(k) }; };
 
   /* ================= detail: card + verdict + basis ================= */
   function lvVal(txt, extraCls) {
@@ -4019,6 +4180,14 @@
   function renderDetail(s) {
     var card = $('card'); card.className = 'card ' + s.grade; card.innerHTML = cardHTML(s);
     layoutRangeBars(card);
+    /* 모달 최상단(점수·레인지바 위) 심플 한줄평 */
+    var ot = $('detailOnetake');
+    if (ot) {
+      var olk = olKey(s);
+      ot.setAttribute('data-state', olk);
+      ot.innerHTML = '<span class="ot-lab">' + esc(olLabel()) + '</span><p class="ot-text">' + esc(olText(olk)) + '</p>';
+      ot.hidden = false;
+    }
     $('verdict').innerHTML = verdictHTML(s);
     $('basisBtnLabel').textContent = basisBtnText(s);
     $('backLabel').textContent = t('detail_back');
@@ -6022,6 +6191,11 @@
       $('basisModal').querySelector('.sheet').scrollTop = 0;
     });
     document.addEventListener('click', function (e) {
+      /* More ▾ 드롭다운 — 바깥 클릭 시 닫기 */
+      var nmOpen = document.querySelectorAll('.nav-more[open]');
+      if (nmOpen.length && !(e.target.closest && e.target.closest('.nav-more'))) {
+        for (var nm = 0; nm < nmOpen.length; nm++) nmOpen[nm].removeAttribute('open');
+      }
       var btn = e.target.closest ? e.target.closest('[data-close]') : null;
       if (btn) { hideModal(btn.getAttribute('data-close')); if (btn.getAttribute('data-close') === 'loginModal') comm.pending = null; return; }
       /* ☆/★ 토글 — 타일/행 열기로 번지지 않게 먼저 가로챈다 */

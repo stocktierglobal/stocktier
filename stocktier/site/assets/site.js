@@ -411,5 +411,12 @@
     var b = e.target.closest ? e.target.closest('[data-theme-toggle]') : null;
     if (b) { applyTheme(curTheme() === 'dark' ? 'light' : 'dark', true); return; }
   });
+  /* More ▾ 드롭다운 — 바깥 클릭 시 닫기 (열기/닫기는 <details> 기본 동작) */
+  document.addEventListener('click', function (e) {
+    var open = document.querySelectorAll('.nav-more[open]');
+    if (!open.length) return;
+    if (e.target.closest && e.target.closest('.nav-more')) return;
+    for (var i = 0; i < open.length; i++) open[i].removeAttribute('open');
+  });
   syncThemeUi();
 })();

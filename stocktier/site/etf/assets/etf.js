@@ -110,6 +110,7 @@
       save_hint: '스코어카드 PNG(1080×1350)로 저장해 공유할 수 있어요', rb_range: '하방 이탈 — 상단 저항', tier_word: 'TIER', as_of: '기준일', prev_close: '전일', card_prev: '전일', watch: '관심종목', watch_on: '관심종목에 추가했어요', watch_off: '관심종목에서 뺐어요',
       vol_high: '고변동성 주의', vol_med: '중변동성', vol_low: '저변동성', card_disc: '모든 점수·등급·참고선은 공개 시세 기반의 정량 참고치이며 매매 추천·투자 자문이 아닙니다.',
       movers_short: 'T-1 대비', movers_up: '상향', movers_down: '하향', idx_grade: '지수 추세 등급', search_clear: '검색어 지우기',
+      movers_show_all: '전체 {n}개 변동 보기 ▾', movers_show_less: '변동 접기 ▴', seo_index_title: '전체 ETF 색인 보기',
       basis_text: 'v8 TrendFlow 변형 A(95:5): 장기 추세 3지표(200일선 위 · 250일 고저 위치 · 50>200)와 거래량·대금 3지표(5/20일 거래량 비 · 거래대금 추세 · 당일 거래량 비)의 z점수 평균을 100·sigmoid(2.2·z̄)로 점수화하고(200일선 아래 & 250일 위치 30~60%면 −8), 보조 3축(지수 대비 상대강도 · RSI 모멘텀 · 보수율·배당률 가치)을 5% 섞습니다. 등급 경계는 자산군별 Train 분위수로 고정했고, 레버리지·인버스는 최대 B등급입니다.',
       nl_eyebrow: 'STOCKTIER DAILY', nl_title: '매일 아침 ETF 티어를 메일로', nl_desc: 'S등급 상향·하향과 자산군별 상위 ETF 요약을 무료로 보내드립니다.', nl_btn: '무료 구독', nl_ph: '이메일 주소', nl_note: 'Buttondown으로 발송하며 언제든 구독을 해지할 수 있습니다.',
       disclaimer: '모든 점수·등급·참고선은 공개 시세 기반의 정량 참고치이며 매매 추천·투자 자문이 아닙니다. ETF 등급은 자산군 내 상대 위치이고 과거 성과가 미래 수익을 보장하지 않습니다. 레버리지·인버스 ETF는 변동성 감쇠로 장기 보유 시 손실이 커질 수 있습니다.',
@@ -180,6 +181,7 @@
       save_hint: 'Save the scorecard as a 1080×1350 PNG to share it', rb_range: 'Downside ref — Resistance', tier_word: 'TIER', as_of: 'As of', prev_close: 'Prev close', card_prev: 'Prev', watch: 'Watchlist', watch_on: 'Added to watchlist', watch_off: 'Removed from watchlist',
       vol_high: 'High volatility', vol_med: 'Medium volatility', vol_low: 'Low volatility', card_disc: 'All scores, tiers and reference lines are quantitative references based on public price data, not trading recommendations or investment advice.',
       movers_short: 'vs T-1', movers_up: 'up', movers_down: 'down', idx_grade: 'index trend grade', search_clear: 'Clear search',
+      movers_show_all: 'Show all {n} movers ▾', movers_show_less: 'Show fewer ▴', seo_index_title: 'Full ETF index',
       basis_text: 'v8 TrendFlow variant A (95:5): the mean z-score of three long-term trend features (above 200D MA · position in the 250D range · 50>200) and three volume/turnover features (5d/20d volume ratio · turnover trend · today\'s volume ratio) is mapped by 100·sigmoid(2.2·z̄), −8 below the 200D MA in the 30–60% zone, plus 5% auxiliary (relative strength vs index, RSI momentum, fee/dividend value). Tier cut-offs are frozen per asset class from the training period; leveraged and inverse ETFs are capped at tier B.',
       nl_eyebrow: 'STOCKTIER DAILY', nl_title: 'ETF tiers in your inbox every morning', nl_desc: 'Free daily digest of tier upgrades, downgrades and top ETFs by asset class.', nl_btn: 'Subscribe free', nl_ph: 'Email address', nl_note: 'Delivered via Buttondown. Unsubscribe at any time.',
       disclaimer: 'All scores, tiers and reference lines are quantitative references based on public price data, not trading recommendations or investment advice. ETF tiers are relative positions inside an asset class and past results do not guarantee future returns. Leveraged and inverse ETFs can suffer large losses from volatility decay.',
@@ -251,6 +253,7 @@
     save_hint: 'スコアカードPNG（1080×1350）で保存して共有できます', rb_range: '下値参考 — 上値抵抗', tier_word: 'TIER', as_of: '基準日', prev_close: '前日終値', card_prev: '前日', watch: 'ウォッチ', watch_on: 'ウォッチリストに追加しました', watch_off: 'ウォッチリストから外しました',
     vol_high: '高ボラティリティ注意', vol_med: '中ボラティリティ', vol_low: '低ボラティリティ', card_disc: 'すべてのスコア・ティア・参考線は公開相場に基づく定量参考値であり、売買推奨・投資助言ではありません。',
     movers_short: 'T-1比', movers_up: '上昇', movers_down: '降格', idx_grade: '指数トレンド評価', search_clear: '検索語をクリア',
+    movers_show_all: '全{n}件の変動を見る ▾', movers_show_less: '変動を閉じる ▴', seo_index_title: '全ETFインデックスを見る',
     basis_text: 'v8 TrendFlow 変形A(95:5)：長期トレンド3指標（200日線上・250日高安位置・50>200）と出来高・売買代金3指標（5/20日出来高比・売買代金トレンド・当日出来高比）のzスコア平均を 100·sigmoid(2.2·z̄) で採点し（200日線下かつ250日位置30〜60%は−8）、補助3軸（指数比相対強度・RSIモメンタム・信託報酬・配当のバリュー）を5%混ぜます。ティア境界は資産クラス別の訓練分位で固定、レバレッジ・インバースは上限Bです。',
     nl_eyebrow: 'STOCKTIER DAILY', nl_title: '毎朝、ETFティアをメールで', nl_desc: 'Sティアの昇格・降格と資産クラス別トップETFを無料でお届けします。', nl_btn: '無料購読', nl_ph: 'メールアドレス', nl_note: 'Buttondownで配信します。いつでも解除できます。',
     disclaimer: 'すべてのスコア・ティア・参考線は公開相場に基づく定量参考値であり、売買推奨・投資助言ではありません。ETFティアは資産クラス内の相対位置であり、過去の成果は将来の利益を保証しません。レバレッジ・インバースETFは変動性減価により長期保有で損失が拡大することがあります。',
@@ -321,6 +324,7 @@
     save_hint: '可保存为1080×1350记分卡PNG后分享', rb_range: '下行参考 — 上方阻力', tier_word: 'TIER', as_of: '基准日', prev_close: '前收盘', card_prev: '前日', watch: '自选', watch_on: '已加入自选', watch_off: '已移出自选',
     vol_high: '高波动警戒', vol_med: '中等波动', vol_low: '低波动', card_disc: '本页所有分数、分级与参考线均为基于公开行情的量化参考，不构成买卖建议或投资咨询。',
     movers_short: '较T-1', movers_up: '上调', movers_down: '下调', idx_grade: '指数趋势分级', search_clear: '清除搜索',
+    movers_show_all: '查看全部 {n} 个变动 ▾', movers_show_less: '收起变动 ▴', seo_index_title: '查看全部 ETF 索引',
     basis_text: 'v8 TrendFlow 变体A(95:5)：三大长期趋势指标（200日线上方·250日高低位置·50>200）与三大成交量·成交额指标（5/20日量比·成交额趋势·当日量比）的z分均值经 100·sigmoid(2.2·z̄) 映射（200日线下方且250日位置30~60%扣−8），再混入5%辅助三轴（相对指数强度·RSI动量·费率与股息估值）。分级边界按资产类别训练期分位数固定，杠杆与反向ETF最高B级。',
     nl_eyebrow: 'STOCKTIER DAILY', nl_title: '每天早上把ETF分级发到邮箱', nl_desc: '免费发送S级升降级与各资产类别领先ETF摘要。', nl_btn: '免费订阅', nl_ph: '邮箱地址', nl_note: '通过Buttondown发送，可随时退订。',
     disclaimer: '本页所有分数、分级与参考线均为基于公开行情的量化参考，不构成买卖建议或投资咨询。ETF分级是资产类别内的相对位置，过往表现不代表未来收益。杠杆及反向ETF可能因波动损耗在长期持有时扩大损失。',
@@ -391,6 +395,7 @@
     save_hint: 'Simpan kartu skor PNG (1080×1350) untuk dibagikan', rb_range: 'Referensi bawah — Resistance', tier_word: 'TIER', as_of: 'Per', prev_close: 'Penutupan sblm', card_prev: 'Sblm', watch: 'Daftar pantau', watch_on: 'Ditambahkan ke daftar pantau', watch_off: 'Dihapus dari daftar pantau',
     vol_high: 'Volatilitas tinggi', vol_med: 'Volatilitas sedang', vol_low: 'Volatilitas rendah', card_disc: 'Semua skor, tier, dan garis referensi adalah acuan kuantitatif berbasis data harga publik, bukan rekomendasi jual-beli atau nasihat investasi.',
     movers_short: 'vs T-1', movers_up: 'naik', movers_down: 'turun', idx_grade: 'tier tren indeks', search_clear: 'Hapus pencarian',
+    movers_show_all: 'Lihat semua {n} perubahan ▾', movers_show_less: 'Tutup perubahan ▴', seo_index_title: 'Lihat indeks ETF lengkap',
     basis_text: 'v8 TrendFlow varian A (95:5): rata-rata z dari tiga fitur tren jangka panjang (di atas MA 200 · posisi rentang 250 hari · 50>200) dan tiga fitur volume/nilai (rasio volume 5/20 hari · tren nilai transaksi · rasio volume hari ini) dipetakan dengan 100·sigmoid(2.2·z̄), −8 saat di bawah MA 200 di zona 30–60%, ditambah 5% tambahan (kekuatan relatif, momentum RSI, valuasi biaya/dividen). Batas tier dibekukan per kelas aset dari periode latih; ETF leverage & inverse dibatasi tier B.',
     nl_eyebrow: 'STOCKTIER DAILY', nl_title: 'Tier ETF di email setiap pagi', nl_desc: 'Ringkasan gratis kenaikan/penurunan tier dan ETF teratas per kelas aset.', nl_btn: 'Langganan gratis', nl_ph: 'Alamat email', nl_note: 'Dikirim via Buttondown. Berhenti berlangganan kapan saja.',
     disclaimer: 'Semua skor, tier, dan garis referensi adalah acuan kuantitatif berbasis data harga publik, bukan rekomendasi jual-beli atau nasihat investasi. Tier ETF adalah posisi relatif dalam kelas aset dan kinerja masa lalu tidak menjamin hasil di masa depan. ETF leverage dan inverse dapat merugi besar akibat peluruhan volatilitas.',
@@ -1530,6 +1535,7 @@
       renderHomeChrome();
       if (HOME.data[HOME.state.market]) renderMarket();
     });
+    stashEtfPrerender();
     renderHomeChrome();
     loadMarket(HOME.state.market, true);
     loadTrNew(function () { renderTrShortcut(); if (HOME.data[HOME.state.market]) renderList(); });
@@ -1678,18 +1684,57 @@
           if (gRank(b.from) !== gRank(a.from)) return gRank(b.from) - gRank(a.from);
           return gRank(b.to) - gRank(a.to);
         });
+        /* 첫 화면 압축 — 대표 1~2줄(S·A 주요 변동 최대 8개 칩)만 보이고 나머지는 '전체 N개 변동 보기 ▾' 로 접어 둔다 */
+        if (HOME.state.moversOpen == null) HOME.state.moversOpen = false;
+        var MAXF = 8, fidx = 0, featured = {};
+        groups2.forEach(function (g) {
+          var sa = g.from === 'S' || g.from === 'A' || g.to === 'S' || g.to === 'A';
+          if (!sa) return;
+          var take = [];
+          g.items.forEach(function (x) { if (fidx < MAXF) { take.push(x); fidx++; } });
+          if (take.length) featured[g.key] = take;
+        });
+        if (!fidx) {
+          groups2.forEach(function (g) {
+            var take = [];
+            g.items.forEach(function (x) { if (fidx < MAXF) { take.push(x); fidx++; } });
+            if (take.length) featured[g.key] = take;
+          });
+        }
+        var restN = mv.length - fidx, movOpen = !!HOME.state.moversOpen;
+        var isKrMk = HOME.state.market === 'KR';
+        function mchipHtml(x) {
+          var href = HOME.state.market.toLowerCase() + '/' + encodeURIComponent(x.ticker) + '/';
+          var tip = (isKrMk ? (x.name + ' (' + x.ticker + ')') : (x.ticker + ' · ' + x.name)) + ' · ' + x.prev_tier + '→' + x.tier;
+          var lab = isKrMk ? '<b class="mc-name">' + esc(moverName(x, 'KR')) + '</b>' : '<b>' + esc(x.ticker) + '</b>';
+          return '<a class="mchip' + (isKrMk ? ' kr' : '') + '" href="' + href + '" title="' + esc(tip) + '">' + lab + '</a>';
+        }
         var rows = groups2.map(function (g) {
           var u = g.direction === 'up';
-          var isKrMk = HOME.state.market === 'KR';
-          var chips = g.items.map(function (x) {
-            var href = HOME.state.market.toLowerCase() + '/' + encodeURIComponent(x.ticker) + '/';
-            var tip = (isKrMk ? (x.name + ' (' + x.ticker + ')') : (x.ticker + ' · ' + x.name)) + ' · ' + x.prev_tier + '→' + x.tier;
-            var lab = isKrMk ? '<b class="mc-name">' + esc(moverName(x, 'KR')) + '</b>' : '<b>' + esc(x.ticker) + '</b>';
-            return '<a class="mchip' + (isKrMk ? ' kr' : '') + '" href="' + href + '" title="' + esc(tip) + '">' + lab + '</a>';
-          }).join('');
-          return '<div class="mrow ' + g.direction + '"><span class="mrow-lab"><i class="ar" aria-hidden="true">' + (u ? '▲' : '▼') + '</i><b class="gt ' + g.from + '">' + g.from + '</b><span class="to" aria-hidden="true">→</span><b class="gt ' + g.to + '">' + g.to + '</b></span><span class="mrow-chips">' + chips + '</span></div>';
+          var f = featured[g.key] || [];
+          var r = g.items.slice(f.length);
+          var lab = '<span class="mrow-lab"><i class="ar" aria-hidden="true">' + (u ? '▲' : '▼') + '</i><b class="gt ' + g.from + '">' + g.from + '</b><span class="to" aria-hidden="true">→</span><b class="gt ' + g.to + '">' + g.to + '</b></span>';
+          if (!f.length) {
+            return '<div class="mrow mrow-rest ' + g.direction + '"' + (movOpen ? '' : ' hidden') + '>' + lab + '<span class="mrow-chips">' + r.map(mchipHtml).join('') + '</span></div>';
+          }
+          var rchips = r.length ? '<span class="mrow-more"' + (movOpen ? '' : ' hidden') + '>' + r.map(mchipHtml).join('') + '</span>' : '';
+          return '<div class="mrow ' + g.direction + '">' + lab + '<span class="mrow-chips">' + f.map(mchipHtml).join('') + rchips + '</span></div>';
         }).join('');
-        mb.innerHTML = head + '<div class="movers">' + rows + '</div>';
+        var toggle = restN ? '<button class="movers-toggle" id="moversToggle" type="button" aria-expanded="' + (movOpen ? 'true' : 'false') + '" aria-controls="moversBox">' +
+          esc(t(movOpen ? 'movers_show_less' : 'movers_show_all', { n: mv.length })) + '</button>' : '';
+        mb.innerHTML = head + '<div class="movers" id="moversBox">' + rows + '</div>' + toggle;
+        var tgl = document.getElementById('moversToggle');
+        if (tgl) tgl.addEventListener('click', function () {
+          HOME.state.moversOpen = !HOME.state.moversOpen;
+          var on = !!HOME.state.moversOpen;
+          var box = document.getElementById('moversBox');
+          if (box) {
+            var more = box.querySelectorAll('.mrow-more, .mrow-rest');
+            for (var k = 0; k < more.length; k++) more[k].hidden = !on;
+          }
+          tgl.setAttribute('aria-expanded', on ? 'true' : 'false');
+          tgl.textContent = t(on ? 'movers_show_less' : 'movers_show_all', { n: mv.length });
+        });
       }
     }
     renderChips();
@@ -1705,10 +1750,29 @@
       return (numOr(b.score, 0) - numOr(a.score, 0)) || (numOr(b.aum, -1e9) - numOr(a.aum, -1e9)) || (a.ticker < b.ticker ? -1 : 1);
     });
   }
+  /* 정적 프리렌더(.prerender)는 JS 하이드레이션 뒤에도 DOM 에 남겨 둔다 — B·C 기본 접힘으로 정적 링크가 사라지지 않도록 <details> 색인으로 옮긴다 */
+  function stashEtfPrerender() {
+    var pr = document.getElementById('etfPrerender');
+    if (!pr) return;
+    var host = document.getElementById('seoIndex');
+    if (!host) {
+      host = document.createElement('details');
+      host.id = 'seoIndex';
+      host.className = 'seo-index';
+      var sum = document.createElement('summary');
+      sum.textContent = t('seo_index_title');
+      host.appendChild(sum);
+      var grid = document.getElementById('grid');
+      var parent = (grid && grid.parentNode) || document.body;
+      parent.insertBefore(host, grid ? grid.nextSibling : null);
+    }
+    if (pr.parentNode !== host) host.appendChild(pr);
+  }
   function renderList() {
     var d = HOME.data[HOME.state.market]; if (!d) return;
+    stashEtfPrerender();
     var st = HOME.state;
-    if (!st.open) st.open = { S: true, A: true, B: true, C: true };
+    if (!st.open) st.open = { S: true, A: true, B: false, C: false };  /* 첫 화면 다이어트 — B·C 티어 섹션 기본 접힘 (헤더 클릭 시 즉시 펼침) */
     if (!st.emptyOpen) st.emptyOpen = {};
     var q = (st.q || '').trim().toLowerCase();
     var list = (d.stocks || []).filter(function (s) {
@@ -2306,6 +2370,13 @@
     else if (document.getElementById('etf-tr')) initTrack();
     else wireLangButtons();
   }
+  /* More ▾ 드롭다운 — 바깥 클릭 시 닫기 (열기/닫기는 <details> 기본 동작) */
+  document.addEventListener('click', function (e) {
+    var open = document.querySelectorAll('.nav-more[open]');
+    if (!open.length) return;
+    if (e.target.closest && e.target.closest('.nav-more')) return;
+    for (var i = 0; i < open.length; i++) open[i].removeAttribute('open');
+  });
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
 })();

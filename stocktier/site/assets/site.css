@@ -90,6 +90,34 @@ html[lang="zh"] .lang-switch .hant-btn { display: inline-flex; }
 .site-nav a:hover { color: var(--text); background: var(--panel-2); }
 .site-nav a[aria-current="page"] { color: var(--brand); background: rgba(250, 204, 21, .09); }
 
+/* 상단 메뉴 다이어트 — More ▾ 드롭다운 (핵심 4개 + More) */
+[hidden] { display: none !important; }
+.site-nav { position: relative; }
+.site-nav:has(.nav-more[open]) { overflow: visible; }
+.site-nav .nav-more { position: relative; flex: 0 0 auto; }
+.site-nav .nav-more-btn { list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 3px; color: var(--quiet); font-size: 13px; font-weight: 800; padding: 7px 10px; border-radius: 999px; white-space: nowrap; user-select: none; transition: color .12s, background .12s; }
+.site-nav .nav-more-btn::-webkit-details-marker { display: none; }
+.site-nav .nav-more-btn:hover, .site-nav .nav-more[open] .nav-more-btn { color: var(--text); background: var(--panel-2); }
+.site-nav .nav-more-btn .nm-caret { font-size: 10px; color: var(--brand); line-height: 1; }
+.site-nav .nav-more-menu { position: absolute; top: calc(100% + 4px); left: 0; z-index: 60; min-width: 190px; display: flex; flex-direction: column; gap: 1px; padding: 6px; background: var(--panel); border: 1px solid var(--line-strong); border-radius: 13px; box-shadow: 0 16px 38px -12px rgba(0, 0, 0, .6); }
+.site-nav .nav-more-menu a { display: block; padding: 7px 10px; border-radius: 9px; font-size: 12.5px; font-weight: 800; color: var(--quiet); white-space: nowrap; }
+.site-nav .nav-more-menu a:hover, .site-nav .nav-more-menu a:focus-visible { color: var(--text); background: var(--panel-2); }
+.site-nav .nav-more-menu a[aria-current="page"] { color: var(--brand); background: rgba(250, 204, 21, .09); }
+@media (max-width: 520px) { .site-nav .nav-more-btn { padding: 6px 6px; font-size: 12px; } }
+@media (max-width: 640px) { .site-nav .nav-more-menu { left: auto; right: 0; } }
+@media (max-width: 420px) { .site-nav .nav-more-btn { padding: 6px 5px; font-size: 11.5px; } .site-nav .nav-more-menu { min-width: 170px; } }
+@media (max-width: 420px) { .site-nav .tr-live-badge { display: none; } }
+@media (max-width: 380px) { .site-nav .nav-more-btn { padding: 6px 4px; font-size: 11px; } }
+html[data-theme="light"] .site-nav .nav-more-menu { box-shadow: 0 16px 38px -16px rgba(72, 58, 32, .35); }
+html[data-theme="light"] .site-nav .nav-more-menu a[aria-current="page"] { color: #8A5A06; background: rgba(250, 204, 21, .16); }
+
+/* 심플 한줄평 — 정적 상세 페이지 상단 */
+.onetake { margin: 6px 0 16px; padding: 12px 15px 13px 16px; border: 1px solid var(--line-strong); border-left: 4px solid var(--brand); border-radius: 14px; background: var(--panel-2); }
+.onetake .ot-lab { display: inline-flex; align-items: center; gap: 5px; font-size: 10px; font-weight: 900; letter-spacing: .10em; text-transform: uppercase; color: var(--brand); line-height: 1.2; }
+.onetake .ot-text { margin: 3px 0 0; font-size: clamp(16px, 2.4vw, 19px); font-weight: 800; line-height: 1.45; letter-spacing: -.01em; color: var(--text); word-break: keep-all; }
+html[data-theme="light"] .onetake { background: rgba(250, 204, 21, .10); border-color: rgba(202, 158, 62, .42); }
+html[data-theme="light"] .onetake .ot-lab { color: #8A5A06; }
+
 /* Track Record nav — subtle gold pill + LIVE dot badge */
 .site-nav a.tr-live { display: inline-flex; align-items: center; gap: 5px; color: #FDE68A; border: 1px solid rgba(250, 204, 21, .42); background: rgba(250, 204, 21, .07); padding: 6px 9px; }
 .site-nav a.tr-live:hover { color: #FFF3C4; background: rgba(250, 204, 21, .13); border-color: rgba(250, 204, 21, .62); }

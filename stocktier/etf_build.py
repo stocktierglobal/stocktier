@@ -25,6 +25,7 @@ if _SRC not in sys.path:
     sys.path.insert(0, _SRC)
 import etf_universe as U  # noqa: E402
 import langsplit  # noqa: E402
+import oneliner  # noqa: E402  (심플 한줄평 — src/oneliner.py 단일 원천)
 
 SITE = os.path.join(ROOT, "site")
 ETF = os.path.join(SITE, "etf")
@@ -119,6 +120,9 @@ def _load(p, default=None):
 # ---------------------------------------------------------------------------
 PY = {
     "nav_board": {"ko": "ETF 티어", "en": "ETF Tiers", "ja": "ETFティア", "zh": "ETF分级", "id": "Tier ETF"},
+    "nav_tier_board": {"ko": "티어보드", "en": "Tier Board", "ja": "ティアボード", "zh": "分级看板", "id": "Papan Tier"},
+    "nav_more": {"ko": "더보기", "en": "More", "ja": "その他", "zh": "更多", "id": "Lainnya"},
+    "nav_charttier": {"ko": "🎮 ChartTier", "en": "🎮 ChartTier", "ja": "🎮 ChartTier", "zh": "🎮 ChartTier", "id": "🎮 ChartTier"},
     "nav_track": {"ko": "성적표", "en": "Track Record", "ja": "実績", "zh": "战绩", "id": "Rekam Jejak"},
     "nav_calc": {"ko": "계산기·절세", "en": "Calculator · Tax", "ja": "計算機・節税", "zh": "计算器·节税", "id": "Kalkulator · Pajak"},
     "nav_method": {"ko": "산출 방법론", "en": "Methodology", "ja": "算出方法", "zh": "计算方法", "id": "Metodologi"},
@@ -527,7 +531,9 @@ def boot_obj():
 
 
 def header_html(active=None, spans=True):
-    """ETF site header (main-site 2-row layout): brand + [주식 티어 ↗] switch pill + language switch, 1-line nav."""
+    """ETF site header (main-site 2-row layout): brand + [주식 티어 ↗] switch pill + language switch, 1-line nav.
+    상단 메뉴 다이어트 — 핵심 4개(Tier Board · ETF Tiers · Track Record · ChartTier)만 노출하고,
+    Calculator · Methodology · ETF Guides · Glossary · About · Contact 는 작은 `More ▾` 드롭다운(<details>) + 푸터 일반 링크."""
     def nav_a(href, key, slug, cls=""):
         cur = ' aria-current="page"' if active == slug else ""
         inner = sp(key) if spans else f'<span id="nav{slug.title()}">{esc(PY[key]["ko"])}</span>'
@@ -540,6 +546,16 @@ def header_html(active=None, spans=True):
     lang_btns = "".join(
         f'<button type="button" data-set-lang="{lg}" aria-pressed="{"true" if lg == "en" else "false"}">{lg.upper()}</button>'
         for lg in ("en", "ko", "ja", "zh", "id"))
+    more_items = [
+        ("/etf/calculator/", "nav_calc", "calc"),
+        ("/etf/methodology/", "nav_method", "method"),
+        ("/etf/guides/", "nav_guides", "guides"),
+        ("/etf/glossary/", "nav_glossary", "glossary"),
+        ("/etf/about/", "nav_about", "about"),
+        ("/etf/contact/", "nav_contact", "contact"),
+    ]
+    more_html = "\n          ".join(nav_a(href, key, slug) for href, key, slug in more_items)
+    more_active = " nav-more-active" if active in ("calc", "method", "guides", "glossary", "about", "contact") else ""
     return f"""<header class="top">
   <div class="top-row">
     <a class="brand" href="/etf/" aria-label="StockTier ETF">
@@ -550,10 +566,18 @@ def header_html(active=None, spans=True):
     <div class="lang-switch" role="group" aria-label="Language">{lang_btns}</div>{THEME_BTN}
   </div>
   <nav class="main-nav" aria-label="Site menu">
-    {nav_a('/etf/', 'nav_board', 'board')}{tr_live}{nav_a('/etf/calculator/', 'nav_calc', 'calc')}{nav_a('/etf/methodology/', 'nav_method', 'method')}{nav_a('/etf/guides/', 'nav_guides', 'guides')}{nav_a('/etf/glossary/', 'nav_glossary', 'glossary')}{nav_a('/etf/about/', 'nav_about', 'about')}{nav_a('/etf/contact/', 'nav_contact', 'contact')}
+    <a href="/">{sp('nav_tier_board')}</a>
+    {nav_a('/etf/', 'nav_board', 'board')}
+    {tr_live}
+    {nav_a('/charttier/', 'nav_charttier', 'charttier')}
+    <details class="nav-more">
+      <summary class="nav-more-btn{more_active}" aria-haspopup="true">{sp('nav_more')} <span class="nm-caret" aria-hidden="true">▾</span></summary>
+      <div class="nav-more-menu">
+          {more_html}
+      </div>
+    </details>
   </nav>
 </header>"""
-
 
 def newsletter_html():
     return f"""<section class="nl-card" aria-label="StockTier Daily newsletter">
@@ -1020,6 +1044,12 @@ def detail_page(item, market_data, boot):
         f'<a class="ext-pill" href="{esc(tv_url)}" target="_blank" rel="noopener">{sp("ext_tv")}<span class="ext-arrow" aria-hidden="true">↗</span></a>'
         f'<a class="ext-pill" href="{esc(yh_url)}" target="_blank" rel="noopener">{sp("ext_yh")}<span class="ext-arrow" aria-hidden="true">↗</span></a>'
         f'</div>')
+    # 심플 한줄평 — 상세 페이지 상단(점수·레인지바 위)
+    ol_key, ol_txt = oneliner.etf_one_liner(item)
+    ol_lab = "".join(f'<span data-lang="{lg}">{esc(oneliner.LABEL[lg])}</span>' for lg in LANGS)
+    ol_body = "".join(f'<span data-lang="{lg}">{esc(ol_txt[lg])}</span>' for lg in LANGS)
+    onetake_html = (f'<div class="onetake" data-state="{esc(ol_key)}"><span class="ot-lab">{ol_lab}</span>'
+                    f'<p class="ot-text">{ol_body}</p></div>')
     body = f"""<main class="detail-inner" id="detail">
   <div class="detail-top">
     <a class="back" href="/etf/" aria-label="ETF tier board"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg><span>{sp('back')}</span></a>
@@ -1035,6 +1065,7 @@ def detail_page(item, market_data, boot):
     <button class="copy-link" id="copyBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg><span>{sp('copy_link')}</span></button>
   </div>
   <div class="save-hint" id="saveHint">{sp('save_hint')}</div>
+  {onetake_html}
   <article class="card {esc(grade)}" id="card" aria-label="ETF scorecard">
     <div class="card-head">
       <div class="card-left">
