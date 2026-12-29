@@ -62,550 +62,550 @@
    "currency": "INR",
    "instrumentType": "EQUITY",
    "longName": "Tata Consultancy Services Limited",
-   "bars": 246,
+   "bars": 247,
    "first": "20251229",
-   "last": "20261228",
-   "price": 2478.7
+   "last": "20261229",
+   "price": 2470.7
   },
   "INFY.NS": {
    "exchange": "NSE",
    "currency": "INR",
    "instrumentType": "EQUITY",
    "longName": "Infosys Limited",
-   "bars": 246,
+   "bars": 247,
    "first": "20251229",
-   "last": "20261228",
-   "price": 1089.3
+   "last": "20261229",
+   "price": 1088.5
   },
   "HCLTECH.NS": {
    "exchange": "NSE",
    "currency": "INR",
    "instrumentType": "EQUITY",
    "longName": "HCL Technologies Limited",
-   "bars": 246,
+   "bars": 247,
    "first": "20251229",
-   "last": "20261228",
-   "price": 1404.3
+   "last": "20261229",
+   "price": 1399.9
   },
   "WIPRO.NS": {
    "exchange": "NSE",
    "currency": "INR",
    "instrumentType": "EQUITY",
    "longName": "Wipro Limited",
-   "bars": 246,
+   "bars": 247,
    "first": "20251229",
-   "last": "20261228",
-   "price": 182.08
+   "last": "20261229",
+   "price": 183.18
   },
   "TECHM.NS": {
    "exchange": "NSE",
    "currency": "INR",
    "instrumentType": "EQUITY",
    "longName": "Tech Mahindra Limited",
-   "bars": 246,
+   "bars": 247,
    "first": "20251229",
-   "last": "20261228",
-   "price": 901.3
+   "last": "20261229",
+   "price": 905.3
   },
   "PERSISTENT.NS": {
    "exchange": "NSE",
    "currency": "INR",
    "instrumentType": "EQUITY",
    "longName": "Persistent Systems Limited",
-   "bars": 246,
+   "bars": 247,
    "first": "20251229",
-   "last": "20261228",
-   "price": 6083.0
+   "last": "20261229",
+   "price": 6108.0
   },
   "HDFCBANK.NS": {
    "exchange": "NSE",
    "currency": "INR",
    "instrumentType": "EQUITY",
    "longName": "HDFC Bank Limited",
-   "bars": 246,
+   "bars": 247,
    "first": "20251229",
-   "last": "20261228",
-   "price": 858.5
+   "last": "20261229",
+   "price": 850.75
   },
   "ICICIBANK.NS": {
    "exchange": "NSE",
    "currency": "INR",
    "instrumentType": "EQUITY",
    "longName": "ICICI Bank Limited",
-   "bars": 246,
+   "bars": 247,
    "first": "20251229",
-   "last": "20261228",
-   "price": 1650.1
+   "last": "20261229",
+   "price": 1642.1
   },
   "SBIN.NS": {
    "exchange": "NSE",
    "currency": "INR",
    "instrumentType": "EQUITY",
    "longName": "State Bank of India",
-   "bars": 246,
+   "bars": 247,
    "first": "20251229",
-   "last": "20261228",
-   "price": 1098.7
+   "last": "20261229",
+   "price": 1085.1
   },
   "KOTAKBANK.NS": {
    "exchange": "NSE",
    "currency": "INR",
    "instrumentType": "EQUITY",
    "longName": "Kotak Mahindra Bank Limited",
-   "bars": 246,
+   "bars": 247,
    "first": "20251229",
-   "last": "20261228",
-   "price": 516.55
+   "last": "20261229",
+   "price": 516.0
   },
   "AXISBANK.NS": {
    "exchange": "NSE",
    "currency": "INR",
    "instrumentType": "EQUITY",
    "longName": "Axis Bank Limited",
-   "bars": 246,
+   "bars": 247,
    "first": "20251229",
-   "last": "20261228",
-   "price": 1394.1
+   "last": "20261229",
+   "price": 1394.9
   },
   "BAJFINANCE.NS": {
    "exchange": "NSE",
    "currency": "INR",
    "instrumentType": "EQUITY",
    "longName": "Bajaj Finance Limited",
-   "bars": 246,
+   "bars": 247,
    "first": "20251229",
-   "last": "20261228",
-   "price": 1084.4
+   "last": "20261229",
+   "price": 1090.3
   },
   "BAJAJFINSV.NS": {
    "exchange": "NSE",
    "currency": "INR",
    "instrumentType": "EQUITY",
    "longName": "Bajaj Finserv Ltd.",
-   "bars": 246,
+   "bars": 247,
    "first": "20251229",
-   "last": "20261228",
-   "price": 1818.4
+   "last": "20261229",
+   "price": 1813.9
   },
   "INDUSINDBK.NS": {
    "exchange": "NSE",
    "currency": "INR",
    "instrumentType": "EQUITY",
    "longName": "IndusInd Bank Limited",
-   "bars": 246,
+   "bars": 247,
    "first": "20251229",
-   "last": "20261228",
-   "price": 1008.4
+   "last": "20261229",
+   "price": 988.0
   },
   "BANKBARODA.NS": {
    "exchange": "NSE",
    "currency": "INR",
    "instrumentType": "EQUITY",
    "longName": "Bank of Baroda Limited",
-   "bars": 246,
+   "bars": 247,
    "first": "20251229",
-   "last": "20261228",
-   "price": 292.9
+   "last": "20261229",
+   "price": 290.5
   },
   "HDFCLIFE.NS": {
    "exchange": "NSE",
    "currency": "INR",
    "instrumentType": "EQUITY",
    "longName": "HDFC Life Insurance Company Limited",
-   "bars": 246,
+   "bars": 247,
    "first": "20251229",
-   "last": "20261228",
-   "price": 588.05
+   "last": "20261229",
+   "price": 587.3
   },
   "SBILIFE.NS": {
    "exchange": "NSE",
    "currency": "INR",
    "instrumentType": "EQUITY",
    "longName": "SBI Life Insurance Company Limited",
-   "bars": 246,
+   "bars": 247,
    "first": "20251229",
-   "last": "20261228",
-   "price": 1726.6
+   "last": "20261229",
+   "price": 1724.5
   },
   "JIOFIN.NS": {
    "exchange": "NSE",
    "currency": "INR",
    "instrumentType": "EQUITY",
    "longName": "Jio Financial Services Limited",
-   "bars": 246,
+   "bars": 247,
    "first": "20251229",
-   "last": "20261228",
-   "price": 203.68
+   "last": "20261229",
+   "price": 201.61
   },
   "RELIANCE.NS": {
    "exchange": "NSE",
    "currency": "INR",
    "instrumentType": "EQUITY",
    "longName": "Reliance Industries Limited",
-   "bars": 246,
+   "bars": 247,
    "first": "20251229",
-   "last": "20261228",
-   "price": 1229.9
+   "last": "20261229",
+   "price": 1221.0
   },
   "ONGC.NS": {
    "exchange": "NSE",
    "currency": "INR",
    "instrumentType": "EQUITY",
    "longName": "Oil and Natural Gas Corporation Limited",
-   "bars": 246,
+   "bars": 247,
    "first": "20251229",
-   "last": "20261228",
-   "price": 215.79
+   "last": "20261229",
+   "price": 216.0
   },
   "COALINDIA.NS": {
    "exchange": "NSE",
    "currency": "INR",
    "instrumentType": "EQUITY",
    "longName": "Coal India Limited",
-   "bars": 246,
+   "bars": 247,
    "first": "20251229",
-   "last": "20261228",
-   "price": 382.05
+   "last": "20261229",
+   "price": 382.2
   },
   "IOC.NS": {
    "exchange": "NSE",
    "currency": "INR",
    "instrumentType": "EQUITY",
    "longName": "Indian Oil Corporation Limited",
-   "bars": 246,
+   "bars": 247,
    "first": "20251229",
-   "last": "20261228",
-   "price": 146.92
+   "last": "20261229",
+   "price": 147.0
   },
   "NTPC.NS": {
    "exchange": "NSE",
    "currency": "INR",
    "instrumentType": "EQUITY",
    "longName": "NTPC Limited",
-   "bars": 246,
+   "bars": 247,
    "first": "20251229",
-   "last": "20261228",
-   "price": 317.15
+   "last": "20261229",
+   "price": 317.0
   },
   "POWERGRID.NS": {
    "exchange": "NSE",
    "currency": "INR",
    "instrumentType": "EQUITY",
    "longName": "Power Grid Corporation of India Limited",
-   "bars": 246,
+   "bars": 247,
    "first": "20251229",
-   "last": "20261228",
-   "price": 268.15
+   "last": "20261229",
+   "price": 266.7
   },
   "TATAPOWER.NS": {
    "exchange": "NSE",
    "currency": "INR",
    "instrumentType": "EQUITY",
    "longName": "The Tata Power Company Limited",
-   "bars": 246,
+   "bars": 247,
    "first": "20251229",
-   "last": "20261228",
-   "price": 315.25
+   "last": "20261229",
+   "price": 316.15
   },
   "VEDL.NS": {
    "exchange": "NSE",
    "currency": "INR",
    "instrumentType": "EQUITY",
    "longName": "Vedanta Limited",
-   "bars": 246,
+   "bars": 247,
    "first": "20251229",
-   "last": "20261228",
-   "price": 221.8
+   "last": "20261229",
+   "price": 223.0
   },
   "TATASTEEL.NS": {
    "exchange": "NSE",
    "currency": "INR",
    "instrumentType": "EQUITY",
    "longName": "Tata Steel Limited",
-   "bars": 246,
+   "bars": 247,
    "first": "20251229",
-   "last": "20261228",
-   "price": 158.01
+   "last": "20261229",
+   "price": 157.95
   },
   "JSWSTEEL.NS": {
    "exchange": "NSE",
    "currency": "INR",
    "instrumentType": "EQUITY",
    "longName": "JSW Steel Limited",
-   "bars": 246,
+   "bars": 247,
    "first": "20251229",
-   "last": "20261228",
-   "price": 1306.6
+   "last": "20261229",
+   "price": 1318.9
   },
   "HINDALCO.NS": {
    "exchange": "NSE",
    "currency": "INR",
    "instrumentType": "EQUITY",
    "longName": "Hindalco Industries Limited",
-   "bars": 246,
+   "bars": 247,
    "first": "20251229",
-   "last": "20261228",
-   "price": 915.55
+   "last": "20261229",
+   "price": 901.7
   },
   "ULTRACEMCO.NS": {
    "exchange": "NSE",
    "currency": "INR",
    "instrumentType": "EQUITY",
    "longName": "UltraTech Cement Limited",
-   "bars": 246,
+   "bars": 247,
    "first": "20251229",
-   "last": "20261228",
-   "price": 11752.0
+   "last": "20261229",
+   "price": 11715.0
   },
   "LT.NS": {
    "exchange": "NSE",
    "currency": "INR",
    "instrumentType": "EQUITY",
    "longName": "Larsen & Toubro Limited",
-   "bars": 246,
+   "bars": 247,
    "first": "20251229",
-   "last": "20261228",
-   "price": 4220.0
+   "last": "20261229",
+   "price": 4187.0
   },
   "HAL.NS": {
    "exchange": "NSE",
    "currency": "INR",
    "instrumentType": "EQUITY",
    "longName": "Hindustan Aeronautics Limited",
-   "bars": 246,
+   "bars": 247,
    "first": "20251229",
-   "last": "20261228",
-   "price": 5608.5
+   "last": "20261229",
+   "price": 5452.0
   },
   "ITC.NS": {
    "exchange": "NSE",
    "currency": "INR",
    "instrumentType": "EQUITY",
    "longName": "ITC Limited",
-   "bars": 246,
+   "bars": 247,
    "first": "20251229",
-   "last": "20261228",
-   "price": 296.0
+   "last": "20261229",
+   "price": 298.05
   },
   "HINDUNILVR.NS": {
    "exchange": "NSE",
    "currency": "INR",
    "instrumentType": "EQUITY",
    "longName": "Hindustan Unilever Limited",
-   "bars": 246,
+   "bars": 247,
    "first": "20251229",
-   "last": "20261228",
-   "price": 2139.6
+   "last": "20261229",
+   "price": 2149.8
   },
   "NESTLEIND.NS": {
    "exchange": "NSE",
    "currency": "INR",
    "instrumentType": "EQUITY",
    "longName": "Nestlé India Limited",
-   "bars": 246,
+   "bars": 247,
    "first": "20251229",
-   "last": "20261228",
-   "price": 1286.4
+   "last": "20261229",
+   "price": 1288.9
   },
   "BRITANNIA.NS": {
    "exchange": "NSE",
    "currency": "INR",
    "instrumentType": "EQUITY",
    "longName": "Britannia Industries Limited",
-   "bars": 246,
+   "bars": 247,
    "first": "20251229",
-   "last": "20261228",
-   "price": 4638.7
+   "last": "20261229",
+   "price": 4713.8
   },
   "TATACONSUM.NS": {
    "exchange": "NSE",
    "currency": "INR",
    "instrumentType": "EQUITY",
    "longName": "Tata Consumer Products Limited",
-   "bars": 246,
+   "bars": 247,
    "first": "20251229",
-   "last": "20261228",
-   "price": 1119.1
+   "last": "20261229",
+   "price": 1095.8
   },
   "DMART.NS": {
    "exchange": "NSE",
    "currency": "INR",
    "instrumentType": "EQUITY",
    "longName": "Avenue Supermarts Limited",
-   "bars": 246,
+   "bars": 247,
    "first": "20251229",
-   "last": "20261228",
-   "price": 3426.3
+   "last": "20261229",
+   "price": 3409.5
   },
   "TRENT.NS": {
    "exchange": "NSE",
    "currency": "INR",
    "instrumentType": "EQUITY",
    "longName": "Trent Limited",
-   "bars": 246,
+   "bars": 247,
    "first": "20251229",
-   "last": "20261228",
-   "price": 3202.0
+   "last": "20261229",
+   "price": 3264.0
   },
   "TITAN.NS": {
    "exchange": "NSE",
    "currency": "INR",
    "instrumentType": "EQUITY",
    "longName": "Titan Company Limited",
-   "bars": 246,
+   "bars": 247,
    "first": "20251229",
-   "last": "20261228",
-   "price": 4785.0
+   "last": "20261229",
+   "price": 4772.0
   },
   "MARUTI.NS": {
    "exchange": "NSE",
    "currency": "INR",
    "instrumentType": "EQUITY",
    "longName": "Maruti Suzuki India Limited",
-   "bars": 246,
+   "bars": 247,
    "first": "20251229",
-   "last": "20261228",
-   "price": 13189.0
+   "last": "20261229",
+   "price": 12963.0
   },
   "M&M.NS": {
    "exchange": "NSE",
    "currency": "INR",
    "instrumentType": "EQUITY",
    "longName": "Mahindra & Mahindra Limited",
-   "bars": 246,
+   "bars": 247,
    "first": "20251229",
-   "last": "20261228",
-   "price": 3439.5
+   "last": "20261229",
+   "price": 3457.2
   },
   "EICHERMOT.NS": {
    "exchange": "NSE",
    "currency": "INR",
    "instrumentType": "EQUITY",
    "longName": "Eicher Motors Limited",
-   "bars": 246,
+   "bars": 247,
    "first": "20251229",
-   "last": "20261228",
-   "price": 8406.5
+   "last": "20261229",
+   "price": 8400.0
   },
   "HEROMOTOCO.NS": {
    "exchange": "NSE",
    "currency": "INR",
    "instrumentType": "EQUITY",
    "longName": "Hero MotoCorp Limited",
-   "bars": 246,
+   "bars": 247,
    "first": "20251229",
-   "last": "20261228",
-   "price": 5216.0
+   "last": "20261229",
+   "price": 5261.0
   },
   "BHARTIARTL.NS": {
    "exchange": "NSE",
    "currency": "INR",
    "instrumentType": "EQUITY",
    "longName": "Bharti Airtel Limited",
-   "bars": 246,
+   "bars": 247,
    "first": "20251229",
-   "last": "20261228",
-   "price": 1940.9
+   "last": "20261229",
+   "price": 1954.0
   },
   "SUNPHARMA.NS": {
    "exchange": "NSE",
    "currency": "INR",
    "instrumentType": "EQUITY",
    "longName": "Sun Pharmaceutical Industries Limited",
-   "bars": 246,
+   "bars": 247,
    "first": "20251229",
-   "last": "20261228",
-   "price": 2146.9
+   "last": "20261229",
+   "price": 2167.5
   },
   "DRREDDY.NS": {
    "exchange": "NSE",
    "currency": "INR",
    "instrumentType": "EQUITY",
    "longName": "Dr. Reddy's Laboratories Limited",
-   "bars": 246,
+   "bars": 247,
    "first": "20251229",
-   "last": "20261228",
-   "price": 1352.6
+   "last": "20261229",
+   "price": 1358.0
   },
   "CIPLA.NS": {
    "exchange": "NSE",
    "currency": "INR",
    "instrumentType": "EQUITY",
    "longName": "Cipla Limited",
-   "bars": 246,
+   "bars": 247,
    "first": "20251229",
-   "last": "20261228",
-   "price": 1538.0
+   "last": "20261229",
+   "price": 1513.0
   },
   "APOLLOHOSP.NS": {
    "exchange": "NSE",
    "currency": "INR",
    "instrumentType": "EQUITY",
    "longName": "Apollo Hospitals Enterprise Limited",
-   "bars": 246,
+   "bars": 247,
    "first": "20251229",
-   "last": "20261228",
-   "price": 9466.5
+   "last": "20261229",
+   "price": 9460.0
   },
   "BAJAJ-AUTO.NS": {
    "exchange": "NSE",
    "currency": "INR",
    "instrumentType": "EQUITY",
    "longName": "Bajaj Auto Limited",
-   "bars": 246,
+   "bars": 247,
    "first": "20251229",
-   "last": "20261228",
-   "price": 10338.0
+   "last": "20261229",
+   "price": 10437.0
   },
   "ADANIENT.NS": {
    "exchange": "NSE",
    "currency": "INR",
    "instrumentType": "EQUITY",
    "longName": "Adani Enterprises Limited",
-   "bars": 246,
+   "bars": 247,
    "first": "20251229",
-   "last": "20261228",
-   "price": 2262.3
+   "last": "20261229",
+   "price": 2256.0
   },
   "ADANIPORTS.NS": {
    "exchange": "NSE",
    "currency": "INR",
    "instrumentType": "EQUITY",
    "longName": "Adani Ports and Special Economic Zone Limited",
-   "bars": 246,
+   "bars": 247,
    "first": "20251229",
-   "last": "20261228",
-   "price": 1825.8
+   "last": "20261229",
+   "price": 1820.0
   },
   "DIVISLAB.NS": {
    "exchange": "NSE",
    "currency": "INR",
    "instrumentType": "EQUITY",
    "longName": "Divi's Laboratories Limited",
-   "bars": 246,
+   "bars": 247,
    "first": "20251229",
-   "last": "20261228",
-   "price": 12946.0
+   "last": "20261229",
+   "price": 13253.0
   },
   "CHOLAFIN.NS": {
    "exchange": "NSE",
    "currency": "INR",
    "instrumentType": "EQUITY",
    "longName": "Cholamandalam Investment and Finance Company Limited",
-   "bars": 246,
+   "bars": 247,
    "first": "20251229",
-   "last": "20261228",
-   "price": 1753.1
+   "last": "20261229",
+   "price": 1747.4
   },
   "^NSEI": {
    "exchange": "NSE",
    "currency": "INR",
    "instrumentType": "INDEX",
    "longName": "NIFTY 50",
-   "bars": 306,
+   "bars": 307,
    "first": "20250929",
-   "last": "20261228",
-   "price": 25350.85
+   "last": "20261229",
+   "price": 25274.85
   }
  },
  "tickers": {
@@ -614,9 +614,9 @@
    "group": "it",
    "kind": "stock",
    "status": "ok",
-   "history_days": 246,
+   "history_days": 247,
    "first_date": "2025-12-29",
-   "last_date": "2026-12-28",
+   "last_date": "2026-12-29",
    "benchmark": "^NSEI",
    "invert": false,
    "fundamentals": true
@@ -626,9 +626,9 @@
    "group": "it",
    "kind": "stock",
    "status": "ok",
-   "history_days": 246,
+   "history_days": 247,
    "first_date": "2025-12-29",
-   "last_date": "2026-12-28",
+   "last_date": "2026-12-29",
    "benchmark": "^NSEI",
    "invert": false,
    "fundamentals": true
@@ -638,9 +638,9 @@
    "group": "it",
    "kind": "stock",
    "status": "ok",
-   "history_days": 246,
+   "history_days": 247,
    "first_date": "2025-12-29",
-   "last_date": "2026-12-28",
+   "last_date": "2026-12-29",
    "benchmark": "^NSEI",
    "invert": false,
    "fundamentals": true
@@ -650,9 +650,9 @@
    "group": "it",
    "kind": "stock",
    "status": "ok",
-   "history_days": 246,
+   "history_days": 247,
    "first_date": "2025-12-29",
-   "last_date": "2026-12-28",
+   "last_date": "2026-12-29",
    "benchmark": "^NSEI",
    "invert": false,
    "fundamentals": true
@@ -662,9 +662,9 @@
    "group": "it",
    "kind": "stock",
    "status": "ok",
-   "history_days": 246,
+   "history_days": 247,
    "first_date": "2025-12-29",
-   "last_date": "2026-12-28",
+   "last_date": "2026-12-29",
    "benchmark": "^NSEI",
    "invert": false,
    "fundamentals": true
@@ -674,9 +674,9 @@
    "group": "it",
    "kind": "stock",
    "status": "ok",
-   "history_days": 246,
+   "history_days": 247,
    "first_date": "2025-12-29",
-   "last_date": "2026-12-28",
+   "last_date": "2026-12-29",
    "benchmark": "^NSEI",
    "invert": false,
    "fundamentals": true
@@ -686,9 +686,9 @@
    "group": "finance",
    "kind": "stock",
    "status": "ok",
-   "history_days": 246,
+   "history_days": 247,
    "first_date": "2025-12-29",
-   "last_date": "2026-12-28",
+   "last_date": "2026-12-29",
    "benchmark": "^NSEI",
    "invert": false,
    "fundamentals": true
@@ -698,9 +698,9 @@
    "group": "finance",
    "kind": "stock",
    "status": "ok",
-   "history_days": 246,
+   "history_days": 247,
    "first_date": "2025-12-29",
-   "last_date": "2026-12-28",
+   "last_date": "2026-12-29",
    "benchmark": "^NSEI",
    "invert": false,
    "fundamentals": true
@@ -710,9 +710,9 @@
    "group": "finance",
    "kind": "stock",
    "status": "ok",
-   "history_days": 246,
+   "history_days": 247,
    "first_date": "2025-12-29",
-   "last_date": "2026-12-28",
+   "last_date": "2026-12-29",
    "benchmark": "^NSEI",
    "invert": false,
    "fundamentals": true
@@ -722,9 +722,9 @@
    "group": "finance",
    "kind": "stock",
    "status": "ok",
-   "history_days": 246,
+   "history_days": 247,
    "first_date": "2025-12-29",
-   "last_date": "2026-12-28",
+   "last_date": "2026-12-29",
    "benchmark": "^NSEI",
    "invert": false,
    "fundamentals": true
@@ -734,9 +734,9 @@
    "group": "finance",
    "kind": "stock",
    "status": "ok",
-   "history_days": 246,
+   "history_days": 247,
    "first_date": "2025-12-29",
-   "last_date": "2026-12-28",
+   "last_date": "2026-12-29",
    "benchmark": "^NSEI",
    "invert": false,
    "fundamentals": true
@@ -746,9 +746,9 @@
    "group": "finance",
    "kind": "stock",
    "status": "ok",
-   "history_days": 246,
+   "history_days": 247,
    "first_date": "2025-12-29",
-   "last_date": "2026-12-28",
+   "last_date": "2026-12-29",
    "benchmark": "^NSEI",
    "invert": false,
    "fundamentals": true
@@ -758,9 +758,9 @@
    "group": "finance",
    "kind": "stock",
    "status": "ok",
-   "history_days": 246,
+   "history_days": 247,
    "first_date": "2025-12-29",
-   "last_date": "2026-12-28",
+   "last_date": "2026-12-29",
    "benchmark": "^NSEI",
    "invert": false,
    "fundamentals": true
@@ -770,9 +770,9 @@
    "group": "finance",
    "kind": "stock",
    "status": "ok",
-   "history_days": 246,
+   "history_days": 247,
    "first_date": "2025-12-29",
-   "last_date": "2026-12-28",
+   "last_date": "2026-12-29",
    "benchmark": "^NSEI",
    "invert": false,
    "fundamentals": true
@@ -782,9 +782,9 @@
    "group": "finance",
    "kind": "stock",
    "status": "ok",
-   "history_days": 246,
+   "history_days": 247,
    "first_date": "2025-12-29",
-   "last_date": "2026-12-28",
+   "last_date": "2026-12-29",
    "benchmark": "^NSEI",
    "invert": false,
    "fundamentals": true
@@ -794,9 +794,9 @@
    "group": "finance",
    "kind": "stock",
    "status": "ok",
-   "history_days": 246,
+   "history_days": 247,
    "first_date": "2025-12-29",
-   "last_date": "2026-12-28",
+   "last_date": "2026-12-29",
    "benchmark": "^NSEI",
    "invert": false,
    "fundamentals": true
@@ -806,9 +806,9 @@
    "group": "finance",
    "kind": "stock",
    "status": "ok",
-   "history_days": 246,
+   "history_days": 247,
    "first_date": "2025-12-29",
-   "last_date": "2026-12-28",
+   "last_date": "2026-12-29",
    "benchmark": "^NSEI",
    "invert": false,
    "fundamentals": true
@@ -818,9 +818,9 @@
    "group": "finance",
    "kind": "stock",
    "status": "ok",
-   "history_days": 246,
+   "history_days": 247,
    "first_date": "2025-12-29",
-   "last_date": "2026-12-28",
+   "last_date": "2026-12-29",
    "benchmark": "^NSEI",
    "invert": false,
    "fundamentals": true
@@ -830,9 +830,9 @@
    "group": "energy",
    "kind": "stock",
    "status": "ok",
-   "history_days": 246,
+   "history_days": 247,
    "first_date": "2025-12-29",
-   "last_date": "2026-12-28",
+   "last_date": "2026-12-29",
    "benchmark": "^NSEI",
    "invert": false,
    "fundamentals": true
@@ -842,9 +842,9 @@
    "group": "energy",
    "kind": "stock",
    "status": "ok",
-   "history_days": 246,
+   "history_days": 247,
    "first_date": "2025-12-29",
-   "last_date": "2026-12-28",
+   "last_date": "2026-12-29",
    "benchmark": "^NSEI",
    "invert": false,
    "fundamentals": true
@@ -854,9 +854,9 @@
    "group": "energy",
    "kind": "stock",
    "status": "ok",
-   "history_days": 246,
+   "history_days": 247,
    "first_date": "2025-12-29",
-   "last_date": "2026-12-28",
+   "last_date": "2026-12-29",
    "benchmark": "^NSEI",
    "invert": false,
    "fundamentals": true
@@ -866,9 +866,9 @@
    "group": "energy",
    "kind": "stock",
    "status": "ok",
-   "history_days": 246,
+   "history_days": 247,
    "first_date": "2025-12-29",
-   "last_date": "2026-12-28",
+   "last_date": "2026-12-29",
    "benchmark": "^NSEI",
    "invert": false,
    "fundamentals": true
@@ -878,9 +878,9 @@
    "group": "energy",
    "kind": "stock",
    "status": "ok",
-   "history_days": 246,
+   "history_days": 247,
    "first_date": "2025-12-29",
-   "last_date": "2026-12-28",
+   "last_date": "2026-12-29",
    "benchmark": "^NSEI",
    "invert": false,
    "fundamentals": true
@@ -890,9 +890,9 @@
    "group": "energy",
    "kind": "stock",
    "status": "ok",
-   "history_days": 246,
+   "history_days": 247,
    "first_date": "2025-12-29",
-   "last_date": "2026-12-28",
+   "last_date": "2026-12-29",
    "benchmark": "^NSEI",
    "invert": false,
    "fundamentals": true
@@ -902,9 +902,9 @@
    "group": "energy",
    "kind": "stock",
    "status": "ok",
-   "history_days": 246,
+   "history_days": 247,
    "first_date": "2025-12-29",
-   "last_date": "2026-12-28",
+   "last_date": "2026-12-29",
    "benchmark": "^NSEI",
    "invert": false,
    "fundamentals": true
@@ -914,9 +914,9 @@
    "group": "energy",
    "kind": "stock",
    "status": "ok",
-   "history_days": 246,
+   "history_days": 247,
    "first_date": "2025-12-29",
-   "last_date": "2026-12-28",
+   "last_date": "2026-12-29",
    "benchmark": "^NSEI",
    "invert": false,
    "fundamentals": true
@@ -926,9 +926,9 @@
    "group": "energy",
    "kind": "stock",
    "status": "ok",
-   "history_days": 246,
+   "history_days": 247,
    "first_date": "2025-12-29",
-   "last_date": "2026-12-28",
+   "last_date": "2026-12-29",
    "benchmark": "^NSEI",
    "invert": false,
    "fundamentals": true
@@ -938,9 +938,9 @@
    "group": "energy",
    "kind": "stock",
    "status": "ok",
-   "history_days": 246,
+   "history_days": 247,
    "first_date": "2025-12-29",
-   "last_date": "2026-12-28",
+   "last_date": "2026-12-29",
    "benchmark": "^NSEI",
    "invert": false,
    "fundamentals": true
@@ -950,9 +950,9 @@
    "group": "energy",
    "kind": "stock",
    "status": "ok",
-   "history_days": 246,
+   "history_days": 247,
    "first_date": "2025-12-29",
-   "last_date": "2026-12-28",
+   "last_date": "2026-12-29",
    "benchmark": "^NSEI",
    "invert": false,
    "fundamentals": true
@@ -962,9 +962,9 @@
    "group": "energy",
    "kind": "stock",
    "status": "ok",
-   "history_days": 246,
+   "history_days": 247,
    "first_date": "2025-12-29",
-   "last_date": "2026-12-28",
+   "last_date": "2026-12-29",
    "benchmark": "^NSEI",
    "invert": false,
    "fundamentals": true
@@ -974,9 +974,9 @@
    "group": "energy",
    "kind": "stock",
    "status": "ok",
-   "history_days": 246,
+   "history_days": 247,
    "first_date": "2025-12-29",
-   "last_date": "2026-12-28",
+   "last_date": "2026-12-29",
    "benchmark": "^NSEI",
    "invert": false,
    "fundamentals": true
@@ -986,9 +986,9 @@
    "group": "energy",
    "kind": "stock",
    "status": "ok",
-   "history_days": 246,
+   "history_days": 247,
    "first_date": "2025-12-29",
-   "last_date": "2026-12-28",
+   "last_date": "2026-12-29",
    "benchmark": "^NSEI",
    "invert": false,
    "fundamentals": true
@@ -998,9 +998,9 @@
    "group": "consumer",
    "kind": "stock",
    "status": "ok",
-   "history_days": 246,
+   "history_days": 247,
    "first_date": "2025-12-29",
-   "last_date": "2026-12-28",
+   "last_date": "2026-12-29",
    "benchmark": "^NSEI",
    "invert": false,
    "fundamentals": true
@@ -1010,9 +1010,9 @@
    "group": "consumer",
    "kind": "stock",
    "status": "ok",
-   "history_days": 246,
+   "history_days": 247,
    "first_date": "2025-12-29",
-   "last_date": "2026-12-28",
+   "last_date": "2026-12-29",
    "benchmark": "^NSEI",
    "invert": false,
    "fundamentals": true
@@ -1022,9 +1022,9 @@
    "group": "consumer",
    "kind": "stock",
    "status": "ok",
-   "history_days": 246,
+   "history_days": 247,
    "first_date": "2025-12-29",
-   "last_date": "2026-12-28",
+   "last_date": "2026-12-29",
    "benchmark": "^NSEI",
    "invert": false,
    "fundamentals": true
@@ -1034,9 +1034,9 @@
    "group": "consumer",
    "kind": "stock",
    "status": "ok",
-   "history_days": 246,
+   "history_days": 247,
    "first_date": "2025-12-29",
-   "last_date": "2026-12-28",
+   "last_date": "2026-12-29",
    "benchmark": "^NSEI",
    "invert": false,
    "fundamentals": true
@@ -1046,9 +1046,9 @@
    "group": "consumer",
    "kind": "stock",
    "status": "ok",
-   "history_days": 246,
+   "history_days": 247,
    "first_date": "2025-12-29",
-   "last_date": "2026-12-28",
+   "last_date": "2026-12-29",
    "benchmark": "^NSEI",
    "invert": false,
    "fundamentals": true
@@ -1058,9 +1058,9 @@
    "group": "consumer",
    "kind": "stock",
    "status": "ok",
-   "history_days": 246,
+   "history_days": 247,
    "first_date": "2025-12-29",
-   "last_date": "2026-12-28",
+   "last_date": "2026-12-29",
    "benchmark": "^NSEI",
    "invert": false,
    "fundamentals": true
@@ -1070,9 +1070,9 @@
    "group": "consumer",
    "kind": "stock",
    "status": "ok",
-   "history_days": 246,
+   "history_days": 247,
    "first_date": "2025-12-29",
-   "last_date": "2026-12-28",
+   "last_date": "2026-12-29",
    "benchmark": "^NSEI",
    "invert": false,
    "fundamentals": true
@@ -1082,9 +1082,9 @@
    "group": "consumer",
    "kind": "stock",
    "status": "ok",
-   "history_days": 246,
+   "history_days": 247,
    "first_date": "2025-12-29",
-   "last_date": "2026-12-28",
+   "last_date": "2026-12-29",
    "benchmark": "^NSEI",
    "invert": false,
    "fundamentals": true
@@ -1094,9 +1094,9 @@
    "group": "consumer",
    "kind": "stock",
    "status": "ok",
-   "history_days": 246,
+   "history_days": 247,
    "first_date": "2025-12-29",
-   "last_date": "2026-12-28",
+   "last_date": "2026-12-29",
    "benchmark": "^NSEI",
    "invert": false,
    "fundamentals": true
@@ -1106,9 +1106,9 @@
    "group": "consumer",
    "kind": "stock",
    "status": "ok",
-   "history_days": 246,
+   "history_days": 247,
    "first_date": "2025-12-29",
-   "last_date": "2026-12-28",
+   "last_date": "2026-12-29",
    "benchmark": "^NSEI",
    "invert": false,
    "fundamentals": true
@@ -1118,9 +1118,9 @@
    "group": "consumer",
    "kind": "stock",
    "status": "ok",
-   "history_days": 246,
+   "history_days": 247,
    "first_date": "2025-12-29",
-   "last_date": "2026-12-28",
+   "last_date": "2026-12-29",
    "benchmark": "^NSEI",
    "invert": false,
    "fundamentals": true
@@ -1130,9 +1130,9 @@
    "group": "consumer",
    "kind": "stock",
    "status": "ok",
-   "history_days": 246,
+   "history_days": 247,
    "first_date": "2025-12-29",
-   "last_date": "2026-12-28",
+   "last_date": "2026-12-29",
    "benchmark": "^NSEI",
    "invert": false,
    "fundamentals": true
@@ -1142,9 +1142,9 @@
    "group": "consumer",
    "kind": "stock",
    "status": "ok",
-   "history_days": 246,
+   "history_days": 247,
    "first_date": "2025-12-29",
-   "last_date": "2026-12-28",
+   "last_date": "2026-12-29",
    "benchmark": "^NSEI",
    "invert": false,
    "fundamentals": true
@@ -1154,9 +1154,9 @@
    "group": "pharma",
    "kind": "stock",
    "status": "ok",
-   "history_days": 246,
+   "history_days": 247,
    "first_date": "2025-12-29",
-   "last_date": "2026-12-28",
+   "last_date": "2026-12-29",
    "benchmark": "^NSEI",
    "invert": false,
    "fundamentals": true
@@ -1166,9 +1166,9 @@
    "group": "pharma",
    "kind": "stock",
    "status": "ok",
-   "history_days": 246,
+   "history_days": 247,
    "first_date": "2025-12-29",
-   "last_date": "2026-12-28",
+   "last_date": "2026-12-29",
    "benchmark": "^NSEI",
    "invert": false,
    "fundamentals": true
@@ -1178,9 +1178,9 @@
    "group": "pharma",
    "kind": "stock",
    "status": "ok",
-   "history_days": 246,
+   "history_days": 247,
    "first_date": "2025-12-29",
-   "last_date": "2026-12-28",
+   "last_date": "2026-12-29",
    "benchmark": "^NSEI",
    "invert": false,
    "fundamentals": true
@@ -1190,9 +1190,9 @@
    "group": "pharma",
    "kind": "stock",
    "status": "ok",
-   "history_days": 246,
+   "history_days": 247,
    "first_date": "2025-12-29",
-   "last_date": "2026-12-28",
+   "last_date": "2026-12-29",
    "benchmark": "^NSEI",
    "invert": false,
    "fundamentals": true
@@ -1202,9 +1202,9 @@
    "group": "consumer",
    "kind": "stock",
    "status": "ok",
-   "history_days": 246,
+   "history_days": 247,
    "first_date": "2025-12-29",
-   "last_date": "2026-12-28",
+   "last_date": "2026-12-29",
    "benchmark": "^NSEI",
    "invert": false,
    "fundamentals": true
@@ -1214,9 +1214,9 @@
    "group": "energy",
    "kind": "stock",
    "status": "ok",
-   "history_days": 246,
+   "history_days": 247,
    "first_date": "2025-12-29",
-   "last_date": "2026-12-28",
+   "last_date": "2026-12-29",
    "benchmark": "^NSEI",
    "invert": false,
    "fundamentals": true
@@ -1226,9 +1226,9 @@
    "group": "energy",
    "kind": "stock",
    "status": "ok",
-   "history_days": 246,
+   "history_days": 247,
    "first_date": "2025-12-29",
-   "last_date": "2026-12-28",
+   "last_date": "2026-12-29",
    "benchmark": "^NSEI",
    "invert": false,
    "fundamentals": true
@@ -1238,9 +1238,9 @@
    "group": "pharma",
    "kind": "stock",
    "status": "ok",
-   "history_days": 246,
+   "history_days": 247,
    "first_date": "2025-12-29",
-   "last_date": "2026-12-28",
+   "last_date": "2026-12-29",
    "benchmark": "^NSEI",
    "invert": false,
    "fundamentals": true
@@ -1250,9 +1250,9 @@
    "group": "finance",
    "kind": "stock",
    "status": "ok",
-   "history_days": 246,
+   "history_days": 247,
    "first_date": "2025-12-29",
-   "last_date": "2026-12-28",
+   "last_date": "2026-12-29",
    "benchmark": "^NSEI",
    "invert": false,
    "fundamentals": true
