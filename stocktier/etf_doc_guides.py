@@ -59,11 +59,11 @@ GUIDES["body"]["ko"] = '<a class="doc-crumb" href="/etf/">‹ ETF 티어보드</
   <h2>S·A·B·C 등급 읽는 법 — C는 기준선이다</h2>
   <p>StockTier ETF의 등급은 “이 ETF가 좋은가 나쁜가”를 절대적으로 말하지 않습니다. <b>같은 자산군 안에서 지금의 추세와 흐름이 어디에 있는가</b>를 S·A·B·C 네 칸으로 나타낸 상대 위치입니다. 그래서 카드 첫 줄에는 항상 “미국주식”, “채권형”, “레버리지·인버스”처럼 어느 자산군 기준인지가 함께 적혀 있습니다.</p>
   <h3>C가 가장 흔한 이유</h3>
-  <p>등급 경계는 학습 기간(2016~2021) 분포의 상위 15%·35%·65% 지점에서 정했고, 다시 적합하지 않습니다. 다시 말해 <b>과거 평균적인 시장에서 35%는 구조적으로 C</b>가 되도록 설계되어 있습니다. 시장이 약한 날에는 S·A가 줄고 C가 더 많아집니다. 2026-12-28 기준 미국 ETF 120개는 S 8 · A 13 · B 27 · C 72, 한국 60개는 S 0 · A 3 · B 11 · C 46이었습니다. C가 많다는 것은 대부분의 ETF가 자기 자산군의 200일선과 거래량 기준선 아래에 있다는 뜻이고, 그 자체로 시장 전체의 체온을 보여 줍니다.</p>
+  <p>등급 경계는 학습 기간(2016~2021) 분포의 15·35·65백분위에서 뽑아 한 번 고정한 절대 점수 컷오프이며, 다시 적합하지 않습니다. 오늘의 상위 15%를 다시 뽑는 방식이 아니고, 자산군마다 컷오프가 달라 자산군 간 등급은 직접 비교할 수 없습니다. 다시 말해 <b>과거 평균적인 시장에서 35%는 구조적으로 C</b>가 되도록 설계되어 있습니다. 시장이 약한 날에는 S·A가 줄고 C가 더 많아집니다. 2026-12-28 기준 미국 ETF 120개는 S 8 · A 13 · B 27 · C 72, 한국 60개는 S 0 · A 3 · B 11 · C 46이었습니다. C가 많다는 것은 대부분의 ETF가 자기 자산군의 200일선과 거래량 기준선 아래에 있다는 뜻이고, 그 자체로 시장 전체의 체온을 보여 줍니다.</p>
   <div class="tbl-wrap"><table>
     <thead><tr><th>등급</th><th>의미</th><th>일반적인 특징</th></tr></thead>
     <tbody>
-      <tr><td><b>S</b></td><td>자산군 상위 15% 수준의 고정 경계 이상</td><td>200일선 위 · 250일 범위 상단 · 거래량·대금 흐름 동반 강세</td></tr>
+      <tr><td><b>S</b></td><td>자산군별 고정 절대 점수 컷오프 이상</td><td>200일선 위 · 250일 범위 상단 · 거래량·대금 흐름 동반 강세</td></tr>
       <tr><td><b>A</b></td><td>그 아래, 상위권</td><td>추세는 살아 있으나 흐름이나 상대강도가 약간 부족</td></tr>
       <tr><td><b>B</b></td><td>중간</td><td>추세와 흐름이 엇갈리거나, 레버리지 상한이 적용된 자리</td></tr>
       <tr><td><b>C</b></td><td>기준 이하</td><td>200일선 아래 또는 거래량·대금 부진. 약세 구간의 기본값</td></tr>
@@ -296,11 +296,11 @@ GUIDES["body"]["en"] = '<a class="doc-crumb" href="/etf/">‹ ETF tier board</a>
   <h2>How to read S, A, B and C — C is the baseline</h2>
   <p>A StockTier ETF tier does not say “this fund is good or bad” in absolute terms. It says <b>where this fund's trend and flow sit right now inside its own asset class</b>, in four slots: S, A, B, C. That is why the first line of every card always names the asset class — “US Equity”, “Bonds”, “Leveraged · Inverse”.</p>
   <h3>Why C is the most common grade</h3>
-  <p>Thresholds were set at the top 15% / 35% / 65% points of the training distribution (2016–2021) and never re-fitted. In an average historical market, <b>35% of funds are structurally C</b> by design. On weak days S and A shrink and C grows. As of 2026-12-28 the 120 US ETFs showed S 8 · A 13 · B 27 · C 72, and the 60 Korean ETFs S 0 · A 3 · B 11 · C 46. Many C grades mean most funds sit below their asset class's 200-day and volume baselines — a reading of the market's temperature in itself.</p>
+  <p>Thresholds are fixed absolute score cut-offs taken from the 15th / 35th / 65th percentiles of the training distribution (2016–2021) and never re-fitted — not a daily re-ranking of today's top 15%. Because each asset class has its own cut-off, grades are not directly comparable across asset classes. In an average historical market, <b>35% of funds are structurally C</b> by design. On weak days S and A shrink and C grows. As of 2026-12-28 the 120 US ETFs showed S 8 · A 13 · B 27 · C 72, and the 60 Korean ETFs S 0 · A 3 · B 11 · C 46. Many C grades mean most funds sit below their asset class's 200-day and volume baselines — a reading of the market's temperature in itself.</p>
   <div class="tbl-wrap"><table>
     <thead><tr><th>Tier</th><th>Meaning</th><th>Typical profile</th></tr></thead>
     <tbody>
-      <tr><td><b>S</b></td><td>At or above the frozen threshold set near the top 15% of the class</td><td>Above the 200-day MA · top of the 250-day range · volume and turnover confirming</td></tr>
+      <tr><td><b>S</b></td><td>At or above the class's fixed absolute score cut-off</td><td>Above the 200-day MA · top of the 250-day range · volume and turnover confirming</td></tr>
       <tr><td><b>A</b></td><td>Below that, upper rank</td><td>Trend intact but flow or relative strength slightly short</td></tr>
       <tr><td><b>B</b></td><td>Middle</td><td>Trend and flow disagree, or a leverage cap is in effect</td></tr>
       <tr><td><b>C</b></td><td>Below the baseline</td><td>Below the 200-day MA, or weak volume/turnover. The weak-market default</td></tr>

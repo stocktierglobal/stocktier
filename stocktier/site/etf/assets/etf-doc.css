@@ -2,12 +2,8 @@
    Warm ivory edition of the main site's site.css document styles. Loaded after etf.css on /etf/* doc pages only. */
 
 /* ---------- language sections: one full-language block visible at a time ---------- */
-.etf-doc .lsec{display:none}
-html[data-lang="ko"] .etf-doc .lsec[data-lang="ko"],
-html[data-lang="en"] .etf-doc .lsec[data-lang="en"],
-html[data-lang="ja"] .etf-doc .lsec[data-lang="ja"],
-html[data-lang="zh"] .etf-doc .lsec[data-lang="zh"],
-html[data-lang="id"] .etf-doc .lsec[data-lang="id"]{display:block}
+/* one section only: EN is in the HTML, other languages swap its innerHTML from the JSON pack */
+.etf-doc .lsec{display:block}
 
 .etf-doc .doc-main{max-width:880px;margin:0 auto;padding:2px 0 8px}
 .etf-doc .doc-crumb{display:inline-flex;align-items:center;gap:4px;margin:10px 0 0;font-size:12px;font-weight:800;color:var(--quiet);text-decoration:none}

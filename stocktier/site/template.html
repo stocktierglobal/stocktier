@@ -321,6 +321,7 @@
     position: relative; text-align: left; min-height: 86px; padding: 9px 10px 8px; cursor: pointer;
     border-radius: 12px; border: 1px solid var(--line); background: var(--panel-2);
     display: flex; flex-direction: column; gap: 2px; transition: transform .08s ease, border-color .12s;
+    text-decoration: none; color: inherit;
   }
   .tile:active { transform: scale(.985); }
   .tile.S { border-color: var(--g-S-line); } .tile.A { border-color: var(--g-A-line); }
@@ -1023,6 +1024,26 @@
   .tile:hover .tile-arrow, .tile:focus-visible .tile-arrow { color: var(--brand); }
   .tile-new { flex: 0 0 auto; font-size: 10px; line-height: 1; padding: 1px 3px; border-radius: 5px; background: rgba(250,204,21,.18); border: 1px solid rgba(217,164,0,.45); }
   html[data-theme="light"] .tile-new { background: rgba(250,204,21,.22); }
+
+  /* P0-1 prerendered daily summary (visible before JS hydrates, replaced by renderBoard) */
+  .prerender{padding:10px 2px 22px;color:var(--text-2)}
+  .prerender .pr-kicker{margin:0 0 6px;font-size:11px;font-weight:800;letter-spacing:.14em;color:var(--brand);text-transform:uppercase}
+  .prerender h2{margin:0 0 8px;font-size:clamp(19px,2.6vw,26px);line-height:1.25;color:var(--text)}
+  .prerender h3{margin:18px 0 8px;font-size:15px;color:var(--text)}
+  .prerender p{margin:0 0 8px;font-size:13.5px;line-height:1.65}
+  .prerender .pr-asof{color:var(--quiet);font-size:12.5px}
+  .prerender .pr-list{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+  .prerender .pr-list li{font-size:13.5px;padding:8px 11px;border:1px solid var(--line);border-radius:11px;background:var(--panel)}
+  .prerender a{color:var(--brand);text-decoration:none;font-weight:700}
+  .prerender .pr-table{width:100%;border-collapse:collapse;font-size:12.5px}
+  .prerender .pr-table th,.prerender .pr-table td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+  .prerender .pr-table th{color:var(--quiet);font-weight:700}
+  .prerender .pr-table td:last-child{white-space:normal}
+  .prerender .pr-kpis{list-style:none;margin:10px 0 8px;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}
+  .prerender .pr-kpis li{padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+  .prerender .pr-kpis b{display:block;font-size:18px;color:var(--text)}
+  .prerender .pr-kpis span{font-size:11.5px;color:var(--quiet)}
+  .prerender .pr-more{margin-top:12px;font-size:12.5px}
 </style>
 </head>
 <body>
@@ -1033,7 +1054,7 @@
         <span class="brand-mark has-logo" aria-hidden="true"><img src="/logo.png" alt="" width="34" height="34" decoding="async"></span>
         <div class="brand-text">
           <h1 class="wordmark"><span class="wm-main">STOCKTIER</span><span class="wm-global">GLOBAL</span></h1>
-          <span class="site" id="brandSub">stocktierglobal.com · 12-24 종가</span>
+          <span class="site" id="brandSub">stocktierglobal.com · __ST_ASOF__</span>
         </div>
       </div>
       <a class="brand-switch" id="brandEtf" href="etf/" aria-label="StockTier ETF"><span id="brandEtfTxt">ETF 티어</span><span class="ar" aria-hidden="true">↗</span></a>
@@ -1065,7 +1086,7 @@
     <a class="tr-shortcut" id="trShortcut" href="track-record/" hidden></a>
     <section id="moversSection" aria-label="등급 변동"></section>
     <div class="result-line"><span id="resultLine"></span><div class="sort-switch" id="sortSwitch" role="group"></div></div>
-    <div id="board"><div class="no-result ld-box" role="status"><img class="ld-logo" src="/logo.png" alt="" width="60" height="60" decoding="async"><span>Loading market data…</span></div></div>
+    <div id="board">__ST_PRERENDER__</div>
     <section class="nl-card" id="newsletter" aria-label="StockTier Daily newsletter"></section>
   </main>
 
@@ -2883,12 +2904,12 @@
     var gateHTML = gb ? '<span class="tile-gate ' + gb.tone + '" title="' + esc(gb.title) + '">' + esc(gb.short) + '</span>' : '';
     var mvHTML = moved ? '<span class="tile-mv ' + mvCls + '">' + (mvCls === 'up' ? '▲' : '▼') + ' ' + esc(s.prev.grade) + '</span>' : '';
     var mk = s.market_key, on = isWatched(mk, s.ticker), wk = wkey(mk, s.ticker);
-    return '<div class="tile ' + s.grade + (moved ? ' moved' : '') + '" role="button" tabindex="0" data-mk="' + esc(mk) + '" data-ticker="' + esc(s.ticker) + '" aria-label="' + esc(nm(s)) + ' ' + s.grade + ' ' + s.score + (gb ? ' · ' + esc(gb.title) : '') + '">' +
+    return '<a class="tile ' + s.grade + (moved ? ' moved' : '') + '" href="/' + esc(String(mk).toLowerCase()) + '/' + encodeURIComponent(s.ticker) + '/" role="button" tabindex="0" data-mk="' + esc(mk) + '" data-ticker="' + esc(s.ticker) + '" aria-label="' + esc(nm(s)) + ' ' + s.grade + ' ' + s.score + (gb ? ' · ' + esc(gb.title) : '') + '">' +
       '<button class="tile-star' + (on ? ' on' : '') + '" type="button" data-wk="' + esc(wk) + '" data-mk="' + esc(mk) + '" data-ticker="' + esc(s.ticker) + '" aria-pressed="' + (on ? 'true' : 'false') + '" aria-label="' + esc(t('watch') + ' — ' + nm(s)) + '" title="' + esc(t('watch')) + '">' + (on ? '★' : '☆') + '</button>' +
       '<span class="tile-top"><span class="tile-name">' + esc(nm(s)) + '</span>' + gateHTML + '<span class="tile-score">' + fmtScore(s.score) + '</span></span>' +
       '<span class="tile-sub"><span class="tk">' + esc(s.ticker) + '</span><span class="mk">' + esc(s.market) + '</span>' + (isTrNew(mk, s.ticker) ? '<span class="tile-new" title="' + esc(t('tr_new_badge')) + '">🎯</span>' : '') + mvHTML + '</span>' +
       '<span class="tile-bot"><span class="tile-price mono">' + price(s.close, s.currency) + '</span><span class="tile-end"><span class="tile-chg ' + cls(s.change_pct) + '">' + pct(s.change_pct) + '</span><span class="tile-arrow" aria-hidden="true">›</span></span></span>' +
-      '</div>';
+      '</a>';
   }
   /* 전 시장 통합검색 · 관심종목 결과 행 (시장 국기·배지·등급·점수·등락률·상세 열기) */
   function rowHTML(s) {
@@ -5965,9 +5986,16 @@
       if (btn) { hideModal(btn.getAttribute('data-close')); if (btn.getAttribute('data-close') === 'loginModal') comm.pending = null; return; }
       /* ☆/★ 토글 — 타일/행 열기로 번지지 않게 먼저 가로챈다 */
       var star = e.target.closest ? e.target.closest('.tile-star, .srow-star') : null;
-      if (star) { e.stopPropagation(); toggleWatch(star.getAttribute('data-mk'), star.getAttribute('data-ticker')); return; }
+      if (star) { e.preventDefault(); e.stopPropagation(); toggleWatch(star.getAttribute('data-mk'), star.getAttribute('data-ticker')); return; }
       var mv = e.target.closest ? e.target.closest('.mchip, .mover, .tile, .srow') : null;
-      if (mv) { openDetail(mv.getAttribute('data-mk'), mv.getAttribute('data-ticker'), false); return; }
+      if (mv) {
+        /* 타일은 <a href="/{market}/{ticker}/"> — Ctrl/Cmd/Shift/휠클릭·새 탭은 브라우저 기본 동작으로 정적 페이지를 연다 */
+        if (mv.tagName === 'A') {
+          if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || e.button !== 0) return;
+          e.preventDefault();
+        }
+        openDetail(mv.getAttribute('data-mk'), mv.getAttribute('data-ticker'), false); return;
+      }
       if (e.target.classList && e.target.classList.contains('modal')) {
         hideModal(e.target.id);
         if (e.target.id === 'loginModal') comm.pending = null;

@@ -161,3 +161,6 @@ html[data-theme="dark"] .fee-row.sel .fee-fill{background:linear-gradient(90deg,
 html[data-theme="dark"] .g-table th:first-child,html[data-theme="dark"] .g-table td:first-child{background:var(--c-panel)}
 html[data-theme="dark"] .g-table th:first-child{background:var(--c-ground2)}
 html[data-theme="dark"] .inp-wrap input:focus{box-shadow:0 0 0 3px rgba(96,165,250,.18)}
+
+/* PC: the swipe-the-table mobile hint is screen-reader/DOM only above phone widths */
+@media(min-width:641px){ .g-hint{display:none !important} }

@@ -1705,12 +1705,12 @@
     var gateHTML = gb ? '<span class="tile-gate ' + gb.tone + '" title="' + esc(gb.title) + '">' + esc(gb.short) + '</span>' : '';
     var mvHTML = moved ? '<span class="tile-mv ' + mvCls + '">' + (mvCls === 'up' ? '▲' : '▼') + ' ' + esc(s.prev.grade) + '</span>' : '';
     var mk = s.market_key, on = isWatched(mk, s.ticker), wk = wkey(mk, s.ticker);
-    return '<div class="tile ' + s.grade + (moved ? ' moved' : '') + '" role="button" tabindex="0" data-mk="' + esc(mk) + '" data-ticker="' + esc(s.ticker) + '" aria-label="' + esc(nm(s)) + ' ' + s.grade + ' ' + s.score + (gb ? ' · ' + esc(gb.title) : '') + '">' +
+    return '<a class="tile ' + s.grade + (moved ? ' moved' : '') + '" href="/' + esc(String(mk).toLowerCase()) + '/' + encodeURIComponent(s.ticker) + '/" role="button" tabindex="0" data-mk="' + esc(mk) + '" data-ticker="' + esc(s.ticker) + '" aria-label="' + esc(nm(s)) + ' ' + s.grade + ' ' + s.score + (gb ? ' · ' + esc(gb.title) : '') + '">' +
       '<button class="tile-star' + (on ? ' on' : '') + '" type="button" data-wk="' + esc(wk) + '" data-mk="' + esc(mk) + '" data-ticker="' + esc(s.ticker) + '" aria-pressed="' + (on ? 'true' : 'false') + '" aria-label="' + esc(t('watch') + ' — ' + nm(s)) + '" title="' + esc(t('watch')) + '">' + (on ? '★' : '☆') + '</button>' +
       '<span class="tile-top"><span class="tile-name">' + esc(nm(s)) + '</span>' + gateHTML + '<span class="tile-score">' + fmtScore(s.score) + '</span></span>' +
       '<span class="tile-sub"><span class="tk">' + esc(s.ticker) + '</span><span class="mk">' + esc(s.market) + '</span>' + (isTrNew(mk, s.ticker) ? '<span class="tile-new" title="' + esc(t('tr_new_badge')) + '">🎯</span>' : '') + mvHTML + '</span>' +
       '<span class="tile-bot"><span class="tile-price mono">' + price(s.close, s.currency) + '</span><span class="tile-end"><span class="tile-chg ' + cls(s.change_pct) + '">' + pct(s.change_pct) + '</span><span class="tile-arrow" aria-hidden="true">›</span></span></span>' +
-      '</div>';
+      '</a>';
   }
   /* 전 시장 통합검색 · 관심종목 결과 행 (시장 국기·배지·등급·점수·등락률·상세 열기) */
   function rowHTML(s) {
@@ -4787,9 +4787,16 @@
       if (btn) { hideModal(btn.getAttribute('data-close')); if (btn.getAttribute('data-close') === 'loginModal') comm.pending = null; return; }
       /* ☆/★ 토글 — 타일/행 열기로 번지지 않게 먼저 가로챈다 */
       var star = e.target.closest ? e.target.closest('.tile-star, .srow-star') : null;
-      if (star) { e.stopPropagation(); toggleWatch(star.getAttribute('data-mk'), star.getAttribute('data-ticker')); return; }
+      if (star) { e.preventDefault(); e.stopPropagation(); toggleWatch(star.getAttribute('data-mk'), star.getAttribute('data-ticker')); return; }
       var mv = e.target.closest ? e.target.closest('.mchip, .mover, .tile, .srow') : null;
-      if (mv) { openDetail(mv.getAttribute('data-mk'), mv.getAttribute('data-ticker'), false); return; }
+      if (mv) {
+        /* 타일은 <a href="/{market}/{ticker}/"> — Ctrl/Cmd/Shift/휠클릭·새 탭은 브라우저 기본 동작으로 정적 페이지를 연다 */
+        if (mv.tagName === 'A') {
+          if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || e.button !== 0) return;
+          e.preventDefault();
+        }
+        openDetail(mv.getAttribute('data-mk'), mv.getAttribute('data-ticker'), false); return;
+      }
       if (e.target.classList && e.target.classList.contains('modal')) {
         hideModal(e.target.id);
         if (e.target.id === 'loginModal') comm.pending = null;

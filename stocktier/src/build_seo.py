@@ -27,10 +27,57 @@ from urllib.parse import urlsplit
 from ga4 import GA4_BLOCK, has_single_ga4, strip_ga4
 from adsense import ADSENSE_BLOCK, ADSENSE_CLIENT, ADS_TXT_BLOCK, ADS_TXT_LINE, has_single_adsense, strip_adsense
 from zh_hant import to_traditional  # 중국어 간체→번체(繁體) 간이 변환 (홍콩/중국 시장 정적 페이지용)
+import langsplit  # 다국어 data-lang -> EN 기본 HTML + /data/i18n/{key}.json 언어팩
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = os.path.join(ROOT, "site")
 DATA_JSON = os.path.join(SITE, "data", "global_latest.json")
+I18N_DIR = os.path.join(SITE, "data", "i18n")
+
+
+def i18n_key(*parts):
+    """페이지 → 언어팩 파일 키 (영소문자·숫자·하이픈만)."""
+    return re.sub(r"[^a-z0-9]+", "-", "-".join(str(p) for p in parts).lower()).strip("-")
+
+
+def add_i18n_meta(html_text, key):
+    if 'name="st-i18n"' in html_text:
+        return html_text
+    meta = f'<meta name="st-i18n" content="/data/i18n/{key}.json">\n'
+    return html_text.replace("</head>", meta + "</head>", 1)
+
+
+def split_page_html(html_text, key):
+    """EN 기본 HTML로 분리하고 번역은 /data/i18n/{key}.json에 저장. 이미 분리된 HTML은 그대로 둔다."""
+    if 'data-i18n="' in html_text:
+        return html_text
+    new_html, tr, _st = langsplit.split_html(html_text)
+    langsplit.write_json(os.path.join(I18N_DIR, key + ".json"), tr)
+    return new_html
+
+
+def load_i18n_pack(key):
+    p = os.path.join(I18N_DIR, key + ".json")
+    if not os.path.exists(p):
+        return {}
+    try:
+        with open(p, encoding="utf-8") as f:
+            return json.load(f) or {}
+    except Exception:  # noqa: BLE001
+        return {}
+
+
+def pack_text(pack):
+    """언어팩 안의 모든 번역 문자열을 평문으로 합친다(언어별 내용 존재 검증용)."""
+    out = []
+    for k, v in (pack or {}).items():
+        if isinstance(v, dict):
+            out.extend(str(x) for x in v.values())
+        elif isinstance(v, list):
+            out.extend(str(x) for x in v)
+        else:
+            out.append(str(v))
+    return " ".join(out)
 DOMAIN = "https://stocktierglobal.com"
 GUIDE_SLUGS = ["methodology", "glossary", "about", "contact", "privacy", "terms", "disclaimer"]
 GUIDE_TITLES = {
@@ -411,17 +458,20 @@ PROFILE_UI = {
 
 
 def profile_html(s, mk):
-    """종목 상세의 고유 기업·산업 해설 섹션. 프로필이 없으면 빈 문자열."""
+    """종목 상세의 고유 기업·산업 해설 섹션. 프로필이 없으면 빈 문자열.
+    번역이 실제로 있는 언어만 span으로 출력한다(없는 언어는 EN 기본 텍스트로 자연 폴백 — 같은 영어 문단 반복 금지)."""
     p = COMPANY_PROFILES.get(s.get("ticker"))
     if not p:
         return ""
-    def spans(key, attr="data-lang"):
+    def spans(key):
         out = []
-        for i, lg in enumerate(LANGS4):
-            val = p.get(f"{key}_{lg}") or p.get(f"{key}_en") or ""
+        for lg in LANGS4:
+            val = p.get(f"{key}_{lg}")
+            if not val:
+                continue
             if lg == "zh":
                 val = z(val, mk)
-            out.append(f'<span {attr}="{lg}">{e(val)}</span>')
+            out.append(f'<span data-lang="{lg}">{e(val)}</span>')
         return "".join(out)
     def heading(key):
         return "".join(f'<span data-lang="{lg}">{e(z(PROFILE_UI[key][i], mk))}</span>' for i, lg in enumerate(LANGS4))
@@ -1726,6 +1776,8 @@ def build(global_json_path=None):
         for s in stocks:
             pg = stock_page(s, mk, meta, stocks)
             pg["lastmod"] = s.get("base_date") or meta.get("base_date") or ""
+            key = i18n_key(mk, s.get("ticker"))
+            pg["html"] = add_i18n_meta(split_page_html(pg["html"], key), key)
             mk_pages.append(pg)
         counts[mk] = len(mk_pages)
         pages.extend(mk_pages)
@@ -1758,6 +1810,14 @@ def build(global_json_path=None):
     print(f"  결과: {'ALL PASS' if ok else 'FAIL'}")
     if not ok:
         raise SystemExit(1)
+    try:
+        import prerender
+        if prerender.refresh_track_record():
+            print("  프리렌더: /track-record/ 초기 HTML 요약 갱신")
+    except Exception as exc:  # noqa: BLE001
+        print(f"  [warn] track-record 프리렌더 갱신 실패: {exc}")
+    import guard
+    guard.run_main_guard()
     return {"pages": len(pages), "counts": counts, "sitemap_urls": len(sitemap_urls)}
 
 
@@ -1818,6 +1878,19 @@ def _parse_html(path):
     return txt, p
 
 
+def _url_pack_key(url):
+    parts = [x for x in str(url).split("://", 1)[-1].split("/") if x][1:]
+    return i18n_key(*parts) if parts else ""
+
+
+def _pack_langs(pk):
+    out = set()
+    for k, v in (pk or {}).items():
+        if isinstance(v, dict):
+            out.update(v.keys())
+    return out
+
+
 def _url_to_file(url):
     path = urlsplit(url).path
     if path in ("", "/"):
@@ -1875,6 +1948,8 @@ def validate_site(data, pages, sitemap_urls, guide_res=None, etf_urls=None):
             bad_canon.append(p["url"])
             continue
         txt, c = _parse_html(path)
+        pk = load_i18n_pack(_url_pack_key(p["url"]))
+        pkl = _pack_langs(pk)
         if not has_single_ga4(txt):
             bad_ga.append(p["url"])
         if not has_single_adsense(txt):
@@ -1891,11 +1966,11 @@ def validate_site(data, pages, sitemap_urls, guide_res=None, etf_urls=None):
             bad_meta.append(p["url"])
         if not (metas.get("og:title") and metas.get("og:description") and metas.get("og:url") == p["canonical"]):
             bad_og.append(p["url"])
-        if not (c.has_ko and c.has_en and c.has_ja and c.has_zh) or "data-lang" not in txt:
+        if not ('data-i18n="' in txt and all(lg in pkl for lg in ("ko", "ja", "zh"))):
             bad_body.append(p["url"])
-        if "/jp/" in p["url"] and ("TrendFlow" not in txt or "サポート参考帯" not in txt):
+        if "/jp/" in p["url"] and ("TrendFlow" not in txt or "サポート参考帯" not in (txt + pack_text(pk))):
             bad_ja.append(p["url"])
-        if "/hk/" in p["url"] and ("支撐參考區" not in txt or "TrendFlow" not in txt):
+        if "/hk/" in p["url"] and ("支撐參考區" not in (txt + pack_text(pk)) or "TrendFlow" not in txt):
             bad_hant.append(p["url"])
         if not any(t == "link" and a == "href" and v.startswith("/manifest.webmanifest") for t, a, v in c.links):
             bad_manifest.append(p["url"])
@@ -1914,7 +1989,7 @@ def validate_site(data, pages, sitemap_urls, guide_res=None, etf_urls=None):
     add("canonical URL", not bad_canon, f"{len(pages) - len(bad_canon)}/{len(pages)} 일치" + (f", 이상 {bad_canon[:3]}" if bad_canon else ""))
     add("meta description · Open Graph", not bad_meta and not bad_og,
         f"description {len(pages) - len(bad_meta)}/{len(pages)} · OG {len(pages) - len(bad_og)}/{len(pages)}")
-    add("한·영·일·중 정적 본문(JS 없이 읽힘)", not bad_body, f"{len(pages) - len(bad_body)}/{len(pages)} 완비 (ko·en·ja·zh data-lang)")
+    add("EN 정적 본문(JS 없이 읽힘) + KO·JA·ZH 언어팩(data-i18n · /data/i18n/*.json)", not bad_body, f"{len(pages) - len(bad_body)}/{len(pages)} 완비 (EN HTML + ko·ja·zh JSON)")
     add("일본(/jp/) 페이지 일본어 본문 · 홍콩(/hk/) 페이지 번체(繁體) 본문", not bad_ja and not bad_hant,
         f"JP 일본어 본문 {len([p for p in pages if '/jp/' in p['url']]) - len(bad_ja)}/{len([p for p in pages if '/jp/' in p['url']])} · "
         f"HK 번체 본문 {len([p for p in pages if '/hk/' in p['url']]) - len(bad_hant)}/{len([p for p in pages if '/hk/' in p['url']])}"
@@ -1949,13 +2024,14 @@ def validate_site(data, pages, sitemap_urls, guide_res=None, etf_urls=None):
             missing_guides.append(slug)
             continue
         txt, c = _parse_html(gp)
+        gpk = load_i18n_pack(slug)
         if not has_single_ga4(txt):
             bad_ga_guides.append(slug)
         if not has_single_adsense(txt):
             bad_ads_guides.append(slug)
         metas = {m.get("name"): (m.get("content") or "") for m in c.metas if m.get("name")}
         lang4 = all(f'data-set-lang="{lg}"' in txt for lg in ("ko", "en", "ja", "zh", "id"))
-        if not (c.titles and metas.get("description") and c.has_ko and c.has_en and c.has_ja and c.has_zh and lang4 and f"https://stocktierglobal.com/{slug}/" in txt):
+        if not (c.titles and metas.get("description") and all(lg in _pack_langs(gpk) for lg in ("ko", "ja", "zh")) and "data-i18n=\"" in txt and lang4 and f"https://stocktierglobal.com/{slug}/" in txt):
             missing_guides.append(slug)
     add(f"가이드·정책 페이지 {len(GUIDE_SLUGS)}개 (한·영·일·중 본문/요약 + 5개 언어 스위치)", not missing_guides,
         "methodology · glossary · about · contact · privacy · terms · disclaimer" if not missing_guides else f"누락/불완비: {missing_guides}")
@@ -2075,17 +2151,20 @@ def validate_site(data, pages, sitemap_urls, guide_res=None, etf_urls=None):
         if not os.path.exists(p["path"]):
             continue
         txt = open(p["path"], encoding="utf-8").read()
+        pkq = load_i18n_pack(_url_pack_key(p["url"]))
         qm = re.search(r'<div class="quant-summary">(.*?)</div>', txt, re.S)
-        qko = re.search(r'<p data-lang="ko">(.*?)</p>', qm.group(1), re.S) if qm else None
-        if not qm or not qko or len(re.sub(r"<[^>]+>", "", qko.group(1))) < 120:
+        qid = re.search(r'<p data-i18n="(\d+)"[^>]*>(.*?)</p>', qm.group(1), re.S) if qm else None
+        qko_txt = (pkq.get(qid.group(1)) or {}).get("ko", "") if qid else ""
+        qen_txt = re.sub(r"<[^>]+>", "", qid.group(2)) if qid else ""
+        if not qm or not qid or len(re.sub(r"<[^>]+>", "", qko_txt)) < 120 or len(qen_txt) < 400:
             bad_quant.append(p["url"])
         else:
-            quant_texts.add(qko.group(1))
+            quant_texts.add(qko_txt)
         if not ("tradingview.com/symbols/" in txt and "finance.yahoo.com/quote/" in txt and 'class="ext-chart-row"' in txt):
             bad_chart.append(p["url"])
         if "Updated at market close" not in txt or 'class="close-basis"' not in txt:
             bad_close.append(p["url"])
-    add("정량 분석 요약 문단 (전 종목 · 한국어 120자+)", not bad_quant,
+    add("정량 분석 요약 문단 (전 종목 · EN 400자+ · KO 120자+ · 섹터·시장·지표 기반)", not bad_quant,
         f"{len(pages) - len(bad_quant)}/{len(pages)} · 고유 문단 {len(quant_texts)}종" + (f" · 이상 {bad_quant[:3]}" if bad_quant else ""))
     add("외부 차트 버튼 (TradingView · Yahoo Finance 티커 링크)", not bad_chart,
         f"{len(pages) - len(bad_chart)}/{len(pages)} 페이지" + (f" · 이상 {bad_chart[:3]}" if bad_chart else ""))
@@ -2101,10 +2180,13 @@ def validate_site(data, pages, sitemap_urls, guide_res=None, etf_urls=None):
         gp = os.path.join(SITE, slug, "index.html")
         return open(gp, encoding="utf-8").read() if os.path.exists(gp) else ""
 
-    ab_txt, ct_txt, me_txt = _guide_txt("about"), _guide_txt("contact"), _guide_txt("methodology")
+    def _guide_all(slug):
+        return _guide_txt(slug) + pack_text(load_i18n_pack(slug))
+
+    ab_txt, ct_txt, me_txt = _guide_all("about"), _guide_all("contact"), _guide_all("methodology")
     who_ok = all(x in ab_txt for x in ("StockTier Global 운영팀", "Stocktierglobal", "threads.com/@stocktierglobal", "instagram.com/stocktierglobal", "Yahoo Finance", "NAVER 금융", "비자문"))
     who_ct = all(x in ct_txt for x in ("StockTier Global 운영팀", "threads.com/@stocktierglobal", "instagram.com/stocktierglobal", "Yahoo Finance", "NAVER 금융", "비자문"))
-    id_ok = all(f'data-lang="{lg}"' in ab_txt and f'data-lang="{lg}"' in ct_txt for lg in ("ko", "en", "ja", "zh", "id"))
+    id_ok = all(all(lg in _pack_langs(load_i18n_pack(sl)) for lg in ("ko", "ja", "zh", "id")) for sl in ("about", "contact"))
     add("운영 주체·데이터 출처 기재 (/about/ · /contact/ 5개국어)", who_ok and who_ct and id_ok,
         f"about {who_ok} · contact {who_ct} · 5개 언어 블록 {id_ok}")
     kr_ex = all(x in me_txt for x in ("한국(KR) 수급 보조 예외", "외국인·기관 순매수", "점수 산출에는 포함되지 않습니다"))
@@ -2134,9 +2216,14 @@ def validate_site(data, pages, sitemap_urls, guide_res=None, etf_urls=None):
         g_titles.add(g["url"])
         # 본문 단어 수: 영어 기사(guide_en) — 허브는 제외하고 아티클만
         if g is not guide_hub:
-            em = re.search(r'<article class="guide-body guide-en" data-lang="en">(.*?)</article>', gt, re.S)
-            km = re.search(r'<article class="guide-body guide-ko" data-lang="ko">(.*?)</article>', gt, re.S)
-            for label, body in (("en", em.group(1) if em else ""), ("ko", km.group(1) if km else "")):
+            gpk2 = load_i18n_pack(_url_pack_key(g["url"]))
+            em = re.search(r'<article class="guide-body guide-en"[^>]*>(.*?)</article>', gt, re.S)
+            ko_id = None
+            if em:
+                am = re.search(r'<article class="guide-body guide-en" data-i18n="(\d+)"', gt)
+                ko_id = am.group(1) if am else None
+            ko_html = (gpk2.get(ko_id) or {}).get("ko", "") if ko_id else ""
+            for label, body in (("en", em.group(1) if em else ""), ("ko", ko_html)):
                 words = len(re.sub(r"<[^>]+>", " ", body).split())
                 if label == "en":
                     g_word_min = min(g_word_min, words)
@@ -2226,7 +2313,7 @@ def validate_site(data, pages, sitemap_urls, guide_res=None, etf_urls=None):
             bad_sw.append(p["url"])
     add("종목 페이지 변동성 배지 · StockTier Daily 구독 폼", not bad_sw,
         f"{len(pages) - len(bad_sw)}/{len(pages)} 페이지" + (f" · 이상 {bad_sw[:3]}" if bad_sw else ""))
-    me_txt2 = _guide_txt("methodology")
+    me_txt2 = _guide_all("methodology")
     me_ok = (me_txt2.count('class="why-setup"') >= 5 and me_txt2.count("cmp-card") >= 10
              and "v8-trendflow-1.2" in me_txt2 and "v8-trendflow-1.1" not in me_txt2
              and "77.62" not in me_txt2 and "73.22" not in me_txt2)
@@ -2239,9 +2326,9 @@ def validate_site(data, pages, sitemap_urls, guide_res=None, etf_urls=None):
     mini_ok2 = ("embed-subscribe/stocktierdaily" in mini_txt and 'id="newsletter"' in mini_txt and 'data:image/png;base64,' in mini_txt)
     add("홈 2줄 압축(C등급 안내·면책 제거) · 뉴스레터 폼 2곳(홈·상세) · 원형 로고/파비콘", home_ok2 and mini_ok2,
         f"홈 {'OK' if home_ok2 else 'FAIL'} · 미니앱 {'OK' if mini_ok2 else 'FAIL'}")
-    priv_txt = _guide_txt("privacy")
+    priv_txt = _guide_all("privacy")
     priv_ok = all(x in priv_txt for x in ("12. 이메일 뉴스레터(StockTier Daily)", "12. Email newsletter (StockTier Daily)",
-                                           "Buttondown", "Unsubscribe", 'data-lang="id"'))
+                                           "Buttondown", "Unsubscribe")) and "id" in _pack_langs(load_i18n_pack("privacy"))
     add("개인정보처리방침 뉴스레터 조항(목적·보관·Buttondown 위탁·Unsubscribe) · 5개국어", priv_ok,
         "뉴스레터 조항 KO·EN·JA·ZH·ID" if priv_ok else "일부 누락")
     return ok_all, checks

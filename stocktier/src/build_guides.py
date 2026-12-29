@@ -383,7 +383,7 @@ HUB_EN = """
 <p>Quantitative scores are easy to misread in two opposite ways. One reader treats a C as a verdict that a company is weak and an S as a buy signal; another dismisses the whole thing as a black box. Neither is right. A tier tells you where a stock's long-term trend position and volume / turnover behaviour sit relative to its own market's historical distribution. That is genuinely useful information, and it is also genuinely narrow: the score does not know the news, the earnings date, the valuation story or your portfolio. The ten guides below spell out exactly where the line runs.</p>
 
 <h3>How to read them in order</h3>
-<p>If you read one guide, start with <a href="./how-to-read-quant-tiers/">How to Read S, A, B, and C Quant Tiers</a> — including why a C grade is the baseline, not an insult. It explains that the cut-offs are fixed percentile floors (top 15% S, next 20% A, next 30% B, the remaining 35% C), so roughly one in three names in any market will be C by construction. From there, the rest of the library goes into the components one by one: the six TrendFlow features that carry 95% of the score, the ATR-linked support band that adapts to volatility, the 5% auxiliary layer (relative strength, momentum, valuation), and the way P/E and P/B are compared only against sector peers.</p>
+<p>If you read one guide, start with <a href="./how-to-read-quant-tiers/">How to Read S, A, B, and C Quant Tiers</a> — including why a C grade is the baseline, not an insult. It explains that the cut-offs are fixed absolute score floors taken from the training-period 15 / 35 / 65th percentiles (S at or above 77.33 in Korea and 72.42 in the other nine markets, A ≥ 50.57 / 64.42, B ≥ 31.73 / 33.87) — not a daily re-ranking of today's top 15% — and that because the floors differ by market, grades are not directly comparable across markets. From there, the rest of the library goes into the components one by one: the six TrendFlow features that carry 95% of the score, the ATR-linked support band that adapts to volatility, the 5% auxiliary layer (relative strength, momentum, valuation), and the way P/E and P/B are compared only against sector peers.</p>
 
 <p>The second half is about evidence and discipline. <a href="./ten-year-backtest-lessons/">Ten years of US and five years of Korean backtesting</a> walks through what the out-of-sample tests actually showed, which add-ons were rejected and why, and why a simple model beat a more complicated one. <a href="./avoiding-overfitting-in-stock-scoring/">Out-of-sample testing explained</a> covers curve-fitting, and <a href="./reading-forward-track-record/">How to read a forward-tested track record</a> explains the public Support-Zone Study that is published daily so that you do not have to take the backtest on faith. Finally, <a href="./us-vs-global-market-structure/">Comparing 10 global equity markets</a> and <a href="./why-60-day-expiry-matters/">Why a 60-trading-day horizon matters</a> put the scoring in the context of market structure and time.</p>
 
@@ -400,7 +400,7 @@ HUB_KO = """
 <p>정량 점수는 서로 반대 방향으로 쉽게 오해됩니다. 한쪽은 C를 기업이 약하다는 판정으로, S를 매수 신호로 받아들이고, 다른 쪽은 전체를 블랙박스로 치부합니다. 둘 다 틀렸습니다. 등급은 종목의 장기 추세 위치와 거래량·거래대금 흐름이 자기 시장의 과거 분포에서 어디에 있는지를 보여 줍니다. 분명 유용한 정보이지만, 범위는 분명히 좁습니다. 점수는 뉴스, 실적 발표일, 밸류에이션 스토리, 여러분의 포트폴리오를 알지 못합니다. 아래 10편의 가이드는 그 경계가 어디인지 구체적으로 짚습니다.</p>
 
 <h3>읽는 순서</h3>
-<p>한 편만 읽는다면 <a href="./how-to-read-quant-tiers/">S·A·B·C 등급 읽는 법</a>부터 보세요. C가 모욕이 아니라 기준선인 이유를 설명합니다. 등급 컷은 고정 백분위 하한(상위 15% S, 다음 20% A, 다음 30% B, 나머지 35% C)이므로, 어떤 시장에서도 약 세 종목 중 하나는 구조적으로 C입니다. 그다음으로 6개 TrendFlow 피처가 점수의 95%를 책임지는 방식, 변동성에 따라 폭이 달라지는 ATR 연동 지지 밴드, 5% 보조 레이어(상대강도·모멘텀·가치), 그리고 P/E·P/B를 업종 동종 기업과만 비교하는 이유를 하나씩 다룹니다.</p>
+<p>한 편만 읽는다면 <a href="./how-to-read-quant-tiers/">S·A·B·C 등급 읽는 법</a>부터 보세요. C가 모욕이 아니라 기준선인 이유를 설명합니다. 등급 컷은 학습 구간의 15·35·65백분위에서 뽑아 한 번 고정한 절대 점수 하한(한국 S ≥ 77.33·A ≥ 50.57·B ≥ 31.73, 그 외 9개 시장 S ≥ 72.42·A ≥ 64.42·B ≥ 33.87)이며, 오늘의 상위 15%를 매일 다시 뽑는 방식이 아닙니다. 또한 시장마다 컷오프가 달라 시장 간 등급은 직접 비교할 수 없습니다. 그다음으로 6개 TrendFlow 피처가 점수의 95%를 책임지는 방식, 변동성에 따라 폭이 달라지는 ATR 연동 지지 밴드, 5% 보조 레이어(상대강도·모멘텀·가치), 그리고 P/E·P/B를 업종 동종 기업과만 비교하는 이유를 하나씩 다룹니다.</p>
 
 <p>후반부는 검증과 규율에 관한 글입니다. <a href="./ten-year-backtest-lessons/">미국 10년·한국 5년 백테스트에서 배운 것</a>은 아웃오브샘플 검증이 실제로 무엇을 보여 줬는지, 어떤 추가 아이디어가 왜 기각됐는지, 단순한 모델이 복잡한 모델을 이긴 이유를 정리합니다. <a href="./avoiding-overfitting-in-stock-scoring/">아웃오브샘플 검증과 과최적화</a>는 곡선 맞추기(curve-fitting)를 다루고, <a href="./reading-forward-track-record/">성적표를 사후 편향 없이 읽는 법</a>은 백테스트를 믿거나 말거나에 맡기지 않도록 매일 공개되는 지지 참고대 연구(Support-Zone Study)를 설명합니다. 마지막으로 <a href="./us-vs-global-market-structure/">10개 시장 구조 비교</a>와 <a href="./why-60-day-expiry-matters/">60거래일 만료가 중요한 이유</a>가 점수를 시장 구조와 시간의 맥락에 놓습니다.</p>
 
@@ -417,11 +417,15 @@ def build():
 
     os.makedirs(os.path.join(bs.SITE, "guides"), exist_ok=True)
     hub = hub_page()
+    hkey = "guides"
+    hub["html"] = bs.add_i18n_meta(bs.split_page_html(hub["html"], hkey), hkey)
     with open(hub["path"], "w", encoding="utf-8") as f:
         f.write(hub["html"])
     pages = []
     for i, g in enumerate(GUIDES):
         pg = article_page(g, i)
+        key = "guides-" + str(g["slug"])
+        pg["html"] = bs.add_i18n_meta(bs.split_page_html(pg["html"], key), key)
         os.makedirs(os.path.dirname(pg["path"]), exist_ok=True)
         with open(pg["path"], "w", encoding="utf-8") as f:
             f.write(pg["html"])

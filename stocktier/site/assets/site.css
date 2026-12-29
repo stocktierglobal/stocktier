@@ -56,14 +56,8 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 28px 0; }
 .mono { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-variant-numeric: tabular-nums; }
 .up { color: var(--up); } .down { color: var(--down); } .quiet { color: var(--quiet); } .faint { color: var(--faint); }
 
-/* language visibility — static pages carry real KO/EN/JA/ZH text (data-lang spans); ID falls back to English */
-html[lang="ko"] [data-lang]:not([data-lang="ko"]),
-html[lang="en"] [data-lang]:not([data-lang="en"]),
-html[lang="ja"] [data-lang]:not([data-lang="ja"]),
-html[lang="zh"] [data-lang]:not([data-lang="zh"]),
-html[lang="id"] [data-lang]:not([data-lang="en"]):not([data-lang="id"]) { display: none !important; }
-/* links that carry their own Indonesian label (data-lang="id") show it instead of the English fallback */
-html[lang="id"] .has-id [data-lang="en"] { display: none !important; }
+/* language packs — static HTML carries the English text only; [data-i18n] elements are swapped by site.js
+   from the page's JSON pack (/data/i18n/{key}.json) when another language is selected. */
 .lang-note { margin: 0 0 14px; padding: 10px 13px; border-radius: 12px; border: 1px solid rgba(120,180,255,.28); background: rgba(96,165,250,.09); color: #C7DEFF; font-size: 13px; line-height: 1.55; }
 .lang-switch button { min-width: 30px; padding: 0 7px; }
 /* 繁體(zh-Hant) toggle — shown only while Chinese is selected */

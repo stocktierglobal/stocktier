@@ -142,6 +142,11 @@
     for (var i = 0; i < btns.length; i++) btns[i].setAttribute('aria-pressed', hantOn ? 'true' : 'false');
     applyHant();
     layoutRangeBars();
+    if (i18nPack) {
+      /* 繁體 토글 때는 언어팩 내용도 다시 변환 */
+      textNodes = null;
+      applyI18nPack();
+    }
     var cur = norm(document.documentElement.lang || 'en');
     var tt = document.querySelector('title[data-ko]');
     if (tt) { var tb = cur === 'en' || cur === 'id' ? tt.getAttribute('data-en') : (tt.getAttribute('data-' + cur) || tt.getAttribute('data-ko')); document.title = (cur === 'zh' && hantOn) ? toHant(tb) : tb; }
@@ -281,6 +286,47 @@
   }
   window.addEventListener('resize', function () { layoutRangeBars(); });
   if (document.fonts && document.fonts.ready && document.fonts.ready.then) document.fonts.ready.then(function () { layoutRangeBars(); });
+  /* ---------- language packs — EN is baked into the HTML; other languages load from the page's JSON pack on switch ---------- */
+  var i18nPack = null, i18nLoading = null, i18nOrig = {};
+  function i18nSrc() { var m = document.querySelector('meta[name="st-i18n"]'); return m ? m.getAttribute('content') : null; }
+  function applyI18nPack() {
+    if (!i18nPack) return;
+    var l = norm(document.documentElement.lang || 'en');
+    var els = document.querySelectorAll('[data-i18n]');
+    for (var i = 0; i < els.length; i++) {
+      var el = els[i], id = el.getAttribute('data-i18n');
+      if (!(id in i18nOrig)) i18nOrig[id] = el.innerHTML;
+      var row = i18nPack[id];
+      var v = row ? row[l] : null;
+      el.innerHTML = (v != null) ? v : i18nOrig[id];
+      if (el.getAttribute('data-i18n-only') === '1') el.style.display = (v != null) ? (el.classList && el.classList.contains('g-note') ? 'block' : '') : 'none';
+    }
+    if (i18nPack.__title) {
+      var tb = i18nPack.__title[l] || i18nPack.__title.en;
+      if (tb) document.title = (l === 'zh' && hantOn) ? toHant(tb) : tb;
+    }
+    if (i18nPack.__desc) {
+      var db = i18nPack.__desc[l] || i18nPack.__desc.en;
+      var md = document.querySelector('meta[name="description"]');
+      if (md && db) {
+        md.setAttribute('content', (l === 'zh' && hantOn) ? toHant(db) : db);
+        var ogd = document.querySelector('meta[property="og:description"]'); if (ogd) ogd.setAttribute('content', db);
+      }
+    }
+    textNodes = null;
+    applyHant();
+    syncLocalLinks(l, hantOn);
+    layoutRangeBars();
+  }
+  function loadI18nPack() {
+    if (i18nPack) { applyI18nPack(); return; }
+    var src = i18nSrc();
+    if (!src) return;
+    if (!i18nLoading) {
+      i18nLoading = fetch(src).then(function (r) { return r.ok ? r.json() : {}; }).then(function (d) { i18nPack = d || {}; }).catch(function () { i18nPack = {}; });
+    }
+    i18nLoading.then(function () { if (i18nPack && Object.keys(i18nPack).length) applyI18nPack(); });
+  }
   function setLang(lang, hantParam, persist) {
     var l = norm(String(lang || '').toLowerCase());
     document.documentElement.lang = l;
@@ -295,6 +341,7 @@
       var baseDesc = cl === 'en' ? md.getAttribute('data-en') : (md.getAttribute('data-' + cl) || md.getAttribute('data-ko'));
       md.setAttribute('content', (cl === 'zh' && hantOn) ? toHant(baseDesc) : baseDesc);
     }
+    loadI18nPack();
     var btns = document.querySelectorAll('[data-set-lang]');
     for (var i = 0; i < btns.length; i++) {
       btns[i].setAttribute('aria-pressed', btns[i].getAttribute('data-set-lang') === l ? 'true' : 'false');

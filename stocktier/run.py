@@ -1180,6 +1180,12 @@ def run_signal_tracker_after_check():
         sys.exit(1)
     open_now = sum(1 for s in cur if s.get("status") == "OPEN")
     print(f"  [OK] 트래커 상태 가드 통과: {len(prev)} → {len(cur)}건 (기존 {len(prev)}건 모두 보존 · OPEN {open_now}건)")
+    # 갱신된 track_record.json 으로 /track-record/ 초기 HTML 프리렌더를 다시 쓴다(워크플로 별도 수정 없이 매일 최신 유지)
+    import prerender
+    if prerender.refresh_track_record():
+        print("  [OK] /track-record/ 프리렌더 갱신")
+    import guard
+    guard.run_main_guard()
 
 
 def run_etf_after_check(targets):

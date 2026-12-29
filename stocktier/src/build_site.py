@@ -47,6 +47,19 @@ def _fill_meta_tokens(html, counts, total):
     return html
 
 
+def _asof_label(meta, markets, initial):
+    """초기 HTML 상단 기준일 라벨 — 첫 화면 시장(US)의 최신 정규장 종가일."""
+    from prerender import us_date  # noqa: E402
+    bd = ((meta.get("markets") or {}).get(initial) or {}).get("base_date")
+    if not bd:
+        bd = ((markets.get(initial) or {}).get("stocks") or [{}])[0].get("base_date")
+    d = us_date(bd or "")
+    if d and not str(d).isdigit():
+        # 'Dec 28, 2026' → 'Dec 28 close'
+        return (d.split(",")[0] + " close") if "," in d else (d + " close")
+    return "latest close"
+
+
 def _search_index(data):
     """전 시장 통합검색·관심종목용 경량 인덱스 — 10개 시장 전 종목의 핵심 필드만 담는다.
     항목: [시장, 티커, name_en, name_ko, name_ja, name_zh, name_id, 등급, 점수, 등락률, 종가, 통화, 소수자리, 시가총액, 거래소]"""
@@ -98,6 +111,10 @@ def build(global_json_path=None):
     }
     lazy_payload = _payload(lazy_data)
     html = tpl.replace(PLACEHOLDER, lazy_payload)
+    import prerender  # noqa: E402
+    html = html.replace("__ST_ASOF__", _asof_label(meta, markets, initial))
+    if "__ST_PRERENDER__" in html:
+        html = html.replace("__ST_PRERENDER__", prerender.home_prerender(data, initial))
     os.makedirs(os.path.dirname(SITE_HTML), exist_ok=True)
     with open(SITE_HTML, "w", encoding="utf-8") as f:
         f.write(html)
@@ -127,6 +144,9 @@ def build(global_json_path=None):
 
     # --- 미니앱: 오프라인 사본 — 전 시장 인라인 유지, 런타임 표시를 mini 로, GA4·AdSense 제거 ---
     mini_html = tpl.replace(PLACEHOLDER, full_payload)
+    mini_html = mini_html.replace("__ST_ASOF__", _asof_label(meta, markets, initial))
+    if "__ST_PRERENDER__" in mini_html:
+        mini_html = mini_html.replace("__ST_PRERENDER__", prerender.home_prerender(data, initial))
     mini_html = mini_html.replace('<meta name="st-runtime" content="site">', '<meta name="st-runtime" content="mini">')
     mini_html = strip_adsense(strip_ga4(mini_html))
     # 미니앱은 /logo.png 같은 사이트 루트 정적 경로에 접근하지 못할 수 있으므로

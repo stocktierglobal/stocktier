@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-28",
+  "updated": "2026-12-30",
   "note": "Editorial company & fundamental context for key US and Korean stocks. Qualitative structural descriptions; not investment advice. Written as of December 2026.",
   "profiles": {
     "NVDA": {
@@ -90,8 +90,8 @@
       "biz_ko": "일라이 릴리는 당뇨·비만(티르제파타이드 등 GLP-1/GIP 계열), 종양, 면역, 신경과학 의약품을 개발합니다. 당뇨·비만 포트폴리오가 압도적으로 큰 매출 축입니다.",
       "ctx_en": "Obesity drugs have created one of the strongest growth curves in large pharma, and Lilly has expanded manufacturing capacity to meet demand. The risks are pricing pressure, competition from rival incretins and oral formulations, reimbursement rules, and clinical trial readouts — while the valuation sits well above the healthcare sector average.",
       "ctx_ko": "비만 치료제는 대형 제약사 가운데 가장 강력한 성장 곡선 중 하나를 만들었고, 릴리는 수요에 맞춰 생산능력을 늘려 왔습니다. 리스크는 약가 압력, 경쟁 인크레틴·경구제, 급여 규정, 임상 결과이며 밸류에이션은 헬스케어 섹터 평균을 크게 웃돕니다.",
-      "watch_en": "On the 2026-12-24 close, Lilly's P/B of 29.9 against a healthcare peer average of 6.8 pushed the valuation gauge to its 15-point floor; its trend bar was 85.8, so the total was still A 67.4. The valuation guardrail is capped at 5% by design — a strong trend is not sunk by a high multiple.",
-      "watch_ko": "2026-12-24 종가 기준 P/B 29.9가 헬스케어 동종 평균 6.8의 4배를 넘어 가치 게이지가 하한 15점에 걸렸지만, 추세 바가 85.8이어서 최종점수는 A 67.4였습니다. 가치는 설계상 5%로 제한되므로 높은 배수만으로 강한 추세가 가라앉지는 않습니다."
+      "watch_en": "Lilly's P/B around 30 against a healthcare peer average near 7 can push the valuation gauge to its 15-point floor; with a strong trend bar the total can still read A. The valuation guardrail is capped at 5% by design — a strong trend is not sunk by a high multiple.",
+      "watch_ko": "릴리의 P/B가 약 30으로 헬스케어 동종 평균(약 7)의 4배를 넘으면 가치 게이지가 하한 15점에 걸리지만, 추세 바가 강하면 최종점수는 여전히 A가 될 수 있습니다. 가치는 설계상 5%로 제한되므로 높은 배수만으로 강한 추세가 가라앉지는 않습니다."
     },
     "JPM": {
       "name_en": "JPMorgan Chase",
@@ -162,8 +162,8 @@
       "biz_ko": "마이크론은 데이터센터(고대역폭 메모리), PC, 모바일, 자동차용 DRAM·낸드 플래시를 생산합니다. 메모리는 업계 전반의 수급이 가격을 정하는 상품 사업이며 이익이 사이클과 함께 크게 출렁입니다.",
       "ctx_en": "AI servers have increased demand for high-bandwidth memory and lifted memory pricing after a severe downcycle, driving a sharp earnings recovery. Because memory makers all add capacity at the same time, the cycle can turn quickly: the stock is one of the highest-beta large caps and closely tied to capital spending by hyperscalers.",
       "ctx_ko": "AI 서버가 고대역폭 메모리 수요를 키우며 심한 불황 이후 메모리 가격을 끌어올려 이익이 급격히 회복됐습니다. 메모리 업체들이 비슷한 시기에 증설하므로 사이클이 빠르게 꺾일 수 있고, 주가는 대형주 중 베타가 가장 높은 축이며 하이퍼스케일 설비투자에 밀접히 연동됩니다.",
-      "watch_en": "A recent C 20.8 point reading for Micron at the 2026-12-24 close shows how fast a high-volatility memory name can fall to the bottom of its range: its trend bar was weak and its band sat at the 3.5% cap. Watch the turnover trend and 250-day range features — they turn first at cycle peaks.",
-      "watch_ko": "2026-12-24 종가 기준 마이크론이 C 20.8점을 기록한 사례는 변동성이 큰 메모리주가 얼마나 빨리 범위 하단으로 내려갈 수 있는지 보여 줍니다. 추세 바가 약했고 지지 밴드는 3.5% 상한이었습니다. 거래대금 추세와 250일 범위 피처가 사이클 정점에서 먼저 꺾입니다."
+      "watch_en": "A high-volatility memory name can fall to the bottom of its range fast: when the trend bar is weak and the support band sits at the 3.5% cap, its score can drop deep into C. Watch the turnover trend and 250-day range features — they turn first at cycle peaks.",
+      "watch_ko": "변동성이 큰 메모리주가 얼마나 빨리 범위 하단으로 내려갈 수 있는지 보여 줍니다. 추세 바가 약하고 지지 밴드가 3.5% 상한에 걸리면 점수는 C 하단까지 내려갈 수 있습니다. 거래대금 추세와 250일 범위 피처가 사이클 정점에서 먼저 꺾입니다."
     },
     "PLTR": {
       "name_en": "Palantir Technologies",
@@ -234,8 +234,8 @@
       "biz_ko": "삼성전자는 반도체(DRAM, 낸드, HBM, 파운드리), 모바일·네트워크(갤럭시, 통신장비), 소비자 가전·디스플레이 사업을 운영합니다. 호황기에는 메모리가 이익의 대부분을 냅니다.",
       "ctx_en": "Samsung is the world's largest memory maker by revenue and a leader in smartphones, but its foundry business trails TSMC and it has been catching up in high-bandwidth memory during the AI cycle. It is a cyclical, export-driven company, so earnings follow memory prices and capital spending, and the stock trades at a lower P/E and P/B than global technology peers.",
       "ctx_ko": "삼성전자는 매출 기준 세계 최대 메모리 업체이자 스마트폰 선두지만, 파운드리는 TSMC에 뒤처지고 AI 사이클에서 HBM 경쟁력을 만회하는 중입니다. 수출·사이클 비중이 커 이익이 메모리 가격과 설비투자를 따라가며, 글로벌 기술 동종 대비 P/E·P/B가 낮게 거래됩니다.",
-      "watch_en": "Samsung is Korea's largest listing by market cap and the KOSPI's anchor; its ATR is around 5%, so its support band hits the 3.5% cap. On 2026-12-24 it closed at ₩183,900 with a B 32.2 score — the trend bar was weak (19.5) while valuation read Fair (58.0).",
-      "watch_ko": "삼성전자는 시가총액 1위이자 KOSPI의 기준 종목입니다. ATR이 5% 안팎이어서 지지 밴드가 3.5% 상한에 걸립니다. 2026-12-24 종가 ₩183,900, B 32.2점이었고, 추세 바가 약한(19.5) 반면 가치는 보통(58.0)으로 읽혔습니다."
+      "watch_en": "Samsung is Korea's largest listing by market cap and the KOSPI's anchor; its ATR is around 5%, so its support band hits the 3.5% cap. Its tier is sensitive to the 200-day MA and 250-day range features: when the trend bar is weak, the valuation score (often read Fair) cannot carry the total on its own.",
+      "watch_ko": "삼성전자는 시가총액 1위이자 KOSPI의 기준 종목입니다. ATR이 5% 안팎이어서 지지 밴드가 3.5% 상한에 걸립니다. 등급은 200일선·250일 범위 피처에 민감합니다. 추세 바가 약할 때는 보통 수준으로 읽히는 가치 점수만으로 총점을 지탱하기 어렵습니다."
     },
     "000660": {
       "name_en": "SK hynix",
@@ -243,8 +243,8 @@
       "biz_ko": "SK하이닉스는 서버·AI 가속기·PC·모바일용 DRAM(HBM 포함)과 낸드 플래시를 생산합니다. 메모리는 업계 수급이 가격을 정하는 상품 사업이라 이익 변동성이 매우 큽니다.",
       "ctx_en": "The AI build-out made SK hynix the leading supplier of high-bandwidth memory to AI accelerator makers, and HBM pricing drove a strong earnings recovery after a deep memory downcycle. As a pure memory specialist it has higher operating leverage — and higher beta — than diversified technology peers.",
       "ctx_ko": "AI 인프라 확장으로 SK하이닉스는 AI 가속기 업체에 HBM을 공급하는 선도 업체가 됐고, HBM 가격이 깊은 메모리 불황 이후 강한 이익 회복을 이끌었습니다. 순수 메모리 기업으로 분산된 기술주보다 영업 레버리지와 베타가 더 큽니다.",
-      "watch_en": "SK hynix has an ATR around 6.8%, so its band sits at the 3.5% cap. On 2026-12-24 it printed C 25.0 at ₩1,175,000 with a trend bar of 18.1 — high volatility names can sit at the bottom of the tier ladder even while their industry narrative is strong.",
-      "watch_ko": "ATR이 약 6.8%로 지지 밴드가 3.5% 상한에 붙습니다. 2026-12-24 종가 ₩1,175,000에 C 25.0점, 추세 바 18.1이었습니다. 변동성이 큰 종목은 산업 스토리가 좋아도 등급 사다리 맨 아래에 있을 수 있습니다."
+      "watch_en": "SK hynix has an ATR around 6.8%, so its band sits at the 3.5% cap. High-volatility names can sit at the bottom of the tier ladder even while their industry narrative is strong — the score only follows the six TrendFlow features.",
+      "watch_ko": "ATR이 약 6.8%로 지지 밴드가 3.5% 상한에 붙습니다. 변동성이 큰 종목은 산업 스토리가 좋아도 등급 사다리 맨 아래에 있을 수 있습니다. 점수는 오직 6대 TrendFlow 피처만 따릅니다."
     },
     "373220": {
       "name_en": "LG Energy Solution",

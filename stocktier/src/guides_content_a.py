@@ -3,7 +3,7 @@
 
 각 가이드: slug · category_en · topic_en · title_en/ko/ja/zh · short_en/ko ·
 desc_en/ko/ja/zh · card_en/ko · read_min · date · related · body_en · body_ko
-수치는 모두 공개 방법론(v8-trendflow-1.2, 2026-12-24 기준일)에서 인용.
+수치는 모두 공개 방법론(v8-trendflow-1.2, 2026년 12월 기준일)에서 인용.
 """
 
 GUIDES_A = [
@@ -30,22 +30,22 @@ GUIDES_A = [
 <p>Every StockTier Global stock page carries one letter and one number: an S, A, B or C tier and a score out of 100. The letter is not an analyst rating and it is not a verdict on the company. It is a position — where the stock's v8 TrendFlow score sits inside the distribution of scores in its own market, measured against cut-offs that were fixed once on a training window and have not moved since. Understanding that single idea removes most of the confusion around tiers.</p>
 
 <h2>Four tiers, four fixed percentile bands</h2>
-<p>The cut-offs are the 15th, 35th and 65th percentiles of the 95:5 unified score in each market's training window: the top 15% become S, the next 20% A, the next 30% B, and the remaining 35% C. Those floors were frozen before the out-of-sample test windows were opened and are the same ones used in production today.</p>
+<p>The cut-offs are <b>fixed absolute score thresholds</b> taken from the 15th, 35th and 65th percentiles of the 95:5 unified score in each market's training window: a score at or above the 15th-percentile threshold is S, at or above the 35th-percentile threshold A, at or above the 65th-percentile threshold B, and below it C. They are not a daily re-ranking of today's top 15% — the thresholds never move, so in a strong market more than 15% of names can be S and in a weak one far fewer. Those floors were frozen before the out-of-sample test windows were opened and are the same ones used in production today.</p>
 <div class="table-wrap"><table>
-<thead><tr><th>Tier</th><th class="num">Korea floor</th><th class="num">Other 9 markets floor</th><th>Share of a market by construction</th><th>Plain reading</th></tr></thead>
+<thead><tr><th>Tier</th><th class="num">Korea floor</th><th class="num">Other 9 markets floor</th><th>Training-period share (not today’s ranking)</th><th>Plain reading</th></tr></thead>
 <tbody>
-<tr><td><b>S</b></td><td class="num">77.33</td><td class="num">72.42</td><td>top 15%</td><td>Strongest combination of long-term uptrend and expanding participation</td></tr>
-<tr><td><b>A</b></td><td class="num">50.57</td><td class="num">64.42</td><td>next 20%</td><td>Above the market's typical trend-and-flow state</td></tr>
-<tr><td><b>B</b></td><td class="num">31.73</td><td class="num">33.87</td><td>next 30%</td><td>Mixed or average: some trend evidence, often weak volume</td></tr>
-<tr><td><b>C</b></td><td class="num">below 31.73</td><td class="num">below 33.87</td><td>bottom 35%</td><td>The baseline — no confirmed uptrend with supporting turnover</td></tr>
+<tr><td><b>S</b></td><td class="num">77.33</td><td class="num">72.42</td><td>≥ 15th-pct threshold</td><td>Strongest combination of long-term uptrend and expanding participation</td></tr>
+<tr><td><b>A</b></td><td class="num">50.57</td><td class="num">64.42</td><td>≥ 35th-pct threshold</td><td>Above the market's typical trend-and-flow state</td></tr>
+<tr><td><b>B</b></td><td class="num">31.73</td><td class="num">33.87</td><td>≥ 65th-pct threshold</td><td>Mixed or average: some trend evidence, often weak volume</td></tr>
+<tr><td><b>C</b></td><td class="num">below 31.73</td><td class="num">below 33.87</td><td>below threshold</td><td>The baseline — no confirmed uptrend with supporting turnover</td></tr>
 </tbody></table></div>
-<p class="table-note">Cut-offs: 15 / 35 / 65th percentiles of the training window — Korea 2022–2024, other nine markets 2017–2023. Test windows (Korea 2025–2026, others 2024–2026) were never used to set them.</p>
+<p class="table-note">Cut-offs: 15 / 35 / 65th percentiles of the training window — Korea 2022–2024, other nine markets 2017–2023. Test windows (Korea 2025–2026, others 2024–2026) were never used to set them. Because Korea and the other nine markets use different absolute cut-offs (Korea S ≥ 77.33 vs S ≥ 72.42 elsewhere), a grade is not directly comparable across markets — read a stock against its own market’s thresholds.</p>
 
 <p>Two details matter more than they look. First, Korea has its own cut-offs because its feature distributions differ: Korean stocks spend less time above their 200-day average (training mean 0.354 versus 0.569 elsewhere) and sit lower in their 250-day range (mean 35.3 versus 55.1). A score of 60 in Korea and a score of 60 in the US therefore do not represent the same percentile, and ranking raw scores across markets is a category error. Second, the bands are not quotas. They are absolute score floors derived from percentiles; in a weak market a day may pass with no S-tier names at all, and that is the correct output rather than a bug.</p>
 
 <h2>Why C is the baseline, not an insult</h2>
 <p>Roughly 35% of a market's names are C on a typical day by construction. In practice a C means one or more of the following: the close is below the 200-day moving average, the 50-day MA is below the 200-day MA, the 250-day range position is low, or volume and turnover are contracting. Many excellent companies spend months in C while they base or correct. That is information about trend and participation — timing information — not about quality.</p>
-<p>Equally, an S does not mean cheap, safe or about to rise. It means the stock is in the top 15% of its market on the same six measures. At the 2026-12-24 close, NVIDIA printed <b>C 20.2</b> and Microsoft printed <b>B 62.2</b>; Eli Lilly printed <b>A 67.4</b>. NVIDIA's trend bar was 6.6 — price below its 200-day average, 50-day below 200-day, and only 19% of the 250-day range below the close. Microsoft's trend bar was 74.4 on the same day. The gap between the two scores is almost entirely one question: where price sits relative to its long-term trend.</p>
+<p>Equally, an S does not mean cheap, safe or about to rise. It means its score sits above its market's fixed S cut-off — set once from the training-period 15th percentile — on the same six measures, not that it ranks in today's top 15%. At a December 2026 snapshot close, NVIDIA printed <b>C 20.2</b> and Microsoft printed <b>B 62.2</b>; Eli Lilly printed <b>A 67.4</b>. NVIDIA's trend bar was 6.6 — price below its 200-day average, 50-day below 200-day, and only 19% of the 250-day range below the close. Microsoft's trend bar was 74.4 on the same day. The gap between the two scores is almost entirely one question: where price sits relative to its long-term trend.</p>
 
 <h2>What actually moves a stock between tiers</h2>
 <p>The score begins with six universal features. Three describe long-term trend position — above the 200-day MA, position inside the 250-day high-low range, and whether the 50-day MA is above the 200-day MA. Three describe volume and turnover flow — the 5-day/20-day average volume ratio, the 5-day versus prior-20-day turnover trend, and today's volume relative to its 20-day average. Each feature is standardized with frozen training means and standard deviations, clipped to ±2.5, averaged into a single z-score, mapped to 0–100 through <code>100 × sigmoid(2.2 × z-bar)</code>, and reduced by an 8-point penalty when the close is at or below the 200-day MA while the 250-day range position is between 30% and 60%.</p>
@@ -79,22 +79,22 @@ GUIDES_A = [
 <p>스톡티어 글로벌의 모든 종목 페이지에는 문자 하나와 숫자 하나가 붙습니다. S·A·B·C 등급과 100점 만점의 점수입니다. 이 문자는 애널리스트의 투자의견도, 기업에 대한 판정도 아닙니다. <b>위치</b>입니다. 해당 종목의 v8 TrendFlow 점수가 자기 시장의 점수 분포 안에서 어디에 있는지, 학습 구간에서 한 번 고정해 그 뒤로 움직이지 않은 컷오프 기준으로 나타낸 것입니다. 이 한 가지를 이해하면 등급을 둘러싼 혼란의 대부분이 사라집니다.</p>
 
 <h2>네 등급, 고정된 네 개의 백분위 구간</h2>
-<p>컷오프는 각 시장 학습 구간에서 95:5 통합 점수의 15·35·65번째 백분위입니다. 상위 15%가 S, 다음 20%가 A, 다음 30%가 B, 나머지 35%가 C입니다. 이 하한은 아웃오브샘플 검증 구간을 열기 전에 고정됐고, 지금 운영에도 같은 값이 쓰입니다.</p>
+<p>컷오프는 각 시장 학습 구간에서 95:5 통합 점수의 15·35·65번째 백분위입니다. 15백분위 컷오프 이상이 S, 35백분위 컷오프 이상이 A, 65백분위 컷오프 이상이 B, 그 미만이 C입니다. 오늘의 상위 15%를 매일 다시 뽑는 방식이 아니라 절대 점수 컷오프이므로, 시장이 강한 날에는 S가 15%를 넘고 약한 날에는 훨씬 적어집니다. 이 하한은 아웃오브샘플 검증 구간을 열기 전에 고정됐고, 지금 운영에도 같은 값이 쓰입니다.</p>
 <div class="table-wrap"><table>
-<thead><tr><th>등급</th><th class="num">한국 하한</th><th class="num">나머지 9개 시장 하한</th><th>구조적 비중</th><th>뜻</th></tr></thead>
+<thead><tr><th>등급</th><th class="num">한국 하한</th><th class="num">나머지 9개 시장 하한</th><th>학습 구간 비중(오늘 순위 아님)</th><th>뜻</th></tr></thead>
 <tbody>
-<tr><td><b>S</b></td><td class="num">77.33</td><td class="num">72.42</td><td>상위 15%</td><td>장기 상승 추세와 거래 참여 확대가 가장 잘 결합</td></tr>
-<tr><td><b>A</b></td><td class="num">50.57</td><td class="num">64.42</td><td>다음 20%</td><td>시장의 일반적 추세·수급 상태보다 위</td></tr>
-<tr><td><b>B</b></td><td class="num">31.73</td><td class="num">33.87</td><td>다음 30%</td><td>혼합·평균 — 추세 근거는 있으나 거래량이 약한 경우가 많음</td></tr>
-<tr><td><b>C</b></td><td class="num">31.73 미만</td><td class="num">33.87 미만</td><td>하위 35%</td><td>기준선 — 거래대금이 받쳐 주는 확인된 상승 추세가 없음</td></tr>
+<tr><td><b>S</b></td><td class="num">77.33</td><td class="num">72.42</td><td>15백분위 컷 이상</td><td>장기 상승 추세와 거래 참여 확대가 가장 잘 결합</td></tr>
+<tr><td><b>A</b></td><td class="num">50.57</td><td class="num">64.42</td><td>35백분위 컷 이상</td><td>시장의 일반적 추세·수급 상태보다 위</td></tr>
+<tr><td><b>B</b></td><td class="num">31.73</td><td class="num">33.87</td><td>65백분위 컷 이상</td><td>혼합·평균 — 추세 근거는 있으나 거래량이 약한 경우가 많음</td></tr>
+<tr><td><b>C</b></td><td class="num">31.73 미만</td><td class="num">33.87 미만</td><td>컷 미만</td><td>기준선 — 거래대금이 받쳐 주는 확인된 상승 추세가 없음</td></tr>
 </tbody></table></div>
-<p class="table-note">컷오프: 학습 구간(한국 2022~2024년, 나머지 9개 시장 2017~2023년)의 15·35·65번째 백분위. 검증 구간(한국 2025~2026년, 나머지 2024~2026년)은 컷 설정에 쓰지 않았습니다.</p>
+<p class="table-note">컷오프: 학습 구간(한국 2022~2024년, 나머지 9개 시장 2017~2023년)의 15·35·65번째 백분위. 검증 구간(한국 2025~2026년, 나머지 2024~2026년)은 컷 설정에 쓰지 않았습니다. 한국과 나머지 9개 시장은 절대 점수 컷오프가 달라(한국 S ≥ 77.33, 그 외 S ≥ 72.42) 시장 간 등급을 직접 비교할 수 없으므로, 각 종목은 자기 시장 컷오프 기준으로 읽어야 합니다.</p>
 
 <p>두 가지가 생각보다 중요합니다. 첫째, 한국은 컷오프가 따로 있습니다. 피처 분포가 다르기 때문입니다. 한국 주식은 200일선 위에 있는 기간이 더 짧고(학습 평균 0.354 대 0.569), 250일 범위 내 위치도 더 낮습니다(평균 35.3 대 55.1). 그래서 한국의 60점과 미국의 60점은 같은 백분위가 아니며, 시장을 넘나들며 원점수를 비교하는 것은 범주 오류입니다. 둘째, 등급은 할당량이 아닙니다. 백분위에서 나온 절대 점수 하한이므로, 시장이 약한 날은 S등급이 하나도 없는 날이 있을 수 있고, 그것이 정상 출력입니다.</p>
 
 <h2>C는 모욕이 아니라 기준선</h2>
 <p>보통 날 시장 종목의 약 35%는 구조적으로 C입니다. 실제로 C는 다음 중 하나 이상을 뜻합니다: 종가가 200일선 아래, 50일선이 200일선 아래, 250일 범위 내 위치가 낮음, 거래량·거래대금 위축. 우량 기업도 횡보·조정 기간에 몇 달씩 C에 머뭅니다. 이는 기업의 질이 아니라 추세와 참여도, 즉 타이밍에 관한 정보입니다.</p>
-<p>반대로 S가 싸다거나 안전하다거나 곧 오른다는 뜻도 아닙니다. 같은 여섯 지표로 시장 상위 15%에 들었다는 뜻일 뿐입니다. 2026-12-24 종가 기준으로 엔비디아는 <b>C 20.2점</b>, 마이크로소프트는 <b>B 62.2점</b>, 일라이 릴리는 <b>A 67.4점</b>이었습니다. 엔비디아의 추세 바는 6.6이었습니다. 가격이 200일선 아래, 50일선이 200일선 아래, 250일 범위 내 위치가 19%에 그쳤기 때문입니다. 같은 날 마이크로소프트의 추세 바는 74.4였습니다. 두 점수의 차이는 거의 전부 "가격이 장기 추세 대비 어디에 있나"라는 한 가지 질문입니다.</p>
+<p>반대로 S가 싸다거나 안전하다거나 곧 오른다는 뜻도 아닙니다. 같은 여섯 지표에서 점수가 시장의 고정 S 컷오프(학습 구간 15백분위로 한 번 고정) 이상이라는 뜻일 뿐, 오늘의 상위 15%라는 뜻은 아닙니다. 2026년 12월 말 스냅샷 종가 기준으로 엔비디아는 <b>C 20.2점</b>, 마이크로소프트는 <b>B 62.2점</b>, 일라이 릴리는 <b>A 67.4점</b>이었습니다. 엔비디아의 추세 바는 6.6이었습니다. 가격이 200일선 아래, 50일선이 200일선 아래, 250일 범위 내 위치가 19%에 그쳤기 때문입니다. 같은 날 마이크로소프트의 추세 바는 74.4였습니다. 두 점수의 차이는 거의 전부 "가격이 장기 추세 대비 어디에 있나"라는 한 가지 질문입니다.</p>
 
 <h2>등급을 움직이는 것</h2>
 <p>점수는 여섯 개의 보편 피처에서 시작합니다. 셋은 장기 추세 위치(200일선 위 여부, 250일 고가·저가 범위 내 위치, 50일선&gt;200일선 여부)이고, 셋은 거래량·거래대금 흐름(5일/20일 평균 거래량 비율, 최근 5일 대 이전 20일 거래대금 추세, 당일 거래량의 20일 평균 대비 비율)입니다. 각 피처는 고정된 학습 평균·표준편차로 표준화하고 ±2.5로 자른 뒤 평균내어 하나의 z점수로 만들고, <code>100 × sigmoid(2.2 × z-bar)</code>로 0~100에 매핑하며, 종가가 200일선 이하이면서 250일 범위 위치가 30~60% 구간일 때 8점을 뺍니다.</p>
@@ -179,7 +179,7 @@ GUIDES_A = [
 <p>An obvious instinct is to give fundamental and momentum signals more room — 90:10, for instance. That was tested. In the US training window, a 90:10 blend <b>inverted the S &gt; A ordering</b>: top-tier names stopped outperforming the next tier. The 95:5 split is the highest auxiliary weight at which the tier ordering held in training, and it was then confirmed unchanged on the test windows. The lesson generalizes: extra inputs only help if they add information the core features do not already contain. Momentum and relative strength overlap heavily with a trend-and-volume score, and valuation is slow-moving; giving them 10% added noise rather than signal.</p>
 
 <h2>Worked example: two megacaps, one day</h2>
-<p>At the 2026-12-24 close, Microsoft (MSFT) scored <b>B 62.2</b>. Its trend bar — the average contribution of the three trend features — was 74.4 and its flow bar 46.2. NVIDIA (NVDA) scored <b>C 20.2</b>, with a trend bar of 6.6 and a flow bar of 43.2. The flow bars are close; the difference is entirely the trend block. NVIDIA's card read: below the 200-day MA, 50-day MA below 200-day MA, and price at 19% of its 250-day range. Note that the 8-point penalty only applies in the 30–60% zone — at 19% the stock is in a clear low-range state and is simply scored low by the continuous features rather than penalized.</p>
+<p>At a December 2026 snapshot close, Microsoft (MSFT) scored <b>B 62.2</b>. Its trend bar — the average contribution of the three trend features — was 74.4 and its flow bar 46.2. NVIDIA (NVDA) scored <b>C 20.2</b>, with a trend bar of 6.6 and a flow bar of 43.2. The flow bars are close; the difference is entirely the trend block. NVIDIA's card read: below the 200-day MA, 50-day MA below 200-day MA, and price at 19% of its 250-day range. Note that the 8-point penalty only applies in the 30–60% zone — at 19% the stock is in a clear low-range state and is simply scored low by the continuous features rather than penalized.</p>
 
 <h2>What the 95% does and does not see</h2>
 <ul>
@@ -227,7 +227,7 @@ GUIDES_A = [
 <p>펀더멘털·모멘텀에 더 많은 비중을 주고 싶은 유혹이 자연스럽습니다(예: 90:10). 검증해 봤습니다. 미국 학습 구간에서 90:10 혼합은 <b>S &gt; A 순서를 뒤집었습니다</b>. 최상위 등급이 다음 등급을 앞서지 못하게 된 것입니다. 95:5는 학습 구간에서 등급 서열이 유지되는 가장 높은 보조 가중치였고, 그대로 검증 구간에서 확인됐습니다. 교훈은 일반적입니다. 추가 입력은 핵심 피처가 담지 못한 정보를 줄 때만 도움이 됩니다. 모멘텀·상대강도는 추세·거래량 점수와 많이 겹치고, 가치는 천천히 움직입니다. 10%를 주면 신호가 아니라 잡음이 늘어납니다.</p>
 
 <h2>예시: 같은 날 두 대형주</h2>
-<p>2026-12-24 종가 기준 마이크로소프트(MSFT)는 <b>B 62.2점</b>. 추세 바(추세 3개 피처의 평균 기여)는 74.4, 수급 바는 46.2였습니다. 엔비디아(NVDA)는 <b>C 20.2점</b>, 추세 바 6.6, 수급 바 43.2였습니다. 수급 바는 비슷하고 차이는 전부 추세 블록입니다. 엔비디아 카드에는 200일선 아래, 50일선 &lt; 200일선, 250일 범위 19% 위치가 적혀 있었습니다. 8점 감점은 30~60% 구간에만 적용된다는 점도 눈여겨보세요. 19%는 명확한 저구간 상태이므로 감점이 아니라 연속 피처에서 낮은 점수를 받습니다.</p>
+<p>2026년 12월 말 스냅샷 종가 기준 마이크로소프트(MSFT)는 <b>B 62.2점</b>. 추세 바(추세 3개 피처의 평균 기여)는 74.4, 수급 바는 46.2였습니다. 엔비디아(NVDA)는 <b>C 20.2점</b>, 추세 바 6.6, 수급 바 43.2였습니다. 수급 바는 비슷하고 차이는 전부 추세 블록입니다. 엔비디아 카드에는 200일선 아래, 50일선 &lt; 200일선, 250일 범위 19% 위치가 적혀 있었습니다. 8점 감점은 30~60% 구간에만 적용된다는 점도 눈여겨보세요. 19%는 명확한 저구간 상태이므로 감점이 아니라 연속 피처에서 낮은 점수를 받습니다.</p>
 
 <h2>95%가 보는 것과 못 보는 것</h2>
 <ul>
@@ -281,7 +281,7 @@ GUIDES_A = [
 
 <h2>High volatility vs low volatility, with real numbers</h2>
 <div class="table-wrap"><table>
-<thead><tr><th>Stock (2026-12-24 close)</th><th class="num">ATR(14)</th><th class="num">0.8 × ATR</th><th class="num">Band width used</th><th>Support zone</th></tr></thead>
+<thead><tr><th>Stock (Dec 2026 snapshot)</th><th class="num">ATR(14)</th><th class="num">0.8 × ATR</th><th class="num">Band width used</th><th>Support zone</th></tr></thead>
 <tbody>
 <tr><td><b>NVIDIA</b> (NVDA) · $141.83</td><td class="num">6.1%</td><td class="num">4.9%</td><td class="num">3.5% (cap)</td><td>$137.58 – $140.05</td></tr>
 <tr><td><b>Microsoft</b> (MSFT) · $466.63</td><td class="num">2.9%</td><td class="num">2.3%</td><td class="num">2.3%</td><td>$456.63 – $459.33</td></tr>
@@ -295,7 +295,7 @@ GUIDES_A = [
 
 <h2>The fixed ±10% lines and the risk/reward arithmetic</h2>
 <p>Resistance (+10% from close) and the downside reference (−10% from close) are constants for every instrument. They define the study's reference range — study upper +10%, study lower −10%, maximum observation 60 trading days — which keeps reward/risk at exactly 1.00 from the close by construction. The card also prints the initial risk/reward <b>from the support average</b>: (study upper − support average) ÷ (support average − study lower). Because the study lower bound is 10% below the close and the support zone sits below the close, the R/R from support is always lower than 1.00, and it falls further as the support zone sits deeper. That is the honest trade-off of waiting for a pullback: a better entry price into a support zone buys less room to the study lower bound.</p>
-<div class="callout brand"><b>Example.</b> Microsoft, 2026-12-24: support average $457.98, study upper bound $513.29 (+10% from $466.63), study lower bound $419.97 (−10%). From the close the R/R is 1.00. From the support average it is (513.29 − 457.98) ÷ (457.98 − 419.97) = 1.45 — because the entry is 1.85% below the close, the study upper bound is now 12.1% away and the study lower bound only 8.3% away. NVIDIA on the same day had support average $138.81, so the R/R from support was 1.26 and the study upper bound only 12.4% above it.</div>
+<div class="callout brand"><b>Example.</b> Microsoft, December 2026 snapshot: support average $457.98, study upper bound $513.29 (+10% from $466.63), study lower bound $419.97 (−10%). From the close the R/R is 1.00. From the support average it is (513.29 − 457.98) ÷ (457.98 − 419.97) = 1.45 — because the entry is 1.85% below the close, the study upper bound is now 12.1% away and the study lower bound only 8.3% away. NVIDIA on the same day had support average $138.81, so the R/R from support was 1.26 and the study upper bound only 12.4% above it.</div>
 
 <h2>How the support zone is used in the study</h2>
 <p>When a common stock listed for at least 120 sessions closes inside its support zone (support_min to support_max), the public Support-Zone Study records an observation, with the entry price set to that day's close and the fixed +10% / −10% / 60-day bracket applied from there. It is a reference observation for open verification, not a trading signal. New listings under 120 sessions, leveraged and inverse products, and ETFs do not enter the study. Results are published daily on the <a href="../../track-record/">Track Record</a> page, using all tiers (S, A, B and C) and all 10 markets.</p>
@@ -319,7 +319,7 @@ GUIDES_A = [
 
 <h2>고변동성과 저변동성 — 실제 수치</h2>
 <div class="table-wrap"><table>
-<thead><tr><th>종목(2026-12-24 종가)</th><th class="num">ATR(14)</th><th class="num">0.8 × ATR</th><th class="num">적용 폭</th><th>지지 참고대</th></tr></thead>
+<thead><tr><th>종목(2026년 12월 스냅샷)</th><th class="num">ATR(14)</th><th class="num">0.8 × ATR</th><th class="num">적용 폭</th><th>지지 참고대</th></tr></thead>
 <tbody>
 <tr><td><b>엔비디아</b> (NVDA) · $141.83</td><td class="num">6.1%</td><td class="num">4.9%</td><td class="num">3.5% (상한)</td><td>$137.58 – $140.05</td></tr>
 <tr><td><b>마이크로소프트</b> (MSFT) · $466.63</td><td class="num">2.9%</td><td class="num">2.3%</td><td class="num">2.3%</td><td>$456.63 – $459.33</td></tr>
@@ -333,7 +333,7 @@ GUIDES_A = [
 
 <h2>고정 ±10% 선과 손익비</h2>
 <p>저항(종가 +10%)과 이탈(종가 −10%)은 모든 종목에 동일한 상수입니다. 연구의 정산 규칙 — 연구 기준 상단 +10%, 하단 −10%, 최대 관찰 60거래일 — 을 정의하며, 종가 기준 손익비를 구조적으로 1.00으로 만듭니다. 카드에는 <b>지지 평균 기준</b> 초기 손익비도 표시합니다: (연구 기준 상단 − 지지평균) ÷ (지지평균 − 연구 기준 하단). 연구 기준 하단은 종가보다 10% 아래, 지지대는 종가 아래에 있으므로 지지 기준 손익비는 항상 1.00보다 낮고, 지지대가 깊을수록 더 낮아집니다. 이는 지지대까지 기다리는 것의 정직한 대가입니다. 진입가가 낮아지면 연구 기준 하단까지의 여유가 줄어듭니다.</p>
-<div class="callout brand"><b>예시.</b> 마이크로소프트, 2026-12-24: 지지 평균 $457.98, 연구 기준 상단 $513.29, 하단 $419.97. 종가 기준 손익비 1.00, 지지 평균 기준 (513.29−457.98)÷(457.98−419.97) = 1.45. 진입가가 종가보다 1.85% 낮아 연구 기준 상단까지 12.1%, 하단까지 8.3%가 됐기 때문입니다. 같은 날 엔비디아는 지지 평균 $138.81로 지지 기준 손익비 1.26이었습니다.</div>
+<div class="callout brand"><b>예시.</b> 마이크로소프트, 2026년 12월 스냅샷: 지지 평균 $457.98, 연구 기준 상단 $513.29, 하단 $419.97. 종가 기준 손익비 1.00, 지지 평균 기준 (513.29−457.98)÷(457.98−419.97) = 1.45. 진입가가 종가보다 1.85% 낮아 연구 기준 상단까지 12.1%, 하단까지 8.3%가 됐기 때문입니다. 같은 날 엔비디아는 지지 평균 $138.81로 지지 기준 손익비 1.26이었습니다.</div>
 
 <h2>연구에서 지지 참고대를 쓰는 방식</h2>
 <p>상장 120거래일 이상인 일반 주식의 종가가 지지 참고대(support_min~support_max) 안에 들어오면 공개 지지 참고대 연구(Support-Zone Study)가 관찰을 기록합니다. 기준가는 그날 종가이며 거기서부터 +10%/−10%/60일 규칙을 적용합니다. 매매 신호가 아닌 공개 검증용 관찰입니다. 120거래일 미만 신규 상장, 레버리지·인버스, ETF는 연구 대상에서 빠집니다. 결과는 <a href="../../track-record/">성적표</a>에 매일 모든 등급(S·A·B·C)·10개국 기준으로 공개됩니다.</p>
@@ -535,7 +535,7 @@ GUIDES_A = [
 </tbody></table></div>
 <p>The floor at 15 matters. Earlier versions let valuation fall to zero for premium stocks, which meant a single metric — one that is often high precisely because the market expects faster growth — could erase a large chunk of the score. The floor keeps valuation as a soft pull rather than a veto. ETFs, loss-making companies and stocks without usable peer data receive a neutral 50.</p>
 
-<h2>Worked examples from the 2026-12-24 close</h2>
+<h2>Worked examples from a December 2026 snapshot</h2>
 <ul>
 <li><b>NVIDIA (NVDA)</b> — P/E 15.23 versus a Technology sector average of 22.69 (0.67×), P/B 12.80 versus 11.03 (1.16×); rel = (0.671 + 1.161) ÷ 2 = 0.916 → VAL = (2.2 − 0.916) × 50 = <b>64.2</b>, labelled "Fair". RS 33.0, MOM 47.4. Combined with a weak trend block (6.6), the total score was C 20.2.</li>
 <li><b>Microsoft (MSFT)</b> — rel = (1.073 + 0.668) ÷ 2 = 0.871 → VAL = <b>66.5</b>, "Fair". Its TrendFlow block was strong (trend bar 74.4), giving B 62.2.</li>
@@ -590,7 +590,7 @@ GUIDES_A = [
 </tbody></table></div>
 <p>하한 15는 중요합니다. 초기 버전에서는 프리미엄 종목의 가치 점수가 0까지 내려갔습니다. 시장이 성장을 더 빠르게 기대하기 때문에 오히려 높은 지표 하나로 점수가 크게 깎일 수 있었던 것입니다. 하한은 가치를 거부권이 아닌 부드러운 견인으로 만듭니다. ETF, 적자 기업, 비교할 동종 데이터가 없는 종목은 중립 50입니다.</p>
 
-<h2>2026-12-24 종가 기준 실제 예시</h2>
+<h2>2026년 12월 말 스냅샷 종가 기준 실제 예시</h2>
 <ul>
 <li><b>엔비디아(NVDA)</b> — P/E 15.23 대 기술 섹터 평균 22.69(0.67배), P/B 12.80 대 11.03(1.16배) → rel 0.916 → VAL <b>64.2</b>("보통"). RS 33.0, MOM 47.4. 약한 추세 블록(6.6)과 함께 최종 C 20.2.</li>
 <li><b>마이크로소프트(MSFT)</b> — rel 0.871 → VAL <b>66.5</b>. 추세 바 74.4의 강한 TrendFlow와 함께 B 62.2.</li>

@@ -43,8 +43,7 @@ input,select,textarea{font:inherit;color:inherit}
 .mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
 .up{color:var(--up)}.down{color:var(--down)}.flat{color:var(--flat)}
 .hide{display:none!important}
-body [data-lang]{display:none}
-html[data-lang="ko"] body [data-lang="ko"],html[data-lang="en"] body [data-lang="en"],html[data-lang="ja"] body [data-lang="ja"],html[data-lang="zh"] body [data-lang="zh"],html[data-lang="id"] body [data-lang="id"]{display:inline}
+/* language packs — static HTML is EN only; [data-i18n] content is swapped by etf.js from /etf/data/i18n/{key}.json */
 mark{background:#FDE68A;color:inherit;border-radius:3px;padding:0 1px}
 
 .app{max-width:1180px;margin:0 auto;padding:0 16px calc(36px + env(safe-area-inset-bottom))}
@@ -862,3 +861,18 @@ html[data-theme="dark"] .tr-mode-note{background:var(--panel-2);border-color:var
 .tr-state:empty{display:none}
 html[data-theme="dark"] .ext-pill{color:#FDE68A;border-color:rgba(250,204,21,.42);background:rgba(250,204,21,.08)}
 html[data-theme="dark"] .ext-pill:hover,html[data-theme="dark"] .ext-pill:focus-visible{color:#FFF3C4;border-color:rgba(250,204,21,.78);background:rgba(250,204,21,.16)}
+
+/* P0-1 prerendered summary (visible before etf.js renders; replaced by the tier grid) */
+.prerender{padding:12px 2px 22px;color:var(--text-2)}
+.prerender .pr-kicker{margin:0 0 6px;font-size:11px;font-weight:800;letter-spacing:.14em;color:var(--brand-text);text-transform:uppercase}
+.prerender h2{margin:0 0 8px;font-size:clamp(19px,2.6vw,26px);line-height:1.25;color:var(--text)}
+.prerender h3{margin:16px 0 8px;font-size:15px;color:var(--text)}
+.prerender p{margin:0 0 8px;font-size:13.5px;line-height:1.65}
+.prerender .pr-asof{color:var(--quiet);font-size:12.5px}
+.prerender a{color:var(--brand-text);text-decoration:none;font-weight:700}
+.prerender .pr-table{width:100%;border-collapse:collapse;font-size:12.5px}
+.prerender .pr-table th,.prerender .pr-table td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+.prerender .pr-table th{color:var(--quiet);font-weight:700}
+.prerender .pr-table td:last-child{white-space:normal}
+.prerender .tr-row{font-size:12.5px;padding:5px 0;border-bottom:1px solid var(--line)}
+.prerender .pr-more{margin-top:12px;font-size:12.5px}

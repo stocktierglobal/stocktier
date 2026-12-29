@@ -168,7 +168,7 @@ GUIDES_B = [
 <p>Because the cut-offs are absolute score floors, the share of names above a floor moves with market conditions. On the latest snapshots (US 2026-12-28, Asia 2026-12-29), Korea had 18 S-tier names out of 89 (20.2%), the US 8 out of 163 (4.9%), Taiwan 4 out of 55, Europe 13 out of 55, Australia 6 out of 39 — and Indonesia had none. A market-wide pullback or a strong rally does not "fill" a tier. This is the correct behaviour of a percentile-frozen threshold, and it is why comparing the number of S-tier names between two markets tells you more about the market climate than about the scoring.</p>
 
 <h2>The same rule set, seen through different volatility</h2>
-<p>ATR-linked support band widths show the difference in a single number. A high-volatility semiconductor name regularly hits the 3.5% cap (NVIDIA at 6.1% ATR, SK hynix at 6.8%, Samsung Electronics at 5.1% on 2026-12-24), while a large health-care or industrial name can land at the 2.0% floor (Eli Lilly at 2.4% ATR). The scoring formula is identical in Taipei, Toronto and Jakarta, but the price behaviour that feeds it is not — which is why reading a market's sector mix first is the fastest way to understand its tier board.</p>
+<p>ATR-linked support band widths show the difference in a single number. A high-volatility semiconductor name regularly hits the 3.5% cap (NVIDIA at 6.1% ATR, SK hynix at 6.8%, Samsung Electronics at 5.1% on December 2026), while a large health-care or industrial name can land at the 2.0% floor (Eli Lilly at 2.4% ATR). The scoring formula is identical in Taipei, Toronto and Jakarta, but the price behaviour that feeds it is not — which is why reading a market's sector mix first is the fastest way to understand its tier board.</p>
 
 <div class="callout warn"><b>Not advice.</b> Market descriptions are educational summaries of the StockTier Global universe and are not investment advice.</div>
 
@@ -211,7 +211,7 @@ GUIDES_B = [
 <p>컷이 절대 점수 하한이므로 하한을 넘는 종목 비중은 시장 상황에 따라 움직입니다. 최신 스냅샷(미국 2026-12-28·아시아 2026-12-29)에서 한국은 89종목 중 S 18개(20.2%), 미국은 163종목 중 8개(4.9%), 대만 4/55, 유럽 13/55, 호주 6/39였고 인도네시아는 없었습니다. 시장 전체가 조정이거나 강세라고 해서 등급이 "채워지지" 않습니다. 백분위 고정 임계값의 정상 작동이며, 두 시장의 S등급 개수를 비교하는 것은 점수보다 시장 분위기에 대해 더 많은 것을 알려 줍니다.</p>
 
 <h2>같은 규칙, 다른 변동성</h2>
-<p>ATR 연동 지지 밴드 폭이 그 차이를 한 숫자로 보여 줍니다. 변동성이 큰 반도체주는 3.5% 상한에 자주 걸리고(2026-12-24 엔비디아 ATR 6.1%, SK하이닉스 6.8%, 삼성전자 5.1%), 대형 헬스케어·산업재는 2.0% 하한에 닿을 수 있습니다(일라이 릴리 ATR 2.4%). 점수 공식은 타이베이·토론토·자카르타에서 같지만 그것에 들어가는 가격 행동은 다릅니다. 시장의 업종 구성을 먼저 보는 것이 티어보드를 이해하는 가장 빠른 길입니다.</p>
+<p>ATR 연동 지지 밴드 폭이 그 차이를 한 숫자로 보여 줍니다. 변동성이 큰 반도체주는 3.5% 상한에 자주 걸리고(2026년 12월 엔비디아 ATR 6.1%, SK하이닉스 6.8%, 삼성전자 5.1%), 대형 헬스케어·산업재는 2.0% 하한에 닿을 수 있습니다(일라이 릴리 ATR 2.4%). 점수 공식은 타이베이·토론토·자카르타에서 같지만 그것에 들어가는 가격 행동은 다릅니다. 시장의 업종 구성을 먼저 보는 것이 티어보드를 이해하는 가장 빠른 길입니다.</p>
 
 <div class="callout warn"><b>투자 자문이 아닙니다.</b> 시장 설명은 스톡티어 글로벌 유니버스에 대한 교육용 요약입니다.</div>
 
@@ -257,7 +257,7 @@ VAL = clamp((2.2 − rel) × 50, 15, 95)</div>
 <p>The peer group depends on the market. For US stocks the comparison is against the <b>sector average</b> of the StockTier universe — for example, the Technology sector average across 55 stocks. For Korean stocks it is against the <b>industry average of the top 15 companies by market capitalisation</b> in that industry, such as Semiconductors &amp; Semiconductor Equipment. The card names the exact peer group used ("Technology sector average (55 stocks)", "Semiconductors &amp; Semiconductor Equipment industry average (top 15 by market cap)"), because a sector average of 55 companies is a different benchmark from an industry average of 15.</p>
 <p>Why the difference? US market data give a clean sector classification across a broad set of names, while Korean listings are more concentrated in a few industries; matching Korean companies to their industry peers' top 15 by market cap produces a closer comparison group than a sector average dominated by unrelated businesses.</p>
 
-<h2>Worked examples (2026-12-24 close)</h2>
+<h2>Worked examples (December 2026 snapshot)</h2>
 <div class="table-wrap"><table>
 <thead><tr><th>Stock</th><th class="num">P/E vs peers</th><th class="num">P/B vs peers</th><th class="num">rel</th><th class="num">VAL</th><th>Label</th></tr></thead>
 <tbody>
@@ -310,7 +310,7 @@ VAL = clamp((2.2 − rel) × 50, 15, 95)</div>
 <p>시장에 따라 다릅니다. 미국 주식은 스톡티어 유니버스의 <b>섹터 평균</b>(예: 기술 섹터 55종목 평균)과 비교합니다. 한국 주식은 해당 산업 <b>시가총액 상위 15종목의 산업 평균</b>(예: 반도체 및 반도체 장비)과 비교합니다. 카드에는 실제로 쓰인 동종 집단 이름이 적힙니다("기술 섹터(55종목) 평균", "반도체와반도체장비 업종 평균(시총 상위 15종목)"). 55종목 섹터 평균과 15종목 산업 평균은 다른 벤치마크이기 때문입니다.</p>
 <p>왜 다를까요? 미국 시세 데이터는 넓은 종목군에 걸쳐 깔끔한 섹터 분류가 제공되고, 한국 상장사는 몇몇 산업에 집중돼 있습니다. 한국 기업은 업종 내 시총 상위 15종목과 맞추는 것이, 무관한 사업이 섞인 섹터 평균보다 더 가까운 비교 집단이 됩니다.</p>
 
-<h2>실제 예시 (2026-12-24 종가)</h2>
+<h2>실제 예시 (December 2026 종가)</h2>
 <div class="table-wrap"><table>
 <thead><tr><th>종목</th><th class="num">P/E vs 동종</th><th class="num">P/B vs 동종</th><th class="num">rel</th><th class="num">VAL</th><th>표시</th></tr></thead>
 <tbody>

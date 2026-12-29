@@ -64,9 +64,10 @@ def build_page(slug, active, content, boot):
     url = _page_url(slug)
     t = content["title"]
     d = content["desc"]
-    # English is the static default (html lang="en" data-lang="en"); KO/JA/ZH/ID are one click away.
+    # English is the static default (html lang="en"); KO/JA/ZH/ID live in the page's JSON pack (/etf/data/i18n/doc-{slug}.json).
     en_title = t["en"] + " | StockTier ETF"
-    head = B.head_html(en_title, d["en"], url, boot)
+    key = "doc-" + slug
+    head = B.head_html(en_title, d["en"], url, boot, i18n=key)
     # language-aware <title> / description
     title_attr = " ".join(f'data-{lg}="{H.escape(t[lg], quote=True)}"' for lg in LANGS)
     head = head.replace(
@@ -114,11 +115,12 @@ def build_page(slug, active, content, boot):
 </div>
 </body>
 </html>"""
+    full, _st = B.split_and_write(head + body_html, key)
     dpath = os.path.join(ETF, slug)
     os.makedirs(dpath, exist_ok=True)
     p = os.path.join(dpath, "index.html")
     with open(p, "w", encoding="utf-8") as fh:
-        fh.write(head + body_html)
+        fh.write(full)
     return p
 
 
@@ -137,13 +139,13 @@ def build_all(boot=None):
 
 
 def validate():
-    """서브페이지 검증 — 파일 존재 · canonical · GA4 · 5개국어 섹션 · 본문 분량."""
+    """서브페이지 검증 — 파일 존재 · canonical · GA4 · 5개국어 본문(EN HTML + i18n JSON) · 본문 분량."""
     checks = []
     files = []
     for slug, _, _ in PAGES:
         files.append((slug, os.path.join(ETF, slug, "index.html")))
     missing = [s for s, p in files if not os.path.exists(p)]
-    bad_canon, bad_ga, bad_css, bad_lang, bad_h1, thin = [], [], [], [], [], []
+    bad_canon, bad_ga, bad_css, bad_lang, bad_h1, thin, bad_ads = [], [], [], [], [], [], []
     for slug, p in files:
         if not os.path.exists(p):
             continue
@@ -152,27 +154,27 @@ def validate():
             bad_canon.append(slug)
         if txt.count("googletagmanager.com/gtag/js?id=G-6FMZCMGSNY") != 1:
             bad_ga.append(slug)
+        if "ca-pub-5013525445530690" not in txt:
+            bad_ads.append(slug)
         if DOC_CSS not in txt:
             bad_css.append(slug)
-        for lg in LANGS:
-            if f'class="lsec" data-lang="{lg}"' not in txt:
-                bad_lang.append(f"{slug}:{lg}")
-        for lg in LANGS:
-            if f'<div class="doc-hero">' not in txt:
-                bad_h1.append(slug)
-                break
+        pack = _load_pack(slug)
+        if not pack or any(lg not in _pack_langs(pack) for lg in LMS_OTHER):
+            bad_lang.append(slug)
+        if f'<div class="doc-hero">' not in txt:
+            bad_h1.append(slug)
         # 본문 최소 분량(문자 수): 한·영 6,000자 이상, 나머지 언어 2,500자 이상
         for lg in LANGS:
-            seg = _lsec_text(txt, lg)
+            seg = _lsec_text(txt, lg) if lg == "en" else _pack_body_text(pack, lg)
             need = 6000 if lg in ("ko", "en") else 2500
             if len(seg) < need:
                 thin.append(f"{slug}:{lg}:{len(seg)}")
     checks.append(("ETF 서브페이지 6개 (methodology·guides·glossary·about·contact·privacy)",
                    not missing, f"파일 {len(files) - len(missing)}/{len(files)}" + (f" 누락 {missing}" if missing else "")))
-    checks.append(("서브페이지 canonical · GA4 1회 · etf-doc.css 링크",
-                   not bad_canon and not bad_ga and not bad_css,
-                   f"canonical 이상 {len(bad_canon)} · GA4 이상 {len(bad_ga)} · css 누락 {len(bad_css)}"))
-    checks.append(("서브페이지 5개국어 전체 섹션(ko·en·ja·zh·id)",
+    checks.append(("서브페이지 canonical · GA4 1회 · AdSense 태그 · etf-doc.css 링크",
+                   not bad_canon and not bad_ga and not bad_css and not bad_ads,
+                   f"canonical 이상 {len(bad_canon)} · GA4 이상 {len(bad_ga)} · AdSense 누락 {len(bad_ads)} · css 누락 {len(bad_css)}"))
+    checks.append(("서브페이지 EN 기본 HTML + KO·JA·ZH·ID 언어팩(/etf/data/i18n/doc-*.json)",
                    not bad_lang and not bad_h1, f"이상 {len(bad_lang)} · H1 이상 {len(bad_h1)}"))
     checks.append(("서브페이지 본문 분량(ko·en 6,000자+ · ja·zh·id 2,500자+)",
                    not thin, f"부족 {len(thin)}" + (f" ({thin[:4]})" if thin else "")))
@@ -200,15 +202,57 @@ def validate():
 
 
 def _lsec_text(txt, lg):
-    i = txt.find(f'<section class="lsec" data-lang="{lg}"')
+    if lg != "en":
+        return ""
+    i = txt.find('<section class="lsec"')
     if i < 0:
         return ""
     j = txt.find("</section>", i)
     seg = txt[i:j if j > 0 else len(txt)]
-    import re
     seg = re.sub(r"<[^>]+>", " ", seg)
     seg = re.sub(r"\s+", " ", seg)
     return seg.strip()
+
+
+LMS_OTHER = ("ko", "ja", "zh", "id")
+
+
+def _pack_path(slug):
+    return os.path.join(ETF, "data", "i18n", "doc-" + slug + ".json")
+
+
+def _load_pack(slug):
+    p = _pack_path(slug)
+    if not os.path.exists(p):
+        return {}
+    try:
+        with open(p, encoding="utf-8") as f:
+            return json.load(f) or {}
+    except Exception:  # noqa: BLE001
+        return {}
+
+
+def _pack_langs(pack):
+    """본문(lsec) 단위에 들어 있는 번역 언어 집합."""
+    out = set()
+    for k, v in pack.items():
+        if k.startswith("__") or not isinstance(v, dict):
+            continue
+        if any("doc-hero" in str(x) for x in v.values()):
+            out.update(v.keys())
+    return out
+
+
+def _pack_body_text(pack, lg):
+    for k, v in pack.items():
+        if k.startswith("__") or not isinstance(v, dict):
+            continue
+        if any("doc-hero" in str(x) for x in v.values()):
+            seg = v.get(lg) or ""
+            seg = re.sub(r"<[^>]+>", " ", seg)
+            seg = re.sub(r"\s+", " ", seg)
+            return seg.strip()
+    return ""
 
 
 if __name__ == "__main__":

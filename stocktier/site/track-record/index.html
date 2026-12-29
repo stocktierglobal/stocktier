@@ -284,6 +284,32 @@
     <span id="bannerText"></span>
   </div>
 
+  <!-- TR-PRERENDER:START -->
+<section class="prerender" id="trPrerender" aria-label="Track record summary">
+<p class="pr-kicker">TRACK RECORD · FORWARD TEST</p>
+<h2>Support-Zone Study — Track Record</h2>
+<p>Updated 2026-12-30 02:15 KST · Market data 2026-12-24 ~ 2026-12-29 · 643 stocks scanned.</p>
+<p>Every trading day, stocks whose close falls inside their support zone are recorded and settled at the close under fixed rules (+10% study upper bound, −10% lower bound, 60-day maximum observation). This is a public quantitative reference record, not a trading signal or investment advice.</p>
+<ul class="pr-kpis"><li><b>225</b><span>Total cases</span></li><li><b>223</b><span>Open</span></li><li><b>2</b><span>Closed</span></li><li><b>Accumulating (fewer than 20 closed cases)</b><span>Win rate (closed)</span></li><li><b>Accumulating</b><span>Avg return (closed)</span></li><li><b>+0.55%</b><span>Avg return (open, mark-to-market)</span></li></ul>
+<p>By tier: S 9 · A 23 · B 58 · C 135</p>
+<h3>Recent entries</h3><table class="pr-table"><thead><tr><th>Date</th><th>Market</th><th>Ticker</th><th>Name</th><th>Grade</th><th>Status</th><th>Entry</th><th>Return</th></tr></thead><tbody>
+<tr><td>2026-12-29</td><td>KR</td><td><a href="/?market=kr&stock=028260">028260</a></td><td>Samsung C&amp;T</td><td>B</td><td>OPEN</td><td>₩310,000</td><td>+0.00%</td></tr>
+<tr><td>2026-12-29</td><td>KR</td><td><a href="/?market=kr&stock=042510">042510</a></td><td>RAON Secure</td><td>S</td><td>OPEN</td><td>₩25,900</td><td>+0.00%</td></tr>
+<tr><td>2026-12-29</td><td>JP</td><td><a href="/?market=jp&stock=9432.T">9432.T</a></td><td>NTT</td><td>S</td><td>OPEN</td><td>¥182</td><td>+0.00%</td></tr>
+<tr><td>2026-12-29</td><td>JP</td><td><a href="/?market=jp&stock=9434.T">9434.T</a></td><td>SoftBank Corp.</td><td>S</td><td>OPEN</td><td>¥252</td><td>+0.00%</td></tr>
+<tr><td>2026-12-29</td><td>JP</td><td><a href="/?market=jp&stock=9433.T">9433.T</a></td><td>KDDI</td><td>B</td><td>OPEN</td><td>¥2,888</td><td>+0.00%</td></tr>
+<tr><td>2026-12-29</td><td>JP</td><td><a href="/?market=jp&stock=4568.T">4568.T</a></td><td>Daiichi Sankyo</td><td>B</td><td>OPEN</td><td>¥3,023</td><td>+0.00%</td></tr>
+<tr><td>2026-12-29</td><td>JP</td><td><a href="/?market=jp&stock=8604.T">8604.T</a></td><td>Nomura Holdings</td><td>C</td><td>OPEN</td><td>¥1,419</td><td>+0.00%</td></tr>
+<tr><td>2026-12-29</td><td>JP</td><td><a href="/?market=jp&stock=1605.T">1605.T</a></td><td>INPEX</td><td>C</td><td>OPEN</td><td>¥3,376</td><td>+0.00%</td></tr>
+<tr><td>2026-12-29</td><td>JP</td><td><a href="/?market=jp&stock=4911.T">4911.T</a></td><td>Shiseido</td><td>A</td><td>OPEN</td><td>¥3,956</td><td>+0.00%</td></tr>
+<tr><td>2026-12-29</td><td>IN</td><td><a href="/?market=in&stock=SBIN.NS">SBIN.NS</a></td><td>State Bank of India</td><td>B</td><td>OPEN</td><td>₹1,085.10</td><td>+0.00%</td></tr>
+<tr><td>2026-12-29</td><td>IN</td><td><a href="/?market=in&stock=M&amp;M.NS">M&amp;M.NS</a></td><td>Mahindra &amp; Mahindra</td><td>A</td><td>OPEN</td><td>₹3,457.20</td><td>+0.00%</td></tr>
+<tr><td>2026-12-29</td><td>IN</td><td><a href="/?market=in&stock=POWERGRID.NS">POWERGRID.NS</a></td><td>Power Grid Corp. of India</td><td>C</td><td>OPEN</td><td>₹266.70</td><td>+0.00%</td></tr>
+</tbody></table>
+<p class="pr-more"><a href="/methodology/">Methodology</a> · <a href="/guides/">Guides</a> · <a href="/">Tier board</a></p>
+</section>
+<!-- TR-PRERENDER:END -->
+
   <div class="tr-state" id="loadState" role="status" style="margin-top:14px"></div>
 
   <section class="tr-sec" aria-labelledby="kpiTitle">
@@ -1240,6 +1266,8 @@
 
   function renderAll() {
     if (!DATA) return;
+    var pr = document.getElementById("trPrerender");
+    if (pr && pr.parentNode) pr.parentNode.removeChild(pr);
     renderStatic();
     renderHero();
     renderKpis();

@@ -437,6 +437,45 @@
     return 'en';
   }
   var LANG = detectLang();
+  /* ---------- language packs: EN is baked into the HTML; other languages load from the page's JSON pack on switch ---------- */
+  var i18nPack = null, i18nLoading = null, i18nOrig = {};
+  function i18nSrc() { var m = document.querySelector('meta[name="etf-i18n"]'); return m ? m.getAttribute('content') : null; }
+  function applyI18nPack() {
+    if (!i18nPack) return;
+    var els = document.querySelectorAll('[data-i18n]');
+    for (var i = 0; i < els.length; i++) {
+      var el = els[i], id = el.getAttribute('data-i18n');
+      if (!(id in i18nOrig)) i18nOrig[id] = el.innerHTML;
+      var row = i18nPack[id];
+      var v = row ? row[LANG] : null;
+      el.innerHTML = (v != null) ? v : i18nOrig[id];
+      if (el.getAttribute('data-i18n-only') === '1') el.style.display = (v != null) ? (el.classList && el.classList.contains('g-note') ? 'block' : '') : 'none';
+    }
+    if (i18nPack.__title) {
+      var tv = i18nPack.__title[LANG] || i18nPack.__title.en;
+      if (tv) {
+        document.title = tv + ' | StockTier ETF';
+        var ogt = document.querySelector('meta[property="og:title"]'); if (ogt) ogt.setAttribute('content', tv + ' | StockTier ETF');
+        var twt = document.querySelector('meta[name="twitter:title"]'); if (twt) twt.setAttribute('content', tv + ' | StockTier ETF');
+      }
+    }
+    if (i18nPack.__desc) {
+      var dv = i18nPack.__desc[LANG] || i18nPack.__desc.en;
+      var md = document.querySelector('meta[name="description"]'); if (md && dv) md.setAttribute('content', dv);
+      var ogd = document.querySelector('meta[property="og:description"]'); if (ogd && dv) ogd.setAttribute('content', dv);
+      var twd = document.querySelector('meta[name="twitter:description"]'); if (twd && dv) twd.setAttribute('content', dv);
+    }
+    try { layoutRangeBars(); } catch (e) {}
+  }
+  function loadI18nPack() {
+    if (i18nPack) { applyI18nPack(); return; }
+    var src = i18nSrc();
+    if (!src) return;
+    if (!i18nLoading) {
+      i18nLoading = fetch(src).then(function (r) { return r.ok ? r.json() : {}; }).then(function (d) { i18nPack = d || {}; }).catch(function () { i18nPack = {}; });
+    }
+    i18nLoading.then(function () { if (i18nPack && Object.keys(i18nPack).length) applyI18nPack(); });
+  }
   function applyLang(l) {
     if (!isLang(l)) l = 'en';
     LANG = l;
@@ -468,6 +507,7 @@
         }
       }
     } catch (e) {}
+    loadI18nPack();
     try { document.dispatchEvent(new CustomEvent('etf-lang', { detail: l })); } catch (e) {}
     try { syncThemeUi(); } catch (e) {}
   }
@@ -1716,7 +1756,7 @@
     return s === key ? badgeLabel(b) : s;
   }
   function cardHTML(s) {
-    var href = String(s.market).toLowerCase() + '/' + encodeURIComponent(s.ticker) + '/';
+    var href = '/etf/' + String(s.market).toLowerCase() + '/' + encodeURIComponent(s.ticker) + '/';
     var chg = s.change_pct == null ? '' : '<span class="chg ' + (s.change_pct > 0 ? 'up' : s.change_pct < 0 ? 'down' : 'flat') + '">' + fmtPct(s.change_pct) + '</span>';
     /* 자산군 알약 제거 — 주의/상한 배지만 한 줄에 (레버리지는 1개 배지로 통합) */
     var bd = compactBadges(s.badges).map(function (b) { return '<span class="badge ' + badgeClass(b) + '">' + esc(badgeShort(b)) + '</span>'; }).join('');

@@ -122,7 +122,7 @@ TrendFlow = clip(base − penalty, 0, 100)</div>
     <tr><td>한국 레버리지·인버스</td><td class="num">77.34</td><td class="num">56.76</td><td class="num">30.18</td><td>KODEX 200</td></tr>
   </tbody>
 </table></div>
-<div class="callout info"><b>고정 경계라서 오늘의 분포는 달라질 수 있습니다.</b> 경계는 학습 기간의 분포(상위 15% · 35% · 65% 분위)에서 정했지만, 그날 시장이 약하면 S·A가 줄고 C가 늘어납니다. 예를 들어 2026-12-28 기준 미국 시장은 S 8 · A 13 · B 27 · C 72, 한국은 S 0 · A 3 · B 11 · C 46으로 C가 평소보다 많습니다. 등급이 "오늘 이 ETF의 추세가 지난 수년의 기준선에 비해 어디에 있는가"를 말해 주는 이유입니다. 오늘의 등급 분포와 전일 대비 변동은 <a href="/etf/">ETF 티어보드</a>에서 확인할 수 있습니다.</div>
+<div class="callout info"><b>고정 경계라서 오늘의 분포는 달라질 수 있습니다.</b> 경계는 학습 기간 분포의 15·35·65백분위에서 뽑아 한 번 고정한 절대 점수 컷오프이며, 오늘의 상위 15%를 다시 뽑는 방식이 아닙니다. 그래서 그날 시장이 약하면 S·A가 줄고 C가 늘어납니다. 또한 자산군마다 컷오프가 달라 자산군 간 등급은 직접 비교할 수 없습니다. 예를 들어 2026-12-28 기준 미국 시장은 S 8 · A 13 · B 27 · C 72, 한국은 S 0 · A 3 · B 11 · C 46으로 C가 평소보다 많습니다. 등급이 "오늘 이 ETF의 추세가 지난 수년의 기준선에 비해 어디에 있는가"를 말해 주는 이유입니다. 오늘의 등급 분포와 전일 대비 변동은 <a href="/etf/">ETF 티어보드</a>에서 확인할 수 있습니다.</div>
 
 <h2 id="leverage">5. 레버리지·인버스 — 변동성 감쇠와 최대 B등급 상한</h2>
 <p>레버리지·인버스 ETF는 지수의 일간 변동을 2~3배로 따라가도록 설계되어 있어, 추세가 강할 때 점수는 높게 나옵니다. 그러나 방향이 한 번 꺾이면 <b>변동성 감쇠(volatility decay)</b>로 원금 손실이 지수 손실보다 훨씬 커집니다. 예를 들어 3배 레버리지 ETF는 지수가 하루 +10% 뒤 −9.09%로 제자리(100)에 돌아와도, (1+0.30)×(1−0.273) = 0.945로 <b>−5.5%</b>가 됩니다. 2배 레버리지도 같은 조건에서 (1+0.2)×(1−0.1818)=0.9818로 <b>−1.8%</b>입니다. 횡보장이 길어질수록 이런 손실이 누적됩니다.</p>
@@ -203,7 +203,7 @@ NOW 핀 = 현재 종가의 구간 내 위치</div>
 
 <h2 id="faq">12. 자주 묻는 질문</h2>
 <div class="faq">
-  <details><summary>왜 채권형 ETF는 S등급이 거의 없나요?</summary><div class="faq-a">채권형 경계(S 65.84)는 채권형끼리 비교한 학습 기간 분포에서 나온 값입니다. 채권 ETF는 변동폭이 작아 점수 분포가 한곳에 몰리고, 그중 상위 15%만 S가 됩니다. 2026-12-28 기준 한국 채권·파킹에는 S가 없고 A가 3개 있습니다. 채권형 S는 "채권형 안에서 가장 강하다"는 뜻일 뿐, 주식형 S와 같은 수익을 기대할 수 없습니다.</div></details>
+  <details><summary>왜 채권형 ETF는 S등급이 거의 없나요?</summary><div class="faq-a">채권형 경계(S 65.84)는 채권형끼리 비교한 학습 기간 분포의 15백분위에서 나온 고정 절대 점수 컷오프입니다. 채권 ETF는 변동폭이 작아 점수 분포가 한곳에 몰리고, 고정 경계를 넘는 ETF만 S가 됩니다. 2026-12-28 기준 한국 채권·파킹에는 S가 없고 A가 3개 있습니다. 채권형 S는 "채권형 안에서 가장 강하다"는 뜻일 뿐, 주식형 S와 같은 수익을 기대할 수 없습니다.</div></details>
   <details><summary>오늘 점수와 어제 등급이 왜 다른가요?</summary><div class="faq-a">거래일이 바뀌면 종가·거래량이 바뀌고, 그러면 6개 피처의 z점수와 최종 점수가 함께 바뀝니다. 등급 경계 자체는 고정이지만 점수가 경계를 넘나들 때 등급이 바뀌며, 티어보드의 "등급 변동"은 전일 종가 대비 등급이 바뀐 ETF를 보여 줍니다.</div></details>
   <details><summary>보수율이 낮은 ETF가 무조건 유리한가요?</summary><div class="faq-a">보수율은 가치 축(전체의 1.66%)과 비용 관리에 중요하지만, 등급의 대부분은 추세와 거래량 흐름이 결정합니다. 비용이 싸도 추세가 무너진 ETF는 C가 되고, 비용이 조금 높아도 추세와 흐름이 강하면 높은 등급을 받습니다.</div></details>
   <details><summary>레버리지 ETF는 왜 S·A를 받지 못하나요?</summary><div class="faq-a">레버리지·인버스는 원점수로 S·A에 해당할 수 있지만 변동성 감쇠와 60거래일 기준 −33~−51%의 하위 10% 손실 때문에 표시 등급을 최대 B로 제한합니다. 원점수와 상한 적용 여부는 카드의 "최대 B등급 상한 · B상한 적용" 배지와 지표에서 확인할 수 있습니다.</div></details>
@@ -311,7 +311,7 @@ final score = clip(0.95 × TrendFlow + 0.05 × aux, 0, 100)     → rounded to o
     <tr><td>Korea Leveraged · Inverse</td><td class="num">77.34</td><td class="num">56.76</td><td class="num">30.18</td><td>KODEX 200</td></tr>
   </tbody>
 </table></div>
-<div class="callout info"><b>Fixed thresholds mean today's distribution can shift.</b> The cut-offs come from the training distribution (top 15% / 35% / 65% percentiles), but when the market is weak, fewer ETFs reach S and A and more fall to C. As of 2026-12-28 the US market showed S 8 · A 13 · B 27 · C 72 and Korea S 0 · A 3 · B 11 · C 46 — more C grades than usual. That is the tier saying where an ETF's trend sits today relative to a multi-year baseline. Today's distribution and tier movers are on the <a href="/etf/">ETF tier board</a>.</div>
+<div class="callout info"><b>Fixed thresholds mean today's distribution can shift.</b> The cut-offs are fixed absolute score thresholds taken from the training distribution (15th / 35th / 65th percentile percentiles), but when the market is weak, fewer ETFs reach S and A and more fall to C. As of 2026-12-28 the US market showed S 8 · A 13 · B 27 · C 72 and Korea S 0 · A 3 · B 11 · C 46 — more C grades than usual. That is the tier saying where an ETF's trend sits today relative to a multi-year baseline. Today's distribution and tier movers are on the <a href="/etf/">ETF tier board</a>.</div>
 
 <h2 id="leverage">5. Leveraged and inverse ETFs — volatility decay and the tier-B cap</h2>
 <p>Leveraged and inverse ETFs are built to follow 2–3 times the index's daily move, so their scores can look high while a trend runs. But once direction turns, <b>volatility decay</b> makes the loss far larger than the index's. A 3x fund whose index gains 10% one day and loses 9.09% the next ends flat (100), while the fund goes (1+0.30)×(1−0.273) = 0.945, a <b>−5.5%</b> loss. A 2x fund under the same path is (1+0.2)×(1−0.1818) = 0.9818, <b>−1.8%</b>. The longer the sideways market, the more this compounds.</p>
@@ -392,7 +392,7 @@ bottom 10% = average of the weakest 10% of settled returns</div>
 
 <h2 id="faq">12. Frequently asked questions</h2>
 <div class="faq">
-  <details><summary>Why do bond ETFs rarely get an S?</summary><div class="faq-a">The bond thresholds (S 65.84) come from the training distribution of bond ETFs compared only with each other. Bond funds move little, so scores cluster and only the top 15% reach S. As of 2026-12-28 Korea bonds &amp; cash had no S and three A grades. A bond S means “strongest among bond ETFs”, not equity-like returns.</div></details>
+  <details><summary>Why do bond ETFs rarely get an S?</summary><div class="faq-a">The bond thresholds (S 65.84) are fixed absolute score cut-offs taken from the 15th percentile of the bond ETFs compared only with each other. Bond funds move little, so scores cluster and only the top 15% reach S. As of 2026-12-28 Korea bonds &amp; cash had no S and three A grades. A bond S means “strongest among bond ETFs”, not equity-like returns.</div></details>
   <details><summary>Why did a score change from yesterday?</summary><div class="faq-a">A new trading day brings new closes and volumes, which change the six feature z-scores and the final score. Thresholds stay fixed, but a score crossing a threshold changes the tier — the board's “tier movers” list shows exactly which ETFs moved versus the previous close.</div></details>
   <details><summary>Is a cheaper ETF always better?</summary><div class="faq-a">Expense ratio matters for cost and feeds the value axis (1.66% of the total), but trend and flow decide most of the score. A cheap ETF with a broken trend is C; a slightly pricier one with a strong trend and flow can rank high.</div></details>
   <details><summary>Why can't leveraged ETFs get S or A?</summary><div class="faq-a">Leveraged and inverse funds can score in S/A on the raw formula, but volatility decay and bottom-10% losses of −33% to −51% over 60 days cap the displayed tier at B. The raw grade and the cap are visible in the “Capped at tier B · B cap applied” badges.</div></details>

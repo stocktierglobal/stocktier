@@ -20,12 +20,19 @@ from html.parser import HTMLParser
 ROOT = os.path.dirname(os.path.abspath(__file__))
 if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
+_SRC = os.path.join(ROOT, "src")
+if _SRC not in sys.path:
+    sys.path.insert(0, _SRC)
 import etf_universe as U  # noqa: E402
+import langsplit  # noqa: E402
 
 SITE = os.path.join(ROOT, "site")
 ETF = os.path.join(SITE, "etf")
 DATA = os.path.join(ETF, "data")
+I18N_DIR = os.path.join(DATA, "i18n")
 DOMAIN = "https://stocktierglobal.com"
+ADSENSE = ('<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5013525445530690" '
+           'crossorigin="anonymous"></script>')
 GA4 = """<!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-6FMZCMGSNY"></script>
 <script>
@@ -147,9 +154,9 @@ PY = {
     "m_pos250": {"ko": "250일 범위 위치", "en": "250D range position", "ja": "250日レンジ内位置", "zh": "250日区间位置", "id": "Posisi rentang 250 hari"},
     "m_rsi": {"ko": "RSI(14)", "en": "RSI(14)", "ja": "RSI(14)", "zh": "RSI(14)", "id": "RSI(14)"},
     "m_atr": {"ko": "ATR(14)", "en": "ATR(14)", "ja": "ATR(14)", "zh": "ATR(14)", "id": "ATR(14)"},
-    "m_volratio": {"ko": "거래량 비율", "en": "Volume ratio", "ja": "出来高比率", "zh": "成交量比", "id": "Rasio volume"},
+    "m_volratio": {"ko": "당일 거래량 ÷ 20일 평균", "en": "Today's volume ÷ 20D average", "ja": "当日出来高 ÷ 20日平均", "zh": "当日成交量 ÷ 20日均量", "id": "Volume hari ini ÷ rata-rata 20 hari"},
     "m_ma200": {"ko": "200일선", "en": "200D MA", "ja": "200日線", "zh": "200日线", "id": "MA 200 hari"},
-    "m_of20": {"ko": "20일 평균 대비", "en": "vs 20D average", "ja": "20日平均比", "zh": "相对20日均量", "id": "vs rata-rata 20 hari"},
+    "m_of20": {"ko": "20일 평균 = 1.00x", "en": "20D average = 1.00x", "ja": "20日平均 = 1.00x", "zh": "20日均量 = 1.00x", "id": "rata-rata 20 hari = 1.00x"},
     "m_above": {"ko": "200일선 위", "en": "above 200D", "ja": "200日線上", "zh": "200日线上方", "id": "di atas 200 hari"},
     "m_below": {"ko": "200일선 아래", "en": "below 200D", "ja": "200日線下", "zh": "200日线下方", "id": "di bawah 200 hari"},
     "abv_above": {"ko": "위", "en": "above", "ja": "上", "zh": "上方", "id": "di atas"},
@@ -179,18 +186,18 @@ PY = {
     "movers_down": {"ko": "하향", "en": "down", "ja": "降格", "zh": "下调", "id": "turun"},
     "movers_empty": {"ko": "전일 대비 등급이 바뀐 ETF가 없습니다.", "en": "No tier changes versus the previous close.", "ja": "前日比でティアが変わったETFはありません。", "zh": "较前一交易日无分级变动。", "id": "Tidak ada perubahan tier dibanding penutupan sebelumnya."}, 
     "idx_grade": {"ko": "지수 추세 등급", "en": "index trend grade", "ja": "指数トレンド評価", "zh": "指数趋势分级", "id": "tier tren indeks"},
-    "rb_note": {"ko": "±2×ATR(14)% · 표시용", "en": "±2×ATR(14)% · visual only", "ja": "±2×ATR(14)% · 表示用", "zh": "±2×ATR(14)% · 仅作参考", "id": "±2×ATR(14)% · visual saja"},
+    "rb_note": {"ko": "2×ATR(14)% 기준 · 하방·상단 비대칭 가능 · 표시용", "en": "2×ATR(14)% band · downside / upside can differ · visual only", "ja": "2×ATR(14)%基準・下値と上値は異なる場合あり・表示用", "zh": "基于2×ATR(14)% · 下行与上行可不同 · 仅作参考", "id": "berbasis 2×ATR(14)% · bawah/atas bisa berbeda · visual saja"},
     "rb_exit": {"ko": "하방 이탈", "en": "Downside ref", "ja": "下値参考", "zh": "下行参考", "id": "Referensi bawah"},
     "rb_sup": {"ko": "지지 참고대", "en": "Support zone", "ja": "サポート参考帯", "zh": "支撑参考区", "id": "Zona support"},
     "rb_now": {"ko": "현재가", "en": "Now", "ja": "現在値", "zh": "现价", "id": "Harga"},
     "rb_res": {"ko": "상단 저항", "en": "Resistance", "ja": "上値抵抗", "zh": "上方阻力", "id": "Resistance"},
     "rb_base": {"ko": "기준", "en": "Base", "ja": "基準", "zh": "基准", "id": "Dasar"},
     "rb_avg": {"ko": "평균 {v}", "en": "Avg {v}", "ja": "平均 {v}", "zh": "均值 {v}", "id": "Rata-rata {v}"},
-    "rb_info": {"ko": "하방 이탈·상단 저항 = 종가 ±clip(2×ATR(14)%, 2%, 12%) · 지지 참고대 하단이 이 기준선보다 아래면 하방 이탈은 지지 참고대 하단 × (1 − 같은 폭) · 지지 참고대 = 20일 최저 ~ 볼린저 하단. 레인지 바는 표시용 참고선이며 성적표 정산에는 쓰지 않습니다.",
-                "en": "Downside ref / resistance = close ± clip(2×ATR(14)%, 2%, 12%); if the support zone's lower bound sits below that line, the downside ref = support-zone low × (1 − same band) · support zone = 20-day low to lower Bollinger band. The range bar is a visual reference only and is not used to settle the track record.",
-                "ja": "下値参考・上値抵抗 = 終値 ±clip(2×ATR(14)%, 2%, 12%) · サポート参考帯の下限がその線より下にある場合、下値参考はサポート参考帯の下限 × (1 − 同じ幅) · サポート参考帯 = 20日安値〜ボリンジャー下限。レンジバーは表示用の参考線で、実績の精算には使いません。",
-                "zh": "下行参考·上方阻力 = 收盘价 ±clip(2×ATR(14)%, 2%, 12%) · 若支撑参考区下沿位于该线下方，下行参考 = 支撑参考区下沿 × (1 − 相同幅度) · 支撑参考区 = 20日最低价至布林带下轨。区间条仅为展示参考，不用于战绩结算。",
-                "id": "Referensi bawah / resistance = penutupan ± clip(2×ATR(14)%, 2%, 12%) · jika batas bawah zona support berada di bawah garis tersebut, referensi bawah = batas bawah zona support × (1 − rentang yang sama) · zona support = terendah 20 hari hingga lower Bollinger. Bilah rentang hanya referensi visual dan tidak dipakai untuk penyelesaian rekam jejak."},
+    "rb_info": {"ko": "하방 이탈·상단 저항은 종가에서 각각 ATR(14)의 2배 폭(최소 2%, 최대 12%로 제한)을 빼거나 더해 계산합니다 — 폭의 상한은 같지만 지지 참고대 하단이 하방 이탈선보다 아래면 하방 이탈 = 지지 참고대 하단 × (1 − 같은 폭)이 되어 하방·상단 폭이 비대칭으로 나타납니다 · 지지 참고대 = 20일 최저 ~ 볼린저 하단. 레인지 바는 표시용 참고선이며 성적표 정산에는 쓰지 않습니다.",
+                "en": "Downside ref and resistance are the close minus / plus a 2×ATR(14)% width (clipped to 2–12%). The cap is the same on both sides, but when the support zone's lower bound sits below the downside line the downside ref becomes support-zone low × (1 − same width), so the downside and upside widths shown on the bar are asymmetric · support zone = 20-day low to lower Bollinger band. The range bar is a visual reference only and is not used to settle the track record.",
+                "ja": "下値参考・上値抵抗は終値から ATR(14) の2倍幅（最小2%・最大12%にクリップ）を引く／足して計算します。上限は同じですが、サポート参考帯の下限が下値参考線より下にある場合、下値参考はサポート参考帯の下限 × (1 − 同じ幅) となり、下値と上値の幅が非対称になります · サポート参考帯 = 20日安値〜ボリンジャー下限。レンジバーは表示用の参考線で、実績の精算には使いません。",
+                "zh": "下行参考与上方阻力分别以收盘价减去／加上 2×ATR(14)% 的幅度（限制在 2–12%）计算。上下限相同，但若支撑参考区下沿位于下行参考线下方，下行参考 = 支撑参考区下沿 × (1 − 相同幅度)，因此区间条上显示的下行与上行幅度并不对称 · 支撑参考区 = 20日最低价至布林带下轨。区间条仅为展示参考，不用于战绩结算。",
+                "id": "Referensi bawah dan resistance dihitung dari penutupan dikurangi / ditambah lebar 2×ATR(14)% (dibatasi 2–12%). Batasnya sama di kedua sisi, tetapi jika batas bawah zona support berada di bawah garis referensi bawah, referensi bawah = batas bawah zona support × (1 − lebar yang sama) sehingga lebar bawah dan atas pada bilah tampak tidak simetris · zona support = terendah 20 hari hingga lower Bollinger. Bilah rentang hanya referensi visual dan tidak dipakai untuk penyelesaian rekam jejak."},
     "ext_tv": {"ko": "TradingView 차트", "en": "TradingView chart", "ja": "TradingView チャート", "zh": "TradingView 图表", "id": "Grafik TradingView"},
     "ext_yh": {"ko": "Yahoo Finance 시세", "en": "Yahoo Finance quote", "ja": "Yahoo Finance 相場", "zh": "Yahoo Finance 行情", "id": "Kutipan Yahoo Finance"},
     "ext_aria": {"ko": "외부 차트·시세 보기", "en": "Open external chart & quote", "ja": "外部チャート・相場を見る", "zh": "查看外部图表与行情", "id": "Buka grafik & kuotasi eksternal"},
@@ -229,11 +236,11 @@ PY = {
                 "ja": "長期トレンド：終値は200日線の{abv}・250日高安レンジの{pos}%位置・50日線は200日線の{a50txt} → トレンドスコア {trend}。",
                 "zh": "长期趋势：收盘价位于200日线{abv} · 250日区间{pos}%位置 · 50日线位于200日线{a50txt} → 趋势分 {trend}。",
                 "id": "Tren jangka panjang: penutupan {abv} MA 200 hari · posisi {pos}% rentang 250 hari · MA 50 {a50txt} MA 200 → skor tren {trend}."},
-    "p_flow": {"ko": "거래량·대금 흐름: 5/20일 거래량 비 {vr5} · 거래대금 추세 {tvt} · 당일 거래량 비 {dayvol} (그룹 일별 중앙값 대비) → 흐름 점수 {flow}.",
-               "en": "Volume & turnover flow: 5d/20d volume ratio {vr5} · turnover trend {tvt} · today's volume ratio {dayvol} (vs the group median) → flow score {flow}.",
-               "ja": "出来高・売買代金の流れ：5/20日出来高比 {vr5}・売買代金トレンド {tvt}・当日出来高比 {dayvol}（グループ中央値比）→ 流れスコア {flow}。",
-               "zh": "成交量·成交额流向：5/20日量比 {vr5} · 成交额趋势 {tvt} · 当日量比 {dayvol}（相对组内中位数）→ 流向分 {flow}。",
-               "id": "Arus volume & nilai: rasio volume 5/20 hari {vr5} · tren nilai {tvt} · rasio volume hari ini {dayvol} (vs median grup) → skor arus {flow}."},
+    "p_flow": {"ko": "거래량·대금 흐름(점수용 상대값): 5/20일 거래량 비 {vr5} · 거래대금 추세 {tvt} · 당일 상대거래량 {dayvol} (각각 당일 그룹 중앙값 ÷) → 흐름 점수 {flow}.",
+               "en": "Volume & turnover flow (score inputs, each divided by the group's daily median): 5d/20d volume ratio {vr5} · turnover trend {tvt} · today's relative volume {dayvol} → flow score {flow}.",
+               "ja": "出来高・売買代金の流れ（スコア用相対値・当日グループ中央値で除算）：5/20日出来高比 {vr5}・売買代金トレンド {tvt}・当日の相対出来高 {dayvol} → 流れスコア {flow}。",
+               "zh": "成交量·成交额流向（评分用相对值，分别除以当日组内中位数）：5/20日量比 {vr5} · 成交额趋势 {tvt} · 当日相对成交量 {dayvol} → 流向分 {flow}。",
+               "id": "Arus volume & nilai (input skor, masing-masing dibagi median harian grup): rasio volume 5/20 hari {vr5} · tren nilai {tvt} · volume relatif hari ini {dayvol} → skor arus {flow}."},
     "p_rs": {"ko": "지수({bench}) 대비 10일 {ex10}%p · 20일 {ex20}%p · RSI(14) {rsi} → 상대강도 {rs} · 모멘텀 {mom}.",
              "en": "Versus {bench}: 10-day {ex10}pp · 20-day {ex20}pp · RSI(14) {rsi} → relative strength {rs} · momentum {mom}.",
              "ja": "指数({bench})比 10日 {ex10}%p・20日 {ex20}%p・RSI(14) {rsi} → 相対強度 {rs}・モメンタム {mom}。",
@@ -244,11 +251,11 @@ PY = {
               "ja": "信託報酬 {fee}・配当利回り {dy} → バリュースコア {val}（同資産クラス内の報酬・配当順位）。",
               "zh": "费率 {fee} · 股息率 {dy} → 估值分 {val}（同资产类别内费率与股息排名）。",
               "id": "Rasio biaya {fee} · imbal hasil {dy} → skor valuasi {val} (peringkat biaya & dividen di kelas aset)."},
-    "p_range": {"ko": "참고 범위: 하방 이탈 {low} ~ 상단 저항 {high} (±{band}%, 2×ATR 기준) · 지지 참고대 {slo}~{shi} (20일 최저~볼린저 하단).",
-                "en": "Reference range: downside ref {low} — resistance {high} (±{band}%, 2×ATR) · support zone {slo}–{shi} (20-day low to lower Bollinger).",
-                "ja": "参考レンジ：下値参考 {low}〜上値抵抗 {high}（±{band}%, 2×ATR）・サポート参考帯 {slo}〜{shi}（20日安値〜ボリンジャー下限）。",
-                "zh": "参考区间：下行参考 {low} ~ 上方阻力 {high}（±{band}%, 2×ATR）· 支撑参考区 {slo}~{shi}（20日最低至布林带下轨）。",
-                "id": "Rentang referensi: referensi bawah {low} — resistance {high} (±{band}%, 2×ATR) · zona support {slo}–{shi} (terendah 20 hari hingga lower Bollinger)."},
+    "p_range": {"ko": "참고 범위: 하방 이탈 {low} ~ 상단 저항 {high} (ATR(14) 2배 폭 {band}% 기준 · 하방·상단 비대칭 가능) · 지지 참고대 {slo}~{shi} (20일 최저~볼린저 하단).",
+                "en": "Reference range: downside ref {low} — resistance {high} (2×ATR(14) width {band}% · downside and upside can differ) · support zone {slo}–{shi} (20-day low to lower Bollinger).",
+                "ja": "参考レンジ：下値参考 {low}〜上値抵抗 {high}（ATR(14) 2倍幅 {band}%基準・下値と上値は異なる場合あり）・サポート参考帯 {slo}〜{shi}（20日安値〜ボリンジャー下限）。",
+                "zh": "参考区间：下行参考 {low} ~ 上方阻力 {high}（基于2×ATR(14)幅度 {band}% · 下行与上行可不同）· 支撑参考区 {slo}~{shi}（20日最低至布林带下轨）。",
+                "id": "Rentang referensi: referensi bawah {low} — resistance {high} (lebar 2×ATR(14) {band}% · bawah dan atas bisa berbeda) · zona support {slo}–{shi} (terendah 20 hari hingga lower Bollinger)."},
     "p_bond": {"ko": "채권형 내 상대 등급: 금리 방향과 신용 스프레드에 민감해 다른 자산군과 수익률 절대 수준이 다릅니다.",
                "en": "Asset-class relative: bond ETFs are driven by rate direction and credit spreads, so their absolute return level differs from equity ETFs.",
                "ja": "債券内の相対評価：金利方向と信用スプレッドに敏感で、他資産クラスとはリターンの絶対水準が異なります。",
@@ -420,10 +427,22 @@ def fmt_aum(v, cur):
 # ---------------------------------------------------------------------------
 # 공통 HTML 조각
 # ---------------------------------------------------------------------------
-def head_html(title, desc, canonical, boot, og_title=None, og_desc=None, page_type="website", og_type=None):
+def i18n_key(*parts):
+    return re.sub(r"[^a-z0-9]+", "-", "-".join(str(p) for p in parts).lower()).strip("-")
+
+
+def split_and_write(html_text, key):
+    """EN 기본 HTML + 타 언어 JSON (/etf/data/i18n/{key}.json)으로 분리한다."""
+    new_html, tr, stats = langsplit.split_html(html_text)
+    langsplit.write_json(os.path.join(I18N_DIR, key + ".json"), tr)
+    return new_html, stats
+
+
+def head_html(title, desc, canonical, boot, og_title=None, og_desc=None, page_type="website", og_type=None, i18n=None):
     boot_json = json.dumps(boot, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     ogt = esc(og_title or title)
     ogd = esc(og_desc or desc)
+    i18n_meta = f'\n<meta name="etf-i18n" content="/etf/data/i18n/{esc(i18n)}.json">' if i18n else ""
     return f"""<!DOCTYPE html>
 <html lang="en" data-lang="en" data-theme="light" data-theme-default="light">
 <head>
@@ -433,6 +452,7 @@ def head_html(title, desc, canonical, boot, og_title=None, og_desc=None, page_ty
 <meta name="theme-color" content="#F5F2EB">
 {THEME_EARLY}
 {GA4}
+{ADSENSE}
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}">
 <link rel="canonical" href="{esc(canonical)}">
@@ -458,7 +478,7 @@ def head_html(title, desc, canonical, boot, og_title=None, og_desc=None, page_ty
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2">
 <link rel="stylesheet" href="/etf/assets/etf.css">
 <script defer src="/etf/assets/etf.js"></script>
-<script id="etf-boot" type="application/json">{boot_json}</script>
+<script id="etf-boot" type="application/json">{boot_json}</script>{i18n_meta}
 </head>
 <body>"""
 
@@ -701,9 +721,52 @@ def range_bar_html(item):
 
 
 # ---------------------------------------------------------------------------
+# P0-1 초기 HTML 프리렌더 (JS 실행 전 크롤러에도 내용이 보이는 정적 요약)
+# ---------------------------------------------------------------------------
+ETF_MARKET_EN = {"US": "United States", "AU": "Australia", "CA": "Canada", "HK": "Hong Kong", "EU": "Europe (incl. UK/CH)",
+                 "IN": "India", "JP": "Japan", "KR": "Korea", "TW": "Taiwan"}
+
+
+def _us_date(iso):
+    mm = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+    try:
+        y, m, d = str(iso)[:10].split("-")
+        return f"{mm[int(m) - 1]} {int(d)}, {y}"
+    except Exception:  # noqa: BLE001
+        return str(iso or "")
+
+
+def etf_home_prerender(markets):
+    order = ["US", "KR", "AU", "CA", "HK", "EU", "IN", "JP", "TW"]
+    order = [k for k in order if k in markets]
+    total = sum(len(markets[k]["stocks"]) for k in order)
+    dates = " · ".join(f"{k} {_us_date(markets[k]['meta'].get('base_date'))}" for k in order)
+    out = ['<section class="prerender" id="etfPrerender" aria-label="StockTier ETF daily tier summary">',
+           '<p class="pr-kicker">STOCKTIER ETF · DAILY TIER SUMMARY</p>',
+           f'<h2>StockTier ETF today — {total} ETFs across {len(order)} markets</h2>',
+           f'<p class="pr-asof">Latest regular-session close: {esc(dates)}</p>',
+           '<p>Every ETF is scored 0–100 daily with the same v8 TrendFlow (var. A 95:5) engine inside its own asset class, then graded S · A · B · C by fixed absolute score cut-offs per asset class. '
+           'Leveraged and inverse ETFs are capped at grade B. Reference range lines (downside ref · support zone · resistance) are ATR-based, not symmetric.</p>',
+           '<table class="pr-table"><thead><tr><th>Market</th><th>Close date</th><th>ETFs</th><th>S</th><th>A</th><th>B</th><th>C</th><th>Top S-tier ETFs</th></tr></thead><tbody>']
+    for mk in order:
+        d = markets[mk]
+        ss = d["stocks"]
+        cnt = {g: sum(1 for x in ss if x.get("grade") == g) for g in ("S", "A", "B", "C")}
+        top = sorted([x for x in ss if x.get("grade") == "S"], key=lambda x: -(float(x.get("score") or 0)))[:4]
+        links = ", ".join(f'<a href="/etf/{mk.lower()}/{esc(x["ticker"])}/">{esc(x["ticker"])}</a>' for x in top) or "—"
+        out.append(f'<tr><td>{esc(ETF_MARKET_EN.get(mk, mk))}</td><td>{esc(_us_date(d["meta"].get("base_date")))}</td><td>{len(ss)}</td>'
+                   f'<td>{cnt["S"]}</td><td>{cnt["A"]}</td><td>{cnt["B"]}</td><td>{cnt["C"]}</td><td>{links}</td></tr>')
+    out.append('</tbody></table>')
+    out.append('<p class="pr-more"><a href="/etf/track-record/">ETF Track Record</a> · <a href="/etf/methodology/">Methodology</a> · '
+               '<a href="/etf/calculator/">Compound &amp; Tax Calculator</a> · <a href="/">Stock tier board</a></p>')
+    out.append('</section>')
+    return "\n".join(out)
+
+
+# ---------------------------------------------------------------------------
 # 홈 /etf/
 # ---------------------------------------------------------------------------
-def build_home(boot, counts=None):
+def build_home(boot, counts=None, prerender=None):
     counts = counts or {}
     total = sum(counts.values()) if counts else 535
     mk_txt = "US 120 · KR 60 · AU 50 · CA 50 · HK 30 · EU 60 · IN 45 · JP 60 · TW 60"
@@ -730,7 +793,7 @@ def build_home(boot, counts=None):
   <a class="tr-shortcut" id="trShortcut" href="track-record/" hidden></a>
   <section id="moversBox" aria-label="Tier movers"></section>
   <div class="result-line"><span id="resultLine"></span><div class="sort-switch" id="etfSort" role="group" aria-label="Sort"></div></div>
-  <div class="tier-board" id="grid"><div class="loading"><img class="ld-logo" src="/logo.png" alt="" width="60" height="60" decoding="async"><span>{sp('loading_etf')}</span></div></div>
+  <div class="tier-board" id="grid">{prerender or ('<div class="loading"><img class="ld-logo" src="/logo.png" alt="" width="60" height="60" decoding="async"><span>' + sp("loading_etf") + '</span></div>')}</div>
   {newsletter_html()}
   {disclaimer_html()}
   {footer_html()}
@@ -739,8 +802,10 @@ def build_home(boot, counts=None):
 </html>"""
     os.makedirs(ETF, exist_ok=True)
     p = os.path.join(ETF, "index.html")
+    full = head_html(title, desc, canonical, boot, i18n="home") + body
+    full, _st = split_and_write(full, "home")
     with open(p, "w", encoding="utf-8") as f:
-        f.write(head_html(title, desc, canonical, boot) + body)
+        f.write(full)
     return p
 
 
@@ -1009,8 +1074,11 @@ def detail_page(item, market_data, boot):
     d = os.path.join(ETF, mkl, tk)
     os.makedirs(d, exist_ok=True)
     p = os.path.join(d, "index.html")
+    key = i18n_key(mkl, tk)
+    full = head_html(title, desc, url, boot, og_type="article", i18n=key) + body
+    full, _st = split_and_write(full, key)
     with open(p, "w", encoding="utf-8") as fh:
-        fh.write(head_html(title, desc, url, boot, og_type="article") + body)
+        fh.write(full)
     return p
 
 
@@ -1028,6 +1096,47 @@ def track_page(tr, boot):
     payload = dict(tr)
     payload["i18n"] = TR_I18N
     tr_json = json.dumps(payload, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    # P0-1 초기 HTML 프리렌더 — EN 요약(etf.js 가 로드되면 같은 컨테이너를 다시 렌더한다)
+    _en = TR_I18N.get("en") or {}
+    _o = (tr.get("summary") or {}).get("overall") or {}
+    _bg = (tr.get("summary") or {}).get("by_grade") or {}
+    _md = tr.get("market_dates") or {}
+    _dates = sorted([v for v in _md.values() if v])
+    _range = (f"{_us_date(_dates[0])} ~ {_us_date(_dates[-1])}" if _dates and _dates[0] != _dates[-1] else _us_date(_dates[0] if _dates else ""))
+    _wl = int(_o.get("win") or 0) + int(_o.get("loss") or 0)
+    _wr = "—" if _o.get("win_rate") is None else f"{float(_o['win_rate']):.1f}%"
+    _win_val = esc(_en.get("kpiWinRateAccum") or "Accumulating") if _wl < 20 else esc(_wr)
+    _win_sub = (_en.get("kpiWinRateNone") if _wl == 0 else (_en.get("kpiWinRateAccumSub", "") if _wl < 20 else _en.get("kpiWinRateSub", ""))).format(w=int(_o.get("win") or 0), l=int(_o.get("loss") or 0), wl=_wl)
+    _ac = _o.get("avg_return_closed")
+    _avg_val = esc(_en.get("kpiAvgClosedAccum") or "Accumulating") if (_ac is not None and _wl < 20) else ("–" if _ac is None else f"{float(_ac):+.2f}%")
+    _avg_sub = esc(_en.get("kpiAvgClosedAccumSub", "").format(n=_wl, v=("–" if _ac is None else f"{float(_ac):+.2f}%")))
+    _ao = _o.get("avg_return_open")
+    def _kpi(lab, val, sub):
+        return f'<div class="tr-kpi"><div class="tk">{esc(lab)}</div><div class="tv">{val}</div><div class="ts">{esc(sub)}</div></div>'
+    pre_kpis = "".join([
+        _kpi(_en.get("kpiTotal", "Total study cases"), esc(str(int(_o.get("total") or 0))), "S {0} · A {1} · B {2} · C {3}".format(*[(_bg.get(g) or {}).get("total", 0) for g in ("S", "A", "B", "C")])),
+        _kpi(_en.get("kpiClosed", "Closed"), esc(str(int(_o.get("closed") or 0))), str(_en.get("kpiClosedExpired", "") or "")),
+        _kpi(_en.get("kpiOpen", "Open (OPEN)"), esc(str(int(_o.get("open") or 0))), _en.get("kpiOpenSub", "")),
+        _kpi(_en.get("kpiWinRate", "Upper-bound reach rate (closed)"), _win_val, _win_sub),
+        _kpi(_en.get("kpiAvgClosed", "Avg return (closed)"), _avg_val, _avg_sub),
+        _kpi(_en.get("kpiAvgOpen", "Avg return (open)"), ("–" if _ao is None else f"{float(_ao):+.2f}%"), _en.get("kpiOpenSub", "")),
+    ])
+    pre_meta = "".join(f'<span class="pill">{esc(x)}</span>' for x in [
+        _en.get("metaUpdated", "Last updated {when}").format(when=tr.get("generated_label") or tr.get("generated_at") or "–"),
+        _en.get("metaBasis", "Market data {range}").format(range=_range),
+        (_en.get("metaScanned", "{n} ETFs scanned").format(n=(tr.get("universe") or {}).get("total")) if (tr.get("universe") or {}).get("total") else None),
+    ] if x)
+    pre_banner = esc(_en.get("banner", "Collecting and settling daily in real time since {start} (Forward Test · {expire}-day expiry · {lev}-day for leveraged/inverse)").format(
+        start=_us_date(tr.get("start_date") or "–"), expire=int(tr.get("expire_days") or 120), lev=int(tr.get("leverage_expire_days") or 60)))
+    _sigs = sorted((tr.get("signals") or []), key=lambda x: (str(x.get("entry_date") or ""), str(x.get("market") or "")), reverse=True)[:12]
+    pre_rows = []
+    for _s in _sigs:
+        _mk = str(_s.get("market") or "").lower()
+        _ret = _s.get("return_pct")
+        pre_rows.append(f'<div class="tr-row"><a href="/etf/{esc(_mk)}/{esc(_s.get("ticker"))}/"><b>{esc(_s.get("ticker"))}</b></a> · {esc((_s.get("names") or {}).get("en") or "")} · '
+                        f'{esc(_s.get("grade"))} {fmt_score(_s.get("score"))} · {esc(str(_s.get("status") or ""))} · entry {esc(_us_date(_s.get("entry_date")))} · '
+                        f'{("—" if _ret is None else f"{float(_ret):+.2f}%")}</div>')
+    pre_list = "".join(pre_rows)
     search_svg = ('<svg class="tr-search-ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" '
                   'stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/>'
                   '<path d="M20 20l-3.6-3.6"/></svg>')
@@ -1035,21 +1144,21 @@ def track_page(tr, boot):
 {header_html(active='track', spans=True)}
 <main class="tr-main">
   <section class="hero tr-hero">
-    <div class="kicker" id="trEyebrow"></div>
-    <h1 id="trHeroTitle"></h1>
-    <p class="lead" id="trHeroLead"></p>
-    <div class="hero-meta" id="trHeroMeta"></div>
+    <div class="kicker" id="trEyebrow">{esc(_en.get("eyebrow", ""))}</div>
+    <h1 id="trHeroTitle">{esc(_en.get("heroTitle", ""))}</h1>
+    <p class="lead" id="trHeroLead">{esc(_en.get("heroLead", ""))}</p>
+    <div class="hero-meta" id="trHeroMeta">{pre_meta}</div>
   </section>
 
   <div class="tr-banner" role="note">
     <span class="tr-live-dot" aria-hidden="true"></span>
-    <span id="trBannerText"></span>
+    <span id="trBannerText">{pre_banner}</span>
   </div>
   <div class="tr-state" id="trLoadState" role="status"></div>
 
   <section class="tr-sec" aria-labelledby="trKpiTitle">
     <h2 id="trKpiTitle" class="sr-only">Key figures</h2>
-    <div class="tr-kpis" id="trKpis"></div>
+    <div class="tr-kpis" id="trKpis">{pre_kpis}</div>
   </section>
 
   <section class="tr-sec" id="trCharts" aria-labelledby="trChartHeading">
@@ -1088,7 +1197,7 @@ def track_page(tr, boot):
     </div>
     <div class="tr-chips" id="trFilterChips" role="group"></div>
     <p class="tr-count" id="trListCount" aria-live="polite"></p>
-    <div class="tr-list" id="trListHost"></div>
+    <div class="tr-list" id="trListHost">{pre_list}</div>
     <button type="button" class="tr-more" id="trMore" hidden></button>
   </section>
 
@@ -1112,8 +1221,10 @@ def track_page(tr, boot):
     d = os.path.join(ETF, "track-record")
     os.makedirs(d, exist_ok=True)
     p = os.path.join(d, "index.html")
+    full = head_html(title, desc, url, boot, i18n="track") + body
+    full, _st = split_and_write(full, "track")
     with open(p, "w", encoding="utf-8") as fh:
-        fh.write(head_html(title, desc, url, boot) + body)
+        fh.write(full)
     return p
 
 
@@ -1203,7 +1314,7 @@ def build():
     removed_pages = cleanup_stale_pages(markets)
     if removed_pages:
         print(f"  정리: 유니버스 밖 상세 페이지 {removed_pages}개 디렉터리 삭제")
-    build_home(boot, {mk: len(markets[mk]["stocks"]) for mk in U.ACTIVE_MARKETS})
+    build_home(boot, {mk: len(markets[mk]["stocks"]) for mk in U.ACTIVE_MARKETS}, prerender=etf_home_prerender(markets))
     # track-record "new today" index for the home shortcut banner + 🎯 tile badges (main site build_site.py 와 동일 규칙)
     _md = tr.get("market_dates") or {}
     _new_keys = []
@@ -1233,7 +1344,26 @@ def build():
     print(f"  결과: {'ALL PASS' if ok else 'FAIL'}")
     if not ok:
         raise SystemExit(1)
+    import guard
+    guard.run_etf_guard()
     return {"pages": len(pages), "urls": len(urls), "ok": ok}
+
+
+def _load_pack(key):
+    try:
+        with open(os.path.join(I18N_DIR, key + ".json"), encoding="utf-8") as f:
+            return json.load(f) or {}
+    except Exception:  # noqa: BLE001
+        return {}
+
+
+def _pack_has_langs(pack, langs):
+    seen = set()
+    for k, v in pack.items():
+        if k.startswith("__") or not isinstance(v, dict):
+            continue
+        seen.update(v.keys())
+    return all(lg in seen for lg in langs)
 
 
 def validate(boot, markets, tr, urls):
@@ -1269,7 +1399,8 @@ def validate(boot, markets, tr, urls):
                 if m.group(1) in titles:
                     bad_title.append(tk)
                 titles[m.group(1)] = tk
-            if not all(f'data-lang="{lg}"' in txt for lg in LANGS):
+            pk = _load_pack(i18n_key(mkl, tk))
+            if 'data-i18n="' not in txt or not _pack_has_langs(pk, ("ko", "ja", "zh", "id")):
                 bad_lang.append(tk)
             if mk == "KR":
                 if '<h1 class="card-name kr">' not in txt or f'<div class="card-subname card-code">{tk}</div>' not in txt:
@@ -1299,7 +1430,7 @@ def validate(boot, markets, tr, urls):
     add(f"상세 페이지 {total}개 생성(canonical)", not missing and not bad_canon, f"파일 {total - len(missing)}/{total} · canonical 이상 {len(bad_canon)}")
     add("GA4 단일 삽입(G-6FMZCMGSNY)", not bad_ga, f"{total - len(bad_ga)}/{total}")
     add("고유 title · meta description", not bad_title, f"title {len(titles)}종 · 이상 {len(bad_title)}")
-    add("5개국어 정적 본문(ko·en·ja·zh·id data-lang)", not bad_lang, f"{total - len(bad_lang)}/{total}")
+    add("EN 기본 HTML + KO·JA·ZH·ID 언어팩(data-i18n · /etf/data/i18n/*.json)", not bad_lang, f"{total - len(bad_lang)}/{total}")
     add("H1(KR 종목명·코드 분리 · US 티커) · 등급 배지 · etf-item JSON 정합", not bad_h1 and not bad_grade and not bad_item,
         f"h1 {total - len(bad_h1)} · 등급 {total - len(bad_grade)} · JSON {total - len(bad_item)}")
     add("5대 통합 막대 5줄 · 감성 레인지 바(트랙 위 현재가 알약 1개 + 라벨 3개)", not bad_ubar and not bad_rb, f"막대 {total - len(bad_ubar)}/{total} · 레인지 바 {total - len(bad_rb)}/{total}")
@@ -1347,7 +1478,8 @@ def validate(boot, markets, tr, urls):
     movers_first = (htxt.find('id="moversBox"') < htxt.find('id="resultLine"') < htxt.find('id="grid"')) and htxt.find('id="moversBox"') >= 0
     add("홈 순서 본 사이트와 통일 (등급 변동 박스 위 → 종목 리스트 아래 · 분포 → 숏컷 → 변동 → 결과줄 → 보드)", movers_first, f"moversBox {htxt.find('id=\"moversBox\"')} < resultLine {htxt.find('id=\"resultLine\"')} < grid {htxt.find('id=\"grid\"')}")
     # 상단 전환 버튼 · LIVE 성적표 · 서브페이지 5종 + 개인정보처리방침 내비
-    nav_ok = all(x in htxt for x in ('class="brand-switch"', '주식 티어', 'class="tr-live"', 'tr-live-badge', '/etf/track-record/', '/etf/calculator/', '/etf/methodology/', '/etf/guides/', '/etf/glossary/', '/etf/about/', '/etf/contact/'))
+    home_pack = _load_pack("home")
+    nav_ok = all(x in htxt for x in ('class="brand-switch"', 'class="tr-live"', 'tr-live-badge', '/etf/track-record/', '/etf/calculator/', '/etf/methodology/', '/etf/guides/', '/etf/glossary/', '/etf/about/', '/etf/contact/')) and ('주식 티어' in json.dumps(home_pack, ensure_ascii=False))
     add("ETF 헤더 (브랜드 옆 [주식 티어 ↗] · 추적중 성적표 · 서브페이지 내비 5종)", nav_ok, "brand-switch · tr-live · method/guides/glossary/about/contact")
     try:
         bm = re.search(r'<script id="etf-boot" type="application/json">(.*?)</script>', htxt, re.S)
@@ -1360,7 +1492,7 @@ def validate(boot, markets, tr, urls):
     # 성적표
     tp = os.path.join(ETF, "track-record", "index.html")
     ttxt = open(tp, encoding="utf-8").read() if os.path.exists(tp) else ""
-    tr_ok = all(x in ttxt for x in ('id="etf-tr"', 'id="trKpis"', 'id="trCharts"', 'id="trChartMarket"', 'id="trChartGrade"', 'id="trModeToggle"', 'id="trDetails"', 'id="trSearch"', 'id="trSort"', 'id="trFilterChips"', 'id="trMore"', 'id="trReset"', 'id="trRules"', 'class="tr-banner"', 'class="tr-live-dot"', 'class="tr-kpis"', "data-lang=\"id\""))
+    tr_ok = all(x in ttxt for x in ('id="etf-tr"', 'id="trKpis"', 'id="trCharts"', 'id="trChartMarket"', 'id="trChartGrade"', 'id="trModeToggle"', 'id="trDetails"', 'id="trSearch"', 'id="trSort"', 'id="trFilterChips"', 'id="trMore"', 'id="trReset"', 'id="trRules"', 'class="tr-banner"', 'class="tr-live-dot"', 'class="tr-kpis"')) and _pack_has_langs(_load_pack("track"), ("ko", "ja", "zh", "id"))
     try:
         tm = re.search(r'<script id="etf-tr" type="application/json">(.*?)</script>', ttxt, re.S)
         tj = json.loads(tm.group(1).replace("<\\/", "</"))
@@ -1393,7 +1525,7 @@ def validate(boot, markets, tr, urls):
                      "buttondown.com/api/emails/embed-subscribe/stocktierdaily",
                      'id="calcI18n"')
     calc_missing = [x for x in calc_required if x not in ctxt]
-    calc_langs = all(f'data-lang="{lg}"' in ctxt for lg in LANGS)
+    calc_langs = ('data-i18n="' in ctxt) and _pack_has_langs(_load_pack("calculator"), ("ko", "ja", "zh", "id"))
     calc_h1 = ctxt.count("<h1") == 1
     calc_title = bool(re.search(r"<title>(.*?)</title>", ctxt)) and (re.search(r"<title>(.*?)</title>", ctxt).group(1) not in titles)
     calc_nav = all('/etf/calculator/' in open(f, encoding="utf-8").read() for f in (hp, tp, os.path.join(ETF, "us", markets["US"]["stocks"][0]["ticker"], "index.html")))

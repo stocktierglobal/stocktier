@@ -691,7 +691,7 @@ def build_calculator(boot):
     title = "ETF Compound & Tax Calculator — Compounding, Dividend Reinvestment & Tax-Advantaged Accounts | StockTier ETF"
     desc = ("ETF compounding and dividend-reinvestment simulator, plus a guide to tax-advantaged accounts in the US (Roth IRA, Traditional IRA, 401k), "
             "Korea (ISA, pension savings, IRP), Japan (NISA) and Canada (TFSA, RRSP). See the after-tax balance and cumulative asset curve in five languages.")
-    head = B.head_html(title, desc, CALC_URL, boot)
+    head = B.head_html(title, desc, CALC_URL, boot, i18n="calculator")
     extra_head = ('<link rel="stylesheet" href="/etf/assets/calculator.css">\n'
                   '<script defer src="/etf/assets/calculator.js"></script>')
     head = head.replace("</head>", extra_head + "\n</head>")
@@ -859,11 +859,12 @@ def build_calculator(boot):
 </body>
 </html>'''
 
+    full, _st = B.split_and_write(head + body, "calculator")
     d = os.path.join(ETF, "calculator")
     os.makedirs(d, exist_ok=True)
     p = os.path.join(d, "index.html")
     with open(p, "w", encoding="utf-8") as fh:
-        fh.write(head + body)
+        fh.write(full)
     return p
 
 
