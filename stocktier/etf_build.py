@@ -703,12 +703,12 @@ def detail_page(item, market_data, boot):
     if atr_pct is not None:
         lvl = "high" if float(atr_pct) >= 6 else ("medium" if float(atr_pct) >= 3 else "low")
         vkey = {"high": "vol_high", "medium": "vol_med", "low": "vol_low"}[lvl]
-        vol_html = f'<span class="badge vol {lvl}">{sp(vkey)} · ATR {float(atr_pct):.1f}%</span>'
+        vol_html = f'<span class="badge vol {lvl}">{sp(vkey)}&nbsp;· ATR {float(atr_pct):.1f}%</span>'
     prev = item.get("prev") or {}
     move_html = ""
     if prev and prev.get("grade") and prev.get("grade") != grade:
         updown = "up" if {"S": 3, "A": 2, "B": 1, "C": 0}.get(grade, 0) > {"S": 3, "A": 2, "B": 1, "C": 0}.get(prev.get("grade"), 0) else "down"
-        move_html = f'<span class="badge move {updown}">{sp("card_prev")} {esc(prev["grade"])} → {esc(grade)}</span>'
+        move_html = f'<span class="badge move {updown}">{sp("card_prev")}&nbsp;{esc(prev["grade"])} → {esc(grade)}</span>'
 
     # ---- related ----
     rel = [s for s in group_list if s["ticker"] != tk][:6]
