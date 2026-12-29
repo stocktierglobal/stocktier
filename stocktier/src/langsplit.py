@@ -143,6 +143,35 @@ def _norm_ws(s):
     return re.sub(r"\s+", " ", s).strip()
 
 
+def _clean_lang_html(html_text, lg):
+    """번역 값 안에 섞인 다른 언어 data-lang 요소를 제거하고, 해당 언어 요소는 풀어(unwrap) 쓴다."""
+    if "data-lang" not in html_text:
+        return html_text
+    b = _Builder()
+    b.feed(html_text)
+    b.close()
+
+    def clean(node):
+        out = []
+        for c in node.children:
+            if c.is_text:
+                out.append(c)
+                continue
+            dl = c.attrs.get("data-lang") if c.attrs else None
+            if dl in LANGS and dl != lg:
+                continue
+            if dl == lg:
+                clean(c)
+                out.extend(c.children)
+                continue
+            clean(c)
+            out.append(c)
+        node.children = out
+
+    clean(b.root)
+    return serialize(b.root)
+
+
 def split_html(doc: str):
     """HTML → (EN 기본 HTML, translations dict, stats)."""
     b = _Builder()
@@ -203,7 +232,7 @@ def split_html(doc: str):
                         nlg = n.attrs.get("data-lang")
                         if n is en_node:
                             continue
-                        inner = _inner(n)
+                        inner = _clean_lang_html(_inner(n), nlg)
                         if _norm_ws(inner) and inner != en_inner:
                             vals[nlg] = inner
                     kept, idx = assign(en_node)
@@ -211,7 +240,7 @@ def split_html(doc: str):
                     # en 없는 단위(예: ja/zh/id 전용 안내문) — HTML 기본은 빈 요소, 언어별 내용은 JSON
                     for n in run:
                         nlg = n.attrs.get("data-lang")
-                        inner = _inner(n)
+                        inner = _clean_lang_html(_inner(n), nlg)
                         if _norm_ws(inner):
                             vals[nlg] = inner
                     kept, idx = assign(run[0], only_non_en=True)
@@ -236,7 +265,13 @@ def split_html(doc: str):
                         # 형제 사이 공백은 마지막 요소 뒤가 아니면 제거
                         continue
                 children[:] = new_children
-                i = children.index(kept) + 1
+                if kept.children:
+                    # EN 요소 안에 중첩된 data-lang 요소(예: 링크 라벨의 ja/zh 변형)도 따로 분리한다
+                    walk(kept)
+                try:
+                    i = children.index(kept) + 1
+                except ValueError:
+                    i += 1
                 continue
             walk(c)
             i += 1
