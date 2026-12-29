@@ -1545,10 +1545,9 @@
           var isKrMk = HOME.state.market === 'KR';
           var chips = g.items.map(function (x) {
             var href = (isKrMk ? 'kr/' : 'us/') + encodeURIComponent(x.ticker) + '/';
-            var dlt = Number(x.score_delta);
             var tip = (isKrMk ? (x.name + ' (' + x.ticker + ')') : (x.ticker + ' · ' + x.name)) + ' · ' + x.prev_tier + '→' + x.tier;
             var lab = isKrMk ? '<b class="mc-name">' + esc(moverName(x, 'KR')) + '</b>' : '<b>' + esc(x.ticker) + '</b>';
-            return '<a class="mchip' + (isKrMk ? ' kr' : '') + '" href="' + href + '" title="' + esc(tip) + '">' + lab + '<em>' + (dlt > 0 ? '+' : '') + dlt.toFixed(1) + '</em></a>';
+            return '<a class="mchip' + (isKrMk ? ' kr' : '') + '" href="' + href + '" title="' + esc(tip) + '">' + lab + '</a>';
           }).join('');
           return '<div class="mrow ' + g.direction + '"><span class="mrow-lab"><i class="ar" aria-hidden="true">' + (u ? '▲' : '▼') + '</i><b class="gt ' + g.from + '">' + g.from + '</b><span class="to" aria-hidden="true">→</span><b class="gt ' + g.to + '">' + g.to + '</b></span><span class="mrow-chips">' + chips + '</span></div>';
         }).join('');
