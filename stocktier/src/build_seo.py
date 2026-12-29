@@ -549,6 +549,10 @@ def contact_link(prefix):
 ETF_NAV_LABELS = {"ko": "ETF 티어", "en": "ETF Tiers", "ja": "ETFティア", "zh": "ETF分级", "id": "Tier ETF"}
 NAV_MORE_LABELS = {"ko": "더보기", "en": "More", "ja": "その他", "zh": "更多", "id": "Lainnya"}
 NAV_MORE_SLUGS = ("guides", "methodology", "glossary", "about", "contact")
+# 동종업종·ETF 비교(/compare/) — More ▾ 드롭다운과 푸터에 노출
+COMPARE_PATH = "/compare/"
+COMPARE_URL = DOMAIN + COMPARE_PATH
+COMPARE_NAV_LABELS = {"ko": "비교", "en": "Compare", "ja": "比較", "zh": "对比", "id": "Bandingkan"}
 
 
 def header_html(prefix, active=None):
@@ -569,6 +573,9 @@ def header_html(prefix, active=None):
         (contact_link(prefix) if slug == "contact" else nav(slug, prefix + slug + "/"))
         for slug in NAV_MORE_SLUGS
     )
+    cmp_spans = "".join(f'<span data-lang="{lg}">{e(COMPARE_NAV_LABELS[lg])}</span>' for lg in ("ko", "en", "ja", "zh", "id"))
+    cmp_cur = ' aria-current="page"' if active == "compare" else ""
+    more_links += f'\n          <a href="{prefix}compare/"{cmp_cur}>{cmp_spans} ⇄</a>'
     return f'''<header class="site-head">
   <div class="wrap head-row">
     <a class="brand" href="{prefix}index.html" aria-label="StockTier Global 홈" data-aria-ko="StockTier Global 홈" data-aria-en="StockTier Global home">
@@ -631,6 +638,8 @@ def footer_html(prefix):
         parts.append(f'<a href="{prefix}{href}"{cls}>{spans}</a>')
     nav = '<span class="dot">·</span>'.join(parts)
     nav += f'<span class="dot">·</span><a href="{prefix}charttier/">🎮 ChartTier</a>'
+    cmp_foot = "".join(f'<span data-lang="{lg}">{e(COMPARE_NAV_LABELS[lg])}</span>' for lg in ("ko", "en", "ja", "zh", "id"))
+    nav += f'<span class="dot">·</span><a href="{prefix}compare/">{cmp_foot} ⇄</a>'
     nav += '<span class="dot">·</span><a href="https://x.com/Stocktierglobal" target="_blank" rel="noopener noreferrer">𝕏 @Stocktierglobal</a>'
     discs = "".join(f'<span data-lang="{lg}">{e(UI[lg]["foot_disc"])}</span>' for lg in LANGS4)
     return f'''<footer class="site-foot">
@@ -1766,8 +1775,8 @@ def _etf_urls():
         return []
 
 
-def build_sitemap(pages, guide_urls=None, etf_urls=None):
-    """홈 1 + 가이드/정책 7 + Guides 허브·아티클 + ETF(/etf/) + 종목 N(동적) URL."""
+def build_sitemap(pages, guide_urls=None, etf_urls=None, compare_urls=None):
+    """홈 1 + 가이드/정책 7 + Guides 허브·아티클 + ETF(/etf/) + Compare(/compare/) + 종목 N(동적) URL."""
     lastmod_by_url = {}
     for p in pages:
         lastmod_by_url[p["url"]] = p.get("lastmod") or ""
@@ -1779,6 +1788,9 @@ def build_sitemap(pages, guide_urls=None, etf_urls=None):
         entries.append((f"{DOMAIN}/{slug}/", home_lastmod, "monthly", priority))
     entries.append((CHARTTIER_URL, home_lastmod, "weekly", "0.9"))
     entries.append((TRACK_RECORD_URL, home_lastmod, "daily", "0.9"))
+    entries.append((COMPARE_URL, home_lastmod, "daily", "0.85"))
+    for cu in (compare_urls or []):
+        entries.append((cu, home_lastmod, "weekly", "0.75"))
     for gu in (guide_urls or []):
         entries.append((gu, home_lastmod, "monthly", "0.8" if gu.endswith("/guides/") else "0.75"))
     etf_doc_freq = {
@@ -1813,6 +1825,39 @@ def build_sitemap(pages, guide_urls=None, etf_urls=None):
         lines.append("  </url>")
     lines.append("</urlset>")
     return "\n".join(lines) + "\n", [x[0] for x in entries]
+
+
+def refresh_sitemap(global_json_path=None, compare_urls=None):
+    """종목 페이지를 다시 만들지 않고 sitemap.xml 만 다시 계산한다(Compare 단독 실행용)."""
+    global_json_path = global_json_path or DATA_JSON
+    with open(global_json_path, encoding="utf-8") as f:
+        data = json.load(f)
+    markets = data.get("markets") or {}
+    meta_all = (data.get("meta") or {}).get("markets") or {}
+    order = (data.get("meta") or {}).get("market_order") or [k for k in ALL_MARKETS if k in markets]
+    pages = []
+    for mk in order:
+        if mk not in ALL_MARKETS:
+            continue
+        stocks = (markets.get(mk) or {}).get("stocks") or []
+        meta = dict(meta_all.get(mk) or {})
+        for s in stocks:
+            pages.append({"url": f"{DOMAIN}/{mk.lower()}/{s['ticker']}/",
+                          "lastmod": s.get("base_date") or meta.get("base_date") or ""})
+    import build_guides
+    guide_res = build_guides.build()
+    guide_urls = [guide_res["hub"]["url"]] + [a["url"] for a in guide_res["articles"]]
+    etf_urls = _etf_urls()
+    if compare_urls is None:
+        try:
+            with open(os.path.join(SITE, "data", "compare_pages.json"), encoding="utf-8") as f:
+                compare_urls = list((json.load(f) or {}).get("urls") or [])
+        except Exception:  # noqa: BLE001
+            compare_urls = []
+    sitemap_xml, sitemap_urls = build_sitemap(pages, guide_urls, etf_urls, compare_urls)
+    with open(os.path.join(SITE, "sitemap.xml"), "w", encoding="utf-8") as f:
+        f.write(sitemap_xml)
+    return sitemap_urls
 
 
 def build(global_json_path=None):
@@ -1851,8 +1896,13 @@ def build(global_json_path=None):
         with open(pg["path"], "w", encoding="utf-8") as f:
             f.write(pg["html"])
 
+    # 동종업종·ETF 비교 — /compare/ 인터랙티브 허브 + 인기 VS 정적 SEO 페이지 24종 (sitemap 에 자동 포함)
+    import build_compare
+    cmp_res = build_compare.build(data, skip_validate=True)
+    compare_urls = cmp_res.get("urls") or []
+
     etf_urls = _etf_urls()
-    sitemap_xml, sitemap_urls = build_sitemap(pages, guide_urls, etf_urls)
+    sitemap_xml, sitemap_urls = build_sitemap(pages, guide_urls, etf_urls, compare_urls)
     with open(os.path.join(SITE, "sitemap.xml"), "w", encoding="utf-8") as f:
         f.write(sitemap_xml)
     robots = "User-agent: *\nAllow: /\n\nSitemap: https://stocktierglobal.com/sitemap.xml\n"
@@ -1863,14 +1913,16 @@ def build(global_json_path=None):
 
     if ensure_track_record_i18n():
         print("  /track-record/: data-lang 5개국어 span → EN 기본 HTML + 언어팩으로 분리")
-    print(f"  SEO: 종목 페이지 {len(pages)}개 (" + " · ".join(f"{mk} {counts.get(mk, 0)}" for mk in order if mk in counts) + f") · guides {len(guide_urls)} URL · sitemap {len(sitemap_urls)} URL · robots.txt · ads.txt")
-    ok, checks = validate_site(data, pages, sitemap_urls, guide_res, etf_urls)
+    print(f"  SEO: 종목 페이지 {len(pages)}개 (" + " · ".join(f"{mk} {counts.get(mk, 0)}" for mk in order if mk in counts) + f") · guides {len(guide_urls)} URL · compare {1 + len(compare_urls)} URL · sitemap {len(sitemap_urls)} URL · robots.txt · ads.txt")
+    ok, checks = validate_site(data, pages, sitemap_urls, guide_res, etf_urls, compare_urls)
     print("\n=== SEO 정적 페이지 검증 ===")
     for name, passed, detail in checks:
         print(f"  [{'PASS' if passed else 'FAIL'}] {name}: {detail}")
     print(f"  결과: {'ALL PASS' if ok else 'FAIL'}")
     if not ok:
         raise SystemExit(1)
+    # Compare 자체 검증(sitemap 반영 확인 포함) — sitemap.xml 을 쓴 뒤에 실행
+    build_compare.validate(cmp_res["pair_rows"], cmp_res["items_by_key"])
     try:
         import prerender
         if prerender.refresh_track_record():
@@ -1983,7 +2035,7 @@ def _check_local_link(page_dir, href):
     return target
 
 
-def validate_site(data, pages, sitemap_urls, guide_res=None, etf_urls=None):
+def validate_site(data, pages, sitemap_urls, guide_res=None, etf_urls=None, compare_urls=None):
     checks = []
     ok_all = True
     guide_pages = (guide_res or {}).get("articles") or []
@@ -2109,16 +2161,16 @@ def validate_site(data, pages, sitemap_urls, guide_res=None, etf_urls=None):
             tree = ET.parse(sm_path)
             ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
             locs = [x.text for x in tree.getroot().findall("s:url/s:loc", ns)]
-            expected = [DOMAIN + "/"] + [f"{DOMAIN}/{slug}/" for slug in GUIDE_SLUGS] + [CHARTTIER_URL] + [TRACK_RECORD_URL] + guide_urls + list(etf_urls or []) + [p["canonical"] for p in pages]
+            expected = [DOMAIN + "/"] + [f"{DOMAIN}/{slug}/" for slug in GUIDE_SLUGS] + [CHARTTIER_URL] + [TRACK_RECORD_URL] + [COMPARE_URL] + list(compare_urls or []) + guide_urls + list(etf_urls or []) + [p["canonical"] for p in pages]
             missing = [u for u in expected if u not in locs]
             missing_files = [u for u in locs if not os.path.exists(_url_to_file(u))]
             sm_ok = len(locs) == len(expected) and not missing and not missing_files and len(set(locs)) == len(locs)
-            sm_detail = f"{len(locs)} URL (홈 1 + 가이드 {len(GUIDE_SLUGS)} + ChartTier 1 + Track Record 1 + Guides {len(guide_urls)} + ETF {len(etf_urls or [])} + 종목 {len(pages)})" + \
+            sm_detail = f"{len(locs)} URL (홈 1 + 가이드 {len(GUIDE_SLUGS)} + ChartTier 1 + Track Record 1 + Compare {1 + len(compare_urls or [])} + Guides {len(guide_urls)} + ETF {len(etf_urls or [])} + 종목 {len(pages)})" + \
                         (f" · 누락 {len(missing)}" if missing else "") + \
                         (f" · 파일 없음 {missing_files[:3]}" if missing_files else "")
         except Exception as ex:  # noqa
             sm_detail = f"파싱 오류: {ex}"
-    add(f"sitemap.xml ({1 + len(GUIDE_SLUGS) + 1 + 1 + len(guide_urls) + len(etf_urls or []) + len(pages)} URL · 파일 존재)", sm_ok, sm_detail)
+    add(f"sitemap.xml ({1 + len(GUIDE_SLUGS) + 1 + 1 + 1 + len(compare_urls or []) + len(guide_urls) + len(etf_urls or []) + len(pages)} URL · 파일 존재)", sm_ok, sm_detail)
 
     rb_path = os.path.join(SITE, "robots.txt")
     rb_txt = open(rb_path, encoding="utf-8").read() if os.path.exists(rb_path) else ""

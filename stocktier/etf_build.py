@@ -43,6 +43,7 @@ GA4 = """<!-- Google tag (gtag.js) -->
   gtag('config', 'G-6FMZCMGSNY');
 </script>"""
 LANGS = ("ko", "en", "ja", "zh", "id")
+COMPARE_NAV_LABELS = {"ko": "비교", "en": "Compare", "ja": "比較", "zh": "对比", "id": "Bandingkan"}
 
 # Shared light/dark theme (localStorage 'stg_theme' is shared with the main site).
 # Default is applied in HTML (ETF = light, main site = dark); this early script only overrides when the user picked one.
@@ -533,7 +534,7 @@ def boot_obj():
 def header_html(active=None, spans=True):
     """ETF site header (main-site 2-row layout): brand + [주식 티어 ↗] switch pill + language switch, 1-line nav.
     상단 메뉴 다이어트 — 핵심 4개(Tier Board · ETF Tiers · Track Record · ChartTier)만 노출하고,
-    Calculator · Methodology · ETF Guides · Glossary · About · Contact 는 작은 `More ▾` 드롭다운(<details>) + 푸터 일반 링크."""
+    Calculator · Methodology · ETF Guides · Glossary · About · Contact · Compare 는 작은 `More ▾` 드롭다운(<details>) + 푸터 일반 링크."""
     def nav_a(href, key, slug, cls=""):
         cur = ' aria-current="page"' if active == slug else ""
         inner = sp(key) if spans else f'<span id="nav{slug.title()}">{esc(PY[key]["ko"])}</span>'
@@ -555,7 +556,9 @@ def header_html(active=None, spans=True):
         ("/etf/contact/", "nav_contact", "contact"),
     ]
     more_html = "\n          ".join(nav_a(href, key, slug) for href, key, slug in more_items)
-    more_active = " nav-more-active" if active in ("calc", "method", "guides", "glossary", "about", "contact") else ""
+    cmp_spans = "".join(f'<span data-lang="{lg}">{esc(COMPARE_NAV_LABELS[lg])}</span>' for lg in LANGS)
+    more_html += f'\n          <a href="/compare/">{cmp_spans} ⇄</a>'
+    more_active = " nav-more-active" if active in ("calc", "method", "guides", "glossary", "about", "contact", "compare") else ""
     return f"""<header class="top">
   <div class="top-row">
     <a class="brand" href="/etf/" aria-label="StockTier ETF">
@@ -609,6 +612,8 @@ def footer_html():
     parts.append('<a href="/terms/"><span data-lang="ko">이용약관</span><span data-lang="en">Terms</span><span data-lang="ja">利用規約</span><span data-lang="zh">服务条款</span><span data-lang="id">Ketentuan</span></a>')
     parts.append('<a href="/disclaimer/"><span data-lang="ko">면책·주의</span><span data-lang="en">Disclaimer</span><span data-lang="ja">免責事項</span><span data-lang="zh">免责声明</span><span data-lang="id">Penafian</span></a>')
     parts.append('<a href="/"><span data-lang="ko">주식 티어 ↗</span><span data-lang="en">Stock tiers ↗</span><span data-lang="ja">株式ティア ↗</span><span data-lang="zh">股票分级 ↗</span><span data-lang="id">Tier saham ↗</span></a>')
+    cmp_foot = "".join(f'<span data-lang="{lg}">{esc(COMPARE_NAV_LABELS[lg])}</span>' for lg in LANGS)
+    parts.append(f'<a href="/compare/">{cmp_foot} ⇄</a>')
     nav = '<span class="fn-dot" aria-hidden="true">·</span>'.join(parts)
     nav += '<span class="fn-dot" aria-hidden="true">·</span><a href="https://x.com/Stocktierglobal" target="_blank" rel="noopener noreferrer">𝕏 @Stocktierglobal</a>'
     return f"""<footer class="foot">
