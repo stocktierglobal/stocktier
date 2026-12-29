@@ -138,9 +138,9 @@
       rules_title: '어떻게 계산했나',
       visitors_today: '오늘 방문자', visitors_total: '누적 방문자', visitors_local: '이 기기에서 집계', visitors_live: '실시간 집계',
       detail_back: '티어보드', detail_save: '스코어카드 PNG 저장', motion_btn: '모션 카드', loading_market: '시장 데이터를 불러오는 중…', toast_motion_saved: '모션 카드를 저장했어요', motion_unsupported: '이 브라우저는 동영상 저장을 지원하지 않아요', save_hint: '스코어카드 PNG 또는 7초 모션 카드 영상(1080×1350)으로 저장해 공유할 수 있어요',
-      detail_share: 'X에 공유', detail_copy: '링크 복사', range_sep: '~', share_text: '{name}({ticker}) {grade}등급 {score}점 · 지지 {sup} · 저항 {res} · 이탈 {exit}', toast_copied: '링크를 복사했어요', x_follow: 'X에서 Stocktier Global 팔로우',
+      detail_share: 'X에 공유', detail_copy: '링크 복사', range_sep: '~', share_text: '{name}({ticker}) {grade}등급 {score}점 · 지지 {sup} · 저항 {res} · 이탈 {exit}', toast_copied: '링크를 복사했어요', x_follow: 'X에서 Stocktier Global 팔로우', ext_tv: 'TradingView 차트', ext_yh: 'Yahoo Finance 시세', ext_aria: '외부 차트·시세 보기',
       lv_support: '지지 참고대', lv_resistance: '상단 저항 참고선', lv_exit: '하방 이탈 참고선',
-      lv_avg: '평균 {v}', lv_note: '현재가 대비 거리 · 지지 참고대 평균 {avg} 대비 저항 {res}·이탈 {exit} · 손익비 {rr} ({basis})',
+      lv_avg: '평균 {v}', lv_note: '현재가 대비 거리 · 지지 참고대 평균 {avg} 대비 저항 {res}·이탈 {exit} · 손익비 {rr} ({basis}) · 지지 참고대 하단이 그보다 아래면 하방 이탈은 지지 참고대 하단 기준',
       rb_title: '참고 구간', rb_kicker: 'REFERENCE RANGE', rb_range: '하방 이탈 — 상단 저항', rb_exit: '하방 이탈', rb_support: '지지 참고대', rb_now: '현재가', rb_resistance: '상단 저항', rb_base: '기준',
       rb_aria: '참고 구간: 하방 이탈 {exit} · 지지 참고대 {sup} 평균 {avg} · 현재가 {now} · 상단 저항 {res}',
       sec_axes5: 'TrendFlow 6대 지표 점수', sec_axes4: 'TrendFlow 6대 지표 점수', sec_points: '핵심 투자 포인트',
@@ -233,9 +233,9 @@
       rules_title: 'How it is calculated',
       visitors_today: 'Visitors today', visitors_total: 'Total visitors', visitors_local: 'counted on this device', visitors_live: 'live count',
       detail_back: 'Tier board', detail_save: 'Save scorecard PNG', motion_btn: 'Motion card', loading_market: 'Loading market data…', toast_motion_saved: 'Motion card saved', motion_unsupported: 'This browser cannot record video.', save_hint: 'Download the scorecard PNG or a 7-second motion card video (1080×1350)',
-      detail_share: 'Share on X', detail_copy: 'Copy link', range_sep: '–', share_text: '{name} ({ticker}) · {grade} tier, {score} pts · Support {sup} · Resistance {res} · Exit {exit}', toast_copied: 'Link copied', x_follow: 'Follow Stocktier Global on X',
+      detail_share: 'Share on X', detail_copy: 'Copy link', range_sep: '–', share_text: '{name} ({ticker}) · {grade} tier, {score} pts · Support {sup} · Resistance {res} · Exit {exit}', toast_copied: 'Link copied', x_follow: 'Follow Stocktier Global on X', ext_tv: 'TradingView chart', ext_yh: 'Yahoo Finance quote', ext_aria: 'Open external chart & quote',
       lv_support: 'Support zone', lv_resistance: 'Resistance line', lv_exit: 'Downside exit line',
-      lv_avg: 'Avg {v}', lv_note: 'Distance vs current price · vs support average {avg}: resistance {res}, exit {exit} · R/R {rr} ({basis})',
+      lv_avg: 'Avg {v}', lv_note: 'Distance vs current price · vs support average {avg}: resistance {res}, exit {exit} · R/R {rr} ({basis}) · if the support zone sits below the exit line, exit is measured from the support-zone low',
       rb_title: 'Reference range', rb_kicker: 'PRICE LEVELS', rb_range: 'Exit — Resistance', rb_exit: 'Exit', rb_support: 'Support', rb_now: 'Now', rb_resistance: 'Resistance', rb_base: 'Base',
       rb_aria: 'Reference range: exit {exit} · support {sup}, avg {avg} · now {now} · resistance {res}',
       sec_axes5: '6 TRENDFLOW FEATURE SCORES', sec_axes4: '6 TRENDFLOW FEATURE SCORES', sec_points: 'KEY POINTS',
@@ -328,9 +328,9 @@
       rules_title: '算出方法',
       visitors_today: '本日の訪問者', visitors_total: '累計訪問者', visitors_local: 'この端末で集計', visitors_live: 'リアルタイム集計',
       detail_back: 'ティアボード', detail_save: 'スコアカードPNG保存', motion_btn: 'モーションカード', loading_market: '市場データを読み込み中…', toast_motion_saved: 'モーションカードを保存しました', motion_unsupported: 'このブラウザは動画保存に対応していません。', save_hint: 'スコアカードPNGまたは7秒モーションカード動画（1080×1350）として保存して共有できます',
-      detail_share: 'Xでシェア', detail_copy: 'リンクをコピー', range_sep: '〜', share_text: '{name}（{ticker}）{grade}評価 {score}点 · サポート {sup} · レジスタンス {res} · 離脱 {exit}', toast_copied: 'リンクをコピーしました', x_follow: 'XでStocktier Globalをフォロー',
+      detail_share: 'Xでシェア', detail_copy: 'リンクをコピー', range_sep: '〜', share_text: '{name}（{ticker}）{grade}評価 {score}点 · サポート {sup} · レジスタンス {res} · 離脱 {exit}', toast_copied: 'リンクをコピーしました', x_follow: 'XでStocktier Globalをフォロー', ext_tv: 'TradingView チャート', ext_yh: 'Yahoo Finance 相場', ext_aria: '外部チャート・相場を見る',
       lv_support: 'サポート参考帯', lv_resistance: '上値抵抗参考線', lv_exit: '下値離脱参考線',
-      lv_avg: '平均 {v}', lv_note: '現在値比の距離 · サポート参考帯平均 {avg} 比：レジスタンス {res}・離脱 {exit} · リスクリワード {rr}（{basis}）',
+      lv_avg: '平均 {v}', lv_note: '現在値比の距離 · サポート参考帯平均 {avg} 比：レジスタンス {res}・離脱 {exit} · リスクリワード {rr}（{basis}） · サポート参考帯が離脱線より下にある場合、下値離脱はサポート参考帯の下限基準',
       rb_title: '参考レンジ', rb_kicker: 'PRICE LEVELS', rb_range: '下値離脱 — 上値抵抗', rb_exit: '下値離脱', rb_support: 'サポート参考帯', rb_now: '現在値', rb_resistance: '上値抵抗', rb_base: '基準',
       rb_aria: '参考レンジ：下値離脱 {exit}・サポート参考帯 {sup} 平均 {avg}・現在値 {now}・上値抵抗 {res}',
       sec_axes5: 'TrendFlow 6ファクタースコア', sec_axes4: 'TrendFlow 6ファクタースコア', sec_points: '主要ポイント',
@@ -423,9 +423,9 @@
       rules_title: '如何计算',
       visitors_today: '今日访客', visitors_total: '累计访客', visitors_local: '本设备统计', visitors_live: '实时统计',
       detail_back: '分级看板', detail_save: '保存评分卡PNG', motion_btn: '动态卡片', loading_market: '正在加载市场数据…', toast_motion_saved: '已保存动态卡片', motion_unsupported: '此浏览器不支持录制视频。', save_hint: '可将评分卡保存为图片或 7 秒动态卡片视频（1080×1350）并分享',
-      detail_share: '分享到 X', detail_copy: '复制链接', range_sep: '~', share_text: '{name}（{ticker}）{grade}级 {score}分 · 支撑 {sup} · 阻力 {res} · 离场 {exit}', toast_copied: '已复制链接', x_follow: '在 X 关注 Stocktier Global',
+      detail_share: '分享到 X', detail_copy: '复制链接', range_sep: '~', share_text: '{name}（{ticker}）{grade}级 {score}分 · 支撑 {sup} · 阻力 {res} · 离场 {exit}', toast_copied: '已复制链接', x_follow: '在 X 关注 Stocktier Global', ext_tv: 'TradingView 图表', ext_yh: 'Yahoo Finance 行情', ext_aria: '查看外部图表与行情',
       lv_support: '支撑参考区', lv_resistance: '上方阻力参考线', lv_exit: '下行离场参考线',
-      lv_avg: '均值 {v}', lv_note: '相对现价的距离 · 较支撑参考区均值 {avg}：阻力 {res}·离场 {exit} · 盈亏比 {rr}（{basis}）',
+      lv_avg: '均值 {v}', lv_note: '相对现价的距离 · 较支撑参考区均值 {avg}：阻力 {res}·离场 {exit} · 盈亏比 {rr}（{basis}） · 若支撑参考区位于离场线下方，下行离场以支撑参考区下沿为基准',
       rb_title: '参考区间', rb_kicker: 'PRICE LEVELS', rb_range: '下行离场 — 上方阻力', rb_exit: '下行离场', rb_support: '支撑参考区', rb_now: '现价', rb_resistance: '上方阻力', rb_base: '基准',
       rb_aria: '参考区间：下行离场 {exit} · 支撑参考区 {sup} 均值 {avg} · 现价 {now} · 上方阻力 {res}',
       sec_axes5: 'TrendFlow 6因子评分', sec_axes4: 'TrendFlow 6因子评分', sec_points: '核心看点',
@@ -518,9 +518,9 @@
       rules_title: 'Cara perhitungan',
       visitors_today: 'Pengunjung hari ini', visitors_total: 'Total pengunjung', visitors_local: 'dihitung di perangkat ini', visitors_live: 'hitungan langsung',
       detail_back: 'Papan tieri', detail_save: 'Simpan PNG skor', motion_btn: 'Kartu gerak', loading_market: 'Memuat data pasar…', toast_motion_saved: 'Kartu gerak disimpan', motion_unsupported: 'Browser ini tidak dapat merekam video.', save_hint: 'Unduh kartu skor PNG atau video kartu gerak 7 detik (1080×1350)',
-      detail_share: 'Bagikan di X', detail_copy: 'Salin tautan', range_sep: '–', share_text: '{name} ({ticker}) · tieri {grade}, {score} poin · Support {sup} · Resistance {res} · Exit {exit}', toast_copied: 'Tautan disalin', x_follow: 'Ikuti Stocktier Global di X',
+      detail_share: 'Bagikan di X', detail_copy: 'Salin tautan', range_sep: '–', share_text: '{name} ({ticker}) · tieri {grade}, {score} poin · Support {sup} · Resistance {res} · Exit {exit}', toast_copied: 'Tautan disalin', x_follow: 'Ikuti Stocktier Global di X', ext_tv: 'Grafik TradingView', ext_yh: 'Kutipan Yahoo Finance', ext_aria: 'Buka grafik & kuotasi eksternal',
       lv_support: 'Zona support', lv_resistance: 'Garis resistance', lv_exit: 'Garis exit bawah',
-      lv_avg: 'Rata-rata {v}', lv_note: 'Jarak vs harga saat ini · vs rata-rata support {avg}: resistance {res}, exit {exit} · R/R {rr} ({basis})',
+      lv_avg: 'Rata-rata {v}', lv_note: 'Jarak vs harga saat ini · vs rata-rata support {avg}: resistance {res}, exit {exit} · R/R {rr} ({basis}) · jika zona support berada di bawah garis exit, exit dihitung dari batas bawah zona support',
       rb_title: 'Rentang referensi', rb_kicker: 'PRICE LEVELS', rb_range: 'Exit — Resistance', rb_exit: 'Exit', rb_support: 'Support', rb_now: 'Harga', rb_resistance: 'Resistance', rb_base: 'Dasar',
       rb_aria: 'Rentang referensi: exit {exit} · support {sup}, rata-rata {avg} · harga {now} · resistance {res}',
       sec_axes5: 'SKOR 6 FITUR TRENDFLOW', sec_axes4: 'SKOR 6 FITUR TRENDFLOW', sec_points: 'POIN KUNCI',
@@ -2441,6 +2441,44 @@
       if (!layoutRangeBar(bar)) scheduleRangeBarLayout(bar);
     });
   }
+  /* ================= external chart links (same symbol rules as build_seo.py) ================= */
+  var TV_EXCHANGE = {
+    'NASDAQ': 'NASDAQ', 'NYSE': 'NYSE', 'NYSE Arca': 'AMEX', 'NYSE American': 'AMEX', 'Cboe': 'CBOE',
+    'KOSPI': 'KRX', 'KOSDAQ': 'KRX', 'TSE': 'TSE', 'HKEX': 'HKEX', 'TWSE': 'TWSE', 'NSE': 'NSE',
+    'TSX': 'TSX', 'ASX': 'ASX', 'Euronext Paris': 'EURONEXT', 'Euronext Amsterdam': 'EURONEXT',
+    'XETRA': 'XETR', 'SIX Swiss': 'SIX', 'LSE': 'LSE', 'Borsa Italiana': 'MIL', 'BME Madrid': 'BME',
+    'Nasdaq Copenhagen': 'OMXCOP', 'IDX': 'IDX'
+  };
+  function tvSymbol(s, mk) {
+    var tk = String((s && s.ticker) || '').trim();
+    var mkt = String((s && s.market) || '').trim();
+    var ex = TV_EXCHANGE[mkt] || (mk === 'US' ? mk : mkt.toUpperCase());
+    var sym = tk;
+    if (mk !== 'KR' && mk !== 'US') {
+      var base = tk.indexOf('.') >= 0 ? tk.split('.')[0] : tk;
+      if (mk === 'HK') sym = base.replace(/^0+/, '') || '0';
+      else if (mkt === 'Nasdaq Copenhagen') sym = base.replace(/-/g, '_');
+      else if (mkt === 'LSE' && base === 'RR') sym = 'RR.';
+      else sym = base;
+    }
+    return ex + ':' + sym;
+  }
+  function tvSymbolUrl(s, mk) { return 'https://www.tradingview.com/symbols/' + encodeURIComponent(tvSymbol(s, mk).replace(':', '-')); }
+  function yahooSymbol(s, mk) {
+    var tk = String((s && s.ticker) || '').trim();
+    if (mk === 'KR') return tk + (String((s && s.market) || '') === 'KOSDAQ' ? '.KQ' : '.KS');
+    return tk;
+  }
+  function yahooSymbolUrl(s, mk) { return 'https://finance.yahoo.com/quote/' + encodeURIComponent(yahooSymbol(s, mk)) + '/'; }
+  function extLinksHTML(s) {
+    var mk = String((s && s.market_key) || '').toUpperCase();
+    if (!mk) return '';
+    var tv = tvSymbolUrl(s, mk), yh = yahooSymbolUrl(s, mk);
+    return '<div class="ext-links" role="group" aria-label="' + esc(t('ext_aria')) + '">' +
+      '<a class="ext-pill" href="' + esc(tv) + '" target="_blank" rel="noopener">' + esc(t('ext_tv')) + '<span class="ext-arrow" aria-hidden="true">↗</span></a>' +
+      '<a class="ext-pill" href="' + esc(yh) + '" target="_blank" rel="noopener">' + esc(t('ext_yh')) + '<span class="ext-arrow" aria-hidden="true">↗</span></a>' +
+    '</div>';
+  }
   function cardHTML(s) {
     var lv = s.levels, cur = s.currency;
     var isEtf = s.model === 'etf4';
@@ -2502,6 +2540,7 @@
     warnHTML +
     uniHTML +
     '<div class="card-sec-title">' + esc(t('sec_points')) + '</div><div class="points">' + pts + '</div>' +
+    extLinksHTML(s) +
     '<div class="card-foot">' + esc(t('card_disclaimer')) + '</div>' +
     '<div class="card-brand"><span>STOCKTIER GLOBAL · stocktierglobal.com</span><span>' + esc(t('as_of')) + ' ' + esc(s.base_date) + '</span></div>';
   }

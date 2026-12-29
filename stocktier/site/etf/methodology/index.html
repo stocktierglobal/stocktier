@@ -161,6 +161,7 @@ TrendFlow = clip(base − penalty, 0, 100)</div>
 <p>상세 카드와 스코어카드 PNG의 <b>참고 구간</b>은 가격의 변동성을 시각화한 보조 지표입니다. 현재가를 중심으로 한 하방 이탈·상단 저항은 ATR로, 지지 참고대는 최근 20일 최저가와 볼린저 하단으로 계산합니다.</p>
 <div class="formula">band%   = clip(2 × ATR(14)% , 2% , 12%)
 하방 이탈 = 종가 × (1 − band%)        상단 저항 = 종가 × (1 + band%)
+          ↳ 지지 참고대 하단이 하방 이탈보다 아래면 하방 이탈 = 지지 참고대 하단 × (1 − band%)
 지지 참고대 = 최근 20일 최저가 ~ 볼린저 밴드 하단(20일)
 NOW 핀 = 현재 종가의 구간 내 위치</div>
 <p>레인지 바는 <b>표시용 참고선</b>이며 성적표 정산에는 쓰지 않습니다. 백테스트에서 고정 ±10% 장벽이나 ±8% 장벽, ATR 배수 장벽은 주식형의 수익을 60~86% 깎아냈고, 채권형에서는 83~90%가 만료로 끝나 사실상 의미가 없었습니다. 그래서 목표·손절 규칙이 아닌 "지금 가격이 변동성의 어느 자리에 있는가"를 읽는 지도로만 씁니다.</p>
@@ -347,6 +348,7 @@ final score = clip(0.95 × TrendFlow + 0.05 × aux, 0, 100)     → rounded to o
 <p>The <b>reference range</b> on detail cards and the 1080×1350 scorecard PNG is a visual volatility guide. The exit and resistance boundaries are set by ATR around the current close; the support zone uses the 20-day low and the lower Bollinger band.</p>
 <div class="formula">band%   = clip(2 × ATR(14)% , 2% , 12%)
 exit    = close × (1 − band%)        resistance = close × (1 + band%)
+          ↳ if the support-zone low is below the exit line, exit = support-zone low × (1 − band%)
 support = 20-day low ~ lower Bollinger band (20-day)
 NOW pin = where the close sits inside the range</div>
 <p>The range bar is a <b>visual reference only</b> and is never used to settle the track record. In the backtest, fixed ±10% barriers, ±8% barriers and ATR-multiple barriers cut equity returns by 60–86%, while 83–90% of bond cases simply expired — effectively meaningless. So the bar is a map of where price sits inside its own volatility, not a target or stop rule.</p>
@@ -532,6 +534,7 @@ TrendFlow = clip(base − penalty, 0, 100)</div>
 <p>詳細カードとスコアカードPNGの<b>参考レンジ</b>はボラティリティを可視化する補助指標です。下値離脱・上値抵抗は ATR から、サポート参考帯は直近20日安値とボリンジャー下限から計算します。</p>
 <div class="formula">band% = clip(2 × ATR(14)%, 2%, 12%)
 下値離脱 = 終値 × (1 − band%)    上値抵抗 = 終値 × (1 + band%)
+          ↳ サポート参考帯の下限が下値離脱より下にある場合、下値離脱 = サポート参考帯の下限 × (1 − band%)
 サポート帯 = 20日安値 〜 ボリンジャー下限（20日）
 NOW ピン = レンジ内の現在値位置</div>
 <p>レンジバーは<b>表示用の参考線</b>であり、実績の精算には使いません。固定 ±10%・±8% や ATR 倍率のバリアは株式型のリターンを60〜86%削り、債券型では83〜90%が満了で終わって実質意味がありませんでした。</p>
@@ -715,6 +718,7 @@ TrendFlow = clip(base − penalty, 0, 100)</div>
 <p>详情卡片与 1080×1350 记分卡 PNG 上的<b>参考区间</b>是波动率的可视化辅助。下行离场与上方阻力由 ATR 计算，支撑参考区取最近 20 日最低价与布林带下轨。</p>
 <div class="formula">band% = clip(2 × ATR(14)%, 2%, 12%)
 下行离场 = 收盘价 × (1 − band%)    上方阻力 = 收盘价 × (1 + band%)
+          ↳ 若支撑参考区下沿低于下行离场线，下行离场 = 支撑参考区下沿 × (1 − band%)
 支撑参考区 = 20 日最低价 ~ 布林带下轨（20 日）
 NOW 指针 = 收盘价在区间内的位置</div>
 <p>区间条只是<b>展示参考</b>，不用于战绩结算。回测中固定 ±10%、±8% 或 ATR 倍数屏障把股票类收益削减了 60%~86%，债券类 83%~90% 直接到期，几乎失去意义。</p>
@@ -898,6 +902,7 @@ Contoh 2x: 100 → +20% = 120 → −18,18% = 98,2 (−1,8%)</div>
 <p><b>Rentang referensi</b> di kartu detail dan PNG kartu skor 1080×1350 adalah panduan volatilitas visual. Batas exit dan resistance dihitung dari ATR di sekitar penutupan; zona support dari terendah 20 hari dan lower Bollinger band.</p>
 <div class="formula">band% = clip(2 × ATR(14)%, 2%, 12%)
 exit = penutupan × (1 − band%)      resistance = penutupan × (1 + band%)
+          ↳ jika batas bawah zona support berada di bawah garis exit, exit = batas bawah zona support × (1 − band%)
 support = terendah 20 hari ~ lower Bollinger band (20 hari)
 pin NOW = posisi penutupan di dalam rentang</div>
 <p>Bilah rentang hanya <b>referensi visual</b> dan tidak dipakai menyelesaikan rekam jejak. Dalam backtest, barrier ±10%, ±8%, dan kelipatan ATR memotong return saham 60–86%, sedangkan 83–90% kasus obligasi hanya kedaluwarsa — hampir tanpa makna.</p>

@@ -1032,6 +1032,14 @@ def run_check(out, cfg, market_cfg, market_key):
         f"최소 현재가 대비 {min_gain:+.2f}% · 최소 손익비 {min_rr_v:.2f}" +
         (f", 이상: {bad_dist[:5]}" if bad_dist else ""))
 
+    # 11-1) 하방 이탈 < 지지 참고대 하단 순서 (지지 참고대가 이탈선 아래/같은 역전 0건)
+    bad_order_rb = [s["ticker"] for s in stocks
+                    if s["levels"].get("exit") is None or s["levels"].get("support_min") is None
+                    or not (float(s["levels"]["exit"]) < float(s["levels"]["support_min"]))]
+    add("하방 이탈 < 지지 참고대 하단 순서(역전 0건)", not bad_order_rb,
+        f"{len(stocks) - len(bad_order_rb)}/{len(stocks)} 정상" +
+        (f", 이상: {bad_order_rb[:5]}" if bad_order_rb else ""))
+
     if market_key == "US":
         lev = [s for s in stocks if s["kind"] in ("lev", "inv")]
         bad_lev = [s["ticker"] for s in lev if s["grade"] not in ("B", "C")]

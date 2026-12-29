@@ -997,9 +997,26 @@ def v8_index_score(bars, cfg):
     }
 
 
+def exit_below_support(support_min, exit_pct, decimals=0):
+    """지지 참고대 하단 기준 하방 이탈가 — support_min × (1 − exit_pct).
+
+    지지 참고대 하단이 종가 기준 이탈선보다 위/같으면(즉 support_min <= exit_raw)
+    이탈선을 이 함수로 다시 잡는다. 반올림 경계에서도 exit < support_min 을 보장한다.
+    """
+    dec = int(decimals or 0)
+    step = 1.0 if not dec else 10.0 ** (-dec)
+    sup = float(support_min)
+    out = round_price(sup * (1.0 - float(exit_pct)), dec)
+    if out >= sup:
+        out = round_price(sup - step, dec)
+    return out
+
+
 def compute_levels_v8(ind, cfg, decimals=None):
     """v8 가격 기준: 목표 = 종가 * 1.10 · 이탈 = 종가 * 0.90 · 손익비 1.00.
-    지지 참고대(support_min/max/avg)는 5일·20일선 기반 산식을 참고용으로 유지한다."""
+    지지 참고대(support_min/max/avg)는 5일·20일선 기반 산식을 참고용으로 유지한다.
+    지지 참고대 하단이 이탈선보다 아래/같으면 이탈 = 지지 참고대 하단 × (1 − exit_pct)로 내려
+    모든 종목에서 하방 이탈 < 지지 참고대 하단 순서를 보장한다."""
     v8 = cfg["v8"]
     dec = int(decimals or 0)
     close = ind["close"]
@@ -1013,7 +1030,10 @@ def compute_levels_v8(ind, cfg, decimals=None):
     exit_out = round_price(2.0 * close - res_out, dec)
     if exit_out >= close:
         exit_out = round_price(close * (1.0 - ex_pct), dec)
-    sup_avg = (float(lv["support_min"]) + float(lv["support_max"])) / 2.0
+    sup_min_v = float(lv["support_min"])
+    if sup_min_v <= exit_out:
+        exit_out = exit_below_support(sup_min_v, ex_pct, dec)
+    sup_avg = (sup_min_v + float(lv["support_max"])) / 2.0
     rr = (tgt_pct / ex_pct) if ex_pct > 0 else 1.0  # v8 고정 브래킷: 목표 +10% / 이탈 -10% → 손익비 1.00
     pct_to_res = (res_out / sup_avg - 1.0) * 100.0 if sup_avg else 0.0
     pct_to_exit = (exit_out / sup_avg - 1.0) * 100.0 if sup_avg else 0.0

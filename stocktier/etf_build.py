@@ -186,11 +186,14 @@ PY = {
     "rb_res": {"ko": "상단 저항", "en": "Resistance", "ja": "上値抵抗", "zh": "上方阻力", "id": "Resistance"},
     "rb_base": {"ko": "기준", "en": "Base", "ja": "基準", "zh": "基准", "id": "Dasar"},
     "rb_avg": {"ko": "평균 {v}", "en": "Avg {v}", "ja": "平均 {v}", "zh": "均值 {v}", "id": "Rata-rata {v}"},
-    "rb_info": {"ko": "하방 이탈·상단 저항 = 종가 ±clip(2×ATR(14)%, 2%, 12%) · 지지 참고대 = 20일 최저 ~ 볼린저 하단. 레인지 바는 표시용 참고선이며 성적표 정산에는 쓰지 않습니다.",
-                "en": "Exit / resistance = close ± clip(2×ATR(14)%, 2%, 12%) · support zone = 20-day low to lower Bollinger band. The range bar is a visual reference only and is not used to settle the track record.",
-                "ja": "下値離脱・上値抵抗 = 終値 ±clip(2×ATR(14)%, 2%, 12%) · サポート参考帯 = 20日安値〜ボリンジャー下限。レンジバーは表示用の参考線で、実績の精算には使いません。",
-                "zh": "下行离场·上方阻力 = 收盘价 ±clip(2×ATR(14)%, 2%, 12%) · 支撑参考区 = 20日最低价至布林带下轨。区间条仅为展示参考，不用于战绩结算。",
-                "id": "Exit / resistance = penutupan ± clip(2×ATR(14)%, 2%, 12%) · zona support = terendah 20 hari hingga lower Bollinger. Bilah rentang hanya referensi visual dan tidak dipakai untuk penyelesaian rekam jejak."},
+    "rb_info": {"ko": "하방 이탈·상단 저항 = 종가 ±clip(2×ATR(14)%, 2%, 12%) · 지지 참고대 하단이 이 기준선보다 아래면 하방 이탈은 지지 참고대 하단 × (1 − 같은 폭) · 지지 참고대 = 20일 최저 ~ 볼린저 하단. 레인지 바는 표시용 참고선이며 성적표 정산에는 쓰지 않습니다.",
+                "en": "Exit / resistance = close ± clip(2×ATR(14)%, 2%, 12%); if the support zone's lower bound sits below that line, exit = support-zone low × (1 − same band) · support zone = 20-day low to lower Bollinger band. The range bar is a visual reference only and is not used to settle the track record.",
+                "ja": "下値離脱・上値抵抗 = 終値 ±clip(2×ATR(14)%, 2%, 12%) · サポート参考帯の下限がその線より下にある場合、下値離脱はサポート参考帯の下限 × (1 − 同じ幅) · サポート参考帯 = 20日安値〜ボリンジャー下限。レンジバーは表示用の参考線で、実績の精算には使いません。",
+                "zh": "下行离场·上方阻力 = 收盘价 ±clip(2×ATR(14)%, 2%, 12%) · 若支撑参考区下沿位于该线下方，下行离场 = 支撑参考区下沿 × (1 − 相同幅度) · 支撑参考区 = 20日最低价至布林带下轨。区间条仅为展示参考，不用于战绩结算。",
+                "id": "Exit / resistance = penutupan ± clip(2×ATR(14)%, 2%, 12%) · jika batas bawah zona support berada di bawah garis tersebut, exit = batas bawah zona support × (1 − rentang yang sama) · zona support = terendah 20 hari hingga lower Bollinger. Bilah rentang hanya referensi visual dan tidak dipakai untuk penyelesaian rekam jejak."},
+    "ext_tv": {"ko": "TradingView 차트", "en": "TradingView chart", "ja": "TradingView チャート", "zh": "TradingView 图表", "id": "Grafik TradingView"},
+    "ext_yh": {"ko": "Yahoo Finance 시세", "en": "Yahoo Finance quote", "ja": "Yahoo Finance 相場", "zh": "Yahoo Finance 行情", "id": "Kutipan Yahoo Finance"},
+    "ext_aria": {"ko": "외부 차트·시세 보기", "en": "Open external chart & quote", "ja": "外部チャート・相場を見る", "zh": "查看外部图表与行情", "id": "Buka grafik & kuotasi eksternal"},
     "save_png": {"ko": "스코어카드 PNG 저장", "en": "Save scorecard PNG", "ja": "スコアカードPNG保存", "zh": "保存记分卡PNG", "id": "Simpan PNG kartu skor"},
     "share_x": {"ko": "X에 공유", "en": "Share on X", "ja": "Xでシェア", "zh": "分享到X", "id": "Bagikan di X"},
     "copy_link": {"ko": "링크 복사", "en": "Copy link", "ja": "リンクをコピー", "zh": "复制链接", "id": "Salin tautan"},
@@ -755,6 +758,40 @@ def point_texts(item, ctx):
     return bullets
 
 
+ETF_TV_PREFIX = {"AX": "ASX", "TO": "TSX", "HK": "HKEX", "NS": "NSE", "TW": "TWSE", "TWO": "TPEX", "T": "TSE",
+                 "L": "LSE", "DE": "XETR", "AS": "EURONEXT", "PA": "EURONEXT", "MI": "MIL", "SW": "SIX",
+                 "MC": "BME", "CO": "OMXCOP"}
+
+
+def etf_tv_symbol(item):
+    """ETF → TradingView 심볼. 본 사이트 build_seo.tv_symbol 과 같은 교환코드 규칙(접미사 기준)."""
+    tk = str(item.get("ticker") or "").strip()
+    if "." in tk:
+        base, suf = tk.rsplit(".", 1)
+        pre = ETF_TV_PREFIX.get(suf.upper())
+        if str(item.get("market") or "").upper() == "HK":
+            base = base.lstrip("0") or "0"
+        return f"{pre}:{base}" if pre else base
+    return tk  # US·KR 코드는 거래소 접두 없이 ticker 로 해석된다
+
+
+def etf_tv_url(item):
+    from urllib.parse import quote
+    return "https://www.tradingview.com/symbols/" + quote(etf_tv_symbol(item).replace(":", "-"), safe="")
+
+
+def etf_yahoo_symbol(item):
+    tk = str(item.get("ticker") or "").strip()
+    if str(item.get("market") or "").upper() == "KR":
+        return tk + ".KS"
+    return tk
+
+
+def etf_yahoo_url(item):
+    from urllib.parse import quote
+    return "https://finance.yahoo.com/quote/" + quote(etf_yahoo_symbol(item), safe="") + "/"
+
+
 def detail_page(item, market_data, boot):
     mk = item["market"]; mkl = mk.lower(); tk = item["ticker"]
     url = f"{DOMAIN}/etf/{mkl}/{tk}/"
@@ -885,6 +922,12 @@ def detail_page(item, market_data, boot):
     else:
         head_name = f'<h1 class="card-name">{esc(tk)}</h1>\n        <div class="card-subname">{nm_span(item)}</div>'
         exch_txt = f'{esc(mk)} · {esc(tk)}'
+    tv_url = etf_tv_url(item); yh_url = etf_yahoo_url(item)
+    ext_html = (
+        f'<div class="ext-links" role="group" aria-label="{esc(PY["ext_aria"]["en"])}">'
+        f'<a class="ext-pill" href="{esc(tv_url)}" target="_blank" rel="noopener">{sp("ext_tv")}<span class="ext-arrow" aria-hidden="true">↗</span></a>'
+        f'<a class="ext-pill" href="{esc(yh_url)}" target="_blank" rel="noopener">{sp("ext_yh")}<span class="ext-arrow" aria-hidden="true">↗</span></a>'
+        f'</div>')
     body = f"""<main class="detail-inner" id="detail">
   <div class="detail-top">
     <a class="back" href="/etf/" aria-label="ETF tier board"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg><span>{sp('back')}</span></a>
@@ -917,6 +960,7 @@ def detail_page(item, market_data, boot):
     </div>
     {range_bar_html(item)}
     <div class="lv-note">{sp('rb_info')}</div>
+    {ext_html}
     <div class="card-sec-title">{sp('sec_unified')}</div>
     <div class="ubars">{''.join(ubars)}</div>
     <div class="card-sec-title">{sp('sec_points')}</div>
@@ -1232,7 +1276,36 @@ def validate(boot, markets, tr, urls):
     add("H1(KR 종목명·코드 분리 · US 티커) · 등급 배지 · etf-item JSON 정합", not bad_h1 and not bad_grade and not bad_item,
         f"h1 {total - len(bad_h1)} · 등급 {total - len(bad_grade)} · JSON {total - len(bad_item)}")
     add("5대 통합 막대 5줄 · 감성 레인지 바(트랙 위 현재가 알약 1개 + 라벨 3개)", not bad_ubar and not bad_rb, f"막대 {total - len(bad_ubar)}/{total} · 레인지 바 {total - len(bad_rb)}/{total}")
+    # 레인지 바 순서: 하방 이탈 < 지지 참고대 하단 <= 지지 참고대 상단 < 현재가 < 상단 저항 (역전 0건)
+    rb_order_bad = []
+    rb_order_n = 0
+    for mk in U.ACTIVE_MARKETS:
+        for s in markets[mk]["stocks"]:
+            rb_order_n += 1
+            rg, L = s.get("range") or {}, s.get("levels") or {}
+            try:
+                ok = (float(rg["low"]) < float(rg["support_low"]) <= float(rg["support_high"])
+                      and float(rg["low"]) < float(rg["now"]) < float(rg["high"])
+                      and float(L["exit"]) == float(rg["low"]) and float(L["support_min"]) == float(rg["support_low"]))
+            except Exception:  # noqa: BLE001
+                ok = False
+            if not ok:
+                rb_order_bad.append(s["ticker"])
+    add("레인지 바 가격 순서(하방 이탈 < 지지 참고대 하단 <= 상단 · 현재가 구간 내 · 역전 0건)", not rb_order_bad,
+        f"{rb_order_n - len(rb_order_bad)}/{rb_order_n} 정상" + (f", 이상: {rb_order_bad[:5]}" if rb_order_bad else ""))
     add("CTA(스코어카드 PNG 저장·공유·복사) · Buttondown 구독 폼", not bad_cta and not bad_nl, f"CTA {total - len(bad_cta)}/{total} · 구독 폼 {total - len(bad_nl)}/{total}")
+    bad_ext = []
+    for mk in U.ACTIVE_MARKETS:
+        for s in markets[mk]["stocks"]:
+            pf = os.path.join(ETF, mk.lower(), s["ticker"], "index.html")
+            if not os.path.exists(pf):
+                bad_ext.append(s["ticker"]); continue
+            tx = open(pf, encoding="utf-8").read()
+            if not ("tradingview.com/symbols/" in tx and "finance.yahoo.com/quote/" in tx
+                    and tx.count('class="ext-pill"') >= 2 and 'target="_blank" rel="noopener"' in tx):
+                bad_ext.append(s["ticker"])
+    add("외부 차트 알약 버튼(TradingView · Yahoo Finance · target=_blank · 카드 HTML 전용)", not bad_ext,
+        f"{total - len(bad_ext)}/{total} 포함" + (f", 이상: {bad_ext[:5]}" if bad_ext else ""))
 
     # 홈
     hp = os.path.join(ETF, "index.html")

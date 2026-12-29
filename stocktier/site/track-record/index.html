@@ -223,6 +223,21 @@
   .tr-disclaimer { margin-top: 14px; padding: 15px 16px; font-size: 14px; line-height: 1.68; }
   .tr-disc-title { display: block; font-weight: 900; margin-bottom: 4px; color: #FFD79A; font-size: 14.5px; }
   @media (max-width: 560px) { .tr-rules li { font-size: 12.5px; } .tr-disclaimer { font-size: 13px; } }
+
+  /* ---------- ☀️ Light theme (ivory) — country / tier cells & cards ---------- */
+  html[data-theme="light"] .tr-panel { box-shadow: 0 1px 2px rgba(72,58,32,.06), 0 12px 26px -20px rgba(72,58,32,.25); }
+  html[data-theme="light"] .tr-mcell,
+  html[data-theme="light"] .tr-tcell { background: #F7F4EC; border-color: #E7E1D3; }
+  html[data-theme="light"] .tr-mcell:hover,
+  html[data-theme="light"] .tr-tcell:hover { background: var(--panel-2); border-color: var(--line-strong); }
+  html[data-theme="light"] .tr-mcell.on,
+  html[data-theme="light"] .tr-tcell.on { background: #FFF7DC; border-color: rgba(217,164,0,.62); box-shadow: 0 0 0 2px rgba(250,204,21,.16); }
+  html[data-theme="light"] .tr-mcell .flag-ic,
+  html[data-theme="light"] .tr-tcell .flag-ic,
+  html[data-theme="light"] .tr-chip .flag-ic { box-shadow: 0 0 0 1px rgba(15,23,42,.10); }
+  html[data-theme="light"] .tr-card:hover { background: #FFFFFF; border-color: rgba(217,164,0,.55); }
+  html[data-theme="light"] .tr-stag.st-EXPIRED { color: #B45309; }
+  html[data-theme="light"] .tr-disc-title { color: #92400E; }
 </style>
 </head>
 <body>

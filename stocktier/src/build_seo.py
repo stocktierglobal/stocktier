@@ -286,7 +286,7 @@ UI = {
         "h_levels": "지지 · 저항 · 이탈 참고선", "lv_support": "지지 참고대", "lv_resistance": "상단 저항 참고선", "lv_exit": "하방 이탈 참고선",
         "lv_avg": "평균 {v}", "sub_res": "{basis} · 현재가 대비 {pct}", "sub_exit": "현재가 대비 {pct}{capped}",
         "capped": " · 이탈폭 상한 적용", "rr_word": "1차 손익비",
-        "note": "지지 참고대 평균 <b>{avg}</b> 대비: 저항 {res}·이탈 {exit} · 현재가 대비: 저항 {rc}·이탈 {ec} · 1차 손익비 <b>{rr}</b> (지지평균 기준 · 현재가 기준 {rrc}) · <a href=\"../../methodology/#levels\">산식 보기</a>",
+        "note": "지지 참고대 평균 <b>{avg}</b> 대비: 저항 {res}·이탈 {exit} · 현재가 대비: 저항 {rc}·이탈 {ec} · 1차 손익비 <b>{rr}</b> (지지평균 기준 · 현재가 기준 {rrc}) · 지지 참고대 하단이 하방 이탈선보다 아래면 하방 이탈은 지지 참고대 하단 기준 · <a href=\"../../methodology/#levels\">산식 보기</a>",
         "h_breakdown": "5대 통합 점수 구성 (95:5 가중)", "th_axis": "통합 지표", "th_score": "점수 / 100 · 가중치", "total": "통합 점수",
         "h_points": "4대 핵심 포인트",
         "cta_open": "티어보드에서 {name} 스코어카드 열기 →", "cta_board": "{market} 전체 티어보드 보기", "cta_method": "산출 방법론 보기",
@@ -309,7 +309,7 @@ UI = {
         "h_levels": "Support · Resistance · Exit", "lv_support": "Support zone", "lv_resistance": "Resistance line", "lv_exit": "Downside exit line",
         "lv_avg": "Avg {v}", "sub_res": "{basis} · vs current price {pct}", "sub_exit": "vs current price {pct}{capped}",
         "capped": " · exit-distance cap applied", "rr_word": "Initial R/R",
-        "note": "Vs support-zone average <b>{avg}</b>: resistance {res}, exit {exit} · vs current price: resistance {rc}, exit {ec} · Initial R/R <b>{rr}</b> (from support average · from close {rrc}) · <a href=\"../../methodology/#en-levels\">formula</a>",
+        "note": "Vs support-zone average <b>{avg}</b>: resistance {res}, exit {exit} · vs current price: resistance {rc}, exit {ec} · Initial R/R <b>{rr}</b> (from support average · from close {rrc}) · if the support zone's lower bound sits below the exit line, exit is measured from the support-zone low · <a href=\"../../methodology/#en-levels\">formula</a>",
         "h_breakdown": "5 unified scores (95:5 weights)", "th_axis": "Unified score", "th_score": "Score / 100 · weight", "total": "Total",
         "h_points": "Four key points",
         "cta_open": "Open the {name} scorecard in the tier board →", "cta_board": "Full {market} tier board", "cta_method": "Scoring methodology",
@@ -332,7 +332,7 @@ UI = {
         "h_levels": "サポート・レジスタンス・離脱参考線", "lv_support": "サポート参考帯", "lv_resistance": "上値抵抗参考線", "lv_exit": "下値離脱参考線",
         "lv_avg": "平均 {v}", "sub_res": "{basis} · 現在値比 {pct}", "sub_exit": "現在値比 {pct}{capped}",
         "capped": " · 離脱幅上限適用", "rr_word": "一次リスクリワード",
-        "note": "サポート参考帯平均 <b>{avg}</b> 比：レジスタンス {res}・離脱 {exit} · 現在値比：レジスタンス {rc}・離脱 {ec} · 一次リスクリワード <b>{rr}</b>（サポート平均基準 · 現在値基準 {rrc}）· <a href=\"../../methodology/#en-levels\">算式</a>",
+        "note": "サポート参考帯平均 <b>{avg}</b> 比：レジスタンス {res}・離脱 {exit} · 現在値比：レジスタンス {rc}・離脱 {ec} · 一次リスクリワード <b>{rr}</b>（サポート平均基準 · 現在値基準 {rrc}）· サポート参考帯の下限が下値離脱線より下にある場合、下値離脱はサポート参考帯の下限基準 · <a href=\"../../methodology/#en-levels\">算式</a>",
         "h_breakdown": "5大統合スコア構成（95:5 加重）", "th_axis": "統合指標", "th_score": "スコア / 100・重み", "total": "統合スコア",
         "h_points": "4つの主要ポイント",
         "cta_open": "ティアボードで {name} のスコアカードを開く →", "cta_board": "{market} 全体ティアボードを見る", "cta_method": "算出方法を見る",
@@ -355,7 +355,7 @@ UI = {
         "h_levels": "支撑 · 阻力 · 离场参考线", "lv_support": "支撑参考区", "lv_resistance": "上方阻力参考线", "lv_exit": "下行离场参考线",
         "lv_avg": "均值 {v}", "sub_res": "{basis} · 较现价 {pct}", "sub_exit": "较现价 {pct}{capped}",
         "capped": " · 已适用离场幅度上限", "rr_word": "初级盈亏比",
-        "note": "较支撑参考区均值 <b>{avg}</b>：阻力 {res}·离场 {exit} · 较现价：阻力 {rc}·离场 {ec} · 初级盈亏比 <b>{rr}</b>（按支撑均值 · 按现价 {rrc}）· <a href=\"../../methodology/#en-levels\">查看公式</a>",
+        "note": "较支撑参考区均值 <b>{avg}</b>：阻力 {res}·离场 {exit} · 较现价：阻力 {rc}·离场 {ec} · 初级盈亏比 <b>{rr}</b>（按支撑均值 · 按现价 {rrc}）· 若支撑参考区下沿位于下行离场线下方，下行离场以支撑参考区下沿为基准 · <a href=\"../../methodology/#en-levels\">查看公式</a>",
         "h_breakdown": "5 大综合评分构成（95:5 权重）", "th_axis": "综合指标", "th_score": "得分 / 100 · 权重", "total": "综合评分",
         "h_points": "四大核心看点",
         "cta_open": "在分级看板打开 {name} 评分卡 →", "cta_board": "查看 {market} 全部看板", "cta_method": "查看计算方法",
@@ -2164,6 +2164,10 @@ def validate_site(data, pages, sitemap_urls, guide_res=None, etf_urls=None):
                and 'id="footNav"' in mini_txt and mini_full_ok)
     add("메인 사이트 푸터 내비 · query 진입 · 초기 시장 인라인(경량 lazy 빌드)", foot_ok,
         f"footNav · renderFootNav · parseQuery · st-runtime=site · lazy={bool(sd and sd.get('lazy'))} · 인라인 시장 {list((sd or {}).get('markets', {}).keys())} · index.html {len(site_txt) / 1048576:.2f} MB")
+    modal_ext_ok = all(x in site_txt for x in ("extLinksHTML", "tvSymbolUrl", "yahooSymbolUrl", "ext-pill",
+                                               "tradingview.com/symbols/", "finance.yahoo.com/quote/"))
+    add("모달 외부 차트 알약 버튼(TradingView · Yahoo Finance · target=_blank · 모달 DOM 전용)", modal_ext_ok,
+        "extLinksHTML · tvSymbolUrl · yahooSymbolUrl · ext-pill" if modal_ext_ok else "누락")
     # 시장 국기: Windows PC 에서 깨지는 국기 이모지 대신 10개 시장 전부 인라인 SVG(flag-ic) 로 그린다
     flag_emojis = re.findall(r"[\U0001F1E6-\U0001F1FF]{2}", site_txt)
     flag_mkts = [k for k in (all_mk | {"US", "KR", "JP", "HK", "TW", "IN", "CA", "AU", "EU", "ID"}) if ("    " + k + ": '<svg class=\"flag-ic\"") in site_txt]

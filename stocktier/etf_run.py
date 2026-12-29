@@ -613,11 +613,23 @@ def compute_market(market, frames, metas, cfg):
         low20 = float(r["low20"]) if r.get("low20") is not None and math.isfinite(float(r["low20"])) else close
         bbl = r.get("bb_lower")
         bbl = float(bbl) if (bbl is not None and math.isfinite(float(bbl))) else low20
+        if bbl <= 0:  # 분할·데이터 이상으로 볼린저 하단이 0 이하이면 20일 최저가로 대체
+            bbl = low20
         sup_lo, sup_hi = min(low20, bbl), max(low20, bbl)
         sup_avg = (sup_lo + sup_hi) / 2.0
         m = metas.get(key) or {}
         scur = ecur(e)
         sdec = 0 if scur == "KRW" else 2
+        sup_lo_r, sup_hi_r = _round_price(sup_lo, sdec), _round_price(sup_hi, sdec)
+        exit_r = _round_price(exit_line, sdec)
+        # 지지 참고대 하단이 이탈선보다 아래/같으면 → 이탈선을 지지 참고대 하단 × (1 − band)로 내린다.
+        # 반올림 경계에서도 하방 이탈(range.low) < 지지 참고대 하단(support_low)을 보장한다.
+        if sup_lo_r is not None and exit_r is not None and exit_r >= sup_lo_r:
+            step = 1.0 if not sdec else 10.0 ** (-sdec)
+            exit_r = _round_price(sup_lo_r * (1.0 - band), sdec)
+            if exit_r >= sup_lo_r:
+                exit_r = _round_price(sup_lo_r - step, sdec)
+        upper_r = _round_price(upper_line, sdec)
         acur = None
         if market == "US":
             fee = m.get("netExpenseRatio"); dy = m.get("dividendYield"); aum = m.get("totalAssets"); acur = "USD"
@@ -669,15 +681,15 @@ def compute_market(market, frames, metas, cfg):
                    "subs": sc["subs"]},
             "aux": sc["aux"], "unified": sc["unified"],
             "levels": {
-                "support_min": _round_price(sup_lo, sdec), "support_max": _round_price(sup_hi, sdec),
+                "support_min": sup_lo_r, "support_max": sup_hi_r,
                 "support_avg": _round_price(sup_avg, sdec),
-                "resistance": _round_price(upper_line, sdec), "exit": _round_price(exit_line, sdec),
+                "resistance": upper_r, "exit": exit_r,
                 "band_pct": round(band * 100.0, 2),
             },
             "range": {
-                "low": _round_price(exit_line, sdec), "high": _round_price(upper_line, sdec),
+                "low": exit_r, "high": upper_r,
                 "band_pct": round(band * 100.0, 2),
-                "support_low": _round_price(sup_lo, sdec), "support_high": _round_price(sup_hi, sdec),
+                "support_low": sup_lo_r, "support_high": sup_hi_r,
                 "support_avg": _round_price(sup_avg, sdec), "now": _round_price(close, sdec),
                 "low20": _round_price(low20, sdec), "bb_lower": _round_price(bbl, sdec),
             },
@@ -895,13 +907,14 @@ def run_check(out, market):
     add(f"기준일 일치({bd} · 7일 이내 미거래 허용)", not bad_date and bool(bd),
         f"일봉 {len(stocks) - len(bad_date)}/{len(stocks)} · 최신 {len(stocks) - len(stale)}/{len(stocks)}" + (f" · 이전 봉: {stale[:5]}" if stale else ""))
 
-    # 레인지 바
+    # 레인지 바 — 하방 이탈 < 지지 참고대 하단 < 현재가 < 상단 저항 순서까지 검증
     rbad = []
     for s in stocks:
         rg = s["range"]; L = s["levels"]
-        if not (2.0 <= rg["band_pct"] <= 12.0 + 1e-9) or not (rg["low"] < rg["now"] < rg["high"]) or rg["support_low"] > rg["support_high"]:
+        if not (2.0 <= rg["band_pct"] <= 12.0 + 1e-9) or not (rg["low"] < rg["now"] < rg["high"]) or rg["support_low"] > rg["support_high"] \
+                or not (rg["low"] < rg["support_low"]) or not (L["exit"] < L["support_min"]) or L["exit"] != rg["low"]:
             rbad.append(s["ticker"])
-    add("레인지 바 참고선(±clip(2×ATR%, 2%, 12%) · 20일 최저~볼린저 하단)", not rbad, f"{len(stocks) - len(rbad)}/{len(stocks)} 정상" + (f", 이상: {rbad[:5]}" if rbad else ""))
+    add("레인지 바 참고선(±clip(2×ATR%, 2%, 12%) · 하방 이탈 < 지지 참고대 하단 · 20일 최저~볼린저 하단)", not rbad, f"{len(stocks) - len(rbad)}/{len(stocks)} 정상" + (f", 이상: {rbad[:5]}" if rbad else ""))
 
     # 지수
     ix_ok = all(i.get("grade") in "SABC" and i.get("score") is not None for i in out["indices"])
