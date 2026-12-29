@@ -3,7 +3,7 @@
 
   python3 etf_build.py            # 빌드 + 검증
 입력: site/etf/data/us_latest.json · kr_latest.json · track_record.json
-출력: site/etf/index.html · site/etf/{us,kr}/{ticker}/index.html (350) · site/etf/track-record/index.html · site/etf/data/etf_pages.json
+출력: site/etf/index.html · site/etf/{us,kr}/{ticker}/index.html (180) · site/etf/track-record/index.html · site/etf/data/etf_pages.json
 """
 from __future__ import annotations
 
@@ -36,6 +36,50 @@ GA4 = """<!-- Google tag (gtag.js) -->
 </script>"""
 LANGS = ("ko", "en", "ja", "zh", "id")
 
+# Shared light/dark theme (localStorage 'stg_theme' is shared with the main site).
+# Default is applied in HTML (ETF = light, main site = dark); this early script only overrides when the user picked one.
+THEME_EARLY = ("<script>(function(){try{var t=localStorage.getItem('stg_theme');"
+               "var d=document.documentElement.getAttribute('data-theme-default')||'light';"
+               "document.documentElement.setAttribute('data-theme',(t==='light'||t==='dark')?t:d);}catch(e){}})();</script>")
+THEME_BTN = ("<button class=\"theme-toggle\" id=\"themeToggle\" type=\"button\" data-theme-toggle "
+             "aria-label=\"Switch theme\" title=\"Switch theme\"><span class=\"tt-ico\" aria-hidden=\"true\">☀️</span></button>")
+# Country tab order identical to the main site's COUNTRY_ORDER (site/_src/script.js)
+COUNTRY_ORDER = ["US", "AU", "CA", "HK", "EU", "ID", "IN", "JP", "KR", "TW"]
+
+# English display names for the 60 KR-listed ETFs (English-first static pages; Korean name stays on ?lang=ko / KO)
+KR_EN_NAMES = {
+    "069500": "KODEX 200", "102110": "TIGER 200", "229200": "KODEX KOSDAQ 150", "148020": "RISE 200",
+    "278530": "KODEX 200 TR", "232080": "TIGER KOSDAQ 150", "161510": "PLUS High Dividend Stock",
+    "105190": "ACE 200", "152100": "PLUS 200", "226490": "KODEX KOSPI",
+    "360750": "TIGER US S&P 500", "133690": "TIGER US NASDAQ 100", "379800": "KODEX US S&P 500",
+    "379810": "KODEX US NASDAQ 100", "381180": "TIGER US Philadelphia Semiconductor NASDAQ",
+    "458730": "TIGER US Dividend Dow Jones", "360200": "ACE US S&P 500", "381170": "TIGER US Tech TOP10 INDXX",
+    "367380": "ACE US NASDAQ 100", "426030": "TIME US NASDAQ 100 Active",
+    "486290": "TIGER US NASDAQ 100 Target Daily Covered Call", "390390": "KODEX US Semiconductor",
+    "442580": "PLUS Global HBM Semiconductor", "487230": "KODEX US AI Power Core Infrastructure",
+    "465580": "ACE US Big Tech TOP7 Plus", "446720": "SOL US Dividend Dow Jones",
+    "396500": "TIGER Semiconductor TOP10", "091160": "KODEX Semiconductor", "395160": "KODEX AI Semiconductor TOP2 Plus",
+    "487240": "KODEX AI Power Core Equipment", "395270": "HANARO Fn K-Semiconductor",
+    "305720": "KODEX Secondary Battery Industry", "455850": "SOL AI Semiconductor Materials & Equipment",
+    "445290": "KODEX Robot Active", "466920": "SOL Shipbuilding TOP3 Plus",
+    "0117V0": "TIGER Korea AI Power Equipment TOP3 Plus", "364980": "TIGER Secondary Battery TOP10",
+    "329200": "TIGER REITs Real Estate Infrastructure", "466940": "TIGER Bank High Dividend Plus TOP10",
+    "459580": "KODEX CD Rate Active", "488770": "KODEX Money Market Active", "423160": "KODEX KOFR Rate Active",
+    "357870": "TIGER CD Rate Investment KIS", "449170": "TIGER KOFR Rate Active",
+    "273130": "KODEX Comprehensive Bond (AA- or higher) Active", "214980": "KODEX Short-term Bond PLUS",
+    "114260": "KODEX Korea Treasury 3-Year (Benchmark)", "411060": "ACE KRX Gold Spot", "0072R0": "TIGER KRX Gold Spot",
+    "144600": "KODEX Silver Futures (H)", "261220": "KODEX WTI Crude Oil Futures (H)", "160580": "TIGER Copper Spot",
+    "122630": "KODEX Leverage", "233740": "KODEX KOSDAQ 150 Leverage", "114800": "KODEX Inverse",
+    "252670": "KODEX 200 Futures Inverse 2X", "418660": "TIGER US NASDAQ 100 Leverage (Synthetic)",
+    "462330": "KODEX Secondary Battery Industry Leverage", "494310": "KODEX Semiconductor Leverage",
+    "488080": "TIGER Semiconductor TOP10 Leverage",
+}
+
+
+def en_name(item):
+    return KR_EN_NAMES.get(item["ticker"], item["name"]) if item.get("market") == "KR" else item["name"]
+
+
 
 def esc(s):
     return H.escape(str("" if s is None else s), quote=True)
@@ -55,7 +99,15 @@ PY = {
     "nav_board": {"ko": "ETF 티어", "en": "ETF Tiers", "ja": "ETFティア", "zh": "ETF分级", "id": "Tieri ETF"},
     "nav_track": {"ko": "성적표", "en": "Track Record", "ja": "実績", "zh": "战绩", "id": "Rekam Jejak"},
     "nav_calc": {"ko": "계산기·절세", "en": "Calculator · Tax", "ja": "計算機・節税", "zh": "计算器·节税", "id": "Kalkulator · Pajak"},
-    "nav_main": {"ko": "본 사이트 ↗", "en": "Main site ↗", "ja": "本サイト ↗", "zh": "主站 ↗", "id": "Situs utama ↗"},
+    "nav_method": {"ko": "산출 방법론", "en": "Methodology", "ja": "算出方法", "zh": "计算方法", "id": "Metodologi"},
+    "nav_guides": {"ko": "ETF 가이드", "en": "ETF Guides", "ja": "ETFガイド", "zh": "ETF指南", "id": "Panduan ETF"},
+    "nav_glossary": {"ko": "용어사전", "en": "Glossary", "ja": "用語集", "zh": "词典", "id": "Glosarium"},
+    "nav_about": {"ko": "소개", "en": "About", "ja": "紹介", "zh": "关于", "id": "Tentang"},
+    "nav_contact": {"ko": "문의", "en": "Contact", "ja": "お問い合わせ", "zh": "联系我们", "id": "Kontak"},
+    "switch_stock": {"ko": "주식 티어", "en": "Stock tiers", "ja": "株式ティア", "zh": "股票分级", "id": "Tieri saham"},
+    "nav_main": {"ko": "주식 티어 ↗", "en": "Stock tiers ↗", "ja": "株式ティア ↗", "zh": "股票分级 ↗", "id": "Tieri saham ↗"},
+    "home_h1": {"ko": "글로벌 ETF 정량 티어보드", "en": "Global ETF Quantitative Tier Board", "ja": "グローバルETF定量ティアボード", "zh": "全球ETF量化分级看板", "id": "Papan Tieri ETF Global"},
+    "nav_live": {"ko": "LIVE", "en": "LIVE", "ja": "LIVE", "zh": "LIVE", "id": "LIVE"},
     "back": {"ko": "ETF 티어보드", "en": "ETF tier board", "ja": "ETFティアボード", "zh": "ETF分级看板", "id": "Papan tieri ETF"},
     "asof": {"ko": "기준일 {d}", "en": "As of {d}", "ja": "基準日 {d}", "zh": "基准日 {d}", "id": "Per {d}"},
     "sec_unified": {"ko": "5대 통합 점수", "en": "Five unified scores", "ja": "5大統合スコア", "zh": "五大综合评分", "id": "Lima skor terpadu"},
@@ -235,6 +287,36 @@ PY = {
     "tr_both": {"ko": "전체 시장", "en": "All markets", "ja": "全市場", "zh": "全部市场", "id": "Semua pasar"},
     "tr_mkt_us": {"ko": "미국", "en": "US", "ja": "米国", "zh": "美国", "id": "AS"},
     "tr_mkt_kr": {"ko": "한국", "en": "KR", "ja": "韓国", "zh": "韩国", "id": "Korea"},
+    "tr_banner": {"ko": "매 거래일 종가 기준 등급 스냅샷을 기록하고, 일반 ETF 120거래일·레버리지·인버스 60거래일 단순 보유로 만기 정산합니다. 결과가 좋든 나쁘든 매일 그대로 공개합니다.",
+                  "en": "A tier snapshot is recorded every trading day's close and settled as a simple hold — 120 trading days for standard ETFs, 60 for leveraged/inverse. Results are published every day, good or bad.",
+                  "ja": "毎取引日の終値基準でティアのスナップショットを記録し、一般ETFは120取引日・レバレッジ/インバースは60取引日の単純保有で満了精算します。結果の良し悪しにかかわらず毎日そのまま公開します。",
+                  "zh": "每个交易日收盘记录分级快照，普通ETF按120个交易日、杠杆/反向按60个交易日简单持有到期结算。无论结果好坏，每天如实公布。",
+                  "id": "Snapshot tieri dicatat pada setiap penutupan hari bursa dan diselesaikan sebagai hold sederhana — 120 hari bursa untuk ETF biasa, 60 hari untuk leverage/inverse. Hasil dipublikasikan setiap hari, baik maupun buruk."},
+    "tr_kpi_open_win": {"ko": "진행 중 승률", "en": "Open win rate", "ja": "進行中勝率", "zh": "进行中胜率", "id": "Win rate terbuka"},
+    "tr_kpi_open_avg": {"ko": "진행 중 평균 수익률", "en": "Open avg return", "ja": "進行中平均リターン", "zh": "进行中平均收益", "id": "Rata-rata return terbuka"},
+    "tr_chart_title": {"ko": "한눈에 보는 성적", "en": "Results at a glance", "ja": "一目でわかる実績", "zh": "战绩一览", "id": "Hasil sekilas"},
+    "tr_chart_sub": {"ko": "자산군·등급·시장별 평균 수익률과 승률. 정산 완료 관측 기준이며 진행 중(평가손익)으로 전환할 수 있습니다.",
+                    "en": "Average return and win rate by asset class, tier and market. Settled observations by default; toggle to mark-to-market open positions.",
+                    "ja": "資産クラス・ティア・市場別の平均リターンと勝率。満了精算済みの観測が基準で、進行中（評価損益）に切り替えられます。",
+                    "zh": "按资产类别、分级、市场的平均收益与胜率。默认使用到期结算观测，可切换为进行中（浮动盈亏）。",
+                    "id": "Rata-rata return dan win rate per kelas aset, tieri, dan pasar. Default observasi selesai; beralih ke posisi terbuka (mark-to-market)."},
+    "tr_chart_group": {"ko": "자산군별", "en": "By asset class", "ja": "資産クラス別", "zh": "按资产类别", "id": "Per kelas aset"},
+    "tr_chart_grade": {"ko": "등급별", "en": "By tier", "ja": "ティア別", "zh": "按分级", "id": "Per tieri"},
+    "tr_chart_market": {"ko": "시장별", "en": "By market", "ja": "市場別", "zh": "按市场", "id": "Per pasar"},
+    "tr_mode_settled": {"ko": "만기 정산", "en": "Settled (120D / 60D)", "ja": "満了精算（120日/60日）", "zh": "到期结算（120日/60日）", "id": "Selesai (120H / 60H)"},
+    "tr_mode_open": {"ko": "진행 중 평가", "en": "Open (mark-to-market)", "ja": "進行中（評価損益）", "zh": "进行中（浮动盈亏）", "id": "Terbuka (mark-to-market)"},
+    "tr_details_title": {"ko": "전체 관측 기록", "en": "Every observation", "ja": "全観測記録", "zh": "全部观测记录", "id": "Semua observasi"},
+    "tr_details_sub": {"ko": "위 수치의 근거가 되는 원시 스냅샷을 검색·필터·정렬해 볼 수 있습니다.",
+                      "en": "Search, filter and sort the raw snapshots behind the numbers above.",
+                      "ja": "上の数値の根拠となる生のスナップショットを検索・絞り込み・並べ替えできます。",
+                      "zh": "可搜索、筛选并排序上方数字所依据的原始快照。",
+                      "id": "Cari, filter, dan urutkan snapshot mentah di balik angka di atas."},
+    "tr_reset": {"ko": "필터 초기화", "en": "Reset filters", "ja": "フィルターをリセット", "zh": "重置筛选", "id": "Atur ulang filter"},
+    "tr_search_ph": {"ko": "티커·ETF 이름 검색", "en": "Search ticker or ETF name", "ja": "ティッカー・ETF名を検索", "zh": "搜索代码或ETF名称", "id": "Cari ticker atau nama ETF"},
+    "tr_more": {"ko": "더 보기", "en": "Show more", "ja": "もっと見る", "zh": "查看更多", "id": "Tampilkan lebih banyak"},
+    "tr_count": {"ko": "{shown} / {total}건 표시", "en": "{shown} of {total} shown", "ja": "{shown} / {total}件を表示", "zh": "显示 {shown} / {total} 条", "id": "{shown} dari {total} ditampilkan"},
+    "tr_disc_title": {"ko": "해석 시 유의사항", "en": "How to read this record", "ja": "解釈上の注意", "zh": "解读须知", "id": "Cara membaca rekam jejak ini"},
+    "loading_etf": {"ko": "ETF 데이터를 불러오는 중…", "en": "Loading ETF data…", "ja": "ETFデータを読み込み中…", "zh": "正在加载ETF数据…", "id": "Memuat data ETF…"},
 }
 
 
@@ -313,12 +395,13 @@ def head_html(title, desc, canonical, boot, og_title=None, og_desc=None, page_ty
     ogt = esc(og_title or title)
     ogd = esc(og_desc or desc)
     return f"""<!DOCTYPE html>
-<html lang="ko" data-lang="ko">
+<html lang="en" data-lang="en" data-theme="light" data-theme-default="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light">
-<meta name="theme-color" content="#F8FAFC">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F5F2EB">
+{THEME_EARLY}
 {GA4}
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}">
@@ -329,8 +412,8 @@ def head_html(title, desc, canonical, boot, og_title=None, og_desc=None, page_ty
 <meta property="og:description" content="{ogd}">
 <meta property="og:url" content="{esc(canonical)}">
 <meta property="og:image" content="{DOMAIN}/og-cover.png">
-<meta property="og:locale" content="ko_KR">
-<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ko_KR">
 <meta property="og:locale:alternate" content="ja_JP">
 <meta property="og:locale:alternate" content="zh_CN">
 <meta property="og:locale:alternate" content="id_ID">
@@ -365,17 +448,22 @@ def boot_obj():
         },
         "tabs": U.MARKET_TABS,
         "active": U.ACTIVE_MARKETS,
+        "enNames": KR_EN_NAMES,
     }
 
 
 def header_html(active=None, spans=True):
-    """Main-site header (2-row): brand + wordmark + ETF badge, pill language switch, 1-line nav."""
+    """ETF site header (main-site 2-row layout): brand + [주식 티어 ↗] switch pill + language switch, 1-line nav."""
     def nav_a(href, key, slug, cls=""):
         cur = ' aria-current="page"' if active == slug else ""
         inner = sp(key) if spans else f'<span id="nav{slug.title()}">{esc(PY[key]["ko"])}</span>'
-        return f'<a href="{href}"{cur}{(" class=\"" + cls + "\"") if cls else ""}>{inner}</a>'
+        c = f' class="{cls}"' if cls else ""
+        return f'<a href="{href}"{cur}{c}>{inner}</a>'
+    tr_cur = ' aria-current="page"' if active == "track" else ""
+    tr_live = (f'<a href="/etf/track-record/" class="tr-live"{tr_cur}>{sp("nav_track")}'
+               f'<span class="tr-live-badge" aria-hidden="true"><i></i>LIVE</span></a>')
     lang_btns = "".join(
-        f'<button type="button" data-set-lang="{lg}" aria-pressed="{"true" if lg == "ko" else "false"}">{lg.upper()}</button>'
+        f'<button type="button" data-set-lang="{lg}" aria-pressed="{"true" if lg == "en" else "false"}">{lg.upper()}</button>'
         for lg in ("en", "ko", "ja", "zh", "id"))
     return f"""<header class="top">
   <div class="top-row">
@@ -383,10 +471,11 @@ def header_html(active=None, spans=True):
       <span class="brand-mark has-logo" aria-hidden="true"><img src="/logo.png" alt="" width="34" height="34" decoding="async"></span>
       <span class="brand-text"><span class="wordmark"><span class="wm-main">STOCKTIER</span><span class="wm-global">ETF</span></span><span class="site">stocktierglobal.com/etf</span></span>
     </a>
-    <div class="lang-switch" role="group" aria-label="Language">{lang_btns}</div>
+    <a class="brand-switch" href="/" aria-label="Stocktier Global — stock tier board"><span>{sp('switch_stock')}</span><span class="ar" aria-hidden="true">↗</span></a>
+    <div class="lang-switch" role="group" aria-label="Language">{lang_btns}</div>{THEME_BTN}
   </div>
   <nav class="main-nav" aria-label="Site menu">
-    {nav_a('/etf/', 'nav_board', 'board')}{nav_a('/etf/track-record/', 'nav_track', 'track')}{nav_a('/etf/calculator/', 'nav_calc', 'calc')}{nav_a('/', 'nav_main', 'main', 'ext')}
+    {nav_a('/etf/', 'nav_board', 'board')}{tr_live}{nav_a('/etf/calculator/', 'nav_calc', 'calc')}{nav_a('/etf/methodology/', 'nav_method', 'method')}{nav_a('/etf/guides/', 'nav_guides', 'guides')}{nav_a('/etf/glossary/', 'nav_glossary', 'glossary')}{nav_a('/etf/about/', 'nav_about', 'about')}{nav_a('/etf/contact/', 'nav_contact', 'contact')}
   </nav>
 </header>"""
 
@@ -397,7 +486,7 @@ def newsletter_html():
   <h2 class="nl-title">{sp('nl_title')}</h2>
   <p class="nl-desc">{sp('nl_desc')}</p>
   <form class="nl-form" action="https://buttondown.com/api/emails/embed-subscribe/stocktierdaily" method="post" target="popupwindow">
-    <input type="email" name="email" required placeholder="{esc(PY['nl_ph']['ko'])}" aria-label="Email" autocomplete="email">
+    <input type="email" name="email" required placeholder="{esc(PY['nl_ph']['en'])}" aria-label="Email" autocomplete="email">
     <input type="hidden" value="1" name="embed">
     <button type="submit">{sp('nl_btn')}</button>
   </form>
@@ -410,12 +499,20 @@ def disclaimer_html():
 
 
 def footer_html():
-    foot_lab = {"nav_board": PY["nav_board"], "nav_track": PY["nav_track"], "nav_calc": PY["nav_calc"], "nav_main": PY["nav_main"]}
-    def fl(key):
-        return "".join(f'<span data-lang="{lg}">{esc(foot_lab[key][lg])}</span>' for lg in LANGS)
+    links = [("/etf/", "nav_board"), ("/etf/track-record/", "nav_track"), ("/etf/calculator/", "nav_calc"),
+             ("/etf/methodology/", "nav_method"), ("/etf/guides/", "nav_guides"), ("/etf/glossary/", "nav_glossary"),
+             ("/etf/about/", "nav_about"), ("/etf/contact/", "nav_contact")]
+    parts = []
+    for href, key in links:
+        lbl = "".join(f'<span data-lang="{lg}">{esc(PY[key][lg])}</span>' for lg in LANGS)
+        parts.append(f'<a href="{href}">{lbl}</a>')
+    parts.append('<a href="/etf/privacy/"><span data-lang="ko">개인정보처리방침</span><span data-lang="en">Privacy</span><span data-lang="ja">プライバシー</span><span data-lang="zh">隐私政策</span><span data-lang="id">Privasi</span></a>')
+    parts.append('<a href="/"><span data-lang="ko">주식 티어 ↗</span><span data-lang="en">Stock tiers ↗</span><span data-lang="ja">株式ティア ↗</span><span data-lang="zh">股票分级 ↗</span><span data-lang="id">Tieri saham ↗</span></a>')
+    nav = '<span class="fn-dot" aria-hidden="true">·</span>'.join(parts)
+    nav += '<span class="fn-dot" aria-hidden="true">·</span><a href="https://x.com/Stocktierglobal" target="_blank" rel="noopener noreferrer">𝕏 @Stocktierglobal</a>'
     return f"""<footer class="foot">
   <nav class="foot-nav" aria-label="Site links">
-    <a href="/etf/">{fl('nav_board')}</a><span class="fn-dot" aria-hidden="true">·</span><a href="/etf/track-record/">{fl('nav_track')}</a><span class="fn-dot" aria-hidden="true">·</span><a href="/etf/calculator/">{fl('nav_calc')}</a><span class="fn-dot" aria-hidden="true">·</span><a href="/">{fl('nav_main')}</a><span class="fn-dot" aria-hidden="true">·</span><a href="https://x.com/Stocktierglobal" target="_blank" rel="noopener noreferrer">𝕏 @Stocktierglobal</a>
+    {nav}
   </nav>
   <p class="disclaimer">© 2026 Stocktier Global · Stocktier ETF · stocktierglobal.com/etf/</p>
 </footer>"""
@@ -531,34 +628,29 @@ def range_bar_html(item):
 # 홈 /etf/
 # ---------------------------------------------------------------------------
 def build_home(boot):
-    title = "Stocktier ETF — 글로벌 ETF 정량 티어보드 (US 250 · KR 100)"
-    desc = ("Stocktier ETF — 250 US and 100 Korean ETFs scored every day with the v8 TrendFlow 95:5 engine inside each asset class. "
+    title = "Stocktier ETF — Global ETF Quantitative Tier Board (US 120 · KR 60)"
+    desc = ("Stocktier ETF — 120 US and 60 Korean ETFs scored every day with the v8 TrendFlow 95:5 engine inside each asset class. "
             "S·A·B·C tiers, light-theme reference range bar, 5 unified scores, 1080×1350 scorecard PNG and a 120-day (leverage 60-day) track record. 5 languages.")
     canonical = DOMAIN + "/etf/"
     search_svg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>'
     clear_svg = '✕'
     body = f"""<div class="app" id="home-app">
 {header_html(active='board', spans=True)}
-  <section class="hero">
-    <div class="kicker" id="hKicker">STOCKTIER ETF · GLOBAL ETF TIER BOARD</div>
-    <h1 id="hTitle">글로벌 ETF 정량 티어보드</h1>
-    <p class="lead" id="hLead"></p>
-    <div class="hero-meta" id="hMeta"></div>
-  </section>
   <div class="top-row2"><div class="country-switch" id="mkTabs" role="group" aria-label="Market"></div></div>
   <div class="index-bar" id="idxGrid" aria-label="Market indices"></div>
   <div class="asof-line"><span class="dot-live" aria-hidden="true"></span><span id="asOf"></span></div>
+  <h1 class="home-title">{sp('home_h1')}</h1>
   <div class="grp-chips" id="grpChips" role="group" aria-label="Asset class"></div>
   <div class="toolbar">
     <div class="toolbar-inner">
-      <div class="search-wrap">{search_svg}<input id="etfQ" type="search" inputmode="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="티커·ETF 이름 검색" aria-label="Search"><button class="search-clear" id="searchClear" type="button" aria-label="검색어 지우기">{clear_svg}</button></div>
+      <div class="search-wrap">{search_svg}<input id="etfQ" type="search" inputmode="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Search ticker or ETF name" aria-label="Search ticker or ETF name"><button class="search-clear" id="searchClear" type="button" aria-label="Clear search">{clear_svg}</button></div>
       <div class="chips" id="gradeSeg" role="group" aria-label="Tier filter"></div>
     </div>
   </div>
-  <div class="result-line"><span id="resultLine"></span><select id="etfSort" class="sort" aria-label="Sort"></select></div>
+  <div class="result-line"><span id="resultLine"></span><div class="sort-switch" id="etfSort" role="group" aria-label="Sort"></div></div>
+  <div class="grid" id="grid"><div class="loading"><img class="ld-logo" src="/logo.png" alt="" width="60" height="60" decoding="async"><span>{sp('loading_etf')}</span></div></div>
   <div class="dist dist-strip" id="distBox" aria-label="Tier distribution"></div>
   <section id="moversBox" aria-label="Tier movers"></section>
-  <div class="grid" id="grid"><div class="loading">…</div></div>
   {newsletter_html()}
   {disclaimer_html()}
   {footer_html()}
@@ -617,10 +709,11 @@ def detail_page(item, market_data, boot):
     mk = item["market"]; mkl = mk.lower(); tk = item["ticker"]
     url = f"{DOMAIN}/etf/{mkl}/{tk}/"
     name = item["name"]
+    name_en = en_name(item)
     grade = item["grade"]
     score_s = fmt_score(item["score"])
-    title = f"{tk} {name} — {grade} Tier · {score_s} pts | Stocktier ETF"
-    desc = (f"{tk} ({name}) — v8 TrendFlow 95:5 score {score_s}, {grade} tier inside {U.GROUP_LABELS[item['group']]['en']}. "
+    title = f"{tk} {name_en} — {grade} Tier · {score_s} pts | Stocktier ETF"
+    desc = (f"{tk} ({name_en}) — v8 TrendFlow 95:5 score {score_s}, {grade} tier inside {U.GROUP_LABELS[item['group']]['en']}. "
             f"Expense ratio {fmt_fee(item.get('expense_ratio'))}, dividend yield {0 if item.get('dividend_yield') is None else item.get('dividend_yield')}%. "
             f"Reference range bar, five unified scores and the 120-day track record.")
     stocks = market_data["stocks"]
@@ -712,8 +805,12 @@ def detail_page(item, market_data, boot):
 
     # ---- related ----
     rel = [s for s in group_list if s["ticker"] != tk][:6]
+    def nm_span(it):
+        if it.get("market") == "KR" and en_name(it) != it["name"]:
+            return "".join(f'<span data-lang="{lg}">{esc(it["name"] if lg == "ko" else en_name(it))}</span>' for lg in LANGS)
+        return esc(it["name"])
     rel_html = "".join(
-        f'<a class="rel" href="/etf/{mkl}/{s["ticker"]}/">{grade_badge(s["grade"])}<div style="min-width:0"><div class="rt">{esc(s["ticker"])}</div><div class="rn">{esc(s["name"])}</div></div><div class="rs">{float(s["score"]):.1f}</div></a>'
+        f'<a class="rel" href="/etf/{mkl}/{s["ticker"]}/">{grade_badge(s["grade"])}<div style="min-width:0"><div class="rt">{esc(s["ticker"])}</div><div class="rn">{nm_span(s)}</div></div><div class="rs">{float(s["score"]):.1f}</div></a>'
         for s in rel)
 
     item_json = json.dumps(item, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
@@ -729,7 +826,7 @@ def detail_page(item, market_data, boot):
         if chg is not None:
             sign = "+" if float(chg) > 0 else ("-" if float(chg) < 0 else "")
             prev_line += f' · {sign}{fmt_price(abs(float(chg)), item["currency"], item["decimals"])}'
-    share_text = f"{tk} ({name}) · {grade} tier {score_s} pts"
+    share_text = f"{tk} ({name_en}) · {grade} tier {score_s} pts"
     share_href = "https://x.com/intent/post?text=" + urllib.parse.quote(share_text) + "&url=" + urllib.parse.quote(url)
     body = f"""<main class="detail-inner" id="detail">
   <div class="detail-top">
@@ -737,7 +834,8 @@ def detail_page(item, market_data, boot):
     <select class="dlang" id="detailLang" aria-label="Language">
       <option value="en">English</option><option value="ko">한국어</option><option value="ja">日本語</option><option value="zh">简体中文</option><option value="id">Bahasa Indonesia</option>
     </select>
-    <button class="detail-star" id="detailStar" type="button" aria-pressed="false" aria-label="{esc(PY['watch']['ko'])}">☆</button>
+    <button class="theme-toggle" id="themeToggle" type="button" data-theme-toggle aria-label="Switch theme" title="Switch theme"><span class="tt-ico" aria-hidden="true">☀️</span></button>
+    <button class="detail-star" id="detailStar" type="button" aria-pressed="false" aria-label="{esc(PY['watch']['en'])}">☆</button>
     <button class="save-btn" id="saveBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 19h16"/></svg><span>{sp('save_png')}</span></button>
   </div>
   <div class="share-row">
@@ -750,9 +848,9 @@ def detail_page(item, market_data, boot):
       <div class="card-left">
         <div class="card-eyebrow"><span class="brandline">STOCKTIER ETF</span><span class="sep"></span><span class="exch mono">{esc(mk)} · {esc(tk)}</span></div>
         <h1 class="card-name">{esc(tk)}</h1>
-        <div class="card-subname">{esc(name)}</div>
+        <div class="card-subname">{nm_span(item)}</div>
         <div class="card-badges"><span class="badge">{grpsp}</span>{theme_html}{badges_html}{vol_html}{move_html}</div>
-        <div class="card-price-row"><span class="card-price mono">{fmt_price(item['close'], item['currency'], item['decimals'])}</span><span class="card-chg {pc_cls}">{arrow} {fmt_pct(pc)}</span></div>
+        <div class="card-price-row"><span class="card-price">{fmt_price(item['close'], item['currency'], item['decimals'])}</span><span class="card-chg {pc_cls}">{arrow} {fmt_pct(pc)}</span></div>
         <div class="card-sub">{prev_line}</div>
       </div>
       <div class="card-rail">
@@ -801,26 +899,34 @@ def _pct_cell(v):
 
 def track_page(tr, boot):
     url = DOMAIN + "/etf/track-record/"
-    title = "ETF 성적표 — Track Record | Stocktier ETF"
+    title = "ETF Track Record — Forward-Tested Tier Performance | Stocktier ETF"
     desc = ("Stocktier ETF forward track record: every trading day's tier snapshots settled as a simple hold (120 trading days; leveraged/inverse 60 days) "
-            "with dividend-reinvested adjusted closes. Settled average return, win rate and tail loss by tier and asset class.")
+            "with dividend-reinvested adjusted closes. Settled average return, win rate and tail loss by tier, asset class and market.")
     s = tr["summary"]
-    def kpi(kkey, val, sub=""):
-        return f'<div class="tr-kpi"><div class="k">{sp(kkey)}</div><div class="v">{esc(val)}</div><div class="s">{esc(sub)}</div></div>'
+
+    def kpi(kkey, val, sub="", cls=""):
+        c = f" {cls}" if cls else ""
+        subh = f'<div class="ts">{esc(sub)}</div>' if sub else ""
+        return f'<div class="tr-kpi"><div class="tk">{sp(kkey)}</div><div class="tv{c}">{esc(val)}</div>{subh}</div>'
+
+    avg_c = s["avg_closed"]
+    avg_o = s.get("avg_open")
     kpis = "".join([
-        kpi("tr_kpi_total", f'{s["total"]:,}'),
-        kpi("tr_kpi_closed", f'{s["closed"]:,}'),
-        kpi("tr_kpi_open", f'{s["open"]:,}'),
-        kpi("tr_kpi_avg", "—" if s["avg_closed"] is None else fmt_pct(s["avg_closed"]), "120D / 60D hold"),
+        kpi("tr_kpi_total", f'{s["total"]:,}', f'{tr.get("snapshots", 0)} snapshots'),
+        kpi("tr_kpi_closed", f'{s["closed"]:,}', "120D / 60D hold"),
+        kpi("tr_kpi_open", f'{s["open"]:,}', "mark-to-market"),
+        kpi("tr_kpi_avg", "—" if avg_c is None else fmt_pct(avg_c), "bottom 10% " + ("—" if s.get("tail10_closed") is None else fmt_pct(s["tail10_closed"])), "down" if (avg_c or 0) < 0 else "up"),
         kpi("tr_kpi_win", "—" if s["win_closed"] is None else f'{s["win_closed"]:.1f}%', "return > 0"),
+        kpi("tr_kpi_open_avg", "—" if avg_o is None else fmt_pct(avg_o), "win rate " + (f'{s.get("win_open", 0):.1f}%' if s.get("win_open") is not None else "—"), "down" if (avg_o or 0) < 0 else "up"),
     ])
-    # by_grade table
+
+    # ---- aggregate tables (SSR · crawlable) ----
     g_rows = []
     for r in tr["by_grade"]:
         g_rows.append(f'<tr><td>{grade_badge(r["grade"])}</td><td class="num">{r["n"]:,}</td>{_pct_cell(r["avg"])}<td class="num">{"—" if r["win"] is None else f"{r["win"]:.1f}%"}</td>{_pct_cell(r["tail10"])}<td class="num">{r["open_n"]:,}</td>{_pct_cell(r["open_avg"])}</tr>')
     g_head = "".join(f"<th>{sp(k)}</th>" for k in ("tr_col_grade", "tr_col_n", "tr_col_avg", "tr_col_win", "tr_col_tail", "tr_kpi_open", "tr_col_open_avg"))
     by_grade_html = f'<div class="tr-scroll"><table class="tr-table"><thead><tr>{g_head}</tr></thead><tbody>{"".join(g_rows)}</tbody></table></div>'
-    # by_group table
+
     grp_rows = []
     for r in tr["by_group"]:
         gname = U.GROUP_LABELS[r["group"]]
@@ -828,40 +934,110 @@ def track_page(tr, boot):
         grp_rows.append(f'<tr><td>{r["market"]}</td><td>{gsp}</td><td class="num">{r["n"]:,}</td>{_pct_cell(r["avg"])}<td class="num">{"—" if r["win"] is None else f"{r["win"]:.1f}%"}</td>{_pct_cell(r["tail10"])}<td class="num">{r["open_n"]:,}</td>{_pct_cell(r["open_avg"])}</tr>')
     grp_head = "".join(f"<th>{sp(k)}</th>" for k in ("tr_col_market", "tr_col_group", "tr_col_n", "tr_col_avg", "tr_col_win", "tr_col_tail", "tr_kpi_open", "tr_col_open_avg"))
     by_group_html = f'<div class="tr-scroll"><table class="tr-table"><thead><tr>{grp_head}</tr></thead><tbody>{"".join(grp_rows)}</tbody></table></div>'
-    tr_json = json.dumps({"open": tr["open"], "closed": tr["closed"]}, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
-    mkt_opts = f'<option value="all">{sp("tr_both")}</option><option value="US">{sp("tr_mkt_us")}</option><option value="KR">{sp("tr_mkt_kr")}</option>'
+
+    # ---- full data for JS charts & list ----
+    tr_payload = {
+        "summary": s, "by_grade": tr["by_grade"], "by_group": tr["by_group"], "by_market": tr.get("by_market", []),
+        "open": tr["open"], "closed": tr["closed"], "snapshots": tr.get("snapshots"), "seed_start": tr.get("seed_start"),
+        "last_date": tr.get("last_date"), "generated_label": tr.get("generated_label"), "horizons": tr.get("horizons"),
+    }
+    tr_json = json.dumps(tr_payload, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    search_svg = '<svg class="tr-search-ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>'
     body = f"""<div class="app" id="track-app">
 {header_html(active='track', spans=True)}
-  <section class="hero" style="padding:8px 0 0">
+<main class="tr-main">
+  <section class="hero tr-hero">
     <div class="kicker">{sp('tr_kicker')}</div>
     <h1>{sp('tr_title')}</h1>
     <p class="lead">{sp('tr_lead')}</p>
     <div class="hero-meta">
-      <span class="pill gold"><b>{sp('tr_update', {'t': tr['generated_label'].replace(' KST', '')})}</b></span>
+      <span class="pill gold"><i class="tr-live-dot" aria-hidden="true"></i><b>LIVE</b> · {sp('tr_update', {'t': tr['generated_label'].replace(' KST', '')})}</span>
       <span class="pill">{sp('tr_since', {'d': tr['seed_start'], 'n': tr['snapshots']})}</span>
       <span class="pill"><b>120D</b> · {sp('tr_mkt_us')}/{sp('tr_mkt_kr')} · <b>60D</b> leverage</span>
     </div>
   </section>
-  <div class="tr-kpis">{kpis}</div>
-  <div class="rules"><b>{sp('tr_rules_title')}</b><br>· {sp('tr_rule_1')}<br>· {sp('tr_rule_2')}<br>· {sp('tr_rule_3')}<br>· {sp('tr_rule_4')}</div>
-  <div class="tr-tabs" id="trTabs"></div>
-  <div id="trPanel-grades">{by_grade_html}</div>
-  <div id="trPanel-group" hidden>{by_group_html}</div>
-  <div id="trPanel-open" hidden></div>
-  <div id="trPanel-closed" hidden></div>
-  <div id="trListArea" hidden>
-    <div style="display:flex;gap:10px;align-items:center;margin-top:12px;flex-wrap:wrap">
-      <select id="trMarket" class="sort">{mkt_opts}</select>
-      <span class="result-line" id="trListCount" style="margin:0"></span>
-    </div>
-    <div id="trListHost"></div>
-    <div class="pager" id="trPager"></div>
+
+  <div class="tr-banner" role="note">
+    <span class="tr-live-dot" aria-hidden="true"></span>
+    <span>{sp('tr_banner')}</span>
   </div>
-  <p class="lv-note" style="margin:12px 2px 0;font-size:11px">{sp('tr_note')}</p>
+
+  <section class="tr-sec" aria-labelledby="trKpiTitle">
+    <h2 id="trKpiTitle" class="sr-only">Key figures</h2>
+    <div class="tr-kpis">{kpis}</div>
+  </section>
+
+  <section class="tr-sec" id="trCharts" aria-labelledby="trChartHeading">
+    <div class="tr-sec-head">
+      <div>
+        <h2 id="trChartHeading">{sp('tr_chart_title')}</h2>
+        <p class="tr-sec-sub">{sp('tr_chart_sub')}</p>
+      </div>
+      <div class="tr-toggle" id="trModeToggle" role="group">
+        <button type="button" data-tr-mode="settled" aria-pressed="true">{sp('tr_mode_settled')}</button>
+        <button type="button" data-tr-mode="open" aria-pressed="false">{sp('tr_mode_open')}</button>
+      </div>
+    </div>
+    <div class="tr-charts">
+      <article class="tr-panel">
+        <div class="tr-panel-head"><h3>{sp('tr_chart_group')}</h3></div>
+        <div class="tr-mgrid" id="trChartGroup"></div>
+      </article>
+      <div class="tr-charts-two">
+        <article class="tr-panel tr-tier-panel">
+          <div class="tr-panel-head"><h3>{sp('tr_chart_grade')}</h3></div>
+          <div class="tr-tierbar" id="trChartGrade"></div>
+        </article>
+        <article class="tr-panel tr-tier-panel">
+          <div class="tr-panel-head"><h3>{sp('tr_chart_market')}</h3></div>
+          <div class="tr-tierbar tr-mktbar" id="trChartMarket"></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="tr-sec" id="trDetails" aria-labelledby="trDetailsHeading">
+    <div class="tr-sec-head">
+      <div>
+        <h2 id="trDetailsHeading">{sp('tr_details_title')}</h2>
+        <p class="tr-sec-sub">{sp('tr_details_sub')}</p>
+      </div>
+      <button type="button" class="tr-reset" id="trReset" hidden>{sp('tr_reset')}</button>
+    </div>
+    <div class="tr-tabs" id="trTabs" role="tablist"></div>
+    <div id="trPanel-grades">{by_grade_html}</div>
+    <div id="trPanel-group" hidden>{by_group_html}</div>
+    <div id="trListArea" hidden>
+      <div class="tr-controls">
+        <div class="tr-search">{search_svg}<input id="trSearch" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Search ticker or ETF name" aria-label="Search ticker or ETF name"><button type="button" class="tr-search-clear" id="trSearchClear" hidden>&times;</button></div>
+        <label class="tr-sort"><span class="sr-only">Sort</span><select id="trSort"></select></label>
+      </div>
+      <div class="tr-chips" id="trFilterChips" role="group" aria-label="Filters"></div>
+      <p class="tr-count" id="trListCount" aria-live="polite"></p>
+      <div class="tr-list" id="trListHost"></div>
+      <button type="button" class="tr-more" id="trMore" hidden>{sp('tr_more')}</button>
+    </div>
+  </section>
+
+  <section class="tr-sec" id="trRules" aria-labelledby="trRulesTitle">
+    <h2 id="trRulesTitle">{sp('tr_rules_title')}</h2>
+    <ul class="tr-rules">
+      <li>{sp('tr_rule_1')}</li>
+      <li>{sp('tr_rule_2')}</li>
+      <li>{sp('tr_rule_3')}</li>
+      <li>{sp('tr_rule_4')}</li>
+    </ul>
+    <div class="tr-disclaimer" role="note">
+      <span class="tr-disc-title">{sp('tr_disc_title')}</span>
+      <span>{sp('tr_note')}</span>
+    </div>
+  </section>
+
   {newsletter_html()}
   {disclaimer_html()}
   {footer_html()}
   <script id="etf-tr" type="application/json">{tr_json}</script>
+</main>
 </div>
 </body>
 </html>"""
@@ -915,6 +1091,23 @@ def _url_to_file(u):
     return path
 
 
+def cleanup_stale_pages(markets):
+    """현재 유니버스에 없는 ETF 상세 페이지 디렉터리(site/etf/{us,kr}/{ticker})를 제거한다."""
+    import shutil
+    removed = 0
+    for mk in ("US", "KR"):
+        base = os.path.join(ETF, mk.lower())
+        if not os.path.isdir(base):
+            continue
+        keep = {s["ticker"] for s in markets[mk]["stocks"]}
+        for name in os.listdir(base):
+            p = os.path.join(base, name)
+            if os.path.isdir(p) and name not in keep:
+                shutil.rmtree(p)
+                removed += 1
+    return removed
+
+
 def build():
     boot = boot_obj()
     us = _load(os.path.join(DATA, "us_latest.json"))
@@ -933,14 +1126,21 @@ def build():
     for mk, s in pages:
         detail_page(s, markets[mk], boot)
         urls.append(f"{DOMAIN}/etf/{mk.lower()}/{s['ticker']}/")
+    # 유니버스에서 빠진 종목의 상세 페이지 잔여 디렉터리 정리 (US/KR)
+    removed_pages = cleanup_stale_pages(markets)
+    if removed_pages:
+        print(f"  정리: 유니버스 밖 상세 페이지 {removed_pages}개 디렉터리 삭제")
     build_home(boot)
     track_page(tr, boot)
     import etf_calc
     etf_calc.build_calculator(boot)
+    import etf_pages
+    doc_res = etf_pages.build_all(boot)
+    urls = urls[:3] + doc_res["urls"] + urls[3:]
     manifest = {"generated_at": dt.datetime.now(dt.timezone(dt.timedelta(hours=9))).strftime("%Y-%m-%dT%H:%M:%S+09:00"), "urls": urls}
     with open(os.path.join(DATA, "etf_pages.json"), "w", encoding="utf-8") as f:
         json.dump(manifest, f, ensure_ascii=False, separators=(",", ":"))
-    print(f"  빌드: site/etf/index.html · site/etf/track-record/index.html · site/etf/calculator/index.html · 상세 페이지 {len(pages)}개 · etf_pages.json {len(urls)} URL")
+    print(f"  빌드: site/etf/index.html · site/etf/track-record/index.html · site/etf/calculator/index.html · 서브페이지 {len(doc_res['pages'])}개 · 상세 페이지 {len(pages)}개 · etf_pages.json {len(urls)} URL")
     ok, checks = validate(boot, markets, tr, urls)
     print("\n=== ETF 사이트 검증 ===")
     for name, passed, detail in checks:
@@ -958,7 +1158,7 @@ def validate(boot, markets, tr, urls):
         checks.append((name, bool(ok), detail))
 
     total = sum(len(markets[mk]["stocks"]) for mk in ("US", "KR"))
-    add("유니버스 데이터 (US 250 · KR 100)", len(markets["US"]["stocks"]) == 250 and len(markets["KR"]["stocks"]) == 100,
+    add("유니버스 데이터 (US 120 · KR 60)", len(markets["US"]["stocks"]) == 120 and len(markets["KR"]["stocks"]) == 60,
         f"US {len(markets['US']['stocks'])} · KR {len(markets['KR']['stocks'])}")
 
     missing, bad_canon, bad_ga, bad_title, bad_lang, bad_h1, bad_ubar, bad_rb, bad_cta, bad_nl, bad_item, bad_grade = [], [], [], [], [], [], [], [], [], [], [], []
@@ -1007,7 +1207,7 @@ def validate(boot, markets, tr, urls):
                         bad_item.append(tk)
                 except Exception:  # noqa: BLE001
                     bad_item.append(tk)
-    add("상세 페이지 350개 생성(canonical)", not missing and not bad_canon, f"파일 {total - len(missing)}/{total} · canonical 이상 {len(bad_canon)}")
+    add("상세 페이지 180개 생성(canonical)", not missing and not bad_canon, f"파일 {total - len(missing)}/{total} · canonical 이상 {len(bad_canon)}")
     add("GA4 단일 삽입(G-6FMZCMGSNY)", not bad_ga, f"{total - len(bad_ga)}/{total}")
     add("고유 title · meta description", not bad_title, f"title {len(titles)}종 · 이상 {len(bad_title)}")
     add("5개국어 정적 본문(ko·en·ja·zh·id data-lang)", not bad_lang, f"{total - len(bad_lang)}/{total}")
@@ -1019,28 +1219,35 @@ def validate(boot, markets, tr, urls):
     # 홈
     hp = os.path.join(ETF, "index.html")
     htxt = open(hp, encoding="utf-8").read() if os.path.exists(hp) else ""
-    h_ok = all(x in htxt for x in ('id="home-app"', 'id="etf-boot"', 'id="mkTabs"', 'id="grpChips"', 'id="gradeSeg"', 'id="etfQ"', 'id="distBox"', 'id="moversBox"', 'id="grid"',
-                                   'id="etf-boot"', 'etf.js', 'etf.css', "googletagmanager.com/gtag/js?id=G-6FMZCMGSNY"))
-    add("홈 /etf/ (밝은 테마 · 국가 탭 · 검색·필터 · 분포·변동 · GA4)", h_ok, f"{len(htxt) / 1024:.0f} KB")
+    h_ok = all(x in htxt for x in ('id="home-app"', 'id="etf-boot"', 'id="mkTabs"', 'id="idxGrid"', 'class="asof-line"', 'class="home-title"', 'id="grpChips"', 'id="gradeSeg"', 'id="etfQ"', 'id="etfSort"', 'id="distBox"', 'id="moversBox"', 'id="grid"',
+                                   'etf.js', 'etf.css', "googletagmanager.com/gtag/js?id=G-6FMZCMGSNY"))
+    # 압축 첫 화면: 거대한 hero 블록 제거 · 순서(국가 → 지수 → 기준일 → 한 줄 타이틀 → 자산군) · 정렬은 알약 버튼
+    order_ok = (htxt.find('id="mkTabs"') < htxt.find('id="idxGrid"') < htxt.find('class="asof-line"') < htxt.find('class="home-title"') < htxt.find('id="grpChips"') < htxt.find('id="etfQ"') < htxt.find('id="etfSort"') < htxt.find('id="grid"')) if h_ok else False
+    hero_removed = ('<section class="hero"' not in htxt) and ('id="hKicker"' not in htxt) and ('id="hLead"' not in htxt) and ('id="hMeta"' not in htxt)
+    add("홈 /etf/ (아이보리 · 국가 탭 · 지수 1줄 · 한 줄 타이틀 · 검색·필터 · 정렬 알약 · 분포·변동 · GA4)", h_ok, f"{len(htxt) / 1024:.0f} KB")
+    add("홈 첫 화면 압축 (hero 제거 · 국가→지수→기준일→타이틀→자산군 순서)", order_ok and hero_removed, f"순서 {'OK' if order_ok else 'FAIL'} · hero 제거 {'OK' if hero_removed else 'FAIL'}")
+    # 상단 전환 버튼 · LIVE 성적표 · 서브페이지 5종 + 개인정보처리방침 내비
+    nav_ok = all(x in htxt for x in ('class="brand-switch"', '주식 티어', 'class="tr-live"', 'tr-live-badge', '/etf/track-record/', '/etf/calculator/', '/etf/methodology/', '/etf/guides/', '/etf/glossary/', '/etf/about/', '/etf/contact/'))
+    add("ETF 헤더 (브랜드 옆 [주식 티어 ↗] · LIVE 성적표 · 서브페이지 내비 5종)", nav_ok, "brand-switch · tr-live · method/guides/glossary/about/contact")
     try:
         bm = re.search(r'<script id="etf-boot" type="application/json">(.*?)</script>', htxt, re.S)
         bj = json.loads(bm.group(1).replace("<\\/", "</"))
-        boot_ok = bj.get("active") == ["US", "KR"] and len(bj.get("tabs", [])) == 10 and "group" in bj.get("labels", {})
+        boot_ok = bj.get("active") == ["US", "KR"] and bj.get("tabs") == COUNTRY_ORDER and len(bj.get("tabs", [])) == 10 and "group" in bj.get("labels", {})
     except Exception:  # noqa: BLE001
         boot_ok = False
-    add("부트 데이터(10개국 탭 · US/KR 활성 · 5개국어 라벨)", boot_ok, "tabs 10 · active US,KR")
+    add("부트 데이터(10개국 탭 = 본 사이트 COUNTRY_ORDER 순서 · US/KR 활성 · 5개국어 라벨)", boot_ok, "tabs US·AU·CA·HK·EU·ID·IN·JP·KR·TW · active US,KR")
 
     # 성적표
     tp = os.path.join(ETF, "track-record", "index.html")
     ttxt = open(tp, encoding="utf-8").read() if os.path.exists(tp) else ""
-    tr_ok = all(x in ttxt for x in ('id="etf-tr"', 'id="trTabs"', 'id="trPanel-grades"', 'id="trListArea"', 'id="trMarket"', "data-lang=\"id\""))
+    tr_ok = all(x in ttxt for x in ('id="etf-tr"', 'id="trTabs"', 'id="trPanel-grades"', 'id="trPanel-group"', 'id="trListArea"', 'id="trCharts"', 'id="trChartGroup"', 'id="trChartGrade"', 'id="trChartMarket"', 'id="trModeToggle"', 'id="trSearch"', 'id="trSort"', 'id="trFilterChips"', 'id="trMore"', 'id="trReset"', 'class="tr-banner"', 'class="tr-live-dot"', 'class="tr-kpis"', "data-lang=\"id\""))
     try:
         tm = re.search(r'<script id="etf-tr" type="application/json">(.*?)</script>', ttxt, re.S)
         tj = json.loads(tm.group(1).replace("<\\/", "</"))
-        tr_json_ok = len(tj.get("open", [])) >= 100 and "closed" in tj
+        tr_json_ok = len(tj.get("open", [])) >= 100 and "closed" in tj and len(tj.get("by_grade", [])) == 4 and len(tj.get("by_group", [])) >= 5 and len(tj.get("by_market", [])) >= 2
     except Exception:  # noqa: BLE001
         tr_json_ok = False
-    add("ETF 성적표 /etf/track-record/ (등급별·자산군별·진행 중·만기 완료)", tr_ok and tr_json_ok,
+    add("ETF 성적표 /etf/track-record/ (본 사이트급: LIVE 배지·KPI·등급/자산군/시장 차트·검색·정렬·필터 칩·더 보기)", tr_ok and tr_json_ok,
         f"스냅샷 {tr.get('snapshots')}일 · 관측 {tr['summary']['total']:,} (만기 {tr['summary']['closed']:,}) · open 목록 {len(tr.get('open', []))}건")
 
     # 계산기 · 절세 가이드 /etf/calculator/
@@ -1064,10 +1271,12 @@ def validate(boot, markets, tr, urls):
         os.path.exists(cp) and not calc_missing and calc_langs and calc_h1 and calc_title and calc_nav,
         f"{len(ctxt) / 1024:.0f} KB · 누락 {len(calc_missing)}" + (f" ({calc_missing[:3]})" if calc_missing else "") + f" · 5개국어 {'OK' if calc_langs else 'FAIL'} · 내비 링크 {'OK' if calc_nav else 'FAIL'}")
 
-    # 내부 링크 무결성 (상세 350 + 홈 + 성적표 + 계산기)
+    # 내부 링크 무결성 (상세 180 + 홈 + 성적표 + 계산기)
     broken = []
     checked = 0
-    files = [hp, tp, cp] + [os.path.join(ETF, mk.lower(), s["ticker"], "index.html") for mk in ("US", "KR") for s in markets[mk]["stocks"]]
+    import etf_pages
+    doc_files = [os.path.join(ETF, slug, "index.html") for slug, _, _ in etf_pages.PAGES]
+    files = [hp, tp, cp] + doc_files + [os.path.join(ETF, mk.lower(), s["ticker"], "index.html") for mk in ("US", "KR") for s in markets[mk]["stocks"]]
     for pf in files:
         if not os.path.exists(pf):
             continue
@@ -1085,16 +1294,67 @@ def validate(boot, markets, tr, urls):
             checked += 1
             if not os.path.exists(tgt):
                 broken.append((os.path.relpath(pf, SITE), val))
-    add("내부 링크 무결성(상세·홈·성적표·계산기)", not broken, f"{checked}개 확인 · 깨진 링크 {len(broken)}" + (f" (예: {broken[:3]})" if broken else ""))
+    add("내부 링크 무결성(상세·홈·성적표·계산기·서브페이지)", not broken, f"{checked}개 확인 · 깨진 링크 {len(broken)}" + (f" (예: {broken[:3]})" if broken else ""))
 
     # sitemap 매니페스트
     mp = os.path.join(DATA, "etf_pages.json")
     try:
         mj = json.load(open(mp, encoding="utf-8"))
-        man_ok = len(mj.get("urls", [])) == 353 and all(_url_to_file(u) and os.path.exists(_url_to_file(u)) for u in mj["urls"]) and (DOMAIN + "/etf/calculator/") in mj["urls"]
+        man_ok = len(mj.get("urls", [])) == 189 and all(_url_to_file(u) and os.path.exists(_url_to_file(u)) for u in mj["urls"]) and (DOMAIN + "/etf/calculator/") in mj["urls"]
+        man_sub = all(u in mj["urls"] for u in (DOMAIN + "/etf/methodology/", DOMAIN + "/etf/guides/", DOMAIN + "/etf/glossary/", DOMAIN + "/etf/about/", DOMAIN + "/etf/contact/", DOMAIN + "/etf/privacy/"))
     except Exception:  # noqa: BLE001
         man_ok = False
-    add("sitemap 매니페스트 etf_pages.json (353 URL · 파일 존재)", man_ok, "홈 1 + 성적표 1 + 계산기 1 + 상세 350")
+        man_sub = False
+    add("sitemap 매니페스트 etf_pages.json (189 URL · 파일 존재)", man_ok and man_sub, f"홈 1 + 성적표 1 + 계산기 1 + 서브페이지 6 + 상세 180 · {len(mj.get('urls', [])) if 'mj' in dir() else 0} URL")
+
+    # 서브페이지 (methodology·guides·glossary·about·contact·privacy)
+    checks.extend(etf_pages.validate())
+
+    # 디자인 토큰 · 상세 카드 둥근 등급 테두리 · 타일 압축 · PNG 프레임
+    css_p = os.path.join(ETF, "assets", "etf.css")
+    css_t = open(css_p, encoding="utf-8").read() if os.path.exists(css_p) else ""
+    js_p = os.path.join(ETF, "assets", "etf.js")
+    js_t = open(js_p, encoding="utf-8").read() if os.path.exists(js_p) else ""
+    ivory_ok = all(x in css_t for x in ("--ground:#F5F2EB", "--panel-2:#EFECE3", "--line:#E2DDD2", "--text:#1E293B", "--quiet:#475569"))
+    add("아이보리 팔레트 토큰 (--ground #F5F2EB · --panel-2 #EFECE3 · --line #E2DDD2 · --text #1E293B · --quiet #475569)", ivory_ok,
+        "etf.css :root" + ("" if ivory_ok else " — 토큰 누락"))
+    tile_ok = (".ufive" not in js_t) and (".tile-card .ufive" not in css_t) and ("class=\"ufive\"" not in js_t) and ("flex-wrap:nowrap" in css_t.split(".tile-card .badges")[1][:160] if ".tile-card .badges" in css_t else False)
+    sort_ok = all(x in js_t for x in ("sp_aum", "sp_score", "sp_change", "renderSortSwitch", "sort: 'aum'")) and ("<select id=\"etfSort\"" not in htxt)
+    add("타일 카드 압축 (5축 미니바 제거 · 배지 1줄) · 정렬 알약 [순자산][점수][등락률] 기본 순자산", tile_ok and sort_ok, f"미니바 제거 {'OK' if tile_ok else 'FAIL'} · 정렬 알약 {'OK' if sort_ok else 'FAIL'}")
+    idx_ok = ("flex-wrap:nowrap" in css_t.split(".index-bar{")[1][:220]) and ("overflow-x:auto" in css_t.split(".index-bar{")[1][:220]) and ("grid-template-columns:repeat(5,minmax(0,1fr))" in css_t)
+    add("미국 지수 5개 가로 1줄 스와이프(모바일) · 데스크톱 5열", idx_ok, "flex-nowrap overflow-x-auto · ≥880px 5 columns")
+    card_ok = ("border:2.5px solid color-mix(in srgb, var(--g) 62%, #FFFFFF)" in css_t) and ("CARD = { x: 14, y: 14" in js_t) and ("ctx.lineWidth = 7; ctx.strokeStyle = gc.c" in js_t)
+    add("둥근 등급 테두리 감성 (상세 카드 2.5px 등급색 보더 + 글로우 · 1080×1350 PNG 둥근 등급 프레임)", card_ok,
+        f"card {'OK' if 'border:2.5px solid color-mix' in css_t else 'FAIL'} · png {'OK' if 'CARD = { x: 14' in js_t else 'FAIL'}")
+
+    # ---- v4: 홈 정리 · 상세 티커 자간/컴팩트 · PNG 한 줄 테두리와 정식 로고 · 테마 토글 · 영어(en) 기본 ----
+    clean_ok = ('class="badge grp"' not in js_t) and ('class="dots"' not in js_t) and ('.grp-chip .dots' not in css_t)
+    add("홈 군더더기 제거 (자산군 칩 4색 도트 · 타일 자산군 알약 제거 · 주의/상한 배지 1줄 유지)", clean_ok,
+        f"badge.grp 제거 {'OK' if 'class="badge grp"' not in js_t else 'FAIL'} · dots 제거 {'OK' if 'class="dots"' not in js_t and '.grp-chip .dots' not in css_t else 'FAIL'}")
+    tk_ok = bool(re.search(r'\.card-name\{[^}]*letter-spacing:\.02[0-9]?em', css_t))
+    add("상세 카드 티커 자간 0.02~0.03em · 카드 내부 블록 컴팩트 간격", tk_ok, "etf.css .card-name letter-spacing " + ("OK" if tk_ok else "FAIL"))
+    png_logo_ok = ('/logo.png' in js_t) and ('ctx.drawImage(SC_LOGO' in js_t) and ('function drawLogoMark' in js_t)
+    png_border_ok = ('singleBorder' in js_t)
+    add("PNG 스코어카드 (한 줄 둥근 등급 테두리 · /logo.png 원형 클립 drawImage + 실패 시 벡터 폴백)", png_logo_ok and png_border_ok,
+        f"logo {'OK' if png_logo_ok else 'FAIL'} · border {'OK' if png_border_ok else 'FAIL'}")
+    theme_ok = ('html[data-theme="dark"]' in css_t) and ('stg_theme' in js_t) and ('data-theme-toggle' in js_t) and ("data-theme-toggle" in htxt) and ("data-theme-toggle" in ttxt) and ("data-theme-toggle" in ctxt) and all('data-theme-toggle' in open(f, encoding='utf-8').read() for f in doc_files if os.path.exists(f))
+    add("☀️/🌙 테마 토글 (ETF 기본 light · stg_theme 공유 · 다크 변수 html[data-theme=dark] · 모든 ETF 페이지 토글 버튼)", theme_ok,
+        f"css dark {'OK' if 'html[data-theme=\"dark\"]' in css_t else 'FAIL'} · js stg_theme {'OK' if 'stg_theme' in js_t else 'FAIL'}")
+    en_files = [hp, tp, cp] + doc_files + [os.path.join(ETF, mk.lower(), s["ticker"], "index.html") for mk in ("US", "KR") for s in markets[mk]["stocks"]]
+    bad_en = []
+    for pf in en_files:
+        if not os.path.exists(pf):
+            continue
+        tx = open(pf, encoding="utf-8").read()
+        tm2 = re.search(r"<title[^>]*>(.*?)</title>", tx, re.S)
+        title_txt = tm2.group(1) if tm2 else ""
+        if ('<html lang="en" data-lang="en" data-theme="light" data-theme-default="light">' not in tx
+                or 'data-theme-default="light"' not in tx
+                or 'property="og:locale" content="en_US"' not in tx
+                or re.search(r'[\uac00-\ud7a3]', title_txt)):
+            bad_en.append(os.path.relpath(pf, ETF))
+    add("모든 ETF 페이지 영어(en) 기본 — html lang=en · title/description/OG/JSON-LD 영문 · 미국 우선", not bad_en,
+        f"{len(en_files) - len(bad_en)}/{len(en_files)} · 이상 {bad_en[:3]}")
 
     ok = all(c[1] for c in checks)
     return ok, checks

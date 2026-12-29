@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Stocktier ETF — v8 TrendFlow 변형 A(95:5) 엔진 (🇺🇸 US 250 · 🇰🇷 KR 100 = 350종목).
+"""Stocktier ETF — v8 TrendFlow 변형 A(95:5) 엔진 (🇺🇸 US 120 · 🇰🇷 KR 60 = 180종목).
 
-  python3 etf_run.py --market us --check     # 미국 250종목 산출·검증 → site/etf/data/us_latest.json
-  python3 etf_run.py --market kr --check     # 한국 100종목 산출·검증 → site/etf/data/kr_latest.json
+  python3 etf_run.py --market us --check     # 미국 120종목 산출·검증 → site/etf/data/us_latest.json
+  python3 etf_run.py --market kr --check     # 한국 60종목 산출·검증 → site/etf/data/kr_latest.json
   python3 etf_run.py --market all --check
 
 데이터:
@@ -270,7 +270,8 @@ def load_metadata(market, offline_dir=None, refresh=True):
                     print(f"  [meta KR] {i}/{len(ids)}", flush=True)
                 time.sleep(0.1)
 
-    merged = dict(cache)
+    # 유니버스에서 빠진 티커의 캐시 잔여 항목은 정리한다
+    merged = {k: v for k, v in cache.items() if k in set(ids)}
     for k, v in fresh.items():
         old = merged.get(k) or {}
         if market == "US":
@@ -741,7 +742,7 @@ def run_check(out, market):
         checks.append((name, bool(ok), detail))
 
     m = out["meta"]; stocks = out["stocks"]
-    target = 250 if market == "US" else 100
+    target = 120 if market == "US" else 60
     ids = U.ids_of(market)
     got = [s["ticker"] for s in stocks]
     add(f"유니버스 완전성 ({market} {target}/{target})", len(stocks) == target and set(got) == set(ids) and len(got) == len(set(got)),

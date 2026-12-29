@@ -286,6 +286,7 @@
     for (var j = 0; j < hb.length; j++) hb[j].setAttribute('aria-pressed', hantOn ? 'true' : 'false');
     /* Only an explicit language-button choice is saved — initial load / ?lang= / browser detection never writes stg_lang. */
     if (persist) { try { localStorage.setItem(KEY, l); localStorage.removeItem(LEGACY_KEY); } catch (e) {} }
+    syncThemeUi();
   }
   var initial = null, qHant = null;
   try {
@@ -296,10 +297,11 @@
     if (qh === '1' || qh === '0') qHant = qh;
   } catch (e) {}
   if (qHant) { hantPref = qHant; try { localStorage.setItem(HANT_KEY, qHant); } catch (e) {} }
+  /* Global default: English. Browser language (e.g. Korean) never auto-switches the first visit — KO/JA/ZH/ID are one click away. */
   var detected = detectBrowserLocale();
-  autoHant = !!detected.hant;
+  autoHant = false;
   if (!initial) { try { initial = localStorage.getItem(KEY) || localStorage.getItem(LEGACY_KEY); } catch (e) {} }
-  if (!initial) initial = detected.lang;
+  if (!initial) initial = 'en';
   initial = norm(initial);
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setLang(initial, qHant, false); });
   else setLang(initial, qHant, false);
@@ -313,4 +315,31 @@
       setHant(!hantOn, true);
     }
   });
+
+  /* ---------- theme toggle (☀️ / 🌙 · shared localStorage 'stg_theme' with the ETF site) ---------- */
+  function curTheme() { return document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark'; }
+  function syncThemeUi() {
+    var t0 = curTheme();
+    var ico = t0 === 'dark' ? '☀️' : '🌙';
+    var cur = norm(document.documentElement.lang || 'en');
+    var lab = cur === 'ko' ? (t0 === 'dark' ? '라이트 테마로 전환' : '다크 테마로 전환') : (t0 === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
+    var bs = document.querySelectorAll('[data-theme-toggle]');
+    for (var i = 0; i < bs.length; i++) {
+      bs[i].innerHTML = '<span class="tt-ico" aria-hidden="true">' + ico + '</span>';
+      bs[i].setAttribute('aria-label', lab); bs[i].setAttribute('title', lab);
+    }
+    try { var mc = document.querySelector('meta[name="theme-color"]'); if (mc) mc.setAttribute('content', t0 === 'light' ? '#F5F2EB' : '#090A0D'); } catch (e) {}
+  }
+  function applyTheme(th, persist) {
+    th = th === 'light' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', th);
+    if (persist) { try { localStorage.setItem('stg_theme', th); } catch (e) {} }
+    syncThemeUi();
+    try { document.dispatchEvent(new CustomEvent('stg-theme', { detail: th })); } catch (e) {}
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('[data-theme-toggle]') : null;
+    if (b) { applyTheme(curTheme() === 'dark' ? 'light' : 'dark', true); return; }
+  });
+  syncThemeUi();
 })();

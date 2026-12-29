@@ -274,6 +274,24 @@ def compute_track(state, frames, metas):
     return tr
 
 
+def _prune_state(state):
+    """현재 유니버스에 없는 티커의 스냅샷 행을 State에서도 제거한다."""
+    keep = {mk: set(U.ids_of(mk)) for mk in ("US", "KR")}
+    removed = 0
+    kept = []
+    for s in state.get("snapshots", []):
+        mk = s.get("m")
+        if mk not in keep:
+            continue
+        rows = [r for r in s.get("r", []) if r and r[0] in keep[mk]]
+        removed += len(s.get("r", [])) - len(rows)
+        if rows:
+            s["r"] = rows
+            kept.append(s)
+    state["snapshots"] = kept
+    return removed
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--update", action="store_true")
@@ -290,6 +308,9 @@ def main():
     state = None if args.reseed else _load(STATE)
     if not state or not state.get("snapshots"):
         state = {"version": 1, "snapshots": [], "seeded": {}}
+    pruned = _prune_state(state)
+    if pruned:
+        print(f"[tracker] 유니버스 밖 종목 스냅샷 행 {pruned}개 제거", flush=True)
     markets = ("US", "KR")
     frames = _load_frames(markets, offline_dir=args.offline_dir)
     need_seed = [mk for mk in markets if not state.get("seeded", {}).get(mk)]

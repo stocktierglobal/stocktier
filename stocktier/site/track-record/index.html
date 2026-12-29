@@ -1,10 +1,11 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark" data-theme-default="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#090A0D">
+<script>(function(){try{var t=localStorage.getItem('stg_theme');var d=document.documentElement.getAttribute('data-theme-default')||'dark';document.documentElement.setAttribute('data-theme',(t==='light'||t==='dark')?t:d);}catch(e){}})();</script>
 <!-- GA4:START -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-6FMZCMGSNY"></script>
 <script>
@@ -231,6 +232,7 @@
       <span class="brand-mark has-logo" aria-hidden="true"><img src="/logo.png" alt="" width="30" height="30" decoding="async"></span>
       <span class="brand-text"><span class="wordmark"><span class="wm-main">STOCKTIER</span><span class="wm-global">GLOBAL</span></span><span class="site-url">stocktierglobal.com</span></span>
     </a>
+    <a class="brand-switch has-id" href="../etf/" aria-label="Stocktier ETF — ETF tier board"><span data-lang="ko">ETF 티어</span><span data-lang="en">ETF tiers</span><span data-lang="ja">ETFティア</span><span data-lang="zh">ETF分级</span><span data-lang="id">Tieri ETF</span><span class="ar" aria-hidden="true">↗</span></a>
     <nav class="site-nav" aria-label="사이트 메뉴">
       <a href="../index.html"><span data-lang="ko">티어보드</span><span data-lang="en">Tier board</span><span data-lang="ja">ティアボード</span><span data-lang="zh">分级看板</span></a>
       <a href="../track-record/" class="has-id tr-live" aria-current="page"><span data-lang="ko">성적표</span><span data-lang="en">Track Record</span><span data-lang="ja">実績</span><span data-lang="zh">战绩</span><span data-lang="id">Rekam Jejak</span><span class="tr-live-badge" aria-hidden="true"><i></i>LIVE</span></a>
@@ -241,6 +243,7 @@
     
       <a href="../contact/" class="has-id"><span data-lang="ko">문의</span><span data-lang="en">Contact</span><span data-lang="ja">お問い合わせ</span><span data-lang="zh">联系我们</span><span data-lang="id">Kontak</span></a>
 
+    </nav>
     <div class="lang-switch" role="group" aria-label="Language">
       <button type="button" data-set-lang="en" aria-pressed="true">EN</button>
       <button type="button" data-set-lang="ko" aria-pressed="false">KO</button>
@@ -249,6 +252,7 @@
       <button type="button" class="hant-btn" data-set-hant="1" aria-pressed="false" title="繁體中文">繁</button>
       <button type="button" data-set-lang="id" aria-pressed="false">ID</button>
     </div>
+    <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch theme" title="Switch theme"><span class="tt-ico" aria-hidden="true">☀️</span></button>
   </div>
 </header>
 
@@ -444,7 +448,7 @@
       searchPh: "종목명 또는 티커 검색", searchAria: "종목명 또는 티커로 검색", searchClear: "검색어 지우기",
       sortLabel: "정렬", sortMcap: "시가총액 큰 순", sortRet: "수익률 높은 순", sortEntry: "최근 관찰 시작순", sortGrade: "등급순 (S→C)",
       gradeN: "{g}등급",
-      stOpen: "진행 중", stWin: "WIN", stLoss: "LOSS", stExpired: "만료",
+      stNew: "신규", stOpen: "진행 중", stWin: "WIN", stLoss: "LOSS", stExpired: "만료",
       listCount: "조건에 맞는 {matched}건 중 {shown}건 표시 · 전체 {all}건",
       emptyNoMatch: "조건에 맞는 관찰이 없습니다. 검색어나 필터를 바꿔 보세요.",
       moreBtn: "더 보기 ({n}건 남음)",
@@ -499,7 +503,7 @@
       searchPh: "Search name or ticker", searchAria: "Search by stock name or ticker", searchClear: "Clear search",
       sortLabel: "Sort", sortMcap: "Market cap (high → low)", sortRet: "Return (high → low)", sortEntry: "Newest study start", sortGrade: "Tier (S→C)",
       gradeN: "Tier {g}",
-      stOpen: "Open", stWin: "WIN", stLoss: "LOSS", stExpired: "Expired",
+      stNew: "New", stOpen: "Open", stWin: "WIN", stLoss: "LOSS", stExpired: "Expired",
       listCount: "Showing {shown} of {matched} matching · {all} total",
       emptyNoMatch: "No cases match these filters. Try another search or filter.",
       moreBtn: "Show more ({n} left)",
@@ -554,7 +558,7 @@
       searchPh: "銘柄名またはティッカーで検索", searchAria: "銘柄名またはティッカーで検索", searchClear: "検索語をクリア",
       sortLabel: "並び替え", sortMcap: "時価総額の大きい順", sortRet: "リターンの高い順", sortEntry: "観察開始が新しい順", sortGrade: "評価順（S→C）",
       gradeN: "{g}評価",
-      stOpen: "進行中", stWin: "WIN", stLoss: "LOSS", stExpired: "満了",
+      stNew: "新規", stOpen: "進行中", stWin: "WIN", stLoss: "LOSS", stExpired: "満了",
       listCount: "{matched}件中 {shown}件を表示 · 全{all}件",
       emptyNoMatch: "条件に合うシグナルがありません。検索語やフィルターを変更してください。",
       moreBtn: "さらに表示（残り {n}件）",
@@ -609,7 +613,7 @@
       searchPh: "搜索名称或代码", searchAria: "按标的名称或代码搜索", searchClear: "清除搜索词",
       sortLabel: "排序", sortMcap: "总市值从高到低", sortRet: "收益率从高到低", sortEntry: "最新观察优先", sortGrade: "等级 (S→C)",
       gradeN: "{g}级",
-      stOpen: "进行中", stWin: "WIN", stLoss: "LOSS", stExpired: "到期",
+      stNew: "新入", stOpen: "进行中", stWin: "WIN", stLoss: "LOSS", stExpired: "到期",
       listCount: "显示 {shown}/{matched} 条 · 共 {all} 条",
       emptyNoMatch: "没有符合条件的信号，请调整搜索词或筛选。",
       moreBtn: "显示更多（剩余 {n} 条）",
@@ -664,7 +668,7 @@
       searchPh: "Cari nama atau ticker", searchAria: "Cari berdasarkan nama saham atau ticker", searchClear: "Hapus pencarian",
       sortLabel: "Urutkan", sortMcap: "Kap. pasar (besar → kecil)", sortRet: "Return (tinggi → rendah)", sortEntry: "Mulai terbaru", sortGrade: "Tier (S→C)",
       gradeN: "Tier {g}",
-      stOpen: "Berjalan", stWin: "WIN", stLoss: "LOSS", stExpired: "Kedaluwarsa",
+      stNew: "Baru", stOpen: "Berjalan", stWin: "WIN", stLoss: "LOSS", stExpired: "Kedaluwarsa",
       listCount: "Menampilkan {shown} dari {matched} hasil · total {all}",
       emptyNoMatch: "Tidak ada observasi yang cocok. Coba ubah kata kunci atau filter.",
       moreBtn: "Tampilkan lebih banyak (sisa {n})",
@@ -792,7 +796,7 @@
     return "$" + Math.round(v).toLocaleString("en-US");
   }
   function flagHtml(mk) { return '<span class="flag">' + (FLAG_SVG[String(mk).toUpperCase()] || "") + '</span>'; }
-  function stKey(st) { return { OPEN: "stOpen", WIN: "stWin", LOSS: "stLoss", EXPIRED: "stExpired" }[st] || st; }
+  function stKey(st) { return { NEW: "stNew", OPEN: "stOpen", WIN: "stWin", LOSS: "stLoss", EXPIRED: "stExpired" }[st] || st; }
 
   /* ---------------- state ---------------- */
   var DATA = null, ALL = [];
@@ -826,7 +830,18 @@
     for (var i = 0; i < toks.length; i++) if (h.indexOf(toks[i]) < 0) return false;
     return true;
   }
-  function passDim(s, dim) { return S[dim] === "ALL" || s[dim] === S[dim]; }
+  /* 'NEW' = entered on the latest base date of its market (elapsed_days === 0) */
+  function isNew(s) {
+    var md = (DATA && DATA.market_dates) || {};
+    var d = md[String(s.market || "").toLowerCase()];
+    return (d && s.entry_date === d) || (s.status === "OPEN" && Number(s.days_held || 0) === 0);
+  }
+  function matchDim(s, dim, v) {
+    if (v === "ALL") return true;
+    if (dim === "status" && v === "NEW") return isNew(s);
+    return s[dim] === v;
+  }
+  function passDim(s, dim) { return matchDim(s, dim, S[dim]); }
   function passes(s) { return passDim(s, "market") && passDim(s, "grade") && passDim(s, "status") && matchesQuery(s, Q); }
   function capOf(s) { var c = s.market_cap_usd; return (c === null || c === undefined || isNaN(c)) ? -1 : Number(c); }
   function tie(a, b) { return String(a.market + ":" + a.ticker).localeCompare(String(b.market + ":" + b.ticker)); }
@@ -1084,7 +1099,7 @@
       if (dim !== "grade" && !passDim(s, "grade")) continue;
       if (dim !== "status" && !passDim(s, "status")) continue;
       if (!matchesQuery(s, Q)) continue;
-      if (v !== "ALL" && s[dim] !== v) continue;
+      if (!matchDim(s, dim, v)) continue;
       n++;
     }
     return n;
@@ -1102,7 +1117,8 @@
     var grChips = chipHtml("grade", "ALL", esc(t("filterAll"))) + GRADES.map(function (g) {
       return chipHtml("grade", g, esc(t("gradeN", { g: g })));
     }).join("");
-    var stChips = chipHtml("status", "ALL", esc(t("filterAll"))) + STATUSES.map(function (st) {
+    var stChips = chipHtml("status", "ALL", esc(t("filterAll"))) +
+      chipHtml("status", "NEW", esc(t("stNew"))) + STATUSES.map(function (st) {
       return chipHtml("status", st, esc(t(stKey(st))));
     }).join("");
     document.getElementById("filterChips").innerHTML =
@@ -1356,6 +1372,36 @@
   setLang(initial, qHant, false);
   loadData();
   try { window.addEventListener("resize", fitSortWidth); } catch (e) {}
+})();
+</script>
+
+<script>
+/* theme toggle (☀️ / 🌙 · shared localStorage 'stg_theme' with the ETF site) — this page has its own inline JS */
+(function () {
+  function cur() { return document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark'; }
+  function lab(t0) {
+    var l = (document.documentElement.lang || 'en').slice(0, 2);
+    return l === 'ko' ? (t0 === 'dark' ? '라이트 테마로 전환' : '다크 테마로 전환') : (t0 === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
+  }
+  function sync() {
+    var t0 = cur(), ico = t0 === 'dark' ? '☀️' : '🌙', tx = lab(t0);
+    var b = document.querySelector('[data-theme-toggle]');
+    if (b) { b.innerHTML = '<span class="tt-ico" aria-hidden="true">' + ico + '</span>'; b.setAttribute('aria-label', tx); b.setAttribute('title', tx); }
+    var mc = document.querySelector('meta[name="theme-color"]');
+    if (mc) mc.setAttribute('content', t0 === 'light' ? '#F5F2EB' : '#090A0D');
+  }
+  function apply(th) {
+    th = th === 'light' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', th);
+    try { localStorage.setItem('stg_theme', th); } catch (e) {}
+    sync();
+    try { document.dispatchEvent(new CustomEvent('stg-theme', { detail: th })); } catch (e) {}
+  }
+  document.addEventListener('click', function (e) {
+    if (e.target.closest && e.target.closest('[data-theme-toggle]')) { apply(cur() === 'dark' ? 'light' : 'dark'); return; }
+    if (e.target.closest && e.target.closest('.lang-switch button')) setTimeout(sync, 0);
+  });
+  sync();
 })();
 </script>
 </body>

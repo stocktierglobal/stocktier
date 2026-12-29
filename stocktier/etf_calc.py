@@ -284,8 +284,8 @@ def _presets():
 # ---------------------------------------------------------------------------
 # HTML 조각
 # ---------------------------------------------------------------------------
-def _field(label_html, iid, input_html, hint_html="", unit_id=""):
-    unit = f'<span class="unit" id="{unit_id}"></span>' if unit_id else ""
+def _field(label_html, iid, input_html, hint_html="", unit_id="", unit_txt=""):
+    unit = f'<span class="unit" id="{unit_id}">{unit_txt}</span>' if unit_id else ""
     hint = f'<div class="hint">{hint_html}</div>' if hint_html else ""
     return f'<div class="field"><label for="{iid}">{label_html}</label><div class="inp-wrap">{input_html}{unit}</div>{hint}</div>'
 
@@ -303,18 +303,22 @@ def _presets_html(presets):
 
 def _accounts_html():
     out = []
-    for fam in ("kr", "us"):
+    # US first (default: US / Roth IRA) — Korea is one click away
+    for fam in ("us", "kr"):
         btns = []
         for key in ACC_ORDER[fam]:
             tx = ACC_TEXT[key]
+            checked = "true" if key == "us_roth" else "false"
             btns.append(
-                f'<button type="button" class="acc-btn" role="radio" aria-checked="false" data-acc="{key}">'
+                f'<button type="button" class="acc-btn" role="radio" aria-checked="{checked}" data-acc="{key}">'
                 f'<span class="acc-nm">{Ld(tx["name"])}</span><span class="acc-tag">{Ld(tx["tag"])}</span></button>'
             )
-        out.append(f'<div class="acc-group" data-family="{fam}">{"".join(btns)}</div>')
+        hid = "" if fam == "us" else " hidden"
+        out.append(f'<div class="acc-group" data-family="{fam}"{hid}>{"".join(btns)}</div>')
     descs = []
-    for key in ACC_ORDER["kr"] + ACC_ORDER["us"]:
-        descs.append(f'<p class="acc-desc" data-acc="{key}" hidden>{Ld(ACC_TEXT[key]["desc"])}</p>')
+    for key in ACC_ORDER["us"] + ACC_ORDER["kr"]:
+        hid = "" if key == "us_roth" else " hidden"
+        descs.append(f'<p class="acc-desc" data-acc="{key}"{hid}>{Ld(ACC_TEXT[key]["desc"])}</p>')
     return f'<div class="acc-grid" id="accGrid" role="radiogroup">{"".join(out)}</div><div id="accDescBox">{"".join(descs)}</div>'
 
 
@@ -684,9 +688,9 @@ def _guide_ca():
 # 페이지 빌더
 # ---------------------------------------------------------------------------
 def build_calculator(boot):
-    title = "ETF 복리·절세 계산기 — 적립식 복리·배당 재투자·절세 계좌 비교 | Stocktier ETF"
-    desc = ("ETF 적립식 복리·배당 재투자 시뮬레이터와 한국(ISA·연금저축·IRP)·미국(Roth IRA·401k)·일본(NISA)·캐나다(TFSA·RRSP) "
-            "절세 계좌 비교 가이드. 보수율·세율을 반영한 세후 최종 자산과 누적 자산 곡선을 5개국어로 보여줍니다.")
+    title = "ETF Compound & Tax Calculator — Compounding, Dividend Reinvestment & Tax-Advantaged Accounts | Stocktier ETF"
+    desc = ("ETF compounding and dividend-reinvestment simulator, plus a guide to tax-advantaged accounts in the US (Roth IRA, Traditional IRA, 401k), "
+            "Korea (ISA, pension savings, IRP), Japan (NISA) and Canada (TFSA, RRSP). See the after-tax balance and cumulative asset curve in five languages.")
     head = B.head_html(title, desc, CALC_URL, boot)
     extra_head = ('<link rel="stylesheet" href="/etf/assets/calculator.css">\n'
                   '<script defer src="/etf/assets/calculator.js"></script>')
@@ -714,12 +718,12 @@ def build_calculator(boot):
     # ① 시뮬레이터
     sim = f'''<section class="calc-card" id="sim">
     <div class="sec-kick">01 · SIMULATOR</div>
-    <h2>{L("적립식 복리 · 배당 재투자 시뮬레이터", "Compound &amp; dividend-reinvestment simulator", "積立複利・配当再投資シミュレーター", "定投复利·股息再投资模拟器", "Simulator bunga majemuk &amp; reinvestasi dividen")}</h2>
+    <h2>{L("적립식 복리 · 배당 재투자 시뮬레이터", "Compound & dividend-reinvestment simulator", "積立複利・配当再投資シミュレーター", "定投复利·股息再投资模拟器", "Simulator bunga majemuk & reinvestasi dividen")}</h2>
     <p class="calc-sub">{L("연 예상 수익률은 배당을 포함한 세전 총수익률입니다. 배당은 매년 분배·재투자하고, 계좌 유형별 세율로 분배금과 최종 차익을 과세합니다.",
                             "Expected return is the pre-tax total return including dividends. Dividends are distributed and reinvested each year; distributions and final gains are taxed at each account's rate.",
                             "予想年率リターンは配当込みの税引前トータルリターンです。配当は毎年分配・再投資し、口座タイプ別の税率で分配金と最終売却益に課税します。",
                             "预期年收益率为含股息的税前总收益率。股息每年分配再投资，并按账户类型税率对分配额和最终收益课税。",
-                            "Ekspektasi return adalah total return sebelum pajak termasuk dividen. Dividen didistribusikan &amp; diinvestasikan ulang tiap tahun; distribusi dan keuntungan akhir dikenai pajak sesuai tarif akun.")}</p>
+                            "Ekspektasi return adalah total return sebelum pajak termasuk dividen. Dividen didistribusikan & diinvestasikan ulang tiap tahun; distribusi dan keuntungan akhir dikenai pajak sesuai tarif akun.")}</p>
 
     <div class="preset-row" id="calcPresets">
       <span class="preset-lab">{L("대표 ETF 프리셋", "Popular ETF presets", "代表ETFプリセット", "代表ETF预设", "Preset ETF populer")}</span>
@@ -731,8 +735,8 @@ def build_calculator(boot):
         <div class="field">
           <label>{L("계좌 국가", "Account country", "口座の国", "账户国家", "Negara akun")}</label>
           <div class="seg-btns" role="group" aria-label="Country">
-            <button type="button" data-family="kr" class="on" aria-pressed="true">{_flag("KR")}<span>{L("한국", "South Korea", "韓国", "韩国", "Korea Selatan")}</span></button>
-            <button type="button" data-family="us" aria-pressed="false">{_flag("US")}<span>{L("미국", "United States", "米国", "美国", "Amerika Serikat")}</span></button>
+            <button type="button" data-family="us" class="on" aria-pressed="true">{_flag("US")}<span>{L("미국", "United States", "米国", "美国", "Amerika Serikat")}</span></button>
+            <button type="button" data-family="kr" aria-pressed="false">{_flag("KR")}<span>{L("한국", "South Korea", "韓国", "韩国", "Korea Selatan")}</span></button>
           </div>
         </div>
         <div class="field" style="margin-top:12px">
@@ -742,9 +746,9 @@ def build_calculator(boot):
 
         <div class="fields-grid">
           {_field(L("초기 투자금", "Initial investment", "初期投資額", "初始投资额", "Modal awal"), "calcInitial",
-                  '<input id="calcInitial" type="number" inputmode="decimal" min="0" max="100000000000" step="any" value="10000000">', "", "unitInitial")}
+                  '<input id="calcInitial" type="number" inputmode="decimal" min="0" max="100000000000" step="any" value="10000">', "", "unitInitial", "$")}
           {_field(L("월 적립액", "Monthly contribution", "毎月積立額", "每月定投额", "Setoran bulanan"), "calcMonthly",
-                  '<input id="calcMonthly" type="number" inputmode="decimal" min="0" max="1000000000" step="any" value="300000">', "", "unitMonthly")}
+                  '<input id="calcMonthly" type="number" inputmode="decimal" min="0" max="1000000000" step="any" value="500">', "", "unitMonthly", "$")}
         </div>
 
         <div class="fields-grid" style="margin-top:10px">
@@ -759,7 +763,7 @@ def build_calculator(boot):
         <div class="fields-grid" style="margin-top:10px">
           {_field(L("연 배당률", "Annual dividend yield", "年間配当利回り", "年股息率", "Imbal hasil dividen tahunan"), "calcDiv",
                   '<input id="calcDiv" type="number" inputmode="decimal" min="0" max="20" step="0.1" value="2">',
-                  L("매년 분배·재투자", "distributed &amp; reinvested yearly", "毎年分配・再投資", "每年分配再投资", "dibagi &amp; diinvestasikan tiap tahun"), "unitDiv")}
+                  L("매년 분배·재투자", "distributed & reinvested yearly", "毎年分配・再投資", "每年分配再投资", "dibagi & diinvestasikan tiap tahun"), "unitDiv")}
           {_field(L("연간 총보수율", "Annual expense ratio (TER)", "年間信託報酬率（TER）", "年总费率（TER）", "Rasio biaya tahunan (TER)"), "calcFee",
                   '<input id="calcFee" type="number" inputmode="decimal" min="0" max="3" step="0.001" value="0.09">',
                   L("ETF 운용보수 등", "ETF management fee, etc.", "ETF運用手数料など", "ETF管理费等", "Biaya pengelolaan ETF dll."), "unitFee")}
@@ -814,16 +818,16 @@ def build_calculator(boot):
                             "Major tax-advantaged accounts in Korea, the US, Japan and Canada as published for 2026. Actual treatment depends on income and eligibility.",
                             "韓国・米国・日本・カナダの主な節税口座を2026年公表基準で整理しました。実際の適用は所得・加入条件により異なります。",
                             "按2026年公布标准整理了韩国、美国、日本、加拿大的主要节税账户。实际适用因收入与资格条件而异。",
-                            "Akun hemat pajak utama di Korea, AS, Jepang, dan Kanada menurut data 2026. Penerapan sebenarnya tergantung penghasilan &amp; kelayakan.")}</p>
+                            "Akun hemat pajak utama di Korea, AS, Jepang, dan Kanada menurut data 2026. Penerapan sebenarnya tergantung penghasilan & kelayakan.")}</p>
     <p class="g-hint">{L("표가 잘리면 좌우로 밀어 전체 열을 볼 수 있습니다.", "Swipe the table sideways to see every column.", "表が切れる場合は横にスクロールして全列を表示できます。", "表格被截断时可左右滑动查看全部列。", "Geser tabel ke samping untuk melihat semua kolom.")}</p>
     <div class="g-tabs" id="guideTabs" role="tablist">
-      <button type="button" class="g-tab on" role="tab" aria-selected="true" data-country="kr">{_flag("KR")}<span>{L("한국", "South Korea", "韓国", "韩国", "Korea")}</span></button>
-      <button type="button" class="g-tab" role="tab" aria-selected="false" data-country="us">{_flag("US")}<span>{L("미국", "United States", "米国", "美国", "AS")}</span></button>
+      <button type="button" class="g-tab on" role="tab" aria-selected="true" data-country="us">{_flag("US")}<span>{L("미국", "United States", "米国", "美国", "AS")}</span></button>
+      <button type="button" class="g-tab" role="tab" aria-selected="false" data-country="kr">{_flag("KR")}<span>{L("한국", "South Korea", "韓国", "韩国", "Korea")}</span></button>
       <button type="button" class="g-tab" role="tab" aria-selected="false" data-country="jp">{_flag("JP")}<span>{L("일본", "Japan", "日本", "日本", "Jepang")}</span></button>
       <button type="button" class="g-tab" role="tab" aria-selected="false" data-country="ca">{_flag("CA")}<span>{L("캐나다", "Canada", "カナダ", "加拿大", "Kanada")}</span></button>
     </div>
-    <div class="g-panel" data-panel="kr" role="tabpanel">{_guide_kr()}</div>
-    <div class="g-panel" data-panel="us" role="tabpanel" hidden>{_guide_us()}</div>
+    <div class="g-panel" data-panel="us" role="tabpanel">{_guide_us()}</div>
+    <div class="g-panel" data-panel="kr" role="tabpanel" hidden>{_guide_kr()}</div>
     <div class="g-panel" data-panel="jp" role="tabpanel" hidden>{_guide_jp()}</div>
     <div class="g-panel" data-panel="ca" role="tabpanel" hidden>{_guide_ca()}</div>
   </section>'''
@@ -839,7 +843,7 @@ def build_calculator(boot):
         "Fee and dividend presets: Stocktier ETF data (Yahoo Finance · Naver, 2026-12-29) · Limits: IRS 2026 · CRA 2026 · Japan NTA 2026",
         "信託報酬・配当利回りプリセット: Stocktier ETFデータ（Yahoo Finance・Naver、2026-12-29）・限度出典: IRS 2026・CRA 2026・国税庁 2026",
         "费率·股息率预设：Stocktier ETF 数据（Yahoo Finance·Naver，2026-12-29）· 限额来源：IRS 2026 · CRA 2026 · 日本国税厅 2026",
-        "Preset biaya &amp; dividen: data Stocktier ETF (Yahoo Finance · Naver, 2026-12-29) · Batas: IRS 2026 · CRA 2026 · NTA Jepang 2026")}</p></div>'''
+        "Preset biaya & dividen: data Stocktier ETF (Yahoo Finance · Naver, 2026-12-29) · Batas: IRS 2026 · CRA 2026 · NTA Jepang 2026")}</p></div>'''
 
     body = f'''{B.header_html(active="calc")}
 <main class="calc-wrap">

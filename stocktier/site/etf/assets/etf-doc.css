@@ -1,0 +1,137 @@
+/* Stocktier ETF — editorial / policy pages (methodology · guides · glossary · about · contact · privacy)
+   Warm ivory edition of the main site's site.css document styles. Loaded after etf.css on /etf/* doc pages only. */
+
+/* ---------- language sections: one full-language block visible at a time ---------- */
+.etf-doc .lsec{display:none}
+html[data-lang="ko"] .etf-doc .lsec[data-lang="ko"],
+html[data-lang="en"] .etf-doc .lsec[data-lang="en"],
+html[data-lang="ja"] .etf-doc .lsec[data-lang="ja"],
+html[data-lang="zh"] .etf-doc .lsec[data-lang="zh"],
+html[data-lang="id"] .etf-doc .lsec[data-lang="id"]{display:block}
+
+.etf-doc .doc-main{max-width:880px;margin:0 auto;padding:2px 0 8px}
+.etf-doc .doc-crumb{display:inline-flex;align-items:center;gap:4px;margin:10px 0 0;font-size:12px;font-weight:800;color:var(--quiet);text-decoration:none}
+.etf-doc .doc-crumb:hover{color:var(--brand-text)}
+.etf-doc .doc-hero{padding:14px 2px 2px}
+.etf-doc .doc-eyebrow{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:10.5px;font-weight:800;letter-spacing:.16em;color:var(--brand-text);text-transform:uppercase;margin-bottom:8px}
+.etf-doc .doc-eyebrow::before{content:"";width:16px;height:2px;border-radius:2px;background:var(--brand-2)}
+.etf-doc .doc-hero h1{margin:0 0 8px;font-size:clamp(25px,6.2vw,36px);font-weight:900;letter-spacing:-.03em;line-height:1.2;color:var(--text);word-break:keep-all}
+.etf-doc .doc-lead{margin:0;font-size:15px;line-height:1.72;color:var(--quiet);font-weight:500;word-break:keep-all}
+.etf-doc .doc-meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.etf-doc .doc-meta .pill{height:26px;font-size:11px;padding:0 9px}
+
+.etf-doc h2{font-size:clamp(18px,4.6vw,22px);font-weight:900;letter-spacing:-.025em;line-height:1.3;margin:28px 0 9px;color:var(--text);scroll-margin-top:72px;word-break:keep-all}
+.etf-doc h3{font-size:15px;font-weight:800;letter-spacing:-.01em;margin:18px 0 6px;color:var(--text)}
+.etf-doc p{margin:0 0 11px;font-size:14px;line-height:1.78;color:var(--text-2)}
+.etf-doc ul,.etf-doc ol{margin:0 0 12px;padding-left:20px;color:var(--text-2);font-size:14px;line-height:1.75}
+.etf-doc li{margin:3px 0}
+.etf-doc .doc-main p a,.etf-doc .doc-main li a,.etf-doc .doc-main td a{color:var(--brand-text);font-weight:700;text-decoration:none;border-bottom:1px solid rgba(138,90,6,.30)}
+.etf-doc .doc-main p a:hover,.etf-doc .doc-main li a:hover{border-bottom-color:var(--brand-text)}
+.etf-doc strong,.etf-doc b{color:var(--text);font-weight:800}
+.etf-doc code{font-family:var(--mono);font-size:.88em;background:var(--panel-2);border:1px solid var(--line);border-radius:6px;padding:1px 5px;color:var(--text);font-weight:600}
+.etf-doc hr{border:0;border-top:1px solid var(--line);margin:22px 0}
+.etf-doc .quiet{color:var(--quiet)}
+
+/* ---------- table of contents ---------- */
+.etf-doc .toc{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px 15px 11px;margin:14px 0 4px;box-shadow:0 1px 2px rgba(72,58,32,.05)}
+.etf-doc .toc-title{font-family:var(--mono);font-size:10px;font-weight:800;letter-spacing:.14em;color:var(--faint);margin-bottom:5px;text-transform:uppercase}
+.etf-doc .toc ol{margin:0;padding-left:20px;columns:2;column-gap:24px;font-size:13px;line-height:1.62;color:var(--text-2)}
+.etf-doc .toc li{margin-bottom:2px;break-inside:avoid}
+.etf-doc .toc a{color:var(--text-2);border:0;font-weight:700;text-decoration:none}
+.etf-doc .toc a:hover{color:var(--brand-text)}
+@media(max-width:620px){.etf-doc .toc ol{columns:1}}
+
+/* ---------- callouts · formula · code ---------- */
+.etf-doc .callout{border-radius:13px;padding:11px 13px;margin:12px 0;font-size:13px;line-height:1.66;border:1px solid var(--line);background:var(--panel-2);color:var(--text-2);word-break:keep-all}
+.etf-doc .callout b{color:var(--text)}
+.etf-doc .callout.info{border-color:#B9CDFF;background:#F2F6FF;color:#1E3A8A}
+.etf-doc .callout.info b{color:#1E40AF}
+.etf-doc .callout.warn{border-color:#F0CC8E;background:#FFF6E5;color:#7A4408}
+.etf-doc .callout.warn b{color:#6B3705}
+.etf-doc .callout.brand{border-color:rgba(202,158,62,.46);background:#FFF9E6;color:#6B4705}
+.etf-doc .callout.brand b{color:#553703}
+.etf-doc .formula{display:block;font-family:var(--mono);font-size:12.5px;line-height:1.75;background:#FFFBF0;border:1px solid rgba(202,158,62,.42);border-radius:12px;padding:11px 13px;color:#5C3B03;overflow-x:auto;white-space:pre-wrap;margin:9px 0 13px;font-weight:600}
+
+/* ---------- tables ---------- */
+.etf-doc .tbl-wrap{overflow-x:auto;margin:10px 0 14px;border:1px solid var(--line);border-radius:14px;background:var(--panel);-webkit-overflow-scrolling:touch}
+.etf-doc table{border-collapse:collapse;width:100%;font-size:12.5px;line-height:1.55}
+.etf-doc th{background:var(--panel-2);color:var(--quiet);font-weight:800;text-align:left;padding:8px 10px;white-space:nowrap;font-size:11.5px;border-bottom:1px solid var(--line)}
+.etf-doc td{padding:8px 10px;border-top:1px solid var(--line);color:var(--text-2);vertical-align:top}
+.etf-doc tbody tr:first-child td{border-top:0}
+.etf-doc td.num,.etf-doc th.num{text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* ---------- stat tiles ---------- */
+.etf-doc .tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0 14px}
+.etf-doc .tiles.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.etf-doc .tiles.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.etf-doc .dtile{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:11px 12px;min-width:0;box-shadow:0 1px 2px rgba(72,58,32,.05)}
+.etf-doc .dtile .t-k{font-family:var(--mono);font-size:10px;font-weight:800;letter-spacing:.1em;color:var(--faint);text-transform:uppercase}
+.etf-doc .dtile .t-v{font-size:22px;font-weight:900;letter-spacing:-.03em;margin-top:2px;color:var(--text)}
+.etf-doc .dtile .t-s{font-size:11.5px;color:var(--quiet);margin-top:2px;line-height:1.5}
+@media(max-width:560px){.etf-doc .tiles.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.etf-doc .tiles.g3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* ---------- glossary terms ---------- */
+.etf-doc .term{scroll-margin-top:72px;padding-top:2px}
+.etf-doc .term + .term{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+.etf-doc .term h2{font-size:17px;margin:0 0 2px;letter-spacing:-.015em}
+.etf-doc .term .en-name{font-family:var(--mono);font-size:11px;font-weight:800;letter-spacing:.05em;color:var(--brand-text);margin-bottom:6px}
+.etf-doc .term .tag-row{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 7px}
+.etf-doc .tag{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:999px;font-size:10.5px;font-weight:800;color:var(--quiet);background:var(--panel-2);border:1px solid var(--line);white-space:nowrap}
+.etf-doc .gloss-index{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 6px}
+.etf-doc .gloss-index a{font-size:12px;font-weight:700;color:var(--text-2);background:var(--panel);border:1px solid var(--line);padding:5px 10px;border-radius:999px;text-decoration:none}
+.etf-doc .gloss-index a:hover{border-color:var(--brand-text);color:var(--brand-text)}
+
+/* ---------- FAQ ---------- */
+.etf-doc .faq details{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:0 13px;margin-bottom:7px}
+.etf-doc .faq summary{cursor:pointer;padding:11px 0;font-size:13.5px;font-weight:800;color:var(--text);list-style:none}
+.etf-doc .faq summary::-webkit-details-marker{display:none}
+.etf-doc .faq summary::before{content:"Q  ";font-family:var(--mono);color:var(--brand-text);font-weight:900}
+.etf-doc .faq details[open] summary{padding-bottom:4px}
+.etf-doc .faq .faq-a{padding:0 0 11px;font-size:13px;line-height:1.7;color:var(--text-2)}
+
+/* ---------- guide hub cards & related links ---------- */
+.etf-doc .gcards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:12px 0 4px}
+@media(max-width:600px){.etf-doc .gcards{grid-template-columns:1fr}}
+.etf-doc .gcard{display:flex;flex-direction:column;gap:4px;background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:12px 13px 11px;text-decoration:none;color:inherit;box-shadow:0 1px 2px rgba(72,58,32,.05);transition:border-color .12s,transform .08s}
+.etf-doc .gcard:hover{border-color:var(--brand-text);transform:translateY(-1px)}
+.etf-doc .gcard .g-eyebrow{font-family:var(--mono);font-size:10px;font-weight:800;letter-spacing:.1em;color:var(--brand-text);text-transform:uppercase}
+.etf-doc .gcard .g-title{font-size:15px;font-weight:900;line-height:1.35;color:var(--text)}
+.etf-doc .gcard .g-ex{font-size:12px;color:var(--quiet);line-height:1.55}
+.etf-doc .gcard .g-meta{margin-top:auto;font-size:10.5px;color:var(--faint);font-weight:700}
+.etf-doc .rel-guides{display:grid;gap:8px;margin-top:10px}
+.etf-doc .rel-guides a{display:block;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:11px 13px;text-decoration:none;color:var(--text);font-weight:800;font-size:13.5px;line-height:1.45}
+.etf-doc .rel-guides a:hover{border-color:var(--brand-text)}
+.etf-doc .rel-guides a small{display:block;margin-top:2px;font-size:11.5px;font-weight:600;color:var(--faint)}
+.etf-doc .guide-block{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:15px 15px 12px;margin-top:12px;box-shadow:0 1px 2px rgba(72,58,32,.05)}
+.etf-doc .guide-block h2{margin-top:0}
+.etf-doc .guide-block .g-kick{font-family:var(--mono);font-size:10px;font-weight:800;letter-spacing:.14em;color:var(--brand-text);text-transform:uppercase}
+.etf-doc .checklist{list-style:none;padding-left:0}
+.etf-doc .checklist li{position:relative;padding-left:20px}
+.etf-doc .checklist li::before{content:"✓";position:absolute;left:0;top:0;font-weight:900;color:var(--g-A)}
+.etf-doc .steps{counter-reset:st;list-style:none;padding-left:0}
+.etf-doc .steps li{position:relative;padding-left:26px;margin-bottom:6px}
+.etf-doc .steps li::before{counter-increment:st;content:counter(st);position:absolute;left:0;top:1px;width:19px;height:19px;border-radius:50%;background:var(--brand);color:var(--brand-ink);font-size:11px;font-weight:900;display:inline-flex;align-items:center;justify-content:center}
+.etf-doc .two-col{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:10px 0}
+@media(max-width:600px){.etf-doc .two-col{grid-template-columns:1fr}}
+.etf-doc .mini-card{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:11px 12px}
+.etf-doc .mini-card b{display:block;font-size:13px;margin-bottom:3px}
+.etf-doc .mini-card p{font-size:12.5px;margin:0;line-height:1.65}
+.etf-doc .doc-cta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 4px}
+.etf-doc .doc-cta a{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:0 14px;border-radius:11px;background:var(--panel);border:1px solid var(--line-strong);color:var(--text);font-size:12.5px;font-weight:900;text-decoration:none}
+.etf-doc .doc-cta a.primary{background:linear-gradient(180deg,#FDE047 0%,#FACC15 55%,#F59E0B 100%);border-color:transparent;color:var(--brand-ink);box-shadow:0 6px 16px -8px rgba(245,158,11,.6)}
+.etf-doc .doc-cta a:hover{border-color:var(--brand-text)}
+.etf-doc .doc-foot-note{margin:14px 2px 0;font-size:11px;color:var(--faint);line-height:1.6}
+.etf-doc .kv-row{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 12px}
+.etf-doc .kv-row .pill{height:26px;font-size:11px;padding:0 9px}
+.etf-doc .doc-main .lead{font-size:15px}
+
+/* ---------- Dark theme (html[data-theme="dark"] — shared stg_theme) ---------- */
+html[data-theme="dark"] .etf-doc .doc-main p a,html[data-theme="dark"] .etf-doc .doc-main li a,html[data-theme="dark"] .etf-doc .doc-main td a{border-bottom-color:rgba(250,204,21,.32)}
+html[data-theme="dark"] .etf-doc .callout.info{background:rgba(96,165,250,.10);border-color:rgba(120,180,255,.32);color:#C7DEFF}
+html[data-theme="dark"] .etf-doc .callout.info b{color:#DCEBFF}
+html[data-theme="dark"] .etf-doc .callout.warn{background:rgba(255,170,60,.12);border-color:rgba(255,180,80,.35);color:#FFE3B8}
+html[data-theme="dark"] .etf-doc .callout.warn b{color:#FFD79A}
+html[data-theme="dark"] .etf-doc .callout.brand{background:rgba(250,204,21,.08);border-color:rgba(250,204,21,.32);color:#FDE9A3}
+html[data-theme="dark"] .etf-doc .callout.brand b{color:#FEF08A}
+html[data-theme="dark"] .etf-doc .formula{background:#0C0E13;border-color:rgba(250,204,21,.32);color:#FDE68A}
+html[data-theme="dark"] .etf-doc .toc,html[data-theme="dark"] .etf-doc .dtile,html[data-theme="dark"] .etf-doc .gcard,html[data-theme="dark"] .etf-doc .guide-block{box-shadow:0 1px 2px rgba(0,0,0,.35)}

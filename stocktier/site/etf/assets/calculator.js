@@ -7,7 +7,7 @@
 
   function lang() {
     var d = document.documentElement.getAttribute('data-lang');
-    return LANGS.indexOf(d) >= 0 ? d : 'ko';
+    return LANGS.indexOf(d) >= 0 ? d : 'en';
   }
   function t(key, vars) {
     var d = I18N[key];
@@ -36,7 +36,8 @@
     kr: { initial: 10000000, monthly: 300000, account: 'kr_isa' },
     us: { initial: 10000, monthly: 500, account: 'us_roth' }
   };
-  var S = { family: 'kr', account: 'kr_isa', preset: null };
+  var S = { family: 'us', account: 'us_roth', preset: null };
+  function isDark() { return document.documentElement.getAttribute('data-theme') === 'dark'; }
 
   /* ================= simulation ================= */
   function simulate(p, accKey) {
@@ -159,11 +160,15 @@
       return out.join(' ');
     }
     var parts = [];
+    var dk = isDark();
+    var cGrid = dk ? '#232734' : '#E2E8F0', cAxis = dk ? '#64748B' : '#94A3B8', cTick = dk ? '#343949' : '#CBD5E1';
+    var cLine = dk ? '#60A5FA' : '#1D4ED8', cArea = dk ? 'rgba(96,165,250,.12)' : 'rgba(29,78,216,.07)';
+    var cDot = dk ? '#0C0E13' : '#fff', cBase = dk ? '#94A3B8' : '#64748B', cPrinc = dk ? '#64748B' : '#94A3B8';
     // grid
     for (var v = 0; v <= ymax + step * 1e-6; v += step) {
       var gy = Y(v).toFixed(1);
-      parts.push('<line x1="' + m.l + '" y1="' + gy + '" x2="' + (W - m.r) + '" y2="' + gy + '" stroke="#E2E8F0" stroke-width="1"/>');
-      parts.push('<text x="' + (m.l - 6) + '" y="' + (Number(gy) + 3.5).toFixed(1) + '" text-anchor="end" font-size="10.5" font-weight="700" fill="#94A3B8">' + esc(fmtAxis(v, cur)) + '</text>');
+      parts.push('<line x1="' + m.l + '" y1="' + gy + '" x2="' + (W - m.r) + '" y2="' + gy + '" stroke="' + cGrid + '" stroke-width="1"/>');
+      parts.push('<text x="' + (m.l - 6) + '" y="' + (Number(gy) + 3.5).toFixed(1) + '" text-anchor="end" font-size="10.5" font-weight="700" fill="' + cAxis + '">' + esc(fmtAxis(v, cur)) + '</text>');
     }
     // x ticks
     var tickStep = years <= 5 ? 1 : (years <= 10 ? 2 : (years <= 20 ? 5 : 10));
@@ -171,29 +176,29 @@
     for (var yr = 0; yr <= years; yr += tickStep) {
       var tx = X(yr);
       var anchor = yr === 0 ? 'start' : (yr >= years ? 'end' : 'middle');
-      parts.push('<line x1="' + tx.toFixed(1) + '" y1="' + (H - m.b) + '" x2="' + tx.toFixed(1) + '" y2="' + (H - m.b + 4) + '" stroke="#CBD5E1" stroke-width="1"/>');
-      parts.push('<text x="' + tx.toFixed(1) + '" y="' + (H - 8) + '" text-anchor="' + anchor + '" font-size="10.5" font-weight="700" fill="#94A3B8">' + yr + (lang() === 'ko' ? '년' : 'y') + '</text>');
+      parts.push('<line x1="' + tx.toFixed(1) + '" y1="' + (H - m.b) + '" x2="' + tx.toFixed(1) + '" y2="' + (H - m.b + 4) + '" stroke="' + cTick + '" stroke-width="1"/>');
+      parts.push('<text x="' + tx.toFixed(1) + '" y="' + (H - 8) + '" text-anchor="' + anchor + '" font-size="10.5" font-weight="700" fill="' + cAxis + '">' + yr + (lang() === 'ko' ? '년' : 'y') + '</text>');
     }
     // selected area
     var area = linePath(sel.rows, 'bal') + ' L ' + X(years).toFixed(1) + ' ' + Y(0).toFixed(1) + ' L ' + X(0).toFixed(1) + ' ' + Y(0).toFixed(1) + ' Z';
-    parts.push('<path d="' + area + '" fill="rgba(29,78,216,.07)"/>');
+    parts.push('<path d="' + area + '" fill="' + cArea + '"/>');
     // principal
-    parts.push('<path d="' + linePath(sel.rows, 'principal') + '" fill="none" stroke="#94A3B8" stroke-width="1.6" stroke-dasharray="1.5 4" stroke-linecap="round"/>');
+    parts.push('<path d="' + linePath(sel.rows, 'principal') + '" fill="none" stroke="' + cPrinc + '" stroke-width="1.6" stroke-dasharray="1.5 4" stroke-linecap="round"/>');
     // baseline (skip if identical curve)
     var same = Math.abs(base.bal - sel.bal) < Math.max(1, Math.abs(sel.bal) * 1e-9);
     if (!same) {
-      parts.push('<path d="' + linePath(base.rows, 'bal') + '" fill="none" stroke="#64748B" stroke-width="2" stroke-dasharray="6 5" stroke-linecap="round"/>');
+      parts.push('<path d="' + linePath(base.rows, 'bal') + '" fill="none" stroke="' + cBase + '" stroke-width="2" stroke-dasharray="6 5" stroke-linecap="round"/>');
     }
     // selected line
-    parts.push('<path d="' + linePath(sel.rows, 'bal') + '" fill="none" stroke="#1D4ED8" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"/>');
+    parts.push('<path d="' + linePath(sel.rows, 'bal') + '" fill="none" stroke="' + cLine + '" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"/>');
     // end points
     var ex = X(years), ey = Y(sel.bal), by = Y(base.bal);
-    parts.push('<circle cx="' + ex.toFixed(1) + '" cy="' + ey.toFixed(1) + '" r="4.2" fill="#1D4ED8" stroke="#fff" stroke-width="1.6"/>');
-    if (!same) parts.push('<circle cx="' + ex.toFixed(1) + '" cy="' + by.toFixed(1) + '" r="3.4" fill="#64748B" stroke="#fff" stroke-width="1.4"/>');
+    parts.push('<circle cx="' + ex.toFixed(1) + '" cy="' + ey.toFixed(1) + '" r="4.2" fill="' + cLine + '" stroke="' + cDot + '" stroke-width="1.6"/>');
+    if (!same) parts.push('<circle cx="' + ex.toFixed(1) + '" cy="' + by.toFixed(1) + '" r="3.4" fill="' + cBase + '" stroke="' + cDot + '" stroke-width="1.4"/>');
     // end labels
-    parts.push('<text x="' + (ex - 5).toFixed(1) + '" y="' + (ey - 9).toFixed(1) + '" text-anchor="end" font-size="11.5" font-weight="900" fill="#1D4ED8">' + esc(fmtCompact(sel.bal, cur)) + '</text>');
+    parts.push('<text x="' + (ex - 5).toFixed(1) + '" y="' + (ey - 9).toFixed(1) + '" text-anchor="end" font-size="11.5" font-weight="900" fill="' + cLine + '">' + esc(fmtCompact(sel.bal, cur)) + '</text>');
     if (!same && Math.abs(ey - by) > 18) {
-      parts.push('<text x="' + (ex - 5).toFixed(1) + '" y="' + (by + 16).toFixed(1) + '" text-anchor="end" font-size="11" font-weight="800" fill="#64748B">' + esc(fmtCompact(base.bal, cur)) + '</text>');
+      parts.push('<text x="' + (ex - 5).toFixed(1) + '" y="' + (by + 16).toFixed(1) + '" text-anchor="end" font-size="11" font-weight="800" fill="' + cBase + '">' + esc(fmtCompact(base.bal, cur)) + '</text>');
     }
     svg.innerHTML = parts.join('');
   }
@@ -457,6 +462,7 @@
     });
     // language change from etf.js
     document.addEventListener('etf-lang', function () { updateUI(); render(); });
+    document.addEventListener('stg-theme', function () { render(); });
     updateUI();
     render();
   }

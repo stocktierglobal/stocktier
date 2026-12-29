@@ -62,24 +62,6 @@
 "category": "Small Blend",
 "fundFamily": "iShares"
 },
-"IWN": {
-"netExpenseRatio": 0.24,
-"dividendYield": 1.56,
-"totalAssets": 13638647808,
-"shortName": "iShares Russell 2000 Value ETF",
-"longName": "iShares Russell 2000 Value ETF",
-"category": "Small Value",
-"fundFamily": "iShares"
-},
-"IWO": {
-"netExpenseRatio": 0.24,
-"dividendYield": 0.48,
-"totalAssets": 13820820480,
-"shortName": "iShares Russell 2000 Growth Fun",
-"longName": "iShares Russell 2000 Growth ETF",
-"category": "Small Growth",
-"fundFamily": "iShares"
-},
 "DIA": {
 "netExpenseRatio": 0.16,
 "dividendYield": 1.41,
@@ -87,15 +69,6 @@
 "shortName": "State Street SPDR Dow Jones Ind",
 "longName": "State Street SPDR Dow Jones Industrial Average ETF Trust",
 "category": "Large Value",
-"fundFamily": "State Street Investment Management"
-},
-"MDY": {
-"netExpenseRatio": 0.23,
-"dividendYield": 1.06,
-"totalAssets": 24944566272,
-"shortName": "State Street SPDR S&P MIDCAP 40",
-"longName": "State Street SPDR S&P MIDCAP 400 ETF Trust",
-"category": "Mid-Cap Blend",
 "fundFamily": "State Street Investment Management"
 },
 "RSP": {
@@ -143,15 +116,6 @@
 "category": "Large Value",
 "fundFamily": "iShares"
 },
-"VV": {
-"netExpenseRatio": 0.03,
-"dividendYield": 1.06,
-"totalAssets": 73015918592,
-"shortName": "Vanguard Morningstar Large-Cap ",
-"longName": "Vanguard Morningstar Large-Cap ETF",
-"category": "Large Blend",
-"fundFamily": "Vanguard"
-},
 "VO": {
 "netExpenseRatio": 0.03,
 "dividendYield": 1.37,
@@ -170,24 +134,6 @@
 "category": "Small Blend",
 "fundFamily": "Vanguard"
 },
-"VBR": {
-"netExpenseRatio": 0.05,
-"dividendYield": 1.82,
-"totalAssets": 66628083712,
-"shortName": "Vanguard Morningstar Small-Cap ",
-"longName": "Vanguard Morningstar Small-Cap Value ETF",
-"category": "Small Value",
-"fundFamily": "Vanguard"
-},
-"VXF": {
-"netExpenseRatio": 0.05,
-"dividendYield": 1.07,
-"totalAssets": 89627320320,
-"shortName": "Vanguard Extended Market ETF",
-"longName": "Vanguard Extended Market Index Fund ETF Shares",
-"category": "Mid-Cap Blend",
-"fundFamily": "Vanguard"
-},
 "SCHX": {
 "netExpenseRatio": 0.03,
 "dividendYield": 1.08,
@@ -197,39 +143,12 @@
 "category": "Large Blend",
 "fundFamily": "Schwab ETFs"
 },
-"SPTM": {
-"netExpenseRatio": 0.03,
-"dividendYield": 1.1,
-"totalAssets": 13838221312,
-"shortName": "State Street SPDR Portfolio S&P",
-"longName": "State Street SPDR Portfolio S&P 1500 Composite Stock Market ETF",
-"category": "Large Blend",
-"fundFamily": "State Street Investment Management"
-},
 "ITOT": {
 "netExpenseRatio": 0.03,
 "dividendYield": 1.05,
 "totalAssets": 94253465600,
 "shortName": "iShares Core S&P Total U.S. Sto",
 "longName": "iShares Core S&P Total U.S. Stock Market ETF",
-"category": "Large Blend",
-"fundFamily": "iShares"
-},
-"SCHB": {
-"netExpenseRatio": 0.03,
-"dividendYield": 1.09,
-"totalAssets": 43447312384,
-"shortName": "Schwab U.S. Broad Market ETF",
-"longName": "Schwab U.S. Broad Market ETF",
-"category": "Large Blend",
-"fundFamily": "Schwab ETFs"
-},
-"OEF": {
-"netExpenseRatio": 0.2,
-"dividendYield": 0.91,
-"totalAssets": 19360806912,
-"shortName": "iShares S&P 100 Fund",
-"longName": "iShares S&P 100 ETF",
 "category": "Large Blend",
 "fundFamily": "iShares"
 },
@@ -296,15 +215,6 @@
 "category": "Derivative Income",
 "fundFamily": "JPMorgan"
 },
-"SPHD": {
-"netExpenseRatio": 0.3,
-"dividendYield": 4.75,
-"totalAssets": 3578577920,
-"shortName": "Invesco S&P 500 High Dividend L",
-"longName": "Invesco S&P 500 High Dividend Low Volatility ETF",
-"category": "Large Value",
-"fundFamily": "Invesco"
-},
 "SDY": {
 "netExpenseRatio": 0.35,
 "dividendYield": 2.32,
@@ -341,24 +251,6 @@
 "category": "Foreign Large Value",
 "fundFamily": "Vanguard"
 },
-"VIGI": {
-"netExpenseRatio": 0.07,
-"dividendYield": 2.14,
-"totalAssets": 9457878016,
-"shortName": "Vanguard International Dividend",
-"longName": "Vanguard International Dividend Appreciation Index Fund ETF Shares",
-"category": "Foreign Large Growth",
-"fundFamily": "Vanguard"
-},
-"SCHY": {
-"netExpenseRatio": 0.08,
-"dividendYield": 3.6,
-"totalAssets": 2740669440,
-"shortName": "Schwab International Dividend E",
-"longName": "Schwab International Dividend Equity ETF",
-"category": "Foreign Large Value",
-"fundFamily": "Schwab ETFs"
-},
 "HDV": {
 "netExpenseRatio": 0.08,
 "dividendYield": 3.36,
@@ -368,57 +260,12 @@
 "category": "Large Value",
 "fundFamily": "iShares"
 },
-"FDL": {
-"netExpenseRatio": 0.43,
-"dividendYield": 3.63,
-"totalAssets": 8512652288,
-"shortName": "First Trust Morningstar ETF",
-"longName": "First Trust Morningstar Dividend Leaders Index Fund",
-"category": "Large Value",
-"fundFamily": "First Trust"
-},
-"FDVV": {
-"netExpenseRatio": 0.15,
-"dividendYield": 2.82,
-"totalAssets": 10223091712,
-"shortName": "Fidelity High Dividend ETF",
-"longName": "Fidelity High Dividend ETF",
-"category": "Large Value",
-"fundFamily": "Fidelity Investments"
-},
-"DIVO": {
-"netExpenseRatio": 0.56,
-"dividendYield": 2.09,
-"totalAssets": 7787033088,
-"shortName": "Amplify CWP Enhanced Dividend I",
-"longName": "Amplify CWP Enhanced Dividend Income ETF",
-"category": "Derivative Income",
-"fundFamily": "Amplify ETFs"
-},
 "QYLD": {
 "netExpenseRatio": 0.6,
 "dividendYield": 6.33,
 "totalAssets": 7490430464,
 "shortName": "Global X NASDAQ 100 Covered Cal",
 "longName": "Global X NASDAQ 100 Covered Call ETF",
-"category": "Derivative Income",
-"fundFamily": "Global X Funds"
-},
-"XYLD": {
-"netExpenseRatio": 0.6,
-"dividendYield": 6.56,
-"totalAssets": 3194870016,
-"shortName": "Global X S&P 500 Covered Call E",
-"longName": "Global X S&P 500 Covered Call ETF",
-"category": "Derivative Income",
-"fundFamily": "Global X Funds"
-},
-"RYLD": {
-"netExpenseRatio": 0.6,
-"dividendYield": 7.34,
-"totalAssets": 1231900160,
-"shortName": "Global X Russell 2000 Covered C",
-"longName": "Global X Russell 2000 Covered Call ETF",
 "category": "Derivative Income",
 "fundFamily": "Global X Funds"
 },
@@ -448,33 +295,6 @@
 "category": "Derivative Income",
 "fundFamily": "Goldman Sachs"
 },
-"GPIX": {
-"netExpenseRatio": 0.29,
-"dividendYield": 0.96,
-"totalAssets": 6621653504,
-"shortName": "Goldman Sachs S&P 500 Premium I",
-"longName": "Goldman Sachs S&P 500 Premium Income ETF",
-"category": "Derivative Income",
-"fundFamily": "Goldman Sachs"
-},
-"SPYD": {
-"netExpenseRatio": 0.07,
-"dividendYield": 4.16,
-"totalAssets": 7715586048,
-"shortName": "State Street SPDR Portfolio S&P",
-"longName": "State Street SPDR Portfolio S&P 500 High Dividend ETF",
-"category": "Mid-Cap Value",
-"fundFamily": "State Street Investment Management"
-},
-"KNG": {
-"netExpenseRatio": 0.74,
-"dividendYield": 5.94,
-"totalAssets": 3436739328,
-"shortName": "FT Vest S&P 500 Dividend Aristo",
-"longName": "FT Cboe Vest S&P 500 Dividend Aristocrats Target Income ETF",
-"category": "Derivative Income",
-"fundFamily": "First Trust"
-},
 "RDVY": {
 "netExpenseRatio": 0.47,
 "dividendYield": 0.88,
@@ -483,24 +303,6 @@
 "longName": "First Trust Rising Dividend Achievers ETF",
 "category": "Large Value",
 "fundFamily": "First Trust"
-},
-"DGRS": {
-"netExpenseRatio": 0.38,
-"dividendYield": 2.14,
-"totalAssets": 385986112,
-"shortName": "WisdomTree U.S. SmallCap Qualit",
-"longName": "WisdomTree U.S. SmallCap Quality Dividend Growth Fund",
-"category": "Small Value",
-"fundFamily": "WisdomTree"
-},
-"SPGP": {
-"netExpenseRatio": 0.34,
-"dividendYield": 0.77,
-"totalAssets": 2122430848,
-"shortName": "Invesco S&P 500 GARP ETF",
-"longName": "Invesco S&P 500 GARP ETF",
-"category": "Large Value",
-"fundFamily": "Invesco"
 },
 "MTUM": {
 "netExpenseRatio": 0.15,
@@ -529,60 +331,6 @@
 "category": "Large Blend",
 "fundFamily": "iShares"
 },
-"SPLV": {
-"netExpenseRatio": 0.25,
-"dividendYield": 2.15,
-"totalAssets": 7631619584,
-"shortName": "Invesco S&P 500 Low Volatility ",
-"longName": "Invesco S&P 500 Low Volatility ETF",
-"category": "Large Value",
-"fundFamily": "Invesco"
-},
-"VLUE": {
-"netExpenseRatio": 0.15,
-"dividendYield": 1.69,
-"totalAssets": 8667932672,
-"shortName": "iShares MSCI USA Value Factor E",
-"longName": "iShares MSCI USA Value Factor ETF",
-"category": "Large Value",
-"fundFamily": "iShares"
-},
-"SIZE": {
-"netExpenseRatio": 0.15,
-"dividendYield": 1.38,
-"totalAssets": 428950240,
-"shortName": "iShares MSCI USA Size Factor ET",
-"longName": "iShares MSCI USA Size Factor ETF",
-"category": "Mid-Cap Blend",
-"fundFamily": "iShares"
-},
-"COWZ": {
-"netExpenseRatio": 0.49,
-"dividendYield": 1.97,
-"totalAssets": 19092168704,
-"shortName": "Pacer US Cash Cows 100 ETF",
-"longName": "Pacer US Cash Cows 100 ETF",
-"category": "Mid-Cap Value",
-"fundFamily": "Pacer"
-},
-"CALF": {
-"netExpenseRatio": 0.59,
-"dividendYield": 1.12,
-"totalAssets": 3811435776,
-"shortName": "Pacer US Small Cap Cash Cows ET",
-"longName": "Pacer US Small Cap Cash Cows 100 ETF",
-"category": "Small Value",
-"fundFamily": "Pacer"
-},
-"MOAT": {
-"netExpenseRatio": 0.46,
-"dividendYield": 1.22,
-"totalAssets": 11963960320,
-"shortName": "VanEck Morningstar Wide Moat ET",
-"longName": "VanEck Morningstar Wide Moat ETF",
-"category": "Large Blend",
-"fundFamily": "VanEck"
-},
 "SCHG": {
 "netExpenseRatio": 0.04,
 "dividendYield": 0.42,
@@ -592,24 +340,6 @@
 "category": "Large Growth",
 "fundFamily": "Schwab ETFs"
 },
-"SCHV": {
-"netExpenseRatio": 0.04,
-"dividendYield": 1.84,
-"totalAssets": 15444728832,
-"shortName": "Schwab U.S. Large-Cap Value ETF",
-"longName": "Schwab U.S. Large-Cap Value ETF",
-"category": "Large Value",
-"fundFamily": "Schwab ETFs"
-},
-"RPG": {
-"netExpenseRatio": 0.35,
-"dividendYield": 0.17,
-"totalAssets": 1642595072,
-"shortName": "Invesco S&P 500 Pure Growth ETF",
-"longName": "Invesco S&P 500 Pure Growth ETF",
-"category": "Large Growth",
-"fundFamily": "Invesco"
-},
 "SPMO": {
 "netExpenseRatio": 0.13,
 "dividendYield": 0.87,
@@ -618,24 +348,6 @@
 "longName": "Invesco S&P 500 Momentum ETF",
 "category": "Large Blend",
 "fundFamily": "Invesco"
-},
-"SPHQ": {
-"netExpenseRatio": 0.15,
-"dividendYield": 1.05,
-"totalAssets": 18714165248,
-"shortName": "Invesco S&P 500 Quality ETF",
-"longName": "Invesco S&P 500 Quality ETF",
-"category": "Large Blend",
-"fundFamily": "Invesco"
-},
-"EPS": {
-"netExpenseRatio": 0.3,
-"dividendYield": 1.17,
-"totalAssets": 1592674688,
-"shortName": "WisdomTree U.S. LargeCap Fund",
-"longName": "WisdomTree U.S. LargeCap Fund",
-"category": "Large Value",
-"fundFamily": "WisdomTree"
 },
 "IJR": {
 "netExpenseRatio": 0.06,
@@ -653,60 +365,6 @@
 "shortName": "iShares Core S&P Mid-Cap ETF",
 "longName": "iShares Core S&P Mid-Cap ETF",
 "category": "Mid-Cap Blend",
-"fundFamily": "iShares"
-},
-"XSVM": {
-"netExpenseRatio": 0.36,
-"dividendYield": 1.93,
-"totalAssets": 572342464,
-"shortName": "Invesco S&P SmallCap Value with",
-"longName": "Invesco S&P SmallCap Value with Momentum ETF",
-"category": "Small Value",
-"fundFamily": "Invesco"
-},
-"RWJ": {
-"netExpenseRatio": 0.39,
-"dividendYield": 1.12,
-"totalAssets": 2031787904,
-"shortName": "Invesco S&P SmallCap 600 Revenu",
-"longName": "Invesco S&P SmallCap 600 Revenue ETF",
-"category": "Small Value",
-"fundFamily": "Invesco"
-},
-"JQUA": {
-"netExpenseRatio": 0.12,
-"dividendYield": 1.08,
-"totalAssets": 10023222272,
-"shortName": "JPMorgan U.S. Quality Factor ET",
-"longName": "JPMorgan U.S. Quality Factor ETF",
-"category": "Large Blend",
-"fundFamily": "JPMorgan"
-},
-"LRGF": {
-"netExpenseRatio": 0.08,
-"dividendYield": 1.11,
-"totalAssets": 3646139648,
-"shortName": "iShares U.S. Equity Factor ETF",
-"longName": "iShares U.S. Equity Factor ETF",
-"category": "Large Blend",
-"fundFamily": "iShares"
-},
-"QMOM": {
-"netExpenseRatio": 0.28,
-"dividendYield": 0.53,
-"totalAssets": 387736064,
-"shortName": "Alpha Architect U.S. Quantitati",
-"longName": "Alpha Architect U.S. Quantitative Momentum ETF",
-"category": "Mid-Cap Growth",
-"fundFamily": "Alpha Architect"
-},
-"IMCG": {
-"netExpenseRatio": 0.06,
-"dividendYield": 0.68,
-"totalAssets": 3984044032,
-"shortName": "iShares Morningstar Mid-Cap Gro",
-"longName": "iShares Morningstar Mid-Cap Growth ETF",
-"category": "Mid-Cap Growth",
 "fundFamily": "iShares"
 },
 "FNDX": {
@@ -853,24 +511,6 @@
 "category": "Health",
 "fundFamily": "State Street Investment Management"
 },
-"KRE": {
-"netExpenseRatio": 0.35,
-"dividendYield": 2.32,
-"totalAssets": 4012721152,
-"shortName": "State Street SPDR S&P Regional ",
-"longName": "State Street SPDR S&P Regional Banking ETF",
-"category": "Financial",
-"fundFamily": "State Street Investment Management"
-},
-"XOP": {
-"netExpenseRatio": 0.35,
-"dividendYield": 1.82,
-"totalAssets": 3569560320,
-"shortName": "State Street SPDR S&P Oil & Gas",
-"longName": "State Street SPDR S&P Oil & Gas Exploration & Production ETF",
-"category": "Equity Energy",
-"fundFamily": "State Street Investment Management"
-},
 "VNQ": {
 "netExpenseRatio": 0.13,
 "dividendYield": 3.58,
@@ -880,69 +520,6 @@
 "category": "Real Estate",
 "fundFamily": "Vanguard"
 },
-"XRT": {
-"netExpenseRatio": 0.35,
-"dividendYield": 0.83,
-"totalAssets": 958989312,
-"shortName": "State Street SPDR S&P Retail ET",
-"longName": "State Street SPDR S&P Retail ETF",
-"category": "Consumer Cyclical",
-"fundFamily": "State Street Investment Management"
-},
-"XHB": {
-"netExpenseRatio": 0.35,
-"dividendYield": 1.06,
-"totalAssets": 1546248960,
-"shortName": "State Street SPDR S&P Homebuild",
-"longName": "State Street SPDR S&P Homebuilders ETF",
-"category": "Consumer Cyclical",
-"fundFamily": "State Street Investment Management"
-},
-"XME": {
-"netExpenseRatio": 0.35,
-"dividendYield": 0.39,
-"totalAssets": 3142943488,
-"shortName": "State Street SPDR S&P Metals & ",
-"longName": "State Street SPDR S&P Metals & Mining ETF",
-"category": "Natural Resources",
-"fundFamily": "State Street Investment Management"
-},
-"IYT": {
-"netExpenseRatio": 0.37,
-"dividendYield": 0.92,
-"totalAssets": 1999798144,
-"shortName": "iShares U.S. Transportation ETF",
-"longName": "iShares U.S. Transportation ETF",
-"category": "Industrials",
-"fundFamily": "iShares"
-},
-"JETS": {
-"netExpenseRatio": 0.6,
-"dividendYield": 0.81,
-"totalAssets": 810192256,
-"shortName": "U.S. Global Jets ETF",
-"longName": "U.S. Global Jets ETF",
-"category": "Industrials",
-"fundFamily": "U.S. Global Investors"
-},
-"ITA": {
-"netExpenseRatio": 0.37,
-"dividendYield": 0.26,
-"totalAssets": 11694785536,
-"shortName": "iShares U.S. Aerospace & Defens",
-"longName": "iShares U.S. Aerospace & Defense ETF",
-"category": "Industrials",
-"fundFamily": "iShares"
-},
-"XAR": {
-"netExpenseRatio": 0.35,
-"dividendYield": 0.19,
-"totalAssets": 4914610176,
-"shortName": "State Street SPDR S&P Aerospace",
-"longName": "State Street SPDR S&P Aerospace & Defense ETF",
-"category": "Industrials",
-"fundFamily": "State Street Investment Management"
-},
 "IBB": {
 "netExpenseRatio": 0.44,
 "dividendYield": 0.15,
@@ -951,132 +528,6 @@
 "longName": "iShares Biotechnology ETF",
 "category": "Health",
 "fundFamily": "iShares"
-},
-"IHI": {
-"netExpenseRatio": 0.37,
-"dividendYield": 0.46,
-"totalAssets": 3847859712,
-"shortName": "iShares U.S. Medical Devices ET",
-"longName": "iShares U.S. Medical Devices ETF",
-"category": "Health",
-"fundFamily": "iShares"
-},
-"XPH": {
-"netExpenseRatio": 0.35,
-"dividendYield": 0.41,
-"totalAssets": 546033664,
-"shortName": "State Street SPDR S&P Pharmaceu",
-"longName": "State Street SPDR S&P Pharmaceuticals ETF",
-"category": "Health",
-"fundFamily": "State Street Investment Management"
-},
-"KBE": {
-"netExpenseRatio": 0.35,
-"dividendYield": 2.31,
-"totalAssets": 1390017024,
-"shortName": "State Street SPDR S&P Bank ETF",
-"longName": "State Street SPDR S&P Bank ETF",
-"category": "Financial",
-"fundFamily": "State Street Investment Management"
-},
-"KCE": {
-"netExpenseRatio": 0.35,
-"dividendYield": 1.76,
-"totalAssets": 443877728,
-"shortName": "State Street SPDR S&P Capital M",
-"longName": "State Street SPDR S&P Capital Markets ETF",
-"category": "Financial",
-"fundFamily": "State Street Investment Management"
-},
-"IAI": {
-"netExpenseRatio": 0.37,
-"dividendYield": 1.23,
-"totalAssets": 1215242624,
-"shortName": "iShares U.S. Broker-Dealers & S",
-"longName": "iShares U.S. Broker-Dealers & Securities Exchanges ETF",
-"category": "Financial",
-"fundFamily": "iShares"
-},
-"XSD": {
-"netExpenseRatio": 0.35,
-"dividendYield": 0.2,
-"totalAssets": 2294216192,
-"shortName": "State Street SPDR S&P Semicondu",
-"longName": "State Street SPDR S&P Semiconductor ETF",
-"category": "Technology",
-"fundFamily": "State Street Investment Management"
-},
-"PSI": {
-"netExpenseRatio": 0.55,
-"dividendYield": 0.02,
-"totalAssets": 1659474432,
-"shortName": "Invesco Semiconductors ETF",
-"longName": "Invesco Semiconductors ETF",
-"category": "Technology",
-"fundFamily": "Invesco"
-},
-"XSW": {
-"netExpenseRatio": 0.35,
-"dividendYield": 0.01,
-"totalAssets": 567515392,
-"shortName": "State Street SPDR S&P Software ",
-"longName": "State Street SPDR S&P Software & Services ETF",
-"category": "Technology",
-"fundFamily": "State Street Investment Management"
-},
-"KBWB": {
-"netExpenseRatio": 0.35,
-"dividendYield": 2.2,
-"totalAssets": 6365427712,
-"shortName": "Invesco KBW Bank ETF",
-"longName": "Invesco KBW Bank ETF",
-"category": "Financial",
-"fundFamily": "Invesco"
-},
-"FNCL": {
-"netExpenseRatio": 0.084,
-"dividendYield": 1.61,
-"totalAssets": 2283521024,
-"shortName": "Fidelity MSCI Financials Index ",
-"longName": "Fidelity MSCI Financials Index ETF",
-"category": "Financial",
-"fundFamily": "Fidelity Investments"
-},
-"VOX": {
-"netExpenseRatio": 0.09,
-"dividendYield": 1.01,
-"totalAssets": 6056755712,
-"shortName": "Vanguard Communication Services",
-"longName": "Vanguard Communication Services Index Fund ETF Shares",
-"category": "Communications",
-"fundFamily": "Vanguard"
-},
-"IYR": {
-"netExpenseRatio": 0.37,
-"dividendYield": 2.36,
-"totalAssets": 4067461632,
-"shortName": "iShares U.S. Real Estate ETF",
-"longName": "iShares U.S. Real Estate ETF",
-"category": "Real Estate",
-"fundFamily": "iShares"
-},
-"ITB": {
-"netExpenseRatio": 0.37,
-"dividendYield": 1.31,
-"totalAssets": 2140030848,
-"shortName": "iShares U.S. Home Construction ",
-"longName": "iShares U.S. Home Construction ETF",
-"category": "Consumer Cyclical",
-"fundFamily": "iShares"
-},
-"XTL": {
-"netExpenseRatio": 0.35,
-"dividendYield": 1.07,
-"totalAssets": 353441472,
-"shortName": "State Street SPDR S&P Telecom E",
-"longName": "State Street SPDR S&P Telecom ETF",
-"category": "Communications",
-"fundFamily": "State Street Investment Management"
 },
 "CIBR": {
 "netExpenseRatio": 0.58,
@@ -1122,50 +573,6 @@
 "longName": "ARK Innovation ETF",
 "category": "Mid-Cap Growth",
 "fundFamily": "ARK ETF Trust"
-},
-"URA": {
-"netExpenseRatio": 0.69,
-"dividendYield": 6.98,
-"totalAssets": 4174357248,
-"shortName": "Global X Uranium ETF",
-"longName": "Global X Uranium ETF",
-"fundFamily": "Global X Funds"
-},
-"IFRA": {
-"netExpenseRatio": 0.3,
-"dividendYield": 1.77,
-"totalAssets": 4008985856,
-"shortName": "iShares U.S. Infrastructure ETF",
-"longName": "iShares U.S. Infrastructure ETF",
-"category": "Infrastructure",
-"fundFamily": "iShares"
-},
-"HACK": {
-"netExpenseRatio": 0.6,
-"dividendYield": 0.05,
-"totalAssets": 3789342208,
-"shortName": "Amplify Cybersecurity ETF",
-"longName": "Amplify Cybersecurity ETF",
-"category": "Technology",
-"fundFamily": "Amplify ETFs"
-},
-"SKYY": {
-"netExpenseRatio": 0.6,
-"dividendYield": 0.0,
-"totalAssets": 3177317632,
-"shortName": "First Trust Cloud Computing ETF",
-"longName": "First Trust Cloud Computing ETF",
-"category": "Technology",
-"fundFamily": "First Trust"
-},
-"BOTZ": {
-"netExpenseRatio": 0.68,
-"dividendYield": 0.57,
-"totalAssets": 2793177600,
-"shortName": "Global X Robotics & Artificial ",
-"longName": "Global X Robotics & Artificial Intelligence ETF",
-"category": "Miscellaneous Sector",
-"fundFamily": "Global X Funds"
 },
 "VXUS": {
 "netExpenseRatio": 0.05,
@@ -1275,42 +682,6 @@
 "category": "Focused Region",
 "fundFamily": "iShares"
 },
-"VSS": {
-"netExpenseRatio": 0.06,
-"dividendYield": 3.14,
-"totalAssets": 12815050752,
-"shortName": "Vanguard FTSE All-Wld ex-US SmC",
-"longName": "Vanguard FTSE All-World ex-US Small-Cap Index Fund ETF Shares",
-"category": "Foreign Small/Mid Blend",
-"fundFamily": "Vanguard"
-},
-"SCZ": {
-"netExpenseRatio": 0.4,
-"dividendYield": 3.34,
-"totalAssets": 12415970304,
-"shortName": "iShares MSCI EAFE Small-Cap ETF",
-"longName": "iShares MSCI EAFE Small-Cap ETF",
-"category": "Foreign Small/Mid Blend",
-"fundFamily": "iShares"
-},
-"VPL": {
-"netExpenseRatio": 0.07,
-"dividendYield": 2.32,
-"totalAssets": 12146139136,
-"shortName": "Vanguard FTSE Pacific ETF",
-"longName": "Vanguard FTSE Pacific Index Fund ETF Shares",
-"category": "Focused Region",
-"fundFamily": "Vanguard"
-},
-"IEUR": {
-"netExpenseRatio": 0.1,
-"dividendYield": 3.3,
-"totalAssets": 10233275392,
-"shortName": "iShares Core MSCI Europe ETF",
-"longName": "iShares Core MSCI Europe ETF",
-"category": "Europe Stock",
-"fundFamily": "iShares"
-},
 "EWZ": {
 "netExpenseRatio": 0.59,
 "dividendYield": 4.39,
@@ -1338,33 +709,6 @@
 "category": "India Equity",
 "fundFamily": "iShares"
 },
-"EWC": {
-"netExpenseRatio": 0.5,
-"dividendYield": 1.3,
-"totalAssets": 7590139904,
-"shortName": "iShares MSCI Canada Index Fund",
-"longName": "iShares MSCI Canada ETF",
-"category": "Focused Region",
-"fundFamily": "iShares"
-},
-"MCHI": {
-"netExpenseRatio": 0.59,
-"dividendYield": 2.29,
-"totalAssets": 5413842944,
-"shortName": "iShares MSCI China ETF",
-"longName": "iShares MSCI China ETF",
-"category": "Greater China Region",
-"fundFamily": "iShares"
-},
-"KWEB": {
-"netExpenseRatio": 0.69,
-"dividendYield": 9.48,
-"totalAssets": 4375583232,
-"shortName": "KraneShares CSI China Internet ",
-"longName": "KraneShares CSI China Internet ETF",
-"category": "Greater China Region",
-"fundFamily": "KraneShares"
-},
 "FXI": {
 "netExpenseRatio": 0.74,
 "dividendYield": 2.13,
@@ -1373,114 +717,6 @@
 "longName": "iShares China Large-Cap ETF",
 "category": "Greater China Region",
 "fundFamily": "iShares"
-},
-"EWU": {
-"netExpenseRatio": 0.5,
-"dividendYield": 3.22,
-"totalAssets": 3600009472,
-"shortName": "iShares MSCI",
-"longName": "iShares MSCI United Kingdom ETF",
-"category": "Focused Region",
-"fundFamily": "iShares"
-},
-"AAXJ": {
-"netExpenseRatio": 0.69,
-"dividendYield": 1.49,
-"totalAssets": 3514964992,
-"shortName": "iShares MSCI All Country Asia e",
-"longName": "iShares MSCI All Country Asia ex Japan ETF",
-"category": "Pacific/Asia ex-Japan Stk",
-"fundFamily": "iShares"
-},
-"ILF": {
-"netExpenseRatio": 0.47,
-"dividendYield": 3.71,
-"totalAssets": 3258676480,
-"shortName": "iShares Latin America 40 ETF",
-"longName": "iShares Latin America 40 ETF",
-"category": "Focused Region",
-"fundFamily": "iShares"
-},
-"EWL": {
-"netExpenseRatio": 0.5,
-"dividendYield": 1.72,
-"totalAssets": 3127653888,
-"shortName": "iShares MSCI Switzerland ETF",
-"longName": "iShares MSCI Switzerland ETF",
-"category": "Focused Region",
-"fundFamily": "iShares"
-},
-"EWG": {
-"netExpenseRatio": 0.49,
-"dividendYield": 2.07,
-"totalAssets": 2098679808,
-"shortName": "iShares MSCI Germany Index Fund",
-"longName": "iShares MSCI Germany ETF",
-"category": "Focused Region",
-"fundFamily": "iShares"
-},
-"EWP": {
-"netExpenseRatio": 0.5,
-"dividendYield": 2.92,
-"totalAssets": 2050319616,
-"shortName": "iShares MSCI Spain ETF",
-"longName": "iShares MSCI Spain ETF",
-"category": "Focused Region",
-"fundFamily": "iShares"
-},
-"CQQQ": {
-"netExpenseRatio": 0.65,
-"dividendYield": 2.93,
-"totalAssets": 1654048000,
-"shortName": "Invesco China Technology ETF",
-"longName": "Invesco China Technology ETF",
-"category": "Greater China Region",
-"fundFamily": "Invesco"
-},
-"IEV": {
-"netExpenseRatio": 0.6,
-"dividendYield": 2.9,
-"totalAssets": 1525530880,
-"shortName": "iShares Europe ETF",
-"longName": "iShares Europe ETF",
-"category": "Europe Stock",
-"fundFamily": "iShares"
-},
-"EWW": {
-"netExpenseRatio": 0.5,
-"dividendYield": 3.35,
-"totalAssets": 1516280960,
-"shortName": "iShares MSCI Mexico ETF",
-"longName": "iShares MSCI Mexico ETF",
-"category": "Focused Region",
-"fundFamily": "iShares"
-},
-"EWD": {
-"netExpenseRatio": 0.51,
-"dividendYield": 3.51,
-"totalAssets": 1432880512,
-"shortName": "iShares MSCI Sweden ETF",
-"longName": "iShares MSCI Sweden ETF",
-"category": "Focused Region",
-"fundFamily": "iShares"
-},
-"EWH": {
-"netExpenseRatio": 0.5,
-"dividendYield": 4.63,
-"totalAssets": 1333076736,
-"shortName": "iShares MSCI Hong Kong Index Fu",
-"longName": "iShares MSCI Hong Kong ETF",
-"category": "Greater China Region",
-"fundFamily": "iShares"
-},
-"ASHR": {
-"netExpenseRatio": 0.65,
-"dividendYield": 2.44,
-"totalAssets": 1286276864,
-"shortName": "Xtrackers Harvest CSI 300 China",
-"longName": "Xtrackers Harvest CSI 300 China A-Shares ETF",
-"category": "Greater China Region",
-"fundFamily": "Xtrackers"
 },
 "BND": {
 "netExpenseRatio": 0.03,
@@ -1517,15 +753,6 @@
 "longName": "iShares 0-3 Month Treasury Bond ETF",
 "category": "Ultrashort Bond",
 "fundFamily": "iShares"
-},
-"VTIP": {
-"netExpenseRatio": 0.03,
-"dividendYield": 4.82,
-"totalAssets": 74947321856,
-"shortName": "Vanguard Short-Term Inflation-P",
-"longName": "Vanguard Short-Term Inflation-Protected Securities Index Fund ETF Shares",
-"category": "Short-Term Inflation-Protected Bond",
-"fundFamily": "Vanguard"
 },
 "VCIT": {
 "netExpenseRatio": 0.03,
@@ -1572,15 +799,6 @@
 "category": "Ultrashort Bond",
 "fundFamily": "State Street Investment Management"
 },
-"BIV": {
-"netExpenseRatio": 0.03,
-"dividendYield": 4.47,
-"totalAssets": 51284250624,
-"shortName": "Vanguard Intermediate-Term Bond",
-"longName": "Vanguard Intermediate-Term Bond Index Fund ETF Shares",
-"category": "Intermediate Core Bond",
-"fundFamily": "Vanguard"
-},
 "VGIT": {
 "netExpenseRatio": 0.03,
 "dividendYield": 3.99,
@@ -1589,15 +807,6 @@
 "longName": "Vanguard Intermediate-Term Treasury Index Fund ETF Shares",
 "category": "Intermediate Government",
 "fundFamily": "Vanguard"
-},
-"IUSB": {
-"netExpenseRatio": 0.06,
-"dividendYield": 4.35,
-"totalAssets": 49629175808,
-"shortName": "iShares Core Universal USD Bond",
-"longName": "iShares Core Universal USD Bond ETF",
-"category": "Intermediate Core-Plus Bond",
-"fundFamily": "iShares"
 },
 "TLT": {
 "netExpenseRatio": 0.15,
@@ -1626,24 +835,6 @@
 "category": "Ultrashort Bond",
 "fundFamily": "JPMorgan"
 },
-"VGSH": {
-"netExpenseRatio": 0.03,
-"dividendYield": 3.77,
-"totalAssets": 41234997248,
-"shortName": "Vanguard Short-Term Treasury ET",
-"longName": "Vanguard Short-Term Treasury Index Fund ETF Shares",
-"category": "Short Government",
-"fundFamily": "Vanguard"
-},
-"GOVT": {
-"netExpenseRatio": 0.05,
-"dividendYield": 3.78,
-"totalAssets": 38353776640,
-"shortName": "iShares U.S. Treasury Bond ETF",
-"longName": "iShares U.S. Treasury Bond ETF",
-"category": "Intermediate Government",
-"fundFamily": "iShares"
-},
 "LQD": {
 "netExpenseRatio": 0.14,
 "dividendYield": 4.85,
@@ -1662,69 +853,6 @@
 "category": "High Yield Bond",
 "fundFamily": "iShares"
 },
-"SHY": {
-"netExpenseRatio": 0.15,
-"dividendYield": 3.6,
-"totalAssets": 27037310976,
-"shortName": "iShares 1-3 Year Treasury Bond ",
-"longName": "iShares 1-3 Year Treasury Bond ETF",
-"category": "Short Government",
-"fundFamily": "iShares"
-},
-"USFR": {
-"netExpenseRatio": 0.15,
-"dividendYield": 3.73,
-"totalAssets": 22434529280,
-"shortName": "WisdomTree Floating Rate Treasu",
-"longName": "WisdomTree Floating Rate Treasury Fund",
-"category": "Ultrashort Bond",
-"fundFamily": "WisdomTree"
-},
-"SHV": {
-"netExpenseRatio": 0.15,
-"dividendYield": 3.64,
-"totalAssets": 20918794240,
-"shortName": "iShares 0-1 Year Treasury Bond ",
-"longName": "iShares 0–1 Year Treasury Bond ETF",
-"category": "Ultrashort Bond",
-"fundFamily": "iShares"
-},
-"PULS": {
-"netExpenseRatio": 0.15,
-"dividendYield": 4.73,
-"totalAssets": 20032436224,
-"shortName": "PGIM Ultra Short Bond ETF",
-"longName": "PGIM Ultra Short Bond ETF",
-"category": "Ultrashort Bond",
-"fundFamily": "PGIM"
-},
-"MINT": {
-"netExpenseRatio": 0.36,
-"dividendYield": 4.06,
-"totalAssets": 18580355072,
-"shortName": "PIMCO Enhanced Short Maturity A",
-"longName": "PIMCO Enhanced Short Maturity Active Exchange-Traded Fund",
-"category": "Ultrashort Bond",
-"fundFamily": "PIMCO"
-},
-"SCHP": {
-"netExpenseRatio": 0.03,
-"dividendYield": 4.9,
-"totalAssets": 18513139712,
-"shortName": "Schwab U.S. TIPs ETF",
-"longName": "Schwab U.S. TIPS ETF",
-"category": "Inflation-Protected Bond",
-"fundFamily": "Schwab ETFs"
-},
-"IEI": {
-"netExpenseRatio": 0.15,
-"dividendYield": 3.8,
-"totalAssets": 17394251776,
-"shortName": "iShares 3-7 Year Treasury Bond ",
-"longName": "iShares 3-7 Year Treasury Bond ETF",
-"category": "Intermediate Government",
-"fundFamily": "iShares"
-},
 "HYG": {
 "netExpenseRatio": 0.49,
 "dividendYield": 6.12,
@@ -1733,69 +861,6 @@
 "longName": "iShares iBoxx $ High Yield Corporate Bond ETF",
 "category": "High Yield Bond",
 "fundFamily": "iShares"
-},
-"STIP": {
-"netExpenseRatio": 0.03,
-"dividendYield": 4.62,
-"totalAssets": 16958942208,
-"shortName": "iShares 0-5 Year TIPS Bond ETF",
-"longName": "iShares 0-5 Year TIPS Bond ETF",
-"category": "Short-Term Inflation-Protected Bond",
-"fundFamily": "iShares"
-},
-"VGLT": {
-"netExpenseRatio": 0.03,
-"dividendYield": 4.83,
-"totalAssets": 16499388416,
-"shortName": "Vanguard Long-Term Treasury ETF",
-"longName": "Vanguard Long-Term Treasury Index Fund ETF Shares",
-"category": "Long Government",
-"fundFamily": "Vanguard"
-},
-"TLH": {
-"netExpenseRatio": 0.15,
-"dividendYield": 4.67,
-"totalAssets": 14312145920,
-"shortName": "iShares 10-20 Year Treasury Bon",
-"longName": "iShares 10-20 Year Treasury Bond ETF",
-"category": "Long Government",
-"fundFamily": "iShares"
-},
-"TIP": {
-"netExpenseRatio": 0.18,
-"dividendYield": 4.27,
-"totalAssets": 14297300992,
-"shortName": "iShares TIPS Bond ETF",
-"longName": "iShares TIPS Bond ETF",
-"category": "Inflation-Protected Bond",
-"fundFamily": "iShares"
-},
-"EMB": {
-"netExpenseRatio": 0.39,
-"dividendYield": 5.41,
-"totalAssets": 13437370368,
-"shortName": "iShares J.P. Morgan USD Emergin",
-"longName": "iShares J.P. Morgan USD Emerging Markets Bond ETF",
-"category": "Emerging Markets Bond",
-"fundFamily": "iShares"
-},
-"IAGG": {
-"netExpenseRatio": 0.07,
-"dividendYield": 5.14,
-"totalAssets": 13006573568,
-"shortName": "iShares International Aggregate",
-"longName": "iShares Core International Aggregate Bond ETF",
-"category": "Global Bond-USD Hedged",
-"fundFamily": "iShares"
-},
-"SPTL": {
-"netExpenseRatio": 0.03,
-"dividendYield": 4.41,
-"totalAssets": 12020422656,
-"shortName": "State Street SPDR Portfolio Lon",
-"longName": "State Street SPDR Portfolio Long Term Treasury Index ETF",
-"category": "Long Government",
-"fundFamily": "State Street Investment Management"
 },
 "GLD": {
 "netExpenseRatio": 0.4,
@@ -1860,15 +925,6 @@
 "category": "Equity Precious Metals",
 "fundFamily": "VanEck"
 },
-"SGOL": {
-"netExpenseRatio": 0.17,
-"dividendYield": 0.0,
-"totalAssets": 6208461824,
-"shortName": "abrdn Physical Gold Shares ETF",
-"longName": "abrdn Physical Gold Shares ETF",
-"category": "Commodities Focused",
-"fundFamily": "Aberdeen Standard Investments"
-},
 "COPX": {
 "netExpenseRatio": 0.65,
 "dividendYield": 3.09,
@@ -1876,33 +932,6 @@
 "shortName": "Global X Copper Miners ETF",
 "longName": "Global X Copper Miners ETF",
 "fundFamily": "Global X Funds"
-},
-"SIL": {
-"netExpenseRatio": 0.65,
-"dividendYield": 1.45,
-"totalAssets": 3474650368,
-"shortName": "Global X Silver Miners ETF",
-"longName": "Global X Silver Miners ETF",
-"category": "Equity Precious Metals",
-"fundFamily": "Global X Funds"
-},
-"SIVR": {
-"netExpenseRatio": 0.3,
-"dividendYield": 0.0,
-"totalAssets": 3072230400,
-"shortName": "abrdn Physical Silver Shares ET",
-"longName": "abrdn Physical Silver Shares ETF",
-"category": "Commodities Focused",
-"fundFamily": "Aberdeen Standard Investments"
-},
-"SILJ": {
-"netExpenseRatio": 0.69,
-"dividendYield": 2.57,
-"totalAssets": 2615583232,
-"shortName": "Amplify Junior Silver Miners ET",
-"longName": "Amplify Junior Silver Miners ETF",
-"category": "Equity Precious Metals",
-"fundFamily": "Amplify ETFs"
 },
 "USO": {
 "netExpenseRatio": 0.86,
@@ -1921,60 +950,6 @@
 "longName": "Invesco DB Commodity Index Tracking Fund",
 "category": "Commodities Broad Basket",
 "fundFamily": "Invesco"
-},
-"PPLT": {
-"netExpenseRatio": 0.6,
-"dividendYield": 0.0,
-"totalAssets": 1505150592,
-"shortName": "abrdn Physical Platinum Shares ",
-"longName": "abrdn Physical Platinum Shares ETF",
-"category": "Commodities Focused",
-"fundFamily": "Aberdeen Standard Investments"
-},
-"DBA": {
-"netExpenseRatio": 0.85,
-"dividendYield": 3.44,
-"totalAssets": 1023759296,
-"shortName": "Invesco DB Agriculture Fund",
-"longName": "Invesco DB Agriculture Fund",
-"category": "Commodities Focused",
-"fundFamily": "Invesco"
-},
-"GSG": {
-"netExpenseRatio": 0.75,
-"dividendYield": 0.0,
-"totalAssets": 873680000,
-"shortName": "iShares GSCI Commodity-Indexed ",
-"longName": "iShares S&P GSCI Commodity-Indexed Trust",
-"category": "Commodities Broad Basket",
-"fundFamily": "iShares"
-},
-"BNO": {
-"netExpenseRatio": 1.15,
-"dividendYield": 0.0,
-"totalAssets": 668907136,
-"shortName": "United States Brent Oil Fund, L",
-"longName": "United States Brent Oil Fund, LP",
-"category": "Commodities Focused",
-"fundFamily": "USCF Investments"
-},
-"CPER": {
-"netExpenseRatio": 0.88,
-"dividendYield": 0.0,
-"totalAssets": 485560736,
-"shortName": "United States Copper Index Fund",
-"longName": "United States Copper Index Fund, LP",
-"category": "Commodities Focused",
-"fundFamily": "USCF Investments"
-},
-"PALL": {
-"netExpenseRatio": 0.6,
-"dividendYield": 0.0,
-"totalAssets": 475943776,
-"shortName": "abrdn Physical Palladium Shares",
-"longName": "abrdn Physical Palladium Shares ETF",
-"category": "Commodities Focused",
-"fundFamily": "Aberdeen Standard Investments"
 },
 "TQQQ": {
 "netExpenseRatio": 0.78,
@@ -2057,15 +1032,6 @@
 "category": "Trading--Leveraged Debt",
 "fundFamily": "Direxion Funds"
 },
-"BULZ": {
-"netExpenseRatio": 0.95,
-"dividendYield": 0.0,
-"totalAssets": 1694539776,
-"shortName": "MicroSectors FANG & Innovation ",
-"longName": "MicroSectors Solactive FANG Innovation 3X Leveraged ETNs",
-"category": "Trading--Leveraged Equity",
-"fundFamily": "BMO Capital Markets"
-},
 "SQQQ": {
 "netExpenseRatio": 0.94,
 "dividendYield": 7.38,
@@ -2084,15 +1050,6 @@
 "category": "Trading--Leveraged Equity",
 "fundFamily": "Direxion Funds"
 },
-"ROM": {
-"netExpenseRatio": 0.93,
-"dividendYield": 0.04,
-"totalAssets": 902375616,
-"shortName": "ProShares Ultra Technology",
-"longName": "ProShares Ultra Technology",
-"category": "Trading--Leveraged Equity",
-"fundFamily": "ProShares"
-},
 "SOXS": {
 "netExpenseRatio": 1.0,
 "dividendYield": 23.4,
@@ -2100,60 +1057,6 @@
 "shortName": "Direxion Daily Semiconductor Be",
 "longName": "Direxion Daily Semiconductor Bear 3X Shares",
 "category": "Trading--Inverse Equity",
-"fundFamily": "Direxion Funds"
-},
-"NUGT": {
-"netExpenseRatio": 1.13,
-"dividendYield": 1.02,
-"totalAssets": 798358912,
-"shortName": "Direxion Daily Gold Miners Inde",
-"longName": "Direxion Daily Gold Miners Index Bull 2X Shares",
-"category": "Trading--Leveraged Equity",
-"fundFamily": "Direxion Funds"
-},
-"UDOW": {
-"netExpenseRatio": 0.94,
-"dividendYield": 1.15,
-"totalAssets": 754765312,
-"shortName": "ProShares UltraPro Dow30",
-"longName": "ProShares UltraPro Dow30",
-"category": "Trading--Leveraged Equity",
-"fundFamily": "ProShares"
-},
-"LABU": {
-"netExpenseRatio": 0.96,
-"dividendYield": 0.36,
-"totalAssets": 611881984,
-"shortName": "Direxion Daily S&P Biotech Bull",
-"longName": "Direxion Daily S&P Biotech Bull 3X Shares",
-"category": "Trading--Leveraged Equity",
-"fundFamily": "Direxion Funds"
-},
-"YINN": {
-"netExpenseRatio": 1.34,
-"dividendYield": 4.78,
-"totalAssets": 481130304,
-"shortName": "Direxion Daily FTSE China Bull ",
-"longName": "Direxion Daily FTSE China Bull 3X Shares",
-"category": "Trading--Leveraged Equity",
-"fundFamily": "Direxion Funds"
-},
-"DDM": {
-"netExpenseRatio": 0.95,
-"dividendYield": 1.03,
-"totalAssets": 475685600,
-"shortName": "ProShares Ultra Dow30",
-"longName": "ProShares Ultra Dow30",
-"category": "Trading--Leveraged Equity",
-"fundFamily": "ProShares"
-},
-"JNUG": {
-"netExpenseRatio": 1.03,
-"dividendYield": 3.79,
-"totalAssets": 323688960,
-"shortName": "Direxion Daily Junior Gold Mine",
-"longName": "Direxion Daily Junior Gold Miners Index Bull 2X Shares",
-"category": "Trading--Leveraged Equity",
 "fundFamily": "Direxion Funds"
 },
 "SPXU": {
@@ -2173,77 +1076,5 @@
 "longName": "iPath Series B S&P 500 VIX Short-Term Futures ETN",
 "category": "Trading--Miscellaneous",
 "fundFamily": "iPath"
-},
-"TBT": {
-"netExpenseRatio": 0.93,
-"dividendYield": 2.38,
-"totalAssets": 252183440,
-"shortName": "ProShares UltraShort Lehman 20 ",
-"longName": "ProShares UltraShort 20+ Year Treasury",
-"category": "Trading--Inverse Debt",
-"fundFamily": "ProShares"
-},
-"SVXY": {
-"netExpenseRatio": 1.01,
-"dividendYield": 0.0,
-"totalAssets": 245045696,
-"shortName": "ProShares Short VIX Short Term ",
-"longName": "ProShares Short VIX Short-Term Futures ETF",
-"category": "Trading--Miscellaneous",
-"fundFamily": "ProShares"
-},
-"SPXS": {
-"netExpenseRatio": 1.04,
-"dividendYield": 4.25,
-"totalAssets": 232704544,
-"shortName": "Direxion Daily S&P 500 Bear 3X ",
-"longName": "Direxion Daily S&P 500 Bear 3X Shares",
-"category": "Trading--Inverse Equity",
-"fundFamily": "Direxion Funds"
-},
-"ERX": {
-"netExpenseRatio": 0.91,
-"dividendYield": 1.39,
-"totalAssets": 207199680,
-"shortName": "Direxion Energy Bull 2X ETF",
-"longName": "Direxion Daily Energy Bull 2X Shares",
-"category": "Trading--Leveraged Equity",
-"fundFamily": "Direxion Funds"
-},
-"QID": {
-"netExpenseRatio": 0.95,
-"dividendYield": 5.27,
-"totalAssets": 201851520,
-"shortName": "ProShares UltraShort QQQ",
-"longName": "ProShares UltraShort QQQ",
-"category": "Trading--Inverse Equity",
-"fundFamily": "ProShares"
-},
-"TMV": {
-"netExpenseRatio": 0.97,
-"dividendYield": 2.23,
-"totalAssets": 174098944,
-"shortName": "Direxion Daily 20-Year Treasury",
-"longName": "Direxion Daily 20+ Year Treasury Bear 3X Shares",
-"category": "Trading--Inverse Debt",
-"fundFamily": "Direxion Funds"
-},
-"TZA": {
-"netExpenseRatio": 0.99,
-"dividendYield": 2.96,
-"totalAssets": 170361856,
-"shortName": "Direxion Small Cap Bear 3X ETF",
-"longName": "Direxion Daily Small Cap Bear 3X Shares",
-"category": "Trading--Inverse Equity",
-"fundFamily": "Direxion Funds"
-},
-"GUSH": {
-"netExpenseRatio": 0.94,
-"dividendYield": 1.32,
-"totalAssets": 156163072,
-"shortName": "Direxion Daily S&P Oil & Gas Ex",
-"longName": "Direxion Daily S&P Oil & Gas Exp. & Prod. Bull 2X Shares",
-"category": "Trading--Leveraged Equity",
-"fundFamily": "Direxion Funds"
 }
 }

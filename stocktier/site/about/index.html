@@ -1,10 +1,11 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark" data-theme-default="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#090A0D">
+<script>(function(){try{var t=localStorage.getItem('stg_theme');var d=document.documentElement.getAttribute('data-theme-default')||'dark';document.documentElement.setAttribute('data-theme',(t==='light'||t==='dark')?t:d);}catch(e){}})();</script>
 <!-- GA4:START -->
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-6FMZCMGSNY"></script>
@@ -52,6 +53,7 @@
       <span class="brand-mark has-logo" aria-hidden="true"><img src="/logo.png" alt="" width="30" height="30" decoding="async"></span>
       <span class="brand-text"><span class="wordmark"><span class="wm-main">STOCKTIER</span><span class="wm-global">GLOBAL</span></span><span class="site-url">stocktierglobal.com</span></span>
     </a>
+    <a class="brand-switch has-id" href="../etf/" aria-label="Stocktier ETF — ETF tier board"><span data-lang="ko">ETF 티어</span><span data-lang="en">ETF tiers</span><span data-lang="ja">ETFティア</span><span data-lang="zh">ETF分级</span><span data-lang="id">Tieri ETF</span><span class="ar" aria-hidden="true">↗</span></a>
     <nav class="site-nav" aria-label="사이트 메뉴">
       <a href="../index.html"><span data-lang="ko">티어보드</span><span data-lang="en">Tier board</span><span data-lang="ja">ティアボード</span><span data-lang="zh">分级看板</span></a>
       <a href="../track-record/" class="has-id tr-live"><span data-lang="ko">성적표</span><span data-lang="en">Track Record</span><span data-lang="ja">実績</span><span data-lang="zh">战绩</span><span data-lang="id">Rekam Jejak</span><span class="tr-live-badge" aria-hidden="true"><i></i>LIVE</span></a>
@@ -62,6 +64,7 @@
     
       <a href="../contact/" class="has-id"><span data-lang="ko">문의</span><span data-lang="en">Contact</span><span data-lang="ja">お問い合わせ</span><span data-lang="zh">联系我们</span><span data-lang="id">Kontak</span></a>
 
+    </nav>
     <div class="lang-switch" role="group" aria-label="Language">
       <button type="button" data-set-lang="en" aria-pressed="true">EN</button>
       <button type="button" data-set-lang="ko" aria-pressed="false">KO</button>
@@ -70,6 +73,7 @@
       <button type="button" class="hant-btn" data-set-hant="1" aria-pressed="false" title="繁體中文">繁</button>
       <button type="button" data-set-lang="id" aria-pressed="false">ID</button>
     </div>
+    <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch theme" title="Switch theme"><span class="tt-ico" aria-hidden="true">☀️</span></button>
   </div>
 </header>
 

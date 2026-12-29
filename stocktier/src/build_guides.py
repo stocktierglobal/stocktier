@@ -25,6 +25,9 @@ from guides_content_b import GUIDES_B
 GUIDES = GUIDES_A + GUIDES_B
 LANGS4 = ("ko", "en", "ja", "zh")
 GUIDE_UPDATED = "2026-12-29"
+THEME_EARLY = ("<script>(function(){try{var t=localStorage.getItem('stg_theme');"
+               "var d=document.documentElement.getAttribute('data-theme-default')||'dark';"
+               "document.documentElement.setAttribute('data-theme',(t==='light'||t==='dark')?t:d);}catch(e){}})();</script>")
 
 FALLBACK_NOTE = {
     "ja": "このガイドの全文は英語で表示されています（韓国語版は KO ボタンで切替）。",
@@ -118,6 +121,7 @@ def _head(prefix, title_attrs, desc_attrs, canonical, og_type, og_title, og_desc
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#090A0D">
+{THEME_EARLY}
 {GA4_BLOCK}
 {ADSENSE_BLOCK}
 <title data-ko="{esc(title_attrs["ko"])}" data-en="{esc(title_attrs["en"])}" data-ja="{esc(title_attrs["ja"])}" data-zh="{esc(title_attrs["zh"])}">{esc(title_attrs["en"])}</title>
@@ -207,7 +211,7 @@ def article_page(g, index):
     next_g = GUIDES[(index + 1) % len(GUIDES)]
 
     body = f'''<!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark" data-theme-default="dark">
 {head}
 <body>
 {bs.header_html("../../", "guides")}
@@ -322,7 +326,7 @@ def hub_page():
     hub_ko = HUB_KO
 
     body = f'''<!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark" data-theme-default="dark">
 {head}
 <body>
 {bs.header_html("../", "guides")}

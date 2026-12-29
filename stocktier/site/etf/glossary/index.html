@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en" data-theme="light" data-theme-default="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F5F2EB">
+<script>(function(){try{var t=localStorage.getItem('stg_theme');var d=document.documentElement.getAttribute('data-theme-default')||'light';document.documentElement.setAttribute('data-theme',(t==='light'||t==='dark')?t:d);}catch(e){}})();</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-6FMZCMGSNY"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-6FMZCMGSNY');
+</script>
+<title data-ko="ETF 용어사전 — 티어·TrendFlow·보수율·레버리지·성적표 핵심 용어 33선" data-en="ETF Glossary — Tiers, TrendFlow, Fees, Leverage and Track Record Terms" data-ja="ETF用語集 — ティア・TrendFlow・信託報酬・レバレッジ・実績の重要用語" data-zh="ETF 词典 — 分级·TrendFlow·费率·杠杆·战绩核心术语" data-id="Glosarium ETF — Tieri, TrendFlow, Biaya, Leverage, dan Rekam Jejak">ETF Glossary — Tiers, TrendFlow, Fees, Leverage and Track Record Terms | Stocktier ETF</title>
+<meta name="description" content="33 core terms for reading the Stocktier ETF tier board, in five languages: ETF, AUM, NAV, premium/discount, tracking difference, expense ratio, dividend yield, relative strength, RSI, ATR, 200-day MA, z-score, sigmoid, v8 TrendFlow 95:5, tiers, tier-B cap, volatility decay, leverage, covered-call, TR, adjusted close, reference range, track-record settlement and spread." data-ko="Stocktier ETF 티어보드를 읽는 데 필요한 33개 핵심 용어를 5개국어로 정리했습니다: ETF·순자산(AUM)·NAV·괴리율·추적오차·보수율·배당률·상대강도·RSI·ATR·200일선·z점수·시그모이드·v8 TrendFlow 95:5·티어·최대 B등급 상한·변동성 감쇠·레버리지·커버드콜·TR·조정 종가·참고 구간·성적표 정산·스프레드." data-en="33 core terms for reading the Stocktier ETF tier board, in five languages: ETF, AUM, NAV, premium/discount, tracking difference, expense ratio, dividend yield, relative strength, RSI, ATR, 200-day MA, z-score, sigmoid, v8 TrendFlow 95:5, tiers, tier-B cap, volatility decay, leverage, covered-call, TR, adjusted close, reference range, track-record settlement and spread." data-ja="Stocktier ETF のティアボードを読むための33の重要用語を5言語で整理：ETF・純資産・NAV・乖離率・追跡誤差・信託報酬・配当利回り・相対強度・RSI・ATR・200日線・zスコア・シグモイド・v8 TrendFlow 95:5・ティア・上限B・変動性減価・レバレッジ・カバードコール・TR・調整終値・参考レンジ・実績精算・スプレッド。" data-zh="读懂 Stocktier ETF 分级看板所需的 33 个核心术语（五种语言）：ETF·净资产·NAV·折溢价·跟踪误差·费率·股息率·相对强度·RSI·ATR·200日均线·z分·sigmoid·v8 TrendFlow 95:5·分级·最高B级上限·波动损耗·杠杆·备兑看涨·TR·调整收盘价·参考区间·战绩结算·价差。" data-id="33 istilah inti untuk membaca papan tieri Stocktier ETF dalam lima bahasa: ETF, AUM, NAV, premium/diskon, tracking difference, rasio biaya, imbal hasil dividen, kekuatan relatif, RSI, ATR, MA 200 hari, z-score, sigmoid, v8 TrendFlow 95:5, tieri, batas tieri B, peluruhan volatilitas, leverage, covered-call, TR, penutupan disesuaikan, rentang referensi, penyelesaian rekam jejak, dan spread.">
+<link rel="canonical" href="https://stocktierglobal.com/etf/glossary/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Stocktier ETF">
+<meta property="og:title" content="ETF Glossary — Tiers, TrendFlow, Fees, Leverage and Track Record Terms | Stocktier ETF">
+<meta property="og:description" content="33 core terms for reading the Stocktier ETF tier board, in five languages: ETF, AUM, NAV, premium/discount, tracking difference, expense ratio, dividend yield, relative strength, RSI, ATR, 200-day MA, z-score, sigmoid, v8 TrendFlow 95:5, tiers, tier-B cap, volatility decay, leverage, covered-call, TR, adjusted close, reference range, track-record settlement and spread.">
+<meta property="og:url" content="https://stocktierglobal.com/etf/glossary/">
+<meta property="og:image" content="https://stocktierglobal.com/og-cover.png">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:locale:alternate" content="id_ID">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@Stocktierglobal">
+<meta name="twitter:title" content="ETF Glossary — Tiers, TrendFlow, Fees, Leverage and Track Record Terms | Stocktier ETF">
+<meta name="twitter:description" content="33 core terms for reading the Stocktier ETF tier board, in five languages: ETF, AUM, NAV, premium/discount, tracking difference, expense ratio, dividend yield, relative strength, RSI, ATR, 200-day MA, z-score, sigmoid, v8 TrendFlow 95:5, tiers, tier-B cap, volatility decay, leverage, covered-call, TR, adjusted close, reference range, track-record settlement and spread.">
+<meta name="twitter:image" content="https://stocktierglobal.com/og-cover.png">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/etf/assets/etf.css">
+<script defer src="/etf/assets/etf.js"></script>
+<script id="etf-boot" type="application/json">{"labels":{"group":{"us_equity":{"ko":"미국주식","en":"US Equity","ja":"米国株式","zh":"美国股票","id":"Saham AS"},"foreign_equity":{"ko":"해외주식","en":"International Equity","ja":"海外株式","zh":"海外股票","id":"Saham Internasional"},"bond":{"ko":"채권형","en":"Bonds","ja":"債券","zh":"债券","id":"Obligasi"},"commodity":{"ko":"원자재형","en":"Commodities","ja":"コモディティ","zh":"商品","id":"Komoditas"},"us_leverage":{"ko":"레버리지·인버스","en":"Leveraged · Inverse","ja":"レバレッジ・インバース","zh":"杠杆·反向","id":"Leveraged · Inverse"},"kr_equity":{"ko":"한국주식형","en":"Korea Equity","ja":"韓国株式","zh":"韩国股票","id":"Saham Korea"},"kr_bond":{"ko":"채권·파킹","en":"Bonds · Cash","ja":"債券・待機","zh":"债券·现金","id":"Obligasi · Tunai"},"kr_commodity":{"ko":"원자재","en":"Commodities","ja":"コモディティ","zh":"商品","id":"Komoditas"},"kr_leverage":{"ko":"레버리지·인버스","en":"Leveraged · Inverse","ja":"レバレッジ・インバース","zh":"杠杆·反向","id":"Leveraged · Inverse"}},"cat":{"index":{"ko":"지수","en":"Index","ja":"指数","zh":"指数","id":"Indeks"},"dividend":{"ko":"배당","en":"Dividend","ja":"配当","zh":"股息","id":"Dividen"},"factor":{"ko":"팩터","en":"Factor","ja":"ファクター","zh":"因子","id":"Faktor"},"sector":{"ko":"섹터","en":"Sector","ja":"セクター","zh":"行业","id":"Sektor"},"theme":{"ko":"테마","en":"Theme","ja":"テーマ","zh":"主题","id":"Tema"},"intl":{"ko":"해외지수","en":"International","ja":"海外指数","zh":"海外指数","id":"Internasional"},"bond":{"ko":"채권","en":"Bond","ja":"債券","zh":"债券","id":"Obligasi"},"commodity":{"ko":"원자재","en":"Commodity","ja":"コモディティ","zh":"商品","id":"Komoditas"},"leverage":{"ko":"레버리지·인버스","en":"Leveraged · Inverse","ja":"レバレッジ・インバース","zh":"杠杆·反向","id":"Leveraged · Inverse"},"kr_index":{"ko":"국내 지수·배당","en":"Korea Index · Dividend","ja":"韓国指数・配当","zh":"韩国指数·股息","id":"Indeks · Dividen Korea"},"kr_overseas":{"ko":"해외 지수·배당·테크","en":"Global Index · Dividend · Tech","ja":"海外指数・配当・テック","zh":"海外指数·股息·科技","id":"Indeks Global · Dividen · Teknologi"},"kr_sector":{"ko":"섹터·테마","en":"Sector · Theme","ja":"セクター・テーマ","zh":"行业·主题","id":"Sektor · Tema"},"kr_bond":{"ko":"채권·파킹","en":"Bond · Cash","ja":"債券・待機","zh":"债券·现金","id":"Obligasi · Tunai"},"kr_commodity":{"ko":"원자재","en":"Commodity","ja":"コモディティ","zh":"商品","id":"Komoditas"},"kr_leverage":{"ko":"레버리지·인버스","en":"Leveraged · Inverse","ja":"レバレッジ・インバース","zh":"杠杆·反向","id":"Leveraged · Inverse"}},"badge":{"bond_relative":{"ko":"채권형 내 상대 등급","en":"Asset-class relative","ja":"債券内の相対評価","zh":"债券内相对评级","id":"Peringkat relatif kelas aset"},"commodity_risk":{"ko":"원자재 변동성 · 꼬리손실 주의","en":"Commodity volatility · tail-loss caution","ja":"コモディティ変動性・テールリスク注意","zh":"商品波动·尾部损失注意","id":"Komoditas volatil · kerugian ekstrem"},"leverage_risk":{"ko":"고위험 레버리지 · 감쇠 주의","en":"High-risk leverage · decay warning","ja":"高リスク・レバレッジ減価注意","zh":"高风险杠杆·损耗注意","id":"Leverage risiko tinggi · perhatian peluruhan"},"leverage_cap":{"ko":"최대 B등급 상한","en":"Capped at tier B","ja":"上限B評価","zh":"最高B级上限","id":"Batas tieri B"},"captured":{"ko":"B상한 적용","en":"B cap applied","ja":"B上限適用","zh":"应用B上限","id":"Batas B diterapkan"}}},"tabs":["US","AU","CA","HK","EU","ID","IN","JP","KR","TW"],"active":["US","KR"],"enNames":{"069500":"KODEX 200","102110":"TIGER 200","229200":"KODEX KOSDAQ 150","148020":"RISE 200","278530":"KODEX 200 TR","232080":"TIGER KOSDAQ 150","161510":"PLUS High Dividend Stock","105190":"ACE 200","152100":"PLUS 200","226490":"KODEX KOSPI","360750":"TIGER US S&P 500","133690":"TIGER US NASDAQ 100","379800":"KODEX US S&P 500","379810":"KODEX US NASDAQ 100","381180":"TIGER US Philadelphia Semiconductor NASDAQ","458730":"TIGER US Dividend Dow Jones","360200":"ACE US S&P 500","381170":"TIGER US Tech TOP10 INDXX","367380":"ACE US NASDAQ 100","426030":"TIME US NASDAQ 100 Active","486290":"TIGER US NASDAQ 100 Target Daily Covered Call","390390":"KODEX US Semiconductor","442580":"PLUS Global HBM Semiconductor","487230":"KODEX US AI Power Core Infrastructure","465580":"ACE US Big Tech TOP7 Plus","446720":"SOL US Dividend Dow Jones","396500":"TIGER Semiconductor TOP10","091160":"KODEX Semiconductor","395160":"KODEX AI Semiconductor TOP2 Plus","487240":"KODEX AI Power Core Equipment","395270":"HANARO Fn K-Semiconductor","305720":"KODEX Secondary Battery Industry","455850":"SOL AI Semiconductor Materials & Equipment","445290":"KODEX Robot Active","466920":"SOL Shipbuilding TOP3 Plus","0117V0":"TIGER Korea AI Power Equipment TOP3 Plus","364980":"TIGER Secondary Battery TOP10","329200":"TIGER REITs Real Estate Infrastructure","466940":"TIGER Bank High Dividend Plus TOP10","459580":"KODEX CD Rate Active","488770":"KODEX Money Market Active","423160":"KODEX KOFR Rate Active","357870":"TIGER CD Rate Investment KIS","449170":"TIGER KOFR Rate Active","273130":"KODEX Comprehensive Bond (AA- or higher) Active","214980":"KODEX Short-term Bond PLUS","114260":"KODEX Korea Treasury 3-Year (Benchmark)","411060":"ACE KRX Gold Spot","0072R0":"TIGER KRX Gold Spot","144600":"KODEX Silver Futures (H)","261220":"KODEX WTI Crude Oil Futures (H)","160580":"TIGER Copper Spot","122630":"KODEX Leverage","233740":"KODEX KOSDAQ 150 Leverage","114800":"KODEX Inverse","252670":"KODEX 200 Futures Inverse 2X","418660":"TIGER US NASDAQ 100 Leverage (Synthetic)","462330":"KODEX Secondary Battery Industry Leverage","494310":"KODEX Semiconductor Leverage","488080":"TIGER Semiconductor TOP10 Leverage"}}</script>
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="stylesheet" href="/etf/assets/etf-doc.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "DefinedTermSet", "name": "Stocktier ETF Glossary", "url": "https://stocktierglobal.com/etf/glossary/", "inLanguage": ["en", "ko", "ja", "zh", "id"]}</script>
+</head>
+<body><div class="app etf-doc" id="doc-glossary">
+<header class="top">
+  <div class="top-row">
+    <a class="brand" href="/etf/" aria-label="Stocktier ETF">
+      <span class="brand-mark has-logo" aria-hidden="true"><img src="/logo.png" alt="" width="34" height="34" decoding="async"></span>
+      <span class="brand-text"><span class="wordmark"><span class="wm-main">STOCKTIER</span><span class="wm-global">ETF</span></span><span class="site">stocktierglobal.com/etf</span></span>
+    </a>
+    <a class="brand-switch" href="/" aria-label="Stocktier Global — stock tier board"><span><span data-lang="ko">주식 티어</span><span data-lang="en">Stock tiers</span><span data-lang="ja">株式ティア</span><span data-lang="zh">股票分级</span><span data-lang="id">Tieri saham</span></span><span class="ar" aria-hidden="true">↗</span></a>
+    <div class="lang-switch" role="group" aria-label="Language"><button type="button" data-set-lang="en" aria-pressed="true">EN</button><button type="button" data-set-lang="ko" aria-pressed="false">KO</button><button type="button" data-set-lang="ja" aria-pressed="false">JA</button><button type="button" data-set-lang="zh" aria-pressed="false">ZH</button><button type="button" data-set-lang="id" aria-pressed="false">ID</button></div><button class="theme-toggle" id="themeToggle" type="button" data-theme-toggle aria-label="Switch theme" title="Switch theme"><span class="tt-ico" aria-hidden="true">☀️</span></button>
+  </div>
+  <nav class="main-nav" aria-label="Site menu">
+    <a href="/etf/"><span data-lang="ko">ETF 티어</span><span data-lang="en">ETF Tiers</span><span data-lang="ja">ETFティア</span><span data-lang="zh">ETF分级</span><span data-lang="id">Tieri ETF</span></a><a href="/etf/track-record/" class="tr-live"><span data-lang="ko">성적표</span><span data-lang="en">Track Record</span><span data-lang="ja">実績</span><span data-lang="zh">战绩</span><span data-lang="id">Rekam Jejak</span><span class="tr-live-badge" aria-hidden="true"><i></i>LIVE</span></a><a href="/etf/calculator/"><span data-lang="ko">계산기·절세</span><span data-lang="en">Calculator · Tax</span><span data-lang="ja">計算機・節税</span><span data-lang="zh">计算器·节税</span><span data-lang="id">Kalkulator · Pajak</span></a><a href="/etf/methodology/"><span data-lang="ko">산출 방법론</span><span data-lang="en">Methodology</span><span data-lang="ja">算出方法</span><span data-lang="zh">计算方法</span><span data-lang="id">Metodologi</span></a><a href="/etf/guides/"><span data-lang="ko">ETF 가이드</span><span data-lang="en">ETF Guides</span><span data-lang="ja">ETFガイド</span><span data-lang="zh">ETF指南</span><span data-lang="id">Panduan ETF</span></a><a href="/etf/glossary/" aria-current="page"><span data-lang="ko">용어사전</span><span data-lang="en">Glossary</span><span data-lang="ja">用語集</span><span data-lang="zh">词典</span><span data-lang="id">Glosarium</span></a><a href="/etf/about/"><span data-lang="ko">소개</span><span data-lang="en">About</span><span data-lang="ja">紹介</span><span data-lang="zh">关于</span><span data-lang="id">Tentang</span></a><a href="/etf/contact/"><span data-lang="ko">문의</span><span data-lang="en">Contact</span><span data-lang="ja">お問い合わせ</span><span data-lang="zh">联系我们</span><span data-lang="id">Kontak</span></a>
+  </nav>
+</header>
+<main class="doc-main">
+<section class="lsec" data-lang="ko" lang="ko">
+<a class="doc-crumb" href="/etf/">‹ ETF 티어보드</a>
+<div class="doc-hero">
+<div class="doc-eyebrow">GLOSSARY · 용어사전</div>
+<h1>ETF 용어사전</h1>
+<p class="doc-lead">ETF 티어보드의 등급·점수·참고 구간·성적표를 읽을 때 나오는 핵심 용어 33개를 한곳에 정리했습니다. 각 용어는 계산식·기준값과 함께 카드와 티어보드의 어느 위치에서 보이는지 설명합니다.</p>
+<div class="doc-meta"><span class="pill gold"><b>33 terms</b></span><span class="pill">용어 색인</span></div>
+</div>
+<div class="toc"><div class="toc-title">이 페이지의 용어</div><ol>
+<li><a href="#g-etf">ETF (상장지수펀드)</a></li>
+<li><a href="#g-aum">순자산 (AUM)</a></li>
+<li><a href="#g-nav">순자산가치 (NAV)</a></li>
+<li><a href="#g-premium">괴리율 (프리미엄·디스카운트)</a></li>
+<li><a href="#g-tracking">추적오차 · 추적차이</a></li>
+<li><a href="#g-fee">보수율 (총보수·TER)</a></li>
+<li><a href="#g-divyield">배당률 (분배율)</a></li>
+<li><a href="#g-benchmark">기초지수 · 벤치마크</a></li>
+<li><a href="#g-rs">상대강도 (RS)</a></li>
+<li><a href="#g-rsi">RSI (14일 상대강도지수)</a></li>
+<li><a href="#g-atr">ATR (14일 평균 실변동폭)</a></li>
+<li><a href="#g-ma200">200일 이동평균</a></li>
+<li><a href="#g-pos250">250일 범위 위치 (pos250)</a></li>
+<li><a href="#g-a50">50일선 &gt; 200일선 (a50)</a></li>
+<li><a href="#g-vr5">5/20일 거래량 비율 (vr5)</a></li>
+<li><a href="#g-tvt">거래대금 추세 (tvt)</a></li>
+<li><a href="#g-dayvol">당일 거래량 비율 (dayvol)</a></li>
+<li><a href="#g-z">z점수 (표준점수)</a></li>
+<li><a href="#g-sigmoid">시그모이드</a></li>
+<li><a href="#g-trendflow">v8 TrendFlow 95:5</a></li>
+<li><a href="#g-tier">티어 (S·A·B·C)</a></li>
+<li><a href="#g-levcap">최대 B등급 상한</a></li>
+<li><a href="#g-decay">변동성 감쇠</a></li>
+<li><a href="#g-lev">레버리지·인버스 ETF</a></li>
+<li><a href="#g-coveredcall">커버드콜 ETF</a></li>
+<li><a href="#g-tr">TR ETF (총수익형)</a></li>
+<li><a href="#g-adjclose">조정 종가</a></li>
+<li><a href="#g-rangebar">참고 구간 (레인지 바)</a></li>
+<li><a href="#g-trackrecord">성적표 · 만기 정산</a></li>
+<li><a href="#g-spread">스프레드 · 슬리피지</a></li>
+<li><a href="#g-assetclass">자산군 분류 (미국주식·해외주식·채권·원자재·레버리지)</a></li>
+<li><a href="#g-universe">유니버스 (커버리지)</a></li>
+<li><a href="#g-excess">초과수익 (excess return)</a></li>
+</ol></div>
+<div class="gloss-index" aria-label="용어 색인">
+<a href="#g-etf">ETF</a>
+<a href="#g-aum">순자산</a>
+<a href="#g-nav">순자산가치</a>
+<a href="#g-premium">괴리율</a>
+<a href="#g-tracking">추적오차 · 추적차이</a>
+<a href="#g-fee">보수율</a>
+<a href="#g-divyield">배당률</a>
+<a href="#g-benchmark">기초지수 · 벤치마크</a>
+<a href="#g-rs">상대강도</a>
+<a href="#g-rsi">RSI</a>
+<a href="#g-atr">ATR</a>
+<a href="#g-ma200">200일 이동평균</a>
+<a href="#g-pos250">250일 범위 위치</a>
+<a href="#g-a50">50일선 &gt; 200일선</a>
+<a href="#g-vr5">5/20일 거래량 비율</a>
+<a href="#g-tvt">거래대금 추세</a>
+<a href="#g-dayvol">당일 거래량 비율</a>
+<a href="#g-z">z점수</a>
+<a href="#g-sigmoid">시그모이드</a>
+<a href="#g-trendflow">v8 TrendFlow 95:5</a>
+<a href="#g-tier">티어</a>
+<a href="#g-levcap">최대 B등급 상한</a>
+<a href="#g-decay">변동성 감쇠</a>
+<a href="#g-lev">레버리지·인버스 ETF</a>
+<a href="#g-coveredcall">커버드콜 ETF</a>
+<a href="#g-tr">TR ETF</a>
+<a href="#g-adjclose">조정 종가</a>
+<a href="#g-rangebar">참고 구간</a>
+<a href="#g-trackrecord">성적표 · 만기 정산</a>
+<a href="#g-spread">스프레드 · 슬리피지</a>
+<a href="#g-assetclass">자산군 분류</a>
+<a href="#g-universe">유니버스</a>
+<a href="#g-excess">초과수익</a>
+</div>
+<div class="term" id="g-etf"><h2>ETF (상장지수펀드)</h2><div class="en-name">Exchange-Traded Fund</div><div class="tag-row"><span class="tag">기초</span></div><p>거래소에 상장되어 주식처럼 주문·체결되는 펀드입니다. 기초지수를 추종하는 인덱스형, 배당·섹터·테마형, 채권·원자재형, 레버리지·인버스형까지 상품 구조가 다양합니다. Stocktier ETF는 상장 ETF 중 대표 180종목을 다룹니다.</p></div>
+<div class="term" id="g-aum"><h2>순자산 (AUM)</h2><div class="en-name">Assets Under Management</div><div class="tag-row"><span class="tag">규모</span><span class="tag">유동성</span></div><p>펀드가 실제로 운용하고 있는 순자산 총액입니다. 클수록 호가 스프레드가 좁고 상장폐지·청산 위험이 낮으며 추적오차도 안정적입니다. Stocktier ETF는 순자산을 기본 정렬 기준으로 쓰고, 유니버스 선별에서도 0.5 × z(log AUM) 가중치를 줍니다.</p></div>
+<div class="term" id="g-nav"><h2>순자산가치 (NAV)</h2><div class="en-name">Net Asset Value</div><div class="tag-row"><span class="tag">가격</span></div><p>ETF가 보유한 자산의 순가치를 좌수로 나눈 값입니다. 시장 가격과 NAV가 벌어지면 괴리율이 생기며, 설정·환매(AP) 제도가 이 차이를 좁히는 역할을 합니다.</p></div>
+<div class="term" id="g-premium"><h2>괴리율 (프리미엄·디스카운트)</h2><div class="en-name">Premium / Discount</div><div class="tag-row"><span class="tag">가격</span><span class="tag">거래</span></div><p>시장 가격이 NAV보다 얼마나 높은지(프리미엄) 또는 낮은지(디스카운트)를 백분율로 나타낸 값입니다. 장 마감 후나 해외 기초자산의 거래 시간대가 다를 때, 수급이 한쪽으로 몰릴 때 커집니다. 거래 전 증권사 호가와 운용사 공시를 확인하세요.</p></div>
+<div class="term" id="g-tracking"><h2>추적오차 · 추적차이</h2><div class="en-name">Tracking Difference</div><div class="tag-row"><span class="tag">가격</span><span class="tag">비용</span></div><p>기초지수 수익률과 ETF 수익률의 차이입니다. 보수율, 리밸런싱 거래비용, 환헤지 비용, 배당 과세 등이 누적된 결과로, 장기 보유에서 실제 부담을 보여 줍니다. 분배금 재투자를 가정한 총수익 기준으로 비교해야 정확합니다.</p></div>
+<div class="term" id="g-fee"><h2>보수율 (총보수·TER)</h2><div class="en-name">Expense Ratio / Total Expense Ratio</div><div class="tag-row"><span class="tag">비용</span><span class="tag">가치</span></div><p>운용사가 매년 운용·보관·지수 사용료 명목으로 떼 가는 비율입니다. 펀드 자산에서 차감되므로 통장에 별도 청구서로 나타나지 않습니다. Stocktier ETF에서는 가치 축(전체 1.66%)의 절반을 보수율 순위로 채점합니다.</p></div>
+<div class="term" id="g-divyield"><h2>배당률 (분배율)</h2><div class="en-name">Dividend Yield</div><div class="tag-row"><span class="tag">현금흐름</span><span class="tag">가치</span></div><p>최근 12개월 분배금을 현재가로 나눈 비율입니다. 채권형·배당형은 높고 성장주·TR·금현물 ETF는 0~1%대입니다. 커버드콜 ETF처럼 12%를 넘는 경우도 있으나, 그 대가로 상승 여력 일부를 포기하므로 총수익과 함께 봐야 합니다.</p></div>
+<div class="term" id="g-benchmark"><h2>기초지수 · 벤치마크</h2><div class="en-name">Underlying Index / Benchmark</div><div class="tag-row"><span class="tag">기초</span></div><p>ETF가 추종하는 지수이자, Stocktier ETF가 상대강도를 계산할 때 쓰는 기준입니다. 미국주식 SPY · 해외주식 ACWI · 채권 AGG · 원자재 DBC · 미국 레버리지 SPY, 한국주식·레버리지 KODEX 200 · 채권 KODEX 국고채3년 · 원자재 ACE KRX금현물입니다.</p></div>
+<div class="term" id="g-rs"><h2>상대강도 (RS)</h2><div class="en-name">Relative Strength</div><div class="tag-row"><span class="tag">보조축</span></div><p>ETF 수익률이 같은 자산군 벤치마크보다 최근 10일·20일 동안 얼마나 더 올랐는지를 %p로 잰 지표입니다. 공식은 clip(50 + ((ex10+ex20)/2) × 5, 0, 100)이며, 지수 대비 +2%p면 60점입니다. 보조 3축의 하나로 전체 비중은 1.67%입니다.</p></div>
+<div class="term" id="g-rsi"><h2>RSI (14일 상대강도지수)</h2><div class="en-name">Relative Strength Index (14)</div><div class="tag-row"><span class="tag">모멘텀</span><span class="tag">보조축</span></div><p>최근 14일 상승폭과 하락폭의 비율로 과매수·과매도를 재는 0~100 지표입니다. 70 이상은 과열, 30 이하는 과매도로 보는 것이 일반적입니다. Stocktier ETF는 조정 종가 기준 RSI(14)를 그대로 0~100 모멘텀 점수(mom)로 씁니다.</p></div>
+<div class="term" id="g-atr"><h2>ATR (14일 평균 실변동폭)</h2><div class="en-name">Average True Range (14)</div><div class="tag-row"><span class="tag">변동성</span></div><p>최근 14일의 고가·저가·전일 종가를 반영한 실제 변동폭의 평균입니다. 카드에서는 종가 대비 백분율(ATR%)로 표시하며, 3% 미만 저변동성 · 3~6% 중변동성 · 6% 이상 고변동성 배지가 붙습니다. 참고 구간의 폭(±clip(2×ATR%, 2%, 12%))도 ATR에서 나옵니다.</p></div>
+<div class="term" id="g-ma200"><h2>200일 이동평균</h2><div class="en-name">200-day Moving Average</div><div class="tag-row"><span class="tag">추세</span></div><p>최근 200거래일 종가의 평균입니다. 종가가 이 선 위에 있으면 장기 추세가 살아 있다고 봅니다(피처 abv200 = 1). 추세 3지표 중 하나이며, 200일선 아래이면서 250일 위치 30~60% 구간에는 −8점 페널티가 붙습니다.</p></div>
+<div class="term" id="g-pos250"><h2>250일 범위 위치 (pos250)</h2><div class="en-name">250-day Range Position</div><div class="tag-row"><span class="tag">추세</span></div><p>최근 250거래일(약 1년) 최저~최고 범위에서 현재 종가가 차지하는 위치를 0~100으로 나타낸 값입니다. 100에 가까울수록 고점 부근, 0에 가까울수록 저점 부근입니다. 250일선(연간) 고점 돌파 흐름을 보는 지표로 추세 축의 한 피처입니다.</p></div>
+<div class="term" id="g-a50"><h2>50일선 &gt; 200일선 (a50)</h2><div class="en-name">50D MA above 200D MA</div><div class="tag-row"><span class="tag">추세</span></div><p>중기(50일) 이동평균이 장기(200일) 이동평균 위에 있으면 1, 아니면 0입니다. 추세의 방향 전환을 확인하는 대표적 신호(골든크로스 상태)로 쓰입니다.</p></div>
+<div class="term" id="g-vr5"><h2>5/20일 거래량 비율 (vr5)</h2><div class="en-name">5d/20d Volume Ratio</div><div class="tag-row"><span class="tag">흐름</span></div><p>최근 5일 평균 거래량 ÷ 최근 20일 평균 거래량입니다. 1을 넘으면 최근 거래가 평소보다 활발하다는 뜻입니다. 자산군별로 절대 수준이 달라 먼저 그날 그룹 중앙값으로 나눈 뒤 z점수를 냅니다.</p></div>
+<div class="term" id="g-tvt"><h2>거래대금 추세 (tvt)</h2><div class="en-name">Turnover Trend</div><div class="tag-row"><span class="tag">흐름</span></div><p>최근 5일 평균 거래대금(종가×거래량) ÷ 그 직전 20일 평균 거래대금입니다. 가격이 아닌 자금의 유입 강도를 보는 지표로, 1보다 크면 최근 자금이 평소보다 활발히 들어오고 있다는 뜻입니다.</p></div>
+<div class="term" id="g-dayvol"><h2>당일 거래량 비율 (dayvol)</h2><div class="en-name">Today's Volume Ratio</div><div class="tag-row"><span class="tag">흐름</span></div><p>당일 거래량 ÷ 직전 20일 평균 거래량입니다. 당일 거래가 평소의 몇 배인지 보여 주며, 돌발 재료나 수급 변화를 잡는 데 쓰입니다.</p></div>
+<div class="term" id="g-z"><h2>z점수 (표준점수)</h2><div class="en-name">z-score</div><div class="tag-row"><span class="tag">엔진</span></div><p>(값 − 평균) ÷ 표준편차로, 해당 값이 평균에서 표준편차 몇 배 떨어져 있는지를 나타냅니다. Stocktier ETF는 자산군별 학습 기간(2016~2021) 평균·표준편차를 고정해 쓰며, ±2.5로 상하한을 자릅니다.</p></div>
+<div class="term" id="g-sigmoid"><h2>시그모이드</h2><div class="en-name">Sigmoid Function</div><div class="tag-row"><span class="tag">엔진</span></div><p>어떤 값을 0과 1 사이로 압축하는 S자 곡선 함수 1/(1+e^(−x))입니다. Stocktier ETF는 z점수 평균을 100 × sigmoid(2.2 × z̄)로 0~100점으로 바꿉니다. z̄가 0이면 50점, 1이면 약 90점, −1이면 약 10점입니다.</p></div>
+<div class="term" id="g-trendflow"><h2>v8 TrendFlow 95:5</h2><div class="en-name">v8 TrendFlow 95:5</div><div class="tag-row"><span class="tag">엔진</span></div><p>주식 티어보드와 ETF가 함께 쓰는 점수 엔진입니다. 추세 3지표 + 거래량·대금 3지표의 z점수 평균을 시그모이드로 점수화한 뒤(95%), 보조 3축(상대강도·RSI·가치)을 5% 섞습니다. ETF용이 변형 A(95:5)입니다.</p></div>
+<div class="term" id="g-tier"><h2>티어 (S·A·B·C)</h2><div class="en-name">Tier</div><div class="tag-row"><span class="tag">등급</span></div><p>최종 점수를 자산군별 고정 경계와 비교해 매기는 네 등급입니다. 경계는 학습 기간 분포에서 정하고 다시 적합하지 않습니다. 티어는 같은 자산군 안의 상대 위치이므로 다른 자산군의 티어와 비교하면 안 됩니다.</p></div>
+<div class="term" id="g-levcap"><h2>최대 B등급 상한</h2><div class="en-name">Tier-B Leverage Cap</div><div class="tag-row"><span class="tag">레버리지</span><span class="tag">등급</span></div><p>레버리지·인버스 ETF는 원점수가 S·A여도 표시 등급을 최대 B로 제한하는 규칙입니다. 변동성 감쇠로 장기 손실이 커지고, 60거래일 기준 하위 10% 손실이 −33~−51%에 달했기 때문입니다. 상한이 발동된 종목에는 “B상한 적용” 배지가 붙습니다.</p></div>
+<div class="term" id="g-decay"><h2>변동성 감쇠</h2><div class="en-name">Volatility Decay</div><div class="tag-row"><span class="tag">레버리지</span></div><p>레버리지 ETF가 매일 일정 배수를 재조정하면서 횡보·등락장에서 가치가 서서히 깎이는 현상입니다. 지수가 +10% 뒤 −9.09%로 제자리여도 3배 ETF는 (1.3)×(0.727)=0.945로 −5.5%가 됩니다.</p></div>
+<div class="term" id="g-lev"><h2>레버리지·인버스 ETF</h2><div class="en-name">Leveraged / Inverse ETF</div><div class="tag-row"><span class="tag">레버리지</span></div><p>지수의 일간 변동을 2~3배(레버리지) 또는 반대로(인버스) 따라가도록 설계된 ETF입니다. 단기 트레이딩 도구이며 장기 보유 시 변동성 감쇠로 손실이 커질 수 있습니다. Stocktier ETF는 22종목을 별도 자산군으로 채점하고 최대 B등급 제한과 60일 정산을 적용합니다.</p></div>
+<div class="term" id="g-coveredcall"><h2>커버드콜 ETF</h2><div class="en-name">Covered-Call ETF</div><div class="tag-row"><span class="tag">배당</span><span class="tag">구조</span></div><p>기초자산을 보유하면서 콜옵션을 매도해 옵션 프리미엄을 분배금으로 지급하는 ETF입니다. 배당률이 10%를 넘는 경우가 많지만 그만큼 상승 폭이 제한됩니다. 예: JEPQ(배당률 12.73%, 2026-12-28).</p></div>
+<div class="term" id="g-tr"><h2>TR ETF (총수익형)</h2><div class="en-name">Total Return ETF</div><div class="tag-row"><span class="tag">배당</span><span class="tag">구조</span></div><p>배당·분배를 현금으로 지급하지 않고 내부에서 재투자하는 ETF입니다. 국내 상장 해외 지수 ETF에서 흔하며, 과세 이연 측면에서 유리할 수 있습니다. 배당률이 0%대로 보일 수 있습니다.</p></div>
+<div class="term" id="g-adjclose"><h2>조정 종가</h2><div class="en-name">Adjusted Close</div><div class="tag-row"><span class="tag">가격</span><span class="tag">데이터</span></div><p>배당·분할을 반영해 과거 가격을 조정한 종가입니다. Stocktier ETF는 추세·수익률·RSI·성적표 정산에 모두 조정 종가(배당 재투자 기준)를 씁니다.</p></div>
+<div class="term" id="g-rangebar"><h2>참고 구간 (레인지 바)</h2><div class="en-name">Reference Range Bar</div><div class="tag-row"><span class="tag">가격</span><span class="tag">표시</span></div><p>현재가를 중심으로 변동성을 시각화한 보조 지표입니다. 하방 이탈·상단 저항 = 종가 ± clip(2×ATR(14)%, 2%, 12%), 지지 참고대 = 20일 최저 ~ 볼린저 하단. 성적표 정산에는 쓰지 않는 표시용 참고선입니다.</p></div>
+<div class="term" id="g-trackrecord"><h2>성적표 · 만기 정산</h2><div class="en-name">Track Record / Settlement</div><div class="tag-row"><span class="tag">검증</span></div><p>매 거래일 종가에 전 종목 등급을 기록한 스냅샷을, 일반 ETF는 120거래일 뒤, 레버리지·인버스는 60거래일 뒤 조정 종가로 정산하는 공개 기록입니다. 승률 = 수익률 &gt; 0 비중, 하위 10% = 가장 나쁜 10% 관측의 평균입니다. 매일 스냅샷은 서로 겹쳐(중첩) 통계적으로 독립이 아닙니다.</p></div>
+<div class="term" id="g-spread"><h2>스프레드 · 슬리피지</h2><div class="en-name">Bid-Ask Spread / Slippage</div><div class="tag-row"><span class="tag">거래</span></div><p>스프레드는 매수·매도 호가 차이, 슬리피지는 주문 가격과 실제 체결 가격의 차이입니다. 거래량이 적거나 장 시작·마감 무렵에 커집니다. 순자산과 평균 거래대금이 큰 ETF가 유리합니다.</p></div>
+<div class="term" id="g-assetclass"><h2>자산군 분류 (미국주식·해외주식·채권·원자재·레버리지)</h2><div class="en-name">Asset Class</div><div class="tag-row"><span class="tag">분류</span></div><p>Stocktier ETF는 미국시장을 미국주식·해외주식·채권형·원자재형·레버리지·인버스 5개, 한국시장을 한국주식형·채권·파킹·원자재·레버리지·인버스 4개로 나눠 각각 안에서 채점합니다. 등급은 이 자산군 내 상대 위치입니다.</p></div>
+<div class="term" id="g-universe"><h2>유니버스 (커버리지)</h2><div class="en-name">Universe</div><div class="tag-row"><span class="tag">분류</span></div><p>티어보드가 채점 대상으로 삼는 ETF 목록입니다. 미국 120개·한국 60개 정예 180개로, 순자산(AUM)·평균 거래대금·카테고리 균형·대표성을 기준으로 선별하며 0.5 × z(log AUM) + 0.5 × z(log 20일 거래대금) 점수로 후보를 추립니다.</p></div>
+<div class="term" id="g-excess"><h2>초과수익 (excess return)</h2><div class="en-name">Excess Return</div><div class="tag-row"><span class="tag">보조축</span><span class="tag">데이터</span></div><p>ETF 수익률에서 같은 자산군 벤치마크 수익률을 뺀 값입니다. 10일(ex10)·20일(ex20) 초과수익 평균을 상대강도(RS)로 바꾸고, 보조 3축의 한 부분(전체 1.67%)으로 씁니다.</p></div>
+<div class="doc-cta"><a class="primary" href="/etf/methodology/">방법론 전체 보기</a><a href="/etf/guides/">ETP 가이드 읽기</a><a href="/etf/">ETF</a></div>
+</section>
+<section class="lsec" data-lang="en" lang="en">
+<a class="doc-crumb" href="/etf/">‹ ETF tier board</a>
+<div class="doc-hero">
+<div class="doc-eyebrow">GLOSSARY</div>
+<h1>ETF Glossary</h1>
+<p class="doc-lead">33 core terms you meet when reading tiers, scores, the reference range and the track record on the Stocktier ETF board, with formulas, fixed values and where each appears on a card.</p>
+<div class="doc-meta"><span class="pill gold"><b>33 terms</b></span><span class="pill">Index</span></div>
+</div>
+<div class="toc"><div class="toc-title">Terms on this page</div><ol>
+<li><a href="#g-etf">ETF</a></li>
+<li><a href="#g-aum">Net Assets (AUM)</a></li>
+<li><a href="#g-nav">Net Asset Value (NAV)</a></li>
+<li><a href="#g-premium">Premium / Discount</a></li>
+<li><a href="#g-tracking">Tracking Difference</a></li>
+<li><a href="#g-fee">Expense Ratio (TER)</a></li>
+<li><a href="#g-divyield">Dividend Yield</a></li>
+<li><a href="#g-benchmark">Underlying Index / Benchmark</a></li>
+<li><a href="#g-rs">Relative Strength (RS)</a></li>
+<li><a href="#g-rsi">RSI (14-day)</a></li>
+<li><a href="#g-atr">ATR (14-day)</a></li>
+<li><a href="#g-ma200">200-day Moving Average</a></li>
+<li><a href="#g-pos250">250-day Range Position (pos250)</a></li>
+<li><a href="#g-a50">50D MA above 200D MA (a50)</a></li>
+<li><a href="#g-vr5">5d/20d Volume Ratio (vr5)</a></li>
+<li><a href="#g-tvt">Turnover Trend (tvt)</a></li>
+<li><a href="#g-dayvol">Today's Volume Ratio (dayvol)</a></li>
+<li><a href="#g-z">z-score</a></li>
+<li><a href="#g-sigmoid">Sigmoid</a></li>
+<li><a href="#g-trendflow">v8 TrendFlow 95:5</a></li>
+<li><a href="#g-tier">Tier (S·A·B·C)</a></li>
+<li><a href="#g-levcap">Tier-B Leverage Cap</a></li>
+<li><a href="#g-decay">Volatility Decay</a></li>
+<li><a href="#g-lev">Leveraged / Inverse ETF</a></li>
+<li><a href="#g-coveredcall">Covered-Call ETF</a></li>
+<li><a href="#g-tr">TR ETF (Total Return)</a></li>
+<li><a href="#g-adjclose">Adjusted Close</a></li>
+<li><a href="#g-rangebar">Reference Range Bar</a></li>
+<li><a href="#g-trackrecord">Track Record · Settlement</a></li>
+<li><a href="#g-spread">Spread · Slippage</a></li>
+<li><a href="#g-assetclass">Asset Class (US equity · international · bonds · commodities · leverage)</a></li>
+<li><a href="#g-universe">Universe</a></li>
+<li><a href="#g-excess">Excess Return</a></li>
+</ol></div>
+<div class="gloss-index" aria-label="Index">
+<a href="#g-etf">ETF</a>
+<a href="#g-aum">Net Assets</a>
+<a href="#g-nav">Net Asset Value</a>
+<a href="#g-premium">Premium / Discount</a>
+<a href="#g-tracking">Tracking Difference</a>
+<a href="#g-fee">Expense Ratio</a>
+<a href="#g-divyield">Dividend Yield</a>
+<a href="#g-benchmark">Underlying Index / Benchmark</a>
+<a href="#g-rs">Relative Strength</a>
+<a href="#g-rsi">RSI</a>
+<a href="#g-atr">ATR</a>
+<a href="#g-ma200">200-day Moving Average</a>
+<a href="#g-pos250">250-day Range Position</a>
+<a href="#g-a50">50D MA above 200D MA</a>
+<a href="#g-vr5">5d/20d Volume Ratio</a>
+<a href="#g-tvt">Turnover Trend</a>
+<a href="#g-dayvol">Today's Volume Ratio</a>
+<a href="#g-z">z-score</a>
+<a href="#g-sigmoid">Sigmoid</a>
+<a href="#g-trendflow">v8 TrendFlow 95:5</a>
+<a href="#g-tier">Tier</a>
+<a href="#g-levcap">Tier-B Leverage Cap</a>
+<a href="#g-decay">Volatility Decay</a>
+<a href="#g-lev">Leveraged / Inverse ETF</a>
+<a href="#g-coveredcall">Covered-Call ETF</a>
+<a href="#g-tr">TR ETF</a>
+<a href="#g-adjclose">Adjusted Close</a>
+<a href="#g-rangebar">Reference Range Bar</a>
+<a href="#g-trackrecord">Track Record · Settlement</a>
+<a href="#g-spread">Spread · Slippage</a>
+<a href="#g-assetclass">Asset Class</a>
+<a href="#g-universe">Universe</a>
+<a href="#g-excess">Excess Return</a>
+</div>
+<div class="term" id="g-etf"><h2>ETF</h2><div class="en-name">Exchange-Traded Fund</div><div class="tag-row"><span class="tag">Basics</span></div><p>A fund listed on an exchange and bought and sold like a stock. Structures range from index trackers to dividend, sector and theme funds, bond and commodity funds, and leveraged or inverse products. Stocktier ETF covers 180 representative listed ETFs.</p></div>
+<div class="term" id="g-aum"><h2>Net Assets (AUM)</h2><div class="en-name">Assets Under Management</div><div class="tag-row"><span class="tag">Size</span><span class="tag">Liquidity</span></div><p>The total net assets a fund manages. Larger funds tend to have tighter spreads, lower delisting or closure risk and steadier tracking. Stocktier ETF uses AUM as its default sort and gives it 0.5 × z(log AUM) weight in universe selection.</p></div>
+<div class="term" id="g-nav"><h2>Net Asset Value (NAV)</h2><div class="en-name">Net Asset Value</div><div class="tag-row"><span class="tag">Price</span></div><p>The net value of the fund's holdings divided by shares outstanding. When the market price drifts from NAV a premium or discount appears; the creation and redemption mechanism keeps the gap in check.</p></div>
+<div class="term" id="g-premium"><h2>Premium / Discount</h2><div class="en-name">Premium / Discount</div><div class="tag-row"><span class="tag">Price</span><span class="tag">Trading</span></div><p>How far the market price sits above (premium) or below (discount) NAV, in percent. It widens after the close, when the underlying market trades in another time zone, or when flow rushes to one side. Check broker quotes and issuer disclosures before trading.</p></div>
+<div class="term" id="g-tracking"><h2>Tracking Difference</h2><div class="en-name">Tracking Difference</div><div class="tag-row"><span class="tag">Price</span><span class="tag">Cost</span></div><p>The gap between the underlying index return and the ETF return — the cumulative effect of fees, rebalancing costs, currency hedging and dividend taxes. Compare on a total-return basis assuming distributions are reinvested.</p></div>
+<div class="term" id="g-fee"><h2>Expense Ratio (TER)</h2><div class="en-name">Expense Ratio / Total Expense Ratio</div><div class="tag-row"><span class="tag">Cost</span><span class="tag">Value</span></div><p>The annual percentage an issuer deducts for management, custody and index licensing. It comes out of fund assets, so no bill ever arrives. In Stocktier ETF, half of the value axis (1.66% of the total) is the expense-ratio rank.</p></div>
+<div class="term" id="g-divyield"><h2>Dividend Yield</h2><div class="en-name">Dividend Yield</div><div class="tag-row"><span class="tag">Cash flow</span><span class="tag">Value</span></div><p>Trailing 12-month distributions divided by the current price. High for bonds and dividend funds; 0–1% for growth, TR and gold ETFs. Covered-call funds can top 12%, but give up part of the upside, so read total return alongside.</p></div>
+<div class="term" id="g-benchmark"><h2>Underlying Index / Benchmark</h2><div class="en-name">Underlying Index / Benchmark</div><div class="tag-row"><span class="tag">Basics</span></div><p>The index an ETF tracks, and the reference for relative strength here: SPY for US equity, ACWI for international equity, AGG for bonds, DBC for commodities, SPY for US leverage; in Korea KODEX 200 for equity and leverage, KODEX Treasury 3Y for bonds and ACE KRX Gold for commodities.</p></div>
+<div class="term" id="g-rs"><h2>Relative Strength (RS)</h2><div class="en-name">Relative Strength</div><div class="tag-row"><span class="tag">Aux axis</span></div><p>How much more the ETF gained than its asset-class benchmark over the last 10 and 20 sessions, in percentage points. clip(50 + ((ex10+ex20)/2) × 5, 0, 100); +2%p over the index gives 60. One of the three auxiliary axes weighing 1.67%.</p></div>
+<div class="term" id="g-rsi"><h2>RSI (14-day)</h2><div class="en-name">Relative Strength Index (14)</div><div class="tag-row"><span class="tag">Momentum</span><span class="tag">Aux axis</span></div><p>A 0–100 gauge of recent gains versus losses over 14 sessions; above 70 is usually called overbought and below 30 oversold. Stocktier ETF uses the adjusted-close RSI(14) directly as the 0–100 momentum score (mom).</p></div>
+<div class="term" id="g-atr"><h2>ATR (14-day)</h2><div class="en-name">Average True Range (14)</div><div class="tag-row"><span class="tag">Volatility</span></div><p>The average true range over 14 sessions, accounting for highs, lows and the previous close. Shown on cards as ATR% of price, driving the low (&lt;3%), medium (3–6%) and high (≥6%) volatility badges. The reference range width (±clip(2×ATR%, 2%, 12%)) also comes from ATR.</p></div>
+<div class="term" id="g-ma200"><h2>200-day Moving Average</h2><div class="en-name">200-day Moving Average</div><div class="tag-row"><span class="tag">Trend</span></div><p>The average close of the last 200 sessions. A close above it signals a live long-term trend (feature abv200 = 1). One of the three trend features; below this line with a 250-day position of 30–60% incurs the −8 penalty.</p></div>
+<div class="term" id="g-pos250"><h2>250-day Range Position (pos250)</h2><div class="en-name">250-day Range Position</div><div class="tag-row"><span class="tag">Trend</span></div><p>Where the close sits within the last 250 sessions' (about one year) low–high range, 0–100. Near 100 is close to the high, near 0 close to the low. One of the trend features.</p></div>
+<div class="term" id="g-a50"><h2>50D MA above 200D MA (a50)</h2><div class="en-name">50D MA above 200D MA</div><div class="tag-row"><span class="tag">Trend</span></div><p>1 when the 50-day moving average is above the 200-day average, otherwise 0. The classic golden-cross state that confirms a change of trend direction.</p></div>
+<div class="term" id="g-vr5"><h2>5d/20d Volume Ratio (vr5)</h2><div class="en-name">5d/20d Volume Ratio</div><div class="tag-row"><span class="tag">Flow</span></div><p>5-day average volume ÷ 20-day average volume. Above 1 means trading is busier than usual. Because levels differ across asset classes, it is first divided by that day's group median before z-scoring.</p></div>
+<div class="term" id="g-tvt"><h2>Turnover Trend (tvt)</h2><div class="en-name">Turnover Trend</div><div class="tag-row"><span class="tag">Flow</span></div><p>Last 5-day average turnover (close × volume) ÷ the prior 20-day average turnover. Measures the strength of money inflow rather than price; above 1 means fresher money than usual.</p></div>
+<div class="term" id="g-dayvol"><h2>Today's Volume Ratio (dayvol)</h2><div class="en-name">Today's Volume Ratio</div><div class="tag-row"><span class="tag">Flow</span></div><p>Today's volume ÷ the prior 20-day average volume. Shows how many times normal today's trading is, catching news-driven or flow shocks.</p></div>
+<div class="term" id="g-z"><h2>z-score</h2><div class="en-name">z-score</div><div class="tag-row"><span class="tag">Engine</span></div><p>(value − mean) ÷ standard deviation: how many standard deviations a value sits from the mean. Stocktier ETF freezes each asset class's training-period (2016–2021) mean and standard deviation and clips z at ±2.5.</p></div>
+<div class="term" id="g-sigmoid"><h2>Sigmoid</h2><div class="en-name">Sigmoid Function</div><div class="tag-row"><span class="tag">Engine</span></div><p>The S-shaped function 1/(1+e^(−x)) that squeezes any value between 0 and 1. Stocktier ETF maps the mean z-score to 0–100 via 100 × sigmoid(2.2 × z̄): 50 at z̄ = 0, about 90 at 1, about 10 at −1.</p></div>
+<div class="term" id="g-trendflow"><h2>v8 TrendFlow 95:5</h2><div class="en-name">v8 TrendFlow 95:5</div><div class="tag-row"><span class="tag">Engine</span></div><p>The scoring engine shared by the stock board and ETFs: the mean z-score of three trend and three volume/turnover features mapped through a sigmoid (95%), plus 5% of three auxiliary axes (relative strength, RSI, value). The ETF version is variant A (95:5).</p></div>
+<div class="term" id="g-tier"><h2>Tier (S·A·B·C)</h2><div class="en-name">Tier</div><div class="tag-row"><span class="tag">Grade</span></div><p>The four grades a final score earns against its asset class's frozen thresholds. Thresholds come from the training distribution and are never re-fitted. A tier is a relative position inside its asset class — never compare tiers across asset classes.</p></div>
+<div class="term" id="g-levcap"><h2>Tier-B Leverage Cap</h2><div class="en-name">Tier-B Leverage Cap</div><div class="tag-row"><span class="tag">Leverage</span><span class="tag">Grade</span></div><p>The rule that caps leveraged and inverse ETFs at tier B even when the raw score is S or A — because of volatility decay and bottom-10% losses of −33% to −51% over 60 days. Capped funds carry the “B cap applied” badge.</p></div>
+<div class="term" id="g-decay"><h2>Volatility Decay</h2><div class="en-name">Volatility Decay</div><div class="tag-row"><span class="tag">Leverage</span></div><p>The erosion of a leveraged fund's value in choppy or sideways markets as it rebalances daily exposure. With the index +10% then −9.09% (back to flat), a 3x fund goes (1.3)×(0.727)=0.945, or −5.5%.</p></div>
+<div class="term" id="g-lev"><h2>Leveraged / Inverse ETF</h2><div class="en-name">Leveraged / Inverse ETF</div><div class="tag-row"><span class="tag">Leverage</span></div><p>Funds built to follow 2–3 times (leverage) or the opposite (inverse) of an index's daily move. Short-term trading tools; long holds can lose heavily through volatility decay. Stocktier ETF grades 22 such funds in separate asset classes with the B cap and 60-day settlement.</p></div>
+<div class="term" id="g-coveredcall"><h2>Covered-Call ETF</h2><div class="en-name">Covered-Call ETF</div><div class="tag-row"><span class="tag">Dividend</span><span class="tag">Structure</span></div><p>An ETF that holds the underlying and sells call options, passing option premium on as distributions. Yields often exceed 10%, but upside is capped accordingly. Example: JEPQ (yield 12.73%, 2026-12-28).</p></div>
+<div class="term" id="g-tr"><h2>TR ETF (Total Return)</h2><div class="en-name">Total Return ETF</div><div class="tag-row"><span class="tag">Dividend</span><span class="tag">Structure</span></div><p>An ETF that reinvests distributions internally instead of paying cash, common for Korean-listed overseas index funds and potentially favourable for tax deferral. Its displayed dividend yield can look like 0%.</p></div>
+<div class="term" id="g-adjclose"><h2>Adjusted Close</h2><div class="en-name">Adjusted Close</div><div class="tag-row"><span class="tag">Price</span><span class="tag">Data</span></div><p>A close adjusted for dividends and splits. Stocktier ETF uses dividend-reinvested adjusted closes for trend, returns, RSI and track-record settlement.</p></div>
+<div class="term" id="g-rangebar"><h2>Reference Range Bar</h2><div class="en-name">Reference Range Bar</div><div class="tag-row"><span class="tag">Price</span><span class="tag">Display</span></div><p>A visual volatility guide around the current price: exit/resistance = close ± clip(2×ATR(14)%, 2%, 12%), support zone = 20-day low to lower Bollinger band. Display only — not used to settle the track record.</p></div>
+<div class="term" id="g-trackrecord"><h2>Track Record · Settlement</h2><div class="en-name">Track Record / Settlement</div><div class="tag-row"><span class="tag">Validation</span></div><p>The public record of daily tier snapshots settled as a simple hold: 120 trading days for standard ETFs, 60 for leveraged/inverse, at the adjusted close. Win rate = share of positive returns; bottom 10% = average of the weakest 10% of observations. Daily snapshots overlap and are not independent.</p></div>
+<div class="term" id="g-spread"><h2>Spread · Slippage</h2><div class="en-name">Bid-Ask Spread / Slippage</div><div class="tag-row"><span class="tag">Trading</span></div><p>Spread is the gap between bid and ask; slippage is the gap between order price and fill price. Both widen when volume is thin or near the open and close. Larger AUM and turnover funds are better off.</p></div>
+<div class="term" id="g-assetclass"><h2>Asset Class (US equity · international · bonds · commodities · leverage)</h2><div class="en-name">Asset Class</div><div class="tag-row"><span class="tag">Classification</span></div><p>Stocktier ETF grades five US classes (US equity, international equity, bonds, commodities, leveraged/inverse) and four Korean classes (Korea equity, bonds &amp; cash, commodities, leveraged/inverse) separately. A tier is the relative position within that class.</p></div>
+<div class="term" id="g-universe"><h2>Universe</h2><div class="en-name">Universe</div><div class="tag-row"><span class="tag">Classification</span></div><p>The list of ETFs the board grades: an elite 180 (120 US, 60 Korean) selected for AUM, average turnover, category balance and recognisability, scored as 0.5 × z(log AUM) + 0.5 × z(log 20-day turnover).</p></div>
+<div class="term" id="g-excess"><h2>Excess Return</h2><div class="en-name">Excess Return</div><div class="tag-row"><span class="tag">Aux axis</span><span class="tag">Data</span></div><p>ETF return minus its asset-class benchmark return. The average of 10-day (ex10) and 20-day (ex20) excess returns becomes relative strength (RS), part of the three auxiliary axes (1.67% of the total).</p></div>
+<div class="doc-cta"><a class="primary" href="/etf/methodology/">Full methodology</a><a href="/etf/guides/">Read the ETF guides</a><a href="/etf/">ETF</a></div>
+</section>
+<section class="lsec" data-lang="ja" lang="ja">
+<a class="doc-crumb" href="/etf/">‹ ETFティアボード</a>
+<div class="doc-hero">
+<div class="doc-eyebrow">GLOSSARY</div>
+<h1>ETF用語集</h1>
+<p class="doc-lead">Stocktier ETF のティア・スコア・参考レンジ・実績を読むときに現れる核心用語33語を一か所に整理しました。各語は計算式・基準値と、カードのどこで見えるかを説明します。</p>
+<div class="doc-meta"><span class="pill gold"><b>33 terms</b></span><span class="pill">索引</span></div>
+</div>
+<div class="toc"><div class="toc-title">このページの用語</div><ol>
+<li><a href="#g-etf">ETF（上場投資信託）</a></li>
+<li><a href="#g-aum">純資産（AUM）</a></li>
+<li><a href="#g-nav">純資産価値（NAV）</a></li>
+<li><a href="#g-premium">乖離率（プレミアム・ディスカウント）</a></li>
+<li><a href="#g-tracking">追跡誤差・追跡差</a></li>
+<li><a href="#g-fee">信託報酬（TER）</a></li>
+<li><a href="#g-divyield">配当利回り</a></li>
+<li><a href="#g-benchmark">指数・ベンチマーク</a></li>
+<li><a href="#g-rs">相対強度（RS）</a></li>
+<li><a href="#g-rsi">RSI（14日）</a></li>
+<li><a href="#g-atr">ATR（14日平均真の値幅）</a></li>
+<li><a href="#g-ma200">200日移動平均</a></li>
+<li><a href="#g-pos250">250日レンジ位置（pos250）</a></li>
+<li><a href="#g-a50">50日線 &gt; 200日線（a50）</a></li>
+<li><a href="#g-vr5">5/20日出来高比（vr5）</a></li>
+<li><a href="#g-tvt">売買代金トレンド（tvt）</a></li>
+<li><a href="#g-dayvol">当日出来高比（dayvol）</a></li>
+<li><a href="#g-z">zスコア</a></li>
+<li><a href="#g-sigmoid">シグモイド</a></li>
+<li><a href="#g-trendflow">v8 TrendFlow 95:5</a></li>
+<li><a href="#g-tier">ティア（S・A・B・C）</a></li>
+<li><a href="#g-levcap">上限B評価</a></li>
+<li><a href="#g-decay">変動性減価</a></li>
+<li><a href="#g-lev">レバレッジ・インバース ETF</a></li>
+<li><a href="#g-coveredcall">カバードコール ETF</a></li>
+<li><a href="#g-tr">TR ETF（トータルリターン型）</a></li>
+<li><a href="#g-adjclose">調整終値</a></li>
+<li><a href="#g-rangebar">参考レンジ（レンジバー）</a></li>
+<li><a href="#g-trackrecord">実績・満了精算</a></li>
+<li><a href="#g-spread">スプレッド・スリッページ</a></li>
+<li><a href="#g-assetclass">資産クラス（米国株・海外株・債券・コモディティ・レバレッジ）</a></li>
+<li><a href="#g-universe">ユニバース（カバレッジ）</a></li>
+<li><a href="#g-excess">超過リターン（excess return）</a></li>
+</ol></div>
+<div class="gloss-index" aria-label="索引">
+<a href="#g-etf">ETF</a>
+<a href="#g-aum">純資産</a>
+<a href="#g-nav">純資産価値</a>
+<a href="#g-premium">乖離率</a>
+<a href="#g-tracking">追跡誤差・追跡差</a>
+<a href="#g-fee">信託報酬</a>
+<a href="#g-divyield">配当利回り</a>
+<a href="#g-benchmark">指数・ベンチマーク</a>
+<a href="#g-rs">相対強度</a>
+<a href="#g-rsi">RSI</a>
+<a href="#g-atr">ATR</a>
+<a href="#g-ma200">200日移動平均</a>
+<a href="#g-pos250">250日レンジ位置</a>
+<a href="#g-a50">50日線 &gt; 200日線</a>
+<a href="#g-vr5">5/20日出来高比</a>
+<a href="#g-tvt">売買代金トレンド</a>
+<a href="#g-dayvol">当日出来高比</a>
+<a href="#g-z">zスコア</a>
+<a href="#g-sigmoid">シグモイド</a>
+<a href="#g-trendflow">v8 TrendFlow 95:5</a>
+<a href="#g-tier">ティア</a>
+<a href="#g-levcap">上限B評価</a>
+<a href="#g-decay">変動性減価</a>
+<a href="#g-lev">レバレッジ・インバース ETF</a>
+<a href="#g-coveredcall">カバードコール ETF</a>
+<a href="#g-tr">TR ETF</a>
+<a href="#g-adjclose">調整終値</a>
+<a href="#g-rangebar">参考レンジ</a>
+<a href="#g-trackrecord">実績・満了精算</a>
+<a href="#g-spread">スプレッド・スリッページ</a>
+<a href="#g-assetclass">資産クラス</a>
+<a href="#g-universe">ユニバース</a>
+<a href="#g-excess">超過リターン</a>
+</div>
+<div class="term" id="g-etf"><h2>ETF（上場投資信託）</h2><div class="en-name">Exchange-Traded Fund</div><div class="tag-row"><span class="tag">基礎</span></div><p>取引所に上場し株式のように売買される投資信託です。指数連動型、配当・セクター・テーマ型、債券・コモディティ型、レバレッジ・インバース型まで構造は多様です。Stocktier ETF は代表180本を扱います。</p></div>
+<div class="term" id="g-aum"><h2>純資産（AUM）</h2><div class="en-name">Assets Under Management</div><div class="tag-row"><span class="tag">規模</span><span class="tag">流動性</span></div><p>ファンドが運用する純資産の総額。大きいほど売買スプレッドが狭く、上場廃止・清算リスクが低く、追跡誤差も安定します。Stocktier ETF は純資産を既定の並び替えに使い、ユニバース選定でも 0.5 × z(log AUM) の重みを与えます。</p></div>
+<div class="term" id="g-nav"><h2>純資産価値（NAV）</h2><div class="en-name">Net Asset Value</div><div class="tag-row"><span class="tag">価格</span></div><p>保有資産の純価値を口数で割った値。市場価格と NAV が離れると乖離率が生じ、設定・解約の仕組みが差を縮めます。</p></div>
+<div class="term" id="g-premium"><h2>乖離率（プレミアム・ディスカウント）</h2><div class="en-name">Premium / Discount</div><div class="tag-row"><span class="tag">価格</span><span class="tag">取引</span></div><p>市場価格が NAV より高い（プレミアム）か低い（ディスカウント）かを％で表した値。大引け後や原資産の取引時間帯が異なるとき、資金が片側に偏るときに広がります。取引前に証券会社の気配と開示を確認してください。</p></div>
+<div class="term" id="g-tracking"><h2>追跡誤差・追跡差</h2><div class="en-name">Tracking Difference</div><div class="tag-row"><span class="tag">価格</span><span class="tag">コスト</span></div><p>指数リターンと ETF リターンの差。信託報酬、リバランス費用、為替ヘッジ費用、分配課税などの累積で、長期保有の実負担を示します。分配金再投資のトータルリターンで比較します。</p></div>
+<div class="term" id="g-fee"><h2>信託報酬（TER）</h2><div class="en-name">Expense Ratio / Total Expense Ratio</div><div class="tag-row"><span class="tag">コスト</span><span class="tag">バリュー</span></div><p>運用会社が毎年差し引く管理・保管・指数使用料の割合。ファンド資産から控除されるため請求書として見えません。Stocktier ETF ではバリュー軸（全体1.66%）の半分を信託報酬順位で採点します。</p></div>
+<div class="term" id="g-divyield"><h2>配当利回り</h2><div class="en-name">Dividend Yield</div><div class="tag-row"><span class="tag">キャッシュフロー</span><span class="tag">バリュー</span></div><p>直近12か月の分配金 ÷ 現在価格。債券型・配当型は高く、成長・TR・金現物は0〜1%台。カバードコールは12%超もありますが上昇余地の一部を手放すため総リターンと併せて見ます。</p></div>
+<div class="term" id="g-benchmark"><h2>指数・ベンチマーク</h2><div class="en-name">Underlying Index / Benchmark</div><div class="tag-row"><span class="tag">基礎</span></div><p>ETF が追う指数であり、相対強度の基準です。米国株 SPY・海外株 ACWI・債券 AGG・コモディティ DBC・米国レバレッジ SPY、韓国株・レバレッジ KODEX 200・債券 KODEX 国庫債3年・コモディティ ACE KRX金現物。</p></div>
+<div class="term" id="g-rs"><h2>相対強度（RS）</h2><div class="en-name">Relative Strength</div><div class="tag-row"><span class="tag">補助軸</span></div><p>ETF のリターンが同じ資産クラスのベンチマークより直近10日・20日でどれだけ上回ったか（%p）。clip(50 + ((ex10+ex20)/2) × 5, 0, 100)、指数比 +2%p で60点。補助3軸の一つで全体の1.67%。</p></div>
+<div class="term" id="g-rsi"><h2>RSI（14日）</h2><div class="en-name">Relative Strength Index (14)</div><div class="tag-row"><span class="tag">モメンタム</span><span class="tag">補助軸</span></div><p>直近14日の上昇幅と下落幅の比率で過熱・売られ過ぎを見る0〜100の指標。70以上は過熱、30以下は売られ過ぎが目安。調整終値の RSI(14) をそのまま 0〜100 のモメンタム点（mom）にします。</p></div>
+<div class="term" id="g-atr"><h2>ATR（14日平均真の値幅）</h2><div class="en-name">Average True Range (14)</div><div class="tag-row"><span class="tag">ボラティリティ</span></div><p>直近14日の高値・安値・前日終値を反映した変動幅の平均。カードでは対価格比（ATR%）で示し、3%未満は低、3〜6%は中、6%以上は高ボラティリティのバッジ。参考レンジ幅も ATR から算出します。</p></div>
+<div class="term" id="g-ma200"><h2>200日移動平均</h2><div class="en-name">200-day Moving Average</div><div class="tag-row"><span class="tag">トレンド</span></div><p>直近200取引日の終値平均。終値がこの線の上なら長期トレンドが生きていると見ます（abv200 = 1）。トレンド3指標の一つで、線の下かつ250日位置30〜60%では −8点ペナルティです。</p></div>
+<div class="term" id="g-pos250"><h2>250日レンジ位置（pos250）</h2><div class="en-name">250-day Range Position</div><div class="tag-row"><span class="tag">トレンド</span></div><p>直近250取引日（約1年）の安値〜高値レンジで終値が占める位置（0〜100）。100に近いほど高値圏、0に近いほど安値圏です。</p></div>
+<div class="term" id="g-a50"><h2>50日線 &gt; 200日線（a50）</h2><div class="en-name">50D MA above 200D MA</div><div class="tag-row"><span class="tag">トレンド</span></div><p>50日線が200日線の上なら1、そうでなければ0。トレンド転換を示すゴールデンクロス状態の確認に使います。</p></div>
+<div class="term" id="g-vr5"><h2>5/20日出来高比（vr5）</h2><div class="en-name">5d/20d Volume Ratio</div><div class="tag-row"><span class="tag">フロー</span></div><p>直近5日平均出来高 ÷ 20日平均出来高。1超は平常より活発という意味です。資産クラスごとに水準が違うため、その日のグループ中央値で割ってから z 化します。</p></div>
+<div class="term" id="g-tvt"><h2>売買代金トレンド（tvt）</h2><div class="en-name">Turnover Trend</div><div class="tag-row"><span class="tag">フロー</span></div><p>直近5日平均売買代金（終値×出来高）÷ その前20日平均。価格ではなく資金流入の強さを見る指標で、1超なら普段より資金が入っています。</p></div>
+<div class="term" id="g-dayvol"><h2>当日出来高比（dayvol）</h2><div class="en-name">Today's Volume Ratio</div><div class="tag-row"><span class="tag">フロー</span></div><p>当日出来高 ÷ 直前20日平均出来高。当日の取引が平常の何倍かを示し、突発材料や需給の変化を捉えます。</p></div>
+<div class="term" id="g-z"><h2>zスコア</h2><div class="en-name">z-score</div><div class="tag-row"><span class="tag">エンジン</span></div><p>(値 − 平均) ÷ 標準偏差。平均から標準偏差何個分離れているかを表します。Stocktier ETF は資産クラス別の学習期間（2016〜2021）平均・標準偏差を固定し、±2.5 で上下限を切ります。</p></div>
+<div class="term" id="g-sigmoid"><h2>シグモイド</h2><div class="en-name">Sigmoid Function</div><div class="tag-row"><span class="tag">エンジン</span></div><p>値を0〜1に圧縮する S 字関数 1/(1+e^(−x))。z 平均を 100 × sigmoid(2.2 × z̄) で 0〜100 に変えます。z̄ = 0 で50、1 で約90、−1 で約10。</p></div>
+<div class="term" id="g-trendflow"><h2>v8 TrendFlow 95:5</h2><div class="en-name">v8 TrendFlow 95:5</div><div class="tag-row"><span class="tag">エンジン</span></div><p>株式ティアボードと ETF が共通で使うエンジン。トレンド3指標＋出来高・代金3指標の z 平均をシグモイドで点にし（95%）、補助3軸（相対強度・RSI・バリュー）を5%混ぜます。ETF 版が変形Aです。</p></div>
+<div class="term" id="g-tier"><h2>ティア（S・A・B・C）</h2><div class="en-name">Tier</div><div class="tag-row"><span class="tag">グレード</span></div><p>最終スコアを資産クラス別の固定境界と比べて付ける4段階。境界は学習分布から定め再適合しません。ティアは同じ資産クラス内の相対位置であり、クラスをまたいだ比較はできません。</p></div>
+<div class="term" id="g-levcap"><h2>上限B評価</h2><div class="en-name">Tier-B Leverage Cap</div><div class="tag-row"><span class="tag">レバレッジ</span><span class="tag">グレード</span></div><p>レバレッジ・インバース ETF は元スコアが S・A でも表示ティアを最大 B に制限する規則。変動性減価と60日基準の下位10%損失 −33〜−51% のためです。発動時は「B上限適用」バッジが付きます。</p></div>
+<div class="term" id="g-decay"><h2>変動性減価</h2><div class="en-name">Volatility Decay</div><div class="tag-row"><span class="tag">レバレッジ</span></div><p>毎日の倍率を再調整するレバレッジ ETF が横ばい・乱高下市場で価値を少しずつ削られる現象。指数が +10% 後 −9.09% で元に戻っても、3倍 ETF は (1.3)×(0.727)=0.945 で −5.5% になります。</p></div>
+<div class="term" id="g-lev"><h2>レバレッジ・インバース ETF</h2><div class="en-name">Leveraged / Inverse ETF</div><div class="tag-row"><span class="tag">レバレッジ</span></div><p>指数の日次変動を2〜3倍（レバレッジ）または逆方向（インバース）で追うETF。短期トレーディングの道具で、長期保有では減価により損失が拡大し得ます。Stocktier ETF は22本を別クラスで採点し上限Bと60日精算を適用します。</p></div>
+<div class="term" id="g-coveredcall"><h2>カバードコール ETF</h2><div class="en-name">Covered-Call ETF</div><div class="tag-row"><span class="tag">配当</span><span class="tag">構造</span></div><p>原資産を保有しつつコールを売り、プレミアムを分配する ETF。利回りが10%超のことも多いが上昇余地は制限されます。例：JEPQ（配当利回り 12.73%、2026-12-28）。</p></div>
+<div class="term" id="g-tr"><h2>TR ETF（トータルリターン型）</h2><div class="en-name">Total Return ETF</div><div class="tag-row"><span class="tag">配当</span><span class="tag">構造</span></div><p>分配を現金で払わず内部で再投資する ETF。国内上場の海外指数 ETF で多く、課税繰延の面で有利な場合があります。配当利回りは0%台に見えます。</p></div>
+<div class="term" id="g-adjclose"><h2>調整終値</h2><div class="en-name">Adjusted Close</div><div class="tag-row"><span class="tag">価格</span><span class="tag">データ</span></div><p>配当・分割を反映して過去価格を調整した終値。Stocktier ETF はトレンド・リターン・RSI・実績精算にすべて配当再投資の調整終値を使います。</p></div>
+<div class="term" id="g-rangebar"><h2>参考レンジ（レンジバー）</h2><div class="en-name">Reference Range Bar</div><div class="tag-row"><span class="tag">価格</span><span class="tag">表示</span></div><p>現在値を中心に変動性を可視化した補助指標。下値離脱・上値抵抗 = 終値 ± clip(2×ATR(14)%, 2%, 12%)、サポート参考帯 = 20日安値〜ボリンジャー下限。実績精算には使わない表示用の参考線です。</p></div>
+<div class="term" id="g-trackrecord"><h2>実績・満了精算</h2><div class="en-name">Track Record / Settlement</div><div class="tag-row"><span class="tag">検証</span></div><p>毎取引日の終値で全銘柄のティアを記録し、一般 ETF は120取引日後、レバレッジ・インバースは60取引日後の調整終値で精算する公開記録。勝率 = リターン &gt; 0 の割合、下位10% = 最悪10%の平均。毎日のスナップショットは重複し統計的に独立ではありません。</p></div>
+<div class="term" id="g-spread"><h2>スプレッド・スリッページ</h2><div class="en-name">Bid-Ask Spread / Slippage</div><div class="tag-row"><span class="tag">取引</span></div><p>スプレッドは買値・売値の差、スリッページは注文価格と約定価格の差。出来高が薄いときや寄り付き・大引けに広がります。純資産と平均売買代金が大きい ETF が有利です。</p></div>
+<div class="term" id="g-assetclass"><h2>資産クラス（米国株・海外株・債券・コモディティ・レバレッジ）</h2><div class="en-name">Asset Class</div><div class="tag-row"><span class="tag">分類</span></div><p>Stocktier ETF は米国を米国株・海外株・債券・コモディティ・レバレッジ・インバースの5つ、韓国を韓国株・債券・待機・コモディティ・レバレッジ・インバースの4つに分けて採点します。ティアはそのクラス内の相対位置です。</p></div>
+<div class="term" id="g-universe"><h2>ユニバース（カバレッジ）</h2><div class="en-name">Universe</div><div class="tag-row"><span class="tag">分類</span></div><p>ティアボードが採点する ETF の一覧です。米国120・韓国60の精鋭180本で、純資産・平均売買代金・カテゴリ均衡・代表性で選定し、0.5 × z(log AUM) + 0.5 × z(log 20日売買代金) で候補を絞ります。</p></div>
+<div class="term" id="g-excess"><h2>超過リターン（excess return）</h2><div class="en-name">Excess Return</div><div class="tag-row"><span class="tag">補助軸</span><span class="tag">データ</span></div><p>ETF リターンから同じ資産クラスのベンチマークリターンを引いた値。10日・20日の平均を相対強度（RS）に変え、補助3軸の一部（全体の1.67%）として使います。</p></div>
+<div class="doc-cta"><a class="primary" href="/etf/methodology/">算出方法論の全文</a><a href="/etf/guides/">ETFガイドを読む</a><a href="/etf/">ETF</a></div>
+</section>
+<section class="lsec" data-lang="zh" lang="zh">
+<a class="doc-crumb" href="/etf/">‹ ETF 分级看板</a>
+<div class="doc-hero">
+<div class="doc-eyebrow">GLOSSARY</div>
+<h1>ETF 词典</h1>
+<p class="doc-lead">读懂 Stocktier ETF 看板的分级、评分、参考区间与战绩时的 33 个核心术语集中整理，并注明公式、基准值与在卡片上的位置。</p>
+<div class="doc-meta"><span class="pill gold"><b>33 terms</b></span><span class="pill">索引</span></div>
+</div>
+<div class="toc"><div class="toc-title">本页术语</div><ol>
+<li><a href="#g-etf">ETF（交易型开放式指数基金）</a></li>
+<li><a href="#g-aum">净资产（AUM）</a></li>
+<li><a href="#g-nav">单位净值（NAV）</a></li>
+<li><a href="#g-premium">折溢价（溢价·折价）</a></li>
+<li><a href="#g-tracking">跟踪误差 · 跟踪差异</a></li>
+<li><a href="#g-fee">费率（总报酬 TER）</a></li>
+<li><a href="#g-divyield">股息率（分配率）</a></li>
+<li><a href="#g-benchmark">标的指数 · 基准</a></li>
+<li><a href="#g-rs">相对强度（RS）</a></li>
+<li><a href="#g-rsi">RSI（14 日）</a></li>
+<li><a href="#g-atr">ATR（14 日平均真实波幅）</a></li>
+<li><a href="#g-ma200">200 日均线</a></li>
+<li><a href="#g-pos250">250 日区间位置（pos250）</a></li>
+<li><a href="#g-a50">50 日线 &gt; 200 日线（a50）</a></li>
+<li><a href="#g-vr5">5/20 日成交量比（vr5）</a></li>
+<li><a href="#g-tvt">成交额趋势（tvt）</a></li>
+<li><a href="#g-dayvol">当日成交量比（dayvol）</a></li>
+<li><a href="#g-z">z 分（标准分）</a></li>
+<li><a href="#g-sigmoid">sigmoid 函数</a></li>
+<li><a href="#g-trendflow">v8 TrendFlow 95:5</a></li>
+<li><a href="#g-tier">分级（S·A·B·C）</a></li>
+<li><a href="#g-levcap">最高 B 级上限</a></li>
+<li><a href="#g-decay">波动损耗</a></li>
+<li><a href="#g-lev">杠杆·反向 ETF</a></li>
+<li><a href="#g-coveredcall">备兑看涨 ETF</a></li>
+<li><a href="#g-tr">TR ETF（总收益型）</a></li>
+<li><a href="#g-adjclose">调整收盘价</a></li>
+<li><a href="#g-rangebar">参考区间（区间条）</a></li>
+<li><a href="#g-trackrecord">战绩 · 到期结算</a></li>
+<li><a href="#g-spread">价差 · 滑点</a></li>
+<li><a href="#g-assetclass">资产类别（美国股票·海外股票·债券·商品·杠杆）</a></li>
+<li><a href="#g-universe">标的池（覆盖范围）</a></li>
+<li><a href="#g-excess">超额收益（excess return）</a></li>
+</ol></div>
+<div class="gloss-index" aria-label="索引">
+<a href="#g-etf">ETF</a>
+<a href="#g-aum">净资产</a>
+<a href="#g-nav">单位净值</a>
+<a href="#g-premium">折溢价</a>
+<a href="#g-tracking">跟踪误差 · 跟踪差异</a>
+<a href="#g-fee">费率</a>
+<a href="#g-divyield">股息率</a>
+<a href="#g-benchmark">标的指数 · 基准</a>
+<a href="#g-rs">相对强度</a>
+<a href="#g-rsi">RSI</a>
+<a href="#g-atr">ATR</a>
+<a href="#g-ma200">200 日均线</a>
+<a href="#g-pos250">250 日区间位置</a>
+<a href="#g-a50">50 日线 &gt; 200 日线</a>
+<a href="#g-vr5">5/20 日成交量比</a>
+<a href="#g-tvt">成交额趋势</a>
+<a href="#g-dayvol">当日成交量比</a>
+<a href="#g-z">z 分</a>
+<a href="#g-sigmoid">sigmoid 函数</a>
+<a href="#g-trendflow">v8 TrendFlow 95:5</a>
+<a href="#g-tier">分级</a>
+<a href="#g-levcap">最高 B 级上限</a>
+<a href="#g-decay">波动损耗</a>
+<a href="#g-lev">杠杆·反向 ETF</a>
+<a href="#g-coveredcall">备兑看涨 ETF</a>
+<a href="#g-tr">TR ETF</a>
+<a href="#g-adjclose">调整收盘价</a>
+<a href="#g-rangebar">参考区间</a>
+<a href="#g-trackrecord">战绩 · 到期结算</a>
+<a href="#g-spread">价差 · 滑点</a>
+<a href="#g-assetclass">资产类别</a>
+<a href="#g-universe">标的池</a>
+<a href="#g-excess">超额收益</a>
+</div>
+<div class="term" id="g-etf"><h2>ETF（交易型开放式指数基金）</h2><div class="en-name">Exchange-Traded Fund</div><div class="tag-row"><span class="tag">基础</span></div><p>在交易所上市、像股票一样买卖的基金。结构包括指数型、股息·行业·主题型、债券·商品型以及杠杆·反向型。Stocktier ETF 覆盖 180 只代表性 ETF。</p></div>
+<div class="term" id="g-aum"><h2>净资产（AUM）</h2><div class="en-name">Assets Under Management</div><div class="tag-row"><span class="tag">规模</span><span class="tag">流动性</span></div><p>基金实际管理的净资产总额。规模越大，买卖价差越窄、退市清算风险越低、跟踪误差越稳定。Stocktier ETF 以净资产为默认排序，并在标的池筛选中赋予 0.5 × z(log AUM) 权重。</p></div>
+<div class="term" id="g-nav"><h2>单位净值（NAV）</h2><div class="en-name">Net Asset Value</div><div class="tag-row"><span class="tag">价格</span></div><p>基金持有资产的净值除以份额。市价与 NAV 偏离就产生折溢价，申购赎回机制使二者收敛。</p></div>
+<div class="term" id="g-premium"><h2>折溢价（溢价·折价）</h2><div class="en-name">Premium / Discount</div><div class="tag-row"><span class="tag">价格</span><span class="tag">交易</span></div><p>市价高于 NAV（溢价）或低于 NAV（折价）的百分比。收盘后、基础市场交易时段不同或资金集中时扩大。交易前请查看券商报价与发行方公告。</p></div>
+<div class="term" id="g-tracking"><h2>跟踪误差 · 跟踪差异</h2><div class="en-name">Tracking Difference</div><div class="tag-row"><span class="tag">价格</span><span class="tag">成本</span></div><p>标的指数收益与 ETF 收益之差，是费率、调仓交易成本、汇率对冲成本、股息税等的累积，反映长期持有的真实负担。应按股息再投资的总收益口径比较。</p></div>
+<div class="term" id="g-fee"><h2>费率（总报酬 TER）</h2><div class="en-name">Expense Ratio / Total Expense Ratio</div><div class="tag-row"><span class="tag">成本</span><span class="tag">估值</span></div><p>发行方每年为管理、托管、指数许可扣除的比例。从基金资产中扣除，不会单独账单。Stocktier ETF 以费率排名构成估值轴（占总 1.66%）的一半。</p></div>
+<div class="term" id="g-divyield"><h2>股息率（分配率）</h2><div class="en-name">Dividend Yield</div><div class="tag-row"><span class="tag">现金流</span><span class="tag">估值</span></div><p>近 12 个月分配除以现价。债券型·股息型较高，成长·TR·黄金现货多为 0~1%。备兑看涨可超 12%，但代价是放弃部分上涨空间，需与总收益同看。</p></div>
+<div class="term" id="g-benchmark"><h2>标的指数 · 基准</h2><div class="en-name">Underlying Index / Benchmark</div><div class="tag-row"><span class="tag">基础</span></div><p>ETF 跟踪的指数，也是相对强度的基准：美股 SPY、海外股 ACWI、债券 AGG、商品 DBC、美国杠杆 SPY；韩国股票·杠杆 KODEX 200、债券 KODEX 国库券3年、商品 ACE KRX 金现货。</p></div>
+<div class="term" id="g-rs"><h2>相对强度（RS）</h2><div class="en-name">Relative Strength</div><div class="tag-row"><span class="tag">辅助轴</span></div><p>ETF 近 10 日、20 日收益相对同类基准的超额（%p）。clip(50 + ((ex10+ex20)/2) × 5, 0, 100)，超额 +2%p 得 60 分。辅助三轴之一，占总 1.67%。</p></div>
+<div class="term" id="g-rsi"><h2>RSI（14 日）</h2><div class="en-name">Relative Strength Index (14)</div><div class="tag-row"><span class="tag">动量</span><span class="tag">辅助轴</span></div><p>以近 14 日涨跌幅比例衡量超买超卖的 0~100 指标，70 以上常被视为超买、30 以下超卖。Stocktier ETF 直接以调整收盘价 RSI(14) 作为 0~100 的动量分（mom）。</p></div>
+<div class="term" id="g-atr"><h2>ATR（14 日平均真实波幅）</h2><div class="en-name">Average True Range (14)</div><div class="tag-row"><span class="tag">波动率</span></div><p>计入最高价、最低价与前收盘的近 14 日真实波幅均值。卡片以对价格百分比（ATR%）显示，3% 以下低波动、3~6% 中等、6% 以上高波动。参考区间宽度（±clip(2×ATR%, 2%, 12%)）也来自 ATR。</p></div>
+<div class="term" id="g-ma200"><h2>200 日均线</h2><div class="en-name">200-day Moving Average</div><div class="tag-row"><span class="tag">趋势</span></div><p>近 200 个交易日收盘均价。收盘在其上方表示长期趋势尚在（abv200 = 1）。趋势三指标之一；处于该线下方且 250 日位置 30~60% 时扣 −8 分。</p></div>
+<div class="term" id="g-pos250"><h2>250 日区间位置（pos250）</h2><div class="en-name">250-day Range Position</div><div class="tag-row"><span class="tag">趋势</span></div><p>收盘价在近 250 个交易日（约一年）高低区间中的位置，0~100。接近 100 位于高位，接近 0 位于低位。趋势轴特征之一。</p></div>
+<div class="term" id="g-a50"><h2>50 日线 &gt; 200 日线（a50）</h2><div class="en-name">50D MA above 200D MA</div><div class="tag-row"><span class="tag">趋势</span></div><p>50 日均线位于 200 日均线上方为 1，否则 0。确认趋势方向转变的经典金叉状态。</p></div>
+<div class="term" id="g-vr5"><h2>5/20 日成交量比（vr5）</h2><div class="en-name">5d/20d Volume Ratio</div><div class="tag-row"><span class="tag">量能</span></div><p>近 5 日平均成交量 ÷ 20 日平均成交量。大于 1 表示近期交易更活跃。各类别绝对水平不同，先除以当日组内中位数再计算 z 分。</p></div>
+<div class="term" id="g-tvt"><h2>成交额趋势（tvt）</h2><div class="en-name">Turnover Trend</div><div class="tag-row"><span class="tag">量能</span></div><p>近 5 日平均成交额（收盘价×成交量）÷ 此前 20 日平均。衡量资金流入强度而非价格，大于 1 表示近期资金更活跃。</p></div>
+<div class="term" id="g-dayvol"><h2>当日成交量比（dayvol）</h2><div class="en-name">Today's Volume Ratio</div><div class="tag-row"><span class="tag">量能</span></div><p>当日成交量 ÷ 前 20 日平均成交量。显示当日交易是平时的几倍，用于捕捉突发消息或资金变化。</p></div>
+<div class="term" id="g-z"><h2>z 分（标准分）</h2><div class="en-name">z-score</div><div class="tag-row"><span class="tag">引擎</span></div><p>（数值 − 平均）÷ 标准差，表示偏离平均几个标准差。Stocktier ETF 冻结各资产类别训练期（2016~2021）的平均与标准差，并将 z 截断于 ±2.5。</p></div>
+<div class="term" id="g-sigmoid"><h2>sigmoid 函数</h2><div class="en-name">Sigmoid Function</div><div class="tag-row"><span class="tag">引擎</span></div><p>把任意值压缩到 0~1 的 S 形函数 1/(1+e^(−x))。Stocktier ETF 用 100 × sigmoid(2.2 × z̄) 将 z 均值映射为 0~100：z̄=0 为 50，1 约 90，−1 约 10。</p></div>
+<div class="term" id="g-trendflow"><h2>v8 TrendFlow 95:5</h2><div class="en-name">v8 TrendFlow 95:5</div><div class="tag-row"><span class="tag">引擎</span></div><p>股票看板与 ETF 共用的评分引擎：趋势三指标与量能三指标的 z 均值经 sigmoid 映射（95%），再混入 5% 的辅助三轴（相对强度、RSI、估值）。ETF 版本为变体A。</p></div>
+<div class="term" id="g-tier"><h2>分级（S·A·B·C）</h2><div class="en-name">Tier</div><div class="tag-row"><span class="tag">分级</span></div><p>将最终分数与按资产类别冻结的门槛比较得出的四档。门槛取自训练分布且不再拟合。分级只是同一资产类别内的相对位置，不可跨类别比较。</p></div>
+<div class="term" id="g-levcap"><h2>最高 B 级上限</h2><div class="en-name">Tier-B Leverage Cap</div><div class="tag-row"><span class="tag">杠杆</span><span class="tag">分级</span></div><p>杠杆·反向 ETF 即使原始分数为 S·A，显示分级也最高为 B 的规则——因为波动损耗与 60 个交易日口径后 10% 平均亏损 −33%~−51%。触发时显示“应用B上限”标签。</p></div>
+<div class="term" id="g-decay"><h2>波动损耗</h2><div class="en-name">Volatility Decay</div><div class="tag-row"><span class="tag">杠杆</span></div><p>杠杆 ETF 每日再平衡倍数，在震荡或横盘市场中价值被逐渐侵蚀的现象。指数 +10% 后 −9.09% 回到原点时，3 倍 ETF 为 (1.3)×(0.727)=0.945，即 −5.5%。</p></div>
+<div class="term" id="g-lev"><h2>杠杆·反向 ETF</h2><div class="en-name">Leveraged / Inverse ETF</div><div class="tag-row"><span class="tag">杠杆</span></div><p>按 2~3 倍（杠杆）或反向（反向）追踪指数日波动的基金。属短线工具，长期持有可能因波动损耗扩大损失。Stocktier ETF 将 22 只列为独立类别，应用 B 级上限与 60 日结算。</p></div>
+<div class="term" id="g-coveredcall"><h2>备兑看涨 ETF</h2><div class="en-name">Covered-Call ETF</div><div class="tag-row"><span class="tag">股息</span><span class="tag">结构</span></div><p>持有标的并卖出看涨期权，以权利金作为分配。股息率常超 10%，但上涨空间相应受限。例：JEPQ（股息率 12.73%，2026-12-28）。</p></div>
+<div class="term" id="g-tr"><h2>TR ETF（总收益型）</h2><div class="en-name">Total Return ETF</div><div class="tag-row"><span class="tag">股息</span><span class="tag">结构</span></div><p>不派现而在基金内部再投资分配的 ETF，常见于韩国上市的海外指数基金，在税收递延上可能有利。其股息率可能显示为 0% 左右。</p></div>
+<div class="term" id="g-adjclose"><h2>调整收盘价</h2><div class="en-name">Adjusted Close</div><div class="tag-row"><span class="tag">价格</span><span class="tag">数据</span></div><p>对股息与拆股调整后的收盘价。Stocktier ETF 的趋势、收益、RSI 与战绩结算均采用股息再投资口径的调整收盘价。</p></div>
+<div class="term" id="g-rangebar"><h2>参考区间（区间条）</h2><div class="en-name">Reference Range Bar</div><div class="tag-row"><span class="tag">价格</span><span class="tag">展示</span></div><p>以现价为中心可视化波动的辅助指标：下行离场·上方阻力 = 收盘价 ± clip(2×ATR(14)%, 2%, 12%)，支撑参考区 = 20 日最低至布林带下轨。仅作展示参考，不用于战绩结算。</p></div>
+<div class="term" id="g-trackrecord"><h2>战绩 · 到期结算</h2><div class="en-name">Track Record / Settlement</div><div class="tag-row"><span class="tag">验证</span></div><p>每个交易日收盘记录全部 ETF 分级快照，普通 ETF 120 个交易日后、杠杆·反向 60 个交易日后以调整收盘价结算的公开记录。胜率 = 收益 &gt; 0 的占比，后 10% = 最差 10% 观测均值。每日快照相互重叠，统计上不独立。</p></div>
+<div class="term" id="g-spread"><h2>价差 · 滑点</h2><div class="en-name">Bid-Ask Spread / Slippage</div><div class="tag-row"><span class="tag">交易</span></div><p>价差是买卖报价之差，滑点是委托价与成交价之差。成交稀薄或开盘收盘前后扩大。净资产与日均成交额大的 ETF 更有利。</p></div>
+<div class="term" id="g-assetclass"><h2>资产类别（美国股票·海外股票·债券·商品·杠杆）</h2><div class="en-name">Asset Class</div><div class="tag-row"><span class="tag">分类</span></div><p>Stocktier ETF 将美国市场分为美国股票、海外股票、债券、商品、杠杆·反向五类，韩国市场分为韩国股票、债券·现金、商品、杠杆·反向四类分别打分。分级即该类内部的相对位置。</p></div>
+<div class="term" id="g-universe"><h2>标的池（覆盖范围）</h2><div class="en-name">Universe</div><div class="tag-row"><span class="tag">分类</span></div><p>看板打分的 ETF 清单：美国 120 只与韩国 60 只精选 180 只，按净资产·日均成交额·类别均衡与代表性选出，以 0.5 × z(log AUM) + 0.5 × z(log 20 日成交额) 评分筛选。</p></div>
+<div class="term" id="g-excess"><h2>超额收益（excess return）</h2><div class="en-name">Excess Return</div><div class="tag-row"><span class="tag">辅助轴</span><span class="tag">数据</span></div><p>ETF 收益减去同类基准收益。10 日与 20 日超额收益的平均转为相对强度（RS），作为辅助三轴的一部分（占总 1.67%）。</p></div>
+<div class="doc-cta"><a class="primary" href="/etf/methodology/">完整计算方法</a><a href="/etf/guides/">阅读 ETF 指南</a><a href="/etf/">ETF</a></div>
+</section>
+<section class="lsec" data-lang="id" lang="id">
+<a class="doc-crumb" href="/etf/">‹ Papan tieri ETF</a>
+<div class="doc-hero">
+<div class="doc-eyebrow">GLOSSARY</div>
+<h1>Glosarium ETF</h1>
+<p class="doc-lead">33 istilah inti yang muncul saat membaca tieri, skor, rentang referensi, dan rekam jejak di papan Stocktier ETF, lengkap dengan rumus, nilai tetap, dan letaknya di kartu.</p>
+<div class="doc-meta"><span class="pill gold"><b>33 terms</b></span><span class="pill">Indeks</span></div>
+</div>
+<div class="toc"><div class="toc-title">Istilah di halaman ini</div><ol>
+<li><a href="#g-etf">ETF (Exchange-Traded Fund)</a></li>
+<li><a href="#g-aum">Aset bersih (AUM)</a></li>
+<li><a href="#g-nav">Nilai aset bersih (NAV)</a></li>
+<li><a href="#g-premium">Premium / diskon</a></li>
+<li><a href="#g-tracking">Tracking difference</a></li>
+<li><a href="#g-fee">Rasio biaya (TER)</a></li>
+<li><a href="#g-divyield">Imbal hasil dividen</a></li>
+<li><a href="#g-benchmark">Indeks dasar / benchmark</a></li>
+<li><a href="#g-rs">Kekuatan relatif (RS)</a></li>
+<li><a href="#g-rsi">RSI (14 hari)</a></li>
+<li><a href="#g-atr">ATR (14 hari)</a></li>
+<li><a href="#g-ma200">MA 200 hari</a></li>
+<li><a href="#g-pos250">Posisi rentang 250 hari (pos250)</a></li>
+<li><a href="#g-a50">MA 50 &gt; MA 200 (a50)</a></li>
+<li><a href="#g-vr5">Rasio volume 5/20 hari (vr5)</a></li>
+<li><a href="#g-tvt">Tren nilai transaksi (tvt)</a></li>
+<li><a href="#g-dayvol">Rasio volume hari ini (dayvol)</a></li>
+<li><a href="#g-z">z-score</a></li>
+<li><a href="#g-sigmoid">Sigmoid</a></li>
+<li><a href="#g-trendflow">v8 TrendFlow 95:5</a></li>
+<li><a href="#g-tier">Tieri (S·A·B·C)</a></li>
+<li><a href="#g-levcap">Batas tieri B</a></li>
+<li><a href="#g-decay">Peluruhan volatilitas</a></li>
+<li><a href="#g-lev">ETF leverage / inverse</a></li>
+<li><a href="#g-coveredcall">ETF covered-call</a></li>
+<li><a href="#g-tr">ETF TR (Total Return)</a></li>
+<li><a href="#g-adjclose">Penutupan disesuaikan</a></li>
+<li><a href="#g-rangebar">Bilah rentang referensi</a></li>
+<li><a href="#g-trackrecord">Rekam jejak · penyelesaian</a></li>
+<li><a href="#g-spread">Spread · slippage</a></li>
+<li><a href="#g-assetclass">Kelas aset (saham AS · internasional · obligasi · komoditas · leverage)</a></li>
+<li><a href="#g-universe">Universe (cakupan)</a></li>
+<li><a href="#g-excess">Excess return</a></li>
+</ol></div>
+<div class="gloss-index" aria-label="Indeks">
+<a href="#g-etf">ETF</a>
+<a href="#g-aum">Aset bersih</a>
+<a href="#g-nav">Nilai aset bersih</a>
+<a href="#g-premium">Premium / diskon</a>
+<a href="#g-tracking">Tracking difference</a>
+<a href="#g-fee">Rasio biaya</a>
+<a href="#g-divyield">Imbal hasil dividen</a>
+<a href="#g-benchmark">Indeks dasar / benchmark</a>
+<a href="#g-rs">Kekuatan relatif</a>
+<a href="#g-rsi">RSI</a>
+<a href="#g-atr">ATR</a>
+<a href="#g-ma200">MA 200 hari</a>
+<a href="#g-pos250">Posisi rentang 250 hari</a>
+<a href="#g-a50">MA 50 &gt; MA 200</a>
+<a href="#g-vr5">Rasio volume 5/20 hari</a>
+<a href="#g-tvt">Tren nilai transaksi</a>
+<a href="#g-dayvol">Rasio volume hari ini</a>
+<a href="#g-z">z-score</a>
+<a href="#g-sigmoid">Sigmoid</a>
+<a href="#g-trendflow">v8 TrendFlow 95:5</a>
+<a href="#g-tier">Tieri</a>
+<a href="#g-levcap">Batas tieri B</a>
+<a href="#g-decay">Peluruhan volatilitas</a>
+<a href="#g-lev">ETF leverage / inverse</a>
+<a href="#g-coveredcall">ETF covered-call</a>
+<a href="#g-tr">ETF TR</a>
+<a href="#g-adjclose">Penutupan disesuaikan</a>
+<a href="#g-rangebar">Bilah rentang referensi</a>
+<a href="#g-trackrecord">Rekam jejak · penyelesaian</a>
+<a href="#g-spread">Spread · slippage</a>
+<a href="#g-assetclass">Kelas aset</a>
+<a href="#g-universe">Universe</a>
+<a href="#g-excess">Excess return</a>
+</div>
+<div class="term" id="g-etf"><h2>ETF (Exchange-Traded Fund)</h2><div class="en-name">Exchange-Traded Fund</div><div class="tag-row"><span class="tag">Dasar</span></div><p>Dana yang tercatat di bursa dan diperdagangkan seperti saham. Strukturnya beragam: pelacak indeks, dana dividen, sektor dan tema, obligasi dan komoditas, hingga leverage dan inverse. Stocktier ETF mencakup 180 ETF representatif.</p></div>
+<div class="term" id="g-aum"><h2>Aset bersih (AUM)</h2><div class="en-name">Assets Under Management</div><div class="tag-row"><span class="tag">Ukuran</span><span class="tag">Likuiditas</span></div><p>Total aset bersih yang dikelola dana. Semakin besar, spread biasanya lebih sempit, risiko delisting/penutupan lebih rendah, dan pelacakan lebih stabil. Stocktier ETF memakai AUM sebagai urutan default dan bobot 0,5 × z(log AUM) dalam seleksi universe.</p></div>
+<div class="term" id="g-nav"><h2>Nilai aset bersih (NAV)</h2><div class="en-name">Net Asset Value</div><div class="tag-row"><span class="tag">Harga</span></div><p>Nilai bersih aset dana dibagi jumlah unit. Saat harga pasar menjauh dari NAV muncul premium atau diskon; mekanisme creation/redemption menariknya kembali.</p></div>
+<div class="term" id="g-premium"><h2>Premium / diskon</h2><div class="en-name">Premium / Discount</div><div class="tag-row"><span class="tag">Harga</span><span class="tag">Transaksi</span></div><p>Seberapa jauh harga pasar di atas (premium) atau di bawah (diskon) NAV dalam persen. Melebar setelah penutupan, saat pasar dasar beda zona waktu, atau arus membanjir ke satu sisi. Cek kuotasi broker dan keterbukaan penerbit sebelum bertransaksi.</p></div>
+<div class="term" id="g-tracking"><h2>Tracking difference</h2><div class="en-name">Tracking Difference</div><div class="tag-row"><span class="tag">Harga</span><span class="tag">Biaya</span></div><p>Selisih return indeks dasar dan return ETF — akumulasi biaya, biaya rebalancing, biaya lindung nilai kurs, dan pajak dividen. Bandingkan dengan basis total return (dividen diinvestasikan ulang).</p></div>
+<div class="term" id="g-fee"><h2>Rasio biaya (TER)</h2><div class="en-name">Expense Ratio / Total Expense Ratio</div><div class="tag-row"><span class="tag">Biaya</span><span class="tag">Valuasi</span></div><p>Persentase tahunan yang dipotong penerbit untuk pengelolaan, kustodian, lisensi indeks. Diambil dari aset dana sehingga tak pernah muncul sebagai tagihan. Di Stocktier ETF, separuh sumbu valuasi (1,66% total) adalah peringkat rasio biaya.</p></div>
+<div class="term" id="g-divyield"><h2>Imbal hasil dividen</h2><div class="en-name">Dividend Yield</div><div class="tag-row"><span class="tag">Arus kas</span><span class="tag">Valuasi</span></div><p>Distribusi 12 bulan terakhir dibagi harga saat ini. Tinggi untuk obligasi dan dana dividen; 0–1% untuk pertumbuhan, TR, dan emas. Covered-call bisa di atas 12% tetapi melepas sebagian potensi kenaikan, jadi baca bersama total return.</p></div>
+<div class="term" id="g-benchmark"><h2>Indeks dasar / benchmark</h2><div class="en-name">Underlying Index / Benchmark</div><div class="tag-row"><span class="tag">Dasar</span></div><p>Indeks yang dilacak ETF sekaligus acuan kekuatan relatif: SPY untuk saham AS, ACWI internasional, AGG obligasi, DBC komoditas, SPY leverage AS; di Korea KODEX 200 untuk saham &amp; leverage, KODEX Treasury 3Y obligasi, ACE KRX Gold komoditas.</p></div>
+<div class="term" id="g-rs"><h2>Kekuatan relatif (RS)</h2><div class="en-name">Relative Strength</div><div class="tag-row"><span class="tag">Sumbu tambahan</span></div><p>Seberapa lebih besar kenaikan ETF dibanding benchmark kelasnya dalam 10 dan 20 sesi terakhir (poin persen). clip(50 + ((ex10+ex20)/2) × 5, 0, 100); +2%p memberi 60. Salah satu dari tiga sumbu tambahan berbobot 1,67%.</p></div>
+<div class="term" id="g-rsi"><h2>RSI (14 hari)</h2><div class="en-name">Relative Strength Index (14)</div><div class="tag-row"><span class="tag">Momentum</span><span class="tag">Sumbu tambahan</span></div><p>Indikator 0–100 atas perbandingan kenaikan dan penurunan 14 sesi; di atas 70 biasanya overbought, di bawah 30 oversold. Stocktier ETF memakai RSI(14) penutupan disesuaikan langsung sebagai skor momentum (mom).</p></div>
+<div class="term" id="g-atr"><h2>ATR (14 hari)</h2><div class="en-name">Average True Range (14)</div><div class="tag-row"><span class="tag">Volatilitas</span></div><p>Rata-rata true range 14 sesi dengan high, low, dan penutupan sebelumnya. Ditampilkan sebagai ATR% harga dan menentukan lencana volatilitas rendah (&lt;3%), sedang (3–6%), tinggi (≥6%). Lebar rentang referensi juga dari ATR.</p></div>
+<div class="term" id="g-ma200"><h2>MA 200 hari</h2><div class="en-name">200-day Moving Average</div><div class="tag-row"><span class="tag">Tren</span></div><p>Rata-rata penutupan 200 sesi terakhir. Penutupan di atasnya menandakan tren jangka panjang hidup (fitur abv200 = 1). Salah satu dari tiga fitur tren; di bawah garis ini dengan posisi 250 hari 30–60% dikenai penalti −8.</p></div>
+<div class="term" id="g-pos250"><h2>Posisi rentang 250 hari (pos250)</h2><div class="en-name">250-day Range Position</div><div class="tag-row"><span class="tag">Tren</span></div><p>Posisi penutupan di rentang rendah–tinggi 250 sesi (sekitar satu tahun), 0–100. Mendekati 100 di dekat puncak, mendekati 0 di dekat dasar.</p></div>
+<div class="term" id="g-a50"><h2>MA 50 &gt; MA 200 (a50)</h2><div class="en-name">50D MA above 200D MA</div><div class="tag-row"><span class="tag">Tren</span></div><p>Bernilai 1 bila MA 50 hari di atas MA 200 hari, selain itu 0. Kondisi golden cross klasik yang mengonfirmasi perubahan arah tren.</p></div>
+<div class="term" id="g-vr5"><h2>Rasio volume 5/20 hari (vr5)</h2><div class="en-name">5d/20d Volume Ratio</div><div class="tag-row"><span class="tag">Arus</span></div><p>Volume rata-rata 5 hari ÷ volume rata-rata 20 hari. Di atas 1 berarti perdagangan lebih ramai dari biasa. Karena level berbeda antar kelas aset, dibagi dulu dengan median grup hari itu sebelum di-z-kan.</p></div>
+<div class="term" id="g-tvt"><h2>Tren nilai transaksi (tvt)</h2><div class="en-name">Turnover Trend</div><div class="tag-row"><span class="tag">Arus</span></div><p>Nilai transaksi rata-rata 5 hari (penutupan × volume) ÷ rata-rata 20 hari sebelumnya. Mengukur kekuatan arus uang, bukan harga; di atas 1 berarti uang lebih segar dari biasa.</p></div>
+<div class="term" id="g-dayvol"><h2>Rasio volume hari ini (dayvol)</h2><div class="en-name">Today's Volume Ratio</div><div class="tag-row"><span class="tag">Arus</span></div><p>Volume hari ini ÷ rata-rata volume 20 hari sebelumnya. Menunjukkan berapa kali lipat perdagangan normal hari ini, menangkap berita atau guncangan arus.</p></div>
+<div class="term" id="g-z"><h2>z-score</h2><div class="en-name">z-score</div><div class="tag-row"><span class="tag">Mesin</span></div><p>(nilai − rata-rata) ÷ simpangan baku: seberapa banyak simpangan baku suatu nilai dari rata-rata. Stocktier ETF membekukan rata-rata dan simpangan baku periode latih (2016–2021) tiap kelas aset dan memotong z di ±2,5.</p></div>
+<div class="term" id="g-sigmoid"><h2>Sigmoid</h2><div class="en-name">Sigmoid Function</div><div class="tag-row"><span class="tag">Mesin</span></div><p>Fungsi berbentuk S 1/(1+e^(−x)) yang memampatkan nilai apa pun ke antara 0 dan 1. Rata-rata z dipetakan ke 0–100 lewat 100 × sigmoid(2,2 × z̄): 50 di z̄=0, sekitar 90 di 1, sekitar 10 di −1.</p></div>
+<div class="term" id="g-trendflow"><h2>v8 TrendFlow 95:5</h2><div class="en-name">v8 TrendFlow 95:5</div><div class="tag-row"><span class="tag">Mesin</span></div><p>Mesin skor bersama papan saham dan ETF: rata-rata z tiga fitur tren dan tiga fitur volume/nilai dipetakan sigmoid (95%), ditambah 5% tiga sumbu tambahan (kekuatan relatif, RSI, valuasi). Versi ETF adalah varian A.</p></div>
+<div class="term" id="g-tier"><h2>Tieri (S·A·B·C)</h2><div class="en-name">Tier</div><div class="tag-row"><span class="tag">Grade</span></div><p>Empat tingkat yang diperoleh skor akhir terhadap ambang beku kelas asetnya. Ambang dari distribusi latih dan tak pernah difit ulang. Tieri adalah posisi relatif di dalam kelas asetnya — jangan dibandingkan lintas kelas.</p></div>
+<div class="term" id="g-levcap"><h2>Batas tieri B</h2><div class="en-name">Tier-B Leverage Cap</div><div class="tag-row"><span class="tag">Leverage</span><span class="tag">Grade</span></div><p>Aturan yang membatasi ETF leverage dan inverse di tieri B meski skor mentah S atau A — karena peluruhan volatilitas dan kerugian 10% terbawah −33% hingga −51% dalam 60 hari. Dana yang terkena batas membawa lencana “Batas B”.</p></div>
+<div class="term" id="g-decay"><h2>Peluruhan volatilitas</h2><div class="en-name">Volatility Decay</div><div class="tag-row"><span class="tag">Leverage</span></div><p>Pengikisan nilai dana leverage saat pasar berombak atau sideways karena rebalancing harian. Saat indeks +10% lalu −9,09% (kembali datar), dana 3x menjadi (1,3)×(0,727)=0,945 atau −5,5%.</p></div>
+<div class="term" id="g-lev"><h2>ETF leverage / inverse</h2><div class="en-name">Leveraged / Inverse ETF</div><div class="tag-row"><span class="tag">Leverage</span></div><p>Dana yang mengikuti 2–3 kali (leverage) atau berlawanan (inverse) gerak harian indeks. Alat trading jangka pendek; holding lama bisa rugi besar karena peluruhan volatilitas. Stocktier ETF menilai 22 dana di kelas terpisah dengan batas B dan penyelesaian 60 hari.</p></div>
+<div class="term" id="g-coveredcall"><h2>ETF covered-call</h2><div class="en-name">Covered-Call ETF</div><div class="tag-row"><span class="tag">Dividen</span><span class="tag">Struktur</span></div><p>ETF yang memegang aset dasar dan menjual call option, meneruskan premi sebagai distribusi. Imbal hasil sering di atas 10% tetapi potensi naik dibatasi. Contoh: JEPQ (imbal hasil 12,73%, 2026-12-28).</p></div>
+<div class="term" id="g-tr"><h2>ETF TR (Total Return)</h2><div class="en-name">Total Return ETF</div><div class="tag-row"><span class="tag">Dividen</span><span class="tag">Struktur</span></div><p>ETF yang menginvestasikan ulang distribusi di dalam dana alih-alih membayar tunai, umum pada dana indeks luar negeri yang tercatat di Korea dan bisa menguntungkan untuk penundaan pajak. Imbal hasil dividen tampak 0%.</p></div>
+<div class="term" id="g-adjclose"><h2>Penutupan disesuaikan</h2><div class="en-name">Adjusted Close</div><div class="tag-row"><span class="tag">Harga</span><span class="tag">Data</span></div><p>Harga penutupan yang disesuaikan untuk dividen dan split. Stocktier ETF memakai penutupan disesuaikan (dividen diinvestasikan ulang) untuk tren, return, RSI, dan penyelesaian rekam jejak.</p></div>
+<div class="term" id="g-rangebar"><h2>Bilah rentang referensi</h2><div class="en-name">Reference Range Bar</div><div class="tag-row"><span class="tag">Harga</span><span class="tag">Tampilan</span></div><p>Panduan volatilitas visual di sekitar harga: exit/resistance = penutupan ± clip(2×ATR(14)%, 2%, 12%), zona support = terendah 20 hari hingga lower Bollinger band. Hanya tampilan — tidak dipakai menyelesaikan rekam jejak.</p></div>
+<div class="term" id="g-trackrecord"><h2>Rekam jejak · penyelesaian</h2><div class="en-name">Track Record / Settlement</div><div class="tag-row"><span class="tag">Validasi</span></div><p>Catatan publik snapshot tieri harian yang diselesaikan sebagai hold sederhana: 120 hari bursa untuk ETF biasa, 60 untuk leverage/inverse, pada penutupan disesuaikan. Win rate = porsi return positif; 10% terbawah = rata-rata 10% observasi terlemah. Snapshot harian tumpang tindih dan tidak independen.</p></div>
+<div class="term" id="g-spread"><h2>Spread · slippage</h2><div class="en-name">Bid-Ask Spread / Slippage</div><div class="tag-row"><span class="tag">Transaksi</span></div><p>Spread adalah selisih bid–ask; slippage selisih harga order dan harga eksekusi. Keduanya melebar saat volume tipis atau dekat pembukaan/penutupan. Dana dengan AUM dan nilai transaksi besar lebih diuntungkan.</p></div>
+<div class="term" id="g-assetclass"><h2>Kelas aset (saham AS · internasional · obligasi · komoditas · leverage)</h2><div class="en-name">Asset Class</div><div class="tag-row"><span class="tag">Klasifikasi</span></div><p>Stocktier ETF menilai lima kelas AS (saham AS, saham internasional, obligasi, komoditas, leverage/inverse) dan empat kelas Korea (saham Korea, obligasi &amp; kas, komoditas, leverage/inverse) secara terpisah. Tieri adalah posisi relatif di dalam kelas itu.</p></div>
+<div class="term" id="g-universe"><h2>Universe (cakupan)</h2><div class="en-name">Universe</div><div class="tag-row"><span class="tag">Klasifikasi</span></div><p>Daftar ETF yang dinilai papan: 180 pilihan (120 AS, 60 Korea) yang dipilih berdasarkan AUM, nilai transaksi rata-rata, keseimbangan kategori, dan keterkenalan; skor seleksi 0,5 × z(log AUM) + 0,5 × z(log nilai transaksi 20 hari).</p></div>
+<div class="term" id="g-excess"><h2>Excess return</h2><div class="en-name">Excess Return</div><div class="tag-row"><span class="tag">Sumbu tambahan</span><span class="tag">Data</span></div><p>Return ETF dikurangi return benchmark kelasnya. Rata-rata excess return 10 hari (ex10) dan 20 hari (ex20) menjadi kekuatan relatif (RS), bagian dari tiga sumbu tambahan (1,67% total).</p></div>
+<div class="doc-cta"><a class="primary" href="/etf/methodology/">Metodologi lengkap</a><a href="/etf/guides/">Baca panduan ETF</a><a href="/etf/">ETF</a></div>
+</section>
+<section class="nl-card" aria-label="StockTier Daily newsletter">
+  <div class="nl-eyebrow"><span data-lang="ko">STOCKTIER DAILY</span><span data-lang="en">STOCKTIER DAILY</span><span data-lang="ja">STOCKTIER DAILY</span><span data-lang="zh">STOCKTIER DAILY</span><span data-lang="id">STOCKTIER DAILY</span></div>
+  <h2 class="nl-title"><span data-lang="ko">매일 아침 ETF 티어를 메일로</span><span data-lang="en">ETF tiers in your inbox every morning</span><span data-lang="ja">毎朝、ETFティアをメールで</span><span data-lang="zh">每天早上把ETF分级发到邮箱</span><span data-lang="id">Tieri ETF di email setiap pagi</span></h2>
+  <p class="nl-desc"><span data-lang="ko">S등급 상향·하향과 자산군별 상위 ETF 요약을 무료로 보내드립니다.</span><span data-lang="en">Free daily digest of tier upgrades, downgrades and top ETFs by asset class.</span><span data-lang="ja">Sティアの昇格・降格と資産クラス別トップETFを無料でお届けします。</span><span data-lang="zh">免费发送S级升降级与各资产类别领先ETF摘要。</span><span data-lang="id">Ringkasan gratis kenaikan/penurunan tieri dan ETF teratas per kelas aset.</span></p>
+  <form class="nl-form" action="https://buttondown.com/api/emails/embed-subscribe/stocktierdaily" method="post" target="popupwindow">
+    <input type="email" name="email" required placeholder="Email address" aria-label="Email" autocomplete="email">
+    <input type="hidden" value="1" name="embed">
+    <button type="submit"><span data-lang="ko">무료 구독</span><span data-lang="en">Subscribe free</span><span data-lang="ja">無料購読</span><span data-lang="zh">免费订阅</span><span data-lang="id">Langganan gratis</span></button>
+  </form>
+  <p class="nl-note"><span data-lang="ko">Buttondown으로 발송하며 언제든 구독을 해지할 수 있습니다.</span><span data-lang="en">Delivered via Buttondown. Unsubscribe at any time.</span><span data-lang="ja">Buttondownで配信します。いつでも解除できます。</span><span data-lang="zh">通过Buttondown发送，可随时退订。</span><span data-lang="id">Dikirim via Buttondown. Berhenti berlangganan kapan saja.</span></p>
+</section>
+<div class="rules"><p><span data-lang="ko">모든 점수·등급·참고선은 공개 시세 기반의 정량 참고치이며 매매 추천·투자 자문이 아닙니다. ETF 등급은 자산군 내 상대 위치이고 과거 성과가 미래 수익을 보장하지 않습니다. 레버리지·인버스 ETF는 변동성 감쇠로 장기 보유 시 손실이 커질 수 있습니다.</span><span data-lang="en">All scores, tiers and reference lines are quantitative references based on public price data, not trading recommendations or investment advice. ETF tiers are relative positions inside an asset class and past results do not guarantee future returns. Leveraged and inverse ETFs can suffer large losses from volatility decay.</span><span data-lang="ja">すべてのスコア・ティア・参考線は公開相場に基づく定量参考値であり、売買推奨・投資助言ではありません。ETFティアは資産クラス内の相対位置であり、過去の成果は将来の利益を保証しません。レバレッジ・インバースETFは変動性減価により長期保有で損失が拡大することがあります。</span><span data-lang="zh">本页所有分数、分级与参考线均为基于公开行情的量化参考，不构成买卖建议或投资咨询。ETF分级是资产类别内的相对位置，过往表现不代表未来收益。杠杆及反向ETF可能因波动损耗在长期持有时扩大损失。</span><span data-lang="id">Semua skor, tieri, dan garis referensi adalah acuan kuantitatif berbasis data harga publik, bukan rekomendasi jual-beli atau nasihat investasi. Tieri ETF adalah posisi relatif dalam kelas aset dan kinerja masa lalu tidak menjamin hasil di masa depan. ETF leverage dan inverse dapat merugi besar akibat peluruhan volatilitas.</span></p><p style="opacity:.85"><span data-lang="ko">데이터: Yahoo Finance 일봉 · Yahoo info (US 보수율·배당률) · Naver 통합 API (KR totalFee·dividendYieldTtm)</span><span data-lang="en">Data: Yahoo Finance daily bars · Yahoo info (US netExpenseRatio &amp; dividendYield) · Naver integration API (KR totalFee &amp; dividendYieldTtm)</span><span data-lang="ja">データ: Yahoo Finance 日足 · Yahoo info (US netExpenseRatio・dividendYield) · Naver統合API (KR totalFee・dividendYieldTtm)</span><span data-lang="zh">数据: Yahoo Finance 日线 · Yahoo info (US netExpenseRatio·dividendYield) · Naver 综合API (KR totalFee·dividendYieldTtm)</span><span data-lang="id">Data: Yahoo Finance harian · Yahoo info (US netExpenseRatio &amp; dividendYield) · Naver integration API (KR totalFee &amp; dividendYieldTtm)</span></p></div>
+</main>
+<footer class="foot">
+  <nav class="foot-nav" aria-label="Site links">
+    <a href="/etf/"><span data-lang="ko">ETF 티어</span><span data-lang="en">ETF Tiers</span><span data-lang="ja">ETFティア</span><span data-lang="zh">ETF分级</span><span data-lang="id">Tieri ETF</span></a><span class="fn-dot" aria-hidden="true">·</span><a href="/etf/track-record/"><span data-lang="ko">성적표</span><span data-lang="en">Track Record</span><span data-lang="ja">実績</span><span data-lang="zh">战绩</span><span data-lang="id">Rekam Jejak</span></a><span class="fn-dot" aria-hidden="true">·</span><a href="/etf/calculator/"><span data-lang="ko">계산기·절세</span><span data-lang="en">Calculator · Tax</span><span data-lang="ja">計算機・節税</span><span data-lang="zh">计算器·节税</span><span data-lang="id">Kalkulator · Pajak</span></a><span class="fn-dot" aria-hidden="true">·</span><a href="/etf/methodology/"><span data-lang="ko">산출 방법론</span><span data-lang="en">Methodology</span><span data-lang="ja">算出方法</span><span data-lang="zh">计算方法</span><span data-lang="id">Metodologi</span></a><span class="fn-dot" aria-hidden="true">·</span><a href="/etf/guides/"><span data-lang="ko">ETF 가이드</span><span data-lang="en">ETF Guides</span><span data-lang="ja">ETFガイド</span><span data-lang="zh">ETF指南</span><span data-lang="id">Panduan ETF</span></a><span class="fn-dot" aria-hidden="true">·</span><a href="/etf/glossary/"><span data-lang="ko">용어사전</span><span data-lang="en">Glossary</span><span data-lang="ja">用語集</span><span data-lang="zh">词典</span><span data-lang="id">Glosarium</span></a><span class="fn-dot" aria-hidden="true">·</span><a href="/etf/about/"><span data-lang="ko">소개</span><span data-lang="en">About</span><span data-lang="ja">紹介</span><span data-lang="zh">关于</span><span data-lang="id">Tentang</span></a><span class="fn-dot" aria-hidden="true">·</span><a href="/etf/contact/"><span data-lang="ko">문의</span><span data-lang="en">Contact</span><span data-lang="ja">お問い合わせ</span><span data-lang="zh">联系我们</span><span data-lang="id">Kontak</span></a><span class="fn-dot" aria-hidden="true">·</span><a href="/etf/privacy/"><span data-lang="ko">개인정보처리방침</span><span data-lang="en">Privacy</span><span data-lang="ja">プライバシー</span><span data-lang="zh">隐私政策</span><span data-lang="id">Privasi</span></a><span class="fn-dot" aria-hidden="true">·</span><a href="/"><span data-lang="ko">주식 티어 ↗</span><span data-lang="en">Stock tiers ↗</span><span data-lang="ja">株式ティア ↗</span><span data-lang="zh">股票分级 ↗</span><span data-lang="id">Tieri saham ↗</span></a><span class="fn-dot" aria-hidden="true">·</span><a href="https://x.com/Stocktierglobal" target="_blank" rel="noopener noreferrer">𝕏 @Stocktierglobal</a>
+  </nav>
+  <p class="disclaimer">© 2026 Stocktier Global · Stocktier ETF · stocktierglobal.com/etf/</p>
+</footer>
+</div>
+</body>
+</html>

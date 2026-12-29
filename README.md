@@ -10,7 +10,7 @@
 
 ## Stocktier ETF (`/etf/`)
 
-`https://stocktierglobal.com/etf/` — 🇺🇸 미국 250 + 🇰🇷 한국 100 = 350개 ETF를 **자산군 내 상대평가**(v8 TrendFlow 변형 A 95:5)로 매일 S·A·B·C 등급화하는 라이트 화이트 톤 ETF 보드. `/etf/calculator/`에는 적립식 복리·배당 재투자·절세 계좌 시뮬레이터와 한국·미국·일본·캐나다 절세 계좌 가이드를 제공한다(`etf_calc.py` · `site/etf/assets/calculator.{css,js}`). 파일: `stocktier/etf_universe.py` · `etf_run.py` · `etf_tracker.py` · `etf_build.py` · `etf_calc.py` · `site/etf/`(홈 · 상세 350 · 성적표 · 계산기 · assets).
+`https://stocktierglobal.com/etf/` — 🇺🇸 미국 120 + 🇰🇷 한국 60 = 180개 ETF를 **자산군 내 상대평가**(v8 TrendFlow 변형 A 95:5)로 매일 S·A·B·C 등급화하는 라이트 화이트 톤 ETF 보드. `/etf/calculator/`에는 적립식 복리·배당 재투자·절세 계좌 시뮬레이터와 한국·미국·일본·캐나다 절세 계좌 가이드를 제공한다(`etf_calc.py` · `site/etf/assets/calculator.{css,js}`). 파일: `stocktier/etf_universe.py` · `etf_run.py` · `etf_tracker.py` · `etf_build.py` · `etf_calc.py` · `site/etf/`(홈 · 상세 180 · 성적표 · 계산기 · assets).
 
 ## 리포지토리 구조
 

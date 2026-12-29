@@ -45,6 +45,57 @@
     sset: function (k, v) { try { sessionStorage.setItem(k, v); } catch (e) {} }
   };
 
+  /* ================= theme (shared localStorage stg_theme with the ETF site) ================= */
+  var THEME_KEY = 'stg_theme';
+  function curTheme() { return document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark'; }
+  function syncThemeUi() {
+    var t0 = curTheme();
+    var ico = t0 === 'dark' ? '☀️' : '🌙';
+    var lab = state && state.lang === 'ko' ? (t0 === 'dark' ? '라이트 테마로 전환' : '다크 테마로 전환') : (t0 === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
+    var bs = document.querySelectorAll('[data-theme-toggle]');
+    for (var i = 0; i < bs.length; i++) {
+      bs[i].innerHTML = '<span class="tt-ico" aria-hidden="true">' + ico + '</span>';
+      bs[i].setAttribute('aria-label', lab); bs[i].setAttribute('title', lab);
+    }
+    try { var mc = document.querySelector('meta[name="theme-color"]'); if (mc) mc.setAttribute('content', t0 === 'light' ? '#F5F2EB' : '#090A0D'); } catch (e) {}
+  }
+  function applyTheme(th, persist) {
+    th = th === 'light' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', th);
+    if (persist) store.set(THEME_KEY, th);
+    syncThemeUi();
+    try { window.dispatchEvent(new CustomEvent('stg-theme', { detail: th })); } catch (e) {}
+  }
+  function toggleTheme() {
+    var next = curTheme() === 'dark' ? 'light' : 'dark';
+    applyTheme(next, true);
+    try { if (typeof window.gtag === 'function') window.gtag('event', 'theme_toggle', { theme: next }); } catch (e) {}
+  }
+
+  /* ================= official circular logo for the PNG scorecard (/logo.png, vector fallback) ================= */
+  var SC_LOGO = new Image();
+  var SC_LOGO_OK = false;
+  SC_LOGO.onload = function () { SC_LOGO_OK = true; };
+  SC_LOGO.src = '/logo.png';
+  function logoReady() { return SC_LOGO_OK && SC_LOGO.naturalWidth > 0; }
+  function ensureLogo(cb) {
+    if (logoReady() || SC_LOGO.complete) { cb(); return; }
+    var done = false;
+    function fin() { if (done) return; done = true; cb(); }
+    try { SC_LOGO.addEventListener('load', fin); SC_LOGO.addEventListener('error', fin); } catch (e) {}
+    setTimeout(fin, 1500);
+  }
+  function drawLogoMark(ctx, x, y, size) {
+    if (logoReady()) {
+      ctx.save();
+      ctx.beginPath(); ctx.arc(x + size / 2, y + size / 2, size / 2, 0, Math.PI * 2); ctx.closePath(); ctx.clip();
+      ctx.drawImage(SC_LOGO, x, y, size, size);
+      ctx.restore();
+      return true;
+    }
+    return false;
+  }
+
   /* ================= i18n ================= */
   var I18N = {
     ko: {
@@ -816,7 +867,7 @@
   var autoMarket = detectGeoMarket() || detectBrowserMarket() || detectTimezoneMarket() || DEFAULT_LOCALE.country;
   if (ORDER.indexOf(autoMarket) < 0) autoMarket = ORDER.indexOf(DEFAULT_LOCALE.country) >= 0 ? DEFAULT_LOCALE.country : ORDER[0];
   var initCountry = (sMarket && ORDER.indexOf(sMarket) >= 0) ? sMarket : autoMarket;
-  var initLang = hasSavedLang ? sLang : (LANGS.indexOf(browserLoc.lang) >= 0 ? browserLoc.lang : DEFAULT_LOCALE.lang);
+  var initLang = hasSavedLang ? sLang : DEFAULT_LOCALE.lang;
   autoHant = !!browserLoc.hant;
   var state = {
     country: initCountry,
@@ -1202,10 +1253,11 @@
   function renderLoading() {
     var sec = $('moversSection'); if (sec) sec.innerHTML = '';
     var rl = $('resultLine'); if (rl) rl.textContent = '';
-    var b = $('board'); if (b) b.innerHTML = '<div class="no-result" role="status">' + esc(t('loading_market')) + '</div>';
+    var b = $('board'); if (b) b.innerHTML = '<div class="no-result ld-box" role="status"><img class="ld-logo" src="/logo.png" alt="" width="60" height="60" decoding="async"><span>' + esc(t('loading_market')) + '</span></div>';
   }
   function renderHeader() {
     document.documentElement.lang = state.lang;
+    try { syncThemeUi(); } catch (e) {}
     var cs = $('countrySwitch'); cs.innerHTML = '';
     var order = COUNTRY_ORDER.filter(function (k) { return ORDER.indexOf(k) >= 0; });
     // 정의되지 않은 새 시장이 데이터에 생기면 뒤에 붙여서라도 노출한다
@@ -1728,9 +1780,14 @@
     var el = $('mainNav'); if (!el) return;
     var mini = isMiniHost();
     var q = '?lang=' + state.lang + (useHant() ? '&hant=1' : '');
+    var bs = $('brandEtf');
+    if (bs) {
+      var bt = $('brandEtfTxt'); if (bt) bt.textContent = t('nav_etf');
+      bs.setAttribute('href', (mini ? SITE_ORIGIN + 'etf/' : 'etf/') + q);
+      bs.setAttribute('aria-label', 'Stocktier ETF — ' + t('nav_etf'));
+    }
     var items = [
       { key: 'nav_board', href: mini ? '#' : 'index.html', cur: true },
-      { key: 'nav_etf', href: (mini ? SITE_ORIGIN + 'etf/' : 'etf/') + q },
       { key: 'nav_track_record', href: 'track-record/' + q, foot: 'track-record' },
       { key: 'nav_guides', href: 'guides/' + q, foot: 'guides' },
       { key: 'nav_methodology', href: 'methodology/' + q, foot: 'methodology' },
@@ -3300,15 +3357,20 @@
 
     var m = plan.m;
 
-    /* ---- header ---- */
-    rr(ctx, PAD, 36, 34, 34, 9); ctx.fillStyle = '#FACC15'; ctx.fill();
-    ctx.fillStyle = '#0B0C10';
-    rr(ctx, PAD + 5, 55, 5, 10, 1.5); ctx.fill(); rr(ctx, PAD + 14.5, 48, 5, 17, 1.5); ctx.fill(); rr(ctx, PAD + 24, 41, 5, 24, 1.5); ctx.fill();
+    /* ---- header (official circular logo /logo.png · vector fallback on load failure) ---- */
+    var logoSize = 38, logoX = PAD, logoY = 33;
+    var logoDrawn = drawLogoMark(ctx, logoX, logoY, logoSize);
+    if (!logoDrawn) {
+      rr(ctx, PAD, 36, 34, 34, 9); ctx.fillStyle = '#FACC15'; ctx.fill();
+      ctx.fillStyle = '#0B0C10';
+      rr(ctx, PAD + 5, 55, 5, 10, 1.5); ctx.fill(); rr(ctx, PAD + 14.5, 48, 5, 17, 1.5); ctx.fill(); rr(ctx, PAD + 24, 41, 5, 24, 1.5); ctx.fill();
+    }
+    var brandX = PAD + logoSize + 10;
     ctx.textAlign = 'left'; ctx.fillStyle = '#F8FAFC'; ctx.font = '900 25px ' + FONT;
-    ctx.fillText('STOCKTIER', PAD + 46, 63);
+    ctx.fillText('STOCKTIER', brandX, 63);
     var wStock = ctx.measureText('STOCKTIER').width;
     ctx.fillStyle = '#FACC15'; ctx.font = '900 17px ' + MONO;
-    spaced(ctx, 'GLOBAL', PAD + 46 + wStock + 12, 62, 2.5);
+    spaced(ctx, 'GLOBAL', brandX + wStock + 12, 62, 2.5);
     ctx.textAlign = 'right'; ctx.fillStyle = '#94A3B8'; ctx.font = '700 22px ' + MONO;
     ctx.fillText((s.exchange || '').toUpperCase() + ' · ' + s.ticker, W - PAD, 63);
     ctx.strokeStyle = 'rgba(255,255,255,.10)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(PAD, 88); ctx.lineTo(W - PAD, 88); ctx.stroke();
@@ -4438,24 +4500,26 @@
   function exportPNG() {
     var d = state.detail; if (!d) return;
     var s = BY[d.mk][d.ticker]; if (!s) return;
-    try {
-      drawScorecard(s);
-      var url = $('pngCanvas').toDataURL('image/png');
-      var a = $('downloadLink');
-      a.href = url;
-      a.download = 'StocktierGlobal_' + s.ticker + '_' + s.base_date + '.png';
+    ensureLogo(function () {
       try {
-        if (typeof window.gtag === 'function') {
-          window.gtag('event', 'download_scorecard', {
-            ticker: s && s.ticker ? s.ticker : '',
-            market: s && s.market_key ? s.market_key : (d.mk || ''),
-            kind: 'png'
-          });
-        }
-      } catch (eG) {}
-      a.click();
-      toast(t('toast_saved'));
-    } catch (e) { toast(t('err_network')); }
+        drawScorecard(s);
+        var url = $('pngCanvas').toDataURL('image/png');
+        var a = $('downloadLink');
+        a.href = url;
+        a.download = 'StocktierGlobal_' + s.ticker + '_' + s.base_date + '.png';
+        try {
+          if (typeof window.gtag === 'function') {
+            window.gtag('event', 'download_scorecard', {
+              ticker: s && s.ticker ? s.ticker : '',
+              market: s && s.market_key ? s.market_key : (d.mk || ''),
+              kind: 'png'
+            });
+          }
+        } catch (eG) {}
+        a.click();
+        toast(t('toast_saved'));
+      } catch (e) { toast(t('err_network')); }
+    });
   }
 
   /* ================= events / init ================= */
@@ -4639,6 +4703,9 @@
     bindCommunityEvents();
   }
   function init() {
+    syncThemeUi();
+    var tBtn = document.getElementById('themeToggle');
+    if (tBtn) tBtn.addEventListener('click', toggleTheme);
     bindStatic();
     initPWA();
     var q = parseQuery();

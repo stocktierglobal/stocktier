@@ -69,6 +69,9 @@ FAVICON = ('<link rel="icon" href="/favicon.ico" sizes="any">\n'
            '<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">\n'
            '<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">\n'
            '<link rel="manifest" href="/manifest.webmanifest">')
+THEME_EARLY = ("<script>(function(){try{var t=localStorage.getItem('stg_theme');"
+               "var d=document.documentElement.getAttribute('data-theme-default')||'dark';"
+               "document.documentElement.setAttribute('data-theme',(t==='light'||t==='dark')?t:d);}catch(e){}})();</script>")
 BRAND_MARK = ('<span class="brand-mark has-logo" aria-hidden="true">'
               '<img src="/logo.png" alt="" width="30" height="30" decoding="async"></span>')
 
@@ -487,9 +490,9 @@ def header_html(prefix, active=None):
       {BRAND_MARK}
       <span class="brand-text"><span class="wordmark"><span class="wm-main">STOCKTIER</span><span class="wm-global">GLOBAL</span></span><span class="site-url">stocktierglobal.com</span></span>
     </a>
+    <a class="brand-switch has-id" href="{prefix}etf/" aria-label="Stocktier ETF — ETF tier board"><span data-lang="ko">ETF 티어</span><span data-lang="en">ETF tiers</span><span data-lang="ja">ETFティア</span><span data-lang="zh">ETF分级</span><span data-lang="id">Tieri ETF</span><span class="ar" aria-hidden="true">↗</span></a>
     <nav class="site-nav" aria-label="Site menu" data-aria-ko="사이트 메뉴" data-aria-en="Site menu">
       {nav("board", prefix + "index.html")}
-      {nav("etf", prefix + "etf/")}
       {tr_link}
       {nav("guides", prefix + "guides/")}
       {nav("methodology", prefix + "methodology/")}
@@ -505,6 +508,7 @@ def header_html(prefix, active=None):
       <button type="button" class="hant-btn" data-set-hant="1" aria-pressed="false" title="繁體中文">繁</button>
       <button type="button" data-set-lang="id" aria-pressed="false">ID</button>
     </div>
+    <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch theme" title="Switch theme"><span class="tt-ico" aria-hidden="true">☀️</span></button>
   </div>
 </header>'''
 
@@ -1449,32 +1453,32 @@ def stock_page(s, mk, meta, stocks):
         if len(desc[lg]) > 300:
             desc[lg] = desc[lg][:297] + "…"
     canonical = f"{DOMAIN}/{dir_}/{ticker}/"
-    # OG/Twitter — 시장 언어 우선: KR=한국어, JP=日本語, HK=繁體中文, TW=中文, 그 외=영어
-    og_lang = {"KR": "ko", "JP": "ja", "HK": "zh", "TW": "zh"}.get(mk, "en")
-    og_title = title[og_lang]
-    og_desc = desc[og_lang]
-    og_locale = {"ko": "ko_KR", "ja": "ja_JP", "zh": ("zh_HK" if mk == "HK" else "zh_CN")}.get(og_lang, "en_US")
-    og_alts = [x for x in ("en_US", "ko_KR", "ja_JP", "zh_CN") if not x.startswith(og_locale.split("_")[0])][:3]
+    # OG/Twitter — global English default (en_US) for every market; KO/JA/ZH content stays in the page spans
+    og_lang = "en"
+    og_title = title["en"]
+    og_desc = desc["en"]
+    og_locale = "en_US"
+    og_alts = ["ko_KR", "ja_JP", "zh_CN"]
     og_image = DOMAIN + "/og-cover.png"
-    og_image_alt = f'{nm[og_lang]} ({ticker}) {grade} · {score} — {ui(mk, og_lang)["og_alt"]}'
+    og_image_alt = f'{nm["en"]} ({ticker}) {grade} · {score} — {ui(mk, "en")["og_alt"]}'
     ld = {
         "@context": "https://schema.org",
         "@type": "WebPage",
-        "name": title["ko"],
-        "description": desc["ko"],
+        "name": title["en"],
+        "description": desc["en"],
         "url": canonical,
-        "inLanguage": ["ko", "en", "ja", "zh"],
+        "inLanguage": ["en", "ko", "ja", "zh"],
         "dateModified": base_date,
         "isPartOf": {"@type": "WebSite", "name": "Stocktier Global", "url": DOMAIN + "/"},
-        "about": {"@type": "Thing", "name": f'{nm["ko"]} ({ticker})'},
+        "about": {"@type": "Thing", "name": f'{nm["en"]} ({ticker})'},
     }
     bc = {
         "@context": "https://schema.org",
         "@type": "BreadcrumbList",
         "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "Stocktier Global", "item": DOMAIN + "/"},
-            {"@type": "ListItem", "position": 2, "name": f'{market_l["ko"]} ({mk})', "item": f"{DOMAIN}/?market={dir_}"},
-            {"@type": "ListItem", "position": 3, "name": f'{nm["ko"]} ({ticker})', "item": canonical},
+            {"@type": "ListItem", "position": 2, "name": f'{market_l["en"]} ({mk})', "item": f"{DOMAIN}/?market={dir_}"},
+            {"@type": "ListItem", "position": 3, "name": f'{nm["en"]} ({ticker})', "item": canonical},
         ],
     }
 
@@ -1495,16 +1499,17 @@ def stock_page(s, mk, meta, stocks):
     quiet = sp_raw({lg: ui(mk, lg)["quiet"].format(date=base_date) for lg in LANGS4})
 
     html_doc = f'''<!DOCTYPE html>
-<html lang="ko">
+<html lang="en" data-theme="dark" data-theme-default="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#090A0D">
+{THEME_EARLY}
 {GA4_BLOCK}
 {ADSENSE_BLOCK}
-<title data-ko="{e(title["ko"])}" data-en="{e(title["en"])}" data-ja="{e(title["ja"])}" data-zh="{e(title["zh"])}">{e(title["ko"])}</title>
-<meta name="description" content="{e(desc["ko"])}" data-ko="{e(desc["ko"])}" data-en="{e(desc["en"])}" data-ja="{e(desc["ja"])}" data-zh="{e(desc["zh"])}">
+<title data-ko="{e(title["ko"])}" data-en="{e(title["en"])}" data-ja="{e(title["ja"])}" data-zh="{e(title["zh"])}">{e(title["en"])}</title>
+<meta name="description" content="{e(desc["en"])}" data-ko="{e(desc["ko"])}" data-en="{e(desc["en"])}" data-ja="{e(desc["ja"])}" data-zh="{e(desc["zh"])}">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="{e(canonical)}">
 <meta property="og:type" content="article">
@@ -1605,8 +1610,8 @@ def stock_page(s, mk, meta, stocks):
     return {
         "html": html_doc,
         "canonical": canonical,
-        "title": title["ko"],
-        "description": desc["ko"],
+        "title": title["en"],
+        "description": desc["en"],
         "path": os.path.join(SITE, dir_, ticker, "index.html"),
         "url": canonical,
     }
@@ -1639,11 +1644,21 @@ def build_sitemap(pages, guide_urls=None, etf_urls=None):
     entries.append((TRACK_RECORD_URL, home_lastmod, "daily", "0.9"))
     for gu in (guide_urls or []):
         entries.append((gu, home_lastmod, "monthly", "0.8" if gu.endswith("/guides/") else "0.75"))
+    etf_doc_freq = {
+        DOMAIN + "/etf/methodology/": ("monthly", "0.7"),
+        DOMAIN + "/etf/guides/": ("monthly", "0.7"),
+        DOMAIN + "/etf/glossary/": ("monthly", "0.6"),
+        DOMAIN + "/etf/about/": ("monthly", "0.5"),
+        DOMAIN + "/etf/contact/": ("yearly", "0.4"),
+        DOMAIN + "/etf/privacy/": ("yearly", "0.3"),
+    }
     for eu in (etf_urls or []):
         if eu in (DOMAIN + "/etf/", DOMAIN + "/etf/track-record/"):
             freq, pri = "daily", "0.8"
         elif eu == DOMAIN + "/etf/calculator/":
             freq, pri = "monthly", "0.75"
+        elif eu in etf_doc_freq:
+            freq, pri = etf_doc_freq[eu]
         else:
             freq, pri = "weekly", "0.6"
         entries.append((eu, home_lastmod, freq, pri))
@@ -1877,6 +1892,18 @@ def validate_site(data, pages, sitemap_urls, guide_res=None, etf_urls=None):
         f"HK 번체 본문 {len([p for p in pages if '/hk/' in p['url']]) - len(bad_hant)}/{len([p for p in pages if '/hk/' in p['url']])}"
         + (f" · 이상 {bad_ja[:2] + bad_hant[:2]}" if (bad_ja or bad_hant) else ""))
     add("메인 앱 CTA 링크", not bad_cta, f"{len(pages) - len(bad_cta)}/{len(pages)} 포함")
+    bad_en_default = []
+    for p in pages:
+        if not os.path.exists(p["path"]):
+            continue
+        tx = open(p["path"], encoding="utf-8").read()
+        if ('<html lang="en" data-theme="dark" data-theme-default="dark">' not in tx
+                or 'property="og:locale" content="en_US"' not in tx
+                or 'data-theme-toggle' not in tx):
+            bad_en_default.append(p["url"])
+    add("종목 페이지 영어(en) 기본 + 테마 토글 (html lang=en · OG en_US · data-theme-toggle)", not bad_en_default,
+        f"{len(pages) - len(bad_en_default)}/{len(pages)}" + (f" · 이상 {bad_en_default[:3]}" if bad_en_default else ""))
+
     add("GA4 태그 삽입(종목 페이지 · G-6FMZCMGSNY)", not bad_ga,
         f"{len(pages) - len(bad_ga)}/{len(pages)} 페이지에 블록 정확히 1개" + (f", 이상 {bad_ga[:3]}" if bad_ga else ""))
     add("AdSense 스크립트 삽입(종목 페이지 · ca-pub-5013525445530690)", not bad_ads,

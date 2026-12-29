@@ -13,21 +13,80 @@
   var GRADE_COLOR = { S: '#C99A2E', A: '#159577', B: '#3E6BDE', C: '#C94054' };
   var GRADE_BG = { S: '#FCF3D9', A: '#DBF3EA', B: '#E2EBFF', C: '#FCE4E7' };
 
+  /* ================= theme (shared 'stg_theme' with the main site) ================= */
+  var THEME_KEY = 'stg_theme';
+  var SC_LOGO = new Image();
+  var SC_LOGO_OK = false;
+  SC_LOGO.onload = function () { SC_LOGO_OK = true; };
+  SC_LOGO.src = '/logo.png';
+  function logoReady() { return SC_LOGO_OK && SC_LOGO.naturalWidth > 0; }
+  function ensureLogo(cb) {
+    if (logoReady() || SC_LOGO.complete) { cb(); return; }
+    var done = false;
+    function fin() { if (done) return; done = true; cb(); }
+    try { SC_LOGO.addEventListener('load', fin); SC_LOGO.addEventListener('error', fin); } catch (e) {}
+    setTimeout(fin, 1500);
+  }
+  function curTheme() { return document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light'; }
+  function syncThemeUi() {
+    var t0 = curTheme();
+    var ico = t0 === 'dark' ? '☀️' : '🌙';
+    var lab = t0 === 'dark' ? t('theme_to_light') : t('theme_to_dark');
+    var bs = document.querySelectorAll('[data-theme-toggle]');
+    for (var i = 0; i < bs.length; i++) {
+      bs[i].innerHTML = '<span class="tt-ico" aria-hidden="true">' + ico + '</span>';
+      bs[i].setAttribute('aria-label', lab); bs[i].setAttribute('title', lab);
+    }
+    try { var mc = document.querySelector('meta[name="theme-color"]'); if (mc) mc.setAttribute('content', t0 === 'dark' ? '#090A0D' : '#F5F2EB'); } catch (e) {}
+  }
+  function applyTheme(th, persist) {
+    th = th === 'dark' ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', th);
+    if (persist) { try { localStorage.setItem(THEME_KEY, th); } catch (e) {} }
+    syncThemeUi();
+    try { document.dispatchEvent(new CustomEvent('stg-theme', { detail: th })); } catch (e) {}
+  }
+  function toggleTheme() {
+    var next = curTheme() === 'dark' ? 'light' : 'dark';
+    applyTheme(next, true);
+    gtagEvent('theme_toggle', { theme: next });
+  }
+  function wireTheme() {
+    var bs = document.querySelectorAll('[data-theme-toggle]');
+    for (var i = 0; i < bs.length; i++) {
+      if (bs[i]._wt) continue; bs[i]._wt = 1;
+      bs[i].addEventListener('click', toggleTheme);
+    }
+    syncThemeUi();
+  }
+  function drawLogoMark(ctx, x, y, size) {
+    if (logoReady()) {
+      ctx.save();
+      ctx.beginPath(); ctx.arc(x + size / 2, y + size / 2, size / 2, 0, Math.PI * 2); ctx.closePath(); ctx.clip();
+      ctx.drawImage(SC_LOGO, x, y, size, size);
+      ctx.restore();
+      return true;
+    }
+    return false;
+  }
+
   /* ================= i18n ================= */
   var I18N = {
     ko: {
       nav_board: 'ETF 티어', nav_track: '성적표', nav_calc: '계산기·절세', nav_main: '본 사이트 ↗',
       hero_kicker: 'STOCKTIER ETF · GLOBAL ETF TIER BOARD',
       hero_title: '글로벌 ETF 정량 티어보드',
-      hero_lead: '미국 250 · 한국 100 대표 ETF를 자산군별로 같은 v8 TrendFlow 변형 A(95:5) 기준으로 채점해 매일 S·A·B·C 등급으로 정리합니다. 등급은 절대 수익률이 아니라 같은 자산군 안에서의 상대 위치입니다.',
+      hero_lead: '미국 120 · 한국 60 대표 ETF를 자산군별로 같은 v8 TrendFlow 변형 A(95:5) 기준으로 채점해 매일 S·A·B·C 등급으로 정리합니다. 등급은 절대 수익률이 아니라 같은 자산군 안에서의 상대 위치입니다.',
       asof: '기준일 {d} · 갱신 {t}',
-      pill_universe: 'US 250 · KR 100', pill_model: 'v8 TrendFlow 변형 A · 95:5', pill_rel: '자산군 내 상대 등급', pill_horizon: '성적표 120일 보유 · 레버리지 60일',
+      pill_universe: 'US 120 · KR 60', pill_model: 'v8 TrendFlow 변형 A · 95:5', pill_rel: '자산군 내 상대 등급', pill_horizon: '성적표 120일 보유 · 레버리지 60일',
       tab_soon: '준비 중',
       idx_title: '시장 지수 추세 등급',
       grp_all: '전체 자산군',
       search_ph: '티커·ETF 이름 검색',
       grade_all: '전체',
       sort_score: '점수 높은 순', sort_aum: '순자산 큰 순', sort_change: '등락률 높은 순', sort_name: '티커순',
+      sp_aum: '순자산', sp_score: '점수', sp_change: '등락률', x_sort: '정렬',
+      bs_bond_relative: '채권형 상대', bs_commodity_risk: '원자재 주의', bs_leverage_risk: '레버리지 주의', bs_leverage_cap: '최대 B', bs_captured: 'B상한',
       dist_title: '오늘의 등급 분포', dist_note: '자산군 내 상대 등급',
       movers_title: '등급 변동', movers_sub: '전일(T-1) 대비 등급이 바뀐 ETF', movers_empty: '전일 대비 등급이 바뀐 ETF가 없습니다.',
       result_all: '전체 {n}종목', result_shown: '{n}종목 표시', no_result: '검색 결과가 없어요. 티커나 ETF 이름을 확인해 주세요.',
@@ -67,21 +126,31 @@
       tr_col_date: '신호일', tr_col_ticker: '티커', tr_col_name: '이름', tr_col_entry: '진입가', tr_col_due: '만기 기준일', tr_col_exit: '청산가', tr_col_ret: '수익률', tr_col_status: '상태', tr_col_left: '남은 거래일',
       tr_status_open: '진행 중', tr_status_closed: '만기', tr_no_rows: '기록이 없습니다.', tr_show: '{n}건 표시', tr_prev: '이전', tr_next: '다음',
       tr_note: '진행 중 수익률은 최신 종가 기준 평가손익(참고)입니다. 등급표의 관측은 매일 스냅샷이 겹쳐 있어 서로 독립이 아닙니다. 레버리지·인버스는 60거래일 기준만 집계합니다.',
-      tr_both: '전체 시장', tr_mkt_us: '미국', tr_mkt_kr: '한국'
+      tr_both: '전체 시장', tr_mkt_us: '미국', tr_mkt_kr: '한국',
+      theme_to_light: '라이트 테마로 전환', theme_to_dark: '다크 테마로 전환',
+      tr_st_new: '신규', tr_st_win: 'WIN', tr_st_loss: 'LOSS', tr_st_expired: '만료', tr_st_col: '상태',
+      tr_chart_group: '자산군별', tr_chart_grade: '등급별', tr_chart_market: '시장별',
+      tr_mode_settled: '만기 정산 (120일 / 60일)', tr_mode_open: '진행 중 평가',
+      tr_search_ph: '티커·ETF 이름 검색', tr_sort_label: '정렬',
+      tr_sort_ret_desc: '수익률 높은 순', tr_sort_ret_asc: '수익률 낮은 순', tr_sort_date_desc: '최신순', tr_sort_score_desc: '점수 높은 순', tr_sort_ticker: '티커 알파벳순',
+      tr_all: '전체', tr_filter_grade: '등급', tr_filter_market: '시장', tr_reset: '필터 초기화',
+      tr_more: '더 보기', tr_count: '{shown} / {total}건 표시', tr_days_left: '{n}일 남음', tr_horizon: '{n}거래일 보유', tr_col_open_avg: '진행 평가', tr_kpi_open_avg: '진행 중 평균 수익률',
     },
     en: {
       nav_board: 'ETF Tiers', nav_track: 'Track Record', nav_calc: 'Calculator · Tax', nav_main: 'Main site ↗',
       hero_kicker: 'STOCKTIER ETF · GLOBAL ETF TIER BOARD',
       hero_title: 'Global ETF Quantitative Tier Board',
-      hero_lead: '250 US and 100 Korean ETFs scored every day with the same v8 TrendFlow variant A (95:5) engine within each asset class. A tier is a relative position inside its own asset class, not an absolute return forecast.',
+      hero_lead: '120 US and 60 Korean ETFs scored every day with the same v8 TrendFlow variant A (95:5) engine within each asset class. A tier is a relative position inside its own asset class, not an absolute return forecast.',
       asof: 'As of {d} · updated {t}',
-      pill_universe: 'US 250 · KR 100', pill_model: 'v8 TrendFlow variant A · 95:5', pill_rel: 'Asset-class relative', pill_horizon: 'Track record: 120-day hold · leverage 60-day',
+      pill_universe: 'US 120 · KR 60', pill_model: 'v8 TrendFlow variant A · 95:5', pill_rel: 'Asset-class relative', pill_horizon: 'Track record: 120-day hold · leverage 60-day',
       tab_soon: 'soon',
       idx_title: 'Market index trend tiers',
       grp_all: 'All asset classes',
       search_ph: 'Search ticker or ETF name',
       grade_all: 'All',
       sort_score: 'Highest score', sort_aum: 'Largest AUM', sort_change: 'Top gainers', sort_name: 'Ticker',
+      sp_aum: 'AUM', sp_score: 'Score', sp_change: 'Change', x_sort: 'Sort',
+      bs_bond_relative: 'Bond-relative', bs_commodity_risk: 'Commodity risk', bs_leverage_risk: 'Leverage risk', bs_leverage_cap: 'Max B', bs_captured: 'B cap',
       dist_title: 'Today\'s tier distribution', dist_note: 'asset-class relative',
       movers_title: 'Tier movers', movers_sub: 'ETFs whose tier changed vs the previous close (T-1)', movers_empty: 'No tier changes versus the previous close.',
       result_all: 'All {n} ETFs', result_shown: '{n} shown', no_result: 'No results. Check the ticker or ETF name.',
@@ -121,22 +190,32 @@
       tr_col_date: 'Signal date', tr_col_ticker: 'Ticker', tr_col_name: 'Name', tr_col_entry: 'Entry', tr_col_due: 'Due date', tr_col_exit: 'Exit', tr_col_ret: 'Return', tr_col_status: 'Status', tr_col_left: 'Days left',
       tr_status_open: 'Open', tr_status_closed: 'Settled', tr_no_rows: 'No records yet.', tr_show: '{n} shown', tr_prev: 'Prev', tr_next: 'Next',
       tr_note: 'Open returns are mark-to-market against the latest close (reference only). Daily snapshots overlap and are not independent. Leveraged/inverse ETFs are counted on the 60-day rule only.',
-      tr_both: 'All markets', tr_mkt_us: 'US', tr_mkt_kr: 'KR'
+      tr_both: 'All markets', tr_mkt_us: 'US', tr_mkt_kr: 'KR',
+      theme_to_light: 'Switch to light theme', theme_to_dark: 'Switch to dark theme',
+      tr_st_new: 'New', tr_st_win: 'WIN', tr_st_loss: 'LOSS', tr_st_expired: 'Expired', tr_st_col: 'Status',
+      tr_chart_group: 'By asset class', tr_chart_grade: 'By tier', tr_chart_market: 'By market',
+      tr_mode_settled: 'Settled (120D / 60D)', tr_mode_open: 'Open (mark-to-market)',
+      tr_search_ph: 'Search ticker or ETF name', tr_sort_label: 'Sort',
+      tr_sort_ret_desc: 'Return: high to low', tr_sort_ret_asc: 'Return: low to high', tr_sort_date_desc: 'Newest first', tr_sort_score_desc: 'Score: high to low', tr_sort_ticker: 'Ticker A–Z',
+      tr_all: 'All', tr_filter_grade: 'Tier', tr_filter_market: 'Market', tr_reset: 'Reset filters',
+      tr_more: 'Show more', tr_count: '{shown} of {total} shown', tr_days_left: '{n} days left', tr_horizon: '{n}D hold', tr_col_open_avg: 'Open avg', tr_kpi_open_avg: 'Open avg return',
     }
   };
   I18N.ja = {
     nav_board: 'ETFティア', nav_track: '実績', nav_calc: '計算機・節税', nav_main: '本サイト ↗',
     hero_kicker: 'STOCKTIER ETF · GLOBAL ETF TIER BOARD',
     hero_title: 'グローバルETF定量ティアボード',
-    hero_lead: '米国250・韓国100の代表的ETFを資産クラスごとに同じ v8 TrendFlow 変形A(95:5) で採点し、毎日 S・A・B・C に整理します。ティアは絶対リターンではなく同じ資産クラス内の相対位置です。',
+    hero_lead: '米国120・韓国60の代表的ETFを資産クラスごとに同じ v8 TrendFlow 変形A(95:5) で採点し、毎日 S・A・B・C に整理します。ティアは絶対リターンではなく同じ資産クラス内の相対位置です。',
     asof: '基準日 {d} · 更新 {t}',
-    pill_universe: 'US 250 · KR 100', pill_model: 'v8 TrendFlow 変形A · 95:5', pill_rel: '資産クラス内相対評価', pill_horizon: '実績 120日保有 · レバレッジ60日',
+    pill_universe: 'US 120 · KR 60', pill_model: 'v8 TrendFlow 変形A · 95:5', pill_rel: '資産クラス内相対評価', pill_horizon: '実績 120日保有 · レバレッジ60日',
     tab_soon: '準備中',
     idx_title: '市場指数のトレンド評価',
     grp_all: '全資産クラス',
     search_ph: 'ティッカー・ETF名で検索',
     grade_all: 'すべて',
     sort_score: 'スコア順', sort_aum: '純資産順', sort_change: '上昇率順', sort_name: 'ティッカー順',
+    sp_aum: '純資産', sp_score: 'スコア', sp_change: '騰落率', x_sort: '並び替え',
+    bs_bond_relative: '債券内相対', bs_commodity_risk: 'コモディティ注意', bs_leverage_risk: 'レバレッジ注意', bs_leverage_cap: '上限B', bs_captured: 'B上限',
     dist_title: '本日のティア分布', dist_note: '資産クラス内相対評価',
     movers_title: 'ティア変動', movers_sub: '前日(T-1)終値からティアが変わったETF', movers_empty: '前日比でティアが変わったETFはありません。',
     result_all: '全{n}銘柄', result_shown: '{n}銘柄表示', no_result: '検索結果がありません。ティッカーやETF名を確認してください。',
@@ -176,21 +255,31 @@
     tr_col_date: 'シグナル日', tr_col_ticker: 'ティッカー', tr_col_name: '名称', tr_col_entry: 'エントリー', tr_col_due: '満了基準日', tr_col_exit: '清算価格', tr_col_ret: 'リターン', tr_col_status: '状態', tr_col_left: '残り取引日',
     tr_status_open: '進行中', tr_status_closed: '満了', tr_no_rows: '記録がありません。', tr_show: '{n}件表示', tr_prev: '前へ', tr_next: '次へ',
     tr_note: '進行中のリターンは最新終値基準の評価損益（参考）です。ティア表の観測は毎日のスナップショットが重複しており独立ではありません。レバレッジ・インバースは60取引日基準のみ集計します。',
-    tr_both: '全市場', tr_mkt_us: '米国', tr_mkt_kr: '韓国'
+    tr_both: '全市場', tr_mkt_us: '米国', tr_mkt_kr: '韓国',
+    theme_to_light: 'ライトテーマに切替', theme_to_dark: 'ダークテーマに切替',
+    tr_st_new: '新規', tr_st_win: 'WIN', tr_st_loss: 'LOSS', tr_st_expired: '満了', tr_st_col: '状態',
+    tr_chart_group: '資産クラス別', tr_chart_grade: 'ティア別', tr_chart_market: '市場別',
+    tr_mode_settled: '満了精算（120日/60日）', tr_mode_open: '進行中（評価損益）',
+    tr_search_ph: 'ティッカー・ETF名を検索', tr_sort_label: '並び替え',
+    tr_sort_ret_desc: 'リターン高い順', tr_sort_ret_asc: 'リターン低い順', tr_sort_date_desc: '新しい順', tr_sort_score_desc: 'スコア高い順', tr_sort_ticker: 'ティッカー順',
+    tr_all: 'すべて', tr_filter_grade: 'ティア', tr_filter_market: '市場', tr_reset: 'フィルターをリセット',
+    tr_more: 'もっと見る', tr_count: '{shown} / {total}件を表示', tr_days_left: '残り{n}日', tr_horizon: '{n}取引日保有', tr_col_open_avg: '進行評価', tr_kpi_open_avg: '進行中平均リターン',
   };
   I18N.zh = {
     nav_board: 'ETF分级', nav_track: '战绩', nav_calc: '计算器·节税', nav_main: '主站 ↗',
     hero_kicker: 'STOCKTIER ETF · GLOBAL ETF TIER BOARD',
     hero_title: '全球ETF量化分级看板',
-    hero_lead: '对美国250只、韩国100只代表性ETF，在每个资产类别内用同一套 v8 TrendFlow 变体A(95:5) 每日打分，给出 S·A·B·C 分级。分级是同一资产类别内的相对位置，不是绝对收益预测。',
+    hero_lead: '对美国120只、韩国60只代表性ETF，在每个资产类别内用同一套 v8 TrendFlow 变体A(95:5) 每日打分，给出 S·A·B·C 分级。分级是同一资产类别内的相对位置，不是绝对收益预测。',
     asof: '基准日 {d} · 更新 {t}',
-    pill_universe: 'US 250 · KR 100', pill_model: 'v8 TrendFlow 变体A · 95:5', pill_rel: '资产类别内相对评级', pill_horizon: '战绩 120日持有 · 杠杆60日',
+    pill_universe: 'US 120 · KR 60', pill_model: 'v8 TrendFlow 变体A · 95:5', pill_rel: '资产类别内相对评级', pill_horizon: '战绩 120日持有 · 杠杆60日',
     tab_soon: '即将上线',
     idx_title: '市场指数趋势评级',
     grp_all: '全部资产类别',
     search_ph: '搜索代码或ETF名称',
     grade_all: '全部',
     sort_score: '按分数', sort_aum: '按规模', sort_change: '按涨幅', sort_name: '按代码',
+    sp_aum: '净资产', sp_score: '分数', sp_change: '涨跌幅', x_sort: '排序',
+    bs_bond_relative: '债券内相对', bs_commodity_risk: '商品注意', bs_leverage_risk: '杠杆注意', bs_leverage_cap: '最高B', bs_captured: 'B上限',
     dist_title: '今日分级分布', dist_note: '资产类别内相对评级',
     movers_title: '分级变动', movers_sub: '较前一交易日(T-1)分级发生变化的ETF', movers_empty: '前一日没有分级变化的ETF。',
     result_all: '全部 {n}只', result_shown: '显示 {n}只', no_result: '没有搜索结果，请检查代码或ETF名称。',
@@ -230,21 +319,31 @@
     tr_col_date: '信号日', tr_col_ticker: '代码', tr_col_name: '名称', tr_col_entry: '入场价', tr_col_due: '到期基准日', tr_col_exit: '结算价', tr_col_ret: '收益', tr_col_status: '状态', tr_col_left: '剩余交易日',
     tr_status_open: '进行中', tr_status_closed: '到期', tr_no_rows: '暂无记录。', tr_show: '显示 {n}条', tr_prev: '上一页', tr_next: '下一页',
     tr_note: '进行中收益为按最新收盘价计算的浮动盈亏（参考）。分级表观测为每日重叠快照，不独立。杠杆·反向仅按60交易日口径统计。',
-    tr_both: '全部市场', tr_mkt_us: '美国', tr_mkt_kr: '韩国'
+    tr_both: '全部市场', tr_mkt_us: '美国', tr_mkt_kr: '韩国',
+    theme_to_light: '切换到浅色主题', theme_to_dark: '切换到深色主题',
+    tr_st_new: '新入', tr_st_win: 'WIN', tr_st_loss: 'LOSS', tr_st_expired: '到期', tr_st_col: '状态',
+    tr_chart_group: '按资产类别', tr_chart_grade: '按分级', tr_chart_market: '按市场',
+    tr_mode_settled: '到期结算（120日/60日）', tr_mode_open: '进行中（浮动盈亏）',
+    tr_search_ph: '搜索代码或ETF名称', tr_sort_label: '排序',
+    tr_sort_ret_desc: '收益高到低', tr_sort_ret_asc: '收益低到高', tr_sort_date_desc: '最新优先', tr_sort_score_desc: '分数高到低', tr_sort_ticker: '代码A–Z',
+    tr_all: '全部', tr_filter_grade: '分级', tr_filter_market: '市场', tr_reset: '重置筛选',
+    tr_more: '查看更多', tr_count: '显示 {shown} / {total} 条', tr_days_left: '剩余{n}天', tr_horizon: '持有{n}个交易日', tr_col_open_avg: '进行中估值', tr_kpi_open_avg: '进行中平均收益',
   };
   I18N.id = {
     nav_board: 'Tieri ETF', nav_track: 'Rekam Jejak', nav_calc: 'Kalkulator · Pajak', nav_main: 'Situs utama ↗',
     hero_kicker: 'STOCKTIER ETF · GLOBAL ETF TIER BOARD',
     hero_title: 'Papan Tieri ETF Global Kuantitatif',
-    hero_lead: '250 ETF AS dan 100 ETF Korea dinilai setiap hari dengan mesin v8 TrendFlow varian A (95:5) yang sama di dalam setiap kelas aset. Tieri adalah posisi relatif di kelas asetnya, bukan ramalan return absolut.',
+    hero_lead: '120 ETF AS dan 60 ETF Korea dinilai setiap hari dengan mesin v8 TrendFlow varian A (95:5) yang sama di dalam setiap kelas aset. Tieri adalah posisi relatif di kelas asetnya, bukan ramalan return absolut.',
     asof: 'Per {d} · diperbarui {t}',
-    pill_universe: 'US 250 · KR 100', pill_model: 'v8 TrendFlow varian A · 95:5', pill_rel: 'Relatif kelas aset', pill_horizon: 'Rekam jejak 120 hari · leverage 60 hari',
+    pill_universe: 'US 120 · KR 60', pill_model: 'v8 TrendFlow varian A · 95:5', pill_rel: 'Relatif kelas aset', pill_horizon: 'Rekam jejak 120 hari · leverage 60 hari',
     tab_soon: 'segera',
     idx_title: 'Tieri tren indeks pasar',
     grp_all: 'Semua kelas aset',
     search_ph: 'Cari ticker atau nama ETF',
     grade_all: 'Semua',
     sort_score: 'Skor tertinggi', sort_aum: 'AUM terbesar', sort_change: 'Kenaikan teratas', sort_name: 'Ticker',
+    sp_aum: 'AUM', sp_score: 'Skor', sp_change: 'Ubah %', x_sort: 'Urutkan',
+    bs_bond_relative: 'Relatif obligasi', bs_commodity_risk: 'Risiko komoditas', bs_leverage_risk: 'Risiko leverage', bs_leverage_cap: 'Maks B', bs_captured: 'Batas B',
     dist_title: 'Distribusi tieri hari ini', dist_note: 'relatif kelas aset',
     movers_title: 'Perubahan tieri', movers_sub: 'ETF yang tierinya berubah dari penutupan sebelumnya (T-1)', movers_empty: 'Tidak ada perubahan tieri dibanding penutupan sebelumnya.',
     result_all: 'Semua {n} ETF', result_shown: '{n} ditampilkan', no_result: 'Tidak ada hasil. Periksa ticker atau nama ETF.',
@@ -284,7 +383,15 @@
     tr_col_date: 'Tanggal sinyal', tr_col_ticker: 'Ticker', tr_col_name: 'Nama', tr_col_entry: 'Masuk', tr_col_due: 'Jatuh tempo', tr_col_exit: 'Keluar', tr_col_ret: 'Return', tr_col_status: 'Status', tr_col_left: 'Sisa hari',
     tr_status_open: 'Terbuka', tr_status_closed: 'Selesai', tr_no_rows: 'Belum ada catatan.', tr_show: '{n} ditampilkan', tr_prev: 'Sebelumnya', tr_next: 'Berikutnya',
     tr_note: 'Return terbuka adalah mark-to-market terhadap penutupan terbaru (referensi). Snapshot harian saling tumpang tindih. ETF leverage/inverse dihitung hanya dengan aturan 60 hari.',
-    tr_both: 'Semua pasar', tr_mkt_us: 'AS', tr_mkt_kr: 'Korea'
+    tr_both: 'Semua pasar', tr_mkt_us: 'AS', tr_mkt_kr: 'Korea',
+    theme_to_light: 'Ganti ke tema terang', theme_to_dark: 'Ganti ke tema gelap',
+    tr_st_new: 'Baru', tr_st_win: 'WIN', tr_st_loss: 'LOSS', tr_st_expired: 'Kedaluwarsa', tr_st_col: 'Status',
+    tr_chart_group: 'Per kelas aset', tr_chart_grade: 'Per tieri', tr_chart_market: 'Per pasar',
+    tr_mode_settled: 'Selesai (120H / 60H)', tr_mode_open: 'Terbuka (mark-to-market)',
+    tr_search_ph: 'Cari ticker atau nama ETF', tr_sort_label: 'Urutkan',
+    tr_sort_ret_desc: 'Return: tertinggi', tr_sort_ret_asc: 'Return: terendah', tr_sort_date_desc: 'Terbaru dulu', tr_sort_score_desc: 'Skor: tertinggi', tr_sort_ticker: 'Ticker A–Z',
+    tr_all: 'Semua', tr_filter_grade: 'Tieri', tr_filter_market: 'Pasar', tr_reset: 'Atur ulang filter',
+    tr_more: 'Tampilkan lebih banyak', tr_count: '{shown} dari {total} ditampilkan', tr_days_left: '{n} hari lagi', tr_horizon: 'Hold {n}H', tr_col_open_avg: 'Rata-rata terbuka', tr_kpi_open_avg: 'Rata-rata return terbuka',
   };
 
   /* ================= lang ================= */
@@ -295,14 +402,8 @@
       if (isLang(q)) return q;
     } catch (e) {}
     try { var s = localStorage.getItem('etf_lang'); if (isLang(s)) return s; } catch (e) {}
-    try {
-      var ls = navigator.languages || [navigator.language || 'en'];
-      for (var i = 0; i < ls.length; i++) {
-        var p = String(ls[i] || '').toLowerCase().split('-')[0];
-        if (p === 'ko' || p === 'en' || p === 'ja' || p === 'id') return p;
-        if (p === 'zh') return 'zh';
-      }
-    } catch (e) {}
+    /* Global default: English. Browser language (e.g. Korean) never auto-switches the first visit —
+       KO is one click away via the KO button or ?lang=ko. */
     return 'en';
   }
   var LANG = detectLang();
@@ -314,7 +415,31 @@
     try { localStorage.setItem('etf_lang', l); } catch (e) {}
     var bs = document.querySelectorAll('[data-set-lang]');
     for (var i = 0; i < bs.length; i++) bs[i].setAttribute('aria-pressed', bs[i].getAttribute('data-set-lang') === l ? 'true' : 'false');
+    /* 문서(서브페이지) 제목 · 설명 5개국어 전환 — <title data-ko=…> / <meta name=description data-ko=…> */
+    try {
+      var ttEl = document.querySelector('title[data-ko]');
+      if (ttEl) {
+        var tv = ttEl.getAttribute('data-' + l) || ttEl.getAttribute('data-en');
+        if (tv) document.title = tv + ' | Stocktier ETF';
+        var ogt = document.querySelector('meta[property="og:title"]');
+        if (ogt && tv) ogt.setAttribute('content', tv + ' | Stocktier ETF');
+        var twt = document.querySelector('meta[name="twitter:title"]');
+        if (twt && tv) twt.setAttribute('content', tv + ' | Stocktier ETF');
+      }
+      var mdEl = document.querySelector('meta[name="description"][data-ko]');
+      if (mdEl) {
+        var dv = mdEl.getAttribute('data-' + l) || mdEl.getAttribute('data-en');
+        if (dv) {
+          mdEl.setAttribute('content', dv);
+          var ogd = document.querySelector('meta[property="og:description"]');
+          if (ogd) ogd.setAttribute('content', dv);
+          var twd = document.querySelector('meta[name="twitter:description"]');
+          if (twd) twd.setAttribute('content', dv);
+        }
+      }
+    } catch (e) {}
     try { document.dispatchEvent(new CustomEvent('etf-lang', { detail: l })); } catch (e) {}
+    try { syncThemeUi(); } catch (e) {}
   }
   function t(key, vars) {
     var d = I18N[LANG] || I18N.en;
@@ -376,6 +501,7 @@
     return '$' + Math.round(n).toLocaleString();
   }
   function groupLabel(g) { var c = cfg().labels || {}; var x = c.group && c.group[g]; return x ? x[LANG] || x.en : g; }
+  function dispName(s) { if (s && s.market === 'KR' && LANG !== 'ko') { var m = (cfg().enNames || {})[s.ticker]; if (m) return m; } return s ? s.name : ''; }
   function catLabel(c) { var l = cfg().labels || {}; var x = l.cat && l.cat[c]; return x ? x[LANG] || x.en : c; }
   function badgeLabel(b) { var l = cfg().labels || {}; var x = l.badge && l.badge[b]; return x ? x[LANG] || x.en : b; }
   function badgeClass(b) {
@@ -595,11 +721,11 @@
 
     /* soft white card */
     ctx.save();
-    ctx.shadowColor = 'rgba(15,23,42,.12)'; ctx.shadowBlur = Math.round(26 * k); ctx.shadowOffsetY = Math.round(10 * k);
+    ctx.shadowColor = 'rgba(72,58,32,.14)'; ctx.shadowBlur = Math.round(26 * k); ctx.shadowOffsetY = Math.round(10 * k);
     rr(ctx, boxX, boxY, boxW, boxH, Math.round(28 * k)); ctx.fillStyle = '#FFFFFF'; ctx.fill();
     ctx.restore();
     var bgG = ctx.createLinearGradient(0, boxY, 0, boxY + boxH);
-    bgG.addColorStop(0, '#FFFFFF'); bgG.addColorStop(1, '#F1F5F9');
+    bgG.addColorStop(0, '#FFFFFF'); bgG.addColorStop(1, '#EFECE3');
     rr(ctx, boxX, boxY, boxW, boxH, Math.round(28 * k)); ctx.fillStyle = bgG; ctx.fill();
     ctx.save(); rr(ctx, boxX, boxY, boxW, boxH, Math.round(28 * k)); ctx.clip();
     var hg0 = ctx.createRadialGradient(nowX, cy, 6, nowX, cy, Math.round(300 * k));
@@ -607,7 +733,7 @@
     ctx.fillStyle = hg0; ctx.fillRect(boxX, boxY, boxW, boxH);
     ctx.restore();
     rr(ctx, boxX + 0.5, boxY + 0.5, boxW - 1, boxH - 1, Math.round(28 * k));
-    ctx.strokeStyle = '#E2E8F0'; ctx.lineWidth = 1.6; ctx.stroke();
+    ctx.strokeStyle = '#E2DDD2'; ctx.lineWidth = 1.6; ctx.stroke();
 
     /* header */
     var hPad = Math.round(30 * (boxW / 996));
@@ -617,12 +743,12 @@
     ctx.fillStyle = gc.c; ctx.fill(); ctx.restore();
     ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
     var titleTxt = tt('rb_title'), kickerTxt = tt('rb_kick'), rangeTxt = tt('rb_range');
-    ctx.fillStyle = '#0F172A'; ctx.font = '900 ' + FS(20) + 'px ' + FONT;
+    ctx.fillStyle = '#1E293B'; ctx.font = '900 ' + FS(20) + 'px ' + FONT;
     ctx.fillText(titleTxt, x0 + 16, headBase);
     var tw = ctx.measureText(titleTxt).width;
-    ctx.fillStyle = '#94A3B8'; ctx.font = '800 ' + FS(12.5) + 'px ' + MONO;
+    ctx.fillStyle = '#6E7A8A'; ctx.font = '800 ' + FS(12.5) + 'px ' + MONO;
     spaced(ctx, kickerTxt, x0 + 16 + tw + 14, headBase - 1, 2.2 * k);
-    ctx.textAlign = 'right'; ctx.fillStyle = '#94A3B8'; ctx.font = '700 ' + FS(15.5) + 'px ' + FONT;
+    ctx.textAlign = 'right'; ctx.fillStyle = '#6E7A8A'; ctx.font = '700 ' + FS(15.5) + 'px ' + FONT;
     ctx.fillText(rangeTxt, x1, headBase);
 
     /* gradient stops follow the real price ratios */
@@ -657,7 +783,7 @@
     rr(ctx, railL, cy - trackH / 2, railW, trackH, trackH / 2); ctx.fillStyle = grad; ctx.fill();
     ctx.save(); rr(ctx, railL, cy - trackH / 2, railW, trackH, trackH / 2); ctx.clip();
     var hl = ctx.createLinearGradient(0, cy - trackH / 2, 0, cy + trackH / 2);
-    hl.addColorStop(0, 'rgba(255,255,255,.55)'); hl.addColorStop(.45, 'rgba(255,255,255,.06)'); hl.addColorStop(1, 'rgba(15,23,42,.12)');
+    hl.addColorStop(0, 'rgba(255,255,255,.55)'); hl.addColorStop(.45, 'rgba(255,255,255,.06)'); hl.addColorStop(1, 'rgba(72,58,32,.14)');
     ctx.fillStyle = hl; ctx.fillRect(railL, cy - trackH / 2, railW, trackH); ctx.restore();
 
     /* dots */
@@ -714,8 +840,8 @@
     var supSub = singleSup ? relPct(supMin) : tt('rb_avg', { v: tp(supAvg) });
     var items = [
       { idx: 0, role: 'exit', align: 'left', anchor: railL, color: exitC, label: tt('rb_exit'), price: tp(exitV), sub: relPct(exitV), subColor: exitC, range: false },
-      { idx: 1, role: 'sup', align: 'center', anchor: railL + railW * pAvg, color: supC, label: tt('rb_sup'), price: supPrice, sub: supSub, subColor: '#64748B', range: !singleSup },
-      { idx: 2, role: 'now', align: 'center', anchor: nowX, color: nowC, label: tt('rb_now'), price: tp(closeV), sub: tt('rb_base'), subColor: '#64748B', range: false },
+      { idx: 1, role: 'sup', align: 'center', anchor: railL + railW * pAvg, color: supC, label: tt('rb_sup'), price: supPrice, sub: supSub, subColor: '#475569', range: !singleSup },
+      { idx: 2, role: 'now', align: 'center', anchor: nowX, color: nowC, label: tt('rb_now'), price: tp(closeV), sub: tt('rb_base'), subColor: '#475569', range: false },
       { idx: 3, role: 'res', align: 'right', anchor: railR, color: resC, label: tt('rb_res'), price: tp(resV), sub: relPct(resV), subColor: resC, range: false }
     ];
     var chipH = Math.round(21 * k), chipPad = Math.round(8 * k), dotR = Math.max(2, 2.3 * k), dotGap = Math.round(5 * k);
@@ -783,7 +909,7 @@
       ctx.fillText(it.label, chipX + chipPad + dotR * 2 + dotGap, chipCy + 1);
       ctx.textBaseline = 'alphabetic';
       var pfs = it.range ? rangeFs : priceFs;
-      ctx.font = '900 ' + pfs + 'px ' + FONT; ctx.fillStyle = '#0F172A';
+      ctx.font = '900 ' + pfs + 'px ' + FONT; ctx.fillStyle = '#1E293B';
       var px = it.align === 'left' ? it.x : (it.align === 'right' ? it.x + it.w : cx);
       ctx.textAlign = it.align === 'left' ? 'left' : (it.align === 'right' ? 'right' : 'center');
       ctx.fillText(it.price, px, priceBase);
@@ -794,7 +920,7 @@
   }
 
   function drawUnifiedSection(ctx, m, plan, unis, gc, W, PAD, innerW, tt) {
-    ctx.textAlign = 'left'; ctx.fillStyle = '#94A3B8'; ctx.font = '800 ' + m.axisHeadFs + 'px ' + MONO;
+    ctx.textAlign = 'left'; ctx.fillStyle = '#6E7A8A'; ctx.font = '800 ' + m.axisHeadFs + 'px ' + MONO;
     spaced(ctx, tt('sec_unified'), PAD, plan.uniHeadY, 2);
     var KEY = { trend: 'u_trend', flow: 'u_flow', rs: 'u_rs', mom: 'u_mom', val: 'u_val' };
     unis.forEach(function (u, i) {
@@ -803,13 +929,13 @@
       var scoreTxt = fmtScoreTxt(u.score);
       ctx.font = '800 ' + m.uniScoreFs + 'px ' + MONO;
       var sw = ctx.measureText(scoreTxt).width;
-      ctx.textAlign = 'right'; ctx.fillStyle = '#0F172A'; ctx.font = '800 ' + m.uniScoreFs + 'px ' + MONO;
+      ctx.textAlign = 'right'; ctx.fillStyle = '#1E293B'; ctx.font = '800 ' + m.uniScoreFs + 'px ' + MONO;
       ctx.fillText(scoreTxt, W - PAD, labY);
       var labFit = fitEllipsis(ctx, tt(KEY[u.key] || u.key), '800', m.uniLabelFs, FONT, Math.max(120, W - PAD - sw - 20 - PAD));
       ctx.textAlign = 'left'; ctx.fillStyle = '#334155'; ctx.font = '800 ' + labFit.fs + 'px ' + FONT;
       ctx.fillText(labFit.text, PAD, labY);
       var barY = ry + Math.round(m.uniLabelFs * 1.2) + 2, bh = m.uniBarH, tw = innerW;
-      rr(ctx, PAD, barY, tw, bh, bh / 2); ctx.fillStyle = '#E2E8F0'; ctx.fill();
+      rr(ctx, PAD, barY, tw, bh, bh / 2); ctx.fillStyle = '#E2DDD2'; ctx.fill();
       var frac = Math.max(0, Math.min(1, u.score / 100));
       if (frac > 0.001) {
         var fw = Math.max(bh, tw * frac);
@@ -838,14 +964,18 @@
     var cur = item.currency, dec = item.decimals;
     var scoreTxt = fmtScoreTxt(item.score);
 
-    /* ---- background: clean white with faint grid + grade glow ---- */
-    var bg = ctx.createLinearGradient(0, 0, W, H);
-    bg.addColorStop(0, '#FFFFFF'); bg.addColorStop(.55, '#FFFFFF'); bg.addColorStop(1, '#F8FAFC');
-    ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+    /* ---- background: warm ivory frame + rounded, grade-bordered scorecard ---- */
+    var CARD = { x: 14, y: 14, w: W - 28, h: H - 28, r: 46 };
+    ctx.fillStyle = '#F5F2EB'; ctx.fillRect(0, 0, W, H);
+    rr(ctx, CARD.x, CARD.y, CARD.w, CARD.h, CARD.r); ctx.fillStyle = '#FFFFFF'; ctx.fill();
+    var bg = ctx.createLinearGradient(0, CARD.y, W, H);
+    bg.addColorStop(0, '#FFFFFF'); bg.addColorStop(.55, '#FFFFFF'); bg.addColorStop(1, '#F6F3EC');
+    rr(ctx, CARD.x, CARD.y, CARD.w, CARD.h, CARD.r); ctx.fillStyle = bg; ctx.fill();
+    ctx.save(); rr(ctx, CARD.x, CARD.y, CARD.w, CARD.h, CARD.r); ctx.clip();
     var rgd = ctx.createRadialGradient(W * 0.84, H * 0.10, 20, W * 0.84, H * 0.10, 620);
     rgd.addColorStop(0, gc.glow); rgd.addColorStop(1, 'rgba(255,255,255,0)');
     ctx.fillStyle = rgd; ctx.fillRect(0, 0, W, H);
-    ctx.strokeStyle = 'rgba(15,23,42,.03)'; ctx.lineWidth = 1;
+    ctx.strokeStyle = 'rgba(72,58,32,.045)'; ctx.lineWidth = 1;
     for (var gx = PAD; gx < W; gx += 64) { ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, H); ctx.stroke(); }
     for (var gy = 0; gy < H; gy += 64) { ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(W, gy); ctx.stroke(); }
     ctx.textBaseline = 'alphabetic';
@@ -855,7 +985,7 @@
     var longName = String(item.name || '');
     var catTxt = catLabel(item.cat), grpTxt = groupLabel(item.group);
     var pills = [];
-    pills.push([grpTxt, '#475569', '#F1F5F9', '#E2E8F0']);
+    pills.push([grpTxt, '#475569', '#EFECE3', '#E2DDD2']);
     if (catTxt && catTxt !== grpTxt) pills.push([catTxt, gc.d, gc.l2, rbHexA(gc.c, 0.55)]);
     (item.badges || []).forEach(function (b) {
       if (b === 'bond_relative') pills.push([badgeLabel(b), '#2356C9', '#EAF1FF', '#B9CDFF']);
@@ -873,7 +1003,7 @@
     if (item.prev && item.prev.grade && item.prev.grade !== item.grade) {
       var gR = { S: 3, A: 2, B: 1, C: 0 };
       var mUp = (gR[item.grade] || 0) > (gR[item.prev.grade] || 0);
-      pills.push([tt('card_prev') + ' ' + item.prev.grade + ' → ' + item.grade, mUp ? (lang === 'en' ? '#16A34A' : '#E11D48') : (lang === 'en' ? '#DC2626' : '#2563EB'), '#F8FAFC', '#E2E8F0']);
+      pills.push([tt('card_prev') + ' ' + item.prev.grade + ' → ' + item.grade, mUp ? (lang === 'en' ? '#16A34A' : '#E11D48') : (lang === 'en' ? '#DC2626' : '#2563EB'), '#F5F2EB', '#E2DDD2']);
     }
 
     /* ---- key points ---- */
@@ -999,18 +1129,23 @@
     if (plan.bottom > footTop - 6) plan = layout(plan.m, true);
     var m = plan.m;
 
-    /* ---- header ---- */
-    rr(ctx, PAD, 36, 34, 34, 9); ctx.fillStyle = '#FACC15'; ctx.fill();
-    ctx.fillStyle = '#1F1600';
-    rr(ctx, PAD + 5, 55, 5, 10, 1.5); ctx.fill(); rr(ctx, PAD + 14.5, 48, 5, 17, 1.5); ctx.fill(); rr(ctx, PAD + 24, 41, 5, 24, 1.5); ctx.fill();
-    ctx.textAlign = 'left'; ctx.fillStyle = '#0F172A'; ctx.font = '900 25px ' + FONT;
-    ctx.fillText('STOCKTIER', PAD + 46, 63);
+    /* ---- header (official circular logo /logo.png · vector fallback on load failure) ---- */
+    var logoSize = 38, logoX = PAD, logoY = 33;
+    var logoDrawn = drawLogoMark(ctx, logoX, logoY, logoSize);
+    if (!logoDrawn) {
+      rr(ctx, PAD, 36, 34, 34, 9); ctx.fillStyle = '#FACC15'; ctx.fill();
+      ctx.fillStyle = '#1F1600';
+      rr(ctx, PAD + 5, 55, 5, 10, 1.5); ctx.fill(); rr(ctx, PAD + 14.5, 48, 5, 17, 1.5); ctx.fill(); rr(ctx, PAD + 24, 41, 5, 24, 1.5); ctx.fill();
+    }
+    var brandX = PAD + logoSize + 10;
+    ctx.textAlign = 'left'; ctx.fillStyle = '#1E293B'; ctx.font = '900 25px ' + FONT;
+    ctx.fillText('STOCKTIER', brandX, 63);
     var wStock = ctx.measureText('STOCKTIER').width;
     ctx.fillStyle = '#A16207'; ctx.font = '900 17px ' + MONO;
-    spaced(ctx, 'ETF', PAD + 46 + wStock + 12, 62, 2.5);
-    ctx.textAlign = 'right'; ctx.fillStyle = '#64748B'; ctx.font = '700 22px ' + MONO;
+    spaced(ctx, 'ETF', brandX + wStock + 12, 62, 2.5);
+    ctx.textAlign = 'right'; ctx.fillStyle = '#475569'; ctx.font = '700 22px ' + MONO;
     ctx.fillText((cur === 'KRW' ? 'KR' : 'US') + ' · ' + item.ticker, W - PAD, 63);
-    ctx.strokeStyle = '#E2E8F0'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(PAD, 88); ctx.lineTo(W - PAD, 88); ctx.stroke();
+    ctx.strokeStyle = '#E2DDD2'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(PAD, 88); ctx.lineTo(W - PAD, 88); ctx.stroke();
 
     /* ---- right rail: 3D grade badge + thick score ring ---- */
     var bs = m.bs, bx = plan.rx, by = m.by;
@@ -1031,31 +1166,31 @@
     spaced(ctx, 'TIER', bx + bs / 2 - Math.round(m.tierFs * 1.35), by + bs - Math.round(bs * 0.08), m.tierGap);
 
     var cx = plan.cx, cy = by + bs / 2, GR = m.GR;
-    ctx.lineWidth = m.ring; ctx.lineCap = 'butt'; ctx.strokeStyle = '#E2E8F0';
+    ctx.lineWidth = m.ring; ctx.lineCap = 'butt'; ctx.strokeStyle = '#E2DDD2';
     ctx.beginPath(); ctx.arc(cx, cy, GR, 0, Math.PI * 2); ctx.stroke();
     var frac = Math.max(0, Math.min(100, item.score)) / 100;
     ctx.save(); ctx.shadowColor = gc.glow; ctx.shadowBlur = 12; ctx.strokeStyle = gc.c; ctx.lineCap = 'round'; ctx.lineWidth = m.ring;
     if (frac > 0) { ctx.beginPath(); ctx.arc(cx, cy, GR, -Math.PI / 2, -Math.PI / 2 + frac * Math.PI * 2); ctx.stroke(); }
     ctx.restore();
     var scoreY = cy + Math.round(m.scoreFs * 0.21);
-    ctx.textAlign = 'center'; ctx.fillStyle = '#0F172A'; ctx.font = '800 ' + m.scoreFs + 'px ' + MONO; ctx.fillText(scoreTxt, cx, scoreY);
-    ctx.fillStyle = '#94A3B8'; ctx.font = '700 ' + m.capFs + 'px ' + MONO; ctx.fillText('/ 100', cx, scoreY + Math.round(m.capFs * 1.3));
-    ctx.textAlign = 'right'; ctx.fillStyle = '#94A3B8'; ctx.font = '700 ' + m.asOfFs + 'px ' + MONO;
+    ctx.textAlign = 'center'; ctx.fillStyle = '#1E293B'; ctx.font = '800 ' + m.scoreFs + 'px ' + MONO; ctx.fillText(scoreTxt, cx, scoreY);
+    ctx.fillStyle = '#6E7A8A'; ctx.font = '700 ' + m.capFs + 'px ' + MONO; ctx.fillText('/ 100', cx, scoreY + Math.round(m.capFs * 1.3));
+    ctx.textAlign = 'right'; ctx.fillStyle = '#6E7A8A'; ctx.font = '700 ' + m.asOfFs + 'px ' + MONO;
     ctx.fillText(tt('as_of') + ' ' + item.base_date, W - PAD, plan.asOfY);
 
     /* ---- left column ---- */
     var lx = PAD;
-    ctx.textAlign = 'left'; ctx.fillStyle = '#0F172A';
+    ctx.textAlign = 'left'; ctx.fillStyle = '#1E293B';
     ctx.font = '900 ' + plan.nameSize + 'px ' + FONT; ctx.fillText(nameTxt, lx, 172);
     var twName = ctx.measureText(nameTxt).width;
     var nameRoom = plan.lw - twName - 18;
     if (nameRoom > 90 && longName) {
       var lnFit = fitEllipsis(ctx, longName, '700', 23, FONT, nameRoom);
-      ctx.fillStyle = '#64748B'; ctx.font = '700 ' + lnFit.fs + 'px ' + FONT;
+      ctx.fillStyle = '#475569'; ctx.font = '700 ' + lnFit.fs + 'px ' + FONT;
       ctx.fillText(lnFit.text, lx + twName + 18, 166);
     }
     plan.pillPos.forEach(function (q) { drawPill(ctx, q.x, q.y, q.p[0], q.p[1], q.p[2], q.p[3], m.pillFs, m.pillH, plan.pillPad); });
-    ctx.textAlign = 'left'; ctx.fillStyle = '#0F172A';
+    ctx.textAlign = 'left'; ctx.fillStyle = '#1E293B';
     var priceTxt = fmtPrice(item.close, cur, dec);
     ctx.font = '900 ' + m.priceFs + 'px ' + MONO; ctx.fillText(priceTxt, lx, plan.priceY);
     var pw = ctx.measureText(priceTxt).width;
@@ -1063,9 +1198,9 @@
     var upCol = (lang === 'en') ? '#16A34A' : '#E11D48';
     var dnCol = (lang === 'en') ? '#DC2626' : '#2563EB';
     ctx.font = '800 ' + m.chgFs + 'px ' + FONT;
-    ctx.fillStyle = chgV > 0 ? upCol : (chgV < 0 ? dnCol : '#94A3B8');
+    ctx.fillStyle = chgV > 0 ? upCol : (chgV < 0 ? dnCol : '#6E7A8A');
     ctx.fillText((chgV > 0 ? '▲' : (chgV < 0 ? '▼' : '')) + ' ' + fmtPct(chgV), lx + pw + 14, plan.priceY - Math.round(m.priceFs * 0.06));
-    ctx.fillStyle = '#64748B'; ctx.font = '600 ' + m.prevFs + 'px ' + FONT;
+    ctx.fillStyle = '#475569'; ctx.font = '600 ' + m.prevFs + 'px ' + FONT;
     if (item.prev_close != null) {
       var chgAbs = item.change == null ? null : Number(item.change);
       var chgStr = chgAbs == null ? '' : (' (' + (chgAbs > 0 ? '+' : (chgAbs < 0 ? '-' : '')) + fmtPrice(Math.abs(chgAbs), cur, dec) + ')');
@@ -1073,19 +1208,19 @@
     }
 
     var topEnd = plan.topEnd;
-    ctx.strokeStyle = '#E2E8F0'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(PAD, topEnd); ctx.lineTo(W - PAD, topEnd); ctx.stroke();
+    ctx.strokeStyle = '#E2DDD2'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(PAD, topEnd); ctx.lineTo(W - PAD, topEnd); ctx.stroke();
 
     /* ---- reference range bar ---- */
     drawRangeBar(ctx, item, gc, plan, m, W, PAD, innerW, tt);
     ctx.textAlign = 'left';
-    ctx.fillStyle = '#64748B'; ctx.font = '600 ' + plan.noteSize + 'px ' + FONT;
+    ctx.fillStyle = '#475569'; ctx.font = '600 ' + plan.noteSize + 'px ' + FONT;
     ctx.fillText(tt('rb_info'), PAD, plan.noteY);
 
     /* ---- 5 unified score bars ---- */
     drawUnifiedSection(ctx, m, plan, unis, gc, W, PAD, innerW, tt);
 
     /* ---- key points ---- */
-    ctx.fillStyle = '#94A3B8'; ctx.font = '800 ' + m.axisHeadFs + 'px ' + MONO; spaced(ctx, tt('sec_points'), PAD, plan.pointsHeadY, 2);
+    ctx.fillStyle = '#6E7A8A'; ctx.font = '800 ' + m.axisHeadFs + 'px ' + MONO; spaced(ctx, tt('sec_points'), PAD, plan.pointsHeadY, 2);
     plan.points.forEach(function (pt) {
       ctx.textAlign = 'left';
       ctx.font = '900 ' + m.pointFs + 'px ' + FONT; ctx.fillStyle = gc.c;
@@ -1096,18 +1231,22 @@
     ctx.textAlign = 'left';
 
     /* ---- footer ---- */
-    ctx.strokeStyle = '#E2E8F0'; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.moveTo(PAD, footTop + 2); ctx.lineTo(W - PAD, footTop + 2); ctx.stroke();
-    ctx.fillStyle = '#94A3B8'; ctx.font = '500 17px ' + FONT;
+    ctx.strokeStyle = '#E2DDD2'; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.moveTo(PAD, footTop + 2); ctx.lineTo(W - PAD, footTop + 2); ctx.stroke();
+    ctx.fillStyle = '#6E7A8A'; ctx.font = '500 17px ' + FONT;
     var disc = wrapLines(ctx, tt('card_disc'), innerW);
     disc.slice(0, 2).forEach(function (ln, i) { ctx.fillText(ln, PAD, footTop + 28 + i * 22); });
     ctx.font = '800 16px ' + MONO;
-    ctx.textAlign = 'left'; ctx.fillStyle = '#0F172A'; ctx.fillText('STOCKTIER', PAD, H - 24);
+    ctx.textAlign = 'left'; ctx.fillStyle = '#1E293B'; ctx.fillText('STOCKTIER', PAD, H - 36);
     var wb = ctx.measureText('STOCKTIER').width;
-    ctx.fillStyle = '#A16207'; ctx.fillText('ETF', PAD + wb + 8, H - 24);
+    ctx.fillStyle = '#A16207'; ctx.fillText('ETF', PAD + wb + 8, H - 36);
     var wg = ctx.measureText('ETF').width;
-    ctx.fillStyle = '#94A3B8'; ctx.fillText(' · stocktierglobal.com/etf · X @Stocktierglobal', PAD + wb + wg + 8, H - 24);
-    ctx.fillStyle = '#94A3B8'; ctx.textAlign = 'right'; ctx.fillText(tt('as_of') + ' ' + item.base_date, W - PAD, H - 24);
+    ctx.fillStyle = '#6E7A8A'; ctx.fillText(' · stocktierglobal.com/etf · X @Stocktierglobal', PAD + wb + wg + 8, H - 36);
+    ctx.fillStyle = '#6E7A8A'; ctx.textAlign = 'right'; ctx.fillText(tt('as_of') + ' ' + item.base_date, W - PAD, H - 36);
     ctx.textAlign = 'left';
+    ctx.restore();
+    /* singleBorder: one clean rounded grade-coloured border (no double line, no outer glow) */
+    rr(ctx, CARD.x + 3.5, CARD.y + 3.5, CARD.w - 7, CARD.h - 7, CARD.r - 4);
+    ctx.lineWidth = 7; ctx.strokeStyle = gc.c; ctx.stroke();
     return cv;
   }
 
@@ -1136,7 +1275,7 @@
   var TAB_LABELS = { US: 'US', KR: 'KR', JP: 'JP', HK: 'HK', TW: 'TW', IN: 'IN', CA: 'CA', AU: 'AU', EU: 'EU', ID: 'ID' };
   function gRank(g) { return ({ S: 3, A: 2, B: 1, C: 0 })[g] || 0; }
   function initHome() {
-    HOME = { data: {}, boot: cfg(), state: { market: 'US', grade: 'all', group: 'all', q: '', sort: 'score' }, loadToken: 0 };
+    HOME = { data: {}, boot: cfg(), state: { market: 'US', grade: 'all', group: 'all', q: '', sort: 'aum' }, loadToken: 0 };
     try {
       var qm = new URLSearchParams(location.search).get('market');
       if (qm && (qm.toUpperCase() === 'KR' || qm.toUpperCase() === 'US')) HOME.state.market = qm.toUpperCase();
@@ -1153,7 +1292,12 @@
       if (qEl) { qEl.value = ''; qEl.focus(); }
       HOME.state.q = ''; clearBtn.classList.remove('show'); renderList();
     });
-    if (sortEl) sortEl.addEventListener('change', function () { HOME.state.sort = this.value; renderList(); });
+    if (sortEl) sortEl.addEventListener('click', function (ev) {
+      var b = ev.target.closest('[data-sort]'); if (!b) return;
+      var v = b.getAttribute('data-sort'); if (v === HOME.state.sort) return;
+      HOME.state.sort = v; renderSortSwitch(); renderList();
+      gtagEvent('sort_change', { sort: v });
+    });
     var seg = $('gradeSeg');
     if (seg) seg.addEventListener('click', function (ev) {
       var b = ev.target.closest('[data-grade]'); if (!b) return;
@@ -1184,16 +1328,6 @@
     var $ = function (id) { return document.getElementById(id); };
     document.title = t('hero_title') + ' — Stocktier ETF';
     var set = function (id, txt) { var e = $(id); if (e) e.textContent = txt; };
-    set('hKicker', t('hero_kicker'));
-    set('hTitle', t('hero_title'));
-    set('hLead', t('hero_lead'));
-    var m = $('hMeta');
-    if (m) {
-      m.innerHTML = '<span class="pill gold"><b>' + esc(t('pill_universe')) + '</b></span>' +
-        '<span class="pill"><b>' + esc(t('pill_model')) + '</b></span>' +
-        '<span class="pill">' + esc(t('pill_rel')) + '</span>' +
-        '<span class="pill">' + esc(t('pill_horizon')) + '</span>';
-    }
     // as-of line
     var d = HOME.data[HOME.state.market] ? HOME.data[HOME.state.market].meta : null;
     set('asOf', d ? t('asof', { d: d.base_date, t: (d.generated_label || '').replace(' KST', '') }) : '');
@@ -1202,12 +1336,12 @@
       $('etfQ').placeholder = t('search_ph'); $('etfQ').setAttribute('aria-label', t('search_ph'));
     }
     if ($('searchClear')) $('searchClear').setAttribute('aria-label', t('search_clear'));
-    if ($('etfSort')) $('etfSort').setAttribute('aria-label', t('sort_score'));
+    if ($('etfSort')) $('etfSort').setAttribute('aria-label', t('x_sort'));
     // country switch (main site .country-switch)
     var tabsEl = $('mkTabs');
     if (tabsEl) {
       var boot = cfg();
-      var tabs = boot.tabs || ['US', 'KR', 'JP', 'HK', 'TW', 'IN', 'CA', 'AU', 'EU', 'ID'];
+      var tabs = boot.tabs || ['US', 'AU', 'CA', 'HK', 'EU', 'ID', 'IN', 'JP', 'KR', 'TW'];
       var active = boot.active || ['US', 'KR'];
       var html = '';
       for (var i = 0; i < tabs.length; i++) {
@@ -1227,19 +1361,21 @@
         loadMarket(mk, false);
       });
     }
-    // sort options
-    var sEl = $('etfSort');
-    if (sEl) {
-      var opts = [['score', 'sort_score'], ['aum', 'sort_aum'], ['change', 'sort_change'], ['name', 'sort_name']];
-      var cur = HOME.state.sort;
-      sEl.innerHTML = opts.map(function (o) { return '<option value="' + o[0] + '"' + (o[0] === cur ? ' selected' : '') + '>' + esc(t(o[1])) + '</option>'; }).join('');
-    }
+    renderSortSwitch();
     renderChips();
+  }
+  function renderSortSwitch() {
+    var el = document.getElementById('etfSort'); if (!el) return;
+    el.setAttribute('aria-label', t('x_sort'));
+    var cur = HOME.state.sort;
+    el.innerHTML = [['aum', 'sp_aum'], ['score', 'sp_score'], ['change', 'sp_change']].map(function (o) {
+      return '<button type="button" class="sort-btn" data-sort="' + o[0] + '" aria-pressed="' + (cur === o[0] ? 'true' : 'false') + '">' + esc(t(o[1])) + '</button>';
+    }).join('');
   }
   function loadMarket(mk, first) {
     if (HOME.data[mk]) { renderMarket(); return; }
     var grid = document.getElementById('grid');
-    if (grid) grid.innerHTML = '<div class="loading">' + esc(t('loading')) + '</div>';
+    if (grid) grid.innerHTML = '<div class="loading"><img class="ld-logo" src="/logo.png" alt="" width="60" height="60" decoding="async"><span>' + esc(t('loading')) + '</span></div>';
     var token = ++HOME.loadToken;
     fetch('data/' + mk.toLowerCase() + '_latest.json', { cache: 'no-cache' })
       .then(function (r) { if (!r.ok) throw new Error('http ' + r.status); return r.json(); })
@@ -1265,7 +1401,7 @@
         var cp = x.change_pct;
         var chg = cp == null ? '' : '<span class="ix-chg ' + (cp > 0 ? 'up' : cp < 0 ? 'down' : 'flat') + '">' + (cp > 0 ? '▲' : cp < 0 ? '▼' : '') + ' ' + fmtPct(cp) + '</span>';
         return '<div class="index-box"><span class="ix-name-row"><span class="ix-name">' + esc(LANG === 'ko' ? (x.name_ko || x.name) : x.name) + '</span>' + gb + '</span>' +
-          '<span class="ix-close mono">' + fmtNum(x.close, 2) + '</span>' + chg + '</div>';
+          '<span class="ix-close">' + fmtNum(x.close, 2) + '</span>' + chg + '</div>';
       }).join('');
     }
     // group (asset class) chips
@@ -1277,11 +1413,8 @@
       stocks.forEach(function (s) { (gd[s.group] = gd[s.group] || { S: 0, A: 0, B: 0, C: 0 })[s.grade]++; });
       var groups = Object.keys(counts);
       var html = '<button type="button" class="grp-chip" data-group="all" aria-pressed="' + (HOME.state.group === 'all' ? 'true' : 'false') + '"><span>' + esc(t('grp_all')) + '</span><span class="cnt">' + stocks.length + '</span></button>';
-      var colors = { S: 'var(--g-S)', A: 'var(--g-A)', B: 'var(--g-B)', C: 'var(--g-C)' };
       groups.forEach(function (g) {
-        var dd = gd[g] || {};
-        var dots = ['S', 'A', 'B', 'C'].map(function (k) { return dd[k] ? '<i style="background:' + colors[k] + '" title="' + k + ' ' + dd[k] + '"></i>' : ''; }).join('');
-        html += '<button type="button" class="grp-chip" data-group="' + esc(g) + '" aria-pressed="' + (HOME.state.group === g ? 'true' : 'false') + '"><span>' + esc(groupLabel(g)) + '</span><span class="cnt">' + (counts[g] || 0) + '</span><span class="dots" aria-hidden="true">' + dots + '</span></button>';
+        html += '<button type="button" class="grp-chip" data-group="' + esc(g) + '" aria-pressed="' + (HOME.state.group === g ? 'true' : 'false') + '"><span>' + esc(groupLabel(g)) + '</span><span class="cnt">' + (counts[g] || 0) + '</span></button>';
       });
       gcEl.innerHTML = html;
       var btns = gcEl.querySelectorAll('[data-group]');
@@ -1340,13 +1473,12 @@
     var list = (d.stocks || []).filter(function (s) {
       if (st.grade !== 'all' && s.grade !== st.grade) return false;
       if (st.group !== 'all' && s.group !== st.group) return false;
-      if (q && (s.ticker.toLowerCase().indexOf(q) < 0 && String(s.name).toLowerCase().indexOf(q) < 0 && String(catLabel(s.cat)).toLowerCase().indexOf(q) < 0)) return false;
+      if (q && (s.ticker.toLowerCase().indexOf(q) < 0 && String(s.name).toLowerCase().indexOf(q) < 0 && String(dispName(s)).toLowerCase().indexOf(q) < 0 && String(catLabel(s.cat)).toLowerCase().indexOf(q) < 0)) return false;
       return true;
     });
-    if (st.sort === 'aum') list.sort(function (a, b) { return (b.aum || 0) - (a.aum || 0); });
-    else if (st.sort === 'change') list.sort(function (a, b) { return (b.change_pct == null ? -999 : b.change_pct) - (a.change_pct == null ? -999 : a.change_pct); });
-    else if (st.sort === 'name') list.sort(function (a, b) { return a.ticker < b.ticker ? -1 : a.ticker > b.ticker ? 1 : 0; });
-    else list.sort(function (a, b) { return (b.score || 0) - (a.score || 0) || (b.aum || 0) - (a.aum || 0); });
+    if (st.sort === 'aum') list.sort(function (a, b) { return (b.aum || 0) - (a.aum || 0) || (b.score || 0) - (a.score || 0) || (a.ticker < b.ticker ? -1 : 1); });
+    else if (st.sort === 'change') list.sort(function (a, b) { return (b.change_pct == null ? -1e9 : b.change_pct) - (a.change_pct == null ? -1e9 : a.change_pct) || (b.score || 0) - (a.score || 0) || (b.aum || 0) - (a.aum || 0); });
+    else list.sort(function (a, b) { return (b.score || 0) - (a.score || 0) || (b.aum || 0) - (a.aum || 0) || (a.ticker < b.ticker ? -1 : 1); });
     var rl = document.getElementById('resultLine');
     if (rl) rl.textContent = (list.length === (d.stocks || []).length) ? t('result_all', { n: list.length }) : t('result_shown', { n: list.length });
     var grid = document.getElementById('grid');
@@ -1354,17 +1486,20 @@
     if (!list.length) { grid.innerHTML = '<div class="empty-note">' + esc(t('no_result')) + '</div>'; return; }
     grid.innerHTML = list.map(cardHTML).join('');
   }
+  function badgeShort(b) {
+    var key = 'bs_' + b; var s = t(key);
+    return s === key ? badgeLabel(b) : s;
+  }
   function cardHTML(s) {
     var href = (s.market === 'US' ? 'us/' : 'kr/') + encodeURIComponent(s.ticker) + '/';
     var chg = s.change_pct == null ? '' : '<span class="chg ' + (s.change_pct > 0 ? 'up' : s.change_pct < 0 ? 'down' : 'flat') + '">' + fmtPct(s.change_pct) + '</span>';
-    var bars = (s.unified || []).map(function (u, i) { return '<i class="f' + i + '"><span style="width:' + Math.max(3, Math.min(100, u.score)).toFixed(0) + '%"></span></i>'; }).join('');
-    var bd = (s.badges || []).map(function (b) { return '<span class="badge ' + badgeClass(b) + '">' + esc(badgeLabel(b)) + '</span>'; }).join('');
+    /* asset-class pill removed — only caution / cap badges stay on one line */
+    var bd = (s.badges || []).map(function (b) { return '<span class="badge ' + badgeClass(b) + '">' + esc(badgeShort(b)) + '</span>'; }).join('');
     return '<a class="tile-card g-' + esc(s.grade) + '" href="' + href + '" data-ticker="' + esc(s.ticker) + '">' +
       '<div class="card-top">' + gradeBadge(s.grade) + '<span class="tk">' + esc(s.ticker) + '</span><span class="cat">' + esc(catLabel(s.cat)) + '</span></div>' +
-      '<div class="card-name">' + esc(s.name) + '</div>' +
-      '<div class="card-mid"><div><div class="price">' + fmtPrice(s.close, s.currency, s.decimals) + '</div>' + chg + '</div>' +
+      '<div class="card-name">' + esc(dispName(s)) + '</div>' +
+      '<div class="card-mid"><div class="px"><span class="price">' + fmtPrice(s.close, s.currency, s.decimals) + '</span>' + chg + '</div>' +
       '<div class="score-wrap"><span class="score">' + Number(s.score).toFixed(1) + '<small>' + esc(t('pts')) + '</small></span></div></div>' +
-      '<div class="ufive" aria-hidden="true">' + bars + '</div>' +
       (bd ? '<div class="badges">' + bd + '</div>' : '') +
     '</a>';
   }
@@ -1385,7 +1520,7 @@
     function syncShare() {
       var sx = document.getElementById('shareXBtn'); if (!sx) return;
       var url = location.origin + location.pathname;
-      var txt = t('share_text', { name: item.name, ticker: item.ticker, grade: item.grade, score: fmtScoreTxt(item.score), fee: fmtFee(item.expense_ratio), dy: (item.dividend_yield == null ? '—' : Number(item.dividend_yield).toFixed(2) + '%') });
+      var txt = t('share_text', { name: dispName(item), ticker: item.ticker, grade: item.grade, score: fmtScoreTxt(item.score), fee: fmtFee(item.expense_ratio), dy: (item.dividend_yield == null ? '—' : Number(item.dividend_yield).toFixed(2) + '%') });
       sx.href = 'https://x.com/intent/post?text=' + encodeURIComponent(txt) + '&url=' + encodeURIComponent(url);
     }
     function relayout() { layoutRangeBars(); setTimeout(function () { layoutRangeBars(); }, 40); }
@@ -1421,19 +1556,21 @@
     gtagEvent('view_stock', { market: item.market, ticker: item.ticker, grade: item.grade });
     var saveBtn = document.getElementById('saveBtn');
     if (saveBtn) saveBtn.addEventListener('click', function () {
-      try {
-        var cv = drawScorecard(item, LANG, bullets);
-        cv.toBlob(function (blob) {
-          if (!blob) { toast(t('save_fail')); return; }
-          var a = document.createElement('a');
-          a.href = URL.createObjectURL(blob);
-          a.download = 'StocktierETF_' + item.ticker + '_' + item.grade + '_' + item.base_date + '.png';
-          document.body.appendChild(a); a.click();
-          setTimeout(function () { URL.revokeObjectURL(a.href); if (a.parentNode) a.parentNode.removeChild(a); }, 1500);
-          toast(t('saved_png'));
-          gtagEvent('download_scorecard', { ticker: item.ticker, market: item.market, grade: item.grade });
-        }, 'image/png');
-      } catch (e) { toast(t('save_fail')); }
+      ensureLogo(function () {
+        try {
+          var cv = drawScorecard(item, LANG, bullets);
+          cv.toBlob(function (blob) {
+            if (!blob) { toast(t('save_fail')); return; }
+            var a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = 'StocktierETF_' + item.ticker + '_' + item.grade + '_' + item.base_date + '.png';
+            document.body.appendChild(a); a.click();
+            setTimeout(function () { URL.revokeObjectURL(a.href); if (a.parentNode) a.parentNode.removeChild(a); }, 1500);
+            toast(t('saved_png'));
+            gtagEvent('download_scorecard', { ticker: item.ticker, market: item.market, grade: item.grade });
+          }, 'image/png');
+        } catch (e) { toast(t('save_fail')); }
+      });
     });
     var shareX = document.getElementById('shareXBtn');
     if (shareX) shareX.addEventListener('click', function () { gtagEvent('share_link', { method: 'x', ticker: item.ticker }); });
@@ -1453,67 +1590,244 @@
     var el = document.getElementById('etf-tr');
     if (!el) return;
     try { TR = JSON.parse(el.textContent); } catch (e) { return; }
-    var state = { tab: 'grades', market: 'all', page: 0, pageSize: 30 };
+    var state = { tab: 'grades', mode: 'settled', grade: 'all', market: 'all', status: 'all', q: '', sort: 'ret_desc', shown: 20 };
+    function isClosedRow(r) { return typeof r.exit === 'number'; }
+    function isNewRow(r) { return !isClosedRow(r) && (r.date === TR.last_date || (r.days_left != null && r.days_left === r.horizon)); }
+    function matchStatus(r, st) {
+      if (st === 'all') return true;
+      if (st === 'new') return isNewRow(r);
+      if (st === 'open') return !isClosedRow(r);
+      if (st === 'win') return isClosedRow(r) && Number(r.ret) > 0;
+      if (st === 'loss') return isClosedRow(r) && Number(r.ret) <= 0;
+      if (st === 'expired') return isClosedRow(r);
+      return true;
+    }
+    var PAGE = 20;
     var $ = function (id) { return document.getElementById(id); };
+    function pct(v) { return v == null ? '—' : fmtPct(v); }
+    function retCls(v) { return v == null ? 'flat' : (v > 0 ? 'up' : (v < 0 ? 'down' : 'flat')); }
+    function nfmt(n) { return Number(n || 0).toLocaleString('en-US'); }
+
+    function renderModeToggle() {
+      var h = $('trModeToggle'); if (!h) return;
+      Array.prototype.forEach.call(h.querySelectorAll('[data-tr-mode]'), function (b) {
+        b.setAttribute('aria-pressed', b.getAttribute('data-tr-mode') === state.mode ? 'true' : 'false');
+      });
+    }
+
+    function renderCharts() {
+      var open = state.mode === 'open';
+      var gh = $('trChartGrade');
+      if (gh) {
+        gh.innerHTML = (TR.by_grade || []).map(function (r) {
+          var v = open ? r.open_avg : r.avg;
+          var n = open ? r.open_n : r.n;
+          var win = open ? r.open_win : r.win;
+          return '<div class="tr-tcell"><span class="tr-tc-top">' + gradeBadge(r.grade) + '<span class="tr-tc-n">' + nfmt(n) + '</span></span>' +
+            '<span class="tr-tc-ret ' + retCls(v) + '">' + pct(v) + '</span>' +
+            '<span class="tr-tc-sub">' + esc(t('tr_col_win')) + ' ' + (win == null ? '—' : win.toFixed(1) + '%') + '</span></div>';
+        }).join('');
+      }
+      var mh = $('trChartMarket');
+      if (mh) {
+        var rows = TR.by_market || [];
+        var mmax = 1;
+        rows.forEach(function (r) { var v = Math.abs(open ? (r.open_avg || 0) : (r.avg || 0)); if (v > mmax) mmax = v; });
+        mh.innerHTML = rows.map(function (r) {
+          var v = open ? r.open_avg : r.avg;
+          var n = open ? r.open : r.closed;
+          var win = open ? null : r.win;
+          var w = Math.min(100, Math.max(4, Math.abs(v || 0) / mmax * 100));
+          return '<div class="tr-tcell tr-tcell-mkt">' +
+            '<span class="tr-tc-top"><b class="tr-mkcode">' + esc(r.market) + '</b><span class="tr-tc-n">' + nfmt(n) + '</span></span>' +
+            '<span class="tr-tc-ret ' + retCls(v) + '">' + pct(v) + '</span>' +
+            '<span class="tr-mm-mini"><i class="tr-mfill ' + retCls(v) + '" style="width:' + w.toFixed(1) + '%"></i></span>' +
+            (win == null ? '' : '<span class="tr-tc-sub">' + esc(t('tr_col_win')) + ' ' + win.toFixed(1) + '%</span>') +
+            '</div>';
+        }).join('');
+      }
+      var grh = $('trChartGroup');
+      if (grh) {
+        var grows = TR.by_group || [];
+        var gmax = 1;
+        grows.forEach(function (r) { var v = Math.abs(open ? (r.open_avg || 0) : (r.avg || 0)); if (v > gmax) gmax = v; });
+        grh.innerHTML = grows.map(function (r) {
+          var v = open ? r.open_avg : r.avg;
+          var n = open ? r.open_n : r.n;
+          var win = open ? null : r.win;
+          var w = Math.min(100, Math.max(3, Math.abs(v || 0) / gmax * 100));
+          return '<div class="tr-mcell">' +
+            '<div class="tr-mcell-top"><span class="tr-mcell-name">' + esc(groupLabel(r.group)) + '</span><span class="tr-mcell-n">' + esc(r.market) + ' · ' + nfmt(n) + '</span></div>' +
+            '<div class="tr-mm"><span class="tr-mm-k">' + esc(t('tr_col_avg')) + '</span><span class="tr-mtrack"><i class="tr-mfill ' + retCls(v) + '" style="width:' + w.toFixed(1) + '%"></i></span><span class="tr-mm-v ' + retCls(v) + '">' + pct(v) + '</span></div>' +
+            (win == null ? '' : '<div class="tr-mm"><span class="tr-mm-k">' + esc(t('tr_col_win')) + '</span><span class="tr-mtrack"><i class="tr-mfill amber" style="width:' + Math.min(100, Math.max(0, win)).toFixed(1) + '%"></i></span><span class="tr-mm-v">' + win.toFixed(1) + '%</span></div>') +
+            '</div>';
+        }).join('');
+      }
+    }
+
     function renderTabs() {
       var tabs = $('trTabs'); if (!tabs) return;
       var defs = [['grades', 'tr_tab_grades'], ['group', 'tr_tab_group'], ['open', 'tr_tab_open'], ['closed', 'tr_tab_closed']];
-      tabs.innerHTML = defs.map(function (d) { return '<button type="button" class="tr-tab' + (state.tab === d[0] ? ' on' : '') + '" data-tab="' + d[0] + '" aria-pressed="' + (state.tab === d[0] ? 'true' : 'false') + '">' + esc(t(d[1])) + '</button>'; }).join('');
-      Array.prototype.forEach.call(tabs.querySelectorAll('[data-tab]'), function (b) { b.addEventListener('click', function () { state.tab = this.getAttribute('data-tab'); state.page = 0; renderTabs(); renderPanel(); }); });
+      tabs.innerHTML = defs.map(function (d) {
+        return '<button type="button" class="tr-tab' + (state.tab === d[0] ? ' on' : '') + '" role="tab" aria-selected="' + (state.tab === d[0] ? 'true' : 'false') + '" data-tab="' + d[0] + '">' + esc(t(d[1])) + '</button>';
+      }).join('');
+      Array.prototype.forEach.call(tabs.querySelectorAll('[data-tab]'), function (b) {
+        b.addEventListener('click', function () { state.tab = this.getAttribute('data-tab'); state.status = 'all'; state.shown = PAGE; renderTabs(); renderChips(); renderPanel(); });
+      });
     }
+
+    function renderSort() {
+      var sel = $('trSort'); if (!sel) return;
+      var opts = [['ret_desc', 'tr_sort_ret_desc'], ['ret_asc', 'tr_sort_ret_asc'], ['date_desc', 'tr_sort_date_desc']];
+      if (state.tab === 'open') opts.push(['score_desc', 'tr_sort_score_desc']);
+      opts.push(['ticker', 'tr_sort_ticker']);
+      if (!opts.some(function (o) { return o[0] === state.sort; })) state.sort = 'ret_desc';
+      sel.innerHTML = opts.map(function (o) { return '<option value="' + o[0] + '"' + (state.sort === o[0] ? ' selected' : '') + '>' + esc(t(o[1])) + '</option>'; }).join('');
+      sel.setAttribute('aria-label', t('tr_sort_label'));
+    }
+
+    function renderChips() {
+      var host = $('trFilterChips'); if (!host) return;
+      var g = ['all', 'S', 'A', 'B', 'C'].map(function (k) {
+        var on = state.grade === k;
+        return '<button type="button" class="tr-chip' + (k !== 'all' ? ' g-' + k : '') + '" data-tr-grade="' + k + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + (k === 'all' ? esc(t('tr_all')) : k) + '</button>';
+      }).join('');
+      var m = [['all', t('tr_all')], ['US', t('tr_mkt_us')], ['KR', t('tr_mkt_kr')]].map(function (o) {
+        var on = state.market === o[0];
+        return '<button type="button" class="tr-chip" data-tr-market="' + o[0] + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + esc(o[1]) + '</button>';
+      }).join('');
+      var allRows = (TR.open || []).concat(TR.closed || []);
+      var q = (state.q || '').trim().toLowerCase();
+      var base = allRows.filter(function (r) {
+        if (state.market !== 'all' && r.market !== state.market) return false;
+        if (state.grade !== 'all' && r.grade !== state.grade) return false;
+        if (q && (String(r.ticker).toLowerCase().indexOf(q) < 0 && String(r.name).toLowerCase().indexOf(q) < 0 && String(dispName(r)).toLowerCase().indexOf(q) < 0)) return false;
+        return true;
+      });
+      var sdefs = [['all', 'tr_all'], ['new', 'tr_st_new'], ['open', 'tr_status_open'], ['win', 'tr_st_win'], ['loss', 'tr_st_loss'], ['expired', 'tr_st_expired']];
+      var st = sdefs.map(function (o) {
+        var n = base.filter(function (r) { return matchStatus(r, o[0]); }).length;
+        var on = state.status === o[0];
+        return '<button type="button" class="tr-chip st-' + o[0] + '" data-tr-status="' + o[0] + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + esc(t(o[1])) + '<span class="cnt">' + nfmt(n) + '</span></button>';
+      }).join('');
+      host.innerHTML = '<div class="tr-chiprow"><span class="tr-chiplab">' + esc(t('tr_filter_grade')) + '</span>' + g + '</div>' +
+        '<div class="tr-chiprow"><span class="tr-chiplab">' + esc(t('tr_filter_market')) + '</span>' + m + '</div>' +
+        '<div class="tr-chiprow"><span class="tr-chiplab">' + esc(t('tr_st_col')) + '</span>' + st + '</div>';
+    }
+
+    function syncReset() {
+      var r = $('trReset'); if (!r) return;
+      r.hidden = !(state.grade !== 'all' || state.market !== 'all' || state.status !== 'all' || state.q);
+      r.textContent = t('tr_reset');
+    }
+
+    function cardHTML(r, isOpen) {
+      var href = '/etf/' + r.market.toLowerCase() + '/' + encodeURIComponent(r.ticker) + '/';
+      var cls = r.ret > 0 ? 'up' : (r.ret < 0 ? 'down' : 'flat');
+      var meta = '<div class="tr-cmeta"><span>' + esc(t('tr_col_date')) + ' ' + esc(r.date) + '</span>' +
+        (isOpen
+          ? '<span>' + esc(r.days_left == null ? t('tr_col_due') + ' —' : t('tr_days_left', { n: r.days_left })) + '</span>'
+          : '<span>' + esc(t('tr_col_exit')) + ' ' + esc(r.exit_date || '—') + '</span>') + '</div>';
+      var px = '<div class="tr-cpx"><span class="tr-cpx-v"><span class="tr-pxlab">' + esc(t('tr_col_entry')) + '</span>' + fmtPrice(r.entry, r.currency, r.decimals) +
+        (isOpen ? '' : '<span class="tr-arrow">→</span><span class="tr-pxlab">' + esc(t('tr_col_exit')) + '</span>' + fmtPrice(r.exit, r.currency, r.decimals)) +
+        '</span><span class="tr-cret ' + cls + '">' + fmtPct(r.ret) + '</span></div>';
+      return '<a class="tr-card" href="' + href + '">' +
+        '<div class="tr-card-top"><span class="tr-cname">' + esc(dispName(r)) + '</span><span class="tr-ctk">' + esc(r.ticker) + '</span>' +
+        '<span class="tr-badges">' + gradeBadge(r.grade) + (isOpen ? '<span class="tr-stag st-OPEN">' + esc(t('tr_horizon', { n: r.horizon })) + '</span>' : '') + '</span></div>' +
+        '<div class="tr-cmeta">' + esc(groupLabel(r.group)) + ' · ' + esc(r.market) + '</div>' + meta + px + '</a>';
+    }
+
+    function renderList() {
+      var host = $('trListHost'); if (!host) return;
+      var isOpen = state.tab === 'open';
+      var src = isOpen ? (TR.open || []) : (TR.closed || []);
+      var q = (state.q || '').trim().toLowerCase();
+      var rows = src.filter(function (r) {
+        if (state.market !== 'all' && r.market !== state.market) return false;
+        if (state.grade !== 'all' && r.grade !== state.grade) return false;
+        if (!matchStatus(r, state.status)) return false;
+        if (q && (String(r.ticker).toLowerCase().indexOf(q) < 0 && String(r.name).toLowerCase().indexOf(q) < 0 && String(dispName(r)).toLowerCase().indexOf(q) < 0 && String(groupLabel(r.group)).toLowerCase().indexOf(q) < 0)) return false;
+        return true;
+      });
+      if (state.sort === 'ret_desc') rows.sort(function (a, b) { return (b.ret || 0) - (a.ret || 0) || (a.ticker < b.ticker ? -1 : 1); });
+      else if (state.sort === 'ret_asc') rows.sort(function (a, b) { return (a.ret || 0) - (b.ret || 0) || (a.ticker < b.ticker ? -1 : 1); });
+      else if (state.sort === 'date_desc') rows.sort(function (a, b) { return (b.date < a.date ? -1 : b.date > a.date ? 1 : 0) || (b.ret || 0) - (a.ret || 0); });
+      else if (state.sort === 'score_desc') rows.sort(function (a, b) { return (b.score || 0) - (a.score || 0) || (a.ticker < b.ticker ? -1 : 1); });
+      else rows.sort(function (a, b) { return a.ticker < b.ticker ? -1 : a.ticker > b.ticker ? 1 : 0; });
+      var cnt = $('trListCount');
+      if (cnt) cnt.textContent = t('tr_count', { shown: Math.min(state.shown, rows.length), total: rows.length });
+      host.innerHTML = rows.length ? rows.slice(0, state.shown).map(function (r) { return cardHTML(r, isOpen); }).join('') : ('<div class="rules">' + esc(t('tr_no_rows')) + '</div>');
+      var more = $('trMore');
+      if (more) {
+        more.hidden = rows.length <= state.shown;
+        more.textContent = t('tr_more');
+      }
+    }
+
     function renderPanel() {
-      var panels = ['grades', 'group', 'open', 'closed'];
+      var panels = ['grades', 'group'];
       panels.forEach(function (p) { var e = $('trPanel-' + p); if (e) e.hidden = (p !== state.tab); });
       var la = $('trListArea');
       var isList = (state.tab === 'open' || state.tab === 'closed');
       if (la) la.hidden = !isList;
-      if (isList) renderList();
+      if (isList) { renderSort(); renderChips(); renderList(); }
+      syncReset();
     }
-    function renderList() {
-      var wrap = $('trListHost'); if (!wrap) return;
-      var rows = (state.tab === 'open' ? (TR.open || []) : (TR.closed || [])).filter(function (r) { return state.market === 'all' || r.market === state.market; });
-      var countEl = $('trListCount'); if (countEl) countEl.textContent = t('tr_show', { n: rows.length });
-      var pages = Math.max(1, Math.ceil(rows.length / state.pageSize));
-      if (state.page >= pages) state.page = 0;
-      var pageRows = rows.slice(state.page * state.pageSize, (state.page + 1) * state.pageSize);
-      var cols = state.tab === 'open'
-        ? ['tr_col_date', 'tr_col_ticker', 'tr_col_name', 'tr_col_group', 'tr_col_grade', 'tr_col_entry', 'tr_col_due', 'tr_col_left', 'tr_col_ret']
-        : ['tr_col_date', 'tr_col_ticker', 'tr_col_name', 'tr_col_group', 'tr_col_grade', 'tr_col_entry', 'tr_col_exit', 'tr_col_ret'];
-      var th = cols.map(function (c) { return '<th>' + esc(t(c)) + '</th>'; }).join('');
-      var body = pageRows.map(function (r) {
-        var href = '/etf/' + r.market.toLowerCase() + '/' + encodeURIComponent(r.ticker) + '/';
-        var tds = [];
-        if (state.tab === 'open') {
-          tds = ['<td>' + esc(r.date) + '</td>', '<td><a href="' + href + '"><b>' + esc(r.ticker) + '</b></a></td>', '<td>' + esc(r.name) + '</td>', '<td>' + esc(groupLabel(r.group)) + '</td>', '<td>' + gradeBadge(r.grade) + '</td>',
-            '<td class="num">' + fmtPrice(r.entry, r.currency, r.decimals) + '</td>', '<td>' + esc(r.due_date || '—') + '</td>', '<td class="num">' + (r.days_left == null ? '—' : r.days_left) + '</td>',
-            '<td class="num ret ' + (r.ret >= 0 ? 'pos' : 'neg') + '">' + fmtPct(r.ret) + '</td>'];
-        } else {
-          tds = ['<td>' + esc(r.date) + '</td>', '<td><a href="' + href + '"><b>' + esc(r.ticker) + '</b></a></td>', '<td>' + esc(r.name) + '</td>', '<td>' + esc(groupLabel(r.group)) + '</td>', '<td>' + gradeBadge(r.grade) + '</td>',
-            '<td class="num">' + fmtPrice(r.entry, r.currency, r.decimals) + '</td>', '<td class="num">' + fmtPrice(r.exit, r.currency, r.decimals) + '</td>',
-            '<td class="num ret ' + (r.ret >= 0 ? 'pos' : 'neg') + '">' + fmtPct(r.ret) + '</td>'];
-        }
-        return '<tr>' + tds.join('') + '</tr>';
-      }).join('');
-      wrap.innerHTML = rows.length ? ('<div class="tr-scroll"><table class="tr-table"><thead><tr>' + th + '</tr></thead><tbody>' + body + '</tbody></table></div>') :
-        '<div class="rules">' + esc(t('tr_no_rows')) + '</div>';
-      var pager = $('trPager');
-      if (pager) pager.innerHTML = pages > 1 ? ('<button type="button" id="trPrev"' + (state.page <= 0 ? ' disabled' : '') + '>' + esc(t('tr_prev')) + '</button><span>' + (state.page + 1) + ' / ' + pages + '</span><button type="button" id="trNext"' + (state.page >= pages - 1 ? ' disabled' : '') + '>' + esc(t('tr_next')) + '</button>') : '';
-      if (pager) {
-        var pv = document.getElementById('trPrev'), nx = document.getElementById('trNext');
-        if (pv) pv.addEventListener('click', function () { state.page--; renderList(); });
-        if (nx) nx.addEventListener('click', function () { state.page++; renderList(); });
+
+    function renderAll() {
+      renderModeToggle(); renderCharts(); renderTabs(); renderPanel();
+      var si = $('trSearch');
+      if (si) { si.placeholder = t('tr_search_ph'); si.setAttribute('aria-label', t('tr_search_ph')); }
+    }
+
+    var modeHost = $('trModeToggle');
+    if (modeHost) modeHost.addEventListener('click', function (ev) {
+      var b = ev.target.closest ? ev.target.closest('[data-tr-mode]') : null; if (!b) return;
+      state.mode = b.getAttribute('data-tr-mode'); renderModeToggle(); renderCharts();
+    });
+    var chips = $('trFilterChips');
+    if (chips) chips.addEventListener('click', function (ev) {
+      var gb = ev.target.closest ? ev.target.closest('[data-tr-grade]') : null;
+      if (gb) { state.grade = gb.getAttribute('data-tr-grade'); state.shown = PAGE; renderChips(); renderList(); syncReset(); return; }
+      var mb = ev.target.closest ? ev.target.closest('[data-tr-market]') : null;
+      if (mb) { state.market = mb.getAttribute('data-tr-market'); state.shown = PAGE; renderChips(); renderList(); syncReset(); return; }
+      var sb = ev.target.closest ? ev.target.closest('[data-tr-status]') : null;
+      if (sb) {
+        state.status = sb.getAttribute('data-tr-status'); state.shown = PAGE;
+        if (state.status === 'new' || state.status === 'open') state.tab = 'open';
+        else if (state.status === 'win' || state.status === 'loss' || state.status === 'expired') state.tab = 'closed';
+        renderTabs(); renderChips(); renderPanel();
       }
-    }
-    renderTabs();
-    document.addEventListener('etf-lang', function () { renderTabs(); renderPanel(); });
-    var mr = $('trMarket'); if (mr) mr.addEventListener('change', function () { state.market = this.value; state.page = 0; renderList(); });
-    renderPanel();
+    });
+    var si = $('trSearch'), sc = $('trSearchClear');
+    if (si) si.addEventListener('input', function () {
+      state.q = this.value || ''; state.shown = PAGE;
+      if (sc) sc.hidden = !state.q;
+      renderChips(); renderList(); syncReset();
+    });
+    if (sc) sc.addEventListener('click', function () {
+      if (si) { si.value = ''; si.focus(); }
+      state.q = ''; sc.hidden = true; renderChips(); renderList(); syncReset();
+    });
+    var sortSel = $('trSort');
+    if (sortSel) sortSel.addEventListener('change', function () { state.sort = this.value; state.shown = PAGE; renderList(); });
+    var more = $('trMore');
+    if (more) more.addEventListener('click', function () { state.shown += PAGE; renderList(); });
+    var reset = $('trReset');
+    if (reset) reset.addEventListener('click', function () {
+      state.grade = 'all'; state.market = 'all'; state.status = 'all'; state.q = ''; state.sort = 'ret_desc'; state.shown = PAGE;
+      if (si) si.value = ''; if (sc) sc.hidden = true;
+      renderTabs(); renderSort(); renderChips(); renderList(); syncReset();
+    });
+    document.addEventListener('etf-lang', function () { renderAll(); });
+    renderAll();
   }
 
   /* ================= boot ================= */
   function boot() {
     applyLang(LANG);
     wireLangButtons();
+    wireTheme();
     if (document.getElementById('home-app')) initHome();
     else if (document.getElementById('etf-item')) initDetail();
     else if (document.getElementById('etf-tr')) initTrack();
