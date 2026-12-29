@@ -141,6 +141,7 @@
     var btns = document.querySelectorAll('[data-set-hant]');
     for (var i = 0; i < btns.length; i++) btns[i].setAttribute('aria-pressed', hantOn ? 'true' : 'false');
     applyHant();
+    layoutRangeBars();
     var cur = norm(document.documentElement.lang || 'en');
     var tt = document.querySelector('title[data-ko]');
     if (tt) { var tb = cur === 'en' || cur === 'id' ? tt.getAttribute('data-en') : (tt.getAttribute('data-' + cur) || tt.getAttribute('data-ko')); document.title = (cur === 'zh' && hantOn) ? toHant(tb) : tb; }
@@ -149,6 +150,114 @@
     syncAppLinks(cur, hantOn);
     syncLocalLinks(cur, hantOn);
   }
+  /* ---------- Reference range bar label layout (stock pages · same algorithm as the tier board card) ----------
+     Places the four labels (exit / support / now / resistance) left→right in real price order so that a close
+     below the support band still keeps the NOW label beside its pin, and shrinks label type slightly when the
+     row cannot fit (long KRW/TWD prices on narrow phones) so labels never overlap. */
+  /* 라벨 4개를 실제 가격 위치(anchor) 순서로 좌→우 배치한다. 현재가가 지지 참고대보다 낮은 종목에서도
+     핀과 라벨 순서가 어긋나지 않고, 좁은 모바일 폭에서는 글자 크기를 줄여 절대 겹치지 않게 한다. */
+  function placeRangeLabels(order, W, gap) {
+    var n = order.length, i, out = [], want = [];
+    for (i = 0; i < n; i++) {
+      var it = order[i];
+      if (it.al === 'left') want[i] = 0;
+      else if (it.al === 'right') want[i] = W - it.w;
+      else want[i] = it.a * W - it.w / 2;
+    }
+    /* 왼쪽 → 오른쪽: 왼쪽 이웃과 부딪히면 오른쪽으로 민다 (왼쪽 고정 라벨은 0에 고정) */
+    for (i = 0; i < n; i++) {
+      if (order[i].al === 'left') out[i] = 0;
+      else out[i] = (i === 0) ? want[i] : Math.max(want[i], out[i - 1] + order[i - 1].w + gap);
+    }
+    /* 오른쪽 → 왼쪽: 오른쪽 이웃과 부딪히면 왼쪽으로 당긴다 (오른쪽 고정 라벨은 오른쪽 끝에 고정) */
+    for (i = n - 1; i >= 0; i--) {
+      if (order[i].al === 'right') out[i] = W - order[i].w;
+      else if (i < n - 1) out[i] = Math.min(out[i], out[i + 1] - order[i].w - gap);
+    }
+    /* now 라벨이 핀보다 오른쪽으로 밀렸으면 왼쪽 이웃 라벨들과 함께 최대한 왼쪽으로 당겨 핀 위로 되돌린다 */
+    var iNow = -1;
+    for (i = 0; i < n; i++) if (order[i].role === 'now') { iNow = i; break; }
+    if (iNow > 0) {
+      var need = out[iNow] - want[iNow];
+      if (need > 0.3) {
+        var lo = iNow - 1;
+        while (lo >= 0 && order[lo].al !== 'left') lo--;
+        lo += 1;
+        if (lo < iNow) {
+          var leftEdge = lo === 0 ? 0 : (out[lo - 1] + order[lo - 1].w + gap);
+          var slack = out[lo] - leftEdge;
+          var shift = Math.min(need, Math.max(0, slack));
+          if (shift > 0.3) for (var q = lo; q <= iNow; q++) out[q] -= shift;
+        }
+      }
+    }
+    return out;
+  }
+  function layoutRangeBar(bar) {
+    if (!bar || !bar.classList) return true;
+    var wrap = bar.querySelector('.rb-labels');
+    if (!wrap) return true;
+    var W = wrap.clientWidth;
+    if (!W) return false;
+    var els = Array.prototype.slice.call(wrap.querySelectorAll('.rb-lab'));
+    if (els.length < 2) return true;
+    var cs = window.getComputedStyle ? window.getComputedStyle(bar) : null;
+    var u = cs ? (parseFloat(cs.getPropertyValue('--u')) || 1) : 1;
+    var gap = Math.max(3, 5 * u);
+    function measure() {
+      return els.map(function (e, i) {
+        var r = e.getBoundingClientRect();
+        return { el: e, role: e.getAttribute('data-role') || '', a: parseFloat(e.getAttribute('data-anchor')) || 0,
+          al: e.getAttribute('data-align') || 'center', w: r.width, i: i };
+      });
+    }
+    if (bar.getAttribute('data-rb-fit')) { bar.removeAttribute('data-rb-fit'); bar.style.setProperty('--rb-f', '1'); }
+    var fit = 1, items, order, out, ok = false;
+    for (var round = 0; round < 5; round++) {
+      items = measure();
+      var sumW = 0;
+      for (var s = 0; s < items.length; s++) sumW += items[s].w;
+      var usable = W - gap * (items.length - 1) - 2 * (items.length - 1);
+      if (sumW > usable + 0.5 && fit > 0.6) {
+        fit = Math.max(0.6, fit * (usable / sumW) * 0.985);
+        bar.style.setProperty('--rb-f', fit.toFixed(3));
+        bar.setAttribute('data-rb-fit', fit.toFixed(3));
+        continue;
+      }
+      order = items.slice().sort(function (x, y) { return x.a - y.a || x.i - y.i; });
+      out = placeRangeLabels(order, W, gap);
+      ok = true;
+      for (var v = 0; v < order.length; v++) {
+        if (out[v] < -0.5 || out[v] + order[v].w > W + 0.5) ok = false;
+        if (v > 0 && out[v] < out[v - 1] + order[v - 1].w + gap - 0.5) ok = false;
+      }
+      if (ok) break;
+      if (fit <= 0.6) break;
+      fit = Math.max(0.6, fit * 0.96);
+      bar.style.setProperty('--rb-f', fit.toFixed(3));
+      bar.setAttribute('data-rb-fit', fit.toFixed(3));
+    }
+    for (var n = 0; n < order.length; n++) order[n].el.style.left = out[n].toFixed(1) + 'px';
+    bar.classList.add('rb-ready');
+    return true;
+  }
+  function layoutRangeBars() {
+    var list = document.querySelectorAll('.rangebar[data-rb]');
+    for (var i = 0; i < list.length; i++) if (!layoutRangeBar(list[i])) scheduleRangeBarLayout(list[i]);
+  }
+  function scheduleRangeBarLayout(bar) {
+    if (bar.getAttribute('data-rb-q') === '1') return;
+    var tries = parseInt(bar.getAttribute('data-rb-wait') || '0', 10) || 0;
+    if (tries >= 10) return;
+    bar.setAttribute('data-rb-q', '1');
+    bar.setAttribute('data-rb-wait', String(tries + 1));
+    window.requestAnimationFrame(function () {
+      bar.removeAttribute('data-rb-q');
+      if (!layoutRangeBar(bar)) scheduleRangeBarLayout(bar);
+    });
+  }
+  window.addEventListener('resize', function () { layoutRangeBars(); });
+  if (document.fonts && document.fonts.ready && document.fonts.ready.then) document.fonts.ready.then(function () { layoutRangeBars(); });
   function setLang(lang, hantParam, persist) {
     var l = norm(String(lang || '').toLowerCase());
     document.documentElement.lang = l;
@@ -172,6 +281,7 @@
     syncAriaLabels();
     showNote(l);
     applyHant();
+    layoutRangeBars();
     var hb = document.querySelectorAll('[data-set-hant]');
     for (var j = 0; j < hb.length; j++) hb[j].setAttribute('aria-pressed', hantOn ? 'true' : 'false');
     /* Only an explicit language-button choice is saved — initial load / ?lang= / browser detection never writes stg_lang. */

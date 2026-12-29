@@ -521,6 +521,100 @@
   .lv small.lv-avg { letter-spacing: -0.01em; }
   .lv .pct-pos { color: #34D399; } .lv .pct-neg { color: #FB7185; }
   .lv-note { margin: 7px 2px 0; font-size: 10.5px; color: #94A3B8; line-height: 1.5; overflow-wrap: anywhere; }
+
+  /* ---------- Reference range bar (glass + neon glow) — replaces the 3-box levels ---------- */
+  .rangebar {
+    --u: 1px; --rb-f: 1;
+    position: relative; margin-top: 15px;
+    padding: calc(10 * var(--u)) calc(10 * var(--u)) calc(9 * var(--u));
+    border-radius: calc(16 * var(--u));
+    background:
+      radial-gradient(120% 160% at 50% -30%, rgba(255,255,255,.07) 0%, rgba(255,255,255,0) 55%),
+      linear-gradient(180deg, rgba(255,255,255,.055) 0%, rgba(255,255,255,.022) 100%);
+    border: 1px solid rgba(255,255,255,.105);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.09), 0 12px 28px rgba(0,0,0,.28);
+    overflow: hidden;
+    --rb-exit: #FB7185; --rb-sup: #60A5FA; --rb-res: #4ADE80;
+    --rb-now: var(--g, #34D399); --rb-now-b: var(--g-bright, #A7F3D0); --rb-now-glow: var(--glow, rgba(52,211,153,.42));
+    --rb-now-x: 50%;
+  }
+  .rangebar::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(calc(105 * var(--u)) calc(68 * var(--u)) at var(--rb-now-x) 56%, var(--rb-now-glow) 0%, rgba(0,0,0,0) 72%);
+    opacity: .62;
+  }
+  .rangebar > * { position: relative; z-index: 1; }
+  .rb-head {
+    display: flex; align-items: center; justify-content: space-between; gap: calc(6 * var(--u));
+    padding: 0 2px; margin-bottom: calc(2 * var(--u));
+    height: calc(13 * var(--u)); line-height: calc(13 * var(--u)); white-space: nowrap; overflow: hidden;
+  }
+  .rb-title { display: inline-flex; align-items: center; gap: calc(5 * var(--u)); font-size: calc(9.5 * var(--u)); font-weight: 900; color: #E2E8F0; letter-spacing: -.01em; min-width: 0; }
+  .rb-title i.rb-ey { width: calc(4 * var(--u)); height: calc(4 * var(--u)); border-radius: 50%; background: var(--rb-now); box-shadow: 0 0 calc(6 * var(--u)) var(--rb-now); flex: 0 0 auto; }
+  .rb-title em { font-style: normal; font-family: "JetBrains Mono", ui-monospace, monospace; font-size: calc(7.5 * var(--u)); font-weight: 800; letter-spacing: .13em; color: #64748B; margin-left: 2px; }
+  .rb-head .rb-range { font-size: calc(8.5 * var(--u)); font-weight: 700; color: #64748B; letter-spacing: .01em; flex: 0 0 auto; }
+  .rb-stage { position: relative; height: calc(44 * var(--u)); margin: 0 calc(9 * var(--u)); }
+  .rb-glow, .rb-track { position: absolute; left: 0; right: 0; border-radius: 999px; }
+  .rb-glow { top: calc(23 * var(--u)); height: calc(13 * var(--u)); filter: blur(calc(9 * var(--u))); opacity: .66; }
+  .rb-track { top: calc(26 * var(--u)); height: calc(7 * var(--u)); box-shadow: inset 0 1px 0 rgba(255,255,255,.38), inset 0 -1px 0 rgba(0,0,0,.38), 0 0 14px rgba(96,165,250,.18); }
+  .rb-track::after { content: ""; position: absolute; left: 6px; right: 6px; top: 1px; height: 2px; border-radius: 999px; background: linear-gradient(90deg, rgba(255,255,255,.28), rgba(255,255,255,.10)); opacity: .55; }
+  .rb-band {
+    position: absolute; top: calc(29.5 * var(--u)); transform: translateY(-50%);
+    height: calc(17 * var(--u)); border-radius: 99px;
+    background: linear-gradient(180deg, rgba(96,165,250,.22), rgba(96,165,250,.09));
+    border: 1px solid rgba(96,165,250,.46);
+    box-shadow: 0 0 12px rgba(96,165,250,.34), inset 0 1px 0 rgba(255,255,255,.10);
+  }
+  .rb-pt { position: absolute; top: calc(29.5 * var(--u)); transform: translate(-50%,-50%); border-radius: 50%; display: block; }
+  .rb-pt.rb-exit { width: calc(9 * var(--u)); height: calc(9 * var(--u)); background: var(--rb-exit); box-shadow: 0 0 0 calc(2 * var(--u)) #0E1015, 0 0 calc(10 * var(--u)) rgba(251,113,133,.85); }
+  .rb-pt.rb-sup  { width: calc(10 * var(--u)); height: calc(10 * var(--u)); background: var(--rb-sup); box-shadow: 0 0 0 calc(2 * var(--u)) #0E1015, 0 0 calc(12 * var(--u)) rgba(96,165,250,.9); }
+  .rb-pt.rb-res  { width: calc(9 * var(--u)); height: calc(9 * var(--u)); background: var(--rb-res); box-shadow: 0 0 0 calc(2 * var(--u)) #0E1015, 0 0 calc(10 * var(--u)) rgba(74,222,128,.85); }
+  .rb-pt.rb-now  { width: calc(12 * var(--u)); height: calc(12 * var(--u)); }
+  .rb-pt.rb-now .rb-halo {
+    position: absolute; left: 50%; top: 50%; width: calc(25 * var(--u)); height: calc(25 * var(--u)); transform: translate(-50%,-50%); border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,255,255,.16) 0%, var(--rb-now-glow) 40%, rgba(0,0,0,0) 72%);
+    border: 1.4px solid var(--rb-now);
+    opacity: .92;
+    box-shadow: 0 0 13px var(--rb-now-glow), inset 0 0 8px var(--rb-now-glow);
+  }
+  .rb-pt.rb-now .rb-core {
+    position: absolute; inset: 0; border-radius: 50%;
+    background: linear-gradient(180deg, #ffffff 0%, var(--rb-now-b) 36%, var(--rb-now) 100%);
+    box-shadow: 0 0 0 2.4px #0C0E13, 0 0 13px var(--rb-now), 0 0 24px var(--rb-now-glow);
+  }
+  .rb-now-badge {
+    position: absolute; left: 50%; bottom: calc(100% + calc(8 * var(--u))); transform: translateX(-50%);
+    height: calc(14 * var(--u)); padding: 0 calc(5.5 * var(--u)); border-radius: 999px;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-family: "JetBrains Mono", ui-monospace, monospace; font-size: calc(7 * var(--u)); font-weight: 900; letter-spacing: .1em;
+    color: #04261C;
+    background: linear-gradient(180deg, var(--rb-now-b) 0%, var(--rb-now) 100%);
+    box-shadow: 0 0 calc(10 * var(--u)) var(--rb-now-glow), inset 0 1px 0 rgba(255,255,255,.5);
+    white-space: nowrap;
+  }
+  .rb-labels { position: relative; height: calc(41 * var(--u)); margin: calc(2 * var(--u)) calc(9 * var(--u)) 0; }
+  .rb-lab { position: absolute; top: 0; left: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 0; white-space: nowrap; }
+  .rb-chip {
+    display: inline-flex; align-items: center; gap: calc(3 * var(--u));
+    height: calc(13 * var(--u) * var(--rb-f)); padding: 0 calc(4.5 * var(--u)); border-radius: 999px;
+    font-size: calc(8 * var(--u) * var(--rb-f)); font-weight: 800; letter-spacing: .01em; line-height: 1;
+    color: var(--c);
+    background: color-mix(in srgb, var(--c) 13%, transparent);
+    border: 1px solid color-mix(in srgb, var(--c) 38%, transparent);
+  }
+  .rb-chip i { width: calc(3.2 * var(--u)); height: calc(3.2 * var(--u)); border-radius: 50%; background: var(--c); box-shadow: 0 0 calc(4 * var(--u)) var(--c); flex: 0 0 auto; }
+  .rb-price { font-size: calc(11.4 * var(--u) * var(--rb-f)); font-weight: 900; color: #F8FAFC; letter-spacing: -.02em; line-height: calc(14 * var(--u)); margin-top: calc(1 * var(--u)); }
+  .rb-price.rb-sm { font-size: calc(9.1 * var(--u) * var(--rb-f)); letter-spacing: -.03em; line-height: calc(14 * var(--u)); }
+  .rb-sub { font-size: calc(8.8 * var(--u) * var(--rb-f)); font-weight: 800; color: #94A3B8; line-height: calc(11 * var(--u)); letter-spacing: -.01em; }
+  .rb-lab.rb-exit { --c: var(--rb-exit); } .rb-lab.rb-sup { --c: var(--rb-sup); }
+  .rb-lab.rb-now { --c: var(--rb-now); } .rb-lab.rb-res { --c: var(--rb-res); }
+  .rb-lab.rb-exit .rb-sub.rb-neg { color: #FB7185; }
+  .rb-lab.rb-res .rb-sub.rb-pos { color: #4ADE80; }
+  .rb-lab.rb-res .rb-sub.rb-neg { color: #FB7185; }
+  /* without JS the four labels fall back to an even flex row instead of stacking at left:0 */
+  .rangebar:not(.rb-ready) .rb-labels { display: flex; justify-content: space-between; align-items: flex-start; gap: calc(4 * var(--u)); }
+  .rangebar:not(.rb-ready) .rb-lab { position: static; }
+  @media (min-width: 640px) { .rangebar { --u: 1.3px; } }
   .card-notices { display: flex; flex-direction: column; gap: 5px; margin-top: 9px; }
   .notice { font-size: 11px; line-height: 1.45; padding: 7px 9px; border-radius: 10px; }
   .notice.warn { color: #ffd79a; background: rgba(255, 170, 60, .12); border: 1px solid rgba(255, 180, 80, .35); }
@@ -946,6 +1040,8 @@
       detail_share: 'X에 공유', detail_copy: '링크 복사', range_sep: '~', share_text: '{name}({ticker}) {grade}등급 {score}점 · 지지 {sup} · 저항 {res} · 이탈 {exit}', toast_copied: '링크를 복사했어요', x_follow: 'X에서 Stocktier Global 팔로우',
       lv_support: '지지 참고대', lv_resistance: '상단 저항 참고선', lv_exit: '하방 이탈 참고선',
       lv_avg: '평균 {v}', lv_note: '현재가 대비 거리 · 지지 참고대 평균 {avg} 대비 저항 {res}·이탈 {exit} · 손익비 {rr} ({basis})',
+      rb_title: '참고 구간', rb_kicker: 'REFERENCE RANGE', rb_range: '하방 이탈 — 상단 저항', rb_exit: '하방 이탈', rb_support: '지지 참고대', rb_now: '현재가', rb_resistance: '상단 저항', rb_base: '기준',
+      rb_aria: '참고 구간: 하방 이탈 {exit} · 지지 참고대 {sup} 평균 {avg} · 현재가 {now} · 상단 저항 {res}',
       sec_axes5: 'TrendFlow 6대 지표 점수', sec_axes4: 'TrendFlow 6대 지표 점수', sec_points: '핵심 투자 포인트',
       sec_unified: '5대 통합 점수',
       u_trend: '장기 추세 위치', u_trend_sub: '200일선 · 250일 위치 · 50>200',
@@ -1038,6 +1134,8 @@
       detail_share: 'Share on X', detail_copy: 'Copy link', range_sep: '–', share_text: '{name} ({ticker}) · {grade} tier, {score} pts · Support {sup} · Resistance {res} · Exit {exit}', toast_copied: 'Link copied', x_follow: 'Follow Stocktier Global on X',
       lv_support: 'Support zone', lv_resistance: 'Resistance line', lv_exit: 'Downside exit line',
       lv_avg: 'Avg {v}', lv_note: 'Distance vs current price · vs support average {avg}: resistance {res}, exit {exit} · R/R {rr} ({basis})',
+      rb_title: 'Reference range', rb_kicker: 'PRICE LEVELS', rb_range: 'Exit — Resistance', rb_exit: 'Exit', rb_support: 'Support', rb_now: 'Now', rb_resistance: 'Resistance', rb_base: 'Base',
+      rb_aria: 'Reference range: exit {exit} · support {sup}, avg {avg} · now {now} · resistance {res}',
       sec_axes5: '6 TRENDFLOW FEATURE SCORES', sec_axes4: '6 TRENDFLOW FEATURE SCORES', sec_points: 'KEY POINTS',
       sec_unified: '5 UNIFIED SCORES',
       u_trend: 'Long-term trend position', u_trend_sub: '200D MA · 250D range position · 50>200',
@@ -1130,6 +1228,8 @@
       detail_share: 'Xでシェア', detail_copy: 'リンクをコピー', range_sep: '〜', share_text: '{name}（{ticker}）{grade}評価 {score}点 · サポート {sup} · レジスタンス {res} · 離脱 {exit}', toast_copied: 'リンクをコピーしました', x_follow: 'XでStocktier Globalをフォロー',
       lv_support: 'サポート参考帯', lv_resistance: '上値抵抗参考線', lv_exit: '下値離脱参考線',
       lv_avg: '平均 {v}', lv_note: '現在値比の距離 · サポート参考帯平均 {avg} 比：レジスタンス {res}・離脱 {exit} · リスクリワード {rr}（{basis}）',
+      rb_title: '参考レンジ', rb_kicker: 'PRICE LEVELS', rb_range: '下値離脱 — 上値抵抗', rb_exit: '下値離脱', rb_support: 'サポート参考帯', rb_now: '現在値', rb_resistance: '上値抵抗', rb_base: '基準',
+      rb_aria: '参考レンジ：下値離脱 {exit}・サポート参考帯 {sup} 平均 {avg}・現在値 {now}・上値抵抗 {res}',
       sec_axes5: 'TrendFlow 6ファクタースコア', sec_axes4: 'TrendFlow 6ファクタースコア', sec_points: '主要ポイント',
       sec_unified: '5大統合スコア',
       u_trend: '長期トレンド位置', u_trend_sub: '200日線・250日位置・50>200',
@@ -1222,6 +1322,8 @@
       detail_share: '分享到 X', detail_copy: '复制链接', range_sep: '~', share_text: '{name}（{ticker}）{grade}级 {score}分 · 支撑 {sup} · 阻力 {res} · 离场 {exit}', toast_copied: '已复制链接', x_follow: '在 X 关注 Stocktier Global',
       lv_support: '支撑参考区', lv_resistance: '上方阻力参考线', lv_exit: '下行离场参考线',
       lv_avg: '均值 {v}', lv_note: '相对现价的距离 · 较支撑参考区均值 {avg}：阻力 {res}·离场 {exit} · 盈亏比 {rr}（{basis}）',
+      rb_title: '参考区间', rb_kicker: 'PRICE LEVELS', rb_range: '下行离场 — 上方阻力', rb_exit: '下行离场', rb_support: '支撑参考区', rb_now: '现价', rb_resistance: '上方阻力', rb_base: '基准',
+      rb_aria: '参考区间：下行离场 {exit} · 支撑参考区 {sup} 均值 {avg} · 现价 {now} · 上方阻力 {res}',
       sec_axes5: 'TrendFlow 6因子评分', sec_axes4: 'TrendFlow 6因子评分', sec_points: '核心看点',
       sec_unified: '5 大综合评分',
       u_trend: '长期趋势位置', u_trend_sub: '200日均线 · 250日位置 · 50>200',
@@ -1314,6 +1416,8 @@
       detail_share: 'Bagikan di X', detail_copy: 'Salin tautan', range_sep: '–', share_text: '{name} ({ticker}) · tieri {grade}, {score} poin · Support {sup} · Resistance {res} · Exit {exit}', toast_copied: 'Tautan disalin', x_follow: 'Ikuti Stocktier Global di X',
       lv_support: 'Zona support', lv_resistance: 'Garis resistance', lv_exit: 'Garis exit bawah',
       lv_avg: 'Rata-rata {v}', lv_note: 'Jarak vs harga saat ini · vs rata-rata support {avg}: resistance {res}, exit {exit} · R/R {rr} ({basis})',
+      rb_title: 'Rentang referensi', rb_kicker: 'PRICE LEVELS', rb_range: 'Exit — Resistance', rb_exit: 'Exit', rb_support: 'Support', rb_now: 'Harga', rb_resistance: 'Resistance', rb_base: 'Dasar',
+      rb_aria: 'Rentang referensi: exit {exit} · support {sup}, rata-rata {avg} · harga {now} · resistance {res}',
       sec_axes5: 'SKOR 6 FITUR TRENDFLOW', sec_axes4: 'SKOR 6 FITUR TRENDFLOW', sec_points: 'POIN KUNCI',
       sec_unified: '5 SKOR TERPADU',
       u_trend: 'Posisi tren jangka panjang', u_trend_sub: 'MA 200 · posisi rentang 250h · 50>200',
@@ -3035,6 +3139,175 @@
     var lvl = a >= 6 ? 'high' : (a >= 3 ? 'medium' : 'low');
     return { level: lvl, atr: a, label: t('vol_' + (lvl === 'medium' ? 'med' : lvl)) };
   }
+  /* ================= Reference range bar (glass + neon glow) — replaces the 3-box levels ================= */
+  function rangeBarGeom(s) {
+    var lv = s.levels;
+    var exitV = Number(lv.exit), resV = Number(lv.resistance), closeV = Number(s.close);
+    var supMin = Number(lv.support_min), supMax = Number(lv.support_max), supAvg = Number(lv.support_avg);
+    var dom = resV - exitV;
+    if (!isFinite(dom) || Math.abs(dom) < 1e-9) dom = 1;
+    function pos(v) { var p = (Number(v) - exitV) / dom; return isFinite(p) ? Math.max(0, Math.min(1, p)) : 0; }
+    return { exitV: exitV, resV: resV, closeV: closeV, supMin: supMin, supMax: supMax, supAvg: supAvg,
+      pLo: pos(supMin), pAvg: pos(supAvg), pHi: pos(supMax), pNow: pos(closeV) };
+  }
+  function rangeBarHTML(s) {
+    var lv = s.levels, cur = s.currency, g = rangeBarGeom(s);
+    function pc(v) { return (Math.max(0, Math.min(1, v)) * 100).toFixed(2) + '%'; }
+    /* gradient stops follow the real price ratios: exit → support band → now (pin colour) → resistance */
+    var grad = 'linear-gradient(90deg,' +
+      '#FF5C6C 0%,' +
+      '#FB7185 ' + pc(Math.max(0.02, Math.min(g.pLo * 0.45, g.pLo - 0.01))) + ',' +
+      '#60A5FA ' + pc(g.pLo) + ',' +
+      '#60A5FA ' + pc(Math.max(g.pLo + 0.001, g.pHi)) + ',' +
+      'var(--rb-now) ' + pc(Math.max(g.pHi + 0.001, g.pNow)) + ',' +
+      '#86EFAC ' + pc(Math.min(0.99, Math.max(g.pNow + 0.001, g.pNow + (1 - g.pNow) * 0.45))) + ',' +
+      '#22C55E 100%)';
+    var singleSup = isSingleSupport(lv);
+    var supTxt = singleSup ? price(g.supMin, cur) : (price(g.supMin, cur) + '~' + price(g.supMax, cur));
+    var supSub = singleSup ? pctClose((g.supMin / g.closeV - 1) * 100) : t('lv_avg', { v: price(g.supAvg, cur) });
+    var aria = t('rb_aria', { exit: price(lv.exit, cur), sup: supTxt, avg: price(lv.support_avg, cur), now: price(s.close, cur), res: price(lv.resistance, cur) });
+    return '<div class="rangebar" role="img" data-rb="1" aria-label="' + esc(aria) + '" style="--rb-now-x:' + (g.pNow * 100).toFixed(2) + '%">' +
+      '<div class="rb-head">' +
+        '<span class="rb-title"><i class="rb-ey"></i>' + esc(t('rb_title')) + '<em>' + esc(t('rb_kicker')) + '</em></span>' +
+        '<span class="rb-range">' + esc(t('rb_range')) + '</span>' +
+      '</div>' +
+      '<div class="rb-stage">' +
+        '<div class="rb-glow" style="background:' + grad + '"></div>' +
+        '<div class="rb-track" style="background:' + grad + '"></div>' +
+        '<div class="rb-band" style="left:' + (g.pLo * 100).toFixed(2) + '%;width:' + ((g.pHi - g.pLo) * 100).toFixed(2) + '%"></div>' +
+        '<span class="rb-pt rb-exit" style="left:0%"></span>' +
+        '<span class="rb-pt rb-sup" style="left:' + (g.pAvg * 100).toFixed(2) + '%"></span>' +
+        '<span class="rb-pt rb-res" style="left:100%"></span>' +
+        '<span class="rb-pt rb-now" style="left:' + (g.pNow * 100).toFixed(2) + '%"><span class="rb-halo"></span><span class="rb-core"></span><span class="rb-now-badge">NOW</span></span>' +
+      '</div>' +
+      '<div class="rb-labels">' +
+        '<div class="rb-lab rb-exit" data-role="exit" data-anchor="0" data-align="left">' +
+          '<span class="rb-chip"><i></i>' + esc(t('rb_exit')) + '</span>' +
+          '<span class="rb-price">' + esc(price(lv.exit, cur)) + '</span>' +
+          '<span class="rb-sub rb-neg">' + esc(pctClose(lv.pct_to_exit_from_close)) + '</span>' +
+        '</div>' +
+        '<div class="rb-lab rb-sup" data-role="sup" data-anchor="' + g.pAvg.toFixed(4) + '" data-align="center">' +
+          '<span class="rb-chip"><i></i>' + esc(t('rb_support')) + '</span>' +
+          '<span class="rb-price' + (singleSup ? '' : ' rb-sm') + '">' + esc(supTxt) + '</span>' +
+          '<span class="rb-sub">' + esc(supSub) + '</span>' +
+        '</div>' +
+        '<div class="rb-lab rb-now" data-role="now" data-anchor="' + g.pNow.toFixed(4) + '" data-align="center">' +
+          '<span class="rb-chip"><i></i>' + esc(t('rb_now')) + '</span>' +
+          '<span class="rb-price">' + esc(price(s.close, cur)) + '</span>' +
+          '<span class="rb-sub">' + esc(t('rb_base')) + '</span>' +
+        '</div>' +
+        '<div class="rb-lab rb-res" data-role="res" data-anchor="1" data-align="right">' +
+          '<span class="rb-chip"><i></i>' + esc(t('rb_resistance')) + '</span>' +
+          '<span class="rb-price">' + esc(price(lv.resistance, cur)) + '</span>' +
+          '<span class="rb-sub ' + (lv.pct_to_resistance_from_close >= 0 ? 'rb-pos' : 'rb-neg') + '">' + esc(pctClose(lv.pct_to_resistance_from_close)) + '</span>' +
+        '</div>' +
+      '</div>' +
+    '</div>';
+  }
+  /* 라벨 4개를 실제 가격 위치(anchor) 순서로 좌→우 배치한다. 현재가가 지지 참고대보다 낮은 종목에서도
+     핀과 라벨 순서가 어긋나지 않고, 좁은 모바일 폭에서는 글자 크기를 줄여 절대 겹치지 않게 한다. */
+  function placeRangeLabels(order, W, gap) {
+    var n = order.length, i, out = [], want = [];
+    for (i = 0; i < n; i++) {
+      var it = order[i];
+      if (it.al === 'left') want[i] = 0;
+      else if (it.al === 'right') want[i] = W - it.w;
+      else want[i] = it.a * W - it.w / 2;
+    }
+    /* 왼쪽 → 오른쪽: 왼쪽 이웃과 부딪히면 오른쪽으로 민다 (왼쪽 고정 라벨은 0에 고정) */
+    for (i = 0; i < n; i++) {
+      if (order[i].al === 'left') out[i] = 0;
+      else out[i] = (i === 0) ? want[i] : Math.max(want[i], out[i - 1] + order[i - 1].w + gap);
+    }
+    /* 오른쪽 → 왼쪽: 오른쪽 이웃과 부딪히면 왼쪽으로 당긴다 (오른쪽 고정 라벨은 오른쪽 끝에 고정) */
+    for (i = n - 1; i >= 0; i--) {
+      if (order[i].al === 'right') out[i] = W - order[i].w;
+      else if (i < n - 1) out[i] = Math.min(out[i], out[i + 1] - order[i].w - gap);
+    }
+    /* now 라벨이 핀보다 오른쪽으로 밀렸으면 왼쪽 이웃 라벨들과 함께 최대한 왼쪽으로 당겨 핀 위로 되돌린다 */
+    var iNow = -1;
+    for (i = 0; i < n; i++) if (order[i].role === 'now') { iNow = i; break; }
+    if (iNow > 0) {
+      var need = out[iNow] - want[iNow];
+      if (need > 0.3) {
+        var lo = iNow - 1;
+        while (lo >= 0 && order[lo].al !== 'left') lo--;
+        lo += 1;
+        if (lo < iNow) {
+          var leftEdge = lo === 0 ? 0 : (out[lo - 1] + order[lo - 1].w + gap);
+          var slack = out[lo] - leftEdge;
+          var shift = Math.min(need, Math.max(0, slack));
+          if (shift > 0.3) for (var q = lo; q <= iNow; q++) out[q] -= shift;
+        }
+      }
+    }
+    return out;
+  }
+  function layoutRangeBar(bar) {
+    if (!bar || !bar.classList) return true;
+    var wrap = bar.querySelector('.rb-labels');
+    if (!wrap) return true;
+    var W = wrap.clientWidth;
+    if (!W) return false;
+    var els = Array.prototype.slice.call(wrap.querySelectorAll('.rb-lab'));
+    if (els.length < 2) return true;
+    var cs = window.getComputedStyle ? window.getComputedStyle(bar) : null;
+    var u = cs ? (parseFloat(cs.getPropertyValue('--u')) || 1) : 1;
+    var gap = Math.max(3, 5 * u);
+    function measure() {
+      return els.map(function (e, i) {
+        var r = e.getBoundingClientRect();
+        return { el: e, role: e.getAttribute('data-role') || '', a: parseFloat(e.getAttribute('data-anchor')) || 0,
+          al: e.getAttribute('data-align') || 'center', w: r.width, i: i };
+      });
+    }
+    if (bar.getAttribute('data-rb-fit')) { bar.removeAttribute('data-rb-fit'); bar.style.setProperty('--rb-f', '1'); }
+    var fit = 1, items, order, out, ok = false;
+    for (var round = 0; round < 5; round++) {
+      items = measure();
+      var sumW = 0;
+      for (var s = 0; s < items.length; s++) sumW += items[s].w;
+      var usable = W - gap * (items.length - 1) - 2 * (items.length - 1);
+      if (sumW > usable + 0.5 && fit > 0.6) {
+        fit = Math.max(0.6, fit * (usable / sumW) * 0.985);
+        bar.style.setProperty('--rb-f', fit.toFixed(3));
+        bar.setAttribute('data-rb-fit', fit.toFixed(3));
+        continue;
+      }
+      order = items.slice().sort(function (x, y) { return x.a - y.a || x.i - y.i; });
+      out = placeRangeLabels(order, W, gap);
+      ok = true;
+      for (var v = 0; v < order.length; v++) {
+        if (out[v] < -0.5 || out[v] + order[v].w > W + 0.5) ok = false;
+        if (v > 0 && out[v] < out[v - 1] + order[v - 1].w + gap - 0.5) ok = false;
+      }
+      if (ok) break;
+      if (fit <= 0.6) break;
+      fit = Math.max(0.6, fit * 0.96);
+      bar.style.setProperty('--rb-f', fit.toFixed(3));
+      bar.setAttribute('data-rb-fit', fit.toFixed(3));
+    }
+    for (var n = 0; n < order.length; n++) order[n].el.style.left = out[n].toFixed(1) + 'px';
+    bar.classList.add('rb-ready');
+    return true;
+  }
+  function layoutRangeBars(root) {
+    var list = (root || document).querySelectorAll('.rangebar[data-rb]');
+    for (var i = 0; i < list.length; i++) {
+      if (!layoutRangeBar(list[i])) scheduleRangeBarLayout(list[i]);
+    }
+  }
+  function scheduleRangeBarLayout(bar) {
+    if (bar.getAttribute('data-rb-q') === '1') return;
+    var tries = parseInt(bar.getAttribute('data-rb-wait') || '0', 10) || 0;
+    if (tries >= 10) return;
+    bar.setAttribute('data-rb-q', '1');
+    bar.setAttribute('data-rb-wait', String(tries + 1));
+    requestAnimationFrame(function () {
+      bar.removeAttribute('data-rb-q');
+      if (!layoutRangeBar(bar)) scheduleRangeBarLayout(bar);
+    });
+  }
   function cardHTML(s) {
     var lv = s.levels, cur = s.currency;
     var isEtf = s.model === 'etf4';
@@ -3091,11 +3364,7 @@
         '<div class="card-asof mono">' + esc(t('as_of')) + ' ' + esc(s.base_date) + '</div>' +
       '</div>' +
     '</div>' +
-    '<div class="card-levels">' +
-      '<div class="lv lv-sup"><label>' + esc(t('lv_support')) + '</label>' + supportLines(lv, cur).map(function (ln) { return lvVal(ln); }).join('') + (isSingleSupport(lv) ? '' : '<small class="lv-avg" style="font-size:' + lvAvgFs(supAvgTxt) + 'px">' + esc(supAvgTxt) + '</small>') + '</div>' +
-      '<div class="lv"><label>' + esc(t('lv_resistance')) + '</label>' + lvVal(price(lv.resistance, cur)) + '<small class="' + (lv.pct_to_resistance_from_close >= 0 ? 'pct-pos' : 'pct-neg') + '">' + pctClose(lv.pct_to_resistance_from_close) + '</small></div>' +
-      '<div class="lv"><label>' + esc(t('lv_exit')) + '</label>' + lvVal(price(lv.exit, cur)) + '<small class="pct-neg">' + pctClose(lv.pct_to_exit_from_close) + '</small></div>' +
-    '</div>' +
+    rangeBarHTML(s) +
     '<div class="lv-note">' + esc(t('lv_note', { avg: price(lv.support_avg, cur), res: pct1(lv.pct_to_resistance_from_support), exit: pct1(lv.pct_to_exit_from_support), rr: lv.risk_reward.toFixed(2), basis: cleanBasis(langField(lv, 'resistance_basis')) })) + '</div>' +
     warnHTML +
     uniHTML +
@@ -3299,6 +3568,7 @@
   }
   function renderDetail(s) {
     var card = $('card'); card.className = 'card ' + s.grade; card.innerHTML = cardHTML(s);
+    layoutRangeBars(card);
     $('verdict').innerHTML = verdictHTML(s);
     $('basisBtnLabel').textContent = basisBtnText(s);
     $('backLabel').textContent = t('detail_back');
@@ -3365,6 +3635,7 @@
     comm.data = null; comm.pending = null; comm.key = mk + ':' + ticker;
     renderDetail(s);
     var dEl = $('detail'); dEl.hidden = false; dEl.scrollTop = 0;
+    layoutRangeBars($('card'));
     document.documentElement.classList.add('locked'); document.body.classList.add('locked');
     if (!initial) { try { history.pushState({ stock: mk + ':' + ticker }, '', '#stock=' + mk + ':' + ticker); } catch (e) {} }
     loadCommunity(mk, ticker);
@@ -3552,6 +3823,243 @@
       ctx.restore();
     });
   }
+  /* ---- Reference range bar (canvas 1080×1350 scorecard) ---- */
+  function rbHexA(hex, a) {
+    if (!hex || hex.charAt(0) !== '#') return hex;
+    var h = hex.replace('#', '');
+    if (h.length === 3) h = h.charAt(0) + h.charAt(0) + h.charAt(1) + h.charAt(1) + h.charAt(2) + h.charAt(2);
+    var n = parseInt(h, 16);
+    return 'rgba(' + ((n >> 16) & 255) + ',' + ((n >> 8) & 255) + ',' + (n & 255) + ',' + a + ')';
+  }
+  function drawRangeBar(ctx, s, lv, cur, g, plan, m, W, PAD, innerW) {
+    var boxX = PAD, boxY = plan.boxY, boxW = innerW, boxH = m.boxH;
+    var k = boxH / 232;
+    function FS(v) { return Math.max(10, Math.round(v * k)); }
+    var exitV = Number(lv.exit), resV = Number(lv.resistance), closeV = Number(s.close);
+    var supMin = Number(lv.support_min), supMax = Number(lv.support_max), supAvg = Number(lv.support_avg);
+    var dom = resV - exitV;
+    if (!isFinite(dom) || Math.abs(dom) < 1e-9) dom = 1;
+    function pos(v) { var p = (Number(v) - exitV) / dom; return isFinite(p) ? Math.max(0, Math.min(1, p)) : 0; }
+    var pLo = pos(supMin), pAvg = pos(supAvg), pHi = pos(supMax), pNow = pos(closeV);
+
+    var headBase = boxY + Math.round(boxH * 0.166);
+    var cy = boxY + Math.round(boxH * 0.455);
+    var chipCy = cy + Math.round(boxH * 0.200);
+    var priceBase = cy + Math.round(boxH * 0.360);
+    var subBase = cy + Math.round(boxH * 0.460);
+    var trackH = Math.max(10, Math.round(14 * k));
+    var inset = Math.round(46 * (boxW / 996));
+    var railL = boxX + inset, railR = boxX + boxW - inset;
+    var railW = railR - railL;
+    var nowX = railL + railW * pNow;
+    var exitC = '#FB7185', supC = '#60A5FA', resC = '#4ADE80', nowC = g.c;
+
+    /* glass box */
+    ctx.save();
+    ctx.shadowColor = 'rgba(0,0,0,.5)'; ctx.shadowBlur = Math.round(34 * k); ctx.shadowOffsetY = Math.round(14 * k);
+    rr(ctx, boxX, boxY, boxW, boxH, Math.round(28 * k)); ctx.fillStyle = 'rgba(16,18,25,.62)'; ctx.fill();
+    ctx.restore();
+    var bgG = ctx.createLinearGradient(0, boxY, 0, boxY + boxH);
+    bgG.addColorStop(0, 'rgba(255,255,255,.060)'); bgG.addColorStop(1, 'rgba(255,255,255,.020)');
+    rr(ctx, boxX, boxY, boxW, boxH, Math.round(28 * k)); ctx.fillStyle = bgG; ctx.fill();
+    ctx.save(); rr(ctx, boxX, boxY, boxW, boxH, Math.round(28 * k)); ctx.clip();
+    var shG = ctx.createLinearGradient(0, boxY, 0, boxY + boxH * 0.5);
+    shG.addColorStop(0, 'rgba(255,255,255,.05)'); shG.addColorStop(1, 'rgba(255,255,255,0)');
+    ctx.fillStyle = shG; ctx.fillRect(boxX, boxY, boxW, boxH * 0.5);
+    var hg0 = ctx.createRadialGradient(nowX, cy, 6, nowX, cy, Math.round(300 * k));
+    hg0.addColorStop(0, g.glow); hg0.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.globalAlpha = 0.62; ctx.fillStyle = hg0; ctx.fillRect(boxX, boxY, boxW, boxH);
+    ctx.restore();
+    rr(ctx, boxX + 0.5, boxY + 0.5, boxW - 1, boxH - 1, Math.round(28 * k));
+    ctx.strokeStyle = 'rgba(255,255,255,.11)'; ctx.lineWidth = 1.6; ctx.stroke();
+
+    /* header */
+    var hPad = Math.round(30 * (boxW / 996));
+    var x0 = boxX + hPad, x1 = boxX + boxW - hPad;
+    ctx.save(); ctx.shadowColor = g.c; ctx.shadowBlur = 10;
+    ctx.beginPath(); ctx.arc(x0 + 4, headBase - Math.round(6 * k), Math.max(3, Math.round(4 * k)), 0, Math.PI * 2);
+    ctx.fillStyle = g.c; ctx.fill(); ctx.restore();
+    ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+    var titleTxt = t('rb_title'), kickerTxt = t('rb_kicker'), rangeTxt = t('rb_range');
+    ctx.fillStyle = '#E2E8F0'; ctx.font = '900 ' + FS(20) + 'px ' + FONT;
+    ctx.fillText(titleTxt, x0 + 16, headBase);
+    var tw = ctx.measureText(titleTxt).width;
+    ctx.fillStyle = '#64748B'; ctx.font = '800 ' + FS(12.5) + 'px ' + MONO;
+    spaced(ctx, kickerTxt, x0 + 16 + tw + 14, headBase - 1, 2.2 * k);
+    ctx.textAlign = 'right'; ctx.fillStyle = '#64748B'; ctx.font = '700 ' + FS(15.5) + 'px ' + FONT;
+    ctx.fillText(rangeTxt, x1, headBase);
+
+    /* gradient stops follow the real price ratios */
+    var grad = ctx.createLinearGradient(railL, 0, railR, 0);
+    grad.addColorStop(0, '#FF5C6C');
+    grad.addColorStop(Math.max(0.02, Math.min(pLo * 0.45, pLo - 0.01)), '#FB7185');
+    grad.addColorStop(pLo, '#60A5FA');
+    grad.addColorStop(Math.max(pLo + 0.001, pHi), '#60A5FA');
+    grad.addColorStop(Math.max(pHi + 0.001, pNow), nowC);
+    var t2 = pNow + (1 - pNow) * 0.45;
+    grad.addColorStop(Math.min(0.99, Math.max(pNow + 0.001, t2)), '#86EFAC');
+    grad.addColorStop(1, '#22C55E');
+
+    /* track glow */
+    ctx.save();
+    ctx.filter = 'blur(' + Math.max(8, Math.round(14 * k)) + 'px)';
+    ctx.globalAlpha = 0.62;
+    rr(ctx, railL, cy - trackH, railW, trackH * 2, trackH); ctx.fillStyle = grad; ctx.fill();
+    ctx.restore();
+
+    /* support band */
+    var bx0 = railL + railW * pLo, bx1 = railL + railW * pHi;
+    var bandH = Math.max(24, Math.round(34 * k)), bandY = cy - bandH / 2;
+    ctx.save(); ctx.shadowColor = 'rgba(96,165,250,.45)'; ctx.shadowBlur = Math.round(18 * k);
+    rr(ctx, bx0, bandY, bx1 - bx0, bandH, bandH / 2);
+    var bandG = ctx.createLinearGradient(0, bandY, 0, bandY + bandH);
+    bandG.addColorStop(0, 'rgba(96,165,250,.22)'); bandG.addColorStop(1, 'rgba(96,165,250,.07)');
+    ctx.fillStyle = bandG; ctx.fill(); ctx.restore();
+    rr(ctx, bx0, bandY, bx1 - bx0, bandH, bandH / 2);
+    ctx.strokeStyle = 'rgba(96,165,250,.52)'; ctx.lineWidth = 1.7; ctx.stroke();
+
+    /* track */
+    rr(ctx, railL, cy - trackH / 2, railW, trackH, trackH / 2); ctx.fillStyle = grad; ctx.fill();
+    ctx.save(); rr(ctx, railL, cy - trackH / 2, railW, trackH, trackH / 2); ctx.clip();
+    var hl = ctx.createLinearGradient(0, cy - trackH / 2, 0, cy + trackH / 2);
+    hl.addColorStop(0, 'rgba(255,255,255,.42)'); hl.addColorStop(.45, 'rgba(255,255,255,.05)'); hl.addColorStop(1, 'rgba(0,0,0,.30)');
+    ctx.fillStyle = hl; ctx.fillRect(railL, cy - trackH / 2, railW, trackH); ctx.restore();
+
+    /* dots */
+    function rbDot(cx, r, color, glowCol) {
+      ctx.beginPath(); ctx.arc(cx, cy, r + 3.2, 0, Math.PI * 2); ctx.fillStyle = '#0C0E13'; ctx.fill();
+      ctx.save(); ctx.shadowColor = glowCol; ctx.shadowBlur = Math.round(18 * k);
+      ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.fillStyle = color; ctx.fill(); ctx.restore();
+    }
+    rbDot(railL, 7.5 * k, exitC, 'rgba(251,113,133,.9)');
+    rbDot(railL + railW * pAvg, 8.5 * k, supC, 'rgba(96,165,250,.9)');
+    rbDot(railR, 7.5 * k, resC, 'rgba(74,222,128,.9)');
+
+    /* NOW pin: halo ring + core */
+    var haloR = Math.round(27 * k);
+    ctx.save();
+    var hg = ctx.createRadialGradient(nowX, cy, 4, nowX, cy, haloR);
+    hg.addColorStop(0, 'rgba(255,255,255,.18)'); hg.addColorStop(.55, g.glow); hg.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.beginPath(); ctx.arc(nowX, cy, haloR, 0, Math.PI * 2); ctx.fillStyle = hg; ctx.fill();
+    ctx.shadowColor = g.glow; ctx.shadowBlur = Math.round(18 * k);
+    ctx.beginPath(); ctx.arc(nowX, cy, Math.round(haloR * 0.78), 0, Math.PI * 2);
+    ctx.globalAlpha = .88; ctx.strokeStyle = g.c; ctx.lineWidth = 2.2; ctx.stroke();
+    ctx.restore();
+    ctx.beginPath(); ctx.arc(nowX, cy, 15 * k, 0, Math.PI * 2); ctx.fillStyle = '#0C0E13'; ctx.fill();
+    ctx.save(); ctx.shadowColor = g.c; ctx.shadowBlur = Math.round(22 * k);
+    var cg = ctx.createLinearGradient(0, cy - 11 * k, 0, cy + 11 * k);
+    cg.addColorStop(0, '#ffffff'); cg.addColorStop(.36, g.b); cg.addColorStop(1, g.c);
+    ctx.beginPath(); ctx.arc(nowX, cy, 11 * k, 0, Math.PI * 2); ctx.fillStyle = cg; ctx.fill(); ctx.restore();
+
+    /* NOW badge */
+    var badgeH = Math.round(24 * k), badgeFs = FS(13);
+    var sp = 1.6 * k;
+    ctx.font = '800 ' + badgeFs + 'px ' + MONO;
+    var ntw = 0;
+    if (ctx.letterSpacing !== undefined) { ctx.letterSpacing = sp + 'px'; ntw = ctx.measureText('NOW').width; ctx.letterSpacing = '0px'; }
+    else { ntw = ctx.measureText('NOW').width + sp * 2; }
+    var badgeW = ntw + Math.round(24 * k);
+    var badgeX = nowX - badgeW / 2, badgeY = cy - Math.round(33 * k) - badgeH;
+    ctx.save(); ctx.shadowColor = g.glow; ctx.shadowBlur = Math.round(16 * k);
+    rr(ctx, badgeX, badgeY, badgeW, badgeH, badgeH / 2);
+    var nbg = ctx.createLinearGradient(0, badgeY, 0, badgeY + badgeH);
+    nbg.addColorStop(0, g.b); nbg.addColorStop(1, g.c);
+    ctx.fillStyle = nbg; ctx.fill(); ctx.restore();
+    rr(ctx, badgeX + 1, badgeY + 1, badgeW - 2, badgeH - 2, badgeH / 2 - 1);
+    ctx.strokeStyle = 'rgba(255,255,255,.42)'; ctx.lineWidth = 1; ctx.stroke();
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#04261C';
+    ctx.font = '800 ' + badgeFs + 'px ' + MONO;
+    if (ctx.letterSpacing !== undefined) { ctx.letterSpacing = sp + 'px'; ctx.fillText('NOW', nowX + sp / 2, badgeY + badgeH / 2 + 0.5); ctx.letterSpacing = '0px'; }
+    else { ctx.fillText('NOW', nowX, badgeY + badgeH / 2 + 0.5); }
+    ctx.textBaseline = 'alphabetic';
+
+    /* labels */
+    var singleSup = Math.round(supMin) === Math.round(supMax);
+    var supPrice = singleSup ? price(supMin, cur) : (price(supMin, cur) + '~' + price(supMax, cur));
+    var supSub = singleSup ? pctClose((supMin / closeV - 1) * 100) : t('lv_avg', { v: price(supAvg, cur) });
+    var items = [
+      { idx: 0, role: 'exit', align: 'left', anchor: railL, color: exitC, label: t('rb_exit'), price: price(exitV, cur), sub: pctClose(lv.pct_to_exit_from_close), subColor: exitC, range: false },
+      { idx: 1, role: 'sup', align: 'center', anchor: railL + railW * pAvg, color: supC, label: t('rb_support'), price: supPrice, sub: supSub, subColor: '#94A3B8', range: !singleSup },
+      { idx: 2, role: 'now', align: 'center', anchor: nowX, color: nowC, label: t('rb_now'), price: price(closeV, cur), sub: t('rb_base'), subColor: '#94A3B8', range: false },
+      { idx: 3, role: 'res', align: 'right', anchor: railR, color: resC, label: t('rb_resistance'), price: price(resV, cur), sub: pctClose(lv.pct_to_resistance_from_close), subColor: resC, range: false }
+    ];
+    var chipH = Math.round(21 * k), chipPad = Math.round(8 * k), dotR = Math.max(2, 2.3 * k), dotGap = Math.round(5 * k);
+    var chipFs = FS(14), priceFs = FS(24), rangeFs = FS(19.5), subFs = FS(16);
+    var gap = Math.round(14 * k);
+    function measureRbItems() {
+      items.forEach(function (it) {
+        ctx.font = '800 ' + chipFs + 'px ' + FONT; var cwText = ctx.measureText(it.label).width;
+        it.chipW = chipPad * 2 + dotR * 2 + dotGap + cwText;
+        ctx.font = '900 ' + (it.range ? rangeFs : priceFs) + 'px ' + FONT; it.priceW = ctx.measureText(it.price).width;
+        ctx.font = '700 ' + subFs + 'px ' + FONT; it.subW = ctx.measureText(it.sub).width;
+        it.w = Math.max(it.chipW, it.priceW, it.subW);
+      });
+    }
+    measureRbItems();
+    var totalRbW = 0;
+    items.forEach(function (it) { totalRbW += it.w; });
+    totalRbW += gap * (items.length - 1);
+    if (totalRbW > railW) {
+      /* 긴 원화·대만달러 가격 등으로 한 줄이 넘치면 라벨 글자만 살짝 줄여 레일 안에 넣는다 */
+      var rbSc = Math.max(0.72, (railW / totalRbW) * 0.98);
+      chipFs = Math.max(9, Math.round(chipFs * rbSc)); priceFs = Math.max(10, Math.round(priceFs * rbSc));
+      rangeFs = Math.max(9, Math.round(rangeFs * rbSc)); subFs = Math.max(9, Math.round(subFs * rbSc));
+      gap = Math.max(8, Math.round(gap * rbSc));
+      measureRbItems();
+    }
+    /* left → right in real price order — when close < support the NOW label sits left of the support label */
+    var order = items.slice().sort(function (a, b) { return a.anchor - b.anchor || a.idx - b.idx; });
+    var wantX = order.map(function (it) {
+      if (it.align === 'left') return it.anchor;
+      if (it.align === 'right') return it.anchor - it.w;
+      return it.anchor - it.w / 2;
+    });
+    for (var ii = 0; ii < order.length; ii++) {
+      if (order[ii].align === 'left') order[ii].x = order[ii].anchor;
+      else order[ii].x = ii === 0 ? wantX[ii] : Math.max(wantX[ii], order[ii - 1].x + order[ii - 1].w + gap);
+    }
+    for (var jj = order.length - 1; jj >= 0; jj--) {
+      if (order[jj].align === 'right') order[jj].x = order[jj].anchor - order[jj].w;
+      else if (jj < order.length - 1) order[jj].x = Math.min(order[jj].x, order[jj + 1].x - order[jj].w - gap);
+    }
+    /* pull the NOW label (with its centre-aligned neighbours) back toward its pin when it was pushed right */
+    var iNow = 0;
+    for (var q = 0; q < order.length; q++) if (order[q].role === 'now') { iNow = q; break; }
+    if (iNow > 0) {
+      var need = order[iNow].x - wantX[iNow];
+      if (need > 0.3) {
+        var lo = iNow - 1;
+        while (lo >= 0 && order[lo].align !== 'left') lo--;
+        lo += 1;
+        if (lo < iNow) {
+          var leftEdge = lo === 0 ? boxX : (order[lo - 1].x + order[lo - 1].w + gap);
+          var slackPx = order[lo].x - leftEdge;
+          var shift = Math.min(need, Math.max(0, slackPx));
+          if (shift > 0.3) { for (var q2 = lo; q2 <= iNow; q2++) order[q2].x -= shift; }
+        }
+      }
+    }
+    order.forEach(function (it) {
+      var cx = it.x + it.w / 2;
+      var chipX = it.align === 'left' ? it.x : (it.align === 'right' ? it.x + it.w - it.chipW : cx - it.chipW / 2);
+      rr(ctx, chipX, chipCy - chipH / 2, it.chipW, chipH, chipH / 2);
+      ctx.fillStyle = rbHexA(it.color, .13); ctx.fill();
+      ctx.strokeStyle = rbHexA(it.color, .42); ctx.lineWidth = 1.2; ctx.stroke();
+      ctx.save(); ctx.shadowColor = it.color; ctx.shadowBlur = 6;
+      ctx.beginPath(); ctx.arc(chipX + chipPad + dotR, chipCy, dotR, 0, Math.PI * 2); ctx.fillStyle = it.color; ctx.fill(); ctx.restore();
+      ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillStyle = it.color; ctx.font = '800 ' + chipFs + 'px ' + FONT;
+      ctx.fillText(it.label, chipX + chipPad + dotR * 2 + dotGap, chipCy + 1);
+      ctx.textBaseline = 'alphabetic';
+      var pfs = it.range ? rangeFs : priceFs;
+      ctx.font = '900 ' + pfs + 'px ' + FONT; ctx.fillStyle = '#F8FAFC';
+      var px = it.align === 'left' ? it.x : (it.align === 'right' ? it.x + it.w : cx);
+      ctx.textAlign = it.align === 'left' ? 'left' : (it.align === 'right' ? 'right' : 'center');
+      ctx.fillText(it.price, px, priceBase);
+      ctx.font = '700 ' + subFs + 'px ' + FONT; ctx.fillStyle = it.subColor;
+      ctx.fillText(it.sub, px, subBase);
+    });
+    ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+  }
   function drawScorecard(s) {
     var W = 1080, H = 1350, PAD = 42;
     var c = $('pngCanvas'); c.width = W; c.height = H;
@@ -3607,7 +4115,7 @@
         railGap: I(24, 20),
         nameFs: I(64, 58), pillFs: I(20, 19), pillH: I(38, 36), pillStep: I(44, 42), pillY: I(194, 192),
         priceFs: I(58, 52), chgFs: I(27, 25), prevFs: I(21, 20), priceGap: I(50, 46), prevGap: I(28, 28), topPad: I(54, 46),
-        boxH: I(140, 124), boxGap: I(18, 16), boxRad: 18,
+        boxH: I(232, 200), boxGap: I(18, 16), boxRad: 18,
         lvLabelFs: I(20, 19), lvValueFs: I(33, 30), lvSubFs: I(20, 19),
         noteFs: I(20, 19),
         noticeFs: F(19, 17.5), noticeLh: I(24, 22), noticePad: I(16, 8), noticeGap: I(6, 5) + (ex.gN || 0),
@@ -3820,21 +4328,8 @@
     var topEnd = plan.topEnd;
     ctx.strokeStyle = 'rgba(255,255,255,.10)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(PAD, topEnd); ctx.lineTo(W - PAD, topEnd); ctx.stroke();
 
-    /* ---- levels ---- */
-    boxes.forEach(function (b, i) {
-      var x = PAD + i * (plan.boxW + m.boxGap);
-      rr(ctx, x, plan.boxY, plan.boxW, m.boxH, m.boxRad); ctx.fillStyle = 'rgba(255,255,255,.04)'; ctx.fill();
-      ctx.strokeStyle = 'rgba(255,255,255,.09)'; ctx.lineWidth = 1.6; ctx.stroke();
-      ctx.textAlign = 'center';
-      var geo = plan.lvGeom[i];
-      ctx.fillStyle = '#94A3B8'; ctx.font = '700 ' + m.lvLabelFs + 'px ' + FONT; ctx.fillText(b.label, x + plan.boxW / 2, geo.labelY);
-      ctx.fillStyle = '#ffffff';
-      b.lines.forEach(function (ln, li) {
-        ctx.font = '900 ' + plan.lvValueSizes[i][li] + 'px ' + FONT;
-        ctx.fillText(ln, x + plan.boxW / 2, geo.valueYs[li]);
-      });
-      if (b.sub) { ctx.fillStyle = b.color; ctx.font = '800 ' + m.lvSubFs + 'px ' + FONT; ctx.fillText(b.sub, x + plan.boxW / 2, geo.subY); }
-    });
+    /* ---- levels: Reference range bar ---- */
+    drawRangeBar(ctx, s, lv, cur, g, plan, m, W, PAD, innerW);
     ctx.textAlign = 'left';
     ctx.fillStyle = '#94A3B8'; ctx.font = '600 ' + plan.noteSize + 'px ' + FONT;
     ctx.fillText(noteTxt, PAD, plan.noteY);
@@ -4996,6 +5491,8 @@
     if (dstar0) dstar0.addEventListener('click', function () { if (state.detail) toggleWatch(state.detail.mk, state.detail.ticker); });
     $('backBtn').addEventListener('click', function () { closeDetail(false); });
     $('saveBtn').addEventListener('click', exportPNG);
+    window.addEventListener('resize', function () { if (state.detail) layoutRangeBars($('card')); });
+    if (document.fonts && document.fonts.ready && document.fonts.ready.then) document.fonts.ready.then(function () { if (state.detail) layoutRangeBars($('card')); });
     $('motionBtn').addEventListener('click', exportMotionCard);
     initToolbarCompact();
     var copyBtn = $('copyLinkBtn');

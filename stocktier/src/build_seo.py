@@ -625,18 +625,23 @@ def newsletter_html_stock(ticker, mk):
             '</section>')
 
 
+RB_TITLE = {"ko": "참고 구간", "en": "Reference range", "ja": "参考レンジ", "zh": "参考区间", "id": "Rentang referensi"}
+RB_KICKER = {"ko": "REFERENCE RANGE", "en": "PRICE LEVELS", "ja": "PRICE LEVELS", "zh": "PRICE LEVELS", "id": "PRICE LEVELS"}
+RB_RANGE = {"ko": "하방 이탈 — 상단 저항", "en": "Exit — Resistance", "ja": "下値離脱 — 上値抵抗", "zh": "下行离场 — 上方阻力", "id": "Exit — Resistance"}
+RB_EXIT = {"ko": "하방 이탈", "en": "Exit", "ja": "下値離脱", "zh": "下行离场", "id": "Exit"}
+RB_SUP = {"ko": "지지 참고대", "en": "Support", "ja": "サポート参考帯", "zh": "支撑参考区", "id": "Support"}
+RB_NOW = {"ko": "현재가", "en": "Now", "ja": "現在値", "zh": "现价", "id": "Harga"}
+RB_RES = {"ko": "상단 저항", "en": "Resistance", "ja": "上値抵抗", "zh": "上方阻力", "id": "Resistance"}
+RB_BASE = {"ko": "기준", "en": "Base", "ja": "基準", "zh": "基准", "id": "Dasar"}
+RB_AVG = {"ko": "평균 {v}", "en": "Avg {v}", "ja": "平均 {v}", "zh": "均值 {v}", "id": "Rata-rata {v}"}
+
+
 def levels_html(s, mk):
+    """지지 참고대·현재가·상단 저항·하방 이탈을 하나의 레인지 바로 보여 준다 (5개국어 · 실제 가격 비율 그대로 배치)."""
     lv = s["levels"]
     cur = s["currency"]
-    sup_avg_plain = {lg: price_l(lv["support_avg"], cur, lg) for lg in LANGS4}
-    sup_avg = price_4(lv["support_avg"], cur)
+    sup_avg_plain = {lg: price_l(lv["support_avg"], cur, lg) for lg in LANGS5}
     sup_single = round(float(lv["support_min"])) == round(float(lv["support_max"]))
-    if sup_single:
-        rng = {lg: price_l(lv["support_min"], cur, lg) for lg in LANGS4}
-    else:
-        rng = {lg: f'{price_l(lv["support_min"], cur, lg)} ~ {price_l(lv["support_max"], cur, lg)}' for lg in LANGS4}
-    res = price_4(lv["resistance"], cur)
-    ex = price_4(lv["exit"], cur)
     pct_res_sup = fmt_pct(lv.get("pct_to_resistance_from_support"))
     pct_ex_sup = fmt_pct(lv.get("pct_to_exit_from_support"))
     pct_res_close = fmt_pct(lv.get("pct_to_resistance_from_close"))
@@ -645,42 +650,88 @@ def levels_html(s, mk):
     rr_txt = f"{float(rr):.2f}" if rr is not None else "-"
     rrc = lv.get("risk_reward_from_close")
     rrc_txt = f"{float(rrc):.2f}" if rrc is not None else "-"
-    basis = {"ko": lv.get("support_basis") or "", "en": lv.get("support_basis_en") or lv.get("support_basis") or "",
-             "ja": lv.get("support_basis_ja") or lv.get("support_basis_en") or "", "zh": z(lv.get("support_basis_zh") or lv.get("support_basis_en") or "", mk)}
-    def _soft_basis(v):
-        v = v or ""
-        return (v.replace("종가 +10% 목표", "연구 기준 상단 (종가 +10%)")
-                 .replace("+10% target from close", "study upper bound (close +10%)")
-                 .replace("終値比 +10% 目標", "研究基準上限（終値比 +10%）")
-                 .replace("较收盘价 +10% 目标", "研究基准上限（较收盘价 +10%）")
-                 .replace("Target +10% dari harga penutupan", "batas atas studi (penutupan +10%)"))
-    resb = {"ko": _soft_basis(lv.get("resistance_basis")), "en": _soft_basis(lv.get("resistance_basis_en") or lv.get("resistance_basis")),
-            "ja": _soft_basis(lv.get("resistance_basis_ja") or lv.get("resistance_basis_en")), "zh": z(_soft_basis(lv.get("resistance_basis_zh") or lv.get("resistance_basis_en")), mk)}
-    capped = " · 이탈폭 상한 적용" if lv.get("exit_capped") else ""
     note_ja = ui(mk, "ja")["note"].format(avg=e(sup_avg_plain["ja"]), res=pct_res_sup, exit=pct_ex_sup, rc=pct_res_close, ec=pct_ex_close, rr=e(rr_txt), rrc=e(rrc_txt))
     note_zh = ui(mk, "zh")["note"].format(avg=e(sup_avg_plain["zh"]), res=pct_res_sup, exit=pct_ex_sup, rc=pct_res_close, ec=pct_ex_close, rr=e(rr_txt), rrc=e(rrc_txt))
     note_ko = UI["ko"]["note"].format(avg=e(sup_avg_plain["ko"]), res=pct_res_sup, exit=pct_ex_sup, rc=pct_res_close, ec=pct_ex_close, rr=e(rr_txt), rrc=e(rrc_txt))
     note_en = UI["en"]["note"].format(avg=e(fmt_price_en(lv["support_avg"], cur)), res=pct_res_sup, exit=pct_ex_sup, rc=pct_res_close, ec=pct_ex_close, rr=e(rr_txt), rrc=e(rrc_txt))
-    uz = ui(mk, "zh")
-    return f'''<div class="levels" aria-label="Reference price levels">
-        <div class="lv-card sup">
-          <div class="lv-k"><span data-lang="ko">{UI["ko"]["lv_support"]}</span><span data-lang="en">{UI["en"]["lv_support"]}</span><span data-lang="ja">{UI["ja"]["lv_support"]}</span><span data-lang="zh">{uz["lv_support"]}</span></div>
-          <div class="lv-v">{sup_avg}</div>
-          <div class="lv-s"><span data-lang="ko">{e(rng["ko"])} · {e(basis["ko"])}</span><span data-lang="en">{e(rng["en"])} · {e(basis["en"])}</span><span data-lang="ja">{e(rng["ja"])} · {e(basis["ja"])}</span><span data-lang="zh">{e(rng["zh"])} · {e(basis["zh"])}</span></div>
+
+    def sp5(d):
+        return "".join(f'<span data-lang="{lg}">{e(z(d[lg], mk) if lg == "zh" else d[lg])}</span>' for lg in LANGS5)
+
+    def sp_price(v):
+        if cur == "KRW":
+            return "".join(f'<span data-lang="{lg}">{e(price_l(v, cur, lg))}</span>' for lg in LANGS5)
+        return e(price_l(v, cur, "en"))
+
+    if sup_single:
+        sup_price_html = sp_price(lv["support_min"])
+        sup_sub_html = e(fmt_pct((float(lv["support_min"]) / float(s["close"]) - 1) * 100))
+    else:
+        if cur == "KRW":
+            sup_price_html = "".join(f'<span data-lang="{lg}">{e(price_l(lv["support_min"], cur, lg) + "~" + price_l(lv["support_max"], cur, lg))}</span>' for lg in LANGS5)
+        else:
+            sup_price_html = e(price_l(lv["support_min"], cur, "en") + "~" + price_l(lv["support_max"], cur, "en"))
+        sup_sub_html = sp5({lg: RB_AVG[lg].format(v=price_l(lv["support_avg"], cur, lg)) for lg in LANGS5})
+
+    exit_v = float(lv["exit"]); res_v = float(lv["resistance"]); close_v = float(s["close"])
+    sup_min_v = float(lv["support_min"]); sup_max_v = float(lv["support_max"]); sup_avg_v = float(lv["support_avg"])
+    dom = res_v - exit_v
+    if not dom or abs(dom) < 1e-9:
+        dom = 1.0
+
+    def pos(v):
+        p = (float(v) - exit_v) / dom
+        return max(0.0, min(1.0, p))
+
+    p_lo, p_avg, p_hi, p_now = pos(sup_min_v), pos(sup_avg_v), pos(sup_max_v), pos(close_v)
+
+    def pc(v):
+        return f"{max(0.0, min(1.0, v)) * 100:.2f}%"
+
+    grad = ("linear-gradient(90deg,#FF5C6C 0%,#FB7185 " + pc(max(0.02, min(p_lo * 0.45, p_lo - 0.01)))
+            + ",#60A5FA " + pc(p_lo) + ",#60A5FA " + pc(max(p_lo + 0.001, p_hi))
+            + ",var(--rb-now) " + pc(max(p_hi + 0.001, p_now))
+            + ",#86EFAC " + pc(min(0.99, max(p_now + 0.001, p_now + (1 - p_now) * 0.45))) + ",#22C55E 100%)")
+    grade = e(s.get("grade") or "")
+    sup_cls = "" if sup_single else " rb-sm"
+    return f'''<div class="rangebar has-id g-{grade}" data-rb="1" aria-label="Reference price levels" style="--rb-now-x:{p_now * 100:.2f}%">
+        <div class="rb-head">
+          <span class="rb-title"><i class="rb-ey"></i>{sp5(RB_TITLE)}<em>{sp5(RB_KICKER)}</em></span>
+          <span class="rb-range">{sp5(RB_RANGE)}</span>
         </div>
-        <div class="lv-card res">
-          <div class="lv-k"><span data-lang="ko">{UI["ko"]["lv_resistance"]}</span><span data-lang="en">{UI["en"]["lv_resistance"]}</span><span data-lang="ja">{UI["ja"]["lv_resistance"]}</span><span data-lang="zh">{uz["lv_resistance"]}</span></div>
-          <div class="lv-v">{res}</div>
-          <div class="lv-s"><span data-lang="ko">{e(resb["ko"])} · 현재가 대비 {pct_res_close}</span><span data-lang="en">{e(resb["en"])} · vs current price {pct_res_close}</span><span data-lang="ja">{e(resb["ja"])} · 現在値比 {pct_res_close}</span><span data-lang="zh">{e(resb["zh"])} · {z("较现价", mk)} {pct_res_close}</span></div>
+        <div class="rb-stage">
+          <div class="rb-glow" style="background:{grad}"></div>
+          <div class="rb-track" style="background:{grad}"></div>
+          <div class="rb-band" style="left:{p_lo * 100:.2f}%;width:{(p_hi - p_lo) * 100:.2f}%"></div>
+          <span class="rb-pt rb-exit" style="left:0%"></span>
+          <span class="rb-pt rb-sup" style="left:{p_avg * 100:.2f}%"></span>
+          <span class="rb-pt rb-res" style="left:100%"></span>
+          <span class="rb-pt rb-now" style="left:{p_now * 100:.2f}%"><span class="rb-halo"></span><span class="rb-core"></span><span class="rb-now-badge">NOW</span></span>
         </div>
-        <div class="lv-card exit">
-          <div class="lv-k"><span data-lang="ko">{UI["ko"]["lv_exit"]}</span><span data-lang="en">{UI["en"]["lv_exit"]}</span><span data-lang="ja">{UI["ja"]["lv_exit"]}</span><span data-lang="zh">{uz["lv_exit"]}</span></div>
-          <div class="lv-v">{ex}</div>
-          <div class="lv-s"><span data-lang="ko">현재가 대비 {pct_ex_close}{capped}</span><span data-lang="en">vs current price {pct_ex_close}</span><span data-lang="ja">現在値比 {pct_ex_close}</span><span data-lang="zh">{z("较现价", mk)} {pct_ex_close}</span></div>
+        <div class="rb-labels">
+          <div class="rb-lab rb-exit" data-role="exit" data-anchor="0" data-align="left">
+            <span class="rb-chip"><i></i>{sp5(RB_EXIT)}</span>
+            <span class="rb-price">{sp_price(lv["exit"])}</span>
+            <span class="rb-sub rb-neg">{e(pct_ex_close)}</span>
+          </div>
+          <div class="rb-lab rb-sup" data-role="sup" data-anchor="{p_avg:.4f}" data-align="center">
+            <span class="rb-chip"><i></i>{sp5(RB_SUP)}</span>
+            <span class="rb-price{sup_cls}">{sup_price_html}</span>
+            <span class="rb-sub">{sup_sub_html}</span>
+          </div>
+          <div class="rb-lab rb-now" data-role="now" data-anchor="{p_now:.4f}" data-align="center">
+            <span class="rb-chip"><i></i>{sp5(RB_NOW)}</span>
+            <span class="rb-price">{sp_price(s["close"])}</span>
+            <span class="rb-sub">{sp5(RB_BASE)}</span>
+          </div>
+          <div class="rb-lab rb-res" data-role="res" data-anchor="1" data-align="right">
+            <span class="rb-chip"><i></i>{sp5(RB_RES)}</span>
+            <span class="rb-price">{sp_price(lv["resistance"])}</span>
+            <span class="rb-sub rb-pos">{e(pct_res_close)}</span>
+          </div>
         </div>
       </div>
       <p class="lv-note"><span data-lang="ko">{note_ko}</span><span data-lang="en">{note_en}</span><span data-lang="ja">{note_ja}</span><span data-lang="zh">{note_zh}</span></p>'''
-
 
 AXIS_JA = {"trend": "トレンド・位置", "rs": "指数比相対強度", "flow": "需給・出来高", "momentum": "モメンタム", "value": "バリュエーション"}
 AXIS_ZH = {"trend": "趋势·位置", "rs": "相对指数强度", "flow": "资金·成交量", "momentum": "动量", "value": "估值"}
