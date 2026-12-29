@@ -69,7 +69,7 @@ GUIDES_A = [
 </ol>
 
 <h2>What the tiers have delivered historically</h2>
-<p>In the validation study — entries when a common stock closed inside its support zone, exits fixed at +10% target, −10% stop and a 60-trading-day maximum hold — S-tier names produced the best results while keeping the S &gt; A &gt; B &gt; C ordering in both markets. Korea (2022–2026, 5 years): S tier 1,070 trades, hit rate 56.9%, average +2.27%, profit factor 1.47, and in the out-of-sample test window 59.3%, +3.12%, PF 1.65. United States (2017–2026, 10 years): S tier 1,857 trades, hit rate 60.2%, average +2.22%, PF 1.59, test window 59.7%, +2.21%, PF 1.52. All-market averages were 54.4% (Korea) and 54.5% (US). These are backtests on past daily bars, they do not include commissions or taxes, and they do not guarantee future returns.</p>
+<p>In the validation study — entries when a common stock closed inside its support zone, settlement fixed at a study upper bound of +10%, lower bound of −10% and a 60-trading-day maximum observation window — S-tier names produced the best results while keeping the S &gt; A &gt; B &gt; C ordering in both markets. Korea (2022–2026, 5 years): S tier 1,070 trades, reach rate 56.9%, average +2.27%, profit factor 1.47, and in the out-of-sample test window 59.3%, +3.12%, PF 1.65. United States (2017–2026, 10 years): S tier 1,857 trades, reach rate 60.2%, average +2.22%, PF 1.59, test window 59.7%, +2.21%, PF 1.52. All-market averages were 54.4% (Korea) and 54.5% (US). These are backtests on past daily bars, they do not include commissions or taxes, and they do not guarantee future returns.</p>
 
 <div class="callout warn"><b>Reference figures, not advice.</b> Scores, tiers and price lines are quantitative reference values calculated from public market data. They are not investment advice or a recommendation to buy or sell any security.</div>
 
@@ -118,7 +118,7 @@ GUIDES_A = [
 </ol>
 
 <h2>등급이 역사적으로 보여 준 것</h2>
-<p>일반 주식의 종가가 지지 참고대 안에 들어오면 관찰을 시작하고 +10% 목표·−10% 손절·최대 60거래일 보유로 정산한 검증 연구에서, S등급이 두 시장 모두에서 가장 좋은 결과를 냈고 S&gt;A&gt;B&gt;C 순서가 유지됐습니다. 한국(2022~2026년, 5년): S등급 1,070건, 승률 56.9%, 평균 +2.27%, 손익비(PF) 1.47, 아웃오브샘플 검증 구간 59.3%·+3.12%·PF 1.65. 미국(2017~2026년, 10년): S등급 1,857건, 승률 60.2%, 평균 +2.22%, PF 1.59, 검증 구간 59.7%·+2.21%·PF 1.52. 전체 평균 승률은 한국 54.4%, 미국 54.5%였습니다. 과거 일봉 백테스트이며 수수료·세금은 반영하지 않았고, 미래 수익을 보장하지 않습니다.</p>
+<p>일반 주식의 종가가 지지 참고대 안에 들어오면 관찰을 시작하고 +10% 연구 기준 상단·−10% 하단·최대 60거래일 관찰로 정산한 검증 연구에서, S등급이 두 시장 모두에서 가장 좋은 결과를 냈고 S&gt;A&gt;B&gt;C 순서가 유지됐습니다. 한국(2022~2026년, 5년): S등급 1,070건, 상단 도달률 56.9%, 평균 +2.27%, 손익비(PF) 1.47, 아웃오브샘플 검증 구간 59.3%·+3.12%·PF 1.65. 미국(2017~2026년, 10년): S등급 1,857건, 상단 도달률 60.2%, 평균 +2.22%, PF 1.59, 검증 구간 59.7%·+2.21%·PF 1.52. 전체 평균 상단 도달률은 한국 54.4%, 미국 54.5%였습니다. 과거 일봉 백테스트이며 수수료·세금은 반영하지 않았고, 미래 수익을 보장하지 않습니다.</p>
 
 <div class="callout warn"><b>참고치이며 투자 자문이 아닙니다.</b> 점수·등급·가격선은 공개 시세로 계산한 정량 참고치이며, 매매 추천이나 투자 자문이 아닙니다.</div>
 
@@ -294,8 +294,8 @@ GUIDES_A = [
 <p>A fixed "buy within 3% of the close" rule treats a utility and a semiconductor stock the same. In practice a 3% dip is a routine day for one and a major event for the other. Linking the width to ATR means the support zone asks the same question of every stock: <i>has price pulled back by a normal fraction of its own daily range into a technically supported area?</i> The 2.0–3.5% clamp exists because the raw ATR relationship breaks at the extremes, and because the study's entry rule needs zones that are comparable across markets and regimes.</p>
 
 <h2>The fixed ±10% lines and the risk/reward arithmetic</h2>
-<p>Resistance (+10% from close) and exit (−10% from close) are constants for every instrument. They define the study's exit bracket — target +10%, stop −10%, maximum hold 60 trading days — which keeps reward/risk at exactly 1.00 from the close by construction. The card also prints the initial risk/reward <b>from the support average</b>: (target − support average) ÷ (support average − stop). Because the stop is 10% below the close and the support zone sits below the close, the R/R from support is always lower than 1.00, and it falls further as the support zone sits deeper. That is the honest trade-off of waiting for a pullback: a better entry price into a support zone buys less room to the stop.</p>
-<div class="callout brand"><b>Example.</b> Microsoft, 2026-12-24: support average $457.98, target $513.29 (+10% from $466.63), exit $419.97 (−10%). From the close the R/R is 1.00. From the support average it is (513.29 − 457.98) ÷ (457.98 − 419.97) = 1.45 — because the entry is 1.85% below the close, the target is now 12.1% away and the stop only 8.3% away. NVIDIA on the same day had support average $138.81, so the R/R from support was 1.26 and the target only 12.4% above it.</div>
+<p>Resistance (+10% from close) and exit (−10% from close) are constants for every instrument. They define the study's reference range — study upper +10%, study lower −10%, maximum observation 60 trading days — which keeps reward/risk at exactly 1.00 from the close by construction. The card also prints the initial risk/reward <b>from the support average</b>: (study upper − support average) ÷ (support average − study lower). Because the study lower bound is 10% below the close and the support zone sits below the close, the R/R from support is always lower than 1.00, and it falls further as the support zone sits deeper. That is the honest trade-off of waiting for a pullback: a better entry price into a support zone buys less room to the study lower bound.</p>
+<div class="callout brand"><b>Example.</b> Microsoft, 2026-12-24: support average $457.98, study upper bound $513.29 (+10% from $466.63), study lower bound $419.97 (−10%). From the close the R/R is 1.00. From the support average it is (513.29 − 457.98) ÷ (457.98 − 419.97) = 1.45 — because the entry is 1.85% below the close, the study upper bound is now 12.1% away and the study lower bound only 8.3% away. NVIDIA on the same day had support average $138.81, so the R/R from support was 1.26 and the study upper bound only 12.4% above it.</div>
 
 <h2>How the support zone is used in the study</h2>
 <p>When a common stock listed for at least 120 sessions closes inside its support zone (support_min to support_max), the public Support-Zone Study records an observation, with the entry price set to that day's close and the fixed +10% / −10% / 60-day bracket applied from there. It is a reference observation for open verification, not a trading signal. New listings under 120 sessions, leveraged and inverse products, and ETFs do not enter the study. Results are published daily on the <a href="../../track-record/">Track Record</a> page, using all tiers (S, A, B and C) and all 10 markets.</p>
@@ -332,8 +332,8 @@ GUIDES_A = [
 <p>"종가 3% 이내 매수" 같은 고정 규칙은 유틸리티주와 반도체주를 똑같이 취급합니다. 현실에서 3% 하락은 한쪽에는 평범한 하루, 다른 쪽에는 큰 사건입니다. 폭을 ATR에 연동하면 지지대는 모든 종목에 같은 질문을 던집니다. <i>가격이 자기 하루 변동폭의 보통 분량만큼 되돌려져 기술적 지지 구역에 들어왔는가?</i> 2.0~3.5% 제한은 원시 관계가 극단에서 깨지기 때문에, 그리고 시장·국면을 넘나들며 비교 가능한 구간이 필요하기 때문에 둡니다.</p>
 
 <h2>고정 ±10% 선과 손익비</h2>
-<p>저항(종가 +10%)과 이탈(종가 −10%)은 모든 종목에 동일한 상수입니다. 연구의 청산 규칙 — 목표 +10%, 손절 −10%, 최대 60거래일 — 을 정의하며, 종가 기준 손익비를 구조적으로 1.00으로 만듭니다. 카드에는 <b>지지 평균 기준</b> 초기 손익비도 표시합니다: (목표 − 지지평균) ÷ (지지평균 − 손절). 손절은 종가보다 10% 아래, 지지대는 종가 아래에 있으므로 지지 기준 손익비는 항상 1.00보다 낮고, 지지대가 깊을수록 더 낮아집니다. 이는 지지대까지 기다리는 것의 정직한 대가입니다. 진입가가 낮아지면 손절까지의 여유가 줄어듭니다.</p>
-<div class="callout brand"><b>예시.</b> 마이크로소프트, 2026-12-24: 지지 평균 $457.98, 목표 $513.29, 이탈 $419.97. 종가 기준 손익비 1.00, 지지 평균 기준 (513.29−457.98)÷(457.98−419.97) = 1.45. 진입가가 종가보다 1.85% 낮아 목표까지 12.1%, 손절까지 8.3%가 됐기 때문입니다. 같은 날 엔비디아는 지지 평균 $138.81로 지지 기준 손익비 1.26이었습니다.</div>
+<p>저항(종가 +10%)과 이탈(종가 −10%)은 모든 종목에 동일한 상수입니다. 연구의 정산 규칙 — 연구 기준 상단 +10%, 하단 −10%, 최대 관찰 60거래일 — 을 정의하며, 종가 기준 손익비를 구조적으로 1.00으로 만듭니다. 카드에는 <b>지지 평균 기준</b> 초기 손익비도 표시합니다: (연구 기준 상단 − 지지평균) ÷ (지지평균 − 연구 기준 하단). 연구 기준 하단은 종가보다 10% 아래, 지지대는 종가 아래에 있으므로 지지 기준 손익비는 항상 1.00보다 낮고, 지지대가 깊을수록 더 낮아집니다. 이는 지지대까지 기다리는 것의 정직한 대가입니다. 진입가가 낮아지면 연구 기준 하단까지의 여유가 줄어듭니다.</p>
+<div class="callout brand"><b>예시.</b> 마이크로소프트, 2026-12-24: 지지 평균 $457.98, 연구 기준 상단 $513.29, 하단 $419.97. 종가 기준 손익비 1.00, 지지 평균 기준 (513.29−457.98)÷(457.98−419.97) = 1.45. 진입가가 종가보다 1.85% 낮아 연구 기준 상단까지 12.1%, 하단까지 8.3%가 됐기 때문입니다. 같은 날 엔비디아는 지지 평균 $138.81로 지지 기준 손익비 1.26이었습니다.</div>
 
 <h2>연구에서 지지 참고대를 쓰는 방식</h2>
 <p>상장 120거래일 이상인 일반 주식의 종가가 지지 참고대(support_min~support_max) 안에 들어오면 공개 지지 참고대 연구(Support-Zone Study)가 관찰을 기록합니다. 기준가는 그날 종가이며 거기서부터 +10%/−10%/60일 규칙을 적용합니다. 매매 신호가 아닌 공개 검증용 관찰입니다. 120거래일 미만 신규 상장, 레버리지·인버스, ETF는 연구 대상에서 빠집니다. 결과는 <a href="../../track-record/">성적표</a>에 매일 모든 등급(S·A·B·C)·10개국 기준으로 공개됩니다.</p>
@@ -369,14 +369,14 @@ GUIDES_A = [
 <h2>The study design</h2>
 <ul>
 <li><b>Entry</b> — a common stock listed for at least 120 sessions closes inside its 5-day/20-day ATR-linked support zone (this rule was applied consistently across the study; the tracker now records the same zones daily).</li>
-<li><b>Exit</b> — first of: +10% target, −10% stop, or the close of the 60th trading day after entry.</li>
+<li><b>Settlement</b> — first of: study upper +10%, study lower −10%, or the close of the 60th trading day after entry.</li>
 <li><b>Windows</b> — Korea: train 2022–2024, out-of-sample test 2025–2026. United States: train 2017–2023, out-of-sample test 2024–2026. Feature means and standard deviations, and grade cut-offs, were frozen on the training window and never recomputed on the test window.</li>
-<li><b>Metrics</b> — hit rate = WIN ÷ (WIN + LOSS), average closed return across WIN, LOSS and EXPIRED, and profit factor (PF) = gross gains ÷ gross losses.</li>
+<li><b>Metrics</b> — reach rate = WIN ÷ (WIN + LOSS), average closed return across WIN, LOSS and EXPIRED, and profit factor (PF) = gross gains ÷ gross losses.</li>
 </ul>
 
 <h2>The headline numbers</h2>
 <div class="table-wrap"><table>
-<thead><tr><th>Window</th><th class="num">Entries n</th><th class="num">Hit rate</th><th class="num">Avg closed return</th><th class="num">Profit factor</th></tr></thead>
+<thead><tr><th>Window</th><th class="num">Entries n</th><th class="num">Reach rate</th><th class="num">Avg closed return</th><th class="num">Profit factor</th></tr></thead>
 <tbody>
 <tr><td><b>Korea — full (2022–2026, 5y)</b></td><td class="num">4,186</td><td class="num">54.4%</td><td class="num">+1.56%</td><td class="num">1.30</td></tr>
 <tr><td>Korea — train (2022–2024)</td><td class="num">2,248</td><td class="num">52.0%</td><td class="num">+0.78%</td><td class="num">1.15</td></tr>
@@ -387,16 +387,16 @@ GUIDES_A = [
 </tbody></table></div>
 <p class="table-note">Backtests on past daily bars. No commissions, taxes or slippage are modelled. Past performance does not guarantee future results.</p>
 
-<p>Two observations stand out. First, the out-of-sample results are close to the training results in the US (53.8% vs 55.0% hit rate; +1.41% vs +1.51% average; PF 1.26 vs 1.31) — a modest decay, which is exactly what an honest out-of-sample test should show. In Korea the test window was actually stronger than training (56.8% vs 52.0%, +2.49% vs +0.78%), which is better than expected and should be read with caution: a strong test period does not mean the rule has been "proven", only that it survived one unseen window.</p>
+<p>Two observations stand out. First, the out-of-sample results are close to the training results in the US (53.8% vs 55.0% reach rate; +1.41% vs +1.51% average; PF 1.26 vs 1.31) — a modest decay, which is exactly what an honest out-of-sample test should show. In Korea the test window was actually stronger than training (56.8% vs 52.0%, +2.49% vs +0.78%), which is better than expected and should be read with caution: a strong test period does not mean the rule has been "proven", only that it survived one unseen window.</p>
 
 <h2>Does the tier ordering survive out of sample?</h2>
 <div class="table-wrap"><table>
-<thead><tr><th>S tier (95:5 unified)</th><th class="num">Trades</th><th class="num">Hit rate</th><th class="num">Avg return</th><th class="num">PF</th><th>Test window</th></tr></thead>
+<thead><tr><th>S tier (95:5 unified)</th><th class="num">Trades</th><th class="num">Reach rate</th><th class="num">Avg return</th><th class="num">PF</th><th>Test window</th></tr></thead>
 <tbody>
 <tr><td>Korea — full</td><td class="num">1,070</td><td class="num">56.9%</td><td class="num">+2.27%</td><td class="num">1.47</td><td>59.3% · +3.12% · PF 1.65</td></tr>
 <tr><td>US — full</td><td class="num">1,857</td><td class="num">60.2%</td><td class="num">+2.22%</td><td class="num">1.59</td><td>59.7% · +2.21% · PF 1.52</td></tr>
 </tbody></table></div>
-<p>The S tier clearly led in both markets and in both test windows, and the ordering S &gt; A &gt; B &gt; C held. This is the property that matters for a tier system: if S did not beat A, the grade letter would be decoration. The spread is meaningful but not enormous — roughly 3–5 percentage points of hit rate between S and the market average — which is what a robust, simple signal looks like over thousands of trades.</p>
+<p>The S tier clearly led in both markets and in both test windows, and the ordering S &gt; A &gt; B &gt; C held. This is the property that matters for a tier system: if S did not beat A, the grade letter would be decoration. The spread is meaningful but not enormous — roughly 3–5 percentage points of reach rate between S and the market average — which is what a robust, simple signal looks like over thousands of trades.</p>
 
 <h2>What was tested and thrown out</h2>
 <p>The most useful part of any backtest is what it rejects. Three add-ons were tried and left out of production:</p>
@@ -432,14 +432,14 @@ GUIDES_A = [
 <h2>연구 설계</h2>
 <ul>
 <li><b>진입</b> — 상장 120거래일 이상인 일반 주식의 종가가 5일·20일 ATR 연동 지지 참고대 안에 들어오는 경우.</li>
-<li><b>청산</b> — +10% 목표, −10% 손절, 진입 후 60번째 거래일 종가 중 먼저 도달하는 것.</li>
+<li><b>정산</b> — 연구 기준 상단 +10%, 연구 기준 하단 −10%, 관찰 시작 후 60번째 거래일 종가 중 먼저 도달하는 것.</li>
 <li><b>구간</b> — 한국은 학습 2022~2024년·검증 2025~2026년, 미국은 학습 2017~2023년·검증 2024~2026년. 피처 평균·표준편차와 등급 컷오프는 학습 구간에서 고정했고 검증 구간에서 다시 계산하지 않았습니다.</li>
-<li><b>지표</b> — 승률 = WIN ÷ (WIN+LOSS), 평균 수익률 = WIN·LOSS·EXPIRED 평균, 손익비(PF) = 총이익 ÷ 총손실.</li>
+<li><b>지표</b> — 상단 도달률 = WIN ÷ (WIN+LOSS), 평균 수익률 = WIN·LOSS·EXPIRED 평균, 손익비(PF) = 총이익 ÷ 총손실.</li>
 </ul>
 
 <h2>핵심 수치</h2>
 <div class="table-wrap"><table>
-<thead><tr><th>구간</th><th class="num">관찰 n</th><th class="num">승률</th><th class="num">평균 수익률</th><th class="num">PF</th></tr></thead>
+<thead><tr><th>구간</th><th class="num">관찰 n</th><th class="num">상단 도달률</th><th class="num">평균 수익률</th><th class="num">PF</th></tr></thead>
 <tbody>
 <tr><td><b>한국 — 전체(2022~2026, 5년)</b></td><td class="num">4,186</td><td class="num">54.4%</td><td class="num">+1.56%</td><td class="num">1.30</td></tr>
 <tr><td>한국 — 학습(2022~2024)</td><td class="num">2,248</td><td class="num">52.0%</td><td class="num">+0.78%</td><td class="num">1.15</td></tr>
@@ -450,16 +450,16 @@ GUIDES_A = [
 </tbody></table></div>
 <p class="table-note">과거 일봉 백테스트. 수수료·세금·슬리피지는 반영하지 않았습니다. 과거 성과는 미래 수익을 보장하지 않습니다.</p>
 
-<p>두 가지가 눈에 띕니다. 첫째, 미국 검증 결과는 학습과 비슷합니다(승률 53.8% 대 55.0%, 평균 +1.41% 대 +1.51%, PF 1.26 대 1.31). 정직한 아웃오브샘플 검증이라면 당연한 소폭 감소입니다. 한국은 검증 구간이 학습보다 오히려 좋았습니다(56.8% 대 52.0%, +2.49% 대 +0.78%). 이는 기대보다 좋은 결과이므로 조심해서 읽어야 합니다. 좋은 검증 기간이 한 번 왔다고 규칙이 "증명됐다"는 뜻은 아닙니다.</p>
+<p>두 가지가 눈에 띕니다. 첫째, 미국 검증 결과는 학습과 비슷합니다(상단 도달률 53.8% 대 55.0%, 평균 +1.41% 대 +1.51%, PF 1.26 대 1.31). 정직한 아웃오브샘플 검증이라면 당연한 소폭 감소입니다. 한국은 검증 구간이 학습보다 오히려 좋았습니다(56.8% 대 52.0%, +2.49% 대 +0.78%). 이는 기대보다 좋은 결과이므로 조심해서 읽어야 합니다. 좋은 검증 기간이 한 번 왔다고 규칙이 "증명됐다"는 뜻은 아닙니다.</p>
 
 <h2>등급 서열은 아웃오브샘플에서도 유지되는가</h2>
 <div class="table-wrap"><table>
-<thead><tr><th>S등급(95:5 통합)</th><th class="num">관찰</th><th class="num">승률</th><th class="num">평균</th><th class="num">PF</th><th>검증 구간</th></tr></thead>
+<thead><tr><th>S등급(95:5 통합)</th><th class="num">관찰</th><th class="num">상단 도달률</th><th class="num">평균</th><th class="num">PF</th><th>검증 구간</th></tr></thead>
 <tbody>
 <tr><td>한국 — 전체</td><td class="num">1,070</td><td class="num">56.9%</td><td class="num">+2.27%</td><td class="num">1.47</td><td>59.3% · +3.12% · PF 1.65</td></tr>
 <tr><td>미국 — 전체</td><td class="num">1,857</td><td class="num">60.2%</td><td class="num">+2.22%</td><td class="num">1.59</td><td>59.7% · +2.21% · PF 1.52</td></tr>
 </tbody></table></div>
-<p>S등급은 두 시장, 두 검증 구간 모두에서 앞섰고 S&gt;A&gt;B&gt;C 순서가 유지됐습니다. 등급제에서 중요한 성질입니다. S가 A를 앞서지 못하면 등급 문자는 장식이 됩니다. 차이는 의미 있지만 거대하지는 않습니다. S와 시장 평균의 승률 차이가 대략 3~5%포인트 수준이며, 수천 건을 거친 견고하고 단순한 신호의 전형적인 모습입니다.</p>
+<p>S등급은 두 시장, 두 검증 구간 모두에서 앞섰고 S&gt;A&gt;B&gt;C 순서가 유지됐습니다. 등급제에서 중요한 성질입니다. S가 A를 앞서지 못하면 등급 문자는 장식이 됩니다. 차이는 의미 있지만 거대하지는 않습니다. S와 시장 평균의 상단 도달률 차이가 대략 3~5%포인트 수준이며, 수천 건을 거친 견고하고 단순한 신호의 전형적인 모습입니다.</p>
 
 <h2>테스트하고 버린 것</h2>
 <ol>

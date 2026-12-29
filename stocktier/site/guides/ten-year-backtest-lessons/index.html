@@ -139,14 +139,14 @@ html[lang="id"] .g-note[data-lang="id"] { display: block; }
 <h2>The study design</h2>
 <ul>
 <li><b>Entry</b> — a common stock listed for at least 120 sessions closes inside its 5-day/20-day ATR-linked support zone (this rule was applied consistently across the study; the tracker now records the same zones daily).</li>
-<li><b>Exit</b> — first of: +10% target, −10% stop, or the close of the 60th trading day after entry.</li>
+<li><b>Settlement</b> — first of: study upper +10%, study lower −10%, or the close of the 60th trading day after entry.</li>
 <li><b>Windows</b> — Korea: train 2022–2024, out-of-sample test 2025–2026. United States: train 2017–2023, out-of-sample test 2024–2026. Feature means and standard deviations, and grade cut-offs, were frozen on the training window and never recomputed on the test window.</li>
-<li><b>Metrics</b> — hit rate = WIN ÷ (WIN + LOSS), average closed return across WIN, LOSS and EXPIRED, and profit factor (PF) = gross gains ÷ gross losses.</li>
+<li><b>Metrics</b> — reach rate = WIN ÷ (WIN + LOSS), average closed return across WIN, LOSS and EXPIRED, and profit factor (PF) = gross gains ÷ gross losses.</li>
 </ul>
 
 <h2>The headline numbers</h2>
 <div class="table-wrap"><table>
-<thead><tr><th>Window</th><th class="num">Entries n</th><th class="num">Hit rate</th><th class="num">Avg closed return</th><th class="num">Profit factor</th></tr></thead>
+<thead><tr><th>Window</th><th class="num">Entries n</th><th class="num">Reach rate</th><th class="num">Avg closed return</th><th class="num">Profit factor</th></tr></thead>
 <tbody>
 <tr><td><b>Korea — full (2022–2026, 5y)</b></td><td class="num">4,186</td><td class="num">54.4%</td><td class="num">+1.56%</td><td class="num">1.30</td></tr>
 <tr><td>Korea — train (2022–2024)</td><td class="num">2,248</td><td class="num">52.0%</td><td class="num">+0.78%</td><td class="num">1.15</td></tr>
@@ -157,16 +157,16 @@ html[lang="id"] .g-note[data-lang="id"] { display: block; }
 </tbody></table></div>
 <p class="table-note">Backtests on past daily bars. No commissions, taxes or slippage are modelled. Past performance does not guarantee future results.</p>
 
-<p>Two observations stand out. First, the out-of-sample results are close to the training results in the US (53.8% vs 55.0% hit rate; +1.41% vs +1.51% average; PF 1.26 vs 1.31) — a modest decay, which is exactly what an honest out-of-sample test should show. In Korea the test window was actually stronger than training (56.8% vs 52.0%, +2.49% vs +0.78%), which is better than expected and should be read with caution: a strong test period does not mean the rule has been "proven", only that it survived one unseen window.</p>
+<p>Two observations stand out. First, the out-of-sample results are close to the training results in the US (53.8% vs 55.0% reach rate; +1.41% vs +1.51% average; PF 1.26 vs 1.31) — a modest decay, which is exactly what an honest out-of-sample test should show. In Korea the test window was actually stronger than training (56.8% vs 52.0%, +2.49% vs +0.78%), which is better than expected and should be read with caution: a strong test period does not mean the rule has been "proven", only that it survived one unseen window.</p>
 
 <h2>Does the tier ordering survive out of sample?</h2>
 <div class="table-wrap"><table>
-<thead><tr><th>S tier (95:5 unified)</th><th class="num">Trades</th><th class="num">Hit rate</th><th class="num">Avg return</th><th class="num">PF</th><th>Test window</th></tr></thead>
+<thead><tr><th>S tier (95:5 unified)</th><th class="num">Trades</th><th class="num">Reach rate</th><th class="num">Avg return</th><th class="num">PF</th><th>Test window</th></tr></thead>
 <tbody>
 <tr><td>Korea — full</td><td class="num">1,070</td><td class="num">56.9%</td><td class="num">+2.27%</td><td class="num">1.47</td><td>59.3% · +3.12% · PF 1.65</td></tr>
 <tr><td>US — full</td><td class="num">1,857</td><td class="num">60.2%</td><td class="num">+2.22%</td><td class="num">1.59</td><td>59.7% · +2.21% · PF 1.52</td></tr>
 </tbody></table></div>
-<p>The S tier clearly led in both markets and in both test windows, and the ordering S &gt; A &gt; B &gt; C held. This is the property that matters for a tier system: if S did not beat A, the grade letter would be decoration. The spread is meaningful but not enormous — roughly 3–5 percentage points of hit rate between S and the market average — which is what a robust, simple signal looks like over thousands of trades.</p>
+<p>The S tier clearly led in both markets and in both test windows, and the ordering S &gt; A &gt; B &gt; C held. This is the property that matters for a tier system: if S did not beat A, the grade letter would be decoration. The spread is meaningful but not enormous — roughly 3–5 percentage points of reach rate between S and the market average — which is what a robust, simple signal looks like over thousands of trades.</p>
 
 <h2>What was tested and thrown out</h2>
 <p>The most useful part of any backtest is what it rejects. Three add-ons were tried and left out of production:</p>
@@ -204,14 +204,14 @@ html[lang="id"] .g-note[data-lang="id"] { display: block; }
 <h2>연구 설계</h2>
 <ul>
 <li><b>진입</b> — 상장 120거래일 이상인 일반 주식의 종가가 5일·20일 ATR 연동 지지 참고대 안에 들어오는 경우.</li>
-<li><b>청산</b> — +10% 목표, −10% 손절, 진입 후 60번째 거래일 종가 중 먼저 도달하는 것.</li>
+<li><b>정산</b> — 연구 기준 상단 +10%, 연구 기준 하단 −10%, 관찰 시작 후 60번째 거래일 종가 중 먼저 도달하는 것.</li>
 <li><b>구간</b> — 한국은 학습 2022~2024년·검증 2025~2026년, 미국은 학습 2017~2023년·검증 2024~2026년. 피처 평균·표준편차와 등급 컷오프는 학습 구간에서 고정했고 검증 구간에서 다시 계산하지 않았습니다.</li>
-<li><b>지표</b> — 승률 = WIN ÷ (WIN+LOSS), 평균 수익률 = WIN·LOSS·EXPIRED 평균, 손익비(PF) = 총이익 ÷ 총손실.</li>
+<li><b>지표</b> — 상단 도달률 = WIN ÷ (WIN+LOSS), 평균 수익률 = WIN·LOSS·EXPIRED 평균, 손익비(PF) = 총이익 ÷ 총손실.</li>
 </ul>
 
 <h2>핵심 수치</h2>
 <div class="table-wrap"><table>
-<thead><tr><th>구간</th><th class="num">관찰 n</th><th class="num">승률</th><th class="num">평균 수익률</th><th class="num">PF</th></tr></thead>
+<thead><tr><th>구간</th><th class="num">관찰 n</th><th class="num">상단 도달률</th><th class="num">평균 수익률</th><th class="num">PF</th></tr></thead>
 <tbody>
 <tr><td><b>한국 — 전체(2022~2026, 5년)</b></td><td class="num">4,186</td><td class="num">54.4%</td><td class="num">+1.56%</td><td class="num">1.30</td></tr>
 <tr><td>한국 — 학습(2022~2024)</td><td class="num">2,248</td><td class="num">52.0%</td><td class="num">+0.78%</td><td class="num">1.15</td></tr>
@@ -222,16 +222,16 @@ html[lang="id"] .g-note[data-lang="id"] { display: block; }
 </tbody></table></div>
 <p class="table-note">과거 일봉 백테스트. 수수료·세금·슬리피지는 반영하지 않았습니다. 과거 성과는 미래 수익을 보장하지 않습니다.</p>
 
-<p>두 가지가 눈에 띕니다. 첫째, 미국 검증 결과는 학습과 비슷합니다(승률 53.8% 대 55.0%, 평균 +1.41% 대 +1.51%, PF 1.26 대 1.31). 정직한 아웃오브샘플 검증이라면 당연한 소폭 감소입니다. 한국은 검증 구간이 학습보다 오히려 좋았습니다(56.8% 대 52.0%, +2.49% 대 +0.78%). 이는 기대보다 좋은 결과이므로 조심해서 읽어야 합니다. 좋은 검증 기간이 한 번 왔다고 규칙이 "증명됐다"는 뜻은 아닙니다.</p>
+<p>두 가지가 눈에 띕니다. 첫째, 미국 검증 결과는 학습과 비슷합니다(상단 도달률 53.8% 대 55.0%, 평균 +1.41% 대 +1.51%, PF 1.26 대 1.31). 정직한 아웃오브샘플 검증이라면 당연한 소폭 감소입니다. 한국은 검증 구간이 학습보다 오히려 좋았습니다(56.8% 대 52.0%, +2.49% 대 +0.78%). 이는 기대보다 좋은 결과이므로 조심해서 읽어야 합니다. 좋은 검증 기간이 한 번 왔다고 규칙이 "증명됐다"는 뜻은 아닙니다.</p>
 
 <h2>등급 서열은 아웃오브샘플에서도 유지되는가</h2>
 <div class="table-wrap"><table>
-<thead><tr><th>S등급(95:5 통합)</th><th class="num">관찰</th><th class="num">승률</th><th class="num">평균</th><th class="num">PF</th><th>검증 구간</th></tr></thead>
+<thead><tr><th>S등급(95:5 통합)</th><th class="num">관찰</th><th class="num">상단 도달률</th><th class="num">평균</th><th class="num">PF</th><th>검증 구간</th></tr></thead>
 <tbody>
 <tr><td>한국 — 전체</td><td class="num">1,070</td><td class="num">56.9%</td><td class="num">+2.27%</td><td class="num">1.47</td><td>59.3% · +3.12% · PF 1.65</td></tr>
 <tr><td>미국 — 전체</td><td class="num">1,857</td><td class="num">60.2%</td><td class="num">+2.22%</td><td class="num">1.59</td><td>59.7% · +2.21% · PF 1.52</td></tr>
 </tbody></table></div>
-<p>S등급은 두 시장, 두 검증 구간 모두에서 앞섰고 S&gt;A&gt;B&gt;C 순서가 유지됐습니다. 등급제에서 중요한 성질입니다. S가 A를 앞서지 못하면 등급 문자는 장식이 됩니다. 차이는 의미 있지만 거대하지는 않습니다. S와 시장 평균의 승률 차이가 대략 3~5%포인트 수준이며, 수천 건을 거친 견고하고 단순한 신호의 전형적인 모습입니다.</p>
+<p>S등급은 두 시장, 두 검증 구간 모두에서 앞섰고 S&gt;A&gt;B&gt;C 순서가 유지됐습니다. 등급제에서 중요한 성질입니다. S가 A를 앞서지 못하면 등급 문자는 장식이 됩니다. 차이는 의미 있지만 거대하지는 않습니다. S와 시장 평균의 상단 도달률 차이가 대략 3~5%포인트 수준이며, 수천 건을 거친 견고하고 단순한 신호의 전형적인 모습입니다.</p>
 
 <h2>테스트하고 버린 것</h2>
 <ol>

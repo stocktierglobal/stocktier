@@ -157,7 +157,7 @@ html[lang="id"] .g-note[data-lang="id"] { display: block; }
 <p>Every add-on had to improve the out-of-sample test windows without breaking the S &gt; A &gt; B &gt; C ordering. Three were rejected: a 90:10 weighting (it inverted the US S &gt; A order in training and was replaced by 95:5), an index 200-day MA filter (it lowered test-window average returns from 2.49% to 1.99% in Korea and 1.41% to 1.07% in the US), and a Korean foreign/institutional net-buying bonus (not statistically significant, p ≈ 0.36–0.39).</p>
 
 <h3>4. Define the outcome in advance</h3>
-<p>The exit bracket — target +10%, stop −10%, maximum hold 60 days — was fixed before the test. A model cannot be made to look better by changing the exit after seeing results. Hits are measured WIN ÷ (WIN + LOSS), with EXPIRED cases reported separately rather than silently dropped.</p>
+<p>The study range — upper +10%, lower −10%, maximum observation 60 days — was fixed before the test. A model cannot be made to look better by changing the exit after seeing results. Hits are measured WIN ÷ (WIN + LOSS), with EXPIRED cases reported separately rather than silently dropped.</p>
 
 <h3>5. Same engine for T and T-1</h3>
 <p>The Tier Movers list compares today's score with yesterday's, computed by the identical engine on the identical data — no separate "optimised" formula for the historical comparison. All features use data up to the close being scored, so today's close is scored with today's close, not with future bars.</p>
@@ -176,7 +176,7 @@ html[lang="id"] .g-note[data-lang="id"] { display: block; }
 </ol>
 
 <h2>What simplicity costs and buys</h2>
-<p>A simple model leaves accuracy on the table during periods when a complicated one happens to be right — and it is right for reasons nobody can state. In exchange, it is transparent, reproducible and far less likely to break silently. The validation results (hit rates around 54–57% at a 1.00 reward/risk, S tier leading at 59–60% in the test windows) are not spectacular. They are the realistic signature of a simple signal that survived an unseen period, and that is the point.</p>
+<p>A simple model leaves accuracy on the table during periods when a complicated one happens to be right — and it is right for reasons nobody can state. In exchange, it is transparent, reproducible and far less likely to break silently. The validation results (reach rates around 54–57% at a 1.00 reward/risk, S tier leading at 59–60% in the test windows) are not spectacular. They are the realistic signature of a simple signal that survived an unseen period, and that is the point.</p>
 
 <div class="callout warn"><b>Backtests are not guarantees.</b> Even a well-validated model can fail in live conditions. Scores and tiers are quantitative reference figures from public data, not investment advice.</div>
 
@@ -208,7 +208,7 @@ html[lang="id"] .g-note[data-lang="id"] { display: block; }
 <p>모든 추가 아이디어는 등급 서열을 깨지 않으면서 검증 구간을 개선해야 살아남습니다. 세 개가 기각됐습니다. 90:10 가중(미국 학습에서 S&gt;A 순서가 뒤집혀 95:5로 대체), 지수 200일선 필터(검증 구간 평균을 한국 2.49%→1.99%, 미국 1.41%→1.07%로 낮춤), 한국 외국인·기관 순매수 보너스(통계적으로 유의하지 않음, p≈0.36~0.39).</p>
 
 <h3>4. 결과 정의를 미리 고정</h3>
-<p>청산 구간(+10% 목표, −10% 손절, 최대 60일)은 검증 전에 고정했습니다. 결과를 보고 청산을 바꿔 모델을 좋게 만들 수 없습니다. 승률은 WIN ÷ (WIN+LOSS)로 측정하고 EXPIRED는 조용히 빠지지 않고 따로 보고합니다.</p>
+<p>연구 기준 구간(상단 +10%, 하단 −10%, 최대 관찰 60일)은 검증 전에 고정했습니다. 결과를 보고 청산을 바꿔 모델을 좋게 만들 수 없습니다. 상단 도달률은 WIN ÷ (WIN+LOSS)로 측정하고 EXPIRED는 조용히 빠지지 않고 따로 보고합니다.</p>
 
 <h3>5. T와 T-1에 같은 엔진</h3>
 <p>등급 변동(Tier Movers)은 오늘 점수와 어제 점수를 동일한 엔진, 동일한 데이터로 계산해 비교합니다. 역사 비교용 "최적화된" 별도 공식은 없습니다. 모든 피처는 점수 대상 종가까지의 데이터만 사용합니다.</p>
@@ -227,7 +227,7 @@ html[lang="id"] .g-note[data-lang="id"] { display: block; }
 </ol>
 
 <h2>단순함의 대가와 보상</h2>
-<p>단순한 모델은 복잡한 모델이 우연히 맞는 기간에 정확도를 포기합니다. 그 대신 투명하고 재현 가능하며 조용히 무너질 가능성이 훨씬 낮습니다. 검증 결과(손익비 1.00에서 승률 54~57%, 검증 구간 S등급 59~60%)는 화려하지 않습니다. 보지 못한 기간을 버텨 낸 단순한 신호의 현실적인 모습이며, 그게 핵심입니다.</p>
+<p>단순한 모델은 복잡한 모델이 우연히 맞는 기간에 정확도를 포기합니다. 그 대신 투명하고 재현 가능하며 조용히 무너질 가능성이 훨씬 낮습니다. 검증 결과(손익비 1.00에서 상단 도달률 54~57%, 검증 구간 S등급 59~60%)는 화려하지 않습니다. 보지 못한 기간을 버텨 낸 단순한 신호의 현실적인 모습이며, 그게 핵심입니다.</p>
 
 <div class="callout warn"><b>백테스트는 보장이 아닙니다.</b> 잘 검증된 모델도 라이브에서 실패할 수 있습니다. 점수·등급은 공개 데이터 기반 정량 참고치이며 투자 자문이 아닙니다.</div>
 

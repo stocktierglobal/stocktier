@@ -37,11 +37,11 @@ GUIDES_B = [
 <p>The page deliberately calls each row a "case" or "study entry", not a trading signal. It is a reference observation published so that anyone can check whether the historical validation holds up in real time. It does not tell you to buy anything, and the tier letter on a case is descriptive — a C-tier name that closes in its support zone is recorded exactly like an S-tier one, because filtering on grade after the fact would be a form of hindsight editing.</p>
 
 <h2>How to read the current record</h2>
-<p>The study was restarted on 2026-12-28 when the support zones moved to the ATR-linked construction now on every card. On that day it opened 128 cases — S 4, A 13, B 33, C 78 — and all of them are OPEN. The page also shows how many cases have closed (WIN / LOSS / EXPIRED), the closed hit rate, average closed return, and the average mark-to-market return of OPEN cases to the latest close.</p>
+<p>The study was restarted on 2026-12-28 when the support zones moved to the ATR-linked construction now on every card. On that day it opened 128 cases — S 4, A 13, B 33, C 78 — and all of them are OPEN. The page also shows how many cases have closed (WIN / LOSS / EXPIRED), the closed reach rate, average closed return, and the average mark-to-market return of OPEN cases to the latest close.</p>
 <div class="table-wrap"><table>
 <thead><tr><th>Metric</th><th>Formula</th><th>How to read it</th></tr></thead>
 <tbody>
-<tr><td><b>Hit rate</b></td><td>WIN ÷ (WIN + LOSS) × 100</td><td>Share of resolved cases that reached +10% before −10%. EXPIRED is excluded.</td></tr>
+<tr><td><b>Reach rate</b></td><td>WIN ÷ (WIN + LOSS) × 100</td><td>Share of resolved cases that reached +10% before −10%. EXPIRED is excluded.</td></tr>
 <tr><td><b>Average closed return</b></td><td>Mean realized return of WIN, LOSS and EXPIRED</td><td>Includes time-expired cases settled at whatever the close was.</td></tr>
 <tr><td><b>Open evaluation return</b></td><td>Mean current return of OPEN cases</td><td>A snapshot, not a result — it moves every day.</td></tr>
 <tr><td><b>Profit factor</b></td><td>Gross gains ÷ gross losses</td><td>Above 1.0 means total gains exceed total losses.</td></tr>
@@ -49,15 +49,15 @@ GUIDES_B = [
 
 <h2>Five traps when reading a young track record</h2>
 <ol>
-<li><b>Small samples look dramatic.</b> With a few dozen closed cases, hit rate can swing wildly. The historical study needed thousands of cases (12,791 in the US, 4,186 in Korea) before its averages settled. Treat the first weeks as a progress report, not evidence.</li>
+<li><b>Small samples look dramatic.</b> With a few dozen closed cases, reach rate can swing wildly. The historical study needed thousands of cases (12,791 in the US, 4,186 in Korea) before its averages settled. Treat the first weeks as a progress report, not evidence.</li>
 <li><b>Open returns are not results.</b> A page full of OPEN cases showing +3% average is mark-to-market noise. Only WIN, LOSS and EXPIRED are settled.</li>
 <li><b>Selection bias is easy to introduce.</b> If a publisher dropped losing tickers, or started the record after a good month, the record would flatter. The safeguard is the fixed start date and the rule that every qualifying close is recorded — including C-tier cases.</li>
 <li><b>Survivorship and changing universes.</b> If the universe changes over time (new listings, removed names), the record should say so. Here the universe is the published 672-name board and every market's date is shown.</li>
-<li><b>Confusing a hit rate with an edge.</b> A 55–60% hit rate with a fixed 1.00 reward/risk is only profitable if losses stay capped; gaps below the stop can make realized losses larger than −10%. The study settles at the close, so a gap through the stop is recorded at the gap price. That is realistic, and it means live results can be worse than a clean backtest assumption.</li>
+<li><b>Confusing a reach rate with an edge.</b> A 55–60% reach rate with a fixed 1.00 reward/risk is only profitable if losses stay capped; gaps below the study lower bound can make realized losses larger than −10%. The study settles at the close, so a gap through the study lower bound is recorded at the gap price. That is realistic, and it means live results can be worse than a clean backtest assumption.</li>
 </ol>
 
 <h2>What would count as confirmation</h2>
-<p>A fair benchmark for the live record is the historical out-of-sample study: around 54–57% hit rate and roughly +1.4% to +2.5% average per resolved case across all tiers, with S-tier cases higher (59–60% hit rate, +2.2% to +3.1%). If after several hundred closed cases the live numbers sit in that neighbourhood, the model is behaving as validated. If they sit far below for a sustained period, the honest conclusion is that the edge is smaller than the backtest suggested — not that the rules should be rewritten mid-stream.</p>
+<p>A fair benchmark for the live record is the historical out-of-sample study: around 54–57% reach rate and roughly +1.4% to +2.5% average per resolved case across all tiers, with S-tier cases higher (59–60% reach rate, +2.2% to +3.1%). If after several hundred closed cases the live numbers sit in that neighbourhood, the model is behaving as validated. If they sit far below for a sustained period, the honest conclusion is that the edge is smaller than the backtest suggested — not that the rules should be rewritten mid-stream.</p>
 
 <h2>Why publish the record at all</h2>
 <p>Most quantitative scorecard sites publish backtests and stop there. A forward record makes the model falsifiable: you can see when it fails. It also keeps the publisher honest, because the same rules, the same tiers and the same settlement prices apply to every case. The price is slower feedback — cases take up to 60 days to settle, so the record fills in gradually.</p>
@@ -82,11 +82,11 @@ GUIDES_B = [
 <p>페이지는 각 행을 "관찰 건" 또는 "연구 관찰"이라 부릅니다. 매매 신호가 아닙니다. 과거 검증이 실시간으로도 유지되는지 누구나 확인할 수 있도록 공개하는 참고 기록입니다. 무엇을 사라고 말하지 않으며, 관찰 건의 등급 문자는 설명용입니다. 지지대 안에 종가가 들어온 C등급 종목도 S등급과 똑같이 기록됩니다. 나중에 등급으로 거르면 사후 편집이 되기 때문입니다.</p>
 
 <h2>현재 성적표 읽기</h2>
-<p>연구는 지지대가 지금의 ATR 연동 방식으로 바뀐 2026-12-28에 다시 시작됐습니다. 그날 128건(S 4·A 13·B 33·C 78)이 열렸고 모두 OPEN입니다. 페이지에는 청산 건수(WIN/LOSS/EXPIRED), 청산 승률, 청산 평균 수익률, 진행 중 관찰의 최근 종가 기준 평가 수익률이 표시됩니다.</p>
+<p>연구는 지지대가 지금의 ATR 연동 방식으로 바뀐 2026-12-28에 다시 시작됐습니다. 그날 128건(S 4·A 13·B 33·C 78)이 열렸고 모두 OPEN입니다. 페이지에는 청산 건수(WIN/LOSS/EXPIRED), 청산 상단 도달률, 청산 평균 수익률, 진행 중 관찰의 최근 종가 기준 평가 수익률이 표시됩니다.</p>
 <div class="table-wrap"><table>
 <thead><tr><th>지표</th><th>공식</th><th>읽는 법</th></tr></thead>
 <tbody>
-<tr><td><b>승률</b></td><td>WIN ÷ (WIN+LOSS) × 100</td><td>−10%보다 +10%에 먼저 도달한 비율. EXPIRED 제외.</td></tr>
+<tr><td><b>상단 도달률</b></td><td>WIN ÷ (WIN+LOSS) × 100</td><td>−10%보다 +10%에 먼저 도달한 비율. EXPIRED 제외.</td></tr>
 <tr><td><b>청산 평균 수익률</b></td><td>WIN·LOSS·EXPIRED 실현 수익률 평균</td><td>만료 정산도 포함합니다.</td></tr>
 <tr><td><b>진행 중 평가 수익률</b></td><td>OPEN 관찰 현재 수익률 평균</td><td>결과가 아닌 스냅샷이며 매일 변합니다.</td></tr>
 <tr><td><b>손익비(PF)</b></td><td>총이익 ÷ 총손실</td><td>1.0 초과면 총이익이 총손실보다 큼.</td></tr>
@@ -94,15 +94,15 @@ GUIDES_B = [
 
 <h2>젊은 성적표를 읽을 때의 다섯 함정</h2>
 <ol>
-<li><b>작은 표본은 극적으로 보입니다.</b> 청산이 수십 건이면 승률은 크게 출렁입니다. 과거 연구도 수천 건(미국 12,791·한국 4,186)을 쌓고 나서야 평균이 안정됐습니다. 첫 몇 주는 진행 보고서이지 증거가 아닙니다.</li>
+<li><b>작은 표본은 극적으로 보입니다.</b> 청산이 수십 건이면 상단 도달률은 크게 출렁입니다. 과거 연구도 수천 건(미국 12,791·한국 4,186)을 쌓고 나서야 평균이 안정됐습니다. 첫 몇 주는 진행 보고서이지 증거가 아닙니다.</li>
 <li><b>평가 수익률은 결과가 아닙니다.</b> OPEN 건의 +3% 평균은 평가손익일 뿐입니다. WIN·LOSS·EXPIRED만 정산된 결과입니다.</li>
 <li><b>선택 편향은 쉽게 생깁니다.</b> 손실 종목을 빼거나 좋은 달 이후에 기록을 시작하면 성적표가 좋아 보입니다. 시작일 고정과 모든 조건 충족 종가( C등급 포함) 기록이 안전장치입니다.</li>
 <li><b>생존 편향·유니버스 변경.</b> 유니버스가 바뀌면 기록에 명시해야 합니다. 여기서는 공개된 672종목 보드이며 시장별 기준일이 표시됩니다.</li>
-<li><b>승률과 우위를 혼동.</b> 손익비 1.00에서 승률 55~60%는 손실이 −10%로 제한될 때만 이익입니다. 손절 아래 갭이 나면 실현 손실은 −10%보다 커질 수 있습니다. 연구는 종가 정산이므로 손절을 갭으로 뚫으면 갭 가격으로 기록됩니다. 현실적이며, 라이브 결과가 매끈한 백테스트 가정보다 나빠질 수 있다는 뜻입니다.</li>
+<li><b>상단 도달률과 우위를 혼동.</b> 손익비 1.00에서 상단 도달률 55~60%는 손실이 −10%로 제한될 때만 이익입니다. 연구 기준 하단 아래 갭이 나면 실현 손실은 −10%보다 커질 수 있습니다. 연구는 종가 정산이므로 하단을 갭으로 뚫으면 갭 가격으로 기록됩니다. 현실적이며, 라이브 결과가 매끈한 백테스트 가정보다 나빠질 수 있다는 뜻입니다.</li>
 </ol>
 
 <h2>무엇이 확인으로 볼 수 있는가</h2>
-<p>라이브 기록의 공정한 벤치마크는 과거 아웃오브샘플 연구입니다. 전체 등급 승률 대략 54~57%, 관찰당 평균 +1.4~+2.5%, S등급은 더 높아(59~60%, +2.2~+3.1%). 청산이 수백 건 쌓인 뒤 라이브 수치가 그 근처라면 모델은 검증대로 작동하는 것입니다. 한동안 훨씬 낮다면 정직한 결론은 백테스트가 시사한 우위가 실제보다 작다는 것이지, 규칙을 중간에 고치는 것이 아닙니다.</p>
+<p>라이브 기록의 공정한 벤치마크는 과거 아웃오브샘플 연구입니다. 전체 등급 상단 도달률 대략 54~57%, 관찰당 평균 +1.4~+2.5%, S등급은 더 높아(59~60%, +2.2~+3.1%). 청산이 수백 건 쌓인 뒤 라이브 수치가 그 근처라면 모델은 검증대로 작동하는 것입니다. 한동안 훨씬 낮다면 정직한 결론은 백테스트가 시사한 우위가 실제보다 작다는 것이지, 규칙을 중간에 고치는 것이 아닙니다.</p>
 
 <h2>왜 기록을 공개하는가</h2>
 <p>대부분의 정량 스코어 사이트는 백테스트를 내고 끝냅니다. 포워드 기록은 모델을 반증 가능하게 만듭니다. 언제 실패하는지 볼 수 있고, 같은 규칙·같은 등급·같은 정산 가격이 모든 관찰에 적용되므로 발행자도 정직해집니다. 대신 피드백이 느립니다. 관찰은 최대 60일이 걸려 정산되므로 기록은 천천히 채워집니다.</p>
@@ -162,6 +162,7 @@ GUIDES_B = [
 
 <h2>The two deliberate differences in the rules</h2>
 <p>Everything else is shared, but the engine has two Korea-specific settings. First, <b>z-statistics</b>: Korean stocks use their own feature means and standard deviations (measured on 2022–2024), while the other nine markets use the US statistics (2017–2023). Second, <b>grade cut-offs</b>: Korea S ≥ 77.62, A ≥ 51.46, B ≥ 32.04; the other nine S ≥ 73.22, A ≥ 64.32, B ≥ 34.15. The reason is visible in the training data: Korean stocks spend less time above their 200-day average (mean 0.354 vs 0.569) and sit lower in their 250-day range (mean 35.3 vs 55.1), partly because the Korean market includes smaller, more volatile KOSDAQ names.</p>
+<p><b>One more difference sits in the data shown, not in the score.</b> Korea (KR) is the only market where <b>foreign and institutional net buying over the last 5 sessions (investor flow)</b> is collected after the close and displayed in the flow reference area of each stock detail page. That data is a supplementary display only: it is <b>not included in the v8 TrendFlow 95:5 score or tier</b>. The other nine markets have limited daily investor-level flow data, so they use only the 5d/20d turnover trend feature and show no separate flow figure. In short: the scoring features and the 95:5 structure are common to all 10 markets, and Korea alone adds a post-close flow reference display.</p>
 
 <h2>The distribution is not a quota</h2>
 <p>Because the cut-offs are absolute score floors, the share of names above a floor moves with market conditions. On the 2026-12-24 snapshots, Korea had 14 S-tier names out of 89 (15.7%), the US 14 out of 192 (7.3%), Taiwan 2 out of 55, Europe 6 out of 55 — and Australia and Indonesia had none. A market-wide pullback or a strong rally does not "fill" a tier. This is the correct behaviour of a percentile-frozen threshold, and it is why comparing the number of S-tier names between two markets tells you more about the market climate than about the scoring.</p>
@@ -204,6 +205,7 @@ GUIDES_B = [
 
 <h2>규칙이 의도적으로 다른 두 곳</h2>
 <p>나머지는 모두 공유하지만, 한국에는 전용 설정이 둘 있습니다. 첫째 <b>z통계량</b> — 한국 주식은 자체 피처 평균·표준편차(2022~2024년)를, 나머지 9개 시장은 미국 통계량(2017~2023년)을 씁니다. 둘째 <b>등급 컷</b> — 한국 S≥77.62·A≥51.46·B≥32.04, 나머지 9개 시장 S≥73.22·A≥64.32·B≥34.15. 이유는 학습 데이터에 드러납니다. 한국 주식은 200일선 위에 있는 기간이 더 짧고(평균 0.354 대 0.569), 250일 범위 내 위치도 더 낮습니다(35.3 대 55.1). KOSDAQ 소형·변동성 종목이 포함된 영향입니다.</p>
+<p><b>점수가 아니라 표시되는 데이터에서 다른 점이 하나 더 있습니다.</b> 한국(KR)은 장 마감 후 <b>최근 5거래일 외국인·기관 순매수(수급)</b>를 추가로 수집해 종목 상세의 수급 참고 영역에 표시하는 예외 시장입니다. 이 수급은 <b>보조 표시일 뿐 v8 TrendFlow 95:5 점수와 등급에는 포함되지 않습니다</b>. 나머지 9개 시장은 일별 투자자별 수급 데이터가 제한되어 5일/20일 거래대금 추세 지표만 쓰고 별도 수급 표시가 없습니다. 즉 “점수 피처와 95:5 구조는 10개 시장 공통, 한국만 장 마감 후 수급 참고 표시가 추가”입니다.</p>
 
 <h2>등급은 할당량이 아닙니다</h2>
 <p>컷이 절대 점수 하한이므로 하한을 넘는 종목 비중은 시장 상황에 따라 움직입니다. 2026-12-24 스냅샷에서 한국은 89종목 중 S 14개(15.7%), 미국은 192종목 중 14개(7.3%), 대만 2/55, 유럽 6/55였고 호주와 인도네시아는 없었습니다. 시장 전체가 조정이거나 강세라고 해서 등급이 "채워지지" 않습니다. 백분위 고정 임계값의 정상 작동이며, 두 시장의 S등급 개수를 비교하는 것은 점수보다 시장 분위기에 대해 더 많은 것을 알려 줍니다.</p>
@@ -344,61 +346,61 @@ VAL = clamp((2.2 − rel) × 50, 15, 95)</div>
     {
         "slug": "why-60-day-expiry-matters",
         "category_en": "Method",
-        "topic_en": "The 60-day time stop and fixed exit bracket",
+        "topic_en": "The 60-day time stop and fixed study range",
         "title_en": "Time Stops in Quantitative Studies: Why a 60-Trading-Day Horizon Matters",
         "title_ko": "정량 연구의 시간 청산 — 60거래일 보유 기한이 중요한 이유",
         "title_ja": "定量研究におけるタイムストップ：60営業日の保有期間が重要な理由",
         "title_zh": "量化研究中的时间止损：为何 60 个交易日持有期至关重要",
         "short_en": "Time Stops in Quantitative Studies: Why a 60-Day Horizon Matters",
         "short_ko": "정량 연구의 시간 청산, 60거래일",
-        "desc_en": "Why the validation study exits at +10%, −10% or 60 trading days: how a time stop makes every case a settled outcome, how EXPIRED cases are counted, and why wider targets lowered hit rate into the 40s.",
-        "desc_ko": "검증 연구가 +10%·−10%·60거래일에 청산하는 이유 — 시간 청산이 모든 관찰을 정산 결과로 만드는 방식, EXPIRED 처리, 목표를 넓히면 승률이 40%대로 떨어지는 이유.",
-        "desc_ja": "検証研究が +10%・−10%・60営業日で決済する理由：タイムストップがすべての案件を確定結果にする仕組み、EXPIRED の扱い、目標を広げると勝率が40%台に落ちる理由。",
-        "desc_zh": "为何验证研究以 +10%、−10% 或 60 个交易日离场：时间止损如何让每个案例成为已结算结果、EXPIRED 如何计入，以及放宽目标为何令胜率降至四成。",
-        "card_en": "Target +10%, stop −10%, max hold 60 days: how the time stop turns a study into settled outcomes and why it was chosen over wider targets.",
-        "card_ko": "목표 +10%, 손절 −10%, 최대 60일 — 시간 청산이 연구를 정산된 결과로 만드는 방식과 넓은 목표 대신 이것을 고른 이유.",
+        "desc_en": "Why the validation study exits at the study upper +10%, lower −10% or 60 trading days: how a time stop makes every case a settled outcome, how EXPIRED cases are counted, and why a wider upper bound lowered the reach rate into the 40s.",
+        "desc_ko": "검증 연구가 +10%·−10%·60거래일에 청산하는 이유 — 시간 청산이 모든 관찰을 정산 결과로 만드는 방식, EXPIRED 처리, 기준 상단을 넓히면 상단 도달률이 40%대로 떨어지는 이유.",
+        "desc_ja": "検証研究が +10%・−10%・60営業日で決済する理由：タイムストップがすべての案件を確定結果にする仕組み、EXPIRED の扱い、基準上限を広げると上端到達率が40%台に落ちる理由。",
+        "desc_zh": "为何验证研究以研究基准上限 +10%、下限 −10% 或 60 个交易日结算：时间止损如何让每个案例成为已结算结果、EXPIRED 如何计入，以及放宽基准上限为何令上界达成率降至四成。",
+        "card_en": "Study range +10% / −10%, max observation 60 days: how the time stop turns a study into settled outcomes and why it was chosen over a wider upper bound.",
+        "card_ko": "연구 기준 상단 +10% · 하단 −10% · 최대 관찰 60일 — 시간 청산이 연구를 정산된 결과로 만드는 방식과 더 넓은 상단 기준 대신 이것을 고른 이유.",
         "read_min": 8,
         "date": "2026-12-28",
         "related": ["atr-support-band-explained", "ten-year-backtest-lessons", "reading-forward-track-record"],
         "body_en": """
-<p>Most discussions of a trading rule focus on the entry. Stocktier Global's validation study is defined just as much by its exit: a target of +10% from the entry close, a stop of −10%, and a maximum holding period of 60 trading days. If neither price level is reached by then, the case is closed at the 60th-day close and labelled EXPIRED. This guide explains what a time stop does for a quantitative study, how those EXPIRED cases are counted, and why the 60-day bracket was chosen over wider or narrower alternatives.</p>
+<p>Most discussions of a trading rule focus on the entry. Stocktier Global's validation study is defined just as much by its settlement: a study upper bound of +10% from the entry close, a study lower bound of −10%, and a maximum observation window of 60 trading days. If neither price level is reached by then, the case is closed at the 60th-day close and labelled EXPIRED. This guide explains what a time stop does for a quantitative study, how those EXPIRED cases are counted, and why the 60-day bracket was chosen over wider or narrower alternatives.</p>
 
 <h2>Why a study needs a time stop</h2>
-<p>Without a maximum holding period, every case that does not hit a target or a stop would sit open indefinitely. That creates three problems:</p>
+<p>Without a maximum holding period, every case that does not reach the study upper or lower bound would sit open indefinitely. That creates three problems:</p>
 <ul>
-<li><b>Unsettled outcomes.</b> A case that drifts sideways for two years has no result. You could not compute a hit rate or an average return, only a growing pile of open marks.</li>
-<li><b>Survivor-like distortion.</b> Cases that drift slowly upward would eventually hit the +10% target after months, while cases that drift down would stay open in hope. The win rate would creep up while the capital was tied up the whole time — hiding the real cost of opportunity.</li>
+<li><b>Unsettled outcomes.</b> A case that drifts sideways for two years has no result. You could not compute a reach rate or an average return, only a growing pile of open marks.</li>
+<li><b>Survivor-like distortion.</b> Cases that drift slowly upward would eventually reach the +10% study upper bound after months, while cases that drift down would stay open in hope. The win rate would creep up while the capital was tied up the whole time — hiding the real cost of opportunity.</li>
 <li><b>Correlated, overlapping samples.</b> A weak signal would keep re-triggering the same trend for months, inflating the sample count while adding no independent information.</li>
 </ul>
 <p>A time stop closes every case at a fixed horizon. Each observation becomes exactly one of three settled outcomes — WIN, LOSS or EXPIRED — and every outcome enters the statistics at a known date.</p>
 
 <h2>The bracket: +10% / −10% / 60 days</h2>
-<div class="formula">target = entry close × 1.10  (+10%)
-stop   = entry close × 0.90  (−10%)
-max hold = 60 days from entry (settled at the 60th-day close)
-reward / risk = (target − entry) ÷ (entry − stop) = 1.00</div>
-<p>The symmetric ±10% bracket makes the reward-to-risk ratio exactly 1.00 by construction, so the hit rate alone tells you whether the study made money before costs: anything above 50% has a positive expectancy. The 60-day horizon then limits how long a case may stay unresolved. In the backtest study the clock counts trading sessions; the live Support-Zone Study tracker counts 60 calendar days from the entry date on the daily session dates of each market. The difference is roughly 40 trading sessions versus 60; both keep the horizon to about one quarter.</p>
+<div class="formula">study upper = entry close × 1.10  (+10%)
+study lower = entry close × 0.90  (−10%)
+max observation = 60 days from entry (settled at the 60th-day close)
+reward / risk = (study upper − entry) ÷ (entry − study lower) = 1.00</div>
+<p>The symmetric ±10% bracket makes the reward-to-risk ratio exactly 1.00 by construction, so the reach rate alone tells you whether the study made money before costs: anything above 50% has a positive expectancy. The 60-day horizon then limits how long a case may stay unresolved. In the backtest study the clock counts trading sessions; the live Support-Zone Study tracker counts 60 calendar days from the entry date on the daily session dates of each market. The difference is roughly 40 trading sessions versus 60; both keep the horizon to about one quarter.</p>
 
 <h2>How EXPIRED cases are counted</h2>
 <p>Expired cases are not thrown away and not treated as losses. The public Track Record uses these definitions:</p>
 <div class="table-wrap"><table>
 <thead><tr><th>Metric</th><th>Treatment of EXPIRED</th></tr></thead>
 <tbody>
-<tr><td><b>Hit rate</b></td><td>WIN ÷ (WIN + LOSS) × 100 — EXPIRED is excluded, because an expired case neither reached the target nor the stop</td></tr>
+<tr><td><b>Reach rate</b></td><td>WIN ÷ (WIN + LOSS) × 100 — EXPIRED is excluded, because an expired case reached neither the study upper nor the lower bound</td></tr>
 <tr><td><b>Average closed return</b></td><td>Includes EXPIRED at its realized return (the 60th-day close versus entry), together with WIN and LOSS</td></tr>
 <tr><td><b>Profit factor</b></td><td>Exact wording on the page defines gains (WIN) over losses (LOSS); expired cases are reported separately in the return averages</td></tr>
 </tbody></table></div>
-<p>This split matters. Excluding EXPIRED from the hit rate keeps the ratio about what it claims to measure — how often a directional move reached +10% before −10% — while including it in the average return makes sure the opportunity cost of a flat position is not hidden.</p>
+<p>This split matters. Excluding EXPIRED from the reach rate keeps the ratio about what it claims to measure — how often a directional move reached +10% before −10% — while including it in the average return makes sure the opportunity cost of a flat position is not hidden.</p>
 
-<h2>Why 60 days, and why not wider targets</h2>
-<p>The validation study compared exit brackets. Wider targets (for example +15% or +20%) produce larger average returns when they work, but the hit rate drops into the 40s and the spread between the S, A, B and C tiers compresses: the top tier no longer separates clearly from the rest. Narrower targets or shorter horizons produce higher hit rates but tiny average returns that transaction costs would wipe out. The ±10% / 60-day bracket kept the highest hit rate (54–57% across the markets) and a consistent S &gt; A &gt; B &gt; C ordering in both training and test windows, so it was fixed for the public study.</p>
+<h2>Why 60 days, and why not a wider study upper bound</h2>
+<p>The validation study compared exit brackets. A wider upper bound (for example +15% or +20%) produces larger average returns when it is reached, but the reach rate drops into the 40s and the spread between the S, A, B and C tiers compresses: the top tier no longer separates clearly from the rest. A narrower bound or shorter horizon produces a higher reach rate but tiny average returns that transaction costs would wipe out. The ±10% / 60-day bracket kept the highest reach rate (54–57% across the markets) and a consistent S &gt; A &gt; B &gt; C ordering in both training and test windows, so it was fixed for the public study.</p>
 
 <h2>Why the horizon matters for reading the score</h2>
 <p>A tier is a trend-and-flow reading, not a price forecast. The 60-day horizon is the window in which the study tests whether that reading had any observable follow-through at a fixed risk. When you look at a case on the <a href="../../track-record/">Track Record</a>, remember:</p>
 <ul>
 <li><b>Open marks are noise.</b> An OPEN case at +7% after two weeks is not a WIN yet; it can still turn into a LOSS or an EXPIRED.</li>
-<li><b>Time is a cost.</b> A stream of EXPIRED cases with flat returns means capital was parked without compensation, even though the hit rate might look fine.</li>
-<li><b>The bracket is symmetric, the market is not.</b> Gaps below the stop can settle at less than −10%; the study records the close, so a gap is captured at the gap price rather than at the stop level.</li>
+<li><b>Time is a cost.</b> A stream of EXPIRED cases with flat returns means capital was parked without compensation, even though the reach rate might look fine.</li>
+<li><b>The bracket is symmetric, the market is not.</b> Gaps below the study lower bound can settle at less than −10%; the study records the close, so a gap is captured at the gap price rather than at the study lower bound.</li>
 <li><b>Different horizons favour different signals.</b> Momentum and trend signals usually need weeks to work; very short horizons would produce mostly noise, while very long horizons let mean reversion and macro events dominate.</li>
 </ul>
 
@@ -410,37 +412,37 @@ reward / risk = (target − entry) ÷ (entry − stop) = 1.00</div>
 <p>Read next: <a href="../reading-forward-track-record/">how to read the forward-tested track record</a>, or <a href="../ten-year-backtest-lessons/">the ten-year and five-year backtest results</a>.</p>
 """,
         "body_ko": """
-<p>매매 규칙을 논할 때 대부분은 진입에 집중합니다. 스톡티어 글로벌의 검증 연구는 청산 규칙이 그만큼 중요한 부분을 차지합니다. 진입 종가 +10% 목표, −10% 손절, 최대 보유 60거래일. 60일이 될 때까지 어느 가격에도 닿지 않으면 그날 종가로 청산하고 EXPIRED로 표시합니다. 이 글은 시간 청산이 정량 연구에서 하는 일, EXPIRED 관찰 건을 어떻게 세는지, 그리고 더 넓거나 좁은 목표 대신 이 구간을 고른 이유를 설명합니다.</p>
+<p>매매 규칙을 논할 때 대부분은 진입에 집중합니다. 스톡티어 글로벌의 검증 연구는 청산 규칙이 그만큼 중요한 부분을 차지합니다. 진입 종가 기준 연구 기준 상단 +10%, 하단 −10%, 최대 관찰 60거래일. 60일이 될 때까지 어느 가격에도 닿지 않으면 그날 종가로 청산하고 EXPIRED로 표시합니다. 이 글은 시간 청산이 정량 연구에서 하는 일, EXPIRED 관찰 건을 어떻게 세는지, 그리고 더 넓거나 좁은 기준 대신 이 구간을 고른 이유를 설명합니다.</p>
 
 <h2>연구에 시간 청산이 필요한 이유</h2>
-<p>최대 보유 기간이 없으면 목표나 손절에 닿지 못한 관찰은 영원히 열린 채 남습니다. 세 가지 문제가 생깁니다. 첫째, 정산되지 않은 결과입니다. 2년째 횡보하는 관찰은 결과가 없고 승률이나 평균 수익률을 낼 수 없습니다. 둘째, 생존 편향과 비슷한 왜곡입니다. 느리게 오르는 관찰은 몇 달 뒤 결국 +10%에 닿고, 느리게 빠지는 관찰은 희망을 갖고 열려 있습니다. 승률은 올라가 보이지만 자본은 내내 묶여 기회비용이 숨겨집니다. 셋째, 중첩 표본입니다. 약한 신호가 같은 추세를 몇 달씩 다시 잡으면 표본은 늘지만 독립 정보는 늘지 않습니다. 시간 청산은 모든 관찰을 정해진 시점에 WIN·LOSS·EXPIRED 셋 중 하나의 정산 결과로 닫습니다.</p>
+<p>최대 관찰 기간이 없으면 연구 기준 상단이나 하단에 닿지 못한 관찰은 영원히 열린 채 남습니다. 세 가지 문제가 생깁니다. 첫째, 정산되지 않은 결과입니다. 2년째 횡보하는 관찰은 결과가 없고 상단 도달률이나 평균 수익률을 낼 수 없습니다. 둘째, 생존 편향과 비슷한 왜곡입니다. 느리게 오르는 관찰은 몇 달 뒤 결국 +10%에 닿고, 느리게 빠지는 관찰은 희망을 갖고 열려 있습니다. 상단 도달률은 올라가 보이지만 자본은 내내 묶여 기회비용이 숨겨집니다. 셋째, 중첩 표본입니다. 약한 신호가 같은 추세를 몇 달씩 다시 잡으면 표본은 늘지만 독립 정보는 늘지 않습니다. 시간 청산은 모든 관찰을 정해진 시점에 WIN·LOSS·EXPIRED 셋 중 하나의 정산 결과로 닫습니다.</p>
 
 <h2>구간: +10% / −10% / 60일</h2>
-<div class="formula">목표 = 진입 종가 × 1.10 (+10%)
-손절 = 진입 종가 × 0.90 (−10%)
-최대 보유 = 진입 후 60일 (60번째 종가로 정산)
-손익비 = (목표 − 진입) ÷ (진입 − 손절) = 1.00</div>
-<p>대칭 ±10% 구간은 손익비를 구조적으로 1.00으로 만들어, 비용 전 기준으로 승률이 50%를 넘으면 기대값이 양수가 됩니다. 60일 기한은 미결 관찰이 남을 수 있는 기간을 제한합니다. 백테스트 연구는 거래일로 세고, 라이브 지지 참고대 연구 트래커는 진입일로부터 60일(달력 기준)을 각 시장 거래일 기준일로 셉니다. 대략 40거래일과 60거래일 차이이며, 둘 다 한 분기 정도로 기간을 묶습니다.</p>
+<div class="formula">연구 기준 상단 = 진입 종가 × 1.10 (+10%)
+연구 기준 하단 = 진입 종가 × 0.90 (−10%)
+최대 관찰 = 진입 후 60일 (60번째 종가로 정산)
+손익비 = (연구 기준 상단 − 진입) ÷ (진입 − 연구 기준 하단) = 1.00</div>
+<p>대칭 ±10% 구간은 손익비를 구조적으로 1.00으로 만들어, 비용 전 기준으로 상단 도달률이 50%를 넘으면 기대값이 양수가 됩니다. 60일 기한은 미결 관찰이 남을 수 있는 기간을 제한합니다. 백테스트 연구는 거래일로 세고, 라이브 지지 참고대 연구 트래커는 진입일로부터 60일(달력 기준)을 각 시장 거래일 기준일로 셉니다. 대략 40거래일과 60거래일 차이이며, 둘 다 한 분기 정도로 기간을 묶습니다.</p>
 
 <h2>EXPIRED는 어떻게 세는가</h2>
 <p>만료 관찰은 버리지도, 손실로 취급하지도 않습니다. 공개 성적표의 정의는 다음과 같습니다.</p>
 <div class="table-wrap"><table>
 <thead><tr><th>지표</th><th>EXPIRED 처리</th></tr></thead>
 <tbody>
-<tr><td><b>승률</b></td><td>WIN ÷ (WIN+LOSS) × 100 — EXPIRED 제외(목표에도 손절에도 닿지 않았으므로)</td></tr>
+<tr><td><b>상단 도달률</b></td><td>WIN ÷ (WIN+LOSS) × 100 — EXPIRED 제외(연구 기준 상단에도 하단에도 닿지 않았으므로)</td></tr>
 <tr><td><b>청산 평균 수익률</b></td><td>WIN·LOSS와 함께 EXPIRED의 실현 수익률(진입가 대비 60일째 종가) 포함</td></tr>
 <tr><td><b>손익비(PF)</b></td><td>페이지 정의상 이익(WIN) 대비 손실(LOSS)이며, 만료 건은 수익률 평균에 따로 반영</td></tr>
 </tbody></table></div>
-<p>이 구분이 중요합니다. 승률에서 EXPIRED를 빼면 지표가 주장하는 것(+10%가 −10%보다 먼저 닿은 빈도)을 정확히 측정하고, 평균 수익률에 넣으면 횡보 포지션의 기회비용이 숨겨지지 않습니다.</p>
+<p>이 구분이 중요합니다. 상단 도달률에서 EXPIRED를 빼면 지표가 주장하는 것(+10%가 −10%보다 먼저 닿은 빈도)을 정확히 측정하고, 평균 수익률에 넣으면 횡보 포지션의 기회비용이 숨겨지지 않습니다.</p>
 
-<h2>왜 60일이고, 왜 더 넓은 목표가 아닌가</h2>
-<p>검증 연구는 여러 청산 구간을 비교했습니다. 더 넓은 목표(+15%, +20% 등)는 맞을 때 평균 수익이 크지만 승률이 40%대로 떨어지고 S·A·B·C 등급 간 차이가 압축됩니다. 최상위 등급이 나머지와 분명히 갈라지지 않는 것입니다. 더 좁은 목표나 짧은 기한은 승률이 높아지지만 평균 수익이 작아 거래 비용에 지워질 수 있습니다. ±10%·60일 구간이 두 시장 학습·검증에서 가장 높은 승률(54~57%)과 일관된 S&gt;A&gt;B&gt;C 순서를 지켰기에 공개 연구의 규칙으로 고정했습니다.</p>
+<h2>왜 60일이고, 왜 더 넓은 기준 상단이 아닌가</h2>
+<p>검증 연구는 여러 청산 구간을 비교했습니다. 더 넓은 상단 기준(+15%, +20% 등)은 도달했을 때 평균 수익이 크지만 상단 도달률이 40%대로 떨어지고 S·A·B·C 등급 간 차이가 압축됩니다. 최상위 등급이 나머지와 분명히 갈라지지 않는 것입니다. 더 좁은 기준이나 짧은 기한은 상단 도달률이 높아지지만 평균 수익이 작아 거래 비용에 지워질 수 있습니다. ±10%·60일 구간이 두 시장 학습·검증에서 가장 높은 상단 도달률(54~57%)과 일관된 S&gt;A&gt;B&gt;C 순서를 지켰기에 공개 연구의 규칙으로 고정했습니다.</p>
 
 <h2>성적표를 읽을 때 기한이 갖는 의미</h2>
 <ul>
 <li><b>진행 중 평가손익은 잡음입니다.</b> 두 주 뒤 +7%인 OPEN 관찰은 아직 WIN이 아니며 LOSS나 EXPIRED가 될 수 있습니다.</li>
-<li><b>시간은 비용입니다.</b> 수익률 0 근처의 만료 건이 이어지면 승률은 괜찮아 보여도 자본이 보상 없이 묶였다는 뜻입니다.</li>
-<li><b>구간은 대칭이지만 시장은 그렇지 않습니다.</b> 손절 아래 갭이 나면 −10%보다 더 나쁘게 정산될 수 있고, 연구는 종가로 기록하므로 갭 가격이 반영됩니다.</li>
+<li><b>시간은 비용입니다.</b> 수익률 0 근처의 만료 건이 이어지면 상단 도달률은 괜찮아 보여도 자본이 보상 없이 묶였다는 뜻입니다.</li>
+<li><b>구간은 대칭이지만 시장은 그렇지 않습니다.</b> 연구 기준 하단 아래 갭이 나면 −10%보다 더 나쁘게 정산될 수 있고, 연구는 종가로 기록하므로 갭 가격이 반영됩니다.</li>
 <li><b>기한에 따라 유리한 신호가 다릅니다.</b> 추세·모멘텀 신호는 보통 몇 주가 필요하고, 아주 짧은 기한은 잡음만, 아주 긴 기한은 평균회귀와 거시 이벤트에 지배됩니다.</li>
 </ul>
 
@@ -495,7 +497,7 @@ reward / risk = (target − entry) ÷ (entry − stop) = 1.00</div>
 <p>Every add-on had to improve the out-of-sample test windows without breaking the S &gt; A &gt; B &gt; C ordering. Three were rejected: a 90:10 weighting (it inverted the US S &gt; A order in training and was replaced by 95:5), an index 200-day MA filter (it lowered test-window average returns from 2.49% to 1.99% in Korea and 1.41% to 1.07% in the US), and a Korean foreign/institutional net-buying bonus (not statistically significant, p ≈ 0.36–0.39).</p>
 
 <h3>4. Define the outcome in advance</h3>
-<p>The exit bracket — target +10%, stop −10%, maximum hold 60 days — was fixed before the test. A model cannot be made to look better by changing the exit after seeing results. Hits are measured WIN ÷ (WIN + LOSS), with EXPIRED cases reported separately rather than silently dropped.</p>
+<p>The study range — upper +10%, lower −10%, maximum observation 60 days — was fixed before the test. A model cannot be made to look better by changing the exit after seeing results. Hits are measured WIN ÷ (WIN + LOSS), with EXPIRED cases reported separately rather than silently dropped.</p>
 
 <h3>5. Same engine for T and T-1</h3>
 <p>The Tier Movers list compares today's score with yesterday's, computed by the identical engine on the identical data — no separate "optimised" formula for the historical comparison. All features use data up to the close being scored, so today's close is scored with today's close, not with future bars.</p>
@@ -514,7 +516,7 @@ reward / risk = (target − entry) ÷ (entry − stop) = 1.00</div>
 </ol>
 
 <h2>What simplicity costs and buys</h2>
-<p>A simple model leaves accuracy on the table during periods when a complicated one happens to be right — and it is right for reasons nobody can state. In exchange, it is transparent, reproducible and far less likely to break silently. The validation results (hit rates around 54–57% at a 1.00 reward/risk, S tier leading at 59–60% in the test windows) are not spectacular. They are the realistic signature of a simple signal that survived an unseen period, and that is the point.</p>
+<p>A simple model leaves accuracy on the table during periods when a complicated one happens to be right — and it is right for reasons nobody can state. In exchange, it is transparent, reproducible and far less likely to break silently. The validation results (reach rates around 54–57% at a 1.00 reward/risk, S tier leading at 59–60% in the test windows) are not spectacular. They are the realistic signature of a simple signal that survived an unseen period, and that is the point.</p>
 
 <div class="callout warn"><b>Backtests are not guarantees.</b> Even a well-validated model can fail in live conditions. Scores and tiers are quantitative reference figures from public data, not investment advice.</div>
 
@@ -544,7 +546,7 @@ reward / risk = (target − entry) ÷ (entry − stop) = 1.00</div>
 <p>모든 추가 아이디어는 등급 서열을 깨지 않으면서 검증 구간을 개선해야 살아남습니다. 세 개가 기각됐습니다. 90:10 가중(미국 학습에서 S&gt;A 순서가 뒤집혀 95:5로 대체), 지수 200일선 필터(검증 구간 평균을 한국 2.49%→1.99%, 미국 1.41%→1.07%로 낮춤), 한국 외국인·기관 순매수 보너스(통계적으로 유의하지 않음, p≈0.36~0.39).</p>
 
 <h3>4. 결과 정의를 미리 고정</h3>
-<p>청산 구간(+10% 목표, −10% 손절, 최대 60일)은 검증 전에 고정했습니다. 결과를 보고 청산을 바꿔 모델을 좋게 만들 수 없습니다. 승률은 WIN ÷ (WIN+LOSS)로 측정하고 EXPIRED는 조용히 빠지지 않고 따로 보고합니다.</p>
+<p>연구 기준 구간(상단 +10%, 하단 −10%, 최대 관찰 60일)은 검증 전에 고정했습니다. 결과를 보고 청산을 바꿔 모델을 좋게 만들 수 없습니다. 상단 도달률은 WIN ÷ (WIN+LOSS)로 측정하고 EXPIRED는 조용히 빠지지 않고 따로 보고합니다.</p>
 
 <h3>5. T와 T-1에 같은 엔진</h3>
 <p>등급 변동(Tier Movers)은 오늘 점수와 어제 점수를 동일한 엔진, 동일한 데이터로 계산해 비교합니다. 역사 비교용 "최적화된" 별도 공식은 없습니다. 모든 피처는 점수 대상 종가까지의 데이터만 사용합니다.</p>
@@ -563,7 +565,7 @@ reward / risk = (target − entry) ÷ (entry − stop) = 1.00</div>
 </ol>
 
 <h2>단순함의 대가와 보상</h2>
-<p>단순한 모델은 복잡한 모델이 우연히 맞는 기간에 정확도를 포기합니다. 그 대신 투명하고 재현 가능하며 조용히 무너질 가능성이 훨씬 낮습니다. 검증 결과(손익비 1.00에서 승률 54~57%, 검증 구간 S등급 59~60%)는 화려하지 않습니다. 보지 못한 기간을 버텨 낸 단순한 신호의 현실적인 모습이며, 그게 핵심입니다.</p>
+<p>단순한 모델은 복잡한 모델이 우연히 맞는 기간에 정확도를 포기합니다. 그 대신 투명하고 재현 가능하며 조용히 무너질 가능성이 훨씬 낮습니다. 검증 결과(손익비 1.00에서 상단 도달률 54~57%, 검증 구간 S등급 59~60%)는 화려하지 않습니다. 보지 못한 기간을 버텨 낸 단순한 신호의 현실적인 모습이며, 그게 핵심입니다.</p>
 
 <div class="callout warn"><b>백테스트는 보장이 아닙니다.</b> 잘 검증된 모델도 라이브에서 실패할 수 있습니다. 점수·등급은 공개 데이터 기반 정량 참고치이며 투자 자문이 아닙니다.</div>
 

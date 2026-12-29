@@ -1476,6 +1476,17 @@
     if (v != null && v !== '') return hant(v);
     return hant(o[key + '_en'] || o[key] || '');
   }
+  /* 저항 기준 문구를 정량 연구 톤으로 바꿔 표시 (데이터 원문 '종가 +10% 목표' 등 -> '연구 기준 상단 (종가 +10%)') */
+  function cleanBasis(txt) {
+    var v = String(txt == null ? '' : txt);
+    v = v.replace('종가 +10% 목표', '종가 +10% 연구 기준 상단');
+    v = v.replace('+10% target from close', 'study upper bound +10% from close');
+    v = v.replace('終値比 +10% 目標', '終値比 +10% 研究基準上限');
+    v = v.replace('较收盘价 +10% 目标', '较收盘价 +10% 研究基准上限');
+    v = v.replace('Target +10% dari harga penutupan', 'Batas atas studi +10% dari penutupan');
+    v = v.replace(' 목표', ' 연구 기준 상단').replace(' target', ' study upper bound');
+    return v;
+  }
   function langList(s, key) {
     var v = s[key + '_' + state.lang];
     var arr;
@@ -2457,35 +2468,35 @@
     ko: [
       ['<b>v8 TrendFlow 95:5 통합 100점</b> — <b>TrendFlow 95%</b>(6대 핵심 지표: ① 200일선 위 ② 250일 고저 범위 내 위치 ③ 50일선 &gt; 200일선 ④ 5일/20일 거래량 비율 ⑤ 5일/20일 거래대금 추세 ⑥ 당일 거래량 비율의 z-표준화 평균을 100 × sigmoid(2.2 × z_bar)로 변환, 200일선 아래 + 250일 범위 30~60% 구간에 −8점 페널티) + <b>보조 5%</b>(상대강도 RS·모멘텀 RSI·가치 PER/PBR 3축 평균 0~100). 카드의 5대 통합 가로 막대는 장기 추세 위치 47.5% · 거래량·대금 흐름 47.5% · 상대강도 1.67% · 모멘텀 1.67% · 밸류에이션 1.66%입니다.'],
       ['<b>등급</b> — 한국 S ≥ 77.62 / A ≥ 51.46 / B ≥ 32.04, 그 외 9개 시장 S ≥ 73.22 / A ≥ 64.32 / B ≥ 34.15, 그 미만 C. 경계는 학습 구간 분위수 15/35/65%로 고정해 Out-of-Sample 검증(한국 5년 2022~2026 · 미국 10년 2017~2026)했습니다.'],
-      ['<b>목표 · 손절 · 보유</b> — 목표 = 종가 × 1.10 (+10%) · 손절 = 종가 × 0.90 (−10%) · 최대 보유 60일 · 손익비 1.00. 지지 참고대는 5일·20일선 기반 밴드로 참고 표시하며, 종가가 밴드 안에 들어오면 공개 정량 참고 연구(Support-Zone Study)의 관찰 건으로 기록합니다. 매매 신호가 아닌 참고 기록입니다.'],
+      ['<b>연구 기준 상단 · 하단 · 관찰</b> — 연구 기준 상단(Reference Study Range) = 종가 × 1.10 (+10%) · 연구 기준 하단 = 종가 × 0.90 (−10%) · 최대 관찰 60일 · 손익비 1.00. 지지 참고대는 5일·20일선 기반 밴드로 참고 표시하며, 종가가 밴드 안에 들어오면 공개 정량 참고 연구(Support-Zone Study)의 관찰 건으로 기록합니다. 매매 권유나 신호가 아닌 공개 검증용 참고 기록입니다.'],
       ['<b>ETF · 신규 상장</b> — ETF·레버리지도 같은 6개 지표로 계산하며, 레버리지·인버스 ETF는 최대 B등급·변동성 감쇠 경고를 적용합니다. 상장 120거래일 미만 종목은 결측 지표를 중립(0)으로 처리하고 “상장 초기” 안내를 표시합니다.'],
       ['<b>등급 변동(Tier Movers) · 5대 통합 점수</b> — 최신 종가일(T)과 직전 거래일(T-1)을 같은 v8 95:5 엔진으로 계산해 등급이 바뀐 종목을 기록합니다. 카드의 5대 통합 가로 막대(장기 추세 위치·거래량·대금 흐름·상대강도·모멘텀·밸류에이션)가 모두 100% 총점에 반영되며, 지지 참고대만 점수에 포함되지 않는 참고 정보입니다.']
     ],
     en: [
       ['<b>v8 TrendFlow 95:5 unified 100 points</b> — <b>TrendFlow 95%</b> (six core features: ① above 200-day MA ② position in the 250-day high–low range ③ 50-day MA &gt; 200-day MA ④ 5d/20d volume ratio ⑤ 5d/20d turnover trend ⑥ today\'s volume ratio; z-score mean mapped to 100 × sigmoid(2.2 × z_bar), −8 penalty below the 200-day MA in the 30–60% zone of the 250-day range) + <b>5% auxiliary</b> (average of relative strength RS, momentum RSI and valuation P/E / P/B, 0–100). The five unified bars are Long-term trend position 47.5% · Volume &amp; value flow 47.5% · Relative strength 1.67% · Momentum 1.67% · Valuation 1.66%.'],
       ['<b>Grades</b> — Korea S ≥ 77.62 / A ≥ 51.46 / B ≥ 32.04; other nine markets S ≥ 73.22 / A ≥ 64.32 / B ≥ 34.15; below that C. Cut-offs are the training 15/35/65th percentiles, frozen and verified out-of-sample (Korea 5y 2022–2026, US 10y 2017–2026).'],
-      ['<b>Target · stop · hold</b> — target = close × 1.10 (+10%) · stop = close × 0.90 (−10%) · max hold 60 days · reward/risk 1.00. The support zone is a 5-day/20-day MA band shown for reference; a close inside the band is recorded as a public Support-Zone Study observation (reference only, not a trading signal).'],
+      ['<b>Reference study range · observation</b> — study upper bound = close × 1.10 (+10%) · study lower bound = close × 0.90 (−10%) · max observation 60 days · reward/risk 1.00. The support zone is a 5-day/20-day MA band shown for reference; a close inside the band is recorded as a public Support-Zone Study observation (a quantitative reference record, not a trading signal or recommendation).'],
       ['<b>ETFs · new listings</b> — ETFs and leveraged products use the same six features; leveraged/inverse ETFs are capped at grade B with a volatility-decay warning. Stocks listed under 120 sessions have missing features treated as neutral (0) and show a “new listing” notice.'],
       ['<b>Tier Movers · 5 unified scores</b> — latest close (T) and prior session (T-1) scored by the same v8 95:5 engine. All five unified bars (long-term trend position, volume &amp; value flow, relative strength, momentum, valuation) enter the 100-point total; only the support zone stays reference information outside the score.']
     ],
     ja: [
       ['<b>v8 TrendFlow 95:5 統合 100点</b> — <b>TrendFlow 95%</b>（6つの主要ファクター：① 200日線の上 ② 250日高安レンジ内の位置 ③ 50日線 &gt; 200日線 ④ 5日/20日出来高比 ⑤ 5日/20日売買代金トレンド ⑥ 当日出来高比。z標準化平均を 100 × sigmoid(2.2 × z_bar) に変換し、200日線の下＋250日レンジ30〜60%の位置に −8点ペナルティ）＋ <b>補助 5%</b>（相対強度 RS・モメンタム RSI・バリュエーション PER/PBR の3軸平均 0〜100）。カードの5大統合バーは長期トレンド位置 47.5%・出来高・売買代金の流れ 47.5%・相対強度 1.67%・モメンタム 1.67%・バリュエーション 1.66% です。'],
       ['<b>評価</b> — 韓国 S ≥ 77.62 / A ≥ 51.46 / B ≥ 32.04、その他9市場 S ≥ 73.22 / A ≥ 64.32 / B ≥ 34.15、それ未満 C。境界は学習区間の分位15/35/65%で固定し、アウト・オブ・サンプルで検証（韓国5年 2022〜2026・米国10年 2017〜2026）。'],
-      ['<b>目標・損切り・保有</b> — 目標＝終値×1.10（+10%）・損切り＝終値×0.90（−10%）・最大保有60日・リスクリワード1.00。サポート参考帯は5日・20日線ベースの帯として参考表示し、終値が帯内に入ると公開クオンツ研究（Support-Zone Study）の観察記録として残します（売買シグナルではありません）。'],
+      ['<b>研究基準上限・下限・観察</b> — 研究基準上限＝終値×1.10（+10%）・研究基準下限＝終値×0.90（−10%）・最大観察60日・リスクリワード1.00。サポート参考帯は5日・20日線ベースの帯として参考表示し、終値が帯内に入ると公開クオンツ研究（Support-Zone Study）の観察記録として残します（売買シグナル・推奨ではありません）。'],
       ['<b>ETF・新規上場</b> — ETF・レバレッジも同じ6ファクターで採点し、レバレッジ・インバースETFは最大B評価・ボラティリティ減衰警告を適用。上場120営業日未満は欠損ファクターを中立（0）とし「上場初期」の案内を表示します。'],
       ['<b>格付変動(Tier Movers)・5大統合スコア</b> — 最新終値日(T)と前営業日(T-1)を同じv8 95:5エンジンで計算。カードの5大統合バー（長期トレンド位置・出来高・売買代金の流れ・相対強度・モメンタム・バリュエーション）はすべて100点の総合点に反映され、サポート参考帯のみスコア対象外の参考情報です。']
     ],
     zh: [
       ['<b>v8 TrendFlow 95:5 综合 100 分</b> — <b>TrendFlow 95%</b>（6 大核心因子：① 200 日均线上方 ② 250 日高低区间内位置 ③ 50 日均线 &gt; 200 日均线 ④ 5日/20日成交量比 ⑤ 5日/20日成交额趋势 ⑥ 当日成交量比；z 标准化均值经 100 × sigmoid(2.2 × z_bar) 映射，在“200 日均线下方且 250 日位置 30~60%”时扣 −8 分）＋ <b>辅助 5%</b>（相对强度 RS·动量 RSI·估值 PER/PBR 三轴均值 0~100）。卡片的 5 大统一条形为长期趋势位置 47.5%·成交量·成交额流向 47.5%·相对强度 1.67%·动量 1.67%·估值 1.66%。'],
       ['<b>等级</b> — 韩国 S ≥ 77.62 / A ≥ 51.46 / B ≥ 32.04；其余 9 个市场 S ≥ 73.22 / A ≥ 64.32 / B ≥ 34.15；其下为 C。门槛为训练区间 15/35/65 分位，固定后在样本外验证（韩国 5 年 2022~2026 · 美国 10 年 2017~2026）。'],
-      ['<b>目标·止损·持有</b> — 目标 = 收盘 × 1.10（+10%）· 止损 = 收盘 × 0.90（−10%）· 最长持有 60 天 · 盈亏比 1.00。支撑参考区为 5 日/20 日均线区间供参考，收盘落入区间内即记为公开量化研究（Support-Zone Study）的观察记录，并非买卖信号。'],
+      ['<b>研究基准上限·下限·观察</b> — 研究基准上限 = 收盘 × 1.10（+10%）· 研究基准下限 = 收盘 × 0.90（−10%）· 最长观察 60 天 · 盈亏比 1.00。支撑参考区为 5 日/20 日均线区间供参考，收盘落入区间内即记为公开量化研究（Support-Zone Study）的观察记录，并非交易信号或推荐。'],
       ['<b>ETF·新上市</b> — ETF·杠杆产品同样以 6 个因子评分；杠杆/反向 ETF 最高 B 级并附波动损耗警示。上市不足 120 个交易日时缺失因子按中性（0）处理并显示“上市初期”提示。'],
       ['<b>等级变动(Tier Movers)·5 大综合评分</b> — 最新收盘日(T)与上一交易日(T-1)用同一 v8 95:5 引擎计算。卡片的 5 大统一条形（长期趋势位置·成交量·成交额流向·相对强度·动量·估值）全部计入 100 分总分，仅支撑参考区为不计分的参考信息。']
     ],
     id: [
       ['<b>v8 TrendFlow 95:5 terpadu 100 poin</b> — <b>TrendFlow 95%</b> (6 fitur inti: ① di atas MA 200 hari ② posisi dalam rentang 250 hari ③ MA 50 &gt; MA 200 ④ rasio volume 5/20 hari ⑤ tren nilai transaksi 5/20 hari ⑥ rasio volume hari ini; rata-rata z dipetakan ke 100 × sigmoid(2.2 × z_bar), penalti −8 saat harga di bawah MA 200 dan di zona 30–60% rentang 250 hari) + <b>5% tambahan</b> (rata-rata kekuatan relatif RS, momentum RSI, valuasi PER/PBR 0–100). Lima batang terpadu: posisi tren jangka panjang 47.5% · volume &amp; arus nilai transaksi 47.5% · kekuatan relatif 1.67% · momentum 1.67% · valuasi 1.66%.'],
       ['<b>Peringkat</b> — Korea S ≥ 77.62 / A ≥ 51.46 / B ≥ 32.04; sembilan pasar lain S ≥ 73.22 / A ≥ 64.32 / B ≥ 34.15; di bawahnya C. Batas adalah persentil 15/35/65 periode latih yang dibekukan lalu diuji out-of-sample (Korea 5 tahun 2022–2026, AS 10 tahun 2017–2026).'],
-      ['<b>Target · stop · hold</b> — target = penutupan × 1.10 (+10%) · stop = penutupan × 0.90 (−10%) · maksimal 60 hari · R/R 1.00. Zona support adalah pita MA 5/20 hari untuk referensi; penutupan di dalam pita dicatat sebagai observasi studi kuantitatif publik (Support-Zone Study), bukan sinyal trading.'],
+      ['<b>Batas atas/bawah studi · observasi</b> — batas atas studi = penutupan × 1.10 (+10%) · batas bawah studi = penutupan × 0.90 (−10%) · observasi maksimal 60 hari · R/R 1.00. Zona support adalah pita MA 5/20 hari untuk referensi; penutupan di dalam pita dicatat sebagai observasi studi kuantitatif publik (Support-Zone Study), bukan sinyal trading atau rekomendasi.'],
       ['<b>ETF · IPO baru</b> — ETF dan produk leverage memakai 6 fitur yang sama; ETF leverage/inverse dibatasi peringkat B dengan peringatan peluruhan volatilitas. IPO < 120 sesi: fitur hilang dianggap netral (0) dan menampilkan info “IPO baru”.'],
       ['<b>Tier Movers · 5 skor terpadu</b> — penutupan terbaru (T) dan sesi sebelumnya (T-1) dihitung dengan mesin v8 95:5 yang sama. Kelima batang terpadu (posisi tren jangka panjang · volume &amp; arus nilai transaksi · kekuatan relatif · momentum · valuasi) masuk ke total 100 poin; hanya zona support yang tetap referensi di luar skor.']
     ]
@@ -2957,7 +2968,7 @@
         })();
     var pts = ['trend', 'flow', 'value', 'indicators'].map(function (k) {
       var p = (s.phrases[state.lang] || s.phrases.ko)[k];
-      return '<div class="point"><span class="pt-tag">' + esc(p.tag) + '</span><span class="pt-text">' + esc(p.text) + '</span></div>';
+      return '<div class="point"><span class="pt-tag">' + esc(p.tag) + '</span><span class="pt-text">' + esc(cleanBasis(p.text)) + '</span></div>';
     }).join('');
     var notices = langList(s, 'notices');
     var warnHTML = notices.length ? '<div class="card-notices">' + notices.map(function (n) {
@@ -2999,7 +3010,7 @@
       '<div class="lv"><label>' + esc(t('lv_resistance')) + '</label>' + lvVal(price(lv.resistance, cur)) + '<small class="' + (lv.pct_to_resistance_from_close >= 0 ? 'pct-pos' : 'pct-neg') + '">' + pctClose(lv.pct_to_resistance_from_close) + '</small></div>' +
       '<div class="lv"><label>' + esc(t('lv_exit')) + '</label>' + lvVal(price(lv.exit, cur)) + '<small class="pct-neg">' + pctClose(lv.pct_to_exit_from_close) + '</small></div>' +
     '</div>' +
-    '<div class="lv-note">' + esc(t('lv_note', { avg: price(lv.support_avg, cur), res: pct1(lv.pct_to_resistance_from_support), exit: pct1(lv.pct_to_exit_from_support), rr: lv.risk_reward.toFixed(2), basis: langField(lv, 'resistance_basis') })) + '</div>' +
+    '<div class="lv-note">' + esc(t('lv_note', { avg: price(lv.support_avg, cur), res: pct1(lv.pct_to_resistance_from_support), exit: pct1(lv.pct_to_exit_from_support), rr: lv.risk_reward.toFixed(2), basis: cleanBasis(langField(lv, 'resistance_basis')) })) + '</div>' +
     warnHTML +
     uniHTML +
     '<div class="card-sec-title">' + esc(t('sec_points')) + '</div><div class="points">' + pts + '</div>' +
@@ -3141,7 +3152,7 @@
       cell(t('m_rs'), rs.excess20_pp != null ? fmtPp(rs.excess20_pp) : '-', esc(t('m_rs_20', { b: langField(rs, 'benchmark_label') || (en ? 'index' : '지수') })) + ' · ' + (rs.excess10_pp != null ? fmtPp(rs.excess10_pp) : '-')) +
       cell(t('m_dist'), esc(t('lv_res_short')) + ' ' + pctClose(lv.pct_to_resistance_from_close) + ' · ' + esc(t('lv_exit_short')) + ' ' + pctClose(lv.pct_to_exit_from_close), esc(t('m_dist_sub', { res: pct1(lv.pct_to_resistance_from_support), exit: pct1(lv.pct_to_exit_from_support) }))) +
       cell(t('m_rr'), lv.risk_reward.toFixed(2), esc(t('m_rr_sub')) + ' · ' + esc(t('m_rr_close', { v: lv.risk_reward_from_close != null ? lv.risk_reward_from_close.toFixed(2) : '-' })) ) +
-      cell(t('m_res_basis'), esc(langField(lv, 'resistance_basis')), esc(t('m_sup_basis') + ' ' + langField(lv, 'support_basis'))) +
+      cell(t('m_res_basis'), esc(cleanBasis(langField(lv, 'resistance_basis'))), esc(t('m_sup_basis') + ' ' + langField(lv, 'support_basis'))) +
       cell(t('m_hist'), s.history_days + ' ' + t('sessions_word'), esc(s.flags.new_listing ? t('hist_new') : t('hist_ok'))) +
       cell(t('m_prev'), s.prev ? (s.prev.grade + ' · ' + fmtScore(s.prev.score)) : '-', s.prev ? (esc(s.prev.date) + ' · ' + (s.prev.delta > 0 ? '+' : '') + s.prev.delta + t('score_pts')) : '');
     var notes = langList(s, 'notes');
@@ -3492,10 +3503,10 @@
       { label: t('lv_resistance'), lines: [price(lv.resistance, cur)], sub: pctClose(lv.pct_to_resistance_from_close), color: '#4fe0ab' },
       { label: t('lv_exit'), lines: [price(lv.exit, cur)], sub: pctClose(lv.pct_to_exit_from_close), color: '#ff8b98' }
     ];
-    var noteTxt = t('lv_note', { avg: price(lv.support_avg, cur), res: pct1(lv.pct_to_resistance_from_support), exit: pct1(lv.pct_to_exit_from_support), rr: lv.risk_reward.toFixed(2), basis: langField(lv, 'resistance_basis') });
+    var noteTxt = t('lv_note', { avg: price(lv.support_avg, cur), res: pct1(lv.pct_to_resistance_from_support), exit: pct1(lv.pct_to_exit_from_support), rr: lv.risk_reward.toFixed(2), basis: cleanBasis(langField(lv, 'resistance_basis')) });
     var notices = langList(s, 'notices').slice(0, 3);
     var unis = unifiedRows(s);
-    var phraseSet = s.phrases[state.lang] || s.phrases.ko;
+    var phraseSet = (function () { var src = s.phrases[state.lang] || s.phrases.ko || {}, o = {}; for (var k in src) { if (Object.prototype.hasOwnProperty.call(src, k)) o[k] = { tag: src[k].tag, text: cleanBasis(src[k].text) }; } return o; })();
     var pointDefs = [];
     ['trend', 'flow', 'value', 'indicators'].forEach(function (pk) { if (phraseSet[pk]) pointDefs.push(phraseSet[pk]); });
 
@@ -3986,10 +3997,10 @@
       { label: t('lv_resistance'), lines: [price(lv.resistance, cur)], sub: pctClose(lv.pct_to_resistance_from_close), color: '#4fe0ab' },
       { label: t('lv_exit'), lines: [price(lv.exit, cur)], sub: pctClose(lv.pct_to_exit_from_close), color: '#ff8b98' }
     ];
-    var noteTxt = t('lv_note', { avg: price(lv.support_avg, cur), res: pct1(lv.pct_to_resistance_from_support), exit: pct1(lv.pct_to_exit_from_support), rr: lv.risk_reward.toFixed(2), basis: langField(lv, 'resistance_basis') });
+    var noteTxt = t('lv_note', { avg: price(lv.support_avg, cur), res: pct1(lv.pct_to_resistance_from_support), exit: pct1(lv.pct_to_exit_from_support), rr: lv.risk_reward.toFixed(2), basis: cleanBasis(langField(lv, 'resistance_basis')) });
     var notices = langList(s, 'notices').slice(0, 3);
     var unis = unifiedRows(s);
-    var phraseSet = s.phrases[state.lang] || s.phrases.ko;
+    var phraseSet = (function () { var src = s.phrases[state.lang] || s.phrases.ko || {}, o = {}; for (var k in src) { if (Object.prototype.hasOwnProperty.call(src, k)) o[k] = { tag: src[k].tag, text: cleanBasis(src[k].text) }; } return o; })();
     var pointDefs = [];
     ['trend', 'flow', 'value', 'indicators'].forEach(function (pk) { if (phraseSet[pk]) pointDefs.push(phraseSet[pk]); });
 

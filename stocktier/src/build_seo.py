@@ -574,8 +574,15 @@ def levels_html(s, mk):
     rrc_txt = f"{float(rrc):.2f}" if rrc is not None else "-"
     basis = {"ko": lv.get("support_basis") or "", "en": lv.get("support_basis_en") or lv.get("support_basis") or "",
              "ja": lv.get("support_basis_ja") or lv.get("support_basis_en") or "", "zh": z(lv.get("support_basis_zh") or lv.get("support_basis_en") or "", mk)}
-    resb = {"ko": lv.get("resistance_basis") or "", "en": lv.get("resistance_basis_en") or lv.get("resistance_basis") or "",
-            "ja": lv.get("resistance_basis_ja") or lv.get("resistance_basis_en") or "", "zh": z(lv.get("resistance_basis_zh") or lv.get("resistance_basis_en") or "", mk)}
+    def _soft_basis(v):
+        v = v or ""
+        return (v.replace("종가 +10% 목표", "연구 기준 상단 (종가 +10%)")
+                 .replace("+10% target from close", "study upper bound (close +10%)")
+                 .replace("終値比 +10% 目標", "研究基準上限（終値比 +10%）")
+                 .replace("较收盘价 +10% 目标", "研究基准上限（较收盘价 +10%）")
+                 .replace("Target +10% dari harga penutupan", "batas atas studi (penutupan +10%)"))
+    resb = {"ko": _soft_basis(lv.get("resistance_basis")), "en": _soft_basis(lv.get("resistance_basis_en") or lv.get("resistance_basis")),
+            "ja": _soft_basis(lv.get("resistance_basis_ja") or lv.get("resistance_basis_en")), "zh": z(_soft_basis(lv.get("resistance_basis_zh") or lv.get("resistance_basis_en")), mk)}
     capped = " · 이탈폭 상한 적용" if lv.get("exit_capped") else ""
     note_ja = ui(mk, "ja")["note"].format(avg=e(sup_avg_plain["ja"]), res=pct_res_sup, exit=pct_ex_sup, rc=pct_res_close, ec=pct_ex_close, rr=e(rr_txt), rrc=e(rrc_txt))
     note_zh = ui(mk, "zh")["note"].format(avg=e(sup_avg_plain["zh"]), res=pct_res_sup, exit=pct_ex_sup, rc=pct_res_close, ec=pct_ex_close, rr=e(rr_txt), rrc=e(rrc_txt))
@@ -694,6 +701,17 @@ def breakdown_html(s, mk):
             '</tr></thead><tbody>' + "".join(rows) + '</tbody></table></div>')
 
 
+def _soft_text(txt):
+    """데이터 문구(phrases)에 남은 투자 신호 톤('종가 +10% 목표' 등)을 표시 단계에서 정량 연구 톤으로 바꾼다."""
+    if not txt:
+        return txt
+    return (str(txt).replace("종가 +10% 목표", "종가 +10% 연구 기준 상단")
+                  .replace("+10% target from close", "study upper bound +10% from close")
+                  .replace("終値比 +10% 目標", "終値比 +10% 研究基準上限")
+                  .replace("较收盘价 +10% 目标", "较收盘价 +10% 研究基准上限")
+                  .replace("Target +10% dari harga penutupan", "Batas atas studi +10% dari penutupan"))
+
+
 def points_html(s, mk):
     out = []
     for key in ("trend", "flow", "value", "indicators"):
@@ -705,8 +723,8 @@ def points_html(s, mk):
             '<div class="point">'
             f'<span class="pt-tag" data-lang="ko">{e(ko.get("tag", ""))}</span><span class="pt-tag" data-lang="en">{e(en.get("tag", ""))}</span>'
             f'<span class="pt-tag" data-lang="ja">{e(ja.get("tag", ""))}</span><span class="pt-tag" data-lang="zh">{e(z(zh.get("tag", ""), mk))}</span>'
-            f'<span class="pt-text" data-lang="ko">{e(ko.get("text", ""))}</span><span class="pt-text" data-lang="en">{e(en.get("text", ""))}</span>'
-            f'<span class="pt-text" data-lang="ja">{e(ja.get("text", ""))}</span><span class="pt-text" data-lang="zh">{e(z(zh.get("text", ""), mk))}</span>'
+            f'<span class="pt-text" data-lang="ko">{e(_soft_text(ko.get("text", "")))}</span><span class="pt-text" data-lang="en">{e(_soft_text(en.get("text", "")))}</span>'
+            f'<span class="pt-text" data-lang="ja">{e(_soft_text(ja.get("text", "")))}</span><span class="pt-text" data-lang="zh">{e(z(_soft_text(zh.get("text", "")), mk))}</span>'
             '</div>')
     return '<div class="points">' + "".join(out) + '</div>'
 
@@ -803,6 +821,410 @@ def related_html(s, mk, stocks):
     return "".join(out)
 
 
+
+# ---------------------------------------------------------------------------
+# 외부 차트 링크 (TradingView · Yahoo Finance) — 종목 티커로 바로 이동
+# ---------------------------------------------------------------------------
+TV_EXCHANGE = {
+    "NASDAQ": "NASDAQ", "NYSE": "NYSE", "NYSE Arca": "AMEX", "NYSE American": "AMEX", "Cboe": "CBOE",
+    "KOSPI": "KRX", "KOSDAQ": "KRX", "TSE": "TSE", "HKEX": "HKEX", "TWSE": "TWSE", "NSE": "NSE",
+    "TSX": "TSX", "ASX": "ASX", "Euronext Paris": "EURONEXT", "Euronext Amsterdam": "EURONEXT",
+    "XETRA": "XETR", "SIX Swiss": "SIX", "LSE": "LSE", "Borsa Italiana": "MIL", "BME Madrid": "BME",
+    "Nasdaq Copenhagen": "OMXCOP", "IDX": "IDX",
+}
+
+
+def tv_symbol(s, mk):
+    """TradingView 교환 코드:TICKER — 모든 종목 페이지에 외부 차트 버튼을 달기 위한 매핑."""
+    tk = (s.get("ticker") or "").strip()
+    mkt = (s.get("market") or "").strip()
+    ex = TV_EXCHANGE.get(mkt) or (mk if mk in ("US",) else mkt.upper())
+    if mk in ("KR", "US"):
+        sym = tk
+    else:
+        base = tk.split(".")[0] if "." in tk else tk
+        if mk == "HK":
+            sym = base.lstrip("0") or "0"
+        elif mkt == "Nasdaq Copenhagen":
+            sym = base.replace("-", "_")
+        elif mkt == "LSE" and base == "RR":
+            sym = "RR."
+        else:
+            sym = base
+    return f"{ex}:{sym}"
+
+
+def tv_symbol_url(s, mk):
+    from urllib.parse import quote
+    return "https://www.tradingview.com/symbols/" + quote(tv_symbol(s, mk).replace(":", "-", 1), safe="")
+
+
+def yahoo_symbol(s, mk):
+    tk = (s.get("ticker") or "").strip()
+    if mk == "KR":
+        return tk + (".KQ" if (s.get("market") or "") == "KOSDAQ" else ".KS")
+    return tk
+
+
+def yahoo_symbol_url(s, mk):
+    from urllib.parse import quote
+    return "https://finance.yahoo.com/quote/" + quote(yahoo_symbol(s, mk), safe="") + "/"
+
+
+# ---------------------------------------------------------------------------
+# 정량 분석 요약 문단 — company_profiles.json 이 없는 627종목도 실제 데이터를 조합해 종목마다 고유하게 생성
+# ---------------------------------------------------------------------------
+LANGS5 = ("ko", "en", "ja", "zh", "id")
+QUANT_TITLE = {"ko": "정량 분석 요약", "en": "Quantitative analysis summary", "ja": "定量分析サマリー",
+               "zh": "定量分析摘要", "id": "Ringkasan analisis kuantitatif"}
+QUANT_NOTE = {
+    "ko": "이 요약은 위 기준일 종가와 공개 시세·거래량·밸류에이션 지표를 계산식으로 조합한 정량 분석이며, 투자 자문이 아닙니다.",
+    "en": "This summary is a quantitative analysis generated from the close and public market data above; it is not investment advice.",
+    "ja": "この要約は上記基準日の終値と公開相場指標を計算式で組み合わせた定量分析であり、投資助言ではありません。",
+    "zh": "本摘要由上述基准日收盘价与公开行情指标按公式组合而成，为定量分析，不构成投资建议。",
+    "id": "Ringkasan ini adalah analisis kuantitatif yang disusun dari harga penutupan dan data pasar publik di atas; bukan nasihat investasi.",
+}
+CLOSE_NOTE = {
+    "ko": "장 마감 종가 기준 · Updated at market close",
+    "en": "Updated at market close",
+    "ja": "大引け終値基準 · Updated at market close",
+    "zh": "收盘价基准 · Updated at market close",
+    "id": "Berdasarkan harga penutupan · Updated at market close",
+}
+TV_BTN = {"ko": "TradingView 차트", "en": "TradingView chart", "ja": "TradingView チャート",
+          "zh": "TradingView 图表", "id": "Grafik TradingView"}
+YH_BTN = {"ko": "Yahoo Finance 시세", "en": "Yahoo Finance quote", "ja": "Yahoo Finance 相場",
+          "zh": "Yahoo Finance 行情", "id": "Kutipan Yahoo Finance"}
+TV_DESC = {"ko": "실시간 호가·차트", "en": "live quote & chart", "ja": "リアルタイム株価・チャート",
+           "zh": "实时行情与图表", "id": "kuotasi & grafik langsung"}
+YH_DESC = {"ko": "실시간 호가·차트", "en": "live quote & chart", "ja": "リアルタイム株価・チャート",
+           "zh": "实时行情与图表", "id": "kuotasi & grafik langsung"}
+EXT_NOTE = {
+    "ko": "외부 TradingView·Yahoo Finance 페이지에서 실시간 호가와 차트를 바로 확인할 수 있습니다.",
+    "en": "Open the live quote and chart directly on TradingView or Yahoo Finance (external sites).",
+    "ja": "外部の TradingView・Yahoo Finance ページでリアルタイム株価とチャートをすぐに確認できます。",
+    "zh": "可在 TradingView·Yahoo Finance 外部页面直接查看实时行情与图表。",
+    "id": "Buka kuotasi dan grafik langsung di TradingView atau Yahoo Finance (situs eksternal).",
+}
+KIND_WORD = {
+    "ko": {"stock": "보통주", "etf": "ETF", "lev": "레버리지·인버스 ETF", "inv": "레버리지·인버스 ETF"},
+    "en": {"stock": "common stock", "etf": "ETF", "lev": "leveraged/inverse ETF", "inv": "leveraged/inverse ETF"},
+    "ja": {"stock": "普通株", "etf": "ETF", "lev": "レバレッジ・インバースETF", "inv": "レバレッジ・インバースETF"},
+    "zh": {"stock": "普通股", "etf": "ETF", "lev": "杠杆/反向 ETF", "inv": "杠杆/反向 ETF"},
+    "id": {"stock": "saham biasa", "etf": "ETF", "lev": "ETF leverage/inverse", "inv": "ETF leverage/inverse"},
+}
+
+
+def _num(v):
+    try:
+        if v is None:
+            return None
+        f = float(v)
+        if f != f:
+            return None
+        return f
+    except (TypeError, ValueError):
+        return None
+
+
+def _sgn(v, dec=1, unit="%"):
+    if v is None:
+        return "-"
+    sign = "+" if v > 0 else ("−" if v < 0 else "")
+    return f"{sign}{abs(v):.{dec}f}{unit}"
+
+
+def _ratio(v, lang):
+    if v is None:
+        return "-"
+    suf = {"ko": "배", "en": "x", "ja": "倍", "zh": "倍", "id": "x"}[lang]
+    return f"{v:.1f}{suf}"
+
+
+def _ratio2(v, lang):
+    if v is None:
+        return "-"
+    suf = {"ko": "배", "en": "x", "ja": "倍", "zh": "倍", "id": "x"}[lang]
+    return f"{v:.2f}{suf}"
+
+
+def _pp(v, lang):
+    unit = {"ko": "%p", "en": "pp", "ja": "%p", "zh": " 个百分点", "id": " poin"}[lang]
+    return _sgn(v, 1, unit)
+
+
+def _stock_price(v, cur, lang):
+    if v is None:
+        return "-"
+    return price_l(v, cur, lang) if lang != "id" else fmt_price_en(v, cur)
+
+
+def _loc(d, key, lang):
+    """언어별 상태 문구 — 한국어는 원문 필드(key), 그 외 언어는 key_<lang> → key_en 순으로 찾는다."""
+    if not d:
+        return ""
+    if lang == "ko":
+        return d.get(key) or d.get(key + "_en") or ""
+    v = d.get(f"{key}_{lang}")
+    if v:
+        return v
+    return d.get(f"{key}_en") or d.get(key) or ""
+
+
+def quant_summary(s, mk, nm, industry_l, market_l, cur, base_date, count):
+    """종목 데이터(시세·추세·거래량·수급·밸류에이션·지지 참고대)를 조합한 5개국어 정량 분석 요약 문단."""
+    close = _num(s.get("close"))
+    chg = _num(s.get("change_pct"))
+    ind = s.get("indicators") or {}
+    ma200, ma50 = _num(ind.get("ma200")), _num(ind.get("ma50"))
+    hi250, lo250 = _num(ind.get("high250")), _num(ind.get("low250"))
+    rsi, atr_pct = _num(ind.get("rsi")), _num(ind.get("atr_pct"))
+    uni = {u.get("key"): _num(u.get("score")) for u in (s.get("unified") or [])}
+    trend, flow_s, mom_s, rs_s = uni.get("trend"), uni.get("flow"), uni.get("mom"), uni.get("rs")
+    val = s.get("valuation") or {}
+    per, pbr, iper, ipbr, rel = (_num(val.get("per")), _num(val.get("pbr")), _num(val.get("industry_per")),
+                                 _num(val.get("industry_pbr")), _num(val.get("rel")))
+    rs = s.get("rs") or {}
+    ret20, ex20 = _num(rs.get("ret20_pct")), _num(rs.get("excess20_pp"))
+    fl = s.get("flow") or {}
+    dayvol, tvr = _num(fl.get("volume_ratio_pct")), _num(fl.get("tv_trend_ratio_pct"))
+    lv = s.get("levels") or {}
+    sup_min, sup_max, sup_avg = _num(lv.get("support_min")), _num(lv.get("support_max")), _num(lv.get("support_avg"))
+    up, dn = _num(lv.get("pct_to_resistance_from_close")), _num(lv.get("pct_to_exit_from_close"))
+    score, grade, rank = fmt_score(s.get("score")), s.get("grade") or "", s.get("rank")
+    kind = s.get("kind") or "stock"
+    d200 = ((close / ma200 - 1.0) * 100.0) if (close is not None and ma200) else None
+    pos250 = ((close - lo250) / (hi250 - lo250) * 100.0) if (close is not None and hi250 is not None and lo250 is not None and hi250 > lo250) else None
+    a50_up = (ma50 is not None and ma200 is not None and ma50 > ma200) if (ma50 is not None and ma200 is not None) else None
+    d_sup = ((close / sup_avg - 1.0) * 100.0) if (close is not None and sup_avg) else None
+    is_kr_flow = (mk == "KR")
+    out = {}
+    for lg in LANGS5:
+        parts = []
+        nm_l = nm.get(lg) or nm.get("en") or s.get("ticker")
+        mk_l = market_l.get(lg) or market_l.get("en")
+        ind_l = industry_l.get(lg) or industry_l.get("en") or ""
+        kw = KIND_WORD[lg].get(kind, KIND_WORD[lg]["stock"])
+        is_etf_kind = kind in ("etf", "lev", "inv")
+        if is_etf_kind:
+            ind_l = ""
+        tk_ = s.get("ticker") or ""
+        nt = nm_l if tk_ and tk_ in nm_l else ({"ko": f"{nm_l}({tk_})", "en": f"{nm_l} ({tk_})", "ja": f"{nm_l}（{tk_}）", "zh": f"{nm_l}（{tk_}）", "id": f"{nm_l} ({tk_})"}[lg])
+        # 1) 종목 · 시장 · 업종
+        if lg == "ko":
+            parts.append(f"{nt} 종목은 {mk_l} 시장" + (f" {ind_l} 업종의 {kw}입니다." if ind_l else f"의 {kw}입니다."))
+        elif lg == "en":
+            parts.append(f"{nt} is a {kw} in the {mk_l} market" + (f", in the {ind_l} industry." if ind_l else "."))
+        elif lg == "ja":
+            parts.append(f"{nt} は{mk_l}市場" + (f"の{ind_l}業種の{kw}です。" if ind_l else f"の{kw}です。"))
+        elif lg == "zh":
+            parts.append(f"{nt} 是{mk_l}市场" + (f"{ind_l}行业的{kw}。" if ind_l else f"的{kw}。"))
+        else:
+            parts.append(f"{nt} adalah {kw} di pasar {mk_l}" + (f", sektor {ind_l}." if ind_l else "."))
+        # 2) 종가 · 추세 위치
+        if close is not None:
+            cpx = _stock_price(close, cur, lg)
+            if lg == "ko":
+                seg = f"{base_date} 정규장 종가는 {cpx}이며" + (f", 전일 대비 {_sgn(chg, 2, '%')} 변동했습니다." if chg is not None else ".")
+                if d200 is not None and pos250 is not None:
+                    seg += f" 200일선({_stock_price(ma200, cur, lg)}) 대비 {_sgn(d200, 1, '%')}, 250일 고저 범위의 {pos250:.1f}% 지점에 있고 50일선은 200일선 " + ("위" if a50_up else "아래") + "에 있습니다."
+                elif a50_up is False or a50_up is None:
+                    seg += " 상장 초기로 200일선 등 일부 장기 지표는 아직 산출되지 않아 중립 처리됩니다."
+                parts.append(seg)
+            elif lg == "en":
+                seg = f"On {base_date} its regular-session close was {cpx}" + (f", {_sgn(chg, 2, '%')} versus the previous session." if chg is not None else ".")
+                if d200 is not None and pos250 is not None:
+                    seg += f" It stands {_sgn(d200, 1, '%')} from its 200-day moving average ({_stock_price(ma200, cur, lg)}) and at the {pos250:.1f}% point of its 250-day high–low range, with the 50-day MA " + ("above" if a50_up else "below") + " the 200-day MA."
+                else:
+                    seg += " As a new listing, some long-term indicators such as the 200-day MA are not yet available and are treated as neutral."
+                parts.append(seg)
+            elif lg == "ja":
+                seg = f"{base_date} 通常取引の終値は {cpx}" + (f"（前日比 {_sgn(chg, 2, '%')}）。" if chg is not None else "。")
+                if d200 is not None and pos250 is not None:
+                    seg += f"200日線（{_stock_price(ma200, cur, lg)}）比 {_sgn(d200, 1, '%')}、250日高安レンジ内の {pos250:.1f}% 位置にあり、50日線は200日線の" + ("上" if a50_up else "下") + "にあります。"
+                else:
+                    seg += "上場初期のため200日線などの長期指標は未算出で、中立として扱っています。"
+                parts.append(seg)
+            elif lg == "zh":
+                seg = f"{base_date} 常规交易收盘价为 {cpx}" + (f"（较前日 {_sgn(chg, 2, '%')}）。" if chg is not None else "。")
+                if d200 is not None and pos250 is not None:
+                    seg += f"较 200 日均线（{_stock_price(ma200, cur, lg)}）{_sgn(d200, 1, '%')}，位于 250 日高低区间的 {pos250:.1f}% 位置，50 日均线位于 200 日均线" + ("上方" if a50_up else "下方") + "。"
+                else:
+                    seg += "因上市初期，200 日均线等长期指标尚未计算，按中性处理。"
+                parts.append(seg)
+            else:
+                seg = f"Pada {base_date} harga penutupan sesi reguler {cpx}" + (f" ({_sgn(chg, 2, '%')} dari sesi sebelumnya)." if chg is not None else ".")
+                if d200 is not None and pos250 is not None:
+                    seg += f" Posisi {_sgn(d200, 1, '%')} terhadap MA 200 hari ({_stock_price(ma200, cur, lg)}) dan di {pos250:.1f}% rentang 250 hari; MA 50 hari berada " + ("di atas" if a50_up else "di bawah") + " MA 200 hari."
+                else:
+                    seg += " Karena baru tercatat, indikator jangka panjang seperti MA 200 hari belum tersedia dan dianggap netral."
+                parts.append(seg)
+        # 3) 점수 · 등급
+        rank_txt = ""
+        if rank:
+            rank_txt = {"ko": f"시장 내 {rank}/{count}위", "en": f"rank {rank} of {count} in the market",
+                        "ja": f"市場内 {rank}/{count}位", "zh": f"市场内 {rank}/{count} 位",
+                        "id": f"peringkat {rank} dari {count} di pasar"}[lg]
+        if lg == "ko":
+            parts.append(f"v8 TrendFlow 통합 점수는 {score}점({grade}등급" + (f", {rank_txt}" if rank_txt else "") + ")" + (f"이며 장기 추세 위치 {fmt_score(trend)}점 · 거래량·대금 흐름 {fmt_score(flow_s)}점입니다." if trend is not None and flow_s is not None else "입니다."))
+        elif lg == "en":
+            parts.append(f"The v8 TrendFlow unified score is {score} ({grade} tier" + (f", {rank_txt}" if rank_txt else "") + ")" + (f", built from a long-term trend position of {fmt_score(trend)} and a volume & value flow score of {fmt_score(flow_s)}." if trend is not None and flow_s is not None else "."))
+        elif lg == "ja":
+            parts.append(f"v8 TrendFlow 統合スコアは {score}点（{grade}評価" + (f"・{rank_txt}" if rank_txt else "") + "）" + (f"で、長期トレンド位置 {fmt_score(trend)}点・出来高・売買代金の流れ {fmt_score(flow_s)}点です。" if trend is not None and flow_s is not None else "です。"))
+        elif lg == "zh":
+            parts.append(f"v8 TrendFlow 综合评分为 {score} 分（{grade} 级" + (f"，{rank_txt}" if rank_txt else "") + "）" + (f"，其中长期趋势位置 {fmt_score(trend)} 分、成交量·成交额流向 {fmt_score(flow_s)} 分。" if trend is not None and flow_s is not None else "。"))
+        else:
+            parts.append(f"Skor terpadu v8 TrendFlow {score} (tier {grade}" + (f", {rank_txt}" if rank_txt else "") + ")" + (f", dengan posisi tren jangka panjang {fmt_score(trend)} dan arus volume/nilai transaksi {fmt_score(flow_s)}." if trend is not None and flow_s is not None else "."))
+        # 4) 거래량 · 거래대금 · (KR) 수급 보조
+        vs = _loc(fl, "volume_state", lg)
+        ss = _loc(fl, "supply_state", lg)
+        if dayvol is not None or tvr is not None or (is_kr_flow and ss):
+            if lg == "ko":
+                seg = ""
+                if dayvol is not None:
+                    seg += f"당일 거래량은 20일 평균의 {dayvol:.1f}%" + (f"로 ‘{vs}’ 상태입니다." if vs else "입니다.")
+                if tvr is not None:
+                    seg += f" 5일 거래대금은 20일 평균의 {tvr:.1f}%입니다."
+                if is_kr_flow and ss:
+                    seg += f" 최근 5거래일 외국인·기관 수급은 ‘{ss}’로 표시되는 보조 데이터이며 점수에는 반영되지 않습니다."
+                parts.append(seg.strip())
+            elif lg == "en":
+                seg = ""
+                if dayvol is not None:
+                    seg += f"Today's volume is {dayvol:.1f}% of the 20-day average" + (f" — {vs}." if vs else ".")
+                if tvr is not None:
+                    seg += f" Five-day turnover is {tvr:.1f}% of the 20-day average."
+                if is_kr_flow and ss:
+                    seg += f" Korea's supplementary 5-session foreign/institutional flow readout — {ss} — is shown for reference only and is not used in the score."
+                parts.append(seg.strip())
+            elif lg == "ja":
+                seg = ""
+                if dayvol is not None:
+                    seg += f"当日出来高は20日平均の {dayvol:.1f}%" + (f"で、状態は「{vs}」です。" if vs else "です。")
+                if tvr is not None:
+                    seg += f"5日売買代金は20日平均の {tvr:.1f}% です。"
+                if is_kr_flow and ss:
+                    seg += f" 韓国は直近5営業日の外国人・機関需給（{ss}）が参考表示され、スコアには含まれません。"
+                parts.append(seg.strip())
+            elif lg == "zh":
+                seg = ""
+                if dayvol is not None:
+                    seg += f"当日成交量为 20 日均量的 {dayvol:.1f}%" + (f"，状态为“{vs}”。" if vs else "。")
+                if tvr is not None:
+                    seg += f"5 日成交额为 20 日均量的 {tvr:.1f}%。"
+                if is_kr_flow and ss:
+                    seg += f" 韩国最近 5 个交易日外资·机构资金供需（{ss}）作为参考显示，不计入评分。"
+                parts.append(seg.strip())
+            else:
+                seg = ""
+                if dayvol is not None:
+                    seg += f"Volume hari ini {dayvol:.1f}% dari rata-rata 20 hari" + (f" — {vs}." if vs else ".")
+                if tvr is not None:
+                    seg += f" Nilai transaksi 5 hari {tvr:.1f}% dari rata-rata 20 hari."
+                if is_kr_flow and ss:
+                    seg += f" Arus asing/institusi 5 sesi terakhir Korea ({ss}) hanya tampilan referensi dan tidak dipakai dalam skor."
+                parts.append(seg.strip())
+        # 5) 밸류에이션
+        vstate = _loc(val, "value_state", lg)
+        if per is not None and pbr is not None and rel is not None:
+            if lg == "ko":
+                parts.append(f"P/E {_ratio(per, lg)} · P/B {_ratio(pbr, lg)}는 비교 평균({_ratio(iper, lg)} · {_ratio(ipbr, lg)}) 대비 {_ratio2(rel, lg)}로 {vstate} 구간입니다.")
+            elif lg == "en":
+                parts.append(f"P/E {_ratio(per, lg)} and P/B {_ratio(pbr, lg)} are {_ratio2(rel, lg)} the peer average ({_ratio(iper, lg)} · {_ratio(ipbr, lg)}), placing the valuation in the {vstate} zone.")
+            elif lg == "ja":
+                parts.append(f"PER {_ratio(per, lg)}・PBR {_ratio(pbr, lg)}は比較平均（{_ratio(iper, lg)}・{_ratio(ipbr, lg)}）の {_ratio2(rel, lg)} で、{vstate}ゾーンです。")
+            elif lg == "zh":
+                parts.append(f"市盈率 {_ratio(per, lg)}、市净率 {_ratio(pbr, lg)}，为比较平均（{_ratio(iper, lg)} · {_ratio(ipbr, lg)}）的 {_ratio2(rel, lg)}，处于{vstate}区间。")
+            else:
+                parts.append(f"PER {_ratio(per, lg)} dan PBR {_ratio(pbr, lg)} setara {_ratio2(rel, lg)} rata-rata pembanding ({_ratio(iper, lg)} · {_ratio(ipbr, lg)}), menempatkan valuasi di zona {vstate}.")
+        else:
+            parts.append({"ko": "ETF 또는 결측 데이터로 밸류에이션 축은 중립(50)으로 처리됩니다.",
+                          "en": "As an ETF or on missing data, the valuation axis is treated as neutral (50).",
+                          "ja": "ETF または欠損データのため、バリュエーション軸は中立（50）として扱います。",
+                          "zh": "因属 ETF 或数据缺失，估值轴按中性（50）处理。",
+                          "id": "Sebagai ETF atau data tidak lengkap, sumbu valuasi dianggap netral (50)."}[lg])
+        # 6) 모멘텀 · 상대강도
+        if rsi is not None and ret20 is not None and ex20 is not None:
+            if lg == "ko":
+                parts.append(f"RSI(14)는 {rsi:.1f}, 20일 수익률은 {_sgn(ret20, 1, '%')}로 지수 대비 {_pp(ex20, lg)} 차이이며 모멘텀 {fmt_score(mom_s)}점 · 상대강도 {fmt_score(rs_s)}점입니다.")
+            elif lg == "en":
+                parts.append(f"RSI(14) is {rsi:.1f} and the 20-day return of {_sgn(ret20, 1, '%')} compares with the index at {_pp(ex20, lg)} (momentum {fmt_score(mom_s)}, relative strength {fmt_score(rs_s)}).")
+            elif lg == "ja":
+                parts.append(f"RSI(14) は {rsi:.1f}、20日リターンは {_sgn(ret20, 1, '%')} で指数比 {_pp(ex20, lg)}、モメンタム {fmt_score(mom_s)}点・相対強度 {fmt_score(rs_s)}点です。")
+            elif lg == "zh":
+                parts.append(f"RSI(14) 为 {rsi:.1f}，20 日收益率为 {_sgn(ret20, 1, '%')}，较指数 {_pp(ex20, lg)}；动量 {fmt_score(mom_s)} 分、相对强度 {fmt_score(rs_s)} 分。")
+            else:
+                parts.append(f"RSI(14) {rsi:.1f} dan return 20 hari {_sgn(ret20, 1, '%')} ({_pp(ex20, lg)} terhadap indeks); momentum {fmt_score(mom_s)}, kekuatan relatif {fmt_score(rs_s)}.")
+        elif rsi is not None:
+            parts.append({"ko": f"RSI(14)는 {rsi:.1f}입니다.", "en": f"RSI(14) is {rsi:.1f}.",
+                          "ja": f"RSI(14) は {rsi:.1f} です。", "zh": f"RSI(14) 为 {rsi:.1f}。",
+                          "id": f"RSI(14) {rsi:.1f}."}[lg])
+        # 7) 지지 참고대 · 연구 기준 상단/하단 · ATR
+        if d_sup is not None and sup_min is not None and sup_max is not None:
+            rng = f"{_stock_price(sup_min, cur, lg)}~{_stock_price(sup_max, cur, lg)}"
+            avgp = _stock_price(sup_avg, cur, lg)
+            a = abs(d_sup)
+            if lg == "ko":
+                seg = f"현재가는 지지 참고대 {rng}(평균 {avgp})에서 {a:.1f}% " + ("위" if d_sup >= 0 else "아래") + "에 있고"
+                if up is not None and dn is not None:
+                    seg += f", 연구 기준 상단은 종가 +{up:.1f}%, 하단은 종가 −{abs(dn):.1f}% 지점입니다."
+                else:
+                    seg += "."
+                if atr_pct is not None:
+                    seg += f" ATR(14)은 {atr_pct:.2f}%입니다."
+            elif lg == "en":
+                seg = f"The close sits {a:.1f}% " + ("above" if d_sup >= 0 else "below") + f" the support-zone average ({rng}, avg {avgp})"
+                if up is not None and dn is not None:
+                    seg += f"; the study upper bound is {up:.1f}% above the close and the study lower bound {abs(dn):.1f}% below it."
+                else:
+                    seg += "."
+                if atr_pct is not None:
+                    seg += f" ATR(14) is {atr_pct:.2f}%."
+            elif lg == "ja":
+                seg = f"現在値はサポート参考帯 {rng}（平均 {avgp}）から {a:.1f}% " + ("上" if d_sup >= 0 else "下") + "にあり"
+                if up is not None and dn is not None:
+                    seg += f"、研究基準上限は終値 +{up:.1f}%、下限は終値 −{abs(dn):.1f}% の位置です。"
+                else:
+                    seg += "。"
+                if atr_pct is not None:
+                    seg += f" ATR(14) は {atr_pct:.2f}% です。"
+            elif lg == "zh":
+                seg = f"现价位于支撑参考区 {rng}（均值 {avgp}）的 {a:.1f}% " + ("上方" if d_sup >= 0 else "下方")
+                if up is not None and dn is not None:
+                    seg += f"；研究基准上限为收盘价 +{up:.1f}%，下限为收盘价 −{abs(dn):.1f}%。"
+                else:
+                    seg += "。"
+                if atr_pct is not None:
+                    seg += f" ATR(14) 为 {atr_pct:.2f}%。"
+            else:
+                seg = f"Harga berada {a:.1f}% " + ("di atas" if d_sup >= 0 else "di bawah") + f" rata-rata zona support ({rng}; rata-rata {avgp})"
+                if up is not None and dn is not None:
+                    seg += f"; batas atas studi {up:.1f}% di atas penutupan dan batas bawah {abs(dn):.1f}% di bawahnya."
+                else:
+                    seg += "."
+                if atr_pct is not None:
+                    seg += f" ATR(14) {atr_pct:.2f}%."
+            parts.append(seg)
+        out[lg] = " ".join(x for x in parts if x)
+    return out
+
+
+def quant_summary_html(s, mk, nm, industry_l, market_l, cur, base_date, count):
+    nm5 = dict(nm)
+    nm5.setdefault("id", nm.get("en") or s.get("ticker"))
+    ind5 = dict(industry_l)
+    ind5.setdefault("id", industry_l.get("en") or "")
+    mk5 = dict(market_l)
+    mk5.setdefault("id", market_l.get("en") or mk)
+    q = quant_summary(s, mk, nm5, ind5, mk5, cur, base_date, count)
+    title = "".join(f'<span data-lang="{lg}">{e(z(QUANT_TITLE[lg], mk) if lg == "zh" else QUANT_TITLE[lg])}</span>' for lg in LANGS5)
+    paras = "".join(f'<p data-lang="{lg}">{e(z(q[lg], mk) if lg == "zh" else q[lg])}</p>' for lg in LANGS5)
+    note = "".join(f'<span data-lang="{lg}">{e(z(QUANT_NOTE[lg], mk) if lg == "zh" else QUANT_NOTE[lg])}</span>' for lg in LANGS5)
+    return (f'<h2 id="quant-summary">{title}</h2>\n'
+            f'  <div class="quant-summary">{paras}</div>\n'
+            f'  <p class="quant-note">{note}</p>\n')
+
+
 def stock_page(s, mk, meta, stocks):
     cur = s["currency"]
     nm = names_of(s, mk)
@@ -858,6 +1280,12 @@ def stock_page(s, mk, meta, stocks):
         "zh": z(s.get("industry_zh") or s.get("industry_en") or "", mk),
     }
     uz = ui(mk, "zh")
+    tv_url = tv_symbol_url(s, mk)
+    yh_url = yahoo_symbol_url(s, mk)
+    close_note = "".join(f'<span data-lang="{lg}">{e(z(CLOSE_NOTE[lg], mk) if lg == "zh" else CLOSE_NOTE[lg])}</span>' for lg in LANGS5)
+    tv_btn = "".join(f'<span data-lang="{lg}">{e(z(TV_BTN[lg], mk) if lg == "zh" else TV_BTN[lg])}</span>' for lg in LANGS5)
+    yh_btn = "".join(f'<span data-lang="{lg}">{e(z(YH_BTN[lg], mk) if lg == "zh" else YH_BTN[lg])}</span>' for lg in LANGS5)
+    ext_note = "".join(f'<span data-lang="{lg}">{e(z(EXT_NOTE[lg], mk) if lg == "zh" else EXT_NOTE[lg])}</span>' for lg in LANGS5)
     badges = [f'<span class="badge"><span data-lang="ko">{e(market_l["ko"])} · {e(group_l["ko"])}</span><span data-lang="en">{e(market_l["en"])} · {e(group_l["en"])}</span><span data-lang="ja">{e(market_l["ja"])} · {e(group_l["ja"])}</span><span data-lang="zh">{e(market_l["zh"])} · {e(group_l["zh"])}</span></span>']
     exch = s.get("exchange") or ""
     if exch and exch != group_l["ko"] and not exch.startswith(group_l["ko"] + " "):
@@ -1000,6 +1428,12 @@ def stock_page(s, mk, meta, stocks):
         <span class="stock-chg {chg_cls}">{e(arrow_of(s.get("change_pct")))} {chg_txt}</span>
       </div>
       <div class="stock-sub">{rank_line}</div>
+      <div class="close-basis"><span class="dot-live" aria-hidden="true"></span>{close_note}</div>
+      <div class="ext-chart-row">
+        <a class="btn ghost" href="{e(tv_url)}" target="_blank" rel="noopener noreferrer nofollow">{tv_btn}<span class="ext-arrow" aria-hidden="true">↗</span></a>
+        <a class="btn ghost" href="{e(yh_url)}" target="_blank" rel="noopener noreferrer nofollow">{yh_btn}<span class="ext-arrow" aria-hidden="true">↗</span></a>
+      </div>
+      <p class="quiet" style="font-size:11.5px;margin-top:6px">{ext_note}</p>
     </div>
     <div class="grade-box" aria-label="Quant tier and score">
       <span class="grade lg {e(grade)}">{e(grade)}</span>
@@ -1017,6 +1451,7 @@ def stock_page(s, mk, meta, stocks):
 
   <h2>{h2({lg: hd[lg]["h_points"] for lg in LANGS4})}</h2>
   {points_html(s, mk)}
+  {quant_summary_html(s, mk, nm, industry_l, market_l, cur, base_date, count)}
   {profile_html(s, mk)}
 
   <div class="cta-box">
@@ -1428,6 +1863,48 @@ def validate_site(data, pages, sitemap_urls, guide_res=None):
         tr_detail = (f"{os.path.getsize(tr_path) / 1024:.0f} KB · canonical/OG {tr_canon == TRACK_RECORD_URL} · manifest {tr_mf} · "
                      f"GA4 {has_single_ga4(tr_txt)} · AdSense {has_single_adsense(tr_txt)} · 상단 메뉴 링크 {tr_nav}")
     add("Track Record 페이지 /track-record/ (canonical·OG·manifest·GA4·AdSense·메뉴 링크)", tr_ok, tr_detail)
+
+    # 3-4b) 신뢰도·애드센스 보완 (정량 요약 · 외부 차트 버튼 · 종가 기준 표시 · 표본 축적 중 · 운영 주체/출처)
+    bad_quant, bad_chart, bad_close = [], [], []
+    quant_texts = set()
+    for p in pages:
+        if not os.path.exists(p["path"]):
+            continue
+        txt = open(p["path"], encoding="utf-8").read()
+        qm = re.search(r'<div class="quant-summary">(.*?)</div>', txt, re.S)
+        qko = re.search(r'<p data-lang="ko">(.*?)</p>', qm.group(1), re.S) if qm else None
+        if not qm or not qko or len(re.sub(r"<[^>]+>", "", qko.group(1))) < 120:
+            bad_quant.append(p["url"])
+        else:
+            quant_texts.add(qko.group(1))
+        if not ("tradingview.com/symbols/" in txt and "finance.yahoo.com/quote/" in txt and 'class="ext-chart-row"' in txt):
+            bad_chart.append(p["url"])
+        if "Updated at market close" not in txt or 'class="close-basis"' not in txt:
+            bad_close.append(p["url"])
+    add("정량 분석 요약 문단 (전 종목 · 한국어 120자+)", not bad_quant,
+        f"{len(pages) - len(bad_quant)}/{len(pages)} · 고유 문단 {len(quant_texts)}종" + (f" · 이상 {bad_quant[:3]}" if bad_quant else ""))
+    add("외부 차트 버튼 (TradingView · Yahoo Finance 티커 링크)", not bad_chart,
+        f"{len(pages) - len(bad_chart)}/{len(pages)} 페이지" + (f" · 이상 {bad_chart[:3]}" if bad_chart else ""))
+    add("장 마감 종가 기준 표시 (Updated at market close)", not bad_close,
+        f"{len(pages) - len(bad_close)}/{len(pages)} 페이지" + (f" · 이상 {bad_close[:3]}" if bad_close else ""))
+
+    tr_src = open(tr_path, encoding="utf-8").read() if os.path.exists(tr_path) else ""
+    tr_small = bool("SMALL_SAMPLE = 20" in tr_src and "kpiWinRateAccum" in tr_src and "100.0%" not in tr_src.replace("%.1f", ""))
+    add("성적표 소표본(청산 20건 미만) 승률 강조 금지 · 표본 축적 중 문구", tr_small,
+        "SMALL_SAMPLE=20 · kpiWinRateAccum · 하드코딩 100.0% 없음" if tr_small else "점검 필요")
+
+    def _guide_txt(slug):
+        gp = os.path.join(SITE, slug, "index.html")
+        return open(gp, encoding="utf-8").read() if os.path.exists(gp) else ""
+
+    ab_txt, ct_txt, me_txt = _guide_txt("about"), _guide_txt("contact"), _guide_txt("methodology")
+    who_ok = all(x in ab_txt for x in ("Stocktier Global 운영팀", "Stocktierglobal", "threads.com/@stocktierglobal", "instagram.com/stocktierglobal", "Yahoo Finance", "NAVER 금융", "비자문"))
+    who_ct = all(x in ct_txt for x in ("Stocktier Global 운영팀", "threads.com/@stocktierglobal", "instagram.com/stocktierglobal", "Yahoo Finance", "NAVER 금융", "비자문"))
+    id_ok = all(f'data-lang="{lg}"' in ab_txt and f'data-lang="{lg}"' in ct_txt for lg in ("ko", "en", "ja", "zh", "id"))
+    add("운영 주체·데이터 출처 기재 (/about/ · /contact/ 5개국어)", who_ok and who_ct and id_ok,
+        f"about {who_ok} · contact {who_ct} · 5개 언어 블록 {id_ok}")
+    kr_ex = all(x in me_txt for x in ("한국(KR) 수급 보조 예외", "외국인·기관 순매수", "점수 산출에는 포함되지 않습니다"))
+    add("동일 기준 + 한국(KR) 수급 예외 명시 (/methodology/)", kr_ex, "KR+A callout · methodology" if kr_ex else "점검 필요")
 
     # 3-5) 심층 에디토리얼 가이드 /guides/ 허브 + 아티클 10편+
     g_ok = bool(guide_hub) and len(guide_pages) >= 10

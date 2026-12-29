@@ -223,6 +223,16 @@ td.num, th.num { text-align: right; font-family: "JetBrains Mono", ui-monospace,
 .btn-row { display: flex; flex-wrap: wrap; gap: 8px; }
 .btn-row .btn { flex: 1 1 220px; }
 
+/* ---------- Stock page: close basis chip, external chart buttons, quant summary ---------- */
+.close-basis { display: inline-flex; align-items: center; gap: 6px; margin-top: 9px; font-size: 12px; font-weight: 800; color: var(--text-2); background: var(--panel); border: 1px solid var(--line); border-radius: 999px; padding: 5px 11px; line-height: 1.3; }
+.close-basis .dot-live { width: 7px; height: 7px; border-radius: 50%; background: var(--brand); flex: 0 0 auto; }
+.ext-chart-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.ext-chart-row .btn { min-height: 42px; padding: 0 14px; font-size: 13.5px; flex: 0 1 auto; border-color: rgba(250, 204, 21, .45); }
+.ext-chart-row .btn .ext-arrow { font-size: 12px; opacity: .8; }
+.quant-summary { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; margin-top: 4px; }
+.quant-summary p { margin: 0; font-size: 14px; line-height: 1.78; color: var(--text-2); }
+.quant-note { font-size: 11.5px; color: var(--faint); margin: 6px 2px 0; line-height: 1.55; }
+
 .rel-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
 .rel-list a { display: inline-flex; align-items: center; gap: 5px; font-size: 12.5px; font-weight: 700; color: var(--text-2); background: var(--panel); border: 1px solid var(--line); padding: 5px 10px; border-radius: 999px; text-decoration: none; }
 .rel-list a:hover { border-color: rgba(250, 204, 21, .55); color: var(--brand); }

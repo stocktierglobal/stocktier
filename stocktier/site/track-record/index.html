@@ -18,13 +18,13 @@
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5013525445530690" crossorigin="anonymous"></script>
 <!-- ADSENSE:END -->
 <title>Support-Zone Study — Track Record | Stocktier Global</title>
-<meta name="description" content="Live forward-tracking record of Stocktier Global's support-zone quantitative study — each case settled at the close under fixed rules, with hit rate and average return by country and tier.">
+<meta name="description" content="Live forward-tracking record of Stocktier Global's support-zone quantitative study — each case settled at the close under fixed rules, with upper-bound reach rate and average return by country and tier.">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://stocktierglobal.com/track-record/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Stocktier Global">
 <meta property="og:title" content="Support-Zone Study — Track Record | Stocktier Global">
-<meta property="og:description" content="Live forward-tracking record of Stocktier Global's support-zone quantitative study — hit rate and average return by country and tier, settled at the close under fixed rules.">
+<meta property="og:description" content="Live forward-tracking record of Stocktier Global's support-zone quantitative study — upper-bound reach rate and average return by country and tier, settled at the close under fixed rules.">
 <meta property="og:url" content="https://stocktierglobal.com/track-record/">
 <meta property="og:image" content="https://stocktierglobal.com/og-cover.png">
 <meta property="og:image:width" content="1200">
@@ -32,7 +32,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@Stocktierglobal">
 <meta name="twitter:title" content="Support-Zone Study — Track Record | Stocktier Global">
-<meta name="twitter:description" content="Live forward-tracking record of Stocktier Global's support-zone quantitative study — hit rate and average return by country and tier.">
+<meta name="twitter:description" content="Live forward-tracking record of Stocktier Global's support-zone quantitative study — upper-bound reach rate and average return by country and tier.">
 <meta name="twitter:image" content="https://stocktierglobal.com/og-cover.png">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
@@ -63,6 +63,7 @@
   .tr-kpi .tk { font-size: 11.5px; font-weight: 800; color: var(--quiet); letter-spacing: .01em; line-height: 1.35; }
   .tr-kpi .tv { font-size: clamp(21px, 2.4vw, 27px); font-weight: 900; margin-top: 4px; line-height: 1.15; letter-spacing: -0.02em; white-space: nowrap; }
   .tr-kpi .tv .unit { font-size: 56%; font-weight: 800; color: var(--quiet); margin-left: 2px; letter-spacing: 0; }
+  .tr-kpi .tv.accum { font-size: clamp(14px, 1.5vw, 17px); line-height: 1.25; letter-spacing: 0; white-space: normal; color: var(--text-2); }
   .tr-kpi .ts { font-size: 11px; color: var(--faint); margin-top: 4px; line-height: 1.45; }
   .tv.up { color: var(--up); } .tv.down { color: var(--down); } .tv.flat { color: var(--quiet); }
 
@@ -364,6 +365,7 @@
   var STATUSES = ["OPEN", "WIN", "LOSS", "EXPIRED"];
   var GRADE_RANK = { S: 0, A: 1, B: 2, C: 3 };
   var STATUS_RANK = { OPEN: 0, WIN: 1, LOSS: 2, EXPIRED: 3 };
+  var SMALL_SAMPLE = 20;   /* 청산(WIN+LOSS) 표본이 이보다 적으면 승률 %를 강조 표시하지 않고 '표본 축적 중'으로 표시 */
   var SYM = { KRW: "₩", USD: "$", JPY: "¥", HKD: "HK$", TWD: "NT$", INR: "₹", EUR: "€", CAD: "C$", AUD: "A$", IDR: "Rp", GBP: "£", CHF: "CHF ", DKK: "kr " };
 
   var FLAG_SVG = {
@@ -399,11 +401,11 @@
   };
 
   var META = {
-    ko: { title: "지지 참고대 정량 연구 성적표 | Stocktier Global", desc: "스톡티어 글로벌 지지 참고대 정량 연구(Support-Zone Study) 공개 추적 페이지. 10개국·4개 등급별 승률과 평균 수익률, 종목별 세부 결과를 종가 기준 고정 규칙으로 매일 정산해 공개합니다." },
-    en: { title: "Support-Zone Study — Track Record | Stocktier Global", desc: "Public forward-tracking record of Stocktier Global's support-zone quantitative study: hit rate and average return by country and tier, with per-stock details settled at the close under fixed rules." },
-    ja: { title: "サポート帯クオンツ研究 実績 | Stocktier Global", desc: "Stocktier Global のサポート参考帯クオンツ研究の公開トラッキング記録。10市場・4ティア別の勝率と平均リターン、銘柄別の詳細結果を終値基準の固定ルールで毎日集計して公開します。" },
-    zh: { title: "支撑区量化研究 成绩单 | Stocktier Global", desc: "Stocktier Global 支撑区量化研究公开追踪记录：10个市场、4个等级胜率与平均收益率，以及按固定规则每日以收盘价结算的个股明细。" },
-    id: { title: "Rekam Jejak Studi Kuantitatif Zona Support | Stocktier Global", desc: "Rekam jejak publik studi kuantitatif zona support Stocktier Global: rasio menang dan rata-rata return per negara dan tier, lengkap dengan detail per saham yang diselesaikan pada harga penutupan dengan aturan tetap." }
+    ko: { title: "지지 참고대 정량 연구 성적표 | Stocktier Global", desc: "스톡티어 글로벌 지지 참고대 정량 연구(Support-Zone Study) 공개 추적 페이지. 10개국·4개 등급별 상단 도달률과 평균 수익률, 종목별 세부 결과를 종가 기준 고정 규칙으로 매일 정산해 공개합니다." },
+    en: { title: "Support-Zone Study — Track Record | Stocktier Global", desc: "Public forward-tracking record of Stocktier Global's support-zone quantitative study: upper-bound reach rate and average return by country and tier, with per-stock details settled at the close under fixed rules." },
+    ja: { title: "サポート帯クオンツ研究 実績 | Stocktier Global", desc: "Stocktier Global のサポート参考帯クオンツ研究の公開トラッキング記録。10市場・4ティア別の上端到達率と平均リターン、銘柄別の詳細結果を終値基準の固定ルールで毎日集計して公開します。" },
+    zh: { title: "支撑区量化研究 成绩单 | Stocktier Global", desc: "Stocktier Global 支撑区量化研究公开追踪记录：10个市场、4个等级上界达成率与平均收益率，以及按固定规则每日以收盘价结算的个股明细。" },
+    id: { title: "Rekam Jejak Studi Kuantitatif Zona Support | Stocktier Global", desc: "Rekam jejak publik studi kuantitatif zona support Stocktier Global: rasio capai batas atas dan rata-rata return per negara dan tier, lengkap dengan detail per saham yang diselesaikan pada harga penutupan dengan aturan tetap." }
   };
 
   var I18N = {
@@ -414,9 +416,10 @@
       metaUpdated: "최근 갱신 {when}",
       metaBasis: "시장 데이터 {range}",
       metaScanned: "스캔 종목 {n}종목",
-      banner: "{start}부터 매일 실시간 수집·정산 중 (Forward Test · 종가 단일 진입/청산 · {expire}일 만료 고정)",
-      kpiTotal: "전체 관찰 건", kpiOpen: "진행 중 (OPEN)", kpiClosed: "청산 완료", kpiWinRate: "청산 승률", kpiAvgClosed: "청산 평균 수익률", kpiAvgOpen: "진행 중 평균 수익률",
+      banner: "{start}부터 매일 실시간 수집·정산 중 (Forward Test · 종가 단일 기록·정산 · {expire}일 만료 고정)",
+      kpiTotal: "전체 관찰 건", kpiOpen: "진행 중 (OPEN)", kpiClosed: "청산 완료", kpiWinRate: "청산 상단 도달률", kpiAvgClosed: "청산 평균 수익률", kpiAvgOpen: "진행 중 평균 수익률",
       uSignals: "건",
+      kpiWinRateAccum: "표본 축적 중", kpiWinRateAccumSub: "{w}승 {l}패 · 청산 {n}건 · 20건 이상부터 비율 표시", accumShort: "축적 중",
       kpiOpenSub: "최근 종가 기준 평가 수익률", kpiOpenNone: "진행 중 관찰 없음",
       kpiClosedExpired: "만료", kpiWinRateSub: "WIN ÷ (WIN + LOSS) · {w}/{wl}", kpiWinRateNone: "WIN ÷ (WIN + LOSS) · 청산 없음",
       kpiAvgClosedSub: "평균 이익 {w} · 평균 손실 {l}", kpiAvgClosedNone: "청산 관찰 없음",
@@ -426,37 +429,37 @@
       modeToggleAria: "그래프 표시 기준",
       modeClosed: "청산 완료 기준", modeOpen: "진행 중(OPEN) 기준",
       closedZeroNote: "아직 청산 완료된 관찰이 0건입니다. 진행 중(OPEN) 기준을 누르면 건수와 평가 수익률을 볼 수 있습니다.",
-      openFallbackNote: "아직 청산 완료된 관찰이 없어 청산 완료 기준으로는 승률·청산 평균 수익률을 표시할 수 없습니다. 청산이 발생하면 청산 완료 기준에서 확인할 수 있습니다.",
+      openFallbackNote: "아직 청산 완료된 관찰이 없어 청산 완료 기준으로는 상단 도달률·청산 평균 수익률을 표시할 수 없습니다. 청산이 발생하면 청산 완료 기준에서 확인할 수 있습니다.",
       chartByMarket: "국가별 (10개국)", chartByGrade: "티어별 (S · A · B · C)",
-      chartHint: "국가 칸은 승률(또는 OPEN 건수)과 평균 수익률(또는 평가 수익률), 티어 칸은 건수·수익률·승률을 숫자로 요약합니다. 칸을 누르면 아래 목록이 해당 국가·등급으로 필터링됩니다. 수익률은 상승 빨강 · 하락 파랑입니다.",
-      barWinRate: "승률", barAvgClosed: "평균 수익률", barOpenCount: "OPEN 건수", barAvgOpen: "평가 수익률",
-      barShortWin: "승률", barShortOpen: "OPEN", barShortRet: "수익",
+      chartHint: "국가 칸은 상단 도달률(또는 OPEN 건수)과 평균 수익률(또는 평가 수익률), 티어 칸은 건수·수익률·상단 도달률을 숫자로 요약합니다. 칸을 누르면 아래 목록이 해당 국가·등급으로 필터링됩니다. 수익률은 상승 빨강 · 하락 파랑입니다.",
+      barWinRate: "상단 도달률", barAvgClosed: "평균 수익률", barOpenCount: "OPEN 건수", barAvgOpen: "평가 수익률",
+      barShortWin: "도달률", barShortOpen: "OPEN", barShortRet: "수익",
       rowCount: "{n}건", rowCountShort: "{n}건",
       detailsHeading: "종목별 세부 결과",
       detailsSub: "현재 조건: {filter} · 기본 정렬: 시가총액 큰 순",
       filterAll: "전체", filterChipsAria: "종목 필터", filterMarketAria: "국가 필터", filterGradeAria: "등급 필터", filterStatusAria: "상태 필터",
       resetFilters: "필터 초기화",
       searchPh: "종목명 또는 티커 검색", searchAria: "종목명 또는 티커로 검색", searchClear: "검색어 지우기",
-      sortLabel: "정렬", sortMcap: "시가총액 큰 순", sortRet: "수익률 높은 순", sortEntry: "최근 진입순", sortGrade: "등급순 (S→C)",
+      sortLabel: "정렬", sortMcap: "시가총액 큰 순", sortRet: "수익률 높은 순", sortEntry: "최근 관찰 시작순", sortGrade: "등급순 (S→C)",
       gradeN: "{g}등급",
       stOpen: "진행 중", stWin: "WIN", stLoss: "LOSS", stExpired: "만료",
       listCount: "조건에 맞는 {matched}건 중 {shown}건 표시 · 전체 {all}건",
       emptyNoMatch: "조건에 맞는 관찰이 없습니다. 검색어나 필터를 바꿔 보세요.",
       moreBtn: "더 보기 ({n}건 남음)",
-      cardEntry: "진입", cardExit: "청산", cardOpenNow: "진행 중", cardHeld: "보유 {d}일",
-      cardNow: "현재", cardExitPx: "청산", cardTarget: "목표", cardExitLine: "이탈", cardSupport: "지지",
+      cardEntry: "관찰 시작", cardExit: "정산", cardOpenNow: "진행 중", cardHeld: "경과 {d}일",
+      cardNow: "현재", cardExitPx: "정산", cardTarget: "기준 상단", cardExitLine: "기준 하단", cardSupport: "지지 참고대",
       cardMcap: "시총 ≈{v}", cardOpenBoard: "티어보드에서 보기 →", cardBoard: "티어보드",
       loading: "데이터를 불러오는 중…", loadError: "데이터를 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.", retry: "다시 시도",
       rulesTitle: "계산 기준 · 유의사항",
-      rules1: "<b>관찰 시작</b> — v8 TrendFlow 등급 일반 주식(상장 120거래일 이상)의 종가가 지지 참고대(support_min ~ support_max) 안에 들어오면 정량 참고 연구 관찰 건으로 기록합니다. 기준가 = 그날 종가 · 목표 = 종가 × 1.10(+10%) · 손절 = 종가 × 0.90(−10%). 매매 신호가 아닌 공개 검증용 참고 기록입니다.",
-      rules2: "<b>청산</b> — 종가 ≥ 목표가(종가 × 1.10)면 WIN, 종가 ≤ 손절가(종가 × 0.90)면 LOSS, 진입 후 최대 보유 60일이 지나면 EXPIRED. 모두 종가 기준이며 진입일과 같은 날 데이터로는 정산하지 않습니다.",
-      rules3: "<b>중복</b> — 같은 종목이 OPEN인 동안 재진입하지 않고, 청산된 당일에도 재진입하지 않습니다.",
-      rules4: "<b>수익률</b> — (청산가 또는 현재가 − 진입가) ÷ 진입가 × 100. 국가 통화와 무관하게 %로 비교합니다.",
-      rules5: "<b>승률 · 평균</b> — 청산 승률 = WIN ÷ (WIN + LOSS) × 100 (EXPIRED 제외). 청산 평균 수익률은 WIN·LOSS·EXPIRED 실현 수익률의 평균, 진행 중 평균 수익률은 OPEN 관찰 건의 평가 수익률 평균입니다.",
+      rules1: "<b>관찰 시작</b> — v8 TrendFlow 등급 일반 주식(상장 120거래일 이상)의 종가가 지지 참고대(support_min ~ support_max) 안에 들어오면 정량 참고 연구(Support-Zone Study) 관찰 건으로 기록합니다. 연구 기준가 = 그날 종가 · 연구 기준 상단 = 종가 × 1.10(+10%) · 연구 기준 하단 = 종가 × 0.90(−10%). 매매 권유나 신호가 아닌 공개 검증용 참고 기록입니다.",
+      rules2: "<b>정산</b> — 종가 ≥ 연구 기준 상단(종가 × 1.10)이면 WIN, 종가 ≤ 연구 기준 하단(종가 × 0.90)이면 LOSS, 관찰 시작 후 최대 관찰 기간 60일이 지나면 EXPIRED. 모두 종가 기준이며 관찰 시작일과 같은 날 데이터로는 정산하지 않습니다.",
+      rules3: "<b>중복</b> — 같은 종목이 OPEN인 동안 다시 관찰하지 않고, 정산된 당일에도 다시 관찰하지 않습니다.",
+      rules4: "<b>수익률</b> — (정산가 또는 현재가 − 연구 기준가) ÷ 연구 기준가 × 100. 국가 통화와 무관하게 %로 비교합니다.",
+      rules5: "<b>상단 도달률 · 평균</b> — 청산 상단 도달률 = WIN ÷ (WIN + LOSS) × 100 (EXPIRED 제외). 청산 사례가 20건 미만이면 비율을 강조해 표시하지 않고 ‘표본 축적 중’으로 표기하며, 승·패 건수만 보조로 보여줍니다. 청산 평균 수익률은 WIN·LOSS·EXPIRED 실현 수익률의 평균, 진행 중 평균 수익률은 OPEN 관찰 건의 평가 수익률 평균입니다.",
       rules6: "<b>수익률 색</b> — 상승(+) 빨강 · 하락(−) 파랑.",
       rules7: "<b>시가총액 정렬</b> — 종목 목록은 10개국 시가총액을 고정 참고 환율로 USD 환산한 근사치 기준 큰 순서이며, 티어·국가 필터 안에서도 시가총액 큰 순으로 정렬합니다.",
       rules8: "<b>갱신</b> — 매일 08:30 KST(UTC 23:30 · 18:30 ET), 10개국 정규장 종가 데이터로 자동 갱신됩니다. 화면의 수치와 순위는 위의 '최근 갱신' 시각 기준입니다.",
-      rules9: "<b>엔진 · 검증 근거</b> — v8 TrendFlow는 한국 5년(2022~2026) · 미국 10년(2017~2026) 일봉으로 학습 구간(한국 2022~2024 · 미국 2017~2023)에서 피처 표준화와 등급 경계를 고정한 뒤, 보지 않은 구간(한국 2025~2026 · 미국 2024~2026)에서 검증했습니다. 6대 핵심 지표는 ① 종가 > 200일선 ② 250일 고저 범위 내 위치 ③ 50일선 > 200일선 ④ 5일/20일 거래량 비율 ⑤ 5일/20일 거래대금 추세 ⑥ 당일 거래량 비율이며, 표준화 평균을 시그모이드로 0~100점으로 바꾸고 ‘200일선 아래 + 250일 위치 30~60%’에는 8점 페널티를 줍니다. 청산 기준은 목표 +10% · 손절 −10% · 최대 보유 60일(손익비 1.00)로 고정했습니다.",
+      rules9: "<b>엔진 · 검증 근거</b> — v8 TrendFlow는 한국 5년(2022~2026) · 미국 10년(2017~2026) 일봉으로 학습 구간(한국 2022~2024 · 미국 2017~2023)에서 피처 표준화와 등급 경계를 고정한 뒤, 보지 않은 구간(한국 2025~2026 · 미국 2024~2026)에서 검증했습니다. 6대 핵심 지표는 ① 종가 > 200일선 ② 250일 고저 범위 내 위치 ③ 50일선 > 200일선 ④ 5일/20일 거래량 비율 ⑤ 5일/20일 거래대금 추세 ⑥ 당일 거래량 비율이며, 표준화 평균을 시그모이드로 0~100점으로 바꾸고 ‘200일선 아래 + 250일 위치 30~60%’에는 8점 페널티를 줍니다. 정산 기준은 연구 기준 상단 +10% · 연구 기준 하단 −10% · 최대 관찰 기간 60일(손익비 1.00)로 고정했습니다.",
       discTitle: "투자 유의 · 면책",
       discBody: "본 트래킹 기록은 매수·매도 권유나 투자 자문이 아니며, 스톡티어 퀀트 모델의 정확성 검증 및 지속적인 모델 개선을 위해 참고용 데이터를 객관적으로 기록·유지하는 것입니다. 모든 투자 판단과 책임은 투자자 본인에게 있습니다."
     },
@@ -467,9 +470,10 @@
       metaUpdated: "Last updated {when}",
       metaBasis: "Market data {range}",
       metaScanned: "{n} stocks scanned",
-      banner: "Collecting and settling daily in real time since {start} (Forward Test · single entry/exit at the close · {expire}-day expiry fixed)",
-      kpiTotal: "Total study cases", kpiOpen: "Open (OPEN)", kpiClosed: "Closed", kpiWinRate: "Closed hit rate", kpiAvgClosed: "Avg return (closed)", kpiAvgOpen: "Avg return (open)",
+      banner: "Collecting and settling daily in real time since {start} (Forward Test · single close-based record and settlement · {expire}-day expiry fixed)",
+      kpiTotal: "Total study cases", kpiOpen: "Open (OPEN)", kpiClosed: "Closed", kpiWinRate: "Upper-bound reach rate (closed)", kpiAvgClosed: "Avg return (closed)", kpiAvgOpen: "Avg return (open)",
       uSignals: "",
+      kpiWinRateAccum: "Accumulating", kpiWinRateAccumSub: "{w}W–{l}L · {n} closed · rate shown from 20 closed", accumShort: "Building",
       kpiOpenSub: "Marked to the latest close", kpiOpenNone: "No open cases",
       kpiClosedExpired: "Expired", kpiWinRateSub: "WIN ÷ (WIN + LOSS) · {w}/{wl}", kpiWinRateNone: "WIN ÷ (WIN + LOSS) · no closed cases",
       kpiAvgClosedSub: "Avg win {w} · avg loss {l}", kpiAvgClosedNone: "No closed cases yet",
@@ -479,196 +483,199 @@
       modeToggleAria: "Chart basis",
       modeClosed: "Closed outcomes", modeOpen: "Open (OPEN) basis",
       closedZeroNote: "No closed cases yet (0). Select the Open (OPEN) basis to see open counts and evaluation returns.",
-      openFallbackNote: "No closed cases yet, so hit rate and average return are not available under the closed basis. Once a case closes, select Closed outcomes to see them.",
+      openFallbackNote: "No closed cases yet, so reach rate and average return are not available under the closed basis. Once a case closes, select Closed outcomes to see them.",
       chartByMarket: "By country (10 markets)", chartByGrade: "By tier (S · A · B · C)",
-      chartHint: "Country cells show hit rate (or OPEN count) and average (or evaluation) return as compact bars; tier cells summarize count, return and hit rate as numbers. Tap a cell to filter the list below. Returns are green for gains and red for losses.",
-      barWinRate: "Hit rate", barAvgClosed: "Avg return", barOpenCount: "OPEN count", barAvgOpen: "Eval return",
-      barShortWin: "Win", barShortOpen: "OPEN", barShortRet: "Return",
+      chartHint: "Country cells show the upper-bound reach rate (or OPEN count) and average (or evaluation) return as compact bars; tier cells summarize count, return and reach rate as numbers. Tap a cell to filter the list below. Returns are green for gains and red for losses.",
+      barWinRate: "Reach rate", barAvgClosed: "Avg return", barOpenCount: "OPEN count", barAvgOpen: "Eval return",
+      barShortWin: "Reach", barShortOpen: "OPEN", barShortRet: "Return",
       rowCount: "{n} cases", rowCountShort: "{n}",
       detailsHeading: "Per-stock results",
       detailsSub: "Current filter: {filter} · default sort: market cap, high to low",
       filterAll: "All", filterChipsAria: "Stock filters", filterMarketAria: "Country filter", filterGradeAria: "Tier filter", filterStatusAria: "Status filter",
       resetFilters: "Reset filters",
       searchPh: "Search name or ticker", searchAria: "Search by stock name or ticker", searchClear: "Clear search",
-      sortLabel: "Sort", sortMcap: "Market cap (high → low)", sortRet: "Return (high → low)", sortEntry: "Newest entry", sortGrade: "Tier (S→C)",
+      sortLabel: "Sort", sortMcap: "Market cap (high → low)", sortRet: "Return (high → low)", sortEntry: "Newest study start", sortGrade: "Tier (S→C)",
       gradeN: "Tier {g}",
       stOpen: "Open", stWin: "WIN", stLoss: "LOSS", stExpired: "Expired",
       listCount: "Showing {shown} of {matched} matching · {all} total",
       emptyNoMatch: "No cases match these filters. Try another search or filter.",
       moreBtn: "Show more ({n} left)",
-      cardEntry: "Entry", cardExit: "Exit", cardOpenNow: "Open", cardHeld: "{d}d held",
-      cardNow: "now", cardExitPx: "exit", cardTarget: "Target", cardExitLine: "Exit", cardSupport: "Support",
+      cardEntry: "Start", cardExit: "Settled", cardOpenNow: "Open", cardHeld: "{d}d elapsed",
+      cardNow: "now", cardExitPx: "settled", cardTarget: "Study upper", cardExitLine: "Study lower", cardSupport: "Support zone",
       cardMcap: "Mkt cap ≈{v}", cardOpenBoard: "View on tier board →", cardBoard: "Tier board",
       loading: "Loading data…", loadError: "Could not load the data. Please try again in a moment.", retry: "Retry",
       rulesTitle: "How it is calculated & notes",
-      rules1: "<b>Study entry</b> — a common stock (listed ≥120 sessions) graded by v8 TrendFlow whose close falls inside its support zone (support_min–support_max) is recorded as a support-zone study entry (a reference observation, not a trading signal). Entry price = that day's close · target = close × 1.10 (+10%) · stop = close × 0.90 (−10%).",
-      rules2: "<b>Exit</b> — close ≥ target (close × 1.10) → WIN; close ≤ stop (close × 0.90) → LOSS; 60 days after entry (max hold) → EXPIRED. All settled at the close, and the entry day's own data never settles a position.",
-      rules3: "<b>No duplicates</b> — a stock is never re-entered while OPEN, nor on the same day it is closed.",
-      rules4: "<b>Return</b> — (exit or current price − entry price) ÷ entry price × 100, compared in % regardless of currency.",
-      rules5: "<b>Hit rate · average</b> — closed hit rate = WIN ÷ (WIN + LOSS) × 100 (EXPIRED excluded). Closed average return averages realized WIN·LOSS·EXPIRED returns; open average return averages the current return of OPEN cases.",
+      rules1: "<b>Study start</b> — a common stock (listed ≥120 sessions) graded by v8 TrendFlow whose close falls inside its support zone (support_min–support_max) is recorded as a Support-Zone Study observation (a quantitative reference record, not a trading signal or recommendation). Study basis price = that day's close · study upper bound = close × 1.10 (+10%) · study lower bound = close × 0.90 (−10%).",
+      rules2: "<b>Settlement</b> — close ≥ study upper bound (close × 1.10) → WIN; close ≤ study lower bound (close × 0.90) → LOSS; 60 days after the study start (maximum observation window) → EXPIRED. All settled at the close, and the starting day's own data never settles a case.",
+      rules3: "<b>No duplicates</b> — a stock is never recorded again while OPEN, nor on the same day it is settled.",
+      rules4: "<b>Return</b> — (settlement or current price − study basis price) ÷ study basis price × 100, compared in % regardless of currency.",
+      rules5: "<b>Reach rate · average</b> — closed upper-bound reach rate = WIN ÷ (WIN + LOSS) × 100 (EXPIRED excluded). When fewer than 20 cases are closed, the ratio is not shown as a headline number; the card shows “Accumulating” with the win/loss counts as a small note. Closed average return averages realized WIN·LOSS·EXPIRED returns; open average return averages the current return of OPEN cases.",
       rules6: "<b>Return color</b> — gain (+) green · loss (−) red.",
       rules7: "<b>Market-cap sort</b> — the list is ordered by an approximate USD market cap converted at fixed reference FX rates, highest first, and the same order applies inside every tier and country filter.",
       rules8: "<b>Update</b> — refreshed every day at 08:30 KST (23:30 UTC · 18:30 ET) from the 10 markets' regular-session closing data. Figures and ranks on this page are as of the last-updated time shown above.",
-      rules9: "<b>Engine · validation evidence</b> — v8 TrendFlow was fitted on Korean 5-year (2022–2026) and US 10-year (2017–2026) daily bars: feature z-scores and grade cut-offs were frozen on the training windows (KR 2022–2024, US 2017–2023) and verified out-of-sample on the unseen windows (KR 2025–2026, US 2024–2026). The six core features are ① close > 200-day MA ② position within the 250-day high–low range ③ 50-day MA > 200-day MA ④ 5d/20d volume ratio ⑤ 5d/20d turnover trend ⑥ today's volume ratio; their standardized mean maps to 0–100 via a sigmoid, with an 8-point penalty when price is below the 200-day MA and in the 30–60% zone of the 250-day range. Exits are fixed at target +10%, stop −10% and a 60-day maximum hold (reward/risk 1.00).",
+      rules9: "<b>Engine · validation evidence</b> — v8 TrendFlow was fitted on Korean 5-year (2022–2026) and US 10-year (2017–2026) daily bars: feature z-scores and grade cut-offs were frozen on the training windows (KR 2022–2024, US 2017–2023) and verified out-of-sample on the unseen windows (KR 2025–2026, US 2024–2026). The six core features are ① close > 200-day MA ② position within the 250-day high–low range ③ 50-day MA > 200-day MA ④ 5d/20d volume ratio ⑤ 5d/20d turnover trend ⑥ today's volume ratio; their standardized mean maps to 0–100 via a sigmoid, with an 8-point penalty when price is below the 200-day MA and in the 30–60% zone of the 250-day range. Settlement is fixed at a study upper bound of +10%, a study lower bound of −10% and a 60-day maximum observation window (reward/risk 1.00).",
       discTitle: "Important notice & disclaimer",
       discBody: "This tracking record is not a recommendation to buy or sell, nor investment advice. It objectively records and maintains reference data for verifying the accuracy of the Stocktier quantitative model and for its ongoing improvement. All investment decisions and responsibility rest with the investor."
     },
     ja: {
       eyebrow: "Track Record · フォワードテスト",
-      heroTitle: "サポート帯エントリー・シグナル フォワードテスト実績",
-      heroLead: "Stocktier Global が10市場の銘柄のうち、毎日サポート参考帯に入った銘柄を事前に定めたルールどおり記録し、終値基準で決済・集計した実績です。後から書き換えず、最初のルールとすべての結果をそのまま公開します。",
+      heroTitle: "サポート帯クオンツ研究 フォワードテスト実績",
+      heroLead: "Stocktier Global が10市場の銘柄のうち、毎日サポート参考帯に入った銘柄を事前に定めたルールどおり記録し、終値基準で決済・集計した定量参考研究（Support-Zone Study）の公開記録です。売買シグナルや投資助言ではなく、後から書き換えず最初のルールとすべての結果をそのまま公開します。",
       metaUpdated: "最終更新 {when}",
       metaBasis: "市場データ {range}",
       metaScanned: "対象 {n}銘柄",
-      banner: "{start} から毎日リアルタイムで収集・決済中（Forward Test · 終値の単一エントリー/決済 · {expire}日満了固定）",
-      kpiTotal: "追跡シグナル合計", kpiOpen: "進行中（OPEN）", kpiClosed: "決済完了", kpiWinRate: "決済勝率", kpiAvgClosed: "平均リターン（決済）", kpiAvgOpen: "平均リターン（進行中）",
+      banner: "{start} から毎日リアルタイムで収集・決済中（Forward Test · 終値ベースの単一記録・決済 · {expire}日満了固定）",
+      kpiTotal: "観察ケース合計", kpiOpen: "進行中（OPEN）", kpiClosed: "決済完了", kpiWinRate: "決済上端到達率", kpiAvgClosed: "平均リターン（決済）", kpiAvgOpen: "平均リターン（進行中）",
       uSignals: "件",
-      kpiOpenSub: "直近終値で評価", kpiOpenNone: "進行中のシグナルなし",
+      kpiWinRateAccum: "サンプル蓄積中", kpiWinRateAccumSub: "{w}勝{l}敗 · 決済{n}件 · 20件以上から比率表示", accumShort: "蓄積中",
+      kpiOpenSub: "直近終値で評価", kpiOpenNone: "進行中の観察なし",
       kpiClosedExpired: "満了", kpiWinRateSub: "WIN ÷ (WIN + LOSS) · {w}/{wl}", kpiWinRateNone: "WIN ÷ (WIN + LOSS) · 決済なし",
-      kpiAvgClosedSub: "平均利益 {w} · 平均損失 {l}", kpiAvgClosedNone: "決済シグナルなし",
-      kpiAvgOpenSub: "OPEN {n}件の評価損益", kpiAvgOpenNone: "進行中のシグナルなし",
+      kpiAvgClosedSub: "平均利益 {w} · 平均損失 {l}", kpiAvgClosedNone: "決済済みの観察なし",
+      kpiAvgOpenSub: "OPEN {n}件の評価損益", kpiAvgOpenNone: "進行中の観察なし",
       chartHeading: "国別・ティア別パフォーマンス",
       chartSub: "国・ティアのセルを押すと、下の銘柄リストがその国・ティアで絞り込まれます。",
       modeToggleAria: "グラフの表示基準",
       modeClosed: "決済完了基準", modeOpen: "進行中（OPEN）基準",
-      closedZeroNote: "決済完了したシグナルはまだ0件です。進行中（OPEN）基準を押すと件数と評価リターンを確認できます。",
-      openFallbackNote: "決済完了のシグナルがまだないため、決済完了基準では勝率・決済平均リターンを表示できません。決済が発生すると決済完了基準で確認できます。",
+      closedZeroNote: "決済完了した観察はまだ0件です。進行中（OPEN）基準を押すと件数と評価リターンを確認できます。",
+      openFallbackNote: "決済完了の観察がまだないため、決済完了基準では上端到達率・決済平均リターンを表示できません。決済が発生すると決済完了基準で確認できます。",
       chartByMarket: "国別（10市場）", chartByGrade: "ティア別（S · A · B · C）",
-      chartHint: "国セルは勝率（または OPEN 件数）と平均リターン（または評価リターン）、ティアセルは件数・リターン・勝率を数値で要約します。セルを押すと下のリストが絞り込まれます。リターンは上昇が赤・下落が青です。",
-      barWinRate: "勝率", barAvgClosed: "平均リターン", barOpenCount: "OPEN 件数", barAvgOpen: "評価リターン",
-      barShortWin: "勝率", barShortOpen: "OPEN", barShortRet: "収益",
+      chartHint: "国セルは上端到達率（または OPEN 件数）と平均リターン（または評価リターン）、ティアセルは件数・リターン・上端到達率を数値で要約します。セルを押すと下のリストが絞り込まれます。リターンは上昇が赤・下落が青です。",
+      barWinRate: "上端到達率", barAvgClosed: "平均リターン", barOpenCount: "OPEN 件数", barAvgOpen: "評価リターン",
+      barShortWin: "到達率", barShortOpen: "OPEN", barShortRet: "収益",
       rowCount: "{n}件", rowCountShort: "{n}件",
       detailsHeading: "銘柄別の詳細結果",
       detailsSub: "現在の条件：{filter} · 既定の並び：時価総額の大きい順",
       filterAll: "すべて", filterChipsAria: "銘柄フィルター", filterMarketAria: "国フィルター", filterGradeAria: "ティアフィルター", filterStatusAria: "状態フィルター",
       resetFilters: "フィルター解除",
       searchPh: "銘柄名またはティッカーで検索", searchAria: "銘柄名またはティッカーで検索", searchClear: "検索語をクリア",
-      sortLabel: "並び替え", sortMcap: "時価総額の大きい順", sortRet: "リターンの高い順", sortEntry: "新規エントリー順", sortGrade: "評価順（S→C）",
+      sortLabel: "並び替え", sortMcap: "時価総額の大きい順", sortRet: "リターンの高い順", sortEntry: "観察開始が新しい順", sortGrade: "評価順（S→C）",
       gradeN: "{g}評価",
       stOpen: "進行中", stWin: "WIN", stLoss: "LOSS", stExpired: "満了",
       listCount: "{matched}件中 {shown}件を表示 · 全{all}件",
       emptyNoMatch: "条件に合うシグナルがありません。検索語やフィルターを変更してください。",
       moreBtn: "さらに表示（残り {n}件）",
-      cardEntry: "エントリー", cardExit: "決済", cardOpenNow: "進行中", cardHeld: "保有 {d}日",
-      cardNow: "現在", cardExitPx: "決済", cardTarget: "目標", cardExitLine: "離脱", cardSupport: "サポート",
+      cardEntry: "観察開始", cardExit: "決済", cardOpenNow: "進行中", cardHeld: "経過 {d}日",
+      cardNow: "現在", cardExitPx: "決済", cardTarget: "基準上限", cardExitLine: "基準下限", cardSupport: "サポート参考帯",
       cardMcap: "時価総額 ≈{v}", cardOpenBoard: "ティアボードで見る →", cardBoard: "ティアボード",
       loading: "データを読み込み中…", loadError: "データを読み込めませんでした。しばらくして再試行してください。", retry: "再試行",
       rulesTitle: "算出基準・注意事項",
-      rules1: "<b>エントリー</b> — v8 TrendFlow で格付けした普通株（上場120営業日以上）の終値がサポート参考帯（support_min〜support_max）内に入った銘柄をエントリー・シグナルとして記録します。エントリー価格＝その日の終値 · 目標＝終値×1.10（+10%） · 損切り＝終値×0.90（−10%）。",
-      rules2: "<b>決済</b> — 終値 ≥ 目標値（終値×1.10）→ WIN、終値 ≤ 損切り線（終値×0.90）→ LOSS、エントリーから最大保有60日経過 → EXPIRED。すべて終値基準で、エントリー当日のデータでは決済しません。",
-      rules3: "<b>重複なし</b> — 同じ銘柄が OPEN の間は再エントリーせず、決済された当日も再エントリーしません。",
-      rules4: "<b>リターン</b> — （決済値または現在値 − エントリー価格）÷ エントリー価格 × 100。通貨に関係なく％で比較します。",
-      rules5: "<b>勝率・平均</b> — 決済勝率 = WIN ÷ (WIN + LOSS) × 100（EXPIRED は除外）。決済平均リターンは WIN・LOSS・EXPIRED の実現リターン平均、進行中平均リターンは OPEN シグナルの評価リターン平均です。",
+      rules1: "<b>観察開始</b> — v8 TrendFlow で格付けした普通株（上場120営業日以上）の終値がサポート参考帯（support_min〜support_max）内に入った銘柄を、公開クオンツ研究（Support-Zone Study）の観察記録として登録します。研究基準価格＝その日の終値 · 研究基準上限＝終値×1.10（+10%） · 研究基準下限＝終値×0.90（−10%）。売買シグナル・推奨ではありません。",
+      rules2: "<b>決済</b> — 終値 ≥ 研究基準上限（終値×1.10）→ WIN、終値 ≤ 研究基準下限（終値×0.90）→ LOSS、観察開始から最大観察期間60日経過 → EXPIRED。すべて終値基準で、観察開始当日のデータでは決済しません。",
+      rules3: "<b>重複なし</b> — 同じ銘柄が OPEN の間は再観察せず、決済された当日も再観察しません。",
+      rules4: "<b>リターン</b> — （決済値または現在値 − 研究基準価格）÷ 研究基準価格 × 100。通貨に関係なく％で比較します。",
+      rules5: "<b>上端到達率・平均</b> — 決済上端到達率 = WIN ÷ (WIN + LOSS) × 100（EXPIRED は除外）。決済が20件未満のうちは比率を強調表示せず「サンプル蓄積中」と表示し、勝敗件数のみ補足として示します。決済平均リターンは WIN・LOSS・EXPIRED の実現リターン平均、進行中平均リターンは OPEN 観察の評価リターン平均です。",
       rules6: "<b>リターンの色</b> — 上昇(+) 赤・下落(−) 青。",
       rules7: "<b>時価総額順</b> — 銘柄リストは10市場の時価総額を固定参考為替レートでUSD換算した概算値の大きい順で、ティア・国フィルター内でも時価総額順に並びます。",
       rules8: "<b>更新</b> — 毎日 08:30 KST に10市場の通常取引終値データで自動更新されます。表示の数値と順位は上部の「最終更新」時点のものです。",
-      rules9: "<b>エンジン・検証根拠</b> — v8 TrendFlow は韓国5年（2022〜2026）・米国10年（2017〜2026）の日足で、学習期間（韓国 2022〜2024・米国 2017〜2023）にファクター標準化と評価境界を固定し、未見の期間（韓国 2025〜2026・米国 2024〜2026）で検証しました。6つの主要指標は ① 終値 > 200日線 ② 250日高安レンジ内の位置 ③ 50日線 > 200日線 ④ 5日/20日出来高比 ⑤ 5日/20日売買代金トレンド ⑥ 当日出来高比。標準化平均をシグモイドで0〜100点に変換し、「200日線の下＋250日位置30〜60%」には8点のペナルティを課します。決済基準は目標 +10%・損切り −10%・最大保有60日（リスクリワード 1.00）に固定しています。",
+      rules9: "<b>エンジン・検証根拠</b> — v8 TrendFlow は韓国5年（2022〜2026）・米国10年（2017〜2026）の日足で、学習期間（韓国 2022〜2024・米国 2017〜2023）にファクター標準化と評価境界を固定し、未見の期間（韓国 2025〜2026・米国 2024〜2026）で検証しました。6つの主要指標は ① 終値 > 200日線 ② 250日高安レンジ内の位置 ③ 50日線 > 200日線 ④ 5日/20日出来高比 ⑤ 5日/20日売買代金トレンド ⑥ 当日出来高比。標準化平均をシグモイドで0〜100点に変換し、「200日線の下＋250日位置30〜60%」には8点のペナルティを課します。決済基準は研究基準上限 +10%・研究基準下限 −10%・最大観察期間60日（リスクリワード 1.00）に固定しています。",
       discTitle: "投資上の注意・免責",
       discBody: "本トラッキング記録は売買の勧誘や投資助言ではありません。Stocktier のクオンツモデルの正確性の検証および継続的なモデル改善のため、参考データを客観的に記録・維持するものです。すべての投資判断と責任は投資家ご本人にあります。"
     },
     zh: {
       eyebrow: "Track Record · 前瞻测试",
-      heroTitle: "支撑区入场信号 前瞻测试成绩单",
-      heroLead: "Stocktier Global 每天按事先定好的规则，记录10个市场中收盘落入支撑参考区的标的，并以收盘价结算的全部实绩。结果不会事后修改，最初定下的规则与每一条记录都原样公开。",
+      heroTitle: "支撑区量化研究 前瞻测试成绩单",
+      heroLead: "Stocktier Global 每天按事先定好的规则，记录10个市场中收盘落入支撑参考区的标的，并以收盘价结算的定量参考研究（Support-Zone Study）公开记录。它并非交易信号或投资建议；结果不会事后修改，最初定下的规则与每一条记录都原样公开。",
       metaUpdated: "最近更新 {when}",
       metaBasis: "市场数据 {range}",
       metaScanned: "扫描 {n} 只标的",
-      banner: "自 {start} 起每天实时收集并结算（Forward Test · 收盘单一入场/离场 · {expire}天到期固定）",
-      kpiTotal: "追踪信号总数", kpiOpen: "进行中 (OPEN)", kpiClosed: "已结算", kpiWinRate: "结算胜率", kpiAvgClosed: "平均收益率（已结算）", kpiAvgOpen: "平均收益率（进行中）",
+      banner: "自 {start} 起每天实时收集并结算（Forward Test · 收盘单一记录/结算 · {expire}天到期固定）",
+      kpiTotal: "观察案例总数", kpiOpen: "进行中 (OPEN)", kpiClosed: "已结算", kpiWinRate: "结算上界达成率", kpiAvgClosed: "平均收益率（已结算）", kpiAvgOpen: "平均收益率（进行中）",
       uSignals: "条",
-      kpiOpenSub: "按最新收盘评估", kpiOpenNone: "暂无进行中信号",
+      kpiWinRateAccum: "样本积累中", kpiWinRateAccumSub: "{w}胜{l}负 · 已结算 {n} 条 · 满 20 条起显示比率", accumShort: "积累中",
+      kpiOpenSub: "按最新收盘评估", kpiOpenNone: "暂无进行中观察",
       kpiClosedExpired: "到期", kpiWinRateSub: "WIN ÷ (WIN + LOSS) · {w}/{wl}", kpiWinRateNone: "WIN ÷ (WIN + LOSS) · 暂无结算",
-      kpiAvgClosedSub: "平均盈利 {w} · 平均亏损 {l}", kpiAvgClosedNone: "暂无已结算信号",
-      kpiAvgOpenSub: "OPEN {n} 条浮动盈亏", kpiAvgOpenNone: "暂无进行中信号",
+      kpiAvgClosedSub: "平均盈利 {w} · 平均亏损 {l}", kpiAvgClosedNone: "暂无已结算观察",
+      kpiAvgOpenSub: "OPEN {n} 条浮动盈亏", kpiAvgOpenNone: "暂无进行中观察",
       chartHeading: "按国家 · 等级业绩",
       chartSub: "点击国家或等级格子，下方个股列表会立即按该国家或等级筛选。",
       modeToggleAria: "图表显示口径",
       modeClosed: "已结算口径", modeOpen: "进行中 (OPEN) 口径",
-      closedZeroNote: "已结算信号仍为 0 条。点击“进行中 (OPEN)”口径即可查看数量与评估收益率。",
-      openFallbackNote: "暂无已结算信号，已结算口径下暂无法显示胜率与平均收益率。出现结算后可在已结算口径中查看。",
+      closedZeroNote: "已结算观察仍为 0 条。点击“进行中 (OPEN)”口径即可查看数量与评估收益率。",
+      openFallbackNote: "暂无已结算观察，已结算口径下暂无法显示上界达成率与平均收益率。出现结算后可在已结算口径中查看。",
       chartByMarket: "按国家（10个市场）", chartByGrade: "按等级（S · A · B · C）",
-      chartHint: "国家格子以紧凑条形显示胜率（或 OPEN 数量）与平均收益率（或评估收益率）；等级格子以数字概括数量、收益率与胜率。点击格子即可筛选下方列表。收益率上涨为红色、下跌为蓝色。",
-      barWinRate: "胜率", barAvgClosed: "平均收益率", barOpenCount: "OPEN 数量", barAvgOpen: "评估收益率",
-      barShortWin: "胜率", barShortOpen: "OPEN", barShortRet: "收益",
+      chartHint: "国家格子以紧凑条形显示上界达成率（或 OPEN 数量）与平均收益率（或评估收益率）；等级格子以数字概括数量、收益率与上界达成率。点击格子即可筛选下方列表。收益率上涨为红色、下跌为蓝色。",
+      barWinRate: "上界达成率", barAvgClosed: "平均收益率", barOpenCount: "OPEN 数量", barAvgOpen: "评估收益率",
+      barShortWin: "达成率", barShortOpen: "OPEN", barShortRet: "收益",
       rowCount: "{n}条", rowCountShort: "{n}条",
       detailsHeading: "个股明细结果",
       detailsSub: "当前条件：{filter} · 默认排序：总市值从高到低",
       filterAll: "全部", filterChipsAria: "个股筛选", filterMarketAria: "国家筛选", filterGradeAria: "等级筛选", filterStatusAria: "状态筛选",
       resetFilters: "重置筛选",
       searchPh: "搜索名称或代码", searchAria: "按标的名称或代码搜索", searchClear: "清除搜索词",
-      sortLabel: "排序", sortMcap: "总市值从高到低", sortRet: "收益率从高到低", sortEntry: "最新入场优先", sortGrade: "等级 (S→C)",
+      sortLabel: "排序", sortMcap: "总市值从高到低", sortRet: "收益率从高到低", sortEntry: "最新观察优先", sortGrade: "等级 (S→C)",
       gradeN: "{g}级",
       stOpen: "进行中", stWin: "WIN", stLoss: "LOSS", stExpired: "到期",
       listCount: "显示 {shown}/{matched} 条 · 共 {all} 条",
       emptyNoMatch: "没有符合条件的信号，请调整搜索词或筛选。",
       moreBtn: "显示更多（剩余 {n} 条）",
-      cardEntry: "入场", cardExit: "离场", cardOpenNow: "进行中", cardHeld: "持有 {d}天",
-      cardNow: "现价", cardExitPx: "结算", cardTarget: "目标", cardExitLine: "离场", cardSupport: "支撑",
+      cardEntry: "观察起点", cardExit: "结算", cardOpenNow: "进行中", cardHeld: "已经历 {d}天",
+      cardNow: "现价", cardExitPx: "结算", cardTarget: "基准上限", cardExitLine: "基准下限", cardSupport: "支撑参考区",
       cardMcap: "总市值 ≈{v}", cardOpenBoard: "在分级看板查看 →", cardBoard: "分级看板",
       loading: "正在加载数据…", loadError: "数据加载失败，请稍后重试。", retry: "重试",
       rulesTitle: "计算规则与注意事项",
-      rules1: "<b>入场</b> — 以 v8 TrendFlow 评级的普通股（上市满120个交易日）当日收盘价落入支撑参考区（support_min ~ support_max）即记为入场信号。入场价 = 当日收盘价 · 目标 = 收盘价 × 1.10（+10%） · 止损 = 收盘价 × 0.90（−10%）。",
-      rules2: "<b>离场</b> — 收盘 ≥ 目标价（收盘价 × 1.10）→ WIN；收盘 ≤ 止损价（收盘价 × 0.90）→ LOSS；入场后最长持有满60天 → EXPIRED。均以收盘价结算，入场当日的数据不作结算。",
-      rules3: "<b>不重复</b> — 同一标的在 OPEN 期间不会再次入场，结算当日也不会重新入场。",
-      rules4: "<b>收益率</b> — （结算价或现价 − 入场价）÷ 入场价 × 100，不受货币影响，统一以 % 比较。",
-      rules5: "<b>胜率·平均</b> — 结算胜率 = WIN ÷ (WIN + LOSS) × 100（不含 EXPIRED）。结算平均收益率为 WIN·LOSS·EXPIRED 已实现收益率的平均；进行中平均收益率为 OPEN 信号浮动收益率的平均。",
+      rules1: "<b>观察起点</b> — 以 v8 TrendFlow 评级的普通股（上市满120个交易日）当日收盘价落入支撑参考区（support_min ~ support_max）即记为公开量化研究（Support-Zone Study）的观察记录（并非交易信号或推荐）。研究基准价 = 当日收盘价 · 研究基准上限 = 收盘价 × 1.10（+10%） · 研究基准下限 = 收盘价 × 0.90（−10%）。",
+      rules2: "<b>结算</b> — 收盘 ≥ 研究基准上限（收盘价 × 1.10）→ WIN；收盘 ≤ 研究基准下限（收盘价 × 0.90）→ LOSS；观察起点后最长观察期满60天 → EXPIRED。均以收盘价结算，观察起点当日的数据不作结算。",
+      rules3: "<b>不重复</b> — 同一标的在 OPEN 期间不会再次记录，结算当日也不会重新记录。",
+      rules4: "<b>收益率</b> — （结算价或现价 − 研究基准价）÷ 研究基准价 × 100，不受货币影响，统一以 % 比较。",
+      rules5: "<b>上界达成率·平均</b> — 结算上界达成率 = WIN ÷ (WIN + LOSS) × 100（不含 EXPIRED）。已结算不足 20 条时不突出显示比率，而是标为“样本积累中”，仅以小字辅注胜负条数。结算平均收益率为 WIN·LOSS·EXPIRED 已实现收益率的平均；进行中平均收益率为 OPEN 观察浮动收益率的平均。",
       rules6: "<b>收益率颜色</b> — 上涨(+) 红色 · 下跌(−) 蓝色。",
       rules7: "<b>总市值排序</b> — 个股列表按10个市场总市值以固定参考汇率折算为美元的近似值从高到低排列，在等级·国家筛选内同样按总市值排序。",
       rules8: "<b>更新</b> — 每天 08:30 KST 自动以10个市场常规交易收盘数据更新。页面数值与排名均以上方“最近更新”时间为准。",
-      rules9: "<b>引擎与验证依据</b> — v8 TrendFlow 以韩国5年（2022~2026）与美国10年（2017~2026）日线为数据，在训练区间（韩国 2022~2024、美国 2017~2023）固定因子标准化与等级门槛，并在未见区间（韩国 2025~2026、美国 2024~2026）做样本外验证。六大核心指标为 ① 收盘 > 200日均线 ② 250日高低区间内位置 ③ 50日均线 > 200日均线 ④ 5日/20日成交量比 ⑤ 5日/20日成交额趋势 ⑥ 当日成交量比；将标准化均值经 sigmoid 映射为 0~100 分，并在“200日均线下方且250日位置30~60%”时扣 8 分。离场标准固定为目标 +10%、止损 −10%、最长持有 60 天（盈亏比 1.00）。",
+      rules9: "<b>引擎与验证依据</b> — v8 TrendFlow 以韩国5年（2022~2026）与美国10年（2017~2026）日线为数据，在训练区间（韩国 2022~2024、美国 2017~2023）固定因子标准化与等级门槛，并在未见区间（韩国 2025~2026、美国 2024~2026）做样本外验证。六大核心指标为 ① 收盘 > 200日均线 ② 250日高低区间内位置 ③ 50日均线 > 200日均线 ④ 5日/20日成交量比 ⑤ 5日/20日成交额趋势 ⑥ 当日成交量比；将标准化均值经 sigmoid 映射为 0~100 分，并在“200日均线下方且250日位置30~60%”时扣 8 分。结算标准固定为研究基准上限 +10%、研究基准下限 −10%、最长观察期 60 天（盈亏比 1.00）。",
       discTitle: "投资提示与免责声明",
       discBody: "本追踪记录不构成买入·卖出邀约或投资建议，而是为了验证 Stocktier 量化模型的准确性并持续改进模型，客观地记录与维护参考数据。所有投资判断与责任均由投资者本人承担。"
     },
     id: {
       eyebrow: "Rekam Jejak · Uji Maju",
-      heroTitle: "Rekam Jejak Uji Maju Sinyal Masuk Zona Support",
-      heroLead: "Setiap hari perdagangan, Stocktier Global mencatat saham di 10 pasar yang harga penutupannya masuk ke zona support, lalu menyelesaikan setiap sinyal pada harga penutupan dengan aturan yang sudah ditetapkan di awal. Tidak ada yang diubah setelahnya — aturan awal dan seluruh hasil dipublikasikan apa adanya.",
+      heroTitle: "Rekam Jejak Uji Maju Studi Kuantitatif Zona Support",
+      heroLead: "Setiap hari perdagangan, Stocktier Global mencatat saham di 10 pasar yang harga penutupannya masuk ke zona support, lalu menyelesaikan setiap observasi pada harga penutupan dengan aturan yang sudah ditetapkan di awal. Ini adalah studi referensi kuantitatif (Support-Zone Study), bukan sinyal trading atau nasihat investasi. Tidak ada yang diubah setelahnya — aturan awal dan seluruh hasil dipublikasikan apa adanya.",
       metaUpdated: "Pembaruan terakhir {when}",
       metaBasis: "Data pasar {range}",
       metaScanned: "{n} saham dipindai",
-      banner: "Dikumpulkan dan diselesaikan secara real-time setiap hari sejak {start} (Forward Test · satu entri/keluar di harga penutupan · kedaluwarsa {expire} hari tetap)",
-      kpiTotal: "Total sinyal dilacak", kpiOpen: "Berjalan (OPEN)", kpiClosed: "Selesai", kpiWinRate: "Rasio menang selesai", kpiAvgClosed: "Rata-rata return (selesai)", kpiAvgOpen: "Rata-rata return (berjalan)",
-      uSignals: "sinyal",
-      kpiOpenSub: "Dinilai pada penutupan terbaru", kpiOpenNone: "Tidak ada sinyal berjalan",
+      banner: "Dikumpulkan dan diselesaikan secara real-time setiap hari sejak {start} (Forward Test · satu catatan/penyelesaian di harga penutupan · kedaluwarsa {expire} hari tetap)",
+      kpiTotal: "Total observasi", kpiOpen: "Berjalan (OPEN)", kpiClosed: "Selesai", kpiWinRate: "Rasio capai batas atas (selesai)", kpiAvgClosed: "Rata-rata return (selesai)", kpiAvgOpen: "Rata-rata return (berjalan)",
+      uSignals: "observasi",
+      kpiWinRateAccum: "Mengumpulkan sampel", kpiWinRateAccumSub: "{w}M–{l}K · {n} selesai · rasio tampil mulai 20 selesai", accumShort: "Menyusun",
+      kpiOpenSub: "Dinilai pada penutupan terbaru", kpiOpenNone: "Tidak ada observasi berjalan",
       kpiClosedExpired: "Kedaluwarsa", kpiWinRateSub: "WIN ÷ (WIN + LOSS) · {w}/{wl}", kpiWinRateNone: "WIN ÷ (WIN + LOSS) · belum ada selesai",
-      kpiAvgClosedSub: "Rata-rata untung {w} · rata-rata rugi {l}", kpiAvgClosedNone: "Belum ada sinyal selesai",
-      kpiAvgOpenSub: "OPEN {n} dinilai", kpiAvgOpenNone: "Tidak ada sinyal berjalan",
+      kpiAvgClosedSub: "Rata-rata untung {w} · rata-rata rugi {l}", kpiAvgClosedNone: "Belum ada observasi selesai",
+      kpiAvgOpenSub: "OPEN {n} dinilai", kpiAvgOpenNone: "Tidak ada observasi berjalan",
       chartHeading: "Kinerja per negara & tier",
       chartSub: "Ketuk sel negara atau tier untuk menyaring daftar saham di bawah berdasarkan negara atau tier tersebut.",
       modeToggleAria: "Dasar tampilan grafik",
       modeClosed: "Hasil selesai", modeOpen: "Dasar berjalan (OPEN)",
-      closedZeroNote: "Belum ada sinyal yang selesai (0). Pilih dasar Berjalan (OPEN) untuk melihat jumlah dan return evaluasi.",
-      openFallbackNote: "Belum ada sinyal selesai, jadi rasio menang dan rata-rata return selesai belum tersedia pada dasar Hasil selesai. Setelah ada sinyal yang selesai, pilih Hasil selesai untuk melihatnya.",
+      closedZeroNote: "Belum ada observasi yang selesai (0). Pilih dasar Berjalan (OPEN) untuk melihat jumlah dan return evaluasi.",
+      openFallbackNote: "Belum ada observasi selesai, jadi rasio capai batas atas dan rata-rata return selesai belum tersedia pada dasar Hasil selesai. Setelah ada observasi yang selesai, pilih Hasil selesai untuk melihatnya.",
       chartByMarket: "Per negara (10 pasar)", chartByGrade: "Per tier (S · A · B · C)",
-      chartHint: "Sel negara menampilkan rasio menang (atau jumlah OPEN) dan rata-rata (atau evaluasi) return dalam batang ringkas; sel tier merangkum jumlah, return, dan rasio menang dalam angka. Ketuk sel untuk menyaring daftar di bawah. Return naik berwarna merah, turun berwarna biru.",
-      barWinRate: "Rasio menang", barAvgClosed: "Rata-rata return", barOpenCount: "Jumlah OPEN", barAvgOpen: "Return evaluasi",
-      barShortWin: "Menang", barShortOpen: "OPEN", barShortRet: "Return",
-      rowCount: "{n} sinyal", rowCountShort: "{n}",
+      chartHint: "Sel negara menampilkan rasio capai batas atas (atau jumlah OPEN) dan rata-rata (atau evaluasi) return dalam batang ringkas; sel tier merangkum jumlah, return, dan rasio capai batas atas dalam angka. Ketuk sel untuk menyaring daftar di bawah. Return naik berwarna merah, turun berwarna biru.",
+      barWinRate: "Rasio capai batas atas", barAvgClosed: "Rata-rata return", barOpenCount: "Jumlah OPEN", barAvgOpen: "Return evaluasi",
+      barShortWin: "Capai", barShortOpen: "OPEN", barShortRet: "Return",
+      rowCount: "{n} observasi", rowCountShort: "{n}",
       detailsHeading: "Hasil per saham",
       detailsSub: "Filter saat ini: {filter} · urutan bawaan: kap. pasar dari terbesar",
       filterAll: "Semua", filterChipsAria: "Filter saham", filterMarketAria: "Filter negara", filterGradeAria: "Filter tier", filterStatusAria: "Filter status",
       resetFilters: "Reset filter",
       searchPh: "Cari nama atau ticker", searchAria: "Cari berdasarkan nama saham atau ticker", searchClear: "Hapus pencarian",
-      sortLabel: "Urutkan", sortMcap: "Kap. pasar (besar → kecil)", sortRet: "Return (tinggi → rendah)", sortEntry: "Entri terbaru", sortGrade: "Tier (S→C)",
+      sortLabel: "Urutkan", sortMcap: "Kap. pasar (besar → kecil)", sortRet: "Return (tinggi → rendah)", sortEntry: "Mulai terbaru", sortGrade: "Tier (S→C)",
       gradeN: "Tier {g}",
       stOpen: "Berjalan", stWin: "WIN", stLoss: "LOSS", stExpired: "Kedaluwarsa",
       listCount: "Menampilkan {shown} dari {matched} hasil · total {all}",
-      emptyNoMatch: "Tidak ada sinyal yang cocok. Coba ubah kata kunci atau filter.",
+      emptyNoMatch: "Tidak ada observasi yang cocok. Coba ubah kata kunci atau filter.",
       moreBtn: "Tampilkan lebih banyak (sisa {n})",
-      cardEntry: "Masuk", cardExit: "Keluar", cardOpenNow: "Berjalan", cardHeld: "Tahan {d} hari",
-      cardNow: "kini", cardExitPx: "keluar", cardTarget: "Target", cardExitLine: "Exit", cardSupport: "Support",
+      cardEntry: "Mulai", cardExit: "Selesai", cardOpenNow: "Berjalan", cardHeld: "Berjalan {d} hari",
+      cardNow: "kini", cardExitPx: "selesai", cardTarget: "Batas atas", cardExitLine: "Batas bawah", cardSupport: "Zona support",
       cardMcap: "Kap. pasar ≈{v}", cardOpenBoard: "Lihat di papan tier →", cardBoard: "Papan tier",
       loading: "Memuat data…", loadError: "Gagal memuat data. Silakan coba lagi sebentar lagi.", retry: "Coba lagi",
       rulesTitle: "Dasar perhitungan & catatan",
-      rules1: "<b>Masuk</b> — saham biasa (tercatat ≥120 sesi) berperingkat v8 TrendFlow yang harga penutupannya berada di dalam zona support (support_min–support_max) dicatat sebagai sinyal masuk. Harga masuk = penutupan hari itu · target = penutupan × 1.10 (+10%) · stop = penutupan × 0.90 (−10%).",
-      rules2: "<b>Keluar</b> — penutupan ≥ target (penutupan × 1.10) → WIN; penutupan ≤ garis stop (penutupan × 0.90) → LOSS; 60 hari setelah masuk (maksimum) → EXPIRED. Semua diselesaikan pada harga penutupan, dan data hari masuk tidak dipakai untuk penyelesaian.",
-      rules3: "<b>Tidak ganda</b> — saham yang sama tidak dimasukkan lagi selama OPEN, maupun pada hari yang sama saat diselesaikan.",
-      rules4: "<b>Return</b> — (harga keluar atau harga terkini − harga masuk) ÷ harga masuk × 100, dibandingkan dalam % tanpa memandang mata uang.",
-      rules5: "<b>Rasio menang · rata-rata</b> — rasio menang = WIN ÷ (WIN + LOSS) × 100 (EXPIRED tidak dihitung). Rata-rata return selesai adalah rata-rata return terealisasi WIN·LOSS·EXPIRED; rata-rata return berjalan adalah rata-rata return terkini sinyal OPEN.",
+      rules1: "<b>Mulai observasi</b> — saham biasa (tercatat ≥120 sesi) berperingkat v8 TrendFlow yang harga penutupannya berada di dalam zona support (support_min–support_max) dicatat sebagai observasi studi referensi kuantitatif (Support-Zone Study), bukan sinyal trading atau rekomendasi. Harga dasar studi = penutupan hari itu · batas atas studi = penutupan × 1.10 (+10%) · batas bawah studi = penutupan × 0.90 (−10%).",
+      rules2: "<b>Penyelesaian</b> — penutupan ≥ batas atas studi (penutupan × 1.10) → WIN; penutupan ≤ batas bawah studi (penutupan × 0.90) → LOSS; 60 hari setelah mulai (jendela observasi maksimum) → EXPIRED. Semua diselesaikan pada harga penutupan, dan data hari mulai tidak dipakai untuk penyelesaian.",
+      rules3: "<b>Tidak ganda</b> — saham yang sama tidak dicatat lagi selama OPEN, maupun pada hari yang sama saat diselesaikan.",
+      rules4: "<b>Return</b> — (harga penyelesaian atau harga terkini − harga dasar studi) ÷ harga dasar studi × 100, dibandingkan dalam % tanpa memandang mata uang.",
+      rules5: "<b>Rasio capai batas atas · rata-rata</b> — rasio capai batas atas = WIN ÷ (WIN + LOSS) × 100 (EXPIRED tidak dihitung). Jika observasi selesai kurang dari 20, rasio tidak ditampilkan sebagai angka utama melainkan ditandai “Mengumpulkan sampel” dengan jumlah menang/kalah sebagai catatan kecil. Rata-rata return selesai adalah rata-rata return terealisasi WIN·LOSS·EXPIRED; rata-rata return berjalan adalah rata-rata return terkini observasi OPEN.",
       rules6: "<b>Warna return</b> — naik (+) merah · turun (−) biru.",
       rules7: "<b>Urutan kap. pasar</b> — daftar diurutkan berdasarkan perkiraan kap. pasar dalam USD (dikonversi dengan kurs referensi tetap) dari terbesar, dan berlaku juga di dalam filter tiap tier dan pasar.",
       rules8: "<b>Pembaruan</b> — diperbarui setiap hari pukul 08.30 KST dari data penutupan sesi reguler 10 pasar. Angka dan peringkat di halaman ini sesuai waktu terbaru di atas.",
-      rules9: "<b>Mesin · dasar validasi</b> — v8 TrendFlow dilatih dengan data harian Korea 5 tahun (2022–2026) dan AS 10 tahun (2017–2026): standardisasi fitur dan batas peringkat dibekukan pada periode latih (KR 2022–2024, AS 2017–2023) lalu diuji out-of-sample pada periode yang belum pernah dilihat (KR 2025–2026, AS 2024–2026). Enam fitur inti: ① penutupan > MA 200 hari ② posisi dalam rentang 250 hari ③ MA 50 > MA 200 ④ rasio volume 5/20 hari ⑤ tren nilai transaksi 5/20 hari ⑥ rasio volume hari ini. Rata-rata terstandardisasi dipetakan ke 0–100 dengan sigmoid dan penalti 8 poin saat harga di bawah MA 200 hari dan di zona 30–60% rentang 250 hari. Aturan keluar tetap: target +10%, stop −10%, maksimal 60 hari (risiko/return 1.00).",
+      rules9: "<b>Mesin · dasar validasi</b> — v8 TrendFlow dilatih dengan data harian Korea 5 tahun (2022–2026) dan AS 10 tahun (2017–2026): standardisasi fitur dan batas peringkat dibekukan pada periode latih (KR 2022–2024, AS 2017–2023) lalu diuji out-of-sample pada periode yang belum pernah dilihat (KR 2025–2026, AS 2024–2026). Enam fitur inti: ① penutupan > MA 200 hari ② posisi dalam rentang 250 hari ③ MA 50 > MA 200 ④ rasio volume 5/20 hari ⑤ tren nilai transaksi 5/20 hari ⑥ rasio volume hari ini. Rata-rata terstandardisasi dipetakan ke 0–100 dengan sigmoid dan penalti 8 poin saat harga di bawah MA 200 hari dan di zona 30–60% rentang 250 hari. Aturan penyelesaian tetap: batas atas studi +10%, batas bawah studi −10%, maksimal 60 hari (risiko/return 1.00).",
       discTitle: "Perhatian investasi & penyangkalan",
       discBody: "Catatan pelacakan ini bukan ajakan untuk membeli atau menjual, dan bukan nasihat investasi. Catatan ini secara objektif merekam dan memelihara data referensi untuk memverifikasi akurasi model kuantitatif Stocktier serta perbaikan model secara berkelanjutan. Semua keputusan dan tanggung jawab investasi ada pada investor sendiri."
     }
@@ -927,6 +934,9 @@
     var gsub = GRADES.map(function (g) { return g + " " + ((bg[g] || {}).total || 0); }).join(" · ");
     var wl = (o.win || 0) + (o.loss || 0);
     var winRateVal = (o.win_rate === null || o.win_rate === undefined) ? "–" : Number(o.win_rate).toFixed(1) + "%";
+    var winSmall = wl < SMALL_SAMPLE;
+    var winValHtml = winSmall ? esc(t("kpiWinRateAccum")) : esc(winRateVal);
+    var winSub = wl === 0 ? t("kpiWinRateNone") : (winSmall ? t("kpiWinRateAccumSub", { w: o.win || 0, l: o.loss || 0, n: wl }) : t("kpiWinRateSub", { w: o.win || 0, wl: wl }));
     var avgC = o.avg_return_closed;
     var avgCTxt = (avgC === null || avgC === undefined) ? "–" : pctStr(avgC);
     var avgCCls = (avgC === null || avgC === undefined) ? "" : " " + retCls(avgC);
@@ -939,7 +949,7 @@
       kpiCard(t("kpiTotal"), String(o.total || 0) + unit, gsub, "") +
       kpiCard(t("kpiOpen"), String(o.open || 0) + unit, o.open ? t("kpiOpenSub") : t("kpiOpenNone"), "") +
       kpiCard(t("kpiClosed"), String(o.closed || 0) + unit, "WIN " + (o.win || 0) + " · LOSS " + (o.loss || 0) + " · " + t("kpiClosedExpired") + " " + (o.expired || 0), "") +
-      kpiCard(t("kpiWinRate"), winRateVal, wl ? t("kpiWinRateSub", { w: o.win || 0, wl: wl }) : t("kpiWinRateNone"), "") +
+      kpiCard(t("kpiWinRate"), winValHtml, winSub, winSmall ? " accum" : "") +
       kpiCard(t("kpiAvgClosed"), avgCTxt, avgCSub, avgCCls) +
       kpiCard(t("kpiAvgOpen"), avgOTxt, o.open ? t("kpiAvgOpenSub", { n: o.open }) : t("kpiAvgOpenNone"), avgOCls);
   }
@@ -979,10 +989,12 @@
       aria1 = t("barOpenCount") + " " + n1;
     } else {
       var hasA = aVal !== null && aVal !== undefined && !isNaN(aVal);
-      var w1c = hasA ? Math.max(0, Math.min(100, Number(aVal))) : 0;
+      var wlCell = (st.win || 0) + (st.loss || 0);
+      var smallCell = hasA && wlCell < SMALL_SAMPLE;
+      var w1c = (hasA && !smallCell) ? Math.max(0, Math.min(100, Number(aVal))) : 0;
       bar1 = '<span class="tr-mtrack"><span class="tr-mfill gold" style="width:' + w1c.toFixed(1) + '%"></span></span>';
-      val1 = '<span class="tr-mm-v">' + rateTxt(aVal) + '</span>';
-      aria1 = t("barWinRate") + " " + rateTxt(aVal);
+      val1 = '<span class="tr-mm-v">' + (smallCell ? esc(t("accumShort")) : rateTxt(aVal)) + '</span>';
+      aria1 = t("barWinRate") + " " + (smallCell ? t("accumShort") + " (" + wlCell + ")" : rateTxt(aVal));
     }
     var hasR = retVal !== null && retVal !== undefined && !isNaN(retVal);
     var rn = hasR ? Number(retVal) : 0;
@@ -1010,8 +1022,10 @@
       sub = "OPEN " + t("rowCountShort", { n: op });
       ariaSub = t("barOpenCount") + " " + op;
     } else {
-      sub = t("barShortWin") + " " + rateTxt(winRate);
-      ariaSub = t("barWinRate") + " " + rateTxt(winRate);
+      var wlT = (st.win || 0) + (st.loss || 0);
+      var smallT = (winRate !== null && winRate !== undefined && !isNaN(winRate)) && wlT < SMALL_SAMPLE;
+      sub = t("barShortWin") + " " + (smallT ? t("accumShort") + " " + wlT : rateTxt(winRate));
+      ariaSub = t("barWinRate") + " " + (smallT ? t("accumShort") + " (" + wlT + ")" : rateTxt(winRate));
     }
     var ariaRet = (openMode ? t("barAvgOpen") : t("barAvgClosed")) + " " + (hasR ? pctStr(retVal) : "–");
     return '<button type="button" class="tr-tcell' + (S.grade === g ? " on" : "") + '" data-dim="grade" data-v="' + g + '" aria-pressed="' + (S.grade === g ? "true" : "false") + '" aria-label="' + esc(label + " · " + countTxt + " · " + ariaSub + " · " + ariaRet) + '">' +
