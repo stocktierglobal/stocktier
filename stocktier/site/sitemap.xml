@@ -139,6 +139,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://stocktierglobal.com/etf/calculator/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
     <loc>https://stocktierglobal.com/etf/us/TBT/</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
@@ -1645,7 +1651,19 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://stocktierglobal.com/etf/kr/153130/</loc>
+    <loc>https://stocktierglobal.com/etf/kr/409820/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://stocktierglobal.com/etf/kr/225040/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://stocktierglobal.com/etf/kr/357870/</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
@@ -1657,7 +1675,7 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://stocktierglobal.com/etf/kr/409820/</loc>
+    <loc>https://stocktierglobal.com/etf/kr/423160/</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
@@ -1675,31 +1693,7 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://stocktierglobal.com/etf/kr/139320/</loc>
-    <lastmod>2026-12-28</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://stocktierglobal.com/etf/kr/114800/</loc>
-    <lastmod>2026-12-28</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://stocktierglobal.com/etf/kr/423160/</loc>
-    <lastmod>2026-12-28</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://stocktierglobal.com/etf/kr/357870/</loc>
-    <lastmod>2026-12-28</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://stocktierglobal.com/etf/kr/251340/</loc>
+    <loc>https://stocktierglobal.com/etf/kr/459580/</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
@@ -1717,7 +1711,19 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://stocktierglobal.com/etf/kr/459580/</loc>
+    <loc>https://stocktierglobal.com/etf/kr/153130/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://stocktierglobal.com/etf/kr/251340/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://stocktierglobal.com/etf/kr/446720/</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
@@ -1729,25 +1735,13 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://stocktierglobal.com/etf/kr/462330/</loc>
+    <loc>https://stocktierglobal.com/etf/kr/114800/</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://stocktierglobal.com/etf/kr/314250/</loc>
-    <lastmod>2026-12-28</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://stocktierglobal.com/etf/kr/261220/</loc>
-    <lastmod>2026-12-28</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://stocktierglobal.com/etf/kr/214980/</loc>
+    <loc>https://stocktierglobal.com/etf/kr/385540/</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
@@ -1765,7 +1759,7 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://stocktierglobal.com/etf/kr/385540/</loc>
+    <loc>https://stocktierglobal.com/etf/kr/314250/</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
@@ -1777,37 +1771,19 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://stocktierglobal.com/etf/kr/360200/</loc>
+    <loc>https://stocktierglobal.com/etf/kr/458730/</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://stocktierglobal.com/etf/kr/091180/</loc>
+    <loc>https://stocktierglobal.com/etf/kr/214980/</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://stocktierglobal.com/etf/kr/446720/</loc>
-    <lastmod>2026-12-28</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://stocktierglobal.com/etf/kr/144600/</loc>
-    <lastmod>2026-12-28</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://stocktierglobal.com/etf/kr/0091P0/</loc>
-    <lastmod>2026-12-28</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://stocktierglobal.com/etf/kr/233740/</loc>
+    <loc>https://stocktierglobal.com/etf/kr/261220/</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
@@ -1819,13 +1795,13 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://stocktierglobal.com/etf/kr/494310/</loc>
+    <loc>https://stocktierglobal.com/etf/kr/091180/</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://stocktierglobal.com/etf/kr/463250/</loc>
+    <loc>https://stocktierglobal.com/etf/kr/360200/</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
@@ -1837,73 +1813,19 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://stocktierglobal.com/etf/kr/458730/</loc>
+    <loc>https://stocktierglobal.com/etf/kr/494310/</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://stocktierglobal.com/etf/kr/0080G0/</loc>
+    <loc>https://stocktierglobal.com/etf/kr/0091P0/</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://stocktierglobal.com/etf/kr/152100/</loc>
-    <lastmod>2026-12-28</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://stocktierglobal.com/etf/kr/225040/</loc>
-    <lastmod>2026-12-28</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://stocktierglobal.com/etf/kr/0072R0/</loc>
-    <lastmod>2026-12-28</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://stocktierglobal.com/etf/kr/148020/</loc>
-    <lastmod>2026-12-28</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://stocktierglobal.com/etf/kr/434730/</loc>
-    <lastmod>2026-12-28</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://stocktierglobal.com/etf/kr/379800/</loc>
-    <lastmod>2026-12-28</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://stocktierglobal.com/etf/kr/295040/</loc>
-    <lastmod>2026-12-28</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://stocktierglobal.com/etf/kr/360750/</loc>
-    <lastmod>2026-12-28</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://stocktierglobal.com/etf/kr/486290/</loc>
-    <lastmod>2026-12-28</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://stocktierglobal.com/etf/kr/421320/</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
@@ -1921,31 +1843,79 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://stocktierglobal.com/etf/kr/462330/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://stocktierglobal.com/etf/kr/294400/</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://stocktierglobal.com/etf/kr/449450/</loc>
+    <loc>https://stocktierglobal.com/etf/kr/295040/</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://stocktierglobal.com/etf/kr/494670/</loc>
+    <loc>https://stocktierglobal.com/etf/kr/233740/</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://stocktierglobal.com/etf/kr/364970/</loc>
+    <loc>https://stocktierglobal.com/etf/kr/411060/</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://stocktierglobal.com/etf/kr/069500/</loc>
+    <loc>https://stocktierglobal.com/etf/kr/148020/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://stocktierglobal.com/etf/kr/486290/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://stocktierglobal.com/etf/kr/463250/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://stocktierglobal.com/etf/kr/144600/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://stocktierglobal.com/etf/kr/379800/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://stocktierglobal.com/etf/kr/139320/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://stocktierglobal.com/etf/kr/0080G0/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://stocktierglobal.com/etf/kr/360750/</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
@@ -1957,7 +1927,31 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://stocktierglobal.com/etf/kr/305720/</loc>
+    <loc>https://stocktierglobal.com/etf/kr/237350/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://stocktierglobal.com/etf/kr/469070/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://stocktierglobal.com/etf/kr/0072R0/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://stocktierglobal.com/etf/kr/434730/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://stocktierglobal.com/etf/kr/494670/</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
@@ -1969,37 +1963,19 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://stocktierglobal.com/etf/kr/237350/</loc>
+    <loc>https://stocktierglobal.com/etf/kr/069500/</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://stocktierglobal.com/etf/kr/396500/</loc>
+    <loc>https://stocktierglobal.com/etf/kr/278540/</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://stocktierglobal.com/etf/kr/278530/</loc>
-    <lastmod>2026-12-28</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://stocktierglobal.com/etf/kr/091160/</loc>
-    <lastmod>2026-12-28</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://stocktierglobal.com/etf/kr/476800/</loc>
-    <lastmod>2026-12-28</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://stocktierglobal.com/etf/kr/161510/</loc>
+    <loc>https://stocktierglobal.com/etf/kr/364970/</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
@@ -2011,7 +1987,67 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://stocktierglobal.com/etf/kr/395270/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://stocktierglobal.com/etf/kr/161510/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://stocktierglobal.com/etf/kr/091160/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://stocktierglobal.com/etf/kr/305720/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://stocktierglobal.com/etf/kr/278530/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://stocktierglobal.com/etf/kr/445290/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://stocktierglobal.com/etf/kr/368590/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://stocktierglobal.com/etf/kr/476800/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://stocktierglobal.com/etf/kr/102110/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://stocktierglobal.com/etf/kr/252670/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://stocktierglobal.com/etf/kr/396500/</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
@@ -2029,7 +2065,7 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://stocktierglobal.com/etf/kr/368590/</loc>
+    <loc>https://stocktierglobal.com/etf/kr/441640/</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
@@ -2041,49 +2077,43 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://stocktierglobal.com/etf/kr/364980/</loc>
-    <lastmod>2026-12-28</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://stocktierglobal.com/etf/kr/278540/</loc>
-    <lastmod>2026-12-28</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://stocktierglobal.com/etf/kr/232080/</loc>
-    <lastmod>2026-12-28</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
     <loc>https://stocktierglobal.com/etf/kr/226490/</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://stocktierglobal.com/etf/kr/445290/</loc>
-    <lastmod>2026-12-28</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://stocktierglobal.com/etf/kr/441640/</loc>
-    <lastmod>2026-12-28</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://stocktierglobal.com/etf/kr/229200/</loc>
-    <lastmod>2026-12-28</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
     <loc>https://stocktierglobal.com/etf/kr/426030/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://stocktierglobal.com/etf/kr/381170/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://stocktierglobal.com/etf/kr/449450/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://stocktierglobal.com/etf/kr/305540/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://stocktierglobal.com/etf/kr/379810/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://stocktierglobal.com/etf/kr/395160/</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
@@ -2101,31 +2131,25 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://stocktierglobal.com/etf/kr/395270/</loc>
-    <lastmod>2026-12-28</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://stocktierglobal.com/etf/kr/379810/</loc>
-    <lastmod>2026-12-28</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://stocktierglobal.com/etf/kr/305540/</loc>
-    <lastmod>2026-12-28</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://stocktierglobal.com/etf/kr/395160/</loc>
-    <lastmod>2026-12-28</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
     <loc>https://stocktierglobal.com/etf/kr/466940/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://stocktierglobal.com/etf/kr/232080/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://stocktierglobal.com/etf/kr/364980/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://stocktierglobal.com/etf/kr/229200/</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
@@ -2143,19 +2167,7 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://stocktierglobal.com/etf/kr/381170/</loc>
-    <lastmod>2026-12-28</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://stocktierglobal.com/etf/kr/0117V0/</loc>
-    <lastmod>2026-12-28</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://stocktierglobal.com/etf/kr/160580/</loc>
+    <loc>https://stocktierglobal.com/etf/kr/421320/</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
@@ -2173,7 +2185,19 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://stocktierglobal.com/etf/kr/0117V0/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://stocktierglobal.com/etf/kr/381180/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://stocktierglobal.com/etf/kr/455850/</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
@@ -2185,7 +2209,7 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://stocktierglobal.com/etf/kr/455850/</loc>
+    <loc>https://stocktierglobal.com/etf/kr/160580/</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
@@ -2203,25 +2227,7 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://stocktierglobal.com/etf/kr/411060/</loc>
-    <lastmod>2026-12-28</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
     <loc>https://stocktierglobal.com/etf/kr/465580/</loc>
-    <lastmod>2026-12-28</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://stocktierglobal.com/etf/kr/469070/</loc>
-    <lastmod>2026-12-28</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://stocktierglobal.com/etf/kr/252670/</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>

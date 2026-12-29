@@ -1640,8 +1640,12 @@ def build_sitemap(pages, guide_urls=None, etf_urls=None):
     for gu in (guide_urls or []):
         entries.append((gu, home_lastmod, "monthly", "0.8" if gu.endswith("/guides/") else "0.75"))
     for eu in (etf_urls or []):
-        freq = "daily" if eu in (DOMAIN + "/etf/", DOMAIN + "/etf/track-record/") else "weekly"
-        pri = "0.8" if eu in (DOMAIN + "/etf/", DOMAIN + "/etf/track-record/") else "0.6"
+        if eu in (DOMAIN + "/etf/", DOMAIN + "/etf/track-record/"):
+            freq, pri = "daily", "0.8"
+        elif eu == DOMAIN + "/etf/calculator/":
+            freq, pri = "monthly", "0.75"
+        else:
+            freq, pri = "weekly", "0.6"
         entries.append((eu, home_lastmod, freq, pri))
     for p in sorted(pages, key=lambda x: x["url"]):
         entries.append((p["url"], p.get("lastmod") or home_lastmod, "daily", "0.7"))
