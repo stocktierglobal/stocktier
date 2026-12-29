@@ -4,13 +4,15 @@
  * static assets (icons, manifest) use stale-while-revalidate for instant loads.
  * /api/* (votes, comments, visitor stats) is never intercepted or cached.
  */
-const CACHE = 'stocktier-v1';
+const CACHE = 'stocktier-v2';
 const CORE = [
   '/',
   '/index.html',
   '/manifest.webmanifest',
   '/favicon.ico',
   '/favicon-96x96.png',
+  '/favicon-32x32.png',
+  '/logo.png',
   '/favicon-192x192.png',
   '/favicon-512x512.png',
   '/apple-touch-icon.png'

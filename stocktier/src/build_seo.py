@@ -66,12 +66,11 @@ CONTACT_LABELS = {"ko": "문의", "en": "Contact", "ja": "お問い合わせ", "
 FAVICON = ('<link rel="icon" href="/favicon.ico" sizes="any">\n'
            '<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">\n'
            '<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">\n'
+           '<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">\n'
            '<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">\n'
            '<link rel="manifest" href="/manifest.webmanifest">')
-BRAND_MARK = ('<span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true">'
-              '<rect x="3" y="13.5" width="4.2" height="7.5" rx="1.1" fill="#0B0C10"/>'
-              '<rect x="9.9" y="8.5" width="4.2" height="12.5" rx="1.1" fill="#0B0C10"/>'
-              '<rect x="16.8" y="3" width="4.2" height="18" rx="1.1" fill="#0B0C10"/></svg></span>')
+BRAND_MARK = ('<span class="brand-mark has-logo" aria-hidden="true">'
+              '<img src="/logo.png" alt="" width="30" height="30" decoding="async"></span>')
 
 AXIS_KO = {"trend": "추세·위치", "rs": "지수 대비 상대강도", "flow": "수급·거래량", "momentum": "모멘텀", "value": "가치"}
 AXIS_EN = {"trend": "Trend & position", "rs": "Relative strength vs index", "flow": "Volume & Flow", "momentum": "Momentum", "value": "Valuation"}
@@ -550,6 +549,118 @@ def footer_html(prefix):
     <div class="foot-copy"><span>© 2026 Stocktier Global · stocktierglobal.com</span></div>
   </div>
 </footer>'''
+
+
+
+# ---------------------------------------------------------------------------
+# 6번: 셋업 등급 자동 근거 1줄 · 변동성 배지 · StockTier Daily 뉴스레터 폼 (5개국어)
+# ---------------------------------------------------------------------------
+RATIONALE = {
+    "sa": {
+        "ko": "{T}의 등급은 {G}등급입니다 — 지금 추세가 정렬돼 있고 거래량이 평균의 {V}배이기 때문이며, 기업이 강해서가 아닙니다. 이 등급은 셋업을 봅니다, 회사를 보지 않습니다.",
+        "en": "{T} is {G} tier because its trend is aligned and volume is {V}x the average right now — not because the business is strong. This grades the setup, not the company.",
+        "ja": "{T} は{G}評価です — 今トレンドが整列し、出来高が平均の{V}倍だからであり、企業が強いからではありません。この評価はセットアップを見ており、会社を見ていません。",
+        "zh": "{T} 为 {G} 级——因为其趋势正对齐、成交量为均量的 {V} 倍，而不是因为公司强大。本评级看的是走势结构，不是公司。",
+        "id": "{T} bertier {G} karena trennya selaras dan volume {V}x rata-rata saat ini — bukan karena perusahaannya kuat. Kami menilai setup, bukan perusahaan.",
+    },
+    "b": {
+        "ko": "{T}의 등급은 B등급입니다 — 방향 확인이 필요한 중립 셋업(거래량 평균의 {V}배)이며, 기업의 평가가 아닙니다. 이 등급은 셋업을 봅니다, 회사를 보지 않습니다.",
+        "en": "{T} is B tier — a mixed, neutral setup with volume at {V}x the average right now, not a verdict on the company. This grades the setup, not the company.",
+        "ja": "{T} はB評価 — 方向確認が必要な中立セットアップ（出来高は平均の{V}倍）であり、企業の評価ではありません。この評価はセットアップを見ており、会社を見ていません。",
+        "zh": "{T} 为 B 级——方向待确认的中性结构（成交量为均量的 {V} 倍），并非对公司本身的评价。本评级看的是走势结构，不是公司。",
+        "id": "{T} bertier B — setup netral yang arahnya masih perlu dikonfirmasi (volume {V}x rata-rata), bukan penilaian atas perusahaan. Kami menilai setup, bukan perusahaan.",
+    },
+    "c": {
+        "ko": "{T}의 등급은 C등급입니다 — 단기 추세와 거래량 흐름이 식는 중(평균 거래량의 {V}배)이라서이지, 나쁜 회사라서가 아닙니다. 이 등급은 셋업을 봅니다, 회사를 보지 않습니다.",
+        "en": "{T} is C tier because short-term trend and volume flow are cooling off ({V}x avg volume) — not because it's a bad company. This grades the setup, not the company.",
+        "ja": "{T} はC評価です — 短期トレンドと出来高の流れが冷えているため（平均出来高の{V}倍）であり、悪い会社だからではありません。この評価はセットアップを見ており、会社を見ていません。",
+        "zh": "{T} 为 C 级——短期趋势与量能正在降温（成交量为均量的 {V} 倍），并非因为公司不好。本评级看的是走势结构，不是公司。",
+        "id": "{T} bertier C karena tren jangka pendek dan arus volume mendingin ({V}x volume rata-rata) — bukan karena perusahaannya buruk. Kami menilai setup, bukan perusahaan.",
+    },
+}
+VOL_LABEL = {
+    "high": {"ko": "고변동성 주의", "en": "High Volatility", "ja": "高ボラティリティ注意", "zh": "高波动注意", "id": "Volatilitas Tinggi"},
+    "medium": {"ko": "중변동성", "en": "Medium Volatility", "ja": "中ボラティリティ", "zh": "中等波动", "id": "Volatilitas Sedang"},
+    "low": {"ko": "저변동성", "en": "Low Volatility", "ja": "低ボラティリティ", "zh": "低波动", "id": "Volatilitas Rendah"},
+}
+NL_COPY = {
+    "eyebrow": "StockTier Daily",
+    "ko": {"title": "매일 등급이 바뀐 종목을 메일로 받아보세요.", "desc": "시장이 열린 날마다 한 통. 어떤 종목이 왜 바뀌었는지까지 정리해 드립니다. 무료, 언제든 해지 가능.", "btn": "데일리 무버 받기"},
+    "en": {"title": "Daily tier movers, in your inbox.", "desc": "One email every market day: which stocks changed tier, and why it matters. Free. No spam, unsubscribe anytime.", "btn": "Get the daily movers"},
+    "ja": {"title": "毎日、ティアが変わった銘柄をメールで。", "desc": "市場が開いた日は毎日1通。どの銘柄がなぜ変わったかをまとめてお届けします。無料・いつでも配信停止可能。", "btn": "デイリームーバーを受け取る"},
+    "zh": {"title": "每天把等级变动的标的发到你的邮箱。", "desc": "每个交易日一封：哪些标的变了等级、为什么。免费，随时可退订。", "btn": "获取每日异动"},
+    "id": {"title": "Penggerak tieri harian, di inbox Anda.", "desc": "Satu email setiap hari pasar: saham mana yang berubah tieri dan mengapa. Gratis, tanpa spam, bisa berhenti kapan saja.", "btn": "Dapatkan penggerak harian"},
+}
+NL_STOCK = {
+    "ko": {"title": "매일 등급이 바뀐 종목을 메일로 받아보세요.", "desc": "시장이 열린 날마다 한 통. 어떤 종목이 왜 바뀌었는지까지 정리해 드립니다. 무료, 언제든 해지 가능.", "btn": "데일리 무버 받기"},
+    "en": {"title": "Get alerted when {TICKER} changes tier.", "desc": "Join StockTier Daily and never miss a tier change on the stocks you follow.", "btn": "Alert me"},
+    "ja": {"title": "{TICKER} のティアが変わったらメールでお知らせ。", "desc": "StockTier Daily に登録して、注目銘柄のティア変動を見逃さないでください。", "btn": "通知を受け取る"},
+    "zh": {"title": "{TICKER} 等级变动时邮件提醒你。", "desc": "订阅 StockTier Daily，不错过你关注标的的每次等级变动。", "btn": "提醒我"},
+    "id": {"title": "Dapatkan notifikasi saat {TICKER} berubah tieri.", "desc": "Gabung StockTier Daily dan jangan lewatkan perubahan tieri pada saham yang Anda pantau.", "btn": "Ingatkan saya"},
+}
+NL_NOTE = {
+    "ko": "구독하면 StockTier Daily 데일리 메일을 받습니다. Buttondown이 발송을 처리하며, 메일 하단에서 언제든 구독을 해지할 수 있습니다.",
+    "en": "By subscribing you get the StockTier Daily email. Buttondown handles delivery; you can unsubscribe anytime from the link at the bottom of each email.",
+    "ja": "登録すると StockTier Daily のメールが届きます。配信は Buttondown が行い、メール下部のリンクからいつでも配信停止できます。",
+    "zh": "订阅后将收到 StockTier Daily 邮件，由 Buttondown 负责发送；可随时通过邮件底部的链接退订。",
+    "id": "Dengan mendaftar Anda menerima email StockTier Daily. Pengiriman ditangani Buttondown; Anda bisa berhenti kapan saja lewat tautan di bagian bawah email.",
+}
+NL_EMAIL_PH = {"ko": "이메일 주소", "en": "you@example.com", "ja": "メールアドレス", "zh": "邮箱地址", "id": "alamat email"}
+
+
+def _zh5(text, mk):
+    return z(text, mk)
+
+
+def vol_badge_html(s, mk):
+    """ATR(14)% 기준 Low(<3%) / Medium(3~6%) / High(>=6%) 변동성 배지."""
+    atr = (s.get("indicators") or {}).get("atr_pct")
+    try:
+        a = float(atr)
+    except (TypeError, ValueError):
+        return ""
+    lvl = "high" if a >= 6 else ("medium" if a >= 3 else "low")
+    spans = "".join(f'<span data-lang="{lg}">{e(_zh5(VOL_LABEL[lvl][lg], mk))}</span>' for lg in LANGS5)
+    return f'<span class="vol-badge {lvl} has-id" title="ATR(14) {a:.1f}%">{spans}<b>ATR {a:.1f}%</b></span>'
+
+
+def grade_rationale(s, mk):
+    """등급 옆 1줄 자동 근거 — 종목 데이터(등급·티커·당일 거래량 배수)로 생성."""
+    g = s.get("grade") or ""
+    key = "sa" if g in ("S", "A") else ("b" if g == "B" else "c")
+    v = None
+    f = ((s.get("v8") or {}).get("features") or {})
+    if f.get("dayvol") is not None:
+        v = float(f["dayvol"])
+    elif (s.get("flow") or {}).get("volume_ratio_pct") is not None:
+        v = float(s["flow"]["volume_ratio_pct"]) / 100.0
+    vt = "—" if v is None else f"{round(v, 1):.1f}"
+    ticker = s.get("ticker") or ""
+    return {lg: RATIONALE[key][lg].replace("{T}", ticker).replace("{G}", g).replace("{V}", vt) for lg in LANGS5}
+
+
+def newsletter_html_stock(ticker, mk):
+    """정적 종목 페이지 하단 StockTier Daily 구독 폼 (5개국어)."""
+    def sp5(d, fmt=None):
+        out = []
+        for lg in LANGS5:
+            val = d[lg]
+            if fmt:
+                val = val.replace("{TICKER}", ticker)
+            out.append(f'<span data-lang="{lg}">{e(_zh5(val, mk))}</span>')
+        return "".join(out)
+    ph = NL_EMAIL_PH["en"]
+    return ('<section class="nl-box has-id" aria-label="StockTier Daily newsletter">'
+            f'<span class="nl-eyebrow">✉ {e(NL_COPY["eyebrow"])}</span>'
+            f'<h2 class="nl-title">{sp5({lg: NL_STOCK[lg]["title"] for lg in LANGS5}, fmt=True)}</h2>'
+            f'<p class="nl-desc">{sp5({lg: NL_STOCK[lg]["desc"] for lg in LANGS5})}</p>'
+            '<form class="nl-form" action="https://buttondown.com/api/emails/embed-subscribe/stocktierdaily" method="post" target="popupwindow">'
+            f'<input type="email" name="email" id="nlEmail" required placeholder="{e(ph)}" aria-label="Email" autocomplete="email">'
+            '<input type="hidden" value="1" name="embed">'
+            f'<button type="submit">{sp5({lg: NL_STOCK[lg]["btn"] for lg in LANGS5})}</button>'
+            '</form>'
+            f'<p class="nl-note">{sp5(NL_NOTE)}</p>'
+            '</section>')
 
 
 def levels_html(s, mk):
@@ -1359,6 +1470,9 @@ def stock_page(s, mk, meta, stocks):
     def sp_raw(lg_d):
         return "".join(f'<span data-lang="{lg}">{lg_d[lg]}</span>' for lg in LANGS4)
 
+    def sp5z(lg_d, _mk):
+        return "".join(f'<span data-lang="{lg}">{e(_zh5(lg_d[lg], _mk))}</span>' for lg in LANGS5)
+
     rank_line = "".join(f'<span data-lang="{lg}">{e(ui(mk, lg)["rank"].format(rank=rank, count=count, bench=bench_l[lg]))} · {e(base_label[lg])}</span>' for lg in LANGS4)
     h2 = lambda title_d: "".join(f'<span data-lang="{lg}">{e(title_d[lg])}</span>' for lg in LANGS4)
     hd = {lg: ui(mk, lg) for lg in LANGS4}
@@ -1439,8 +1553,10 @@ def stock_page(s, mk, meta, stocks):
       <span class="grade lg {e(grade)}">{e(grade)}</span>
       <span class="score">{e(score)}<small>/100</small></span>
       <span class="theme">{sp(theme)}</span>
+      {vol_badge_html(s, mk)}
     </div>
   </section>
+  <p class="grade-rationale has-id">{sp5z(grade_rationale(s, mk), mk)}</p>
 
   <h2>{h2({"ko": "지지 · 저항 · 이탈 참고선", "en": "Support · Resistance · Exit", "ja": "サポート・レジスタンス・離脱参考線", "zh": z("支撑 · 阻力 · 离场参考线", mk)})}</h2>
   {levels_html(s, mk)}
@@ -1467,6 +1583,8 @@ def stock_page(s, mk, meta, stocks):
 
   <h2>{related_h}</h2>
   <div class="rel-list">{related_html(s, mk, stocks)}</div>
+
+  {newsletter_html_stock(ticker, mk)}
 
   <p class="quiet" style="font-size:12.5px;margin-top:22px">{quiet}</p>
 </main>
@@ -2006,6 +2124,36 @@ def validate_site(data, pages, sitemap_urls, guide_res=None):
     mini_ads = ADSENSE_CLIENT in mini_txt or "pagead2.googlesyndication.com" in mini_txt
     add("AdSense 스크립트 삽입(홈 index.html · 미니앱 제외)", site_ads and not mini_ads,
         f"홈 블록 정확히 1개 {'OK' if site_ads else 'FAIL'} · 미니앱 사본 {'포함됨(FAIL)' if mini_ads else '0개(OK)'}")
+
+    # 6) 6번(셋업 서사·비교 그래프·종목 자동 근거·변동성 배지) · 7번(뉴스레터 3곳·개인정보) · 원형 로고
+    bad_sw = []
+    for p in pages:
+        if not os.path.exists(p["path"]):
+            bad_sw.append(p["url"]); continue
+        pt = open(p["path"], encoding="utf-8").read()
+        if ("grade-rationale" not in pt or "vol-badge" not in pt
+                or "embed-subscribe/stocktierdaily" not in pt or "nl-box" not in pt):
+            bad_sw.append(p["url"])
+    add("종목 페이지 셋업 자동 근거 1줄 · 변동성 배지 · StockTier Daily 구독 폼", not bad_sw,
+        f"{len(pages) - len(bad_sw)}/{len(pages)} 페이지" + (f" · 이상 {bad_sw[:3]}" if bad_sw else ""))
+    me_txt2 = _guide_txt("methodology")
+    me_ok = (me_txt2.count('class="why-setup"') >= 5 and me_txt2.count("cmp-card") >= 10
+             and "v8-trendflow-1.2" in me_txt2 and "v8-trendflow-1.1" not in me_txt2
+             and "77.62" not in me_txt2 and "73.22" not in me_txt2)
+    add("방법론 셋업 서사 · 비교 그래프 2개(5개국어) · v8-trendflow-1.2 경계 일치", me_ok,
+        f"why-setup {me_txt2.count('class=&quot;why-setup&quot;') if False else me_txt2.count('class="why-setup"')}블록 · cmp-card {me_txt2.count('cmp-card')}개 · 구 경계 잔존 {sum(me_txt2.count(x) for x in ('77.62', '73.22', 'v8-trendflow-1.1'))}")
+    home_ok2 = ('id="cNote"' not in site_txt and 'id="vpDisc"' not in site_txt and 'id="asOfNote"' not in site_txt
+                and 'id="newsletter"' in site_txt and 'id="newsletterDetail"' in site_txt
+                and "embed-subscribe/stocktierdaily" in site_txt and 'href="/favicon-32x32.png"' in site_txt
+                and 'src="/logo.png"' in site_txt)
+    mini_ok2 = ("embed-subscribe/stocktierdaily" in mini_txt and 'id="newsletter"' in mini_txt and 'data:image/png;base64,' in mini_txt)
+    add("홈 2줄 압축(C등급 안내·면책 제거) · 뉴스레터 폼 2곳(홈·상세) · 원형 로고/파비콘", home_ok2 and mini_ok2,
+        f"홈 {'OK' if home_ok2 else 'FAIL'} · 미니앱 {'OK' if mini_ok2 else 'FAIL'}")
+    priv_txt = _guide_txt("privacy")
+    priv_ok = all(x in priv_txt for x in ("12. 이메일 뉴스레터(StockTier Daily)", "12. Email newsletter (StockTier Daily)",
+                                           "Buttondown", "Unsubscribe", 'data-lang="id"'))
+    add("개인정보처리방침 뉴스레터 조항(목적·보관·Buttondown 위탁·Unsubscribe) · 5개국어", priv_ok,
+        "뉴스레터 조항 KO·EN·JA·ZH·ID" if priv_ok else "일부 누락")
     return ok_all, checks
 
 

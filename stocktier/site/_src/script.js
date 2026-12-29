@@ -62,7 +62,7 @@
       tier_A_desc: '추세와 거래량 흐름이 양호한 구간',
       tier_B_desc: '방향 확인이 필요한 중립 구간',
       tier_C_desc: '추세 약세·거래 관심 감소 구간',
-      tier_S_empty: '오늘은 S등급 종목이 없어요. S등급은 v8 95:5 통합 점수가 이 시장의 고정 경계(한국 77.62점 · 그 외 73.22점) 이상이어야 합니다. 상위 등급에서 후보를 확인해 보세요.',
+      tier_S_empty: '오늘은 S등급 종목이 없어요. S등급은 v8 95:5 통합 점수가 이 시장의 고정 경계(한국 77.33점 · 그 외 72.42점) 이상이어야 합니다. 상위 등급에서 후보를 확인해 보세요.',
       tier_empty: '조건에 맞는 {g}등급 종목이 없어요.',
       cnt_names: '종목', score_pts: '점', idx_trend_grade: '추세 등급',
       rules_title: '어떻게 계산했나',
@@ -154,7 +154,7 @@
       tier_A_desc: 'Favorable trend and volume flow',
       tier_B_desc: 'Neutral setup — direction needs confirmation',
       tier_C_desc: 'Weak trend, fading volume interest',
-      tier_S_empty: 'No S-tier names today. S requires a v8 95:5 unified score at or above this market\'s fixed floor (Korea 77.62, other markets 73.22). Check the top tiers below.',
+      tier_S_empty: 'No S-tier names today. S requires a v8 95:5 unified score at or above this market\'s fixed floor (Korea 77.33, other markets 72.42). Check the top tiers below.',
       tier_empty: 'No {g}-tier instruments match the filter.',
       cnt_names: 'names', score_pts: 'pts', idx_trend_grade: 'Trend grade',
       rules_title: 'How it is calculated',
@@ -246,7 +246,7 @@
       tier_A_desc: 'トレンドと出来高の流れが良好な局面',
       tier_B_desc: '方向感の確認が必要な中立局面',
       tier_C_desc: 'トレンドが弱く、出来高の関心も低下した局面',
-      tier_S_empty: '本日はS評価の銘柄がありません。S評価は v8 95:5 統合スコアが市場別の固定境界（韓国 77.62・その他 73.22）以上である必要があります。上位の評価から候補を確認してください。',
+      tier_S_empty: '本日はS評価の銘柄がありません。S評価は v8 95:5 統合スコアが市場別の固定境界（韓国 77.33・その他 72.42）以上である必要があります。上位の評価から候補を確認してください。',
       tier_empty: '条件に合う{g}評価の銘柄がありません。',
       cnt_names: '銘柄', score_pts: '点', idx_trend_grade: 'トレンド評価',
       rules_title: '算出方法',
@@ -338,7 +338,7 @@
       tier_A_desc: '趋势与成交量流向良好',
       tier_B_desc: '方向有待确认的中性区间',
       tier_C_desc: '趋势偏弱、成交量关注度下降的区间',
-      tier_S_empty: '今日没有S级标的。S级需要 v8 95:5 综合评分达到该市场的固定门槛（韩国 77.62 · 其他 73.22）以上。请查看上位等级中的候选。',
+      tier_S_empty: '今日没有S级标的。S级需要 v8 95:5 综合评分达到该市场的固定门槛（韩国 77.33 · 其他 72.42）以上。请查看上位等级中的候选。',
       tier_empty: '没有符合筛选条件的{g}级标的。',
       cnt_names: '只', score_pts: '分', idx_trend_grade: '趋势等级',
       rules_title: '如何计算',
@@ -430,7 +430,7 @@
       tier_A_desc: 'Tren dan arus volume yang baik',
       tier_B_desc: 'Netral — arah masih perlu konfirmasi',
       tier_C_desc: 'Tren lemah, minat volume menurun',
-      tier_S_empty: 'Tidak ada saham tieri S hari ini. Tieri S memerlukan skor terpadu v8 95:5 ≥ batas tetap pasar ini (Korea 77.62, pasar lain 73.22). Lihat tieri di bawah.',
+      tier_S_empty: 'Tidak ada saham tieri S hari ini. Tieri S memerlukan skor terpadu v8 95:5 ≥ batas tetap pasar ini (Korea 77.33, pasar lain 72.42). Lihat tieri di bawah.',
       tier_empty: 'Tidak ada instrumen tieri {g} yang cocok dengan filter.',
       cnt_names: 'saham', score_pts: 'poin', idx_trend_grade: 'Peringkat tren',
       rules_title: 'Cara perhitungan',
@@ -540,7 +540,18 @@
   /* 가치 제안 · C등급 안내 · 다음 갱신 · 정렬 · 관심종목 · 통합검색 문구 (5개 언어). 기존 키는 덮어쓴다. */
   var I18N_EXT = {
     ko: {
-      vp: '{m}개 시장 {n}종목 — 같은 100점 기준으로 매일 다시 계산. 무료, 가입 없이.',
+      vp: '좋은 회사가 아니라, 지금 추세·수급 셋업이 강한 종목에 S를 줍니다.',
+      asof_close: '{d} 종가 기준',
+      nl_eyebrow: 'StockTier Daily',
+      nl_home_title: '매일 등급이 바뀐 종목을 메일로 받아보세요.',
+      nl_home_desc: '시장이 열린 날마다 한 통. 어떤 종목이 왜 바뀌었는지까지 정리해 드립니다. 무료, 언제든 해지 가능.',
+      nl_home_btn: '데일리 무버 받기',
+      nl_ph: '이메일 주소',
+      nl_note: '구독하면 StockTier Daily 데일리 메일을 받습니다. Buttondown이 발송을 처리하며, 메일 하단에서 언제든 구독을 해지할 수 있습니다.',
+      why_sa: '{T}의 등급은 {G}등급입니다 — 지금 추세가 정렬돼 있고 거래량이 평균의 {V}배이기 때문이며, 기업이 강해서가 아닙니다. 이 등급은 셋업을 봅니다, 회사를 보지 않습니다.',
+      why_b: '{T}의 등급은 B등급입니다 — 방향 확인이 필요한 중립 셋업(거래량 평균의 {V}배)이며, 기업의 평가가 아닙니다. 이 등급은 셋업을 봅니다, 회사를 보지 않습니다.',
+      why_c: '{T}의 등급은 C등급입니다 — 단기 추세와 거래량 흐름이 식는 중(평균 거래량의 {V}배)이라서이지, 나쁜 회사라서가 아닙니다. 이 등급은 셋업을 봅니다, 회사를 보지 않습니다.',
+      vol_low: '저변동성', vol_med: '중변동성', vol_high: '고변동성 주의',
       vp_disc: '공개 시세 기반 정량 참고치이며 투자 자문·매매 추천이 아닙니다.',
       c_note: 'C등급이 많은 것은 정상입니다 — 등급은 시장별 고정 점수 경계로 정해지며, 경계를 넘는 종목만 A·S가 됩니다.',
       next_update: '다음 갱신', your_time: '내 시간',
@@ -555,7 +566,18 @@
       m_hist: '분석에 사용한 거래일'
     },
     en: {
-      vp: '{n} stocks · {m} markets — one 100-point rule set, rescored daily. Free, no sign-up.',
+      vp: 'We grade the setup, not the company. S = strongest trend & volume right now.',
+      asof_close: '{d} close',
+      nl_eyebrow: 'StockTier Daily',
+      nl_home_title: 'Daily tier movers, in your inbox.',
+      nl_home_desc: 'One email every market day: which stocks changed tier, and why it matters. Free. No spam, unsubscribe anytime.',
+      nl_home_btn: 'Get the daily movers',
+      nl_ph: 'you@example.com',
+      nl_note: 'By subscribing you get the StockTier Daily email. Buttondown handles delivery; you can unsubscribe anytime from the link at the bottom of each email.',
+      why_sa: '{T} is {G} tier because its trend is aligned and volume is {V}x the average right now — not because the business is strong. This grades the setup, not the company.',
+      why_b: '{T} is B tier — a mixed, neutral setup with volume at {V}x the average right now, not a verdict on the company. This grades the setup, not the company.',
+      why_c: '{T} is C tier because short-term trend and volume flow are cooling off ({V}x avg volume) — not because it\'s a bad company. This grades the setup, not the company.',
+      vol_low: 'Low Volatility', vol_med: 'Medium Volatility', vol_high: 'High Volatility',
       vp_disc: 'Quantitative reference from public market data — not investment advice or a recommendation.',
       c_note: 'Many C grades are normal — tiers use fixed score cut-offs per market, so only names above the cut-off reach A or S.',
       next_update: 'Next update', your_time: 'your time',
@@ -570,7 +592,18 @@
       m_hist: 'Trading days analyzed'
     },
     ja: {
-      vp: '{m}市場{n}銘柄 — 同じ100点ルールで毎日再評価。無料・登録不要。',
+      vp: '企業の良し悪しではなく、今のトレンド・需給セットアップが強い銘柄にSを付けます。',
+      asof_close: '{d} 大引け基準',
+      nl_eyebrow: 'StockTier Daily',
+      nl_home_title: '毎日、ティアが変わった銘柄をメールで。',
+      nl_home_desc: '市場が開いた日は毎日1通。どの銘柄がなぜ変わったかをまとめてお届けします。無料・いつでも配信停止可能。',
+      nl_home_btn: 'デイリームーバーを受け取る',
+      nl_ph: 'メールアドレス',
+      nl_note: '登録すると StockTier Daily のメールが届きます。配信は Buttondown が行い、メール下部のリンクからいつでも配信停止できます。',
+      why_sa: '{T} は{G}評価です — 今トレンドが整列し、出来高が平均の{V}倍だからであり、企業が強いからではありません。この評価はセットアップを見ており、会社を見ていません。',
+      why_b: '{T} はB評価 — 方向確認が必要な中立セットアップ（出来高は平均の{V}倍）であり、企業の評価ではありません。この評価はセットアップを見ており、会社を見ていません。',
+      why_c: '{T} はC評価です — 短期トレンドと出来高の流れが冷えているため（平均出来高の{V}倍）であり、悪い会社だからではありません。この評価はセットアップを見ており、会社を見ていません。',
+      vol_low: '低ボラティリティ', vol_med: '中ボラティリティ', vol_high: '高ボラティリティ注意',
       vp_disc: '公開相場に基づく定量参考値であり、投資助言・売買推奨ではありません。',
       c_note: 'C評価が多いのは正常です — 評価は市場別の固定スコア境界で決まり、境界を超えた銘柄だけがA・Sになります。',
       next_update: '次回更新', your_time: '端末の時間',
@@ -585,7 +618,18 @@
       m_hist: '分析に使用した営業日'
     },
     zh: {
-      vp: '{m}个市场 {n} 只标的 — 每天用同一套100分规则重新评分。免费、无需注册。',
+      vp: '不看公司好坏，只给当下趋势与量能结构最强的标的 S。',
+      asof_close: '截至 {d} 收盘',
+      nl_eyebrow: 'StockTier Daily',
+      nl_home_title: '每天把等级变动的标的发到你的邮箱。',
+      nl_home_desc: '每个交易日一封：哪些标的变了等级、为什么。免费，随时可退订。',
+      nl_home_btn: '获取每日异动',
+      nl_ph: '邮箱地址',
+      nl_note: '订阅后将收到 StockTier Daily 邮件，由 Buttondown 负责发送；可随时通过邮件底部的链接退订。',
+      why_sa: '{T} 为 {G} 级——因为其趋势正对齐、成交量为均量的 {V} 倍，而不是因为公司强大。本评级看的是走势结构，不是公司。',
+      why_b: '{T} 为 B 级——方向待确认的中性结构（成交量为均量的 {V} 倍），并非对公司本身的评价。本评级看的是走势结构，不是公司。',
+      why_c: '{T} 为 C 级——短期趋势与量能正在降温（成交量为均量的 {V} 倍），并非因为公司不好。本评级看的是走势结构，不是公司。',
+      vol_low: '低波动', vol_med: '中等波动', vol_high: '高波动注意',
       vp_disc: '基于公开行情的量化参考值，不构成投资建议或买卖推荐。',
       c_note: 'C 级偏多属于正常 — 等级按各市场固定分数门槛划分，只有超过门槛的标的才进入 A/S。',
       next_update: '下次更新', your_time: '你的时间',
@@ -600,7 +644,18 @@
       m_hist: '分析所用交易日'
     },
     id: {
-      vp: '{n} saham · {m} pasar — satu aturan 100 poin, dinilai ulang setiap hari. Gratis, tanpa daftar.',
+      vp: 'Kami menilai setup, bukan perusahaan. S = tren & volume terkuat saat ini.',
+      asof_close: 'Penutupan {d}',
+      nl_eyebrow: 'StockTier Daily',
+      nl_home_title: 'Penggerak tieri harian, di inbox Anda.',
+      nl_home_desc: 'Satu email setiap hari pasar: saham mana yang berubah tieri dan mengapa. Gratis, tanpa spam, bisa berhenti kapan saja.',
+      nl_home_btn: 'Dapatkan penggerak harian',
+      nl_ph: 'alamat email',
+      nl_note: 'Dengan mendaftar Anda menerima email StockTier Daily. Pengiriman ditangani Buttondown; Anda bisa berhenti kapan saja lewat tautan di bagian bawah email.',
+      why_sa: '{T} bertier {G} karena trennya selaras dan volume {V}x rata-rata saat ini — bukan karena perusahaannya kuat. Kami menilai setup, bukan perusahaan.',
+      why_b: '{T} bertier B — setup netral yang arahnya masih perlu dikonfirmasi (volume {V}x rata-rata), bukan penilaian atas perusahaan. Kami menilai setup, bukan perusahaan.',
+      why_c: '{T} bertier C karena tren jangka pendek dan arus volume mendingin ({V}x volume rata-rata) — bukan karena perusahaannya buruk. Kami menilai setup, bukan perusahaan.',
+      vol_low: 'Volatilitas Rendah', vol_med: 'Volatilitas Sedang', vol_high: 'Volatilitas Tinggi',
       vp_disc: 'Referensi kuantitatif dari data pasar publik — bukan nasihat investasi.',
       c_note: 'Banyak tieri C itu normal — tieri memakai batas skor tetap per pasar, hanya saham di atas batas yang mencapai A atau S.',
       next_update: 'Pembaruan berikutnya', your_time: 'waktu Anda',
@@ -1205,12 +1260,9 @@
         '<span class="ix-close mono">' + dec(i.close, 2) + '</span>' +
         '<span class="ix-chg ' + cls(i.change_pct) + '">' + arrow(i.change_pct) + ' ' + dec(i.change, Math.abs(i.change) >= 100 ? 0 : 2) + ' (' + pct(i.change_pct) + ')</span></div>';
     }).join('');
-    $('asOf').textContent = langField(m, 'base_label') || m.base_label;
-    $('asOfNote').textContent = t('exch_time') + (state.lang === 'en' ? (TZ_LABEL[m.timezone] || m.timezone || '') : (m.timezone || ''));
+    $('asOf').textContent = t('asof_close', { d: m.base_date || '' });
     var nu = $('nextUpdate'); if (nu) nu.textContent = nextUpdateText(state.country, m);
-    var vp = $('valueProp'); if (vp) vp.textContent = t('vp', { n: totalStockCount(), m: ORDER.length });
-    var vpd = $('vpDisc'); if (vpd) vpd.textContent = t('vp_disc');
-    var cn = $('cNote'); if (cn) cn.textContent = t('c_note');
+    var vp = $('valueProp'); if (vp) vp.textContent = t('vp');
     var ph = $('search'); ph.placeholder = t('search_ph'); ph.setAttribute('aria-label', t('search_ph'));
     applyAria();
     renderDist(m);
@@ -1247,14 +1299,25 @@
       return (tz ? 'UTC ' : '') + p(hh) + ':' + p(mm);
     }
   }
-  /* 기준일·거래소 시간 옆에 다음 자동 갱신 시각 — 시장 현지 시간 + 사용자 브라우저 시간대 */
+  /* 다음 갱신 시각 — 기기 로컬 시간대의 HH:MM(+짧은 시간대 이름) 하나만 표시 */
+  var TZ_ABBR = { 'Asia/Seoul': 'KST', 'Asia/Tokyo': 'JST', 'Asia/Hong_Kong': 'HKT', 'Asia/Shanghai': 'CST', 'Asia/Taipei': 'CST',
+    'Asia/Kolkata': 'IST', 'Asia/Jakarta': 'WIB', 'Asia/Singapore': 'SGT', 'Australia/Sydney': 'AEST', 'Europe/London': 'GMT',
+    'America/New_York': 'ET', 'America/Toronto': 'ET', 'America/Chicago': 'CT', 'America/Los_Angeles': 'PT', 'UTC': 'UTC' };
+  function localTzShort(d) {
+    try {
+      var tz = (Intl.DateTimeFormat().resolvedOptions() || {}).timeZone || '';
+      if (TZ_ABBR[tz]) return TZ_ABBR[tz];
+      var loc = (state.lang === 'zh' && useHant()) ? 'zh-TW' : (LOC_TAG[state.lang] || 'en-US');
+      var parts = new Intl.DateTimeFormat(loc, { timeZoneName: 'short' }).formatToParts(d);
+      for (var i = 0; i < parts.length; i++) { if (parts[i].type === 'timeZoneName') return parts[i].value; }
+    } catch (e) {}
+    return '';
+  }
   function nextUpdateText(mk, m) {
     var d = nextRunUTC(mk, Date.now()); if (!d) return '';
-    var mkt = fmtNext(d, m && m.timezone);
-    var usr = fmtNext(d, null);
-    var s = t('next_update') + ': ' + mkt;
-    if (usr !== mkt) s += ' · ' + t('your_time') + ' ' + usr;
-    return s;
+    function p(x) { return (x < 10 ? '0' : '') + x; }
+    var tz = localTzShort(d);
+    return t('next_update') + ' ' + p(d.getHours()) + ':' + p(d.getMinutes()) + (tz ? ' ' + tz : '');
   }
   function applyAria() {
     function set(id, key) { var el = $(id); if (el) el.setAttribute('aria-label', t(key)); }
@@ -1620,36 +1683,36 @@
   /* ================= rules / footer ================= */
   var V8_RULES = {
     ko: [
-      ['<b>v8 TrendFlow 95:5 통합 100점</b> — <b>TrendFlow 95%</b>(6대 핵심 지표: ① 200일선 위 ② 250일 고저 범위 내 위치 ③ 50일선 &gt; 200일선 ④ 5일/20일 거래량 비율 ⑤ 5일/20일 거래대금 추세 ⑥ 당일 거래량 비율의 z-표준화 평균을 100 × sigmoid(2.2 × z_bar)로 변환, 200일선 아래 + 250일 범위 30~60% 구간에 −8점 페널티) + <b>보조 5%</b>(상대강도 RS·모멘텀 RSI·가치 PER/PBR 3축 평균 0~100). 카드의 5대 통합 가로 막대는 장기 추세 위치 47.5% · 거래량·대금 흐름 47.5% · 상대강도 1.67% · 모멘텀 1.67% · 밸류에이션 1.66%입니다.'],
-      ['<b>등급</b> — 한국 S ≥ 77.62 / A ≥ 51.46 / B ≥ 32.04, 그 외 9개 시장 S ≥ 73.22 / A ≥ 64.32 / B ≥ 34.15, 그 미만 C. 경계는 학습 구간 분위수 15/35/65%로 고정해 Out-of-Sample 검증(한국 5년 2022~2026 · 미국 10년 2017~2026)했습니다.'],
+      ['<b>v8-trendflow-1.2 · v8 TrendFlow 95:5 통합 100점</b> — <b>TrendFlow 95%</b>(거래량 3지표(vr5·tvt·dayvol)는 당일 시장 중앙값으로 나눈 상대값 기준, 6대 핵심 지표: ① 200일선 위 ② 250일 고저 범위 내 위치 ③ 50일선 &gt; 200일선 ④ 5일/20일 거래량 비율 ⑤ 5일/20일 거래대금 추세 ⑥ 당일 거래량 비율의 z-표준화 평균을 100 × sigmoid(2.2 × z_bar)로 변환, 200일선 아래 + 250일 범위 30~60% 구간에 −8점 페널티) + <b>보조 5%</b>(상대강도 RS·모멘텀 RSI·가치 PER/PBR 3축 평균 0~100). 카드의 5대 통합 가로 막대는 장기 추세 위치 47.5% · 거래량·대금 흐름 47.5% · 상대강도 1.67% · 모멘텀 1.67% · 밸류에이션 1.66%입니다.'],
+      ['<b>등급</b> — 한국 S ≥ 77.33 / A ≥ 50.57 / B ≥ 31.73, 그 외 9개 시장 S ≥ 72.42 / A ≥ 64.42 / B ≥ 33.87, 그 미만 C. 경계는 학습 구간 분위수 15/35/65%로 고정해 Out-of-Sample 검증(한국 5년 2022~2026 · 미국 10년 2017~2026)했습니다.'],
       ['<b>연구 기준 상단 · 하단 · 관찰</b> — 연구 기준 상단(Reference Study Range) = 종가 × 1.10 (+10%) · 연구 기준 하단 = 종가 × 0.90 (−10%) · 최대 관찰 60일 · 손익비 1.00. 지지 참고대는 5일·20일선 기반 밴드로 참고 표시하며, 종가가 밴드 안에 들어오면 공개 정량 참고 연구(Support-Zone Study)의 관찰 건으로 기록합니다. 매매 권유나 신호가 아닌 공개 검증용 참고 기록입니다.'],
       ['<b>ETF · 신규 상장</b> — ETF·레버리지도 같은 6개 지표로 계산하며, 레버리지·인버스 ETF는 최대 B등급·변동성 감쇠 경고를 적용합니다. 상장 120거래일 미만 종목은 결측 지표를 중립(0)으로 처리하고 “상장 초기” 안내를 표시합니다.'],
       ['<b>등급 변동(Tier Movers) · 5대 통합 점수</b> — 최신 종가일(T)과 직전 거래일(T-1)을 같은 v8 95:5 엔진으로 계산해 등급이 바뀐 종목을 기록합니다. 카드의 5대 통합 가로 막대(장기 추세 위치·거래량·대금 흐름·상대강도·모멘텀·밸류에이션)가 모두 100% 총점에 반영되며, 지지 참고대만 점수에 포함되지 않는 참고 정보입니다.']
     ],
     en: [
-      ['<b>v8 TrendFlow 95:5 unified 100 points</b> — <b>TrendFlow 95%</b> (six core features: ① above 200-day MA ② position in the 250-day high–low range ③ 50-day MA &gt; 200-day MA ④ 5d/20d volume ratio ⑤ 5d/20d turnover trend ⑥ today\'s volume ratio; z-score mean mapped to 100 × sigmoid(2.2 × z_bar), −8 penalty below the 200-day MA in the 30–60% zone of the 250-day range) + <b>5% auxiliary</b> (average of relative strength RS, momentum RSI and valuation P/E / P/B, 0–100). The five unified bars are Long-term trend position 47.5% · Volume &amp; value flow 47.5% · Relative strength 1.67% · Momentum 1.67% · Valuation 1.66%.'],
-      ['<b>Grades</b> — Korea S ≥ 77.62 / A ≥ 51.46 / B ≥ 32.04; other nine markets S ≥ 73.22 / A ≥ 64.32 / B ≥ 34.15; below that C. Cut-offs are the training 15/35/65th percentiles, frozen and verified out-of-sample (Korea 5y 2022–2026, US 10y 2017–2026).'],
+      ['<b>v8-trendflow-1.2 · v8 TrendFlow 95:5 unified 100 points</b> — <b>TrendFlow 95%</b> (the three volume features vr5·tvt·dayvol are divided by that day\'s market median; six core features: ① above 200-day MA ② position in the 250-day high–low range ③ 50-day MA &gt; 200-day MA ④ 5d/20d volume ratio ⑤ 5d/20d turnover trend ⑥ today\'s volume ratio; z-score mean mapped to 100 × sigmoid(2.2 × z_bar), −8 penalty below the 200-day MA in the 30–60% zone of the 250-day range) + <b>5% auxiliary</b> (average of relative strength RS, momentum RSI and valuation P/E / P/B, 0–100). The five unified bars are Long-term trend position 47.5% · Volume &amp; value flow 47.5% · Relative strength 1.67% · Momentum 1.67% · Valuation 1.66%.'],
+      ['<b>Grades</b> — Korea S ≥ 77.33 / A ≥ 50.57 / B ≥ 31.73; other nine markets S ≥ 72.42 / A ≥ 64.42 / B ≥ 33.87; below that C. Cut-offs are the training 15/35/65th percentiles, frozen and verified out-of-sample (Korea 5y 2022–2026, US 10y 2017–2026).'],
       ['<b>Reference study range · observation</b> — study upper bound = close × 1.10 (+10%) · study lower bound = close × 0.90 (−10%) · max observation 60 days · reward/risk 1.00. The support zone is a 5-day/20-day MA band shown for reference; a close inside the band is recorded as a public Support-Zone Study observation (a quantitative reference record, not a trading signal or recommendation).'],
       ['<b>ETFs · new listings</b> — ETFs and leveraged products use the same six features; leveraged/inverse ETFs are capped at grade B with a volatility-decay warning. Stocks listed under 120 sessions have missing features treated as neutral (0) and show a “new listing” notice.'],
       ['<b>Tier Movers · 5 unified scores</b> — latest close (T) and prior session (T-1) scored by the same v8 95:5 engine. All five unified bars (long-term trend position, volume &amp; value flow, relative strength, momentum, valuation) enter the 100-point total; only the support zone stays reference information outside the score.']
     ],
     ja: [
-      ['<b>v8 TrendFlow 95:5 統合 100点</b> — <b>TrendFlow 95%</b>（6つの主要ファクター：① 200日線の上 ② 250日高安レンジ内の位置 ③ 50日線 &gt; 200日線 ④ 5日/20日出来高比 ⑤ 5日/20日売買代金トレンド ⑥ 当日出来高比。z標準化平均を 100 × sigmoid(2.2 × z_bar) に変換し、200日線の下＋250日レンジ30〜60%の位置に −8点ペナルティ）＋ <b>補助 5%</b>（相対強度 RS・モメンタム RSI・バリュエーション PER/PBR の3軸平均 0〜100）。カードの5大統合バーは長期トレンド位置 47.5%・出来高・売買代金の流れ 47.5%・相対強度 1.67%・モメンタム 1.67%・バリュエーション 1.66% です。'],
-      ['<b>評価</b> — 韓国 S ≥ 77.62 / A ≥ 51.46 / B ≥ 32.04、その他9市場 S ≥ 73.22 / A ≥ 64.32 / B ≥ 34.15、それ未満 C。境界は学習区間の分位15/35/65%で固定し、アウト・オブ・サンプルで検証（韓国5年 2022〜2026・米国10年 2017〜2026）。'],
+      ['<b>v8-trendflow-1.2 · v8 TrendFlow 95:5 統合 100点</b> — <b>TrendFlow 95%</b>（出来高3項目 vr5・tvt・dayvol は当日の市場中央値で割った相対値ベース、6つの主要ファクター：① 200日線の上 ② 250日高安レンジ内の位置 ③ 50日線 &gt; 200日線 ④ 5日/20日出来高比 ⑤ 5日/20日売買代金トレンド ⑥ 当日出来高比。z標準化平均を 100 × sigmoid(2.2 × z_bar) に変換し、200日線の下＋250日レンジ30〜60%の位置に −8点ペナルティ）＋ <b>補助 5%</b>（相対強度 RS・モメンタム RSI・バリュエーション PER/PBR の3軸平均 0〜100）。カードの5大統合バーは長期トレンド位置 47.5%・出来高・売買代金の流れ 47.5%・相対強度 1.67%・モメンタム 1.67%・バリュエーション 1.66% です。'],
+      ['<b>評価</b> — 韓国 S ≥ 77.33 / A ≥ 50.57 / B ≥ 31.73、その他9市場 S ≥ 72.42 / A ≥ 64.42 / B ≥ 33.87、それ未満 C。境界は学習区間の分位15/35/65%で固定し、アウト・オブ・サンプルで検証（韓国5年 2022〜2026・米国10年 2017〜2026）。'],
       ['<b>研究基準上限・下限・観察</b> — 研究基準上限＝終値×1.10（+10%）・研究基準下限＝終値×0.90（−10%）・最大観察60日・リスクリワード1.00。サポート参考帯は5日・20日線ベースの帯として参考表示し、終値が帯内に入ると公開クオンツ研究（Support-Zone Study）の観察記録として残します（売買シグナル・推奨ではありません）。'],
       ['<b>ETF・新規上場</b> — ETF・レバレッジも同じ6ファクターで採点し、レバレッジ・インバースETFは最大B評価・ボラティリティ減衰警告を適用。上場120営業日未満は欠損ファクターを中立（0）とし「上場初期」の案内を表示します。'],
       ['<b>格付変動(Tier Movers)・5大統合スコア</b> — 最新終値日(T)と前営業日(T-1)を同じv8 95:5エンジンで計算。カードの5大統合バー（長期トレンド位置・出来高・売買代金の流れ・相対強度・モメンタム・バリュエーション）はすべて100点の総合点に反映され、サポート参考帯のみスコア対象外の参考情報です。']
     ],
     zh: [
-      ['<b>v8 TrendFlow 95:5 综合 100 分</b> — <b>TrendFlow 95%</b>（6 大核心因子：① 200 日均线上方 ② 250 日高低区间内位置 ③ 50 日均线 &gt; 200 日均线 ④ 5日/20日成交量比 ⑤ 5日/20日成交额趋势 ⑥ 当日成交量比；z 标准化均值经 100 × sigmoid(2.2 × z_bar) 映射，在“200 日均线下方且 250 日位置 30~60%”时扣 −8 分）＋ <b>辅助 5%</b>（相对强度 RS·动量 RSI·估值 PER/PBR 三轴均值 0~100）。卡片的 5 大统一条形为长期趋势位置 47.5%·成交量·成交额流向 47.5%·相对强度 1.67%·动量 1.67%·估值 1.66%。'],
-      ['<b>等级</b> — 韩国 S ≥ 77.62 / A ≥ 51.46 / B ≥ 32.04；其余 9 个市场 S ≥ 73.22 / A ≥ 64.32 / B ≥ 34.15；其下为 C。门槛为训练区间 15/35/65 分位，固定后在样本外验证（韩国 5 年 2022~2026 · 美国 10 年 2017~2026）。'],
+      ['<b>v8-trendflow-1.2 · v8 TrendFlow 95:5 综合 100 分</b> — <b>TrendFlow 95%</b>（成交量 3 因子 vr5·tvt·dayvol 以当日市场中枢值归一后的相对值为准；6 大核心因子：① 200 日均线上方 ② 250 日高低区间内位置 ③ 50 日均线 &gt; 200 日均线 ④ 5日/20日成交量比 ⑤ 5日/20日成交额趋势 ⑥ 当日成交量比；z 标准化均值经 100 × sigmoid(2.2 × z_bar) 映射，在“200 日均线下方且 250 日位置 30~60%”时扣 −8 分）＋ <b>辅助 5%</b>（相对强度 RS·动量 RSI·估值 PER/PBR 三轴均值 0~100）。卡片的 5 大统一条形为长期趋势位置 47.5%·成交量·成交额流向 47.5%·相对强度 1.67%·动量 1.67%·估值 1.66%。'],
+      ['<b>等级</b> — 韩国 S ≥ 77.33 / A ≥ 50.57 / B ≥ 31.73；其余 9 个市场 S ≥ 72.42 / A ≥ 64.42 / B ≥ 33.87；其下为 C。门槛为训练区间 15/35/65 分位，固定后在样本外验证（韩国 5 年 2022~2026 · 美国 10 年 2017~2026）。'],
       ['<b>研究基准上限·下限·观察</b> — 研究基准上限 = 收盘 × 1.10（+10%）· 研究基准下限 = 收盘 × 0.90（−10%）· 最长观察 60 天 · 盈亏比 1.00。支撑参考区为 5 日/20 日均线区间供参考，收盘落入区间内即记为公开量化研究（Support-Zone Study）的观察记录，并非交易信号或推荐。'],
       ['<b>ETF·新上市</b> — ETF·杠杆产品同样以 6 个因子评分；杠杆/反向 ETF 最高 B 级并附波动损耗警示。上市不足 120 个交易日时缺失因子按中性（0）处理并显示“上市初期”提示。'],
       ['<b>等级变动(Tier Movers)·5 大综合评分</b> — 最新收盘日(T)与上一交易日(T-1)用同一 v8 95:5 引擎计算。卡片的 5 大统一条形（长期趋势位置·成交量·成交额流向·相对强度·动量·估值）全部计入 100 分总分，仅支撑参考区为不计分的参考信息。']
     ],
     id: [
-      ['<b>v8 TrendFlow 95:5 terpadu 100 poin</b> — <b>TrendFlow 95%</b> (6 fitur inti: ① di atas MA 200 hari ② posisi dalam rentang 250 hari ③ MA 50 &gt; MA 200 ④ rasio volume 5/20 hari ⑤ tren nilai transaksi 5/20 hari ⑥ rasio volume hari ini; rata-rata z dipetakan ke 100 × sigmoid(2.2 × z_bar), penalti −8 saat harga di bawah MA 200 dan di zona 30–60% rentang 250 hari) + <b>5% tambahan</b> (rata-rata kekuatan relatif RS, momentum RSI, valuasi PER/PBR 0–100). Lima batang terpadu: posisi tren jangka panjang 47.5% · volume &amp; arus nilai transaksi 47.5% · kekuatan relatif 1.67% · momentum 1.67% · valuasi 1.66%.'],
-      ['<b>Peringkat</b> — Korea S ≥ 77.62 / A ≥ 51.46 / B ≥ 32.04; sembilan pasar lain S ≥ 73.22 / A ≥ 64.32 / B ≥ 34.15; di bawahnya C. Batas adalah persentil 15/35/65 periode latih yang dibekukan lalu diuji out-of-sample (Korea 5 tahun 2022–2026, AS 10 tahun 2017–2026).'],
+      ['<b>v8-trendflow-1.2 · v8 TrendFlow 95:5 terpadu 100 poin</b> — <b>TrendFlow 95%</b> (tiga fitur volume vr5·tvt·dayvol dinormalkan dengan median pasar hari itu; 6 fitur inti: ① di atas MA 200 hari ② posisi dalam rentang 250 hari ③ MA 50 &gt; MA 200 ④ rasio volume 5/20 hari ⑤ tren nilai transaksi 5/20 hari ⑥ rasio volume hari ini; rata-rata z dipetakan ke 100 × sigmoid(2.2 × z_bar), penalti −8 saat harga di bawah MA 200 dan di zona 30–60% rentang 250 hari) + <b>5% tambahan</b> (rata-rata kekuatan relatif RS, momentum RSI, valuasi PER/PBR 0–100). Lima batang terpadu: posisi tren jangka panjang 47.5% · volume &amp; arus nilai transaksi 47.5% · kekuatan relatif 1.67% · momentum 1.67% · valuasi 1.66%.'],
+      ['<b>Peringkat</b> — Korea S ≥ 77.33 / A ≥ 50.57 / B ≥ 31.73; sembilan pasar lain S ≥ 72.42 / A ≥ 64.42 / B ≥ 33.87; di bawahnya C. Batas adalah persentil 15/35/65 periode latih yang dibekukan lalu diuji out-of-sample (Korea 5 tahun 2022–2026, AS 10 tahun 2017–2026).'],
       ['<b>Batas atas/bawah studi · observasi</b> — batas atas studi = penutupan × 1.10 (+10%) · batas bawah studi = penutupan × 0.90 (−10%) · observasi maksimal 60 hari · R/R 1.00. Zona support adalah pita MA 5/20 hari untuk referensi; penutupan di dalam pita dicatat sebagai observasi studi kuantitatif publik (Support-Zone Study), bukan sinyal trading atau rekomendasi.'],
       ['<b>ETF · IPO baru</b> — ETF dan produk leverage memakai 6 fitur yang sama; ETF leverage/inverse dibatasi peringkat B dengan peringatan peluruhan volatilitas. IPO < 120 sesi: fitur hilang dianggap netral (0) dan menampilkan info “IPO baru”.'],
       ['<b>Tier Movers · 5 skor terpadu</b> — penutupan terbaru (T) dan sesi sebelumnya (T-1) dihitung dengan mesin v8 95:5 yang sama. Kelima batang terpadu (posisi tren jangka panjang · volume &amp; arus nilai transaksi · kekuatan relatif · momentum · valuasi) masuk ke total 100 poin; hanya zona support yang tetap referensi di luar skor.']
@@ -2105,6 +2168,27 @@
   function unifiedJudgeRowHTML(s, u) {
     return '<div class="judge-row"><span class="j-label">' + esc(u.label) + '</span><span class="j-desc">' + esc(unifiedJudgeText(s, u)) + '</span><span class="j-score">' + fmtScore(u.score) + '/100</span></div>';
   }
+  /* 종목 데이터 기반 자동 근거 1줄 — '셋업을 봅니다, 회사를 보지 않습니다' */
+  function stockVolRatio(s) {
+    var f = (s && s.v8 && s.v8.features) || {};
+    if (f.dayvol != null && isFinite(Number(f.dayvol))) return Number(f.dayvol);
+    if (s && s.flow && s.flow.volume_ratio_pct != null && isFinite(Number(s.flow.volume_ratio_pct))) return Number(s.flow.volume_ratio_pct) / 100;
+    return null;
+  }
+  function setupWhy(s) {
+    var v = stockVolRatio(s);
+    var vt = v == null ? '—' : (Math.round(v * 10) / 10).toFixed(1);
+    var g = s.grade || '';
+    var key = (g === 'S' || g === 'A') ? 'why_sa' : (g === 'B' ? 'why_b' : 'why_c');
+    return esc(t(key, { T: s.ticker, G: g, V: vt }));
+  }
+  function volInfo(s) {
+    var ind = (s && s.indicators) || {};
+    var a = (ind.atr_pct != null && isFinite(Number(ind.atr_pct))) ? Number(ind.atr_pct) : null;
+    if (a == null) return null;
+    var lvl = a >= 6 ? 'high' : (a >= 3 ? 'medium' : 'low');
+    return { level: lvl, atr: a, label: t('vol_' + (lvl === 'medium' ? 'med' : lvl)) };
+  }
   function cardHTML(s) {
     var lv = s.levels, cur = s.currency;
     var isEtf = s.model === 'etf4';
@@ -2134,6 +2218,8 @@
     gateBadges(s).forEach(function (b) {
       badges += '<span class="badge gate ' + b.tone + '" title="' + esc(b.title) + '">' + esc(b.detail) + '</span>';
     });
+    var vi = volInfo(s);
+    if (vi) badges += '<span class="badge vol ' + vi.level + '" title="ATR(14) ' + vi.atr.toFixed(1) + '%">' + esc(vi.label) + ' · ATR ' + vi.atr.toFixed(1) + '%</span>';
     if (s.flags.leveraged) badges += '<span class="badge lev">' + esc(s.kind === 'inv' ? t('card_inv') : t('card_lev')) + '</span>';
     if (s.flags.new_listing) badges += '<span class="badge new">' + esc(t('card_new', { n: s.history_days })) + '</span>';
     if (s.prev && s.prev.grade !== s.grade) badges += '<span class="badge move ' + (gRank(s.grade) > gRank(s.prev.grade) ? 'up' : 'down') + '">' + esc(t('card_prev') + ' ' + s.prev.grade + ' → ' + s.grade) + '</span>';
@@ -2159,6 +2245,7 @@
         '<div class="card-asof mono">' + esc(t('as_of')) + ' ' + esc(s.base_date) + '</div>' +
       '</div>' +
     '</div>' +
+    '<div class="card-why">' + setupWhy(s) + '</div>' +
     '<div class="card-levels">' +
       '<div class="lv lv-sup"><label>' + esc(t('lv_support')) + '</label>' + supportLines(lv, cur).map(function (ln) { return lvVal(ln); }).join('') + (isSingleSupport(lv) ? '' : '<small class="lv-avg" style="font-size:' + lvAvgFs(supAvgTxt) + 'px">' + esc(supAvgTxt) + '</small>') + '</div>' +
       '<div class="lv"><label>' + esc(t('lv_resistance')) + '</label>' + lvVal(price(lv.resistance, cur)) + '<small class="' + (lv.pct_to_resistance_from_close >= 0 ? 'pct-pos' : 'pct-neg') + '">' + pctClose(lv.pct_to_resistance_from_close) + '</small></div>' +
@@ -4021,7 +4108,26 @@
     var sb = $('search');
     if (sb) sb.addEventListener('focus', function () { tb.classList.remove('compact'); });
   }
-  function renderAll() { renderHeader(); renderSortSwitch(); renderChips(); renderMovers(); renderBoard(); renderRules(); syncViewMode(); if (visCache) renderVisitors(visCache.today, visCache.total, visCache.local); }
+  function renderAll() { renderHeader(); renderSortSwitch(); renderChips(); renderMovers(); renderBoard(); renderRules(); renderNewsletter(); syncViewMode(); if (visCache) renderVisitors(visCache.today, visCache.total, visCache.local); }
+  /* StockTier Daily 뉴스레터 구독 폼 (Buttondown stocktierdaily · 홈 보드 하단 + 상세 뷰 하단) */
+  function nlFormHTML(prefix) {
+    return '<form class="nl-form" action="https://buttondown.com/api/emails/embed-subscribe/stocktierdaily" method="post" target="popupwindow">' +
+      '<input type="email" name="email" id="' + prefix + 'Email" required placeholder="' + esc(t('nl_ph')) + '" aria-label="' + esc(t('nl_ph')) + '" autocomplete="email">' +
+      '<input type="hidden" value="1" name="embed">' +
+      '<button type="submit">' + esc(t('nl_home_btn')) + '</button></form>';
+  }
+  function nlCardHTML(prefix) {
+    return '<span class="nl-eyebrow">✉ ' + esc(t('nl_eyebrow')) + '</span>' +
+      '<h3 class="nl-title">' + esc(t('nl_home_title')) + '</h3>' +
+      '<p class="nl-desc">' + esc(t('nl_home_desc')) + '</p>' +
+      nlFormHTML(prefix) +
+      '<p class="nl-note">' + esc(t('nl_note')) + '</p>';
+  }
+  function renderNewsletter() {
+    var a = $('newsletter'), b = $('newsletterDetail');
+    if (a) a.innerHTML = nlCardHTML('nlHome');
+    if (b) b.innerHTML = nlCardHTML('nlDetail');
+  }
   /* PWA: manifest 링크는 HTML에 있고, 여기서는 서비스 워커만 등록한다(사이트 호스팅에서만, 미니앱 제외). */
   function initPWA() {
     try {

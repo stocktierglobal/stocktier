@@ -24,7 +24,7 @@ from guides_content_b import GUIDES_B
 
 GUIDES = GUIDES_A + GUIDES_B
 LANGS4 = ("ko", "en", "ja", "zh")
-GUIDE_UPDATED = "2026-12-28"
+GUIDE_UPDATED = "2026-12-29"
 
 FALLBACK_NOTE = {
     "ja": "このガイドの全文は英語で表示されています（韓国語版は KO ボタンで切替）。",
@@ -140,6 +140,7 @@ def _head(prefix, title_attrs, desc_attrs, canonical, og_type, og_title, og_desc
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
 <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="stylesheet" href="{prefix}assets/site.css">

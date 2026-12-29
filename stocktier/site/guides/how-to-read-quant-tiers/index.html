@@ -28,7 +28,7 @@
 <meta property="og:description" content="What an S, A, B or C tier really means: fixed percentile floors, why 35% of every market is C by construction, which six features move a stock between tiers, and the caps that override them.">
 <meta property="og:url" content="https://stocktierglobal.com/guides/how-to-read-quant-tiers/">
 <meta property="article:published_time" content="2026-12-28">
-<meta property="article:modified_time" content="2026-12-28">
+<meta property="article:modified_time" content="2026-12-29">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="ko_KR">
 <meta property="og:locale:alternate" content="ja_JP">
@@ -44,6 +44,7 @@
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
 <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="stylesheet" href="../../assets/site.css">
@@ -82,13 +83,13 @@ html[lang="id"] .g-note[data-lang="id"] { display: block; }
 .profile-row .pr-k { display: block; font-size: 11px; font-weight: 800; letter-spacing: .08em; color: var(--brand); text-transform: uppercase; margin-bottom: 4px; }
 .profile-row .pr-t { font-size: 14px; line-height: 1.68; color: var(--text-2); margin: 0; }
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How to Read S, A, B, and C Quant Tiers (Why C Grades Are the Baseline)", "description": "What an S, A, B or C tier really means: fixed percentile floors, why 35% of every market is C by construction, which six features move a stock between tiers, and the caps that override them.", "inLanguage": ["en", "ko"], "datePublished": "2026-12-28", "dateModified": "2026-12-28", "author": {"@type": "Organization", "name": "Stocktier Global", "url": "https://stocktierglobal.com/about/"}, "publisher": {"@type": "Organization", "name": "Stocktier Global", "url": "https://stocktierglobal.com/", "logo": {"@type": "ImageObject", "url": "https://stocktierglobal.com/favicon-512x512.png"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://stocktierglobal.com/guides/how-to-read-quant-tiers/"}, "about": {"@type": "Thing", "name": "Reading Stocktier Global S, A, B and C tiers"}, "isPartOf": {"@type": "CollectionPage", "name": "Stocktier Global Guides", "url": "https://stocktierglobal.com/guides/"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Stocktier Global", "item": "https://stocktierglobal.com/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://stocktierglobal.com/guides/"}, {"@type": "ListItem", "position": 3, "name": "How to Read S, A, B, and C Quant Tiers (Why C Grades Are the Baseline)", "item": "https://stocktierglobal.com/guides/how-to-read-quant-tiers/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How to Read S, A, B, and C Quant Tiers (Why C Grades Are the Baseline)", "description": "What an S, A, B or C tier really means: fixed percentile floors, why 35% of every market is C by construction, which six features move a stock between tiers, and the caps that override them.", "inLanguage": ["en", "ko"], "datePublished": "2026-12-28", "dateModified": "2026-12-29", "author": {"@type": "Organization", "name": "Stocktier Global", "url": "https://stocktierglobal.com/about/"}, "publisher": {"@type": "Organization", "name": "Stocktier Global", "url": "https://stocktierglobal.com/", "logo": {"@type": "ImageObject", "url": "https://stocktierglobal.com/favicon-512x512.png"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://stocktierglobal.com/guides/how-to-read-quant-tiers/"}, "about": {"@type": "Thing", "name": "Reading Stocktier Global S, A, B and C tiers"}, "isPartOf": {"@type": "CollectionPage", "name": "Stocktier Global Guides", "url": "https://stocktierglobal.com/guides/"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Stocktier Global", "item": "https://stocktierglobal.com/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://stocktierglobal.com/guides/"}, {"@type": "ListItem", "position": 3, "name": "How to Read S, A, B, and C Quant Tiers (Why C Grades Are the Baseline)", "item": "https://stocktierglobal.com/guides/how-to-read-quant-tiers/"}]}</script>
 </head>
 <body>
 <header class="site-head">
   <div class="wrap head-row">
     <a class="brand" href="../../index.html" aria-label="Stocktier Global 홈" data-aria-ko="Stocktier Global 홈" data-aria-en="Stocktier Global home">
-      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="13.5" width="4.2" height="7.5" rx="1.1" fill="#0B0C10"/><rect x="9.9" y="8.5" width="4.2" height="12.5" rx="1.1" fill="#0B0C10"/><rect x="16.8" y="3" width="4.2" height="18" rx="1.1" fill="#0B0C10"/></svg></span>
+      <span class="brand-mark has-logo" aria-hidden="true"><img src="/logo.png" alt="" width="30" height="30" decoding="async"></span>
       <span class="brand-text"><span class="wordmark"><span class="wm-main">STOCKTIER</span><span class="wm-global">GLOBAL</span></span><span class="site-url">stocktierglobal.com</span></span>
     </a>
     <nav class="site-nav" aria-label="Site menu" data-aria-ko="사이트 메뉴" data-aria-en="Site menu">
@@ -122,7 +123,7 @@ html[lang="id"] .g-note[data-lang="id"] { display: block; }
     <h1><span data-lang="ko">S·A·B·C 정량 등급 읽는 법 — C등급은 왜 기준선인가</span><span data-lang="en">How to Read S, A, B, and C Quant Tiers (Why C Grades Are the Baseline)</span><span data-lang="ja">S・A・B・C 定量ティアの読み方（なぜ C が基準線なのか）</span><span data-lang="zh">如何解读 S、A、B、C 量化分级（为何 C 级是基准线）</span></h1>
     <p class="lead"><span data-lang="ko">S·A·B·C 등급의 실제 의미 — 고정 백분위 하한, 시장의 35%가 구조적으로 C인 이유, 등급을 움직이는 6개 피처와 이를 덮어쓰는 상한 규칙.</span><span data-lang="en">What an S, A, B or C tier really means: fixed percentile floors, why 35% of every market is C by construction, which six features move a stock between tiers, and the caps that override them.</span><span data-lang="ja">S・A・B・C ティアの実際の意味：固定パーセンタイル下限、市場の35%が構造的に C である理由、6つのファクターと上限ルール。</span><span data-lang="zh">S、A、B、C 分级的真实含义：固定百分位下限、为何每个市场 35% 天然为 C 级、左右分级的六大因子与上限规则。</span></p>
     <div class="meta-line">
-      <span><b><span data-lang="ko">최신 업데이트</span><span data-lang="en">Last updated</span><span data-lang="ja">最終更新</span><span data-lang="zh">最近更新</span></b> 2026-12-28</span>
+      <span><b><span data-lang="ko">최신 업데이트</span><span data-lang="en">Last updated</span><span data-lang="ja">最終更新</span><span data-lang="zh">最近更新</span></b> 2026-12-29</span>
       <span><b><span data-lang="ko">읽는 시간</span><span data-lang="en">Read time</span><span data-lang="ja">読了時間</span><span data-lang="zh">阅读时间</span></b> 8 <span data-lang="ko">분</span><span data-lang="en">min</span><span data-lang="ja">分</span><span data-lang="zh">分钟</span></span>
       <span class="mono">Tier basics</span>
     </div>
@@ -141,10 +142,10 @@ html[lang="id"] .g-note[data-lang="id"] { display: block; }
 <div class="table-wrap"><table>
 <thead><tr><th>Tier</th><th class="num">Korea floor</th><th class="num">Other 9 markets floor</th><th>Share of a market by construction</th><th>Plain reading</th></tr></thead>
 <tbody>
-<tr><td><b>S</b></td><td class="num">77.62</td><td class="num">73.22</td><td>top 15%</td><td>Strongest combination of long-term uptrend and expanding participation</td></tr>
-<tr><td><b>A</b></td><td class="num">51.46</td><td class="num">64.32</td><td>next 20%</td><td>Above the market's typical trend-and-flow state</td></tr>
-<tr><td><b>B</b></td><td class="num">32.04</td><td class="num">34.15</td><td>next 30%</td><td>Mixed or average: some trend evidence, often weak volume</td></tr>
-<tr><td><b>C</b></td><td class="num">below 32.04</td><td class="num">below 34.15</td><td>bottom 35%</td><td>The baseline — no confirmed uptrend with supporting turnover</td></tr>
+<tr><td><b>S</b></td><td class="num">77.33</td><td class="num">72.42</td><td>top 15%</td><td>Strongest combination of long-term uptrend and expanding participation</td></tr>
+<tr><td><b>A</b></td><td class="num">50.57</td><td class="num">64.42</td><td>next 20%</td><td>Above the market's typical trend-and-flow state</td></tr>
+<tr><td><b>B</b></td><td class="num">31.73</td><td class="num">33.87</td><td>next 30%</td><td>Mixed or average: some trend evidence, often weak volume</td></tr>
+<tr><td><b>C</b></td><td class="num">below 31.73</td><td class="num">below 33.87</td><td>bottom 35%</td><td>The baseline — no confirmed uptrend with supporting turnover</td></tr>
 </tbody></table></div>
 <p class="table-note">Cut-offs: 15 / 35 / 65th percentiles of the training window — Korea 2022–2024, other nine markets 2017–2023. Test windows (Korea 2025–2026, others 2024–2026) were never used to set them.</p>
 
@@ -192,10 +193,10 @@ html[lang="id"] .g-note[data-lang="id"] { display: block; }
 <div class="table-wrap"><table>
 <thead><tr><th>등급</th><th class="num">한국 하한</th><th class="num">나머지 9개 시장 하한</th><th>구조적 비중</th><th>뜻</th></tr></thead>
 <tbody>
-<tr><td><b>S</b></td><td class="num">77.62</td><td class="num">73.22</td><td>상위 15%</td><td>장기 상승 추세와 거래 참여 확대가 가장 잘 결합</td></tr>
-<tr><td><b>A</b></td><td class="num">51.46</td><td class="num">64.32</td><td>다음 20%</td><td>시장의 일반적 추세·수급 상태보다 위</td></tr>
-<tr><td><b>B</b></td><td class="num">32.04</td><td class="num">34.15</td><td>다음 30%</td><td>혼합·평균 — 추세 근거는 있으나 거래량이 약한 경우가 많음</td></tr>
-<tr><td><b>C</b></td><td class="num">32.04 미만</td><td class="num">34.15 미만</td><td>하위 35%</td><td>기준선 — 거래대금이 받쳐 주는 확인된 상승 추세가 없음</td></tr>
+<tr><td><b>S</b></td><td class="num">77.33</td><td class="num">72.42</td><td>상위 15%</td><td>장기 상승 추세와 거래 참여 확대가 가장 잘 결합</td></tr>
+<tr><td><b>A</b></td><td class="num">50.57</td><td class="num">64.42</td><td>다음 20%</td><td>시장의 일반적 추세·수급 상태보다 위</td></tr>
+<tr><td><b>B</b></td><td class="num">31.73</td><td class="num">33.87</td><td>다음 30%</td><td>혼합·평균 — 추세 근거는 있으나 거래량이 약한 경우가 많음</td></tr>
+<tr><td><b>C</b></td><td class="num">31.73 미만</td><td class="num">33.87 미만</td><td>하위 35%</td><td>기준선 — 거래대금이 받쳐 주는 확인된 상승 추세가 없음</td></tr>
 </tbody></table></div>
 <p class="table-note">컷오프: 학습 구간(한국 2022~2024년, 나머지 9개 시장 2017~2023년)의 15·35·65번째 백분위. 검증 구간(한국 2025~2026년, 나머지 2024~2026년)은 컷 설정에 쓰지 않았습니다.</p>
 

@@ -37,6 +37,7 @@
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
 <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="stylesheet" href="../assets/site.css">
@@ -47,7 +48,7 @@
 <header class="site-head">
   <div class="wrap head-row">
     <a class="brand" href="../index.html" aria-label="Stocktier Global 홈">
-      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="13.5" width="4.2" height="7.5" rx="1.1" fill="#0B0C10"/><rect x="9.9" y="8.5" width="4.2" height="12.5" rx="1.1" fill="#0B0C10"/><rect x="16.8" y="3" width="4.2" height="18" rx="1.1" fill="#0B0C10"/></svg></span>
+      <span class="brand-mark has-logo" aria-hidden="true"><img src="/logo.png" alt="" width="30" height="30" decoding="async"></span>
       <span class="brand-text"><span class="wordmark"><span class="wm-main">STOCKTIER</span><span class="wm-global">GLOBAL</span></span><span class="site-url">stocktierglobal.com</span></span>
     </a>
     <nav class="site-nav" aria-label="사이트 메뉴">
@@ -87,7 +88,7 @@
   <h2>1. 정보의 성격과 한계</h2>
   <ul>
     <li>Stocktier Global의 티어(S·A·B·C), 100점 점수, 축별 판정, 핵심 포인트, 지지·저항·이탈 참고선, 손익비는 <b>정해진 산식에 따른 기계적 계산 결과</b>입니다.</li>
-    <li>산식은 <b>v8-trendflow-1.1 95:5 통합 점수</b>입니다. TrendFlow 6대 핵심 지표(200일선 위 · 250일 고저 범위 위치 · 50일선 &gt; 200일선 · 5일/20일 거래량 비율 · 5일/20일 거래대금 추세 · 당일 거래량 비율)가 95%를, 지수 대비 상대강도 · 모멘텀(RSI) · 밸류에이션(PER·PBR) 보조 3축이 5%를 차지합니다. 등급은 시장별 고정 점수 경계(한국 77.62/51.46/32.04 · 그 외 9개 시장 73.22/64.32/34.15)로 정하며, 레버리지·인버스 ETF만 최대 B등급 상한을 적용합니다. 연구 기준 상단 +10% · 하단 −10% · 최대 관찰 60일 기준이며, 자세한 내용은 <a href="../methodology/">산출 방법론<span data-lang="ja">方法論</span><span data-lang="zh">计算方法</span></a>에 공개되어 있습니다.</li>
+    <li>산식은 <b>v8-trendflow-1.2 95:5 통합 점수</b>입니다. TrendFlow 6대 핵심 지표(200일선 위 · 250일 고저 범위 위치 · 50일선 &gt; 200일선 · 5일/20일 거래량 비율 · 5일/20일 거래대금 추세 · 당일 거래량 비율)가 95%를, 지수 대비 상대강도 · 모멘텀(RSI) · 밸류에이션(PER·PBR) 보조 3축이 5%를 차지합니다. 등급은 시장별 고정 점수 경계(한국 77.33/50.57/31.73 · 그 외 9개 시장 72.42/64.42/33.87)로 정하며, 레버리지·인버스 ETF만 최대 B등급 상한을 적용합니다. 연구 기준 상단 +10% · 하단 −10% · 최대 관찰 60일 기준이며, 자세한 내용은 <a href="../methodology/">산출 방법론<span data-lang="ja">方法論</span><span data-lang="zh">计算方法</span></a>에 공개되어 있습니다.</li>
     <li>점수가 높다는 것은 특정 시점의 가격·거래량·밸류에이션 상태가 정량 기준에 부합한다는 의미일 뿐, <b>매수·매도를 권유하는 것이 아니며 수익을 보장하지 않습니다.</b></li>
     <li>정량 지표는 본질적으로 <b>후행성</b>이 있어, 시장 급변·뉴스·공시·정책 변화를 실시간으로 반영하지 못할 수 있습니다.</li>
   </ul>
@@ -167,7 +168,7 @@
   <h2>1. Nature and limits of the information</h2>
   <ul>
     <li>Tiers (S/A/B/C), the 100-point score, axis verdicts, key points, support/resistance/exit lines and risk/reward figures are <b>mechanical results of a published formula</b>.</li>
-    <li>The formula is the <b>v8-trendflow-1.1 95:5 unified score</b>: six TrendFlow core features (above 200-day MA · 250-day range position · 50-day MA &gt; 200-day MA · 5d/20d volume ratio · 5d/20d turnover trend · today's volume ratio) carry 95%, and three auxiliary axes (relative strength vs index · momentum (RSI) · valuation (P/E, P/B)) carry 5%. Grades come from fixed per-market score cut-offs (Korea 77.62 / 51.46 / 32.04 · other nine markets 73.22 / 64.32 / 34.15); only leveraged/inverse ETFs are capped at grade B. Study upper bound +10% · lower bound −10% · maximum observation 60 days. The full rules are published in the <a href="../methodology/">Methodology<span data-lang="ja">方法論</span><span data-lang="zh">计算方法</span></a>.</li>
+    <li>The formula is the <b>v8-trendflow-1.2 95:5 unified score</b>: six TrendFlow core features (above 200-day MA · 250-day range position · 50-day MA &gt; 200-day MA · 5d/20d volume ratio · 5d/20d turnover trend · today's volume ratio) carry 95%, and three auxiliary axes (relative strength vs index · momentum (RSI) · valuation (P/E, P/B)) carry 5%. Grades come from fixed per-market score cut-offs (Korea 77.33 / 50.57 / 31.73 · other nine markets 72.42 / 64.42 / 33.87); only leveraged/inverse ETFs are capped at grade B. Study upper bound +10% · lower bound −10% · maximum observation 60 days. The full rules are published in the <a href="../methodology/">Methodology<span data-lang="ja">方法論</span><span data-lang="zh">计算方法</span></a>.</li>
     <li>A high score only means the price, volume and valuation state matched the quantitative criteria at that moment. It is <b>not a solicitation to buy or sell and does not guarantee returns</b>.</li>
     <li>Quantitative indicators are inherently <b>backward-looking</b> and may not capture sudden market moves, news, disclosures or policy changes in real time.</li>
   </ul>

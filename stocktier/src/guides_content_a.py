@@ -3,7 +3,7 @@
 
 각 가이드: slug · category_en · topic_en · title_en/ko/ja/zh · short_en/ko ·
 desc_en/ko/ja/zh · card_en/ko · read_min · date · related · body_en · body_ko
-수치는 모두 공개 방법론(v8-trendflow-1.1, 2026-12-24 기준일)에서 인용.
+수치는 모두 공개 방법론(v8-trendflow-1.2, 2026-12-24 기준일)에서 인용.
 """
 
 GUIDES_A = [
@@ -34,10 +34,10 @@ GUIDES_A = [
 <div class="table-wrap"><table>
 <thead><tr><th>Tier</th><th class="num">Korea floor</th><th class="num">Other 9 markets floor</th><th>Share of a market by construction</th><th>Plain reading</th></tr></thead>
 <tbody>
-<tr><td><b>S</b></td><td class="num">77.62</td><td class="num">73.22</td><td>top 15%</td><td>Strongest combination of long-term uptrend and expanding participation</td></tr>
-<tr><td><b>A</b></td><td class="num">51.46</td><td class="num">64.32</td><td>next 20%</td><td>Above the market's typical trend-and-flow state</td></tr>
-<tr><td><b>B</b></td><td class="num">32.04</td><td class="num">34.15</td><td>next 30%</td><td>Mixed or average: some trend evidence, often weak volume</td></tr>
-<tr><td><b>C</b></td><td class="num">below 32.04</td><td class="num">below 34.15</td><td>bottom 35%</td><td>The baseline — no confirmed uptrend with supporting turnover</td></tr>
+<tr><td><b>S</b></td><td class="num">77.33</td><td class="num">72.42</td><td>top 15%</td><td>Strongest combination of long-term uptrend and expanding participation</td></tr>
+<tr><td><b>A</b></td><td class="num">50.57</td><td class="num">64.42</td><td>next 20%</td><td>Above the market's typical trend-and-flow state</td></tr>
+<tr><td><b>B</b></td><td class="num">31.73</td><td class="num">33.87</td><td>next 30%</td><td>Mixed or average: some trend evidence, often weak volume</td></tr>
+<tr><td><b>C</b></td><td class="num">below 31.73</td><td class="num">below 33.87</td><td>bottom 35%</td><td>The baseline — no confirmed uptrend with supporting turnover</td></tr>
 </tbody></table></div>
 <p class="table-note">Cut-offs: 15 / 35 / 65th percentiles of the training window — Korea 2022–2024, other nine markets 2017–2023. Test windows (Korea 2025–2026, others 2024–2026) were never used to set them.</p>
 
@@ -83,10 +83,10 @@ GUIDES_A = [
 <div class="table-wrap"><table>
 <thead><tr><th>등급</th><th class="num">한국 하한</th><th class="num">나머지 9개 시장 하한</th><th>구조적 비중</th><th>뜻</th></tr></thead>
 <tbody>
-<tr><td><b>S</b></td><td class="num">77.62</td><td class="num">73.22</td><td>상위 15%</td><td>장기 상승 추세와 거래 참여 확대가 가장 잘 결합</td></tr>
-<tr><td><b>A</b></td><td class="num">51.46</td><td class="num">64.32</td><td>다음 20%</td><td>시장의 일반적 추세·수급 상태보다 위</td></tr>
-<tr><td><b>B</b></td><td class="num">32.04</td><td class="num">34.15</td><td>다음 30%</td><td>혼합·평균 — 추세 근거는 있으나 거래량이 약한 경우가 많음</td></tr>
-<tr><td><b>C</b></td><td class="num">32.04 미만</td><td class="num">34.15 미만</td><td>하위 35%</td><td>기준선 — 거래대금이 받쳐 주는 확인된 상승 추세가 없음</td></tr>
+<tr><td><b>S</b></td><td class="num">77.33</td><td class="num">72.42</td><td>상위 15%</td><td>장기 상승 추세와 거래 참여 확대가 가장 잘 결합</td></tr>
+<tr><td><b>A</b></td><td class="num">50.57</td><td class="num">64.42</td><td>다음 20%</td><td>시장의 일반적 추세·수급 상태보다 위</td></tr>
+<tr><td><b>B</b></td><td class="num">31.73</td><td class="num">33.87</td><td>다음 30%</td><td>혼합·평균 — 추세 근거는 있으나 거래량이 약한 경우가 많음</td></tr>
+<tr><td><b>C</b></td><td class="num">31.73 미만</td><td class="num">33.87 미만</td><td>하위 35%</td><td>기준선 — 거래대금이 받쳐 주는 확인된 상승 추세가 없음</td></tr>
 </tbody></table></div>
 <p class="table-note">컷오프: 학습 구간(한국 2022~2024년, 나머지 9개 시장 2017~2023년)의 15·35·65번째 백분위. 검증 구간(한국 2025~2026년, 나머지 2024~2026년)은 컷 설정에 쓰지 않았습니다.</p>
 

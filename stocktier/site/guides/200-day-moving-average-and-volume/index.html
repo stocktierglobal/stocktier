@@ -28,7 +28,7 @@
 <meta property="og:description" content="A walk through the six TrendFlow features — 200-day MA, 250-day range position, 50&gt;200, 5d/20d volume ratio, turnover trend and today&#x27;s volume — and the sigmoid that maps them to a score.">
 <meta property="og:url" content="https://stocktierglobal.com/guides/200-day-moving-average-and-volume/">
 <meta property="article:published_time" content="2026-12-28">
-<meta property="article:modified_time" content="2026-12-28">
+<meta property="article:modified_time" content="2026-12-29">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="ko_KR">
 <meta property="og:locale:alternate" content="ja_JP">
@@ -44,6 +44,7 @@
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
 <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="stylesheet" href="../../assets/site.css">
@@ -82,13 +83,13 @@ html[lang="id"] .g-note[data-lang="id"] { display: block; }
 .profile-row .pr-k { display: block; font-size: 11px; font-weight: 800; letter-spacing: .08em; color: var(--brand); text-transform: uppercase; margin-bottom: 4px; }
 .profile-row .pr-t { font-size: 14px; line-height: 1.68; color: var(--text-2); margin: 0; }
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Why Trend Position + Volume/Turnover Drive 95% of TrendFlow", "description": "A walk through the six TrendFlow features — 200-day MA, 250-day range position, 50>200, 5d/20d volume ratio, turnover trend and today's volume — and the sigmoid that maps them to a score.", "inLanguage": ["en", "ko"], "datePublished": "2026-12-28", "dateModified": "2026-12-28", "author": {"@type": "Organization", "name": "Stocktier Global", "url": "https://stocktierglobal.com/about/"}, "publisher": {"@type": "Organization", "name": "Stocktier Global", "url": "https://stocktierglobal.com/", "logo": {"@type": "ImageObject", "url": "https://stocktierglobal.com/favicon-512x512.png"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://stocktierglobal.com/guides/200-day-moving-average-and-volume/"}, "about": {"@type": "Thing", "name": "v8 TrendFlow 95:5 score composition"}, "isPartOf": {"@type": "CollectionPage", "name": "Stocktier Global Guides", "url": "https://stocktierglobal.com/guides/"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Stocktier Global", "item": "https://stocktierglobal.com/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://stocktierglobal.com/guides/"}, {"@type": "ListItem", "position": 3, "name": "Why Trend Position + Volume/Turnover Drive 95% of TrendFlow", "item": "https://stocktierglobal.com/guides/200-day-moving-average-and-volume/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Why Trend Position + Volume/Turnover Drive 95% of TrendFlow", "description": "A walk through the six TrendFlow features — 200-day MA, 250-day range position, 50>200, 5d/20d volume ratio, turnover trend and today's volume — and the sigmoid that maps them to a score.", "inLanguage": ["en", "ko"], "datePublished": "2026-12-28", "dateModified": "2026-12-29", "author": {"@type": "Organization", "name": "Stocktier Global", "url": "https://stocktierglobal.com/about/"}, "publisher": {"@type": "Organization", "name": "Stocktier Global", "url": "https://stocktierglobal.com/", "logo": {"@type": "ImageObject", "url": "https://stocktierglobal.com/favicon-512x512.png"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://stocktierglobal.com/guides/200-day-moving-average-and-volume/"}, "about": {"@type": "Thing", "name": "v8 TrendFlow 95:5 score composition"}, "isPartOf": {"@type": "CollectionPage", "name": "Stocktier Global Guides", "url": "https://stocktierglobal.com/guides/"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Stocktier Global", "item": "https://stocktierglobal.com/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://stocktierglobal.com/guides/"}, {"@type": "ListItem", "position": 3, "name": "Why Trend Position + Volume/Turnover Drive 95% of TrendFlow", "item": "https://stocktierglobal.com/guides/200-day-moving-average-and-volume/"}]}</script>
 </head>
 <body>
 <header class="site-head">
   <div class="wrap head-row">
     <a class="brand" href="../../index.html" aria-label="Stocktier Global 홈" data-aria-ko="Stocktier Global 홈" data-aria-en="Stocktier Global home">
-      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="13.5" width="4.2" height="7.5" rx="1.1" fill="#0B0C10"/><rect x="9.9" y="8.5" width="4.2" height="12.5" rx="1.1" fill="#0B0C10"/><rect x="16.8" y="3" width="4.2" height="18" rx="1.1" fill="#0B0C10"/></svg></span>
+      <span class="brand-mark has-logo" aria-hidden="true"><img src="/logo.png" alt="" width="30" height="30" decoding="async"></span>
       <span class="brand-text"><span class="wordmark"><span class="wm-main">STOCKTIER</span><span class="wm-global">GLOBAL</span></span><span class="site-url">stocktierglobal.com</span></span>
     </a>
     <nav class="site-nav" aria-label="Site menu" data-aria-ko="사이트 메뉴" data-aria-en="Site menu">
@@ -122,7 +123,7 @@ html[lang="id"] .g-note[data-lang="id"] { display: block; }
     <h1><span data-lang="ko">TrendFlow 점수의 95%를 추세 위치와 거래량·거래대금이 차지하는 이유</span><span data-lang="en">Why Trend Position + Volume/Turnover Drive 95% of TrendFlow</span><span data-lang="ja">TrendFlow スコアの95%をトレンド位置と出来高・売買代金が占める理由</span><span data-lang="zh">为何趋势位置与成交量/成交额决定 TrendFlow 的 95%</span></h1>
     <p class="lead"><span data-lang="ko">6개 TrendFlow 피처(200일선, 250일 범위 위치, 50&amp;gt;200, 5/20일 거래량 비율, 거래대금 추세, 당일 거래량)와 이를 점수로 바꾸는 시그모이드를 풀어 씁니다.</span><span data-lang="en">A walk through the six TrendFlow features — 200-day MA, 250-day range position, 50&gt;200, 5d/20d volume ratio, turnover trend and today&#x27;s volume — and the sigmoid that maps them to a score.</span><span data-lang="ja">TrendFlow の6ファクター（200日線、250日レンジ位置、50&gt;200、5/20日出来高比、売買代金トレンド、当日出来高）とスコア化の仕組み。</span><span data-lang="zh">解析 TrendFlow 六大因子（200日均线、250日区间位置、50&gt;200、5/20日成交量比、成交额趋势、当日成交量）及其评分映射。</span></p>
     <div class="meta-line">
-      <span><b><span data-lang="ko">최신 업데이트</span><span data-lang="en">Last updated</span><span data-lang="ja">最終更新</span><span data-lang="zh">最近更新</span></b> 2026-12-28</span>
+      <span><b><span data-lang="ko">최신 업데이트</span><span data-lang="en">Last updated</span><span data-lang="ja">最終更新</span><span data-lang="zh">最近更新</span></b> 2026-12-29</span>
       <span><b><span data-lang="ko">읽는 시간</span><span data-lang="en">Read time</span><span data-lang="ja">読了時間</span><span data-lang="zh">阅读时间</span></b> 9 <span data-lang="ko">분</span><span data-lang="en">min</span><span data-lang="ja">分</span><span data-lang="zh">分钟</span></span>
       <span class="mono">Score engine</span>
     </div>

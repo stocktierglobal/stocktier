@@ -37,6 +37,7 @@
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
 <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="stylesheet" href="../assets/site.css">
@@ -50,7 +51,7 @@
 <header class="site-head">
   <div class="wrap head-row">
     <a class="brand" href="../index.html" aria-label="Stocktier Global 홈">
-      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="13.5" width="4.2" height="7.5" rx="1.1" fill="#0B0C10"/><rect x="9.9" y="8.5" width="4.2" height="12.5" rx="1.1" fill="#0B0C10"/><rect x="16.8" y="3" width="4.2" height="18" rx="1.1" fill="#0B0C10"/></svg></span>
+      <span class="brand-mark has-logo" aria-hidden="true"><img src="/logo.png" alt="" width="30" height="30" decoding="async"></span>
       <span class="brand-text"><span class="wordmark"><span class="wm-main">STOCKTIER</span><span class="wm-global">GLOBAL</span></span><span class="site-url">stocktierglobal.com</span></span>
     </a>
     <nav class="site-nav" aria-label="사이트 메뉴">
@@ -82,7 +83,7 @@
     <span class="eyebrow">Glossary</span>
     <h1>주식 퀀트 지표 용어사전</h1>
     <p class="lead">Stocktier Global의 스코어카드와 티어보드에 나오는 지표를 <b>정의 → 공식 → 서비스 적용 방식 → 숫자 예시</b> 순서로 정리했습니다. 처음 보는 용어가 나오면 이 페이지에서 바로 찾아보세요.</p>
-    <div class="callout info"><b>v8-trendflow-1.1 안내</b> — 이 사전의 모든 용어 설명과 예시는 현재 <b>v8 TrendFlow 95:5 통합 엔진</b>(6대 핵심 지표 95% + 상대강도·모멘텀·가치 3축 5%) 기준으로 작성했습니다. 등급 경계와 산식 전체는 <a href="../methodology/">산출 방법론</a>을 보세요.</div>
+    <div class="callout info"><b>v8-trendflow-1.2 안내</b> — 이 사전의 모든 용어 설명과 예시는 현재 <b>v8 TrendFlow 95:5 통합 엔진</b>(6대 핵심 지표 95% + 상대강도·모멘텀·가치 3축 5%) 기준으로 작성했습니다. 등급 경계와 산식 전체는 <a href="../methodology/">산출 방법론</a>을 보세요.</div>
   </div>
 
   <nav class="gloss-index" aria-label="용어 바로가기">
@@ -235,7 +236,7 @@ RS 점수 = clamp(50 + 초과수익 평균(%p) × 5, 0, 100)</div>
     <div class="en-name">Investor Flow — Institutional &amp; Foreign Flows</div>
     <p>누가 순매수(매수 − 매도)했는지를 보는 지표입니다. 한국 증시에서는 외국인과 기관의 순매수 데이터가 매일 공개되어, 개인과 다른 방향의 자금 흐름을 확인할 수 있습니다. 한국은 이 수급 데이터가 <b>장 마감 후</b> 추가로 수집·표시되는 예외 시장이며, 나머지 9개 시장은 이 보조 표시 없이 거래대금 추세 지표를 씁니다.</p>
     <h3>Stocktier에서는</h3>
-    <p>한국 주식의 외국인·기관 순매수는 <b>참고 지표</b>로 저장·표시하지만, 현재 <b>v8-trendflow-1.1 점수(95:5)에는 포함되지 않습니다</b>. 거래량·거래대금 흐름은 시장 공통 데이터로 계산합니다. 과거 5축 모델에서는 수급이 25점 배점에 들어갔으나 v8에서 제외되었습니다.</p>
+    <p>한국 주식의 외국인·기관 순매수는 <b>참고 지표</b>로 저장·표시하지만, 현재 <b>v8-trendflow-1.2 점수(95:5)에는 포함되지 않습니다</b>. 거래량·거래대금 흐름은 시장 공통 데이터로 계산합니다. 과거 5축 모델에서는 수급이 25점 배점에 들어갔으나 v8에서 제외되었습니다.</p>
     <h3>예시</h3>
     <p>최근 5거래일 외국인 순매수 4일, 기관 순매수 3일이면 상세 카드의 수급 참고 영역에 표시되며, 등급 계산에는 영향을 주지 않습니다.</p>
   </article>
@@ -263,15 +264,15 @@ RS 점수 = clamp(50 + 초과수익 평균(%p) × 5, 0, 100)</div>
   <article class="term" id="ko-tier-gate">
     <h2>티어(S·A·B·C)와 v8 TrendFlow</h2>
     <div class="en-name">Tier Grades S / A / B / C — v8 TrendFlow</div>
-    <p>Stocktier Global은 <b>v8-trendflow-1.1</b>의 100점 점수를 <b>S · A · B · C</b> 4개 티어로 나눕니다. 등급은 별도 게이트 없이 <b>시장별 고정 점수 경계</b>로만 정해집니다 — 한국 S ≥ 77.62 / A ≥ 51.46 / B ≥ 32.04, 그 외 9개 시장 S ≥ 73.22 / A ≥ 64.32 / B ≥ 34.15, 그 미만 C. 레버리지·인버스 ETF만 최대 B등급 상한을 적용합니다.</p>
+    <p>Stocktier Global은 <b>v8-trendflow-1.2</b>의 100점 점수를 <b>S · A · B · C</b> 4개 티어로 나눕니다. 등급은 별도 게이트 없이 <b>시장별 고정 점수 경계</b>로만 정해집니다 — 한국 S ≥ 77.33 / A ≥ 50.57 / B ≥ 31.73, 그 외 9개 시장 S ≥ 72.42 / A ≥ 64.42 / B ≥ 33.87, 그 미만 C. 레버리지·인버스 ETF만 최대 B등급 상한을 적용합니다.</p>
     <div class="table-wrap">
       <table>
         <thead><tr><th>티어</th><th>한국(KR)</th><th>그 외 9개 시장</th><th>대표 의미</th></tr></thead>
         <tbody>
-          <tr><td><b>S</b></td><td>77.62+</td><td>73.22+</td><td>장기 추세 위치와 거래량·거래대금 흐름이 모두 최상위</td></tr>
-          <tr><td><b>A</b></td><td>51.46+</td><td>64.32+</td><td>추세와 거래량 흐름이 양호한 구간</td></tr>
-          <tr><td><b>B</b></td><td>32.04+</td><td>34.15+</td><td>방향 확인이 필요한 중립 구간</td></tr>
-          <tr><td><b>C</b></td><td>32.04 미만</td><td>34.15 미만</td><td>추세 약세·거래 관심 감소 구간</td></tr>
+          <tr><td><b>S</b></td><td>77.33+</td><td>72.42+</td><td>장기 추세 위치와 거래량·거래대금 흐름이 모두 최상위</td></tr>
+          <tr><td><b>A</b></td><td>50.57+</td><td>64.42+</td><td>추세와 거래량 흐름이 양호한 구간</td></tr>
+          <tr><td><b>B</b></td><td>31.73+</td><td>33.87+</td><td>방향 확인이 필요한 중립 구간</td></tr>
+          <tr><td><b>C</b></td><td>31.73 미만</td><td>33.87 미만</td><td>추세 약세·거래 관심 감소 구간</td></tr>
         </tbody>
       </table>
     </div>
@@ -287,7 +288,7 @@ RS 점수 = clamp(50 + 초과수익 평균(%p) × 5, 0, 100)</div>
     <span class="eyebrow">Glossary</span>
     <h1>Quant Indicator Glossary</h1>
     <p class="lead">Every indicator on the Stocktier Global scorecard, explained as <b>definition → formula → how the service uses it → numeric example</b>. Jump to a term whenever one looks unfamiliar.</p>
-    <div class="callout info"><b>v8-trendflow-1.1 notice</b> — every term and example in this glossary is written for the current <b>v8 TrendFlow 95:5 unified engine</b> (six core features 95% + relative strength, momentum and valuation 5%). See the <a href="../methodology/">methodology</a> for the full formula and grade cut-offs.</div>
+    <div class="callout info"><b>v8-trendflow-1.2 notice</b> — every term and example in this glossary is written for the current <b>v8 TrendFlow 95:5 unified engine</b> (six core features 95% + relative strength, momentum and valuation 5%). See the <a href="../methodology/">methodology</a> for the full formula and grade cut-offs.</div>
   </div>
 
   <nav class="gloss-index" aria-label="Jump to term">
@@ -429,7 +430,7 @@ Today's volume ratio = today's volume ÷ prior 20-day average volume</div>
     <h2>Investor Flow — Institutional &amp; Foreign Flows</h2>
     <p>Who is the net buyer (buys minus sells). Korean exchanges publish daily institutional and foreign net buying, revealing flows that can move against retail investors. Korea is the exception where this flow data is collected and displayed separately <b>after the market close</b>; the other nine markets have no such reference display and use turnover trend features instead.</p>
     <h3>In Stocktier</h3>
-    <p>Institutional and foreign net buying for Korean stocks is stored and shown as a <b>reference indicator</b>, but it is <b>not included in the current v8-trendflow-1.1 score (95:5)</b>. Volume and turnover flow are computed from market-wide data. An earlier five-axis model gave this item 25 points; v8 removed it from the score.</p>
+    <p>Institutional and foreign net buying for Korean stocks is stored and shown as a <b>reference indicator</b>, but it is <b>not included in the current v8-trendflow-1.2 score (95:5)</b>. Volume and turnover flow are computed from market-wide data. An earlier five-axis model gave this item 25 points; v8 removed it from the score.</p>
     <h3>Example</h3>
     <p>If foreign investors were net buyers on 4 of the last 5 sessions and institutions on 3, the figure appears in the reference block of the detail card and does not change the grade.</p>
   </article>
@@ -454,15 +455,15 @@ study upper bound (resistance) = close × 1.10 (+10%) · study lower bound (down
 
   <article class="term" id="en-tier-gate">
     <h2>Tier Grades S / A / B / C — v8 TrendFlow</h2>
-    <p>The 100-point <b>v8-trendflow-1.1</b> score maps to four tiers with <b>fixed per-market cut-offs</b> and no extra gates — Korea S ≥ 77.62 / A ≥ 51.46 / B ≥ 32.04; other nine markets S ≥ 73.22 / A ≥ 64.32 / B ≥ 34.15; below that C. Only leveraged/inverse ETFs are capped at grade B.</p>
+    <p>The 100-point <b>v8-trendflow-1.2</b> score maps to four tiers with <b>fixed per-market cut-offs</b> and no extra gates — Korea S ≥ 77.33 / A ≥ 50.57 / B ≥ 31.73; other nine markets S ≥ 72.42 / A ≥ 64.42 / B ≥ 33.87; below that C. Only leveraged/inverse ETFs are capped at grade B.</p>
     <div class="table-wrap">
       <table>
         <thead><tr><th>Tier</th><th>Korea (KR)</th><th>Other 9 markets</th><th>Typical meaning</th></tr></thead>
         <tbody>
-          <tr><td><b>S</b></td><td>77.62+</td><td>73.22+</td><td>Top-tier long-term trend position and volume / turnover flow</td></tr>
-          <tr><td><b>A</b></td><td>51.46+</td><td>64.32+</td><td>Favorable trend and volume flow</td></tr>
-          <tr><td><b>B</b></td><td>32.04+</td><td>34.15+</td><td>Neutral — direction needs confirmation</td></tr>
-          <tr><td><b>C</b></td><td>below 32.04</td><td>below 34.15</td><td>Weak trend, fading volume interest</td></tr>
+          <tr><td><b>S</b></td><td>77.33+</td><td>72.42+</td><td>Top-tier long-term trend position and volume / turnover flow</td></tr>
+          <tr><td><b>A</b></td><td>50.57+</td><td>64.42+</td><td>Favorable trend and volume flow</td></tr>
+          <tr><td><b>B</b></td><td>31.73+</td><td>33.87+</td><td>Neutral — direction needs confirmation</td></tr>
+          <tr><td><b>C</b></td><td>below 31.73</td><td>below 33.87</td><td>Weak trend, fading volume interest</td></tr>
         </tbody>
       </table>
     </div>
@@ -494,7 +495,7 @@ study upper bound (resistance) = close × 1.10 (+10%) · study lower bound (down
       <tr><td><b>需給（外国人・機関の純買い）</b></td><td>韓国株の直近5営業日の外国人・機関の純買い。参考指標として表示し、v8 95:5 スコアには含めない。</td></tr>
       <tr><td><b>サポート・レジスタンス・下値離脱参考線</b></td><td>移動平均・ボリンジャーバンド・ATR から算出する参考価格帯。</td></tr>
       <tr><td><b>時価総額加重調和平均</b></td><td>ピア平均 PER・PBR の算出方法。時価総額で加重した調和平均。</td></tr>
-      <tr><td><b>評価（S・A・B・C）と v8 TrendFlow</b></td><td>v8-trendflow-1.1 の 95:5 統合スコアを市場別固定境界でS/A/B/Cに分類（韓国 77.62/51.46/32.04、その他 73.22/64.32/34.15）。レバレッジ・インバースETFのみ上限B。</td></tr>
+      <tr><td><b>評価（S・A・B・C）と v8 TrendFlow</b></td><td>v8-trendflow-1.2 の 95:5 統合スコアを市場別固定境界でS/A/B/Cに分類（韓国 77.33/50.57/31.73、その他 72.42/64.42/33.87）。レバレッジ・インバースETFのみ上限B。</td></tr>
     </tbody>
   </table></div>
   <p class="quiet">算式と例は <a href="../methodology/">方法論</a> の英語版・韓国語版を参照してください。</p>
@@ -521,7 +522,7 @@ study upper bound (resistance) = close × 1.10 (+10%) · study lower bound (down
       <tr><td><b>资金（外资·机构净买入）</b></td><td>韩国股票近 5 个交易日外资与机构净买入天数。作为参考指标显示，不计入 v8 95:5 评分。</td></tr>
       <tr><td><b>支撑·阻力·下行离场参考线</b></td><td>由均线、布林带、ATR 计算得到的参考价位。</td></tr>
       <tr><td><b>市值加权调和平均</b></td><td>同行平均 PER·PBR 的计算方法，按市值加权的调和平均。</td></tr>
-      <tr><td><b>等级（S·A·B·C）与 v8 TrendFlow</b></td><td>v8-trendflow-1.1 的 95:5 综合评分按市场固定门槛分为 S/A/B/C（韩国 77.62/51.46/32.04，其他 73.22/64.32/34.15）。仅杠杆/反向 ETF 上限 B。</td></tr>
+      <tr><td><b>等级（S·A·B·C）与 v8 TrendFlow</b></td><td>v8-trendflow-1.2 的 95:5 综合评分按市场固定门槛分为 S/A/B/C（韩国 77.33/50.57/31.73，其他 72.42/64.42/33.87）。仅杠杆/反向 ETF 上限 B。</td></tr>
     </tbody>
   </table></div>
   <p class="quiet">公式与示例请参阅<a href="../methodology/">方法论</a>的英文版与韩文版。</p>

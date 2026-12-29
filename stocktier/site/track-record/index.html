@@ -37,6 +37,7 @@
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
 <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="stylesheet" href="../assets/site.css">
@@ -227,7 +228,7 @@
 <header class="site-head">
   <div class="wrap head-row">
     <a class="brand" href="../index.html" aria-label="Stocktier Global 홈">
-      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="13.5" width="4.2" height="7.5" rx="1.1" fill="#0B0C10"/><rect x="9.9" y="8.5" width="4.2" height="12.5" rx="1.1" fill="#0B0C10"/><rect x="16.8" y="3" width="4.2" height="18" rx="1.1" fill="#0B0C10"/></svg></span>
+      <span class="brand-mark has-logo" aria-hidden="true"><img src="/logo.png" alt="" width="30" height="30" decoding="async"></span>
       <span class="brand-text"><span class="wordmark"><span class="wm-main">STOCKTIER</span><span class="wm-global">GLOBAL</span></span><span class="site-url">stocktierglobal.com</span></span>
     </a>
     <nav class="site-nav" aria-label="사이트 메뉴">
@@ -420,6 +421,7 @@
       kpiTotal: "전체 관찰 건", kpiOpen: "진행 중 (OPEN)", kpiClosed: "청산 완료", kpiWinRate: "청산 상단 도달률", kpiAvgClosed: "청산 평균 수익률", kpiAvgOpen: "진행 중 평균 수익률",
       uSignals: "건",
       kpiWinRateAccum: "표본 축적 중", kpiWinRateAccumSub: "{w}승 {l}패 · 청산 {n}건 · 20건 이상부터 비율 표시", accumShort: "축적 중",
+      kpiAvgClosedAccum: "표본 축적 중", kpiAvgClosedAccumSub: "{n}건 기준 {v} · 20건 이상부터 표시",
       kpiOpenSub: "최근 종가 기준 평가 수익률", kpiOpenNone: "진행 중 관찰 없음",
       kpiClosedExpired: "만료", kpiWinRateSub: "WIN ÷ (WIN + LOSS) · {w}/{wl}", kpiWinRateNone: "WIN ÷ (WIN + LOSS) · 청산 없음",
       kpiAvgClosedSub: "평균 이익 {w} · 평균 손실 {l}", kpiAvgClosedNone: "청산 관찰 없음",
@@ -455,7 +457,7 @@
       rules2: "<b>정산</b> — 종가 ≥ 연구 기준 상단(종가 × 1.10)이면 WIN, 종가 ≤ 연구 기준 하단(종가 × 0.90)이면 LOSS, 관찰 시작 후 최대 관찰 기간 60일이 지나면 EXPIRED. 모두 종가 기준이며 관찰 시작일과 같은 날 데이터로는 정산하지 않습니다.",
       rules3: "<b>중복</b> — 같은 종목이 OPEN인 동안 다시 관찰하지 않고, 정산된 당일에도 다시 관찰하지 않습니다.",
       rules4: "<b>수익률</b> — (정산가 또는 현재가 − 연구 기준가) ÷ 연구 기준가 × 100. 국가 통화와 무관하게 %로 비교합니다.",
-      rules5: "<b>상단 도달률 · 평균</b> — 청산 상단 도달률 = WIN ÷ (WIN + LOSS) × 100 (EXPIRED 제외). 청산 사례가 20건 미만이면 비율을 강조해 표시하지 않고 ‘표본 축적 중’으로 표기하며, 승·패 건수만 보조로 보여줍니다. 청산 평균 수익률은 WIN·LOSS·EXPIRED 실현 수익률의 평균, 진행 중 평균 수익률은 OPEN 관찰 건의 평가 수익률 평균입니다.",
+      rules5: "<b>상단 도달률 · 평균</b> — 청산 상단 도달률 = WIN ÷ (WIN + LOSS) × 100 (EXPIRED 제외). 청산 사례가 20건 미만이면 비율을 강조해 표시하지 않고 ‘표본 축적 중’으로 표기하며, 승·패 건수만 보조로 보여줍니다. 청산 평균 수익률은 WIN·LOSS·EXPIRED 실현 수익률의 평균, 진행 중 평균 수익률은 OPEN 관찰 건의 평가 수익률 평균입니다. 청산 평균 수익률도 청산(WIN+LOSS)이 20건 미만이면 큰 숫자 대신 ‘표본 축적 중’으로 표시하고, 보조 문구에만 ‘N건 기준 수익률 · 20건 이상부터 표시’를 보여줍니다. 시장·티어별 차트의 청산 기준 평균 수익률에도 같은 기준을 적용합니다.",
       rules6: "<b>수익률 색</b> — 상승(+) 빨강 · 하락(−) 파랑.",
       rules7: "<b>시가총액 정렬</b> — 종목 목록은 10개국 시가총액을 고정 참고 환율로 USD 환산한 근사치 기준 큰 순서이며, 티어·국가 필터 안에서도 시가총액 큰 순으로 정렬합니다.",
       rules8: "<b>갱신</b> — 매일 08:30 KST(UTC 23:30 · 18:30 ET), 10개국 정규장 종가 데이터로 자동 갱신됩니다. 화면의 수치와 순위는 위의 '최근 갱신' 시각 기준입니다.",
@@ -474,6 +476,7 @@
       kpiTotal: "Total study cases", kpiOpen: "Open (OPEN)", kpiClosed: "Closed", kpiWinRate: "Upper-bound reach rate (closed)", kpiAvgClosed: "Avg return (closed)", kpiAvgOpen: "Avg return (open)",
       uSignals: "",
       kpiWinRateAccum: "Accumulating", kpiWinRateAccumSub: "{w}W–{l}L · {n} closed · rate shown from 20 closed", accumShort: "Building",
+      kpiAvgClosedAccum: "Accumulating", kpiAvgClosedAccumSub: "{n} closed · {v} · shown from 20 closed",
       kpiOpenSub: "Marked to the latest close", kpiOpenNone: "No open cases",
       kpiClosedExpired: "Expired", kpiWinRateSub: "WIN ÷ (WIN + LOSS) · {w}/{wl}", kpiWinRateNone: "WIN ÷ (WIN + LOSS) · no closed cases",
       kpiAvgClosedSub: "Avg win {w} · avg loss {l}", kpiAvgClosedNone: "No closed cases yet",
@@ -509,7 +512,7 @@
       rules2: "<b>Settlement</b> — close ≥ study upper bound (close × 1.10) → WIN; close ≤ study lower bound (close × 0.90) → LOSS; 60 days after the study start (maximum observation window) → EXPIRED. All settled at the close, and the starting day's own data never settles a case.",
       rules3: "<b>No duplicates</b> — a stock is never recorded again while OPEN, nor on the same day it is settled.",
       rules4: "<b>Return</b> — (settlement or current price − study basis price) ÷ study basis price × 100, compared in % regardless of currency.",
-      rules5: "<b>Reach rate · average</b> — closed upper-bound reach rate = WIN ÷ (WIN + LOSS) × 100 (EXPIRED excluded). When fewer than 20 cases are closed, the ratio is not shown as a headline number; the card shows “Accumulating” with the win/loss counts as a small note. Closed average return averages realized WIN·LOSS·EXPIRED returns; open average return averages the current return of OPEN cases.",
+      rules5: "<b>Reach rate · average</b> — closed upper-bound reach rate = WIN ÷ (WIN + LOSS) × 100 (EXPIRED excluded). When fewer than 20 cases are closed, the ratio is not shown as a headline number; the card shows “Accumulating” with the win/loss counts as a small note. Closed average return averages realized WIN·LOSS·EXPIRED returns; open average return averages the current return of OPEN cases. The closed average return is also shown as “Accumulating” rather than a headline number when fewer than 20 cases are closed (WIN+LOSS), with a small note of the figure and “shown from 20 closed”. The same rule applies to closed-mode average returns in the market and tier charts.",
       rules6: "<b>Return color</b> — gain (+) green · loss (−) red.",
       rules7: "<b>Market-cap sort</b> — the list is ordered by an approximate USD market cap converted at fixed reference FX rates, highest first, and the same order applies inside every tier and country filter.",
       rules8: "<b>Update</b> — refreshed every day at 08:30 KST (23:30 UTC · 18:30 ET) from the 10 markets' regular-session closing data. Figures and ranks on this page are as of the last-updated time shown above.",
@@ -528,6 +531,7 @@
       kpiTotal: "観察ケース合計", kpiOpen: "進行中（OPEN）", kpiClosed: "決済完了", kpiWinRate: "決済上端到達率", kpiAvgClosed: "平均リターン（決済）", kpiAvgOpen: "平均リターン（進行中）",
       uSignals: "件",
       kpiWinRateAccum: "サンプル蓄積中", kpiWinRateAccumSub: "{w}勝{l}敗 · 決済{n}件 · 20件以上から比率表示", accumShort: "蓄積中",
+      kpiAvgClosedAccum: "サンプル蓄積中", kpiAvgClosedAccumSub: "{n}件基準 {v} · 20件以上から表示",
       kpiOpenSub: "直近終値で評価", kpiOpenNone: "進行中の観察なし",
       kpiClosedExpired: "満了", kpiWinRateSub: "WIN ÷ (WIN + LOSS) · {w}/{wl}", kpiWinRateNone: "WIN ÷ (WIN + LOSS) · 決済なし",
       kpiAvgClosedSub: "平均利益 {w} · 平均損失 {l}", kpiAvgClosedNone: "決済済みの観察なし",
@@ -563,7 +567,7 @@
       rules2: "<b>決済</b> — 終値 ≥ 研究基準上限（終値×1.10）→ WIN、終値 ≤ 研究基準下限（終値×0.90）→ LOSS、観察開始から最大観察期間60日経過 → EXPIRED。すべて終値基準で、観察開始当日のデータでは決済しません。",
       rules3: "<b>重複なし</b> — 同じ銘柄が OPEN の間は再観察せず、決済された当日も再観察しません。",
       rules4: "<b>リターン</b> — （決済値または現在値 − 研究基準価格）÷ 研究基準価格 × 100。通貨に関係なく％で比較します。",
-      rules5: "<b>上端到達率・平均</b> — 決済上端到達率 = WIN ÷ (WIN + LOSS) × 100（EXPIRED は除外）。決済が20件未満のうちは比率を強調表示せず「サンプル蓄積中」と表示し、勝敗件数のみ補足として示します。決済平均リターンは WIN・LOSS・EXPIRED の実現リターン平均、進行中平均リターンは OPEN 観察の評価リターン平均です。",
+      rules5: "<b>上端到達率・平均</b> — 決済上端到達率 = WIN ÷ (WIN + LOSS) × 100（EXPIRED は除外）。決済が20件未満のうちは比率を強調表示せず「サンプル蓄積中」と表示し、勝敗件数のみ補足として示します。決済平均リターンは WIN・LOSS・EXPIRED の実現リターン平均、進行中平均リターンは OPEN 観察の評価リターン平均です。決済平均リターンも決済（WIN+LOSS）が20件未満のうちは大きな数字の代わりに「サンプル蓄積中」と表示し、補足文にのみ「N件基準の数値 · 20件以上から表示」を示します。市場・ティア別チャートの決済基準平均リターンにも同じ基準を適用します。",
       rules6: "<b>リターンの色</b> — 上昇(+) 赤・下落(−) 青。",
       rules7: "<b>時価総額順</b> — 銘柄リストは10市場の時価総額を固定参考為替レートでUSD換算した概算値の大きい順で、ティア・国フィルター内でも時価総額順に並びます。",
       rules8: "<b>更新</b> — 毎日 08:30 KST に10市場の通常取引終値データで自動更新されます。表示の数値と順位は上部の「最終更新」時点のものです。",
@@ -582,6 +586,7 @@
       kpiTotal: "观察案例总数", kpiOpen: "进行中 (OPEN)", kpiClosed: "已结算", kpiWinRate: "结算上界达成率", kpiAvgClosed: "平均收益率（已结算）", kpiAvgOpen: "平均收益率（进行中）",
       uSignals: "条",
       kpiWinRateAccum: "样本积累中", kpiWinRateAccumSub: "{w}胜{l}负 · 已结算 {n} 条 · 满 20 条起显示比率", accumShort: "积累中",
+      kpiAvgClosedAccum: "样本积累中", kpiAvgClosedAccumSub: "{n} 条基准 {v} · 满 20 条起显示",
       kpiOpenSub: "按最新收盘评估", kpiOpenNone: "暂无进行中观察",
       kpiClosedExpired: "到期", kpiWinRateSub: "WIN ÷ (WIN + LOSS) · {w}/{wl}", kpiWinRateNone: "WIN ÷ (WIN + LOSS) · 暂无结算",
       kpiAvgClosedSub: "平均盈利 {w} · 平均亏损 {l}", kpiAvgClosedNone: "暂无已结算观察",
@@ -617,7 +622,7 @@
       rules2: "<b>结算</b> — 收盘 ≥ 研究基准上限（收盘价 × 1.10）→ WIN；收盘 ≤ 研究基准下限（收盘价 × 0.90）→ LOSS；观察起点后最长观察期满60天 → EXPIRED。均以收盘价结算，观察起点当日的数据不作结算。",
       rules3: "<b>不重复</b> — 同一标的在 OPEN 期间不会再次记录，结算当日也不会重新记录。",
       rules4: "<b>收益率</b> — （结算价或现价 − 研究基准价）÷ 研究基准价 × 100，不受货币影响，统一以 % 比较。",
-      rules5: "<b>上界达成率·平均</b> — 结算上界达成率 = WIN ÷ (WIN + LOSS) × 100（不含 EXPIRED）。已结算不足 20 条时不突出显示比率，而是标为“样本积累中”，仅以小字辅注胜负条数。结算平均收益率为 WIN·LOSS·EXPIRED 已实现收益率的平均；进行中平均收益率为 OPEN 观察浮动收益率的平均。",
+      rules5: "<b>上界达成率·平均</b> — 结算上界达成率 = WIN ÷ (WIN + LOSS) × 100（不含 EXPIRED）。已结算不足 20 条时不突出显示比率，而是标为“样本积累中”，仅以小字辅注胜负条数。结算平均收益率为 WIN·LOSS·EXPIRED 已实现收益率的平均；进行中平均收益率为 OPEN 观察浮动收益率的平均。结算平均收益率在已结算（WIN+LOSS）不足 20 条时同样不以大号数字显示，而是标为“样本积累中”，仅在小字辅注中显示数值与“满 20 条起显示”。市场·等级图表的已结算基准平均收益率也采用同一标准。",
       rules6: "<b>收益率颜色</b> — 上涨(+) 红色 · 下跌(−) 蓝色。",
       rules7: "<b>总市值排序</b> — 个股列表按10个市场总市值以固定参考汇率折算为美元的近似值从高到低排列，在等级·国家筛选内同样按总市值排序。",
       rules8: "<b>更新</b> — 每天 08:30 KST 自动以10个市场常规交易收盘数据更新。页面数值与排名均以上方“最近更新”时间为准。",
@@ -636,6 +641,7 @@
       kpiTotal: "Total observasi", kpiOpen: "Berjalan (OPEN)", kpiClosed: "Selesai", kpiWinRate: "Rasio capai batas atas (selesai)", kpiAvgClosed: "Rata-rata return (selesai)", kpiAvgOpen: "Rata-rata return (berjalan)",
       uSignals: "observasi",
       kpiWinRateAccum: "Mengumpulkan sampel", kpiWinRateAccumSub: "{w}M–{l}K · {n} selesai · rasio tampil mulai 20 selesai", accumShort: "Menyusun",
+      kpiAvgClosedAccum: "Mengumpulkan sampel", kpiAvgClosedAccumSub: "{n} selesai · {v} · tampil mulai 20 selesai",
       kpiOpenSub: "Dinilai pada penutupan terbaru", kpiOpenNone: "Tidak ada observasi berjalan",
       kpiClosedExpired: "Kedaluwarsa", kpiWinRateSub: "WIN ÷ (WIN + LOSS) · {w}/{wl}", kpiWinRateNone: "WIN ÷ (WIN + LOSS) · belum ada selesai",
       kpiAvgClosedSub: "Rata-rata untung {w} · rata-rata rugi {l}", kpiAvgClosedNone: "Belum ada observasi selesai",
@@ -671,7 +677,7 @@
       rules2: "<b>Penyelesaian</b> — penutupan ≥ batas atas studi (penutupan × 1.10) → WIN; penutupan ≤ batas bawah studi (penutupan × 0.90) → LOSS; 60 hari setelah mulai (jendela observasi maksimum) → EXPIRED. Semua diselesaikan pada harga penutupan, dan data hari mulai tidak dipakai untuk penyelesaian.",
       rules3: "<b>Tidak ganda</b> — saham yang sama tidak dicatat lagi selama OPEN, maupun pada hari yang sama saat diselesaikan.",
       rules4: "<b>Return</b> — (harga penyelesaian atau harga terkini − harga dasar studi) ÷ harga dasar studi × 100, dibandingkan dalam % tanpa memandang mata uang.",
-      rules5: "<b>Rasio capai batas atas · rata-rata</b> — rasio capai batas atas = WIN ÷ (WIN + LOSS) × 100 (EXPIRED tidak dihitung). Jika observasi selesai kurang dari 20, rasio tidak ditampilkan sebagai angka utama melainkan ditandai “Mengumpulkan sampel” dengan jumlah menang/kalah sebagai catatan kecil. Rata-rata return selesai adalah rata-rata return terealisasi WIN·LOSS·EXPIRED; rata-rata return berjalan adalah rata-rata return terkini observasi OPEN.",
+      rules5: "<b>Rasio capai batas atas · rata-rata</b> — rasio capai batas atas = WIN ÷ (WIN + LOSS) × 100 (EXPIRED tidak dihitung). Jika observasi selesai kurang dari 20, rasio tidak ditampilkan sebagai angka utama melainkan ditandai “Mengumpulkan sampel” dengan jumlah menang/kalah sebagai catatan kecil. Rata-rata return selesai adalah rata-rata return terealisasi WIN·LOSS·EXPIRED; rata-rata return berjalan adalah rata-rata return terkini observasi OPEN. Rata-rata return selesai juga ditampilkan sebagai “Mengumpulkan sampel” alih-alih angka utama jika observasi selesai (WIN+LOSS) kurang dari 20, dengan catatan kecil berisi angka dan “tampil mulai 20 selesai”. Aturan yang sama berlaku untuk rata-rata return mode selesai di grafik pasar dan tieri.",
       rules6: "<b>Warna return</b> — naik (+) merah · turun (−) biru.",
       rules7: "<b>Urutan kap. pasar</b> — daftar diurutkan berdasarkan perkiraan kap. pasar dalam USD (dikonversi dengan kurs referensi tetap) dari terbesar, dan berlaku juga di dalam filter tiap tier dan pasar.",
       rules8: "<b>Pembaruan</b> — diperbarui setiap hari pukul 08.30 KST dari data penutupan sesi reguler 10 pasar. Angka dan peringkat di halaman ini sesuai waktu terbaru di atas.",
@@ -938,9 +944,10 @@
     var winValHtml = winSmall ? esc(t("kpiWinRateAccum")) : esc(winRateVal);
     var winSub = wl === 0 ? t("kpiWinRateNone") : (winSmall ? t("kpiWinRateAccumSub", { w: o.win || 0, l: o.loss || 0, n: wl }) : t("kpiWinRateSub", { w: o.win || 0, wl: wl }));
     var avgC = o.avg_return_closed;
-    var avgCTxt = (avgC === null || avgC === undefined) ? "–" : pctStr(avgC);
-    var avgCCls = (avgC === null || avgC === undefined) ? "" : " " + retCls(avgC);
-    var avgCSub = (o.avg_win === null || o.avg_win === undefined) ? t("kpiAvgClosedNone") : t("kpiAvgClosedSub", { w: pctStr(o.avg_win), l: pctStr(o.avg_loss) });
+    var smallC = (avgC !== null && avgC !== undefined) && wl < SMALL_SAMPLE;
+    var avgCTxt = (avgC === null || avgC === undefined) ? "–" : (smallC ? t("kpiAvgClosedAccum") : pctStr(avgC));
+    var avgCCls = (avgC === null || avgC === undefined) ? "" : (smallC ? " accum" : " " + retCls(avgC));
+    var avgCSub = (avgC === null || avgC === undefined) ? t("kpiAvgClosedNone") : (smallC ? t("kpiAvgClosedAccumSub", { n: wl, v: pctStr(avgC) }) : ((o.avg_win === null || o.avg_win === undefined) ? t("kpiAvgClosedNone") : t("kpiAvgClosedSub", { w: pctStr(o.avg_win), l: pctStr(o.avg_loss) })));
     var avgOTxt = o.open ? pctStr(o.avg_return_open) : "–";
     var avgOCls = o.open ? " " + retCls(o.avg_return_open) : "";
     var u = t("uSignals");
@@ -997,13 +1004,16 @@
       aria1 = t("barWinRate") + " " + (smallCell ? t("accumShort") + " (" + wlCell + ")" : rateTxt(aVal));
     }
     var hasR = retVal !== null && retVal !== undefined && !isNaN(retVal);
+    var wlR = (st.win || 0) + (st.loss || 0);
+    var smallR = hasR && !openMode && wlR < SMALL_SAMPLE;
+    var hasBarR = hasR && !smallR;
     var rn = hasR ? Number(retVal) : 0;
     var rcls = retCls(rn);
     var half = maxAbs > 0 ? Math.min(50, Math.abs(rn) / maxAbs * 50) : 0;
     var rstyle = rn >= 0 ? "left:50%;width:" + half.toFixed(1) + "%" : "left:" + (50 - half).toFixed(1) + "%;width:" + half.toFixed(1) + "%";
-    var bar2 = '<span class="tr-mtrack"><span class="tr-mzero"></span>' + (hasR ? '<span class="tr-mfill ' + rcls + '" style="' + rstyle + '"></span>' : '') + '</span>';
-    var val2 = '<span class="tr-mm-v' + (hasR ? " " + rcls : "") + '">' + (hasR ? pctStr(rn) : "–") + '</span>';
-    var aria2 = (openMode ? t("barAvgOpen") : t("barAvgClosed")) + " " + (hasR ? pctStr(rn) : "–");
+    var bar2 = '<span class="tr-mtrack"><span class="tr-mzero"></span>' + (hasBarR ? '<span class="tr-mfill ' + rcls + '" style="' + rstyle + '"></span>' : '') + '</span>';
+    var val2 = '<span class="tr-mm-v' + (hasR && !smallR ? " " + rcls : "") + '">' + (smallR ? esc(t("accumShort")) : (hasR ? pctStr(rn) : "–")) + '</span>';
+    var aria2 = (openMode ? t("barAvgOpen") : t("barAvgClosed")) + " " + (smallR ? t("accumShort") + " (" + wlR + ")" : (hasR ? pctStr(rn) : "–"));
     return '<button type="button" class="tr-mcell' + (S.market === mk ? " on" : "") + '" data-dim="market" data-v="' + mk + '" aria-pressed="' + (S.market === mk ? "true" : "false") + '" aria-label="' + esc(label + " · " + countTxt + " · " + aria1 + " · " + aria2) + '">' +
       '<span class="tr-mcell-top">' + flagHtml(mk) + '<span class="tr-mcell-name">' + esc(label) + '</span><span class="tr-mcell-n">' + esc(countShort) + '</span></span>' +
       '<span class="tr-mm"><span class="tr-mm-k">' + esc(k1) + '</span>' + bar1 + val1 + '</span>' +
@@ -1015,6 +1025,8 @@
     var countTxt = t("rowCount", { n: st.total || 0 });
     var countShort = t("rowCountShort", { n: st.total || 0 });
     var hasR = retVal !== null && retVal !== undefined && !isNaN(retVal);
+    var wlT = (st.win || 0) + (st.loss || 0);
+    var smallRT = hasR && !openMode && wlT < SMALL_SAMPLE;
     var rcls = hasR ? retCls(retVal) : "flat";
     var sub, ariaSub;
     if (openMode) {
@@ -1022,15 +1034,14 @@
       sub = "OPEN " + t("rowCountShort", { n: op });
       ariaSub = t("barOpenCount") + " " + op;
     } else {
-      var wlT = (st.win || 0) + (st.loss || 0);
       var smallT = (winRate !== null && winRate !== undefined && !isNaN(winRate)) && wlT < SMALL_SAMPLE;
       sub = t("barShortWin") + " " + (smallT ? t("accumShort") + " " + wlT : rateTxt(winRate));
       ariaSub = t("barWinRate") + " " + (smallT ? t("accumShort") + " (" + wlT + ")" : rateTxt(winRate));
     }
-    var ariaRet = (openMode ? t("barAvgOpen") : t("barAvgClosed")) + " " + (hasR ? pctStr(retVal) : "–");
+    var ariaRet = (openMode ? t("barAvgOpen") : t("barAvgClosed")) + " " + (smallRT ? t("accumShort") + " (" + wlT + ")" : (hasR ? pctStr(retVal) : "–"));
     return '<button type="button" class="tr-tcell' + (S.grade === g ? " on" : "") + '" data-dim="grade" data-v="' + g + '" aria-pressed="' + (S.grade === g ? "true" : "false") + '" aria-label="' + esc(label + " · " + countTxt + " · " + ariaSub + " · " + ariaRet) + '">' +
       '<span class="tr-tc-top"><span class="tr-gbadge g-' + g + '">' + g + '</span><span class="tr-tc-n">' + esc(countShort) + '</span></span>' +
-      '<span class="tr-tc-ret ' + rcls + '">' + (hasR ? esc(pctStr(retVal)) : "–") + '</span>' +
+      '<span class="tr-tc-ret ' + (smallRT ? "accum" : rcls) + '">' + (smallRT ? esc(t("accumShort")) : (hasR ? esc(pctStr(retVal)) : "–")) + '</span>' +
       '<span class="tr-tc-sub">' + esc(sub) + '</span>' +
       '</button>';
   }

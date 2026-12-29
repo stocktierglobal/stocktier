@@ -112,6 +112,13 @@ def build(global_json_path=None):
     mini_html = tpl.replace(PLACEHOLDER, full_payload)
     mini_html = mini_html.replace('<meta name="st-runtime" content="site">', '<meta name="st-runtime" content="mini">')
     mini_html = strip_adsense(strip_ga4(mini_html))
+    # 미니앱은 /logo.png 같은 사이트 루트 정적 경로에 접근하지 못할 수 있으므로
+    # 원형 로고(96px)를 data URI 로 심어 오프라인·어느 호스트에서도 표시되게 한다.
+    logo96 = os.path.join(ROOT, "site", "favicon-96x96.png")
+    if os.path.exists(logo96):
+        import base64
+        _b64 = base64.b64encode(open(logo96, "rb").read()).decode("ascii")
+        mini_html = mini_html.replace('src="/logo.png"', 'src="data:image/png;base64,' + _b64 + '"')
     os.makedirs(MINI_DIR, exist_ok=True)
     with open(MINI_HTML, "w", encoding="utf-8") as f:
         f.write(mini_html)
