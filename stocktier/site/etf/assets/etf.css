@@ -837,3 +837,5 @@ html[data-theme="dark"] .tier{box-shadow:0 1px 2px rgba(0,0,0,.35)}
 .tr-card .tr-cmeta span{display:inline-flex;align-items:center;gap:3px}
 .tr-chiprow[data-dim="status"] .tr-chip{font-family:var(--font)}
 html[data-theme="dark"] .tr-mode-note{background:var(--panel-2);border-color:var(--line-strong)}
+
+.tr-state:empty{display:none}
