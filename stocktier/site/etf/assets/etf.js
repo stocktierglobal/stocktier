@@ -1789,7 +1789,7 @@
       return '$' + Math.round(n);
     }
     function flagHtml(mk) { return flagHTML(String(mk || '').toUpperCase()); }
-    function marketLabel(mk) { return TT('mkt' + String(mk || '').toUpperCase()); }
+    function marketLabel(mk) { var k = String(mk || '').toLowerCase(); return TT('mkt' + k.charAt(0).toUpperCase() + k.slice(1)); }
     function nm(s) { var n = s.names || {}; return n[LANG] || n.en || n.ko || s.ticker; }
     function capOf(s) { var c = s.market_cap_usd; return (c === null || c === undefined || isNaN(c)) ? -1 : Number(c); }
     function haystack(s) {
