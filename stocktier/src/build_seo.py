@@ -680,23 +680,30 @@ def levels_html(s, mk):
 
     exit_v = float(lv["exit"]); res_v = float(lv["resistance"]); close_v = float(s["close"])
     sup_min_v = float(lv["support_min"]); sup_max_v = float(lv["support_max"]); sup_avg_v = float(lv["support_avg"])
-    dom = res_v - exit_v
+    # 트랙 범위 = min(이탈, 지지 하단, 현재) ~ max(저항, 지지 상단, 현재) + 4% 여유
+    #   저변동성 종목에서 지지 참고대가 하방 이탈보다 아래일 때도 파란 점·밴드가 왼쪽, 빨간 이탈 점이 그 오른쪽으로 분리된다.
+    dom_lo = min(exit_v, sup_min_v, close_v); dom_hi = max(res_v, sup_max_v, close_v)
+    dom_pad = (dom_hi - dom_lo) * 0.04 if dom_hi > dom_lo else 1.0
+    dom_lo -= dom_pad; dom_hi += dom_pad
+    dom = dom_hi - dom_lo
     if not dom or abs(dom) < 1e-9:
         dom = 1.0
 
     def pos(v):
-        p = (float(v) - exit_v) / dom
+        p = (float(v) - dom_lo) / dom
         return max(0.0, min(1.0, p))
 
     p_lo, p_avg, p_hi, p_now = pos(sup_min_v), pos(sup_avg_v), pos(sup_max_v), pos(close_v)
+    p_exit, p_res = pos(exit_v), pos(res_v)
+    exit_align = "left" if p_exit <= 0.07 else "center"
+    res_align = "right" if p_res >= 0.93 else "center"
 
     def pc(v):
         return f"{max(0.0, min(1.0, v)) * 100:.2f}%"
 
-    grad = ("linear-gradient(90deg,#FF5C6C 0%,#FB7185 " + pc(max(0.02, min(p_lo * 0.45, p_lo - 0.01)))
-            + ",#60A5FA " + pc(p_lo) + ",#60A5FA " + pc(max(p_lo + 0.001, p_hi))
-            + ",var(--rb-now) " + pc(max(p_hi + 0.001, p_now))
-            + ",#86EFAC " + pc(min(0.99, max(p_now + 0.001, p_now + (1 - p_now) * 0.45))) + ",#22C55E 100%)")
+    marks = sorted([(p_lo, "#60A5FA"), (p_hi, "#60A5FA"), (p_exit, "#FF5C6C"), (p_res, "#22C55E"), (p_now, "var(--rb-now)")])
+    gstops = [(0.0, marks[0][1])] + marks + [(1.0, marks[-1][1])]
+    grad = "linear-gradient(90deg," + ",".join(f"{c} {pc(p)}" for p, c in gstops) + ")"
     grade = e(s.get("grade") or "")
     sup_cls = "" if sup_single else " rb-sm"
     return f'''<div class="rangebar has-id g-{grade}" data-rb="1" aria-label="Reference price levels" style="--rb-now-x:{p_now * 100:.2f}%">
@@ -709,13 +716,13 @@ def levels_html(s, mk):
           <div class="rb-glow" style="background:{grad}"></div>
           <div class="rb-track" style="background:{grad}"></div>
           <div class="rb-band" style="left:{p_lo * 100:.2f}%;width:{(p_hi - p_lo) * 100:.2f}%"></div>
-          <span class="rb-pt rb-exit" style="left:0%"></span>
+          <span class="rb-pt rb-exit" style="left:{p_exit * 100:.2f}%"></span>
           <span class="rb-pt rb-sup" style="left:{p_avg * 100:.2f}%"></span>
-          <span class="rb-pt rb-res" style="left:100%"></span>
+          <span class="rb-pt rb-res" style="left:{p_res * 100:.2f}%"></span>
           <span class="rb-pt rb-now" style="left:{p_now * 100:.2f}%"><span class="rb-halo"></span><span class="rb-core"></span></span>
         </div>
         <div class="rb-labels">
-          <div class="rb-lab rb-exit" data-role="exit" data-anchor="0" data-align="left">
+          <div class="rb-lab rb-exit" data-role="exit" data-anchor="{p_exit:.4f}" data-align="{exit_align}">
             <span class="rb-chip"><i></i>{sp5(RB_EXIT)}</span>
             <span class="rb-price">{sp_price(lv["exit"])}</span>
             <span class="rb-sub rb-neg">{e(pct_ex_close)}</span>
@@ -725,7 +732,7 @@ def levels_html(s, mk):
             <span class="rb-price{sup_cls}">{sup_price_html}</span>
             <span class="rb-sub">{sup_sub_html}</span>
           </div>
-          <div class="rb-lab rb-res" data-role="res" data-anchor="1" data-align="right">
+          <div class="rb-lab rb-res" data-role="res" data-anchor="{p_res:.4f}" data-align="{res_align}">
             <span class="rb-chip"><i></i>{sp5(RB_RES)}</span>
             <span class="rb-price">{sp_price(lv["resistance"])}</span>
             <span class="rb-sub rb-pos">{e(pct_res_close)}</span>
