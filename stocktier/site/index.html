@@ -4522,8 +4522,10 @@
 
       /* distance note */
       p.noteY = p.boxBottom + Math.round(m.g2);
-      p.noteSize = fitFont(ctx, noteTxt, '600', m.noteFs, FONT, innerW);
-      var yc = p.noteY + Math.round(m.noteFs * 0.34);
+      var nFs = m.noteFs, nLines = [noteTxt];
+      while (nFs >= 10) { ctx.font = '600 ' + nFs + 'px ' + FONT; nLines = wrapLines(ctx, noteTxt, innerW); if (nLines.length <= 2) break; nFs -= 1; }
+      p.noteSize = nFs; p.noteLines = nLines.slice(0, 3); p.noteLineH = Math.round(nFs * 1.34);
+      var yc = p.noteY + Math.round(nFs * 0.34) + (p.noteLines.length - 1) * p.noteLineH;
 
       /* notices */
       p.noticesBlk = [];
@@ -4686,7 +4688,7 @@
     drawRangeBar(ctx, s, lv, cur, g, plan, m, W, PAD, innerW);
     ctx.textAlign = 'left';
     ctx.fillStyle = '#94A3B8'; ctx.font = '600 ' + plan.noteSize + 'px ' + FONT;
-    ctx.fillText(noteTxt, PAD, plan.noteY);
+    (plan.noteLines || [noteTxt]).forEach(function (ln, li) { ctx.fillText(ln, PAD, plan.noteY + li * plan.noteLineH); });
 
     /* ---- notices ---- */
     plan.noticesBlk.forEach(function (nb) {
@@ -4993,8 +4995,10 @@
       });
       p.lvValueSizes = boxes.map(function (b) { return b.lines.map(function (ln) { return fitFont(ctx, ln, '900', m.lvValueFs, FONT, p.boxW - 24); }); });
       p.noteY = p.boxBottom + Math.round(m.g2);
-      p.noteSize = fitFont(ctx, noteTxt, '600', m.noteFs, FONT, innerW);
-      var yc = p.noteY + Math.round(m.noteFs * 0.34);
+      var nFs = m.noteFs, nLines = [noteTxt];
+      while (nFs >= 10) { ctx.font = '600 ' + nFs + 'px ' + FONT; nLines = wrapLines(ctx, noteTxt, innerW); if (nLines.length <= 2) break; nFs -= 1; }
+      p.noteSize = nFs; p.noteLines = nLines.slice(0, 3); p.noteLineH = Math.round(nFs * 1.34);
+      var yc = p.noteY + Math.round(nFs * 0.34) + (p.noteLines.length - 1) * p.noteLineH;
       p.noticesBlk = [];
       if (notices.length) {
         yc += Math.round(m.gNN);
@@ -5302,7 +5306,7 @@
     if (noteE > 0) {
       ctx.save(); ctx.globalAlpha = noteE; ctx.translate(0, 8 * (1 - noteE));
       ctx.textAlign = 'left'; ctx.fillStyle = '#94A3B8'; ctx.font = '600 ' + plan.noteSize + 'px ' + FONT;
-      ctx.fillText(noteTxt, PAD, plan.noteY);
+      (plan.noteLines || [noteTxt]).forEach(function (ln, li) { ctx.fillText(ln, PAD, plan.noteY + li * plan.noteLineH); });
       ctx.restore();
     }
 

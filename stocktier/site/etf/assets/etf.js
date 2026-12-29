@@ -726,6 +726,26 @@
     if (cur && (!maxLines || lines.length < maxLines)) lines.push(cur);
     return lines.length ? lines : [''];
   }
+  function wrapNote(ctx, text, maxW) {
+    /* PNG 안내문 줄바꿈 — 공백 기준으로 접고, 공백 없는 CJK 토큰은 글자 단위로 쪼갠다. */
+    var words = String(text || '').split(/\s+/), lines = [], cur = '';
+    function splitLong(s) {
+      var part = '';
+      for (var k = 0; k < s.length; k++) {
+        if (part && ctx.measureText(part + s[k]).width > maxW) { lines.push(part); part = ''; }
+        part += s[k];
+      }
+      return part;
+    }
+    for (var i = 0; i < words.length; i++) {
+      var w = words[i], test = cur ? cur + ' ' + w : w;
+      if (ctx.measureText(test).width <= maxW) { cur = test; continue; }
+      if (cur) { lines.push(cur); cur = ''; }
+      cur = ctx.measureText(w).width > maxW ? splitLong(w) : w;
+    }
+    if (cur) lines.push(cur);
+    return lines.length ? lines : [''];
+  }
   function rr(ctx, x, y, w, h, r) {
     r = Math.min(r, w / 2, h / 2);
     ctx.beginPath();
@@ -1157,8 +1177,17 @@
       p.boxBottom = p.boxY + m.boxH;
 
       p.noteY = p.boxBottom + Math.round(m.g2);
-      p.noteSize = fitFont(ctx, tt('rb_info'), '600', m.noteFs, FONT, innerW);
-      var yc = p.noteY + Math.round(m.noteFs * 0.34);
+      /* PNG 안내문: 최대 2줄로 접히도록 글자 크기를 줄여 레일 밖으로 넘치지 않게 한다 */
+      var noteText = tt('rb_info'), noteFs = m.noteFs, noteLines = [noteText];
+      while (noteFs >= 10) {
+        ctx.font = '600 ' + noteFs + 'px ' + FONT;
+        noteLines = wrapNote(ctx, noteText, innerW);
+        if (noteLines.length <= 2) break;
+        noteFs -= 1;
+      }
+      p.noteSize = noteFs; p.noteLines = noteLines.slice(0, 3);
+      p.noteLineH = Math.round(noteFs * 1.34);
+      var yc = p.noteY + Math.round(noteFs * 0.34) + (p.noteLines.length - 1) * p.noteLineH;
 
       p.uniHeadY = Math.round(yc + m.g3);
       p.uniTop = Math.round(p.uniHeadY + m.g3b);
@@ -1313,7 +1342,7 @@
     drawRangeBar(ctx, item, gc, plan, m, W, PAD, innerW, tt);
     ctx.textAlign = 'left';
     ctx.fillStyle = '#475569'; ctx.font = '600 ' + plan.noteSize + 'px ' + FONT;
-    ctx.fillText(tt('rb_info'), PAD, plan.noteY);
+    (plan.noteLines || [tt('rb_info')]).forEach(function (ln, li) { ctx.fillText(ln, PAD, plan.noteY + li * plan.noteLineH); });
 
     /* ---- 5 unified score bars ---- */
     drawUnifiedSection(ctx, m, plan, unis, gc, W, PAD, innerW, tt);
