@@ -574,7 +574,7 @@
   .rb-head .rb-range { font-size: calc(8.5 * var(--u)); font-weight: 700; color: #64748B; letter-spacing: .01em; flex: 0 0 auto; }
   .rb-stage { position: relative; height: calc(62 * var(--u)); margin: 0 calc(9 * var(--u)); }
   /* 트랙 위 현재가 알약 (NOW 핀 위) — '현재가 110,945원' 한 줄만 */
-  .rb-nowcap { position: absolute; top: calc(1 * var(--u)); left: 50%; transform: translateX(-50%); display: inline-flex; align-items: center; gap: calc(4 * var(--u)); height: calc(19 * var(--u)); padding: 0 calc(8 * var(--u)); border-radius: 999px; background: linear-gradient(180deg, #FFFFFF 0%, color-mix(in srgb, var(--rb-now) 16%, #FFFFFF) 100%); border: 1.5px solid var(--rb-now); box-shadow: 0 calc(2 * var(--u)) calc(10 * var(--u)) var(--rb-now-glow), inset 0 1px 0 rgba(255,255,255,.7); white-space: nowrap; line-height: 1; z-index: 2; }
+  .rb-nowcap { position: absolute; top: calc(13 * var(--u)); left: 50%; transform: translateX(-50%); display: inline-flex; align-items: center; gap: calc(4 * var(--u)); height: calc(19 * var(--u)); padding: 0 calc(8 * var(--u)); border-radius: 999px; background: linear-gradient(180deg, #FFFFFF 0%, color-mix(in srgb, var(--rb-now) 16%, #FFFFFF) 100%); border: 1.5px solid var(--rb-now); box-shadow: 0 calc(2 * var(--u)) calc(10 * var(--u)) var(--rb-now-glow), inset 0 1px 0 rgba(255,255,255,.7); white-space: nowrap; line-height: 1; z-index: 2; }
   .rb-nowcap-lab { font-size: calc(8.5 * var(--u)); font-weight: 800; letter-spacing: .01em; color: #475569; }
   .rb-nowcap-px { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: calc(10.5 * var(--u)); font-weight: 900; letter-spacing: -.02em; color: #1E293B; }
   .rb-glow, .rb-track { position: absolute; left: 0; right: 0; border-radius: 999px; }
@@ -4239,7 +4239,7 @@
     ctx.font = '900 ' + capFsPx + 'px ' + MONO; var capPxW = ctx.measureText(capPx).width;
     var capW = capPad * 2 + capLabW + capGap + capPxW;
     var capX = Math.max(boxX + 12, Math.min(boxX + boxW - capW - 12, nowX - capW / 2));
-    var capY = cy - Math.round(33 * k) - capH;
+    var capY = cy - Math.round(26 * k) - capH;
     ctx.save(); ctx.shadowColor = g.glow; ctx.shadowBlur = Math.round(16 * k);
     rr(ctx, capX, capY, capW, capH, capH / 2); ctx.fillStyle = '#FFFFFF'; ctx.fill(); ctx.restore();
     rr(ctx, capX, capY, capW, capH, capH / 2);

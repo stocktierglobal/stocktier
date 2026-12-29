@@ -3076,7 +3076,7 @@
     ctx.font = '900 ' + capFsPx + 'px ' + MONO; var capPxW = ctx.measureText(capPx).width;
     var capW = capPad * 2 + capLabW + capGap + capPxW;
     var capX = Math.max(boxX + 12, Math.min(boxX + boxW - capW - 12, nowX - capW / 2));
-    var capY = cy - Math.round(33 * k) - capH;
+    var capY = cy - Math.round(26 * k) - capH;
     ctx.save(); ctx.shadowColor = g.glow; ctx.shadowBlur = Math.round(16 * k);
     rr(ctx, capX, capY, capW, capH, capH / 2); ctx.fillStyle = '#FFFFFF'; ctx.fill(); ctx.restore();
     rr(ctx, capX, capY, capW, capH, capH / 2);
