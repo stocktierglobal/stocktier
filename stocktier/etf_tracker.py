@@ -292,14 +292,13 @@ def main():
         state = {"version": 1, "snapshots": [], "seeded": {}}
     markets = ("US", "KR")
     frames = _load_frames(markets, offline_dir=args.offline_dir)
+    need_seed = [mk for mk in markets if not state.get("seeded", {}).get(mk)]
     metas = {}
-    for mk in markets:
+    for mk in need_seed:  # 시드에만 메타(보수율·배당률)가 필요 — 일상 갱신에서는 생략
         metas[mk] = E.load_metadata(mk, offline_dir=args.offline_dir, refresh=not args.no_refresh)
 
     # 1) 시드 (시장별 최초 1회)
-    for mk in markets:
-        if state.get("seeded", {}).get(mk):
-            continue
+    for mk in need_seed:
         cal_key = "SPY" if mk == "US" else "069500"
         cal = frames[mk][cal_key]["date"].tolist()
         dates = cal[-args.seed_days:]
@@ -323,7 +322,7 @@ def main():
 
     state["snapshots"].sort(key=lambda s: (s["m"], s["d"]))
     json.dump(state, open(STATE, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
-    tr = compute_track(state, frames, metas)
+    tr = compute_track(state, frames, {})
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     with open(OUT, "w", encoding="utf-8") as f:
         f.write(json.dumps(tr, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/"))
