@@ -1,0 +1,1402 @@
+{
+"069500": {
+"naver": {
+"totalFee": 0.15,
+"dividendYieldTtm": 2.25,
+"issuerName": "삼성자산운용(ETF)",
+"marketValue": "21조 4,664억",
+"nav": "78,698.57",
+"fundPay": "0.15%",
+"etfBaseIdx": "코스피 200",
+"issueName": "삼성자산운용(ETF)",
+"stockName": "KODEX 200",
+"stockEndType": "etf"
+}
+},
+"102110": {
+"naver": {
+"totalFee": 0.05,
+"dividendYieldTtm": 1.9,
+"issuerName": "미래에셋자산운용",
+"marketValue": "9조 633억",
+"nav": "79,390.92",
+"fundPay": "0.05%",
+"etfBaseIdx": "코스피 200",
+"issueName": "미래에셋자산운용",
+"stockName": "TIGER 200",
+"stockEndType": "etf"
+}
+},
+"148020": {
+"naver": {
+"totalFee": 0.017,
+"dividendYieldTtm": 1.81,
+"issuerName": "KB자산운용",
+"marketValue": "3조 3,511억",
+"nav": "79,849.94",
+"fundPay": "0.017%",
+"etfBaseIdx": "코스피 200",
+"issueName": "KB자산운용",
+"stockName": "RISE 200",
+"stockEndType": "etf"
+}
+},
+"229200": {
+"naver": {
+"totalFee": 0.25,
+"dividendYieldTtm": 0.35,
+"issuerName": "삼성자산운용(ETF)",
+"marketValue": "5조 1,026억",
+"nav": "11,716.44",
+"fundPay": "0.25%",
+"etfBaseIdx": "코스닥 150",
+"issueName": "삼성자산운용(ETF)",
+"stockName": "KODEX 코스닥150",
+"stockEndType": "etf"
+}
+},
+"232080": {
+"naver": {
+"totalFee": 0.19,
+"dividendYieldTtm": 0.33,
+"issuerName": "미래에셋자산운용",
+"marketValue": "1조 3,244억",
+"nav": "11,964.25",
+"fundPay": "0.19%",
+"etfBaseIdx": "코스닥 150",
+"issueName": "미래에셋자산운용",
+"stockName": "TIGER 코스닥150",
+"stockEndType": "etf"
+}
+},
+"278530": {
+"naver": {
+"totalFee": 0.05,
+"dividendYieldTtm": 0.0,
+"issuerName": "삼성자산운용(ETF)",
+"marketValue": "6조 3,282억",
+"nav": "28,887.64",
+"fundPay": "0.05%",
+"etfBaseIdx": "코스피 200 TR지수",
+"issueName": "삼성자산운용(ETF)",
+"stockName": "KODEX 200TR",
+"stockEndType": "etf"
+}
+},
+"152100": {
+"naver": {
+"totalFee": 0.017,
+"dividendYieldTtm": 1.86,
+"issuerName": "한화자산운용",
+"marketValue": "1조 1,612억",
+"nav": "80,398.35",
+"fundPay": "0.017%",
+"etfBaseIdx": "코스피 200",
+"issueName": "한화자산운용",
+"stockName": "PLUS 200",
+"stockEndType": "etf"
+}
+},
+"105190": {
+"naver": {
+"totalFee": 0.017,
+"dividendYieldTtm": 1.23,
+"issuerName": "한국투신운용(ETF)",
+"marketValue": "1조 1,084억",
+"nav": "79,812.16",
+"fundPay": "0.017%",
+"etfBaseIdx": "코스피 200",
+"issueName": "한국투신운용(ETF)",
+"stockName": "ACE 200",
+"stockEndType": "etf"
+}
+},
+"226490": {
+"naver": {
+"totalFee": 0.15,
+"dividendYieldTtm": 2.16,
+"issuerName": "삼성자산운용(ETF)",
+"marketValue": "1조 949억",
+"nav": "52,836.00",
+"fundPay": "0.15%",
+"etfBaseIdx": "코스피지수",
+"issueName": "삼성자산운용(ETF)",
+"stockName": "KODEX 코스피",
+"stockEndType": "etf"
+}
+},
+"237350": {
+"naver": {
+"totalFee": 0.15,
+"dividendYieldTtm": 2.23,
+"issuerName": "삼성자산운용(ETF)",
+"marketValue": "7,514억",
+"nav": "62,835.43",
+"fundPay": "0.15%",
+"etfBaseIdx": "코스피 100",
+"issueName": "삼성자산운용(ETF)",
+"stockName": "KODEX 코스피100",
+"stockEndType": "etf"
+}
+},
+"278540": {
+"naver": {
+"totalFee": 0.09,
+"dividendYieldTtm": 0.0,
+"issuerName": "삼성자산운용(ETF)",
+"marketValue": "1조 8,582억",
+"nav": "28,033.71",
+"fundPay": "0.09%",
+"etfBaseIdx": "MSCI Korea TR Index",
+"issueName": "삼성자산운용(ETF)",
+"stockName": "KODEX MSCI Korea TR",
+"stockEndType": "etf"
+}
+},
+"294400": {
+"naver": {
+"totalFee": 0.01,
+"dividendYieldTtm": 0.0,
+"issuerName": "키움투자자산운용",
+"marketValue": "1조 3,253억",
+"nav": "104,725.75",
+"fundPay": "0.01%",
+"etfBaseIdx": "코스피 200 TR지수",
+"issueName": "키움투자자산운용",
+"stockName": "KIWOOM 200TR",
+"stockEndType": "etf"
+}
+},
+"295040": {
+"naver": {
+"totalFee": 0.01,
+"dividendYieldTtm": 0.0,
+"issuerName": "신한자산운용",
+"marketValue": "8,035억",
+"nav": "29,931.97",
+"fundPay": "0.05%",
+"etfBaseIdx": "코스피 200 TR지수",
+"issueName": "신한자산운용",
+"stockName": "SOL 200TR",
+"stockEndType": "etf"
+}
+},
+"161510": {
+"naver": {
+"totalFee": 0.23,
+"dividendYieldTtm": 5.23,
+"issuerName": "한화자산운용",
+"marketValue": "2조 1,884억",
+"nav": "21,664.02",
+"fundPay": "0.23%",
+"etfBaseIdx": "FnGuide 배당주 지수",
+"issueName": "한화자산운용",
+"stockName": "PLUS 고배당주",
+"stockEndType": "etf"
+}
+},
+"441800": {
+"naver": {
+"totalFee": 0.8,
+"dividendYieldTtm": 10.13,
+"issuerName": "타임폴리오자산운용",
+"marketValue": "6,424억",
+"nav": "22,337.40",
+"fundPay": "0.8%",
+"etfBaseIdx": "코스피 200",
+"issueName": "타임폴리오자산운용",
+"stockName": "TIME Korea플러스배당액티브",
+"stockEndType": "etf"
+}
+},
+"360750": {
+"naver": {
+"totalFee": 0.0068,
+"dividendYieldTtm": 1.03,
+"issuerName": "미래에셋자산운용",
+"marketValue": "21조 2,648억",
+"nav": "24,625.48",
+"fundPay": "0.007%",
+"etfBaseIdx": "S&P 500",
+"issueName": "미래에셋자산운용",
+"stockName": "TIGER 미국S&P500",
+"stockEndType": "etf"
+}
+},
+"133690": {
+"naver": {
+"totalFee": 0.0068,
+"dividendYieldTtm": 0.57,
+"issuerName": "미래에셋자산운용",
+"marketValue": "11조 8,098억",
+"nav": "165,508.42",
+"fundPay": "0.007%",
+"etfBaseIdx": "NASDAQ 100",
+"issueName": "미래에셋자산운용",
+"stockName": "TIGER 미국나스닥100",
+"stockEndType": "etf"
+}
+},
+"379800": {
+"naver": {
+"totalFee": 0.0062,
+"dividendYieldTtm": 2.18,
+"issuerName": "삼성자산운용(ETF)",
+"marketValue": "10조 6,375억",
+"nav": "22,323.15",
+"fundPay": "0.006%",
+"etfBaseIdx": "S&P 500 Total Return Index",
+"issueName": "삼성자산운용(ETF)",
+"stockName": "KODEX 미국S&P500",
+"stockEndType": "etf"
+}
+},
+"379810": {
+"naver": {
+"totalFee": 0.0062,
+"dividendYieldTtm": 1.18,
+"issuerName": "삼성자산운용(ETF)",
+"marketValue": "9조 9,272억",
+"nav": "24,752.27",
+"fundPay": "0.006%",
+"etfBaseIdx": "NASDAQ-100 Total Return Index",
+"issueName": "삼성자산운용(ETF)",
+"stockName": "KODEX 미국나스닥100",
+"stockEndType": "etf"
+}
+},
+"381180": {
+"naver": {
+"totalFee": 0.49,
+"dividendYieldTtm": 0.54,
+"issuerName": "미래에셋자산운용",
+"marketValue": "4조 7,055억",
+"nav": "33,745.27",
+"fundPay": "0.49%",
+"etfBaseIdx": "PHLX Semiconductor Sector Index",
+"issueName": "미래에셋자산운용",
+"stockName": "TIGER 미국필라델피아반도체나스닥",
+"stockEndType": "etf"
+}
+},
+"458730": {
+"naver": {
+"totalFee": 0.01,
+"dividendYieldTtm": 2.88,
+"issuerName": "미래에셋자산운용",
+"marketValue": "4조 6,531억",
+"nav": "14,767.89",
+"fundPay": "0.01%",
+"etfBaseIdx": "Dow Jones U.S. Dividend 100 Price Return Index",
+"issueName": "미래에셋자산운용",
+"stockName": "TIGER 미국배당다우존스",
+"stockEndType": "etf"
+}
+},
+"360200": {
+"naver": {
+"totalFee": 0.0047,
+"dividendYieldTtm": 1.02,
+"issuerName": "한국투신운용(ETF)",
+"marketValue": "4조 912억",
+"nav": "24,896.00",
+"fundPay": "0.005%",
+"etfBaseIdx": "S&P 500",
+"issueName": "한국투신운용(ETF)",
+"stockName": "ACE 미국S&P500",
+"stockEndType": "etf"
+}
+},
+"381170": {
+"naver": {
+"totalFee": 0.49,
+"dividendYieldTtm": 0.37,
+"issuerName": "미래에셋자산운용",
+"marketValue": "3조 4,066억",
+"nav": "27,769.91",
+"fundPay": "0.49%",
+"etfBaseIdx": "Indxx US Tech Top 10 Index",
+"issueName": "미래에셋자산운용",
+"stockName": "TIGER 미국테크TOP10 INDXX",
+"stockEndType": "etf"
+}
+},
+"367380": {
+"naver": {
+"totalFee": 0.0062,
+"dividendYieldTtm": 0.57,
+"issuerName": "한국투신운용(ETF)",
+"marketValue": "3조 3,004억",
+"nav": "28,463.18",
+"fundPay": "0.006%",
+"etfBaseIdx": "NASDAQ 100",
+"issueName": "한국투신운용(ETF)",
+"stockName": "ACE 미국나스닥100",
+"stockEndType": "etf"
+}
+},
+"486290": {
+"naver": {
+"totalFee": 0.25,
+"dividendYieldTtm": 17.46,
+"issuerName": "미래에셋자산운용",
+"marketValue": "2조 5,863억",
+"nav": "9,126.82",
+"fundPay": "0.25%",
+"etfBaseIdx": "NASDAQ 100 Daily Covered Call Target Premium 15% 지수(TR)",
+"issueName": "미래에셋자산운용",
+"stockName": "TIGER 미국나스닥100타겟데일리커버드콜",
+"stockEndType": "etf"
+}
+},
+"426030": {
+"naver": {
+"totalFee": 0.8,
+"dividendYieldTtm": 0.2,
+"issuerName": "타임폴리오자산운용",
+"marketValue": "2조 1,219억",
+"nav": "37,844.45",
+"fundPay": "0.8%",
+"etfBaseIdx": "NASDAQ 100",
+"issueName": "타임폴리오자산운용",
+"stockName": "TIME 미국나스닥100액티브",
+"stockEndType": "etf"
+}
+},
+"368590": {
+"naver": {
+"totalFee": 0.0062,
+"dividendYieldTtm": 0.63,
+"issuerName": "KB자산운용",
+"marketValue": "1조 5,703억",
+"nav": "27,564.29",
+"fundPay": "0.006%",
+"etfBaseIdx": "NASDAQ 100",
+"issueName": "KB자산운용",
+"stockName": "RISE 미국나스닥100",
+"stockEndType": "etf"
+}
+},
+"379780": {
+"naver": {
+"totalFee": 0.0047,
+"dividendYieldTtm": 1.09,
+"issuerName": "KB자산운용",
+"marketValue": "1조 5,496억",
+"nav": "21,464.82",
+"fundPay": "0.005%",
+"etfBaseIdx": "S&P 500",
+"issueName": "KB자산운용",
+"stockName": "RISE 미국S&P500",
+"stockEndType": "etf"
+}
+},
+"456600": {
+"naver": {
+"totalFee": 0.8,
+"dividendYieldTtm": 0.37,
+"issuerName": "타임폴리오자산운용",
+"marketValue": "1조 5,075억",
+"nav": "44,997.48",
+"fundPay": "0.8%",
+"etfBaseIdx": "Solactive Global Artificial Intelligence 지수",
+"issueName": "타임폴리오자산운용",
+"stockName": "TIME 글로벌AI인공지능액티브",
+"stockEndType": "etf"
+}
+},
+"465580": {
+"naver": {
+"totalFee": 0.3,
+"dividendYieldTtm": 0.35,
+"issuerName": "한국투신운용(ETF)",
+"marketValue": "1조 1,694억",
+"nav": "22,472.99",
+"fundPay": "0.3%",
+"etfBaseIdx": "Solactive US Big Tech Top 7 Plus Price Return Index",
+"issueName": "한국투신운용(ETF)",
+"stockName": "ACE 미국빅테크TOP7 Plus",
+"stockEndType": "etf"
+}
+},
+"449180": {
+"naver": {
+"totalFee": 0.0099,
+"dividendYieldTtm": 1.01,
+"issuerName": "삼성자산운용(ETF)",
+"marketValue": "1조 1,096억",
+"nav": "16,527.81",
+"fundPay": "0.01%",
+"etfBaseIdx": "S&P 500",
+"issueName": "삼성자산운용(ETF)",
+"stockName": "KODEX 미국S&P500(H)",
+"stockEndType": "etf"
+}
+},
+"446770": {
+"naver": {
+"totalFee": 0.45,
+"dividendYieldTtm": 0.73,
+"issuerName": "한국투신운용(ETF)",
+"marketValue": "1조 1,084억",
+"nav": "55,705.78",
+"fundPay": "0.45%",
+"etfBaseIdx": "Solactive Global Semiconductor TOP4 Plus Price Return Index",
+"issueName": "한국투신운용(ETF)",
+"stockName": "ACE 글로벌반도체TOP4 Plus",
+"stockEndType": "etf"
+}
+},
+"446720": {
+"naver": {
+"totalFee": 0.01,
+"dividendYieldTtm": 2.97,
+"issuerName": "신한자산운용",
+"marketValue": "1조 619억",
+"nav": "13,521.68",
+"fundPay": "0.01%",
+"etfBaseIdx": "Dow Jones U.S. Dividend 100 Price Return Index",
+"issueName": "신한자산운용",
+"stockName": "SOL 미국배당다우존스",
+"stockEndType": "etf"
+}
+},
+"487230": {
+"naver": {
+"totalFee": 0.45,
+"dividendYieldTtm": 0.4,
+"issuerName": "삼성자산운용(ETF)",
+"marketValue": "1조 385억",
+"nav": "15,017.69",
+"fundPay": "0.45%",
+"etfBaseIdx": "iSelect 미국AI전력핵심인프라 지수(Price Return)",
+"issueName": "삼성자산운용(ETF)",
+"stockName": "KODEX 미국AI전력핵심인프라",
+"stockEndType": "etf"
+}
+},
+"442580": {
+"naver": {
+"totalFee": 0.5,
+"dividendYieldTtm": 0.15,
+"issuerName": "한화자산운용",
+"marketValue": "1조 284억",
+"nav": "66,928.51",
+"fundPay": "0.5%",
+"etfBaseIdx": "iSelect 글로벌HBM반도체 지수",
+"issueName": "한화자산운용",
+"stockName": "PLUS 글로벌HBM반도체",
+"stockEndType": "etf"
+}
+},
+"402970": {
+"naver": {
+"totalFee": 0.01,
+"dividendYieldTtm": 2.93,
+"issuerName": "한국투신운용(ETF)",
+"marketValue": "1조 8억",
+"nav": "15,022.44",
+"fundPay": "0.01%",
+"etfBaseIdx": "Dow Jones U.S. Dividend 100 Price Return Index",
+"issueName": "한국투신운용(ETF)",
+"stockName": "ACE 미국배당다우존스",
+"stockEndType": "etf"
+}
+},
+"390390": {
+"naver": {
+"totalFee": 0.09,
+"dividendYieldTtm": 0.67,
+"issuerName": "삼성자산운용(ETF)",
+"marketValue": "9,874억",
+"nav": "40,739.97",
+"fundPay": "0.09%",
+"etfBaseIdx": "MVIS US Listed Semiconductor 25 Index",
+"issueName": "삼성자산운용(ETF)",
+"stockName": "KODEX 미국반도체",
+"stockEndType": "etf"
+}
+},
+"489250": {
+"naver": {
+"totalFee": 0.0099,
+"dividendYieldTtm": 2.92,
+"issuerName": "삼성자산운용(ETF)",
+"marketValue": "6,327억",
+"nav": "12,743.73",
+"fundPay": "0.01%",
+"etfBaseIdx": "Dow Jones U.S. Dividend 100 Price Return Index",
+"issueName": "삼성자산운용(ETF)",
+"stockName": "KODEX 미국배당다우존스",
+"stockEndType": "etf"
+}
+},
+"314250": {
+"naver": {
+"totalFee": 0.45,
+"dividendYieldTtm": 0.56,
+"issuerName": "삼성자산운용(ETF)",
+"marketValue": "6,248억",
+"nav": "59,759.36",
+"fundPay": "0.45%",
+"etfBaseIdx": "NYSE U.S. Big TECH 10 INDEX",
+"issueName": "삼성자산운용(ETF)",
+"stockName": "KODEX 미국빅테크10(H)",
+"stockEndType": "etf"
+}
+},
+"441640": {
+"naver": {
+"totalFee": 0.19,
+"dividendYieldTtm": 10.31,
+"issuerName": "삼성자산운용(ETF)",
+"marketValue": "1조 6,080억",
+"nav": "11,421.91",
+"fundPay": "0.19%",
+"etfBaseIdx": "S&P 500",
+"issueName": "삼성자산운용(ETF)",
+"stockName": "KODEX 미국배당커버드콜액티브",
+"stockEndType": "etf"
+}
+},
+"396500": {
+"naver": {
+"totalFee": 0.45,
+"dividendYieldTtm": 0.7,
+"issuerName": "미래에셋자산운용",
+"marketValue": "6조 4,647억",
+"nav": "24,487.40",
+"fundPay": "0.45%",
+"etfBaseIdx": "FnGuide 반도체TOP10 지수",
+"issueName": "미래에셋자산운용",
+"stockName": "TIGER 반도체TOP10",
+"stockEndType": "etf"
+}
+},
+"091160": {
+"naver": {
+"totalFee": 0.45,
+"dividendYieldTtm": 0.89,
+"issuerName": "삼성자산운용(ETF)",
+"marketValue": "3조 6,383억",
+"nav": "85,839.83",
+"fundPay": "0.45%",
+"etfBaseIdx": "KRX 반도체",
+"issueName": "삼성자산운용(ETF)",
+"stockName": "KODEX 반도체",
+"stockEndType": "etf"
+}
+},
+"395160": {
+"naver": {
+"totalFee": 0.45,
+"dividendYieldTtm": 1.11,
+"issuerName": "삼성자산운용(ETF)",
+"marketValue": "2조 6,871억",
+"nav": "26,330.61",
+"fundPay": "0.45%",
+"etfBaseIdx": "FnGuide AI반도체 TOP2+ 지수",
+"issueName": "삼성자산운용(ETF)",
+"stockName": "KODEX AI반도체TOP2플러스",
+"stockEndType": "etf"
+}
+},
+"487240": {
+"naver": {
+"totalFee": 0.39,
+"dividendYieldTtm": 0.2,
+"issuerName": "삼성자산운용(ETF)",
+"marketValue": "2조 5,517억",
+"nav": "27,259.18",
+"fundPay": "0.39%",
+"etfBaseIdx": "iSelect AI 전력핵심설비 지수(Price Return)",
+"issueName": "삼성자산운용(ETF)",
+"stockName": "KODEX AI전력핵심설비",
+"stockEndType": "etf"
+}
+},
+"395270": {
+"naver": {
+"totalFee": 0.45,
+"dividendYieldTtm": 0.2,
+"issuerName": "NH-Amundi자산운용",
+"marketValue": "2조 2,992억",
+"nav": "37,715.71",
+"fundPay": "0.45%",
+"etfBaseIdx": "FnGuide K-반도체 지수 (시장가격)",
+"issueName": "NH-Amundi자산운용",
+"stockName": "HANARO Fn K-반도체",
+"stockEndType": "etf"
+}
+},
+"305720": {
+"naver": {
+"totalFee": 0.45,
+"dividendYieldTtm": 0.14,
+"issuerName": "삼성자산운용(ETF)",
+"marketValue": "1조 6,422억",
+"nav": "12,739.75",
+"fundPay": "0.45%",
+"etfBaseIdx": "FnGuide 2차전지 산업 지수",
+"issueName": "삼성자산운용(ETF)",
+"stockName": "KODEX 2차전지산업",
+"stockEndType": "etf"
+}
+},
+"329200": {
+"naver": {
+"totalFee": 0.08,
+"dividendYieldTtm": 10.62,
+"issuerName": "미래에셋자산운용",
+"marketValue": "1조 5,231억",
+"nav": "3,726.13",
+"fundPay": "0.08%",
+"etfBaseIdx": "FnGuide 리츠부동산인프라",
+"issueName": "미래에셋자산운용",
+"stockName": "TIGER 리츠부동산인프라",
+"stockEndType": "etf"
+}
+},
+"445290": {
+"naver": {
+"totalFee": 0.5,
+"dividendYieldTtm": 0.5,
+"issuerName": "삼성자산운용(ETF)",
+"marketValue": "1조 738억",
+"nav": "29,506.65",
+"fundPay": "0.5%",
+"etfBaseIdx": "iSelect K-로봇테마 지수",
+"issueName": "삼성자산운용(ETF)",
+"stockName": "KODEX 로봇액티브",
+"stockEndType": "etf"
+}
+},
+"466920": {
+"naver": {
+"totalFee": 0.45,
+"dividendYieldTtm": 0.28,
+"issuerName": "신한자산운용",
+"marketValue": "9,353억",
+"nav": "18,737.17",
+"fundPay": "0.45%",
+"etfBaseIdx": "FnGuide 조선TOP3플러스지수(PR)",
+"issueName": "신한자산운용",
+"stockName": "SOL 조선TOP3플러스",
+"stockEndType": "etf"
+}
+},
+"455850": {
+"naver": {
+"totalFee": 0.45,
+"dividendYieldTtm": 0.07,
+"issuerName": "신한자산운용",
+"marketValue": "9,269억",
+"nav": "17,653.57",
+"fundPay": "0.45%",
+"etfBaseIdx": "FnGuide AI 반도체 소부장 지수",
+"issueName": "신한자산운용",
+"stockName": "SOL AI반도체소부장",
+"stockEndType": "etf"
+}
+},
+"091230": {
+"naver": {
+"totalFee": 0.46,
+"dividendYieldTtm": 0.85,
+"issuerName": "미래에셋자산운용",
+"marketValue": "9,046억",
+"nav": "91,121.48",
+"fundPay": "0.46%",
+"etfBaseIdx": "KRX 반도체",
+"issueName": "미래에셋자산운용",
+"stockName": "TIGER 반도체",
+"stockEndType": "etf"
+}
+},
+"305540": {
+"naver": {
+"totalFee": 0.5,
+"dividendYieldTtm": 0.35,
+"issuerName": "미래에셋자산운용",
+"marketValue": "8,345억",
+"nav": "15,760.37",
+"fundPay": "0.44%",
+"etfBaseIdx": "WISE 2차전지 테마 지수",
+"issueName": "미래에셋자산운용",
+"stockName": "TIGER 2차전지테마",
+"stockEndType": "etf"
+}
+},
+"0080G0": {
+"naver": {
+"totalFee": 0.45,
+"dividendYieldTtm": 0.07,
+"issuerName": "삼성자산운용(ETF)",
+"marketValue": "2,780억",
+"nav": "7,356.95",
+"fundPay": "0.45%",
+"etfBaseIdx": "iSelect 방산 TOP10 지수(Price Return)",
+"issueName": "삼성자산운용(ETF)",
+"stockName": "KODEX 방산TOP10",
+"stockEndType": "etf"
+}
+},
+"0117V0": {
+"naver": {
+"totalFee": 0.4,
+"dividendYieldTtm": 0.64,
+"issuerName": "미래에셋자산운용",
+"marketValue": "8,078억",
+"nav": "14,482.46",
+"fundPay": "0.4%",
+"etfBaseIdx": "KEDI 코리아AI전력기기TOP3플러스 지수",
+"issueName": "미래에셋자산운용",
+"stockName": "TIGER 코리아AI전력기기TOP3플러스",
+"stockEndType": "etf"
+}
+},
+"466940": {
+"naver": {
+"totalFee": 0.3,
+"dividendYieldTtm": 5.02,
+"issuerName": "미래에셋자산운용",
+"marketValue": "7,979억",
+"nav": "22,435.63",
+"fundPay": "0.3%",
+"etfBaseIdx": "FnGuide 은행고배당플러스TOP10 지수(시장가격 지수)",
+"issueName": "미래에셋자산운용",
+"stockName": "TIGER 은행고배당플러스TOP10",
+"stockEndType": "etf"
+}
+},
+"469150": {
+"naver": {
+"totalFee": 0.3,
+"dividendYieldTtm": 0.3,
+"issuerName": "한국투신운용(ETF)",
+"marketValue": "7,559억",
+"nav": "40,086.05",
+"fundPay": "0.3%",
+"etfBaseIdx": "FnGuide AI 반도체 TOP3+ 지수",
+"issueName": "한국투신운용(ETF)",
+"stockName": "ACE AI반도체TOP3+",
+"stockEndType": "etf"
+}
+},
+"449450": {
+"naver": {
+"totalFee": 0.45,
+"dividendYieldTtm": 0.21,
+"issuerName": "한화자산운용",
+"marketValue": "7,031억",
+"nav": "35,888.64",
+"fundPay": "0.45%",
+"etfBaseIdx": "FnGuide K-방위산업 지수",
+"issueName": "한화자산운용",
+"stockName": "PLUS K방산",
+"stockEndType": "etf"
+}
+},
+"364980": {
+"naver": {
+"totalFee": 0.4,
+"dividendYieldTtm": 0.29,
+"issuerName": "미래에셋자산운용",
+"marketValue": "6,654억",
+"nav": "8,759.81",
+"fundPay": "0.4%",
+"etfBaseIdx": "KRX 2차전지 TOP 10 지수",
+"issueName": "미래에셋자산운용",
+"stockName": "TIGER 2차전지TOP10",
+"stockEndType": "etf"
+}
+},
+"0091P0": {
+"naver": {
+"totalFee": 0.5,
+"dividendYieldTtm": 0.3,
+"issuerName": "미래에셋자산운용",
+"marketValue": "5,417억",
+"nav": "11,802.39",
+"fundPay": "0.5%",
+"etfBaseIdx": "iSelect 코리아 원자력 지수 (Price Return)",
+"issueName": "미래에셋자산운용",
+"stockName": "TIGER 코리아원자력",
+"stockEndType": "etf"
+}
+},
+"434730": {
+"naver": {
+"totalFee": 0.45,
+"dividendYieldTtm": 0.62,
+"issuerName": "NH-Amundi자산운용",
+"marketValue": "4,877억",
+"nav": "42,441.11",
+"fundPay": "0.45%",
+"etfBaseIdx": "iSelect 원자력지수 (시장가격)",
+"issueName": "NH-Amundi자산운용",
+"stockName": "HANARO 원자력iSelect",
+"stockEndType": "etf"
+}
+},
+"476800": {
+"naver": {
+"totalFee": 0.09,
+"dividendYieldTtm": 12.64,
+"issuerName": "삼성자산운용(ETF)",
+"marketValue": "4,585억",
+"nav": "3,773.29",
+"fundPay": "0.09%",
+"etfBaseIdx": "KRX 부동산리츠인프라 지수",
+"issueName": "삼성자산운용(ETF)",
+"stockName": "KODEX 한국부동산리츠인프라",
+"stockEndType": "etf"
+}
+},
+"471990": {
+"naver": {
+"totalFee": 0.39,
+"dividendYieldTtm": 0.17,
+"issuerName": "삼성자산운용(ETF)",
+"marketValue": "4,036억",
+"nav": "17,240.82",
+"fundPay": "0.39%",
+"etfBaseIdx": "iSelect AI 반도체핵심장비 지수",
+"issueName": "삼성자산운용(ETF)",
+"stockName": "KODEX AI반도체핵심장비",
+"stockEndType": "etf"
+}
+},
+"463250": {
+"naver": {
+"totalFee": 0.45,
+"dividendYieldTtm": 0.22,
+"issuerName": "미래에셋자산운용",
+"marketValue": "3,916억",
+"nav": "24,420.98",
+"fundPay": "0.45%",
+"etfBaseIdx": "iSelect K방산&우주",
+"issueName": "미래에셋자산운용",
+"stockName": "TIGER K방산&우주",
+"stockEndType": "etf"
+}
+},
+"469070": {
+"naver": {
+"totalFee": 0.4,
+"dividendYieldTtm": 0.09,
+"issuerName": "KB자산운용",
+"marketValue": "3,847억",
+"nav": "11,139.54",
+"fundPay": "0.4%",
+"etfBaseIdx": "iSelect AI&로봇 지수(시장가격)",
+"issueName": "KB자산운용",
+"stockName": "RISE AI&로봇",
+"stockEndType": "etf"
+}
+},
+"494670": {
+"naver": {
+"totalFee": 0.35,
+"dividendYieldTtm": 1.2,
+"issuerName": "미래에셋자산운용",
+"marketValue": "3,761억",
+"nav": "15,102.10",
+"fundPay": "0.35%",
+"etfBaseIdx": "iSelect 조선TOP10 Index(PR)",
+"issueName": "미래에셋자산운용",
+"stockName": "TIGER 조선TOP10",
+"stockEndType": "etf"
+}
+},
+"091180": {
+"naver": {
+"totalFee": 0.45,
+"dividendYieldTtm": 3.16,
+"issuerName": "삼성자산운용(ETF)",
+"marketValue": "3,537억",
+"nav": "25,846.37",
+"fundPay": "0.45%",
+"etfBaseIdx": "KRX 자동차",
+"issueName": "삼성자산운용(ETF)",
+"stockName": "KODEX 자동차",
+"stockEndType": "etf"
+}
+},
+"462900": {
+"naver": {
+"totalFee": 0.5,
+"dividendYieldTtm": 0.0,
+"issuerName": "삼성액티브자산(ETF)",
+"marketValue": "3,467억",
+"nav": "12,313.08",
+"fundPay": "0.5%",
+"etfBaseIdx": "iSelect 바이오헬스케어 PR 지수",
+"issueName": "삼성액티브자산(ETF)",
+"stockName": "KoAct 바이오헬스케어액티브",
+"stockEndType": "etf"
+}
+},
+"421320": {
+"naver": {
+"totalFee": 0.45,
+"dividendYieldTtm": 0.21,
+"issuerName": "한화자산운용",
+"marketValue": "2,568억",
+"nav": "28,722.05",
+"fundPay": "0.45%",
+"etfBaseIdx": "iSelect 우주항공UAM지수",
+"issueName": "한화자산운용",
+"stockName": "PLUS 우주항공",
+"stockEndType": "etf"
+}
+},
+"364970": {
+"naver": {
+"totalFee": 0.4,
+"dividendYieldTtm": 0.67,
+"issuerName": "미래에셋자산운용",
+"marketValue": "2,608억",
+"nav": "6,725.74",
+"fundPay": "0.4%",
+"etfBaseIdx": "KRX 바이오 TOP 10 지수",
+"issueName": "미래에셋자산운용",
+"stockName": "TIGER 바이오TOP10",
+"stockEndType": "etf"
+}
+},
+"091170": {
+"naver": {
+"totalFee": 0.3,
+"dividendYieldTtm": 4.76,
+"issuerName": "삼성자산운용(ETF)",
+"marketValue": "2,473억",
+"nav": "13,807.34",
+"fundPay": "0.3%",
+"etfBaseIdx": "KRX 은행",
+"issueName": "삼성자산운용(ETF)",
+"stockName": "KODEX 은행",
+"stockEndType": "etf"
+}
+},
+"488770": {
+"naver": {
+"totalFee": 0.05,
+"dividendYieldTtm": 3.7,
+"issuerName": "삼성자산운용(ETF)",
+"marketValue": "11조 9,049억",
+"nav": "102,856.94",
+"fundPay": "0.05%",
+"etfBaseIdx": "KAP MMF 지수(TR)",
+"issueName": "삼성자산운용(ETF)",
+"stockName": "KODEX 머니마켓액티브",
+"stockEndType": "etf"
+}
+},
+"459580": {
+"naver": {
+"totalFee": 0.02,
+"dividendYieldTtm": 2.99,
+"issuerName": "삼성자산운용(ETF)",
+"marketValue": "6조 1,858억",
+"nav": "1,073,360.98",
+"fundPay": "0.02%",
+"etfBaseIdx": "KAP 양도성예금증서(CD)금리지수(총수익지수)",
+"issueName": "삼성자산운용(ETF)",
+"stockName": "KODEX CD금리액티브(합성)",
+"stockEndType": "etf"
+}
+},
+"423160": {
+"naver": {
+"totalFee": 0.05,
+"dividendYieldTtm": 2.79,
+"issuerName": "삼성자산운용(ETF)",
+"marketValue": "3조 8,286억",
+"nav": "110,646.30",
+"fundPay": "0.05%",
+"etfBaseIdx": "KOFR 지수",
+"issueName": "삼성자산운용(ETF)",
+"stockName": "KODEX KOFR금리액티브(합성)",
+"stockEndType": "etf"
+}
+},
+"357870": {
+"naver": {
+"totalFee": 0.03,
+"dividendYieldTtm": 0.36,
+"issuerName": "미래에셋자산운용",
+"marketValue": "3조 6,500억",
+"nav": "58,397.59",
+"fundPay": "0.03%",
+"etfBaseIdx": "KIS CD금리투자 총수익지수",
+"issueName": "미래에셋자산운용",
+"stockName": "TIGER CD금리투자KIS(합성)",
+"stockEndType": "etf"
+}
+},
+"273130": {
+"naver": {
+"totalFee": 0.045,
+"dividendYieldTtm": 2.93,
+"issuerName": "삼성자산운용(ETF)",
+"marketValue": "3조 2,125억",
+"nav": "111,620.79",
+"fundPay": "0.045%",
+"etfBaseIdx": "KAP 한국종합채권지수",
+"issueName": "삼성자산운용(ETF)",
+"stockName": "KODEX 종합채권(AA-이상)액티브",
+"stockEndType": "etf"
+}
+},
+"449170": {
+"naver": {
+"totalFee": 0.03,
+"dividendYieldTtm": 1.78,
+"issuerName": "미래에셋자산운용",
+"marketValue": "2조 2,668억",
+"nav": "110,883.12",
+"fundPay": "0.03%",
+"etfBaseIdx": "KOFR 지수",
+"issueName": "미래에셋자산운용",
+"stockName": "TIGER KOFR금리액티브(합성)",
+"stockEndType": "etf"
+}
+},
+"214980": {
+"naver": {
+"totalFee": 0.15,
+"dividendYieldTtm": 2.81,
+"issuerName": "삼성자산운용(ETF)",
+"marketValue": "1조 7,390억",
+"nav": "114,792.53",
+"fundPay": "0.15%",
+"etfBaseIdx": "KRW Cash PLUS 지수(총수익)",
+"issueName": "삼성자산운용(ETF)",
+"stockName": "KODEX 단기채권PLUS",
+"stockEndType": "etf"
+}
+},
+"114260": {
+"naver": {
+"totalFee": 0.15,
+"dividendYieldTtm": 2.71,
+"issuerName": "삼성자산운용(ETF)",
+"marketValue": "4,997억",
+"nav": "61,572.43",
+"fundPay": "0.15%",
+"etfBaseIdx": "MKF 국고채지수(총수익)",
+"issueName": "삼성자산운용(ETF)",
+"stockName": "KODEX 국고채3년",
+"stockEndType": "etf"
+}
+},
+"153130": {
+"naver": {
+"totalFee": 0.15,
+"dividendYieldTtm": 2.56,
+"issuerName": "삼성자산운용(ETF)",
+"marketValue": "9,002억",
+"nav": "113,407.20",
+"fundPay": "0.15%",
+"etfBaseIdx": "KRW Cash Index(총수익)",
+"issueName": "삼성자산운용(ETF)",
+"stockName": "KODEX 단기채권",
+"stockEndType": "etf"
+}
+},
+"453850": {
+"naver": {
+"totalFee": 0.05,
+"dividendYieldTtm": 4.22,
+"issuerName": "한국투신운용(ETF)",
+"marketValue": "1조 4,099억",
+"nav": "6,950.23",
+"fundPay": "0.05%",
+"etfBaseIdx": "Bloomberg U.S Treasury 20+ Year Total Return Index",
+"issueName": "한국투신운용(ETF)",
+"stockName": "ACE 미국30년국채액티브(H)",
+"stockEndType": "etf"
+}
+},
+"385540": {
+"naver": {
+"totalFee": 0.012,
+"dividendYieldTtm": 3.03,
+"issuerName": "KB자산운용",
+"marketValue": "2조 2,748억",
+"nav": "104,748.78",
+"fundPay": "0.012%",
+"etfBaseIdx": "KIS 종합채권 지수(A-이상)(총수익지수)",
+"issueName": "KB자산운용",
+"stockName": "RISE 종합채권(A-이상)액티브",
+"stockEndType": "etf"
+}
+},
+"272580": {
+"naver": {
+"totalFee": 0.07,
+"dividendYieldTtm": 2.16,
+"issuerName": "미래에셋자산운용",
+"marketValue": "7,708억",
+"nav": "56,510.51",
+"fundPay": "0.06%",
+"etfBaseIdx": "KIS MSB 6M PLUS 지수",
+"issueName": "미래에셋자산운용",
+"stockName": "TIGER 단기채권액티브",
+"stockEndType": "etf"
+}
+},
+"411060": {
+"naver": {
+"totalFee": 0.19,
+"dividendYieldTtm": 0.0,
+"issuerName": "한국투신운용(ETF)",
+"marketValue": "3조 2,090억",
+"nav": "21,716.77",
+"fundPay": "0.19%",
+"etfBaseIdx": "KRX 금현물지수",
+"issueName": "한국투신운용(ETF)",
+"stockName": "ACE KRX금현물",
+"stockEndType": "etf"
+}
+},
+"0072R0": {
+"naver": {
+"totalFee": 0.15,
+"dividendYieldTtm": 0.01,
+"issuerName": "미래에셋자산운용",
+"marketValue": "9,777억",
+"nav": "10,378.75",
+"fundPay": "0.15%",
+"etfBaseIdx": "KRX 금현물지수",
+"issueName": "미래에셋자산운용",
+"stockName": "TIGER KRX금현물",
+"stockEndType": "etf"
+}
+},
+"144600": {
+"naver": {
+"totalFee": 0.68,
+"dividendYieldTtm": 2.08,
+"issuerName": "삼성자산운용(ETF)",
+"marketValue": "4,855억",
+"nav": "6,671.38",
+"fundPay": "0.68%",
+"etfBaseIdx": "S&P GSCI Silver Index(TR)",
+"issueName": "삼성자산운용(ETF)",
+"stockName": "KODEX 은선물(H)",
+"stockEndType": "etf"
+}
+},
+"160580": {
+"naver": {
+"totalFee": 0.83,
+"dividendYieldTtm": 0.01,
+"issuerName": "미래에셋자산운용",
+"marketValue": "1,126억",
+"nav": "13,071.21",
+"fundPay": "0.83%",
+"etfBaseIdx": "S&P GSCI Cash Copper Index",
+"issueName": "미래에셋자산운용",
+"stockName": "TIGER 구리실물",
+"stockEndType": "etf"
+}
+},
+"139320": {
+"naver": {
+"totalFee": 0.69,
+"dividendYieldTtm": 1.72,
+"issuerName": "미래에셋자산운용",
+"marketValue": "328억",
+"nav": "14,339.14",
+"fundPay": "0.69%",
+"etfBaseIdx": "S&P GSCI Precious Metals Index(TR)",
+"issueName": "미래에셋자산운용",
+"stockName": "TIGER 금은선물(H)",
+"stockEndType": "etf"
+}
+},
+"261220": {
+"naver": {
+"totalFee": 0.35,
+"dividendYieldTtm": 0.0,
+"issuerName": "삼성자산운용(ETF)",
+"marketValue": "397억",
+"nav": "24,472.28",
+"fundPay": "0.35%",
+"etfBaseIdx": "S&P GSCI Crude Oil Index ER",
+"issueName": "삼성자산운용(ETF)",
+"stockName": "KODEX WTI원유선물(H)",
+"stockEndType": "etf"
+}
+},
+"122630": {
+"naver": {
+"totalFee": 0.64,
+"dividendYieldTtm": 0.44,
+"issuerName": "삼성자산운용(ETF)",
+"marketValue": "4조 1,256억",
+"nav": "52,527.56",
+"fundPay": "0.64%",
+"etfBaseIdx": "코스피 200 레버리지지수",
+"issueName": "삼성자산운용(ETF)",
+"stockName": "KODEX 레버리지",
+"stockEndType": "etf"
+}
+},
+"233740": {
+"naver": {
+"totalFee": 0.64,
+"dividendYieldTtm": 0.0,
+"issuerName": "삼성자산운용(ETF)",
+"marketValue": "3조 6,042억",
+"nav": "4,384.85",
+"fundPay": "0.64%",
+"etfBaseIdx": "코스닥 150 레버리지지수",
+"issueName": "삼성자산운용(ETF)",
+"stockName": "KODEX 코스닥150레버리지",
+"stockEndType": "etf"
+}
+},
+"114800": {
+"naver": {
+"totalFee": 0.64,
+"dividendYieldTtm": 1.66,
+"issuerName": "삼성자산운용(ETF)",
+"marketValue": "8,871억",
+"nav": "1,268.44",
+"fundPay": "0.64%",
+"etfBaseIdx": "코스피 200 선물인버스 지수",
+"issueName": "삼성자산운용(ETF)",
+"stockName": "KODEX 인버스",
+"stockEndType": "etf"
+}
+},
+"252670": {
+"naver": {
+"totalFee": 0.64,
+"dividendYieldTtm": 0.0,
+"issuerName": "삼성자산운용(ETF)",
+"marketValue": "8,088억",
+"nav": "110.80",
+"fundPay": "0.64%",
+"etfBaseIdx": "코스피 200 선물인버스 -2X 지수",
+"issueName": "삼성자산운용(ETF)",
+"stockName": "KODEX 200선물인버스2X",
+"stockEndType": "etf"
+}
+},
+"418660": {
+"naver": {
+"totalFee": 0.25,
+"dividendYieldTtm": 0.92,
+"issuerName": "미래에셋자산운용",
+"marketValue": "7,577억",
+"nav": "32,109.10",
+"fundPay": "0.25%",
+"etfBaseIdx": "NASDAQ100 Leveraged Index",
+"issueName": "미래에셋자산운용",
+"stockName": "TIGER 미국나스닥100레버리지(합성)",
+"stockEndType": "etf"
+}
+},
+"462330": {
+"naver": {
+"totalFee": 0.49,
+"dividendYieldTtm": 0.0,
+"issuerName": "삼성자산운용(ETF)",
+"marketValue": "6,875억",
+"nav": "689.42",
+"fundPay": "0.49%",
+"etfBaseIdx": "FnGuide 2차전지 산업 레버리지(2x) 지수",
+"issueName": "삼성자산운용(ETF)",
+"stockName": "KODEX 2차전지산업레버리지",
+"stockEndType": "etf"
+}
+},
+"494310": {
+"naver": {
+"totalFee": 0.49,
+"dividendYieldTtm": 0.0,
+"issuerName": "삼성자산운용(ETF)",
+"marketValue": "5,884억",
+"nav": "28,963.01",
+"fundPay": "0.49%",
+"etfBaseIdx": "KRX 반도체 레버리지 지수",
+"issueName": "삼성자산운용(ETF)",
+"stockName": "KODEX 반도체레버리지",
+"stockEndType": "etf"
+}
+},
+"488080": {
+"naver": {
+"totalFee": 0.49,
+"dividendYieldTtm": 0.0,
+"issuerName": "미래에셋자산운용",
+"marketValue": "4,685억",
+"nav": "12,893.42",
+"fundPay": "0.49%",
+"etfBaseIdx": "FnGuide 반도체TOP10레버리지(2x) 지수(PR)",
+"issueName": "미래에셋자산운용",
+"stockName": "TIGER 반도체TOP10레버리지",
+"stockEndType": "etf"
+}
+},
+"423920": {
+"naver": {
+"totalFee": 0.58,
+"dividendYieldTtm": 1.04,
+"issuerName": "미래에셋자산운용",
+"marketValue": "3,437억",
+"nav": "44,332.25",
+"fundPay": "0.58%",
+"etfBaseIdx": "PHLX Semiconductor 2.0x Daily Leveraged Index",
+"issueName": "미래에셋자산운용",
+"stockName": "TIGER 미국필라델피아반도체레버리지(합성)",
+"stockEndType": "etf"
+}
+},
+"251340": {
+"naver": {
+"totalFee": 0.64,
+"dividendYieldTtm": 1.11,
+"issuerName": "삼성자산운용(ETF)",
+"marketValue": "1,883억",
+"nav": "2,612.44",
+"fundPay": "0.64%",
+"etfBaseIdx": "F-코스닥150 인버스지수",
+"issueName": "삼성자산운용(ETF)",
+"stockName": "KODEX 코스닥150선물인버스",
+"stockEndType": "etf"
+}
+},
+"225040": {
+"naver": {
+"totalFee": 0.25,
+"dividendYieldTtm": 1.43,
+"issuerName": "미래에셋자산운용",
+"marketValue": "554억",
+"nav": "60,393.66",
+"fundPay": "0.25%",
+"etfBaseIdx": "S&P 500 2X Leverage Daily Index(PR)",
+"issueName": "미래에셋자산운용",
+"stockName": "TIGER 미국S&P500레버리지(합성 H)",
+"stockEndType": "etf"
+}
+},
+"409820": {
+"naver": {
+"totalFee": 0.3,
+"dividendYieldTtm": 1.92,
+"issuerName": "삼성자산운용(ETF)",
+"marketValue": "2,235억",
+"nav": "16,778.45",
+"fundPay": "0.3%",
+"etfBaseIdx": "NASDAQ100 Leveraged Index",
+"issueName": "삼성자산운용(ETF)",
+"stockName": "KODEX 미국나스닥100레버리지(합성 H)",
+"stockEndType": "etf"
+}
+}
+}

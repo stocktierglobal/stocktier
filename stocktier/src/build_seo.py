@@ -277,7 +277,7 @@ LANGS4 = ("ko", "en", "ja", "zh")
 # 정적 페이지 4개 언어 공통 UI 문구 (ko / en / ja / zh)
 UI = {
     "ko": {
-        "nav_board": "티어보드", "nav_guides": "가이드", "nav_methodology": "방법론", "nav_glossary": "용어사전", "nav_about": "소개",
+        "nav_board": "티어보드", "nav_etf": "ETF 티어", "nav_guides": "가이드", "nav_methodology": "방법론", "nav_glossary": "용어사전", "nav_about": "소개",
         "anchor_home": "Stocktier Global 홈", "anchor_menu": "사이트 메뉴",
         "foot_disc": "본 페이지는 공개 시세 기반 정량 계산 참고치이며 매매 추천·투자 자문이 아닙니다. 최종 판단과 책임은 투자자 본인에게 있습니다.",
         "h_levels": "지지 · 저항 · 이탈 참고선", "lv_support": "지지 참고대", "lv_resistance": "상단 저항 참고선", "lv_exit": "하방 이탈 참고선",
@@ -300,7 +300,7 @@ UI = {
         "og_alt": "Stocktier Global 스코어카드",
     },
     "en": {
-        "nav_board": "Tier board", "nav_guides": "Guides", "nav_methodology": "Methodology", "nav_glossary": "Glossary", "nav_about": "About",
+        "nav_board": "Tier board", "nav_etf": "ETF Tiers", "nav_guides": "Guides", "nav_methodology": "Methodology", "nav_glossary": "Glossary", "nav_about": "About",
         "anchor_home": "Stocktier Global home", "anchor_menu": "Site menu",
         "foot_disc": "Reference figures are quantitative calculations from public market data, not investment advice or a recommendation. Final decisions and responsibility rest with the investor.",
         "h_levels": "Support · Resistance · Exit", "lv_support": "Support zone", "lv_resistance": "Resistance line", "lv_exit": "Downside exit line",
@@ -323,7 +323,7 @@ UI = {
         "og_alt": "Stocktier Global scorecard",
     },
     "ja": {
-        "nav_board": "ティアボード", "nav_guides": "ガイド", "nav_methodology": "方法論", "nav_glossary": "用語集", "nav_about": "紹介",
+        "nav_board": "ティアボード", "nav_etf": "ETFティア", "nav_guides": "ガイド", "nav_methodology": "方法論", "nav_glossary": "用語集", "nav_about": "紹介",
         "anchor_home": "Stocktier Global ホーム", "anchor_menu": "サイトメニュー",
         "foot_disc": "本ページは公開相場に基づく定量的な計算の参考値であり、売買推奨・投資助言ではありません。最終判断と責任は投資家ご本人にあります。",
         "h_levels": "サポート・レジスタンス・離脱参考線", "lv_support": "サポート参考帯", "lv_resistance": "上値抵抗参考線", "lv_exit": "下値離脱参考線",
@@ -346,7 +346,7 @@ UI = {
         "og_alt": "Stocktier Global スコアカード",
     },
     "zh": {
-        "nav_board": "分级看板", "nav_guides": "研究指南", "nav_methodology": "计算方法", "nav_glossary": "指标词典", "nav_about": "关于",
+        "nav_board": "分级看板", "nav_etf": "ETF分级", "nav_guides": "研究指南", "nav_methodology": "计算方法", "nav_glossary": "指标词典", "nav_about": "关于",
         "anchor_home": "Stocktier Global 首页", "anchor_menu": "网站菜单",
         "foot_disc": "本页面为基于公开行情的量化计算参考值，不构成买卖推荐或投资建议。最终判断与责任由投资者本人承担。",
         "h_levels": "支撑 · 阻力 · 离场参考线", "lv_support": "支撑参考区", "lv_resistance": "上方阻力参考线", "lv_exit": "下行离场参考线",
@@ -489,6 +489,7 @@ def header_html(prefix, active=None):
     </a>
     <nav class="site-nav" aria-label="Site menu" data-aria-ko="사이트 메뉴" data-aria-en="Site menu">
       {nav("board", prefix + "index.html")}
+      {nav("etf", prefix + "etf/")}
       {tr_link}
       {nav("guides", prefix + "guides/")}
       {nav("methodology", prefix + "methodology/")}
@@ -1611,8 +1612,20 @@ def stock_page(s, mk, meta, stocks):
     }
 
 
-def build_sitemap(pages, guide_urls=None):
-    """홈 1 + 가이드/정책 7 + Guides 허브·아티클 + 종목 N(동적) URL."""
+ETF_PAGES_JSON = os.path.join(SITE, "etf", "data", "etf_pages.json")
+
+
+def _etf_urls():
+    """Stocktier ETF(/etf/) 페이지 URL 목록 — etf_build.py 가 남긴 site/etf/data/etf_pages.json."""
+    try:
+        with open(ETF_PAGES_JSON, encoding="utf-8") as f:
+            return list((json.load(f) or {}).get("urls") or [])
+    except Exception:  # noqa: BLE001
+        return []
+
+
+def build_sitemap(pages, guide_urls=None, etf_urls=None):
+    """홈 1 + 가이드/정책 7 + Guides 허브·아티클 + ETF(/etf/) + 종목 N(동적) URL."""
     lastmod_by_url = {}
     for p in pages:
         lastmod_by_url[p["url"]] = p.get("lastmod") or ""
@@ -1626,6 +1639,10 @@ def build_sitemap(pages, guide_urls=None):
     entries.append((TRACK_RECORD_URL, home_lastmod, "daily", "0.9"))
     for gu in (guide_urls or []):
         entries.append((gu, home_lastmod, "monthly", "0.8" if gu.endswith("/guides/") else "0.75"))
+    for eu in (etf_urls or []):
+        freq = "daily" if eu in (DOMAIN + "/etf/", DOMAIN + "/etf/track-record/") else "weekly"
+        pri = "0.8" if eu in (DOMAIN + "/etf/", DOMAIN + "/etf/track-record/") else "0.6"
+        entries.append((eu, home_lastmod, freq, pri))
     for p in sorted(pages, key=lambda x: x["url"]):
         entries.append((p["url"], p.get("lastmod") or home_lastmod, "daily", "0.7"))
     lines = ['<?xml version="1.0" encoding="UTF-8"?>',
@@ -1676,7 +1693,8 @@ def build(global_json_path=None):
         with open(pg["path"], "w", encoding="utf-8") as f:
             f.write(pg["html"])
 
-    sitemap_xml, sitemap_urls = build_sitemap(pages, guide_urls)
+    etf_urls = _etf_urls()
+    sitemap_xml, sitemap_urls = build_sitemap(pages, guide_urls, etf_urls)
     with open(os.path.join(SITE, "sitemap.xml"), "w", encoding="utf-8") as f:
         f.write(sitemap_xml)
     robots = "User-agent: *\nAllow: /\n\nSitemap: https://stocktierglobal.com/sitemap.xml\n"
@@ -1686,7 +1704,7 @@ def build(global_json_path=None):
         f.write(ADS_TXT_BLOCK)
 
     print(f"  SEO: 종목 페이지 {len(pages)}개 (" + " · ".join(f"{mk} {counts.get(mk, 0)}" for mk in order if mk in counts) + f") · guides {len(guide_urls)} URL · sitemap {len(sitemap_urls)} URL · robots.txt · ads.txt")
-    ok, checks = validate_site(data, pages, sitemap_urls, guide_res)
+    ok, checks = validate_site(data, pages, sitemap_urls, guide_res, etf_urls)
     print("\n=== SEO 정적 페이지 검증 ===")
     for name, passed, detail in checks:
         print(f"  [{'PASS' if passed else 'FAIL'}] {name}: {detail}")
@@ -1784,7 +1802,7 @@ def _check_local_link(page_dir, href):
     return target
 
 
-def validate_site(data, pages, sitemap_urls, guide_res=None):
+def validate_site(data, pages, sitemap_urls, guide_res=None, etf_urls=None):
     checks = []
     ok_all = True
     guide_pages = (guide_res or {}).get("articles") or []
@@ -1895,16 +1913,16 @@ def validate_site(data, pages, sitemap_urls, guide_res=None):
             tree = ET.parse(sm_path)
             ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
             locs = [x.text for x in tree.getroot().findall("s:url/s:loc", ns)]
-            expected = [DOMAIN + "/"] + [f"{DOMAIN}/{slug}/" for slug in GUIDE_SLUGS] + [CHARTTIER_URL] + [TRACK_RECORD_URL] + guide_urls + [p["canonical"] for p in pages]
+            expected = [DOMAIN + "/"] + [f"{DOMAIN}/{slug}/" for slug in GUIDE_SLUGS] + [CHARTTIER_URL] + [TRACK_RECORD_URL] + guide_urls + list(etf_urls or []) + [p["canonical"] for p in pages]
             missing = [u for u in expected if u not in locs]
             missing_files = [u for u in locs if not os.path.exists(_url_to_file(u))]
             sm_ok = len(locs) == len(expected) and not missing and not missing_files and len(set(locs)) == len(locs)
-            sm_detail = f"{len(locs)} URL (홈 1 + 가이드 {len(GUIDE_SLUGS)} + ChartTier 1 + Track Record 1 + Guides {len(guide_urls)} + 종목 {len(pages)})" + \
+            sm_detail = f"{len(locs)} URL (홈 1 + 가이드 {len(GUIDE_SLUGS)} + ChartTier 1 + Track Record 1 + Guides {len(guide_urls)} + ETF {len(etf_urls or [])} + 종목 {len(pages)})" + \
                         (f" · 누락 {len(missing)}" if missing else "") + \
                         (f" · 파일 없음 {missing_files[:3]}" if missing_files else "")
         except Exception as ex:  # noqa
             sm_detail = f"파싱 오류: {ex}"
-    add(f"sitemap.xml ({1 + len(GUIDE_SLUGS) + 1 + 1 + len(guide_urls) + len(pages)} URL · 파일 존재)", sm_ok, sm_detail)
+    add(f"sitemap.xml ({1 + len(GUIDE_SLUGS) + 1 + 1 + len(guide_urls) + len(etf_urls or []) + len(pages)} URL · 파일 존재)", sm_ok, sm_detail)
 
     rb_path = os.path.join(SITE, "robots.txt")
     rb_txt = open(rb_path, encoding="utf-8").read() if os.path.exists(rb_path) else ""

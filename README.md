@@ -8,6 +8,10 @@
 
 > 본 서비스의 모든 점수·등급·참고선은 공개 시세 기반 정량 계산 참고치이며 매매 추천·투자 자문이 아닙니다.
 
+## Stocktier ETF (`/etf/`)
+
+`https://stocktierglobal.com/etf/` — 🇺🇸 미국 250 + 🇰🇷 한국 100 = 350개 ETF를 **자산군 내 상대평가**(v8 TrendFlow 변형 A 95:5)로 매일 S·A·B·C 등급화하는 라이트 화이트 톤 ETF 보드. 파일: `stocktier/etf_universe.py` · `etf_run.py` · `etf_tracker.py` · `etf_build.py` · `site/etf/`(홈 · 상세 350 · 성적표 · assets).
+
 ## 리포지토리 구조
 
 ```

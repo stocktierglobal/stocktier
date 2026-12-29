@@ -140,3 +140,19 @@ PER/PBR·투자자 수급 미적용(`breakdown.value = 0/0`, `model: "etf4"`), S
 - PNG: 1080×1350 Canvas 저장(`drawScorecard`) — 웹 카드와 같은 구성(메탈릭 배지·아크 게이지·참고선 박스·축 바·핵심 포인트·고지).
 - 미니앱 백엔드 `mini-apps/stocktier/app.py`: `GET /api/load`(고정 메타, 방문자 수 없음) · `GET /api/stats` · `GET /api/community` · `POST /api/auth` · `POST /api/vote` · `POST /api/comment`, SQLite `DATA_DIR/stocktier.db`.
   정적 사이트(`stocktier/site/index.html`, file://)에서는 `localStorage` 폴백으로 동일 UI가 동작합니다.
+
+## Stocktier ETF (`/etf/`) — 밝은 화이트 톤 ETF 티어보드
+
+`stocktierglobal.com/etf/` — 🇺🇸 미국 250종목 + 🇰🇷 한국 100종목 = **350개 ETF**를 **자산군 내 상대평가**로 매일 S·A·B·C 등급화하는 ETF 전용 보드 (본 사이트와 분리된 라이트 테마).
+
+- **엔진** `etf_run.py` + **유니버스** `etf_universe.py`
+  - 그룹: US `us_equity(130) · foreign_equity(35) · bond(35) · commodity(20) · us_leverage(30)` / KR `kr_equity(70) · kr_bond(12) · kr_commodity(6) · kr_leverage(12)`.
+  - 점수: **v8 TrendFlow 변형 A(95:5)**를 그룹 내부에서 — 추세 3지표(`abv200 · pos250 · a50`, 배당 재투자 조정 계열) + 거래량·대금 3지표(`vr5 · tvt · dayvol`, 그룹 일별 중앙값 정규화) z평균 → `100·sigmoid(2.2·z̄) − 8·penalty`, 보조 3축 5%(RS=지수 대비 초과수익·RSI·가치=보수율·배당률 그룹 순위). z 통계·등급 경계는 백테스트 Train(2016~2021) 동결값(`etf_universe.GROUP_PARAMS`). `kr_commodity`는 US commodity 통계 공용.
+  - 특수 규칙: **채권형**(`bond·kr_bond`) `채권형 내 상대 등급` 배지 · **원자재**(`commodity·kr_commodity`) 변동성·꼬리손실 주의 · **레버리지·인버스**(`us_leverage·kr_leverage`) **최대 B등급 상한** + `고위험 레버리지 · 감쇠 주의`(상한이 실제 적용되면 `B상한 적용` 배지).
+  - 데이터: Yahoo Finance(yfinance) 일봉 2015~ · US `netExpenseRatio`/`dividendYield`(Yahoo info) · KR `totalFee`/`dividendYieldTtm`(Naver 통합 API). 메타 캐시 `data/processed/etf_meta_{us,kr}.json`.
+  - 레인지 바: 하방 이탈·상단 저항 = 종가 ± `clip(2×ATR(14)%, 2%, 12%)`(표시용 참고선) · 지지 참고대 = 20일 최저 ~ 볼린저 하단.
+  - 실행: `python3 etf_run.py --market us --check` · `--market kr --check` (250/250 · 100/100 ALL PASS). KR 장중(15:35 KST 이전)에는 당일 미확정 봉을 제외한다.
+- **성적표** `etf_tracker.py` → `/etf/track-record/`: 매 거래일 등급 스냅샷을 기록하고 **일반 ETF 120거래일 · 레버리지·인버스 60거래일 단순 보유(만료 정산)**, 수익률은 배당 재투자 조정 종가 기준. 최초 1회 최근 125거래일 시드 스냅샷을 생성(`data/processed/etf_tracker_state.json`), `site/etf/data/track_record.json` 공개.
+- **빌드** `etf_build.py`: `site/etf/index.html`(국가 탭 10개국 중 US·KR 활성/나머지 `준비 중` · 지수 요약 · 자산군 칩 · 검색·필터·정렬 · 등급 분포 · 등급 변동 · 카드) · 상세 `site/etf/{us,kr}/{ticker}/index.html` 350개 · `site/etf/track-record/index.html` · `site/etf/data/etf_pages.json`(sitemap용 352 URL). 정적 자산 `site/etf/assets/etf.{css,js}` (라이트 테마 · 5개국어 ko/en/ja/zh/id · 1080×1350 스코어카드 PNG · Buttondown `stocktierdaily` · GA4 `G-6FMZCMGSNY`).
+- **본 사이트 연결**: 홈 상단 메뉴(`script.js renderTopNav`)와 정적 페이지 헤더(`build_seo.header_html`)에 `ETF 티어` 링크 1개, `build_seo` sitemap에 ETF 352 URL 포함.
+- **자동 갱신**: GitHub Actions에서 `run.py --market kr|us --check` ALL PASS 직후 `run_etf_after_check()`가 `etf_run.py --market {kr|us} --check → etf_tracker.py --update → etf_build.py`를 실행한다(워크플로 파일 수정 없이 기존 KR·US 크론에 붙음 · `requirements.txt`에 yfinance·pandas·numpy 추가 · ETF 스텝 실패는 경고만 남기고 본 파이프라인은 계속).

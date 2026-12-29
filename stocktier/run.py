@@ -1158,6 +1158,36 @@ def run_signal_tracker_after_check():
     print(f"  [OK] 트래커 상태 가드 통과: {len(prev)} → {len(cur)}건 (기존 {len(prev)}건 모두 보존 · OPEN {open_now}건)")
 
 
+def run_etf_after_check(targets):
+    """GitHub Actions 전용: --check ALL PASS 직후 ETF 파이프라인을 실행한다 (KR·US 시장에서만).
+
+    워크플로 파일을 수정하지 않고 기존 KR/US 크론 뒤에 붙는 방식:
+      etf_run.py --market {kr|us} --check  →  etf_tracker.py --update  →  etf_build.py
+    상태·공개 데이터가 `stocktier/site` · `stocktier/data/processed` 에 있으므로 같은 일일 커밋에 포함된다.
+    ETF 스텝 실패는 본 주식 파이프라인을 막지 않도록 경고만 남기고 계속한다.
+    """
+    if os.environ.get("GITHUB_ACTIONS") != "true":
+        return
+    mks = [t.lower() for t in targets if t in ("KR", "US")]
+    if not mks:
+        return
+    import subprocess
+    for mk in mks:
+        print(f"\n=== Stocktier ETF [{mk.upper()}] — etf_run --check → etf_tracker → etf_build ===")
+        for cmd in ([sys.executable, "etf_run.py", "--market", mk, "--check"],
+                    [sys.executable, "etf_tracker.py", "--update"],
+                    [sys.executable, "etf_build.py"]):
+            try:
+                res = subprocess.run(cmd, cwd=ROOT)
+                rc = res.returncode
+            except Exception as exc:  # noqa: BLE001
+                print(f"  [warn] ETF 스텝 실행 오류: {exc}")
+                rc = 1
+            if rc != 0:
+                print(f"  [warn] ETF 스텝 실패(종료코드 {rc}) — 본 파이프라인은 계속 진행합니다: {' '.join(cmd[1:])}")
+                break
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--market", default="kr", choices=["kr", "us", "jp", "hk", "tw", "in", "ca", "au", "eu", "id", "all"])
@@ -1201,6 +1231,8 @@ def main():
             run_seo()
             # GitHub Actions에서는 이어서 지지선 신호 트래커 정산·포착(상태 + track_record.json 갱신).
             run_signal_tracker_after_check()
+            # 같은 Actions 실행에서 KR·US 시장이면 ETF 파이프라인(/etf/)도 갱신한다.
+            run_etf_after_check(targets)
         else:
             print("\n  --check 실패로 build_seo.py 실행을 건너뜁니다.")
             sys.exit(1)
