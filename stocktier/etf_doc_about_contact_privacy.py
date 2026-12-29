@@ -187,7 +187,7 @@ ABOUT["body"]["en"] = '<a class="doc-crumb" href="/etf/">‹ ETF tier board</a>'
 <ul>
   <li><b>Global ETF daily tier board</b> — 535 ETFs scored 0–100 inside their asset class, graded S·A·B·C, with tier movers versus the previous close.</li>
   <li><b>v8 TrendFlow scorecard</b> — five unified scores from three trend features (above 200-day MA · 250-day range position · 50&gt;200), three volume/turnover features (5d/20d volume ratio · turnover trend · today's volume ratio) and a 5% auxiliary layer (relative strength, RSI momentum, expense-ratio and dividend-yield value), plus key points.</li>
-  <li><b>Reference range bar</b> — exit and resistance from ATR(14), support zone from the 20-day low and the lower Bollinger band. Display only; it never settles the track record.</li>
+  <li><b>Reference range bar</b> — downside reference and resistance from ATR(14), support zone from the 20-day low and the lower Bollinger band. Display only; it never settles the track record.</li>
   <li><b>Scorecard PNG</b> — save the detail card as a 1080×1350 PNG with a rounded, grade-coloured border for records and sharing.</li>
   <li><b>Track Record (TRACKING)</b> — daily tier snapshots settled as a simple hold: 120 trading days for standard ETFs and 60 for leveraged/inverse funds, publicly and without edits.</li>
   <li><b>Compound &amp; tax calculator</b> — a monthly compounding and dividend-reinvestment simulator with tax-sheltered account guides for Korea (ISA, pension savings, IRP), the US (Roth IRA, 401k), Japan (NISA) and Canada (TFSA, RRSP).</li>
@@ -283,7 +283,7 @@ ABOUT["body"]["ja"] = '<a class="doc-crumb" href="/etf/">‹ ETFティアボー�
 <ul>
   <li><b>グローバル ETF デイリーティアボード</b> — 535本を資産クラス内相対評価で100点基準採点した S・A・B・C と前日比のティア変動。</li>
   <li><b>v8 TrendFlow スコアカード</b> — 長期トレンド3指標・出来高/売買代金3指標に補助3軸（相対強度・RSI・信託報酬・配当利回り）を5%混ぜた5大統合スコアと主なポイント。</li>
-  <li><b>参考レンジ</b> — ATR(14)と20日安値・ボリンジャー下限による下値離脱・上値抵抗・サポート帯。表示用で実績精算には使いません。</li>
+  <li><b>参考レンジ</b> — ATR(14)と20日安値・ボリンジャー下限による下値参考・上値抵抗・サポート帯。表示用で実績精算には使いません。</li>
   <li><b>スコアカード PNG</b> — 詳細カードをティア色の丸い枠付き 1080×1350 PNG として保存可能。</li>
   <li><b>実績（追跡中）</b> — 毎日のスナップショットを一般ETF120取引日・レバレッジ60取引日の単純保有で精算する公開記録。</li>
   <li><b>複利・節税シミュレーター</b> — 積立複利・配当再投資シミュレーターと韓国（ISA・年金貯蓄・IRP）・米国（Roth IRA・401k）・日本（NISA）・カナダ（TFSA・RRSP）の節税口座ガイド。</li>
@@ -378,7 +378,7 @@ ABOUT["body"]["zh"] = '<a class="doc-crumb" href="/etf/">‹ ETF 分级看板</a
 <ul>
   <li><b>全球 ETF 每日分级看板</b> — 535 只 ETF 按资产类别内相对评价以 100 分制评分，给出 S·A·B·C 与前收盘分级变动。</li>
   <li><b>v8 TrendFlow 记分卡</b> — 三大趋势指标与三大成交量·成交额指标，再加 5% 辅助三轴（相对强度·RSI·费率与股息率估值）构成的五大综合评分与要点。</li>
-  <li><b>参考区间（区间条）</b> — 以 ATR(14) 与 20 日最低、布林带下轨计算下行离场·上方阻力·支撑参考区。仅作展示，不用于战绩结算。</li>
+  <li><b>参考区间（区间条）</b> — 以 ATR(14) 与 20 日最低、布林带下轨计算下行参考·上方阻力·支撑参考区。仅作展示，不用于战绩结算。</li>
   <li><b>记分卡 PNG</b> — 可将详情卡保存为带分级色圆角边框的 1080×1350 PNG。</li>
   <li><b>战绩（追踪中）</b> — 每日分级快照，普通 ETF 120 个交易日、杠杆·反向 60 个交易日简单持有结算的公开前瞻记录。</li>
   <li><b>复利与节税计算器</b> — 定投复利·股息再投资模拟器，以及韩国（ISA·养老金·IRP）、美国（Roth IRA·401k）、日本（NISA）、加拿大（TFSA·RRSP）节税账户指南。</li>
@@ -473,7 +473,7 @@ ABOUT["body"]["id"] = '<a class="doc-crumb" href="/etf/">‹ Papan tier ETF</a>'
 <ul>
   <li><b>Papan tier ETF harian global</b> — 535 ETF dinilai 0–100 di dalam kelas asetnya, bertier S·A·B·C, dengan pergerakan tier dibanding penutupan sebelumnya.</li>
   <li><b>Kartu skor v8 TrendFlow</b> — lima skor terpadu dari tiga fitur tren, tiga fitur volume/nilai, dan lapisan tambahan 5% (kekuatan relatif, momentum RSI, valuasi rasio biaya·dividen), plus poin utama.</li>
-  <li><b>Bilah rentang referensi</b> — exit dan resistance dari ATR(14), zona support dari terendah 20 hari dan lower Bollinger band. Hanya tampilan; tidak dipakai menyelesaikan rekam jejak.</li>
+  <li><b>Bilah rentang referensi</b> — referensi bawah dan resistance dari ATR(14), zona support dari terendah 20 hari dan lower Bollinger band. Hanya tampilan; tidak dipakai menyelesaikan rekam jejak.</li>
   <li><b>PNG kartu skor</b> — simpan kartu detail sebagai PNG 1080×1350 dengan bingkai sudut membulat berwarna tier.</li>
   <li><b>Rekam Jejak (Melacak)</b> — snapshot tier harian diselesaikan sebagai hold sederhana 120 hari bursa (leverage 60 hari), publik tanpa suntingan.</li>
   <li><b>Kalkulator bunga majemuk &amp; pajak</b> — simulator setoran bulanan dan reinvestasi dividen dengan panduan akun hemat pajak Korea (ISA, pensiun, IRP), AS (Roth IRA, 401k), Jepang (NISA), Kanada (TFSA, RRSP).</li>

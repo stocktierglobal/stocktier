@@ -161,13 +161,13 @@ html[lang="id"] .g-note[data-lang="id"] { display: block; }
 <p>Every add-on had to improve the out-of-sample test windows without breaking the S &gt; A &gt; B &gt; C ordering. Three were rejected: a 90:10 weighting (it inverted the US S &gt; A order in training and was replaced by 95:5), an index 200-day MA filter (it lowered test-window average returns from 2.49% to 1.99% in Korea and 1.41% to 1.07% in the US), and a Korean foreign/institutional net-buying bonus (not statistically significant, p ≈ 0.36–0.39).</p>
 
 <h3>4. Define the outcome in advance</h3>
-<p>The study range — upper +10%, lower −10%, maximum observation 60 days — was fixed before the test. A model cannot be made to look better by changing the exit after seeing results. Hits are measured WIN ÷ (WIN + LOSS), with EXPIRED cases reported separately rather than silently dropped.</p>
+<p>The study range — upper +10%, lower −10%, maximum observation 60 days — was fixed before the test. A model cannot be made to look better by changing the settlement rule after seeing results. Hits are measured WIN ÷ (WIN + LOSS), with EXPIRED cases reported separately rather than silently dropped.</p>
 
 <h3>5. Same engine for T and T-1</h3>
 <p>The Tier Movers list compares today's score with yesterday's, computed by the identical engine on the identical data — no separate "optimised" formula for the historical comparison. All features use data up to the close being scored, so today's close is scored with today's close, not with future bars.</p>
 
 <h2>Why the train / test split is not a p-hacking test</h2>
-<p>An out-of-sample window is a strong check against direct fitting, but it is not foolproof: if you look at the test result, change the model, and look again, the test window has become another training set. The discipline is a single look — the cut-offs, weights and exit bracket were locked and published before the test windows were opened. Where a result surprised (the Korean test window was stronger than training, 56.8% vs 52.0%), the honest response is to report it with caution rather than to adjust the model to make the numbers look tidier.</p>
+<p>An out-of-sample window is a strong check against direct fitting, but it is not foolproof: if you look at the test result, change the model, and look again, the test window has become another training set. The discipline is a single look — the cut-offs, weights and settlement bracket were locked and published before the test windows were opened. Where a result surprised (the Korean test window was stronger than training, 56.8% vs 52.0%), the honest response is to report it with caution rather than to adjust the model to make the numbers look tidier.</p>
 
 <h2>A six-point checklist for any quant score</h2>
 <ol>

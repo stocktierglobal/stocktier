@@ -111,13 +111,13 @@ SYMBOL_FALLBACK = {
 }
 
 RULES = {
-    "entry": "v8 TrendFlow 일반주식(상장 120거래일 이상) · support_min <= close <= support_max (종가 기준, 진입가 = 해당 종가)",
-    "win": "close >= target_price (진입 종가 × 1.10, +10%)",
-    "loss": "close <= exit_price (진입 종가 × 0.90, −10%)",
-    "expired": f"진입일로부터 {EXPIRE_DAYS}일 경과 (WIN/LOSS 미해당 시, 종가 정산)",
-    "same_day": "데이터 기준일(base_date) == 진입일이면 당일 정산 스킵",
-    "dedupe": "같은 market:ticker 가 OPEN 이면 중복 진입 금지 · 청산된 당일 재진입 금지",
-    "return_pct": "(청산가 또는 현재가 - 진입가) / 진입가 * 100",
+    "entry": "v8 TrendFlow 일반주식(상장 120거래일 이상) · support_min <= close <= support_max (종가 기준, 관찰 시작가 = 해당 종가)",
+    "win": "close >= upper reference (관찰 시작 종가 × 1.10, +10%)",
+    "loss": "close <= downside reference (관찰 시작 종가 × 0.90, −10%)",
+    "expired": f"관찰 시작일로부터 {EXPIRE_DAYS}일 경과 (WIN/LOSS 미해당 시, 종가 정산)",
+    "same_day": "데이터 기준일(base_date) == 관찰 시작일이면 당일 정산 스킵",
+    "dedupe": "같은 market:ticker 가 OPEN 이면 중복 관찰 금지 · 정산된 당일 재관찰 금지",
+    "return_pct": "(정산가 또는 현재가 - 기준가) / 기준가 * 100",
     "win_rate": "WIN / (WIN + LOSS) * 100 (EXPIRED 제외)",
 }
 
@@ -373,7 +373,7 @@ def apply_step(signals: list, market_data: dict, now_iso: str):
         target = sig.get("target_price")
         exitp = sig.get("exit_price")
         if target is not None and close >= float(target):
-            close_position(sig, "WIN", close, bdate_s, days, "종가 ≥ 목표가")
+            close_position(sig, "WIN", close, bdate_s, days, "종가 ≥ 기준 상단")
             events["wins"].append(sig)
         elif exitp is not None and close <= float(exitp):
             close_position(sig, "LOSS", close, bdate_s, days, "종가 ≤ 이탈가")

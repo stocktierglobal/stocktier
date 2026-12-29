@@ -141,11 +141,11 @@ NOW 핀 = 현재 종가의 구간 내 위치</div>
 <p>레인지 바는 <b>표시용 참고선</b>이며 성적표 정산에는 쓰지 않습니다. 백테스트에서 고정 ±10% 장벽이나 ±8% 장벽, ATR 배수 장벽은 주식형의 수익을 60~86% 깎아냈고, 채권형에서는 83~90%가 만료로 끝나 사실상 의미가 없었습니다. 그래서 목표·손절 규칙이 아닌 "지금 가격이 변동성의 어느 자리에 있는가"를 읽는 지도로만 씁니다.</p>
 
 <h2 id="track">7. 성적표 — 120거래일 단순 보유·레버리지 60거래일</h2>
-<p>성적표(Track Record)는 매 거래일 종가에 전 종목 등급 스냅샷을 기록하고, 이를 <b>단순 보유(만료 정산)</b>로 검증하는 공개 포워드 기록입니다. 일반 ETF는 진입 종가에서 120거래일 뒤의 조정 종가까지, 레버리지·인버스는 60거래일 뒤 조정 종가까지 보유한다고 가정합니다.</p>
-<div class="formula">수익률(%) = (만기 조정 종가 ÷ 진입 조정 종가 − 1) × 100
+<p>성적표(Track Record)는 매 거래일 종가에 전 종목 등급 스냅샷을 기록하고, 이를 <b>단순 보유(만료 정산)</b>로 검증하는 공개 포워드 기록입니다. 일반 ETF는 관찰 시작 종가에서 120거래일 뒤의 조정 종가까지, 레버리지·인버스는 60거래일 뒤 조정 종가까지 보유한다고 가정합니다.</p>
+<div class="formula">수익률(%) = (만기 조정 종가 ÷ 관찰 시작 조정 종가 − 1) × 100
 승률      = 만기 수익률 > 0 인 관측의 비중
 하위 10%  = 만기 수익률 하위 10% 관측의 평균</div>
-<p>조정 종가(배당 재투자 기준)를 쓰기 때문에 배당·분배가 수익률에 자동으로 포함되고, 진입가와 만기 가격을 같은 날 종가로 맞춰 편의를 줄입니다. 매일의 스냅샷은 만기가 서로 겹치므로(중첩 관측) 통계적으로 독립이 아니라는 점을 성적표 페이지에도 명시합니다. 진행 중인 관측은 최신 종가 기준 평가손익으로 참고만 합니다.</p>
+<p>조정 종가(배당 재투자 기준)를 쓰기 때문에 배당·분배가 수익률에 자동으로 포함되고, 기준가와 만기 가격을 같은 날 종가로 맞춰 편의를 줄입니다. 매일의 스냅샷은 만기가 서로 겹치므로(중첩 관측) 통계적으로 독립이 아니라는 점을 성적표 페이지에도 명시합니다. 진행 중인 관측은 최신 종가 기준 평가손익으로 참고만 합니다.</p>
 <div class="callout warn"><b>현재 성적표를 있는 그대로 읽어 주세요.</b> 2026-06-26 시드 이후 2026-12-28까지의 누적 관측은 22,500건(만기 정산 2,220건 · 진행 20,280건)입니다. 만기 정산 기준 평균 수익률은 −11.24%, 승률 29.8%로, 시드 이후 기간이 전반적인 조정 국면이었음을 보여 줍니다. 등급별 만기 평균은 S −4.44% · A −12.70% · B −17.13% · C +0.39%이고, 6개월 남짓의 짧은 기록이라 아직 통계적 결론을 내리기에는 이릅니다. 기록은 고치지 않고 그대로 공개하며, 기간이 길어질수록 의미가 커집니다.</div>
 
 <h2 id="backtest">8. 백테스트 검증 — Train과 OOS를 분리한 결과</h2>
@@ -321,20 +321,20 @@ final score = clip(0.95 × TrendFlow + 0.05 × aux, 0, 100)     → rounded to o
 <p>In the backtest, the bottom-10% loss of S-rated leveraged ETFs over 60 trading days reached −33% to −51%. StockTier ETF therefore applies two rules to the 22 leveraged/inverse funds. First, even when the raw score lands in S or A, <b>the displayed tier is capped at B</b> (badges “Capped at tier B · B cap applied”); second, the track-record settlement horizon is <b>60 trading days</b> instead of the 120 used for standard ETFs.</p>
 
 <h2 id="range">6. The reference range bar</h2>
-<p>The <b>reference range</b> on detail cards and the 1080×1350 scorecard PNG is a visual volatility guide. The exit and resistance boundaries are set by ATR around the current close; the support zone uses the 20-day low and the lower Bollinger band.</p>
+<p>The <b>reference range</b> on detail cards and the 1080×1350 scorecard PNG is a visual volatility guide. The downside reference and resistance boundaries are set by ATR around the current close; the support zone uses the 20-day low and the lower Bollinger band.</p>
 <div class="formula">band%   = clip(2 × ATR(14)% , 2% , 12%)
-exit    = close × (1 − band%)        resistance = close × (1 + band%)
-          ↳ if the support-zone low is below the exit line, exit = support-zone low × (1 − band%)
+lower ref = close × (1 − band%)     resistance = close × (1 + band%)
+          ↳ if the support-zone low is below the downside reference line, the lower ref = support-zone low × (1 − band%)
 support = 20-day low ~ lower Bollinger band (20-day)
 NOW pin = where the close sits inside the range</div>
 <p>The range bar is a <b>visual reference only</b> and is never used to settle the track record. In the backtest, fixed ±10% barriers, ±8% barriers and ATR-multiple barriers cut equity returns by 60–86%, while 83–90% of bond cases simply expired — effectively meaningless. So the bar is a map of where price sits inside its own volatility, not a target or stop rule.</p>
 
 <h2 id="track">7. Track record — 120-day simple hold (60 days for leverage)</h2>
-<p>The Track Record is a public forward record: every trading day's close takes a tier snapshot for every ETF and settles it as a <b>simple hold to expiry</b>. Standard ETFs are held from the entry close to the adjusted close 120 trading days later; leveraged and inverse ETFs to the adjusted close 60 trading days later.</p>
-<div class="formula">return (%) = (exit adjusted close ÷ entry adjusted close − 1) × 100
+<p>The Track Record is a public forward record: every trading day's close takes a tier snapshot for every ETF and settles it as a <b>simple hold to expiry</b>. Standard ETFs are held from the study-start close to the adjusted close 120 trading days later; leveraged and inverse ETFs to the adjusted close 60 trading days later.</p>
+<div class="formula">return (%) = (settlement adjusted close ÷ start adjusted close − 1) × 100
 win rate   = share of observations with a positive settled return
 bottom 10% = average of the weakest 10% of settled returns</div>
-<p>Adjusted closes (dividend reinvested) mean distributions are included automatically, and entry and exit prices both use the same close convention. Because daily snapshots overlap in time, observations are not statistically independent — the track-record page says so explicitly. Open observations are shown as mark-to-market against the latest close for reference only.</p>
+<p>Adjusted closes (dividend reinvested) mean distributions are included automatically, and start and settlement prices both use the same close convention. Because daily snapshots overlap in time, observations are not statistically independent — the track-record page says so explicitly. Open observations are shown as mark-to-market against the latest close for reference only.</p>
 <div class="callout warn"><b>Read the current track record as it is.</b> From the 2026-06-26 seed to 2026-12-28 there are 22,500 observations (2,220 settled · 20,280 open). Settled average return is −11.24% with a 29.8% win rate, showing that the seeded period was broadly a correction. Settled averages by tier are S −4.44% · A −12.70% · B −17.13% · C +0.39% — six months is far too short for a statistical verdict. The record is published without edits, and it becomes more informative as it lengthens.</div>
 
 <h2 id="backtest">8. Backtest evidence — train and out-of-sample kept apart</h2>
@@ -509,17 +509,17 @@ TrendFlow = clip(base − penalty, 0, 100)</div>
 <p>バックテストでもレバレッジの S 評価の下位10%損失は60取引日で −33〜−51% に達しました。そこで StockTier ETF はレバレッジ・インバース22本に二つのルールを置きます。①元スコアが S・A でも<b>表示ティアは最大 B</b>（「上限B評価・B上限適用」バッジ）、②実績の精算期間は一般ETFの120取引日ではなく<b>60取引日</b>です。</p>
 
 <h2 id="range">6. 参考レンジ（レンジバー）の計算式</h2>
-<p>詳細カードとスコアカードPNGの<b>参考レンジ</b>はボラティリティを可視化する補助指標です。下値離脱・上値抵抗は ATR から、サポート参考帯は直近20日安値とボリンジャー下限から計算します。</p>
+<p>詳細カードとスコアカードPNGの<b>参考レンジ</b>はボラティリティを可視化する補助指標です。下値参考・上値抵抗は ATR から、サポート参考帯は直近20日安値とボリンジャー下限から計算します。</p>
 <div class="formula">band% = clip(2 × ATR(14)%, 2%, 12%)
-下値離脱 = 終値 × (1 − band%)    上値抵抗 = 終値 × (1 + band%)
-          ↳ サポート参考帯の下限が下値離脱より下にある場合、下値離脱 = サポート参考帯の下限 × (1 − band%)
+下値参考 = 終値 × (1 − band%)    上値抵抗 = 終値 × (1 + band%)
+          ↳ サポート参考帯の下限が下値参考より下にある場合、下値参考 = サポート参考帯の下限 × (1 − band%)
 サポート帯 = 20日安値 〜 ボリンジャー下限（20日）
 NOW ピン = レンジ内の現在値位置</div>
 <p>レンジバーは<b>表示用の参考線</b>であり、実績の精算には使いません。固定 ±10%・±8% や ATR 倍率のバリアは株式型のリターンを60〜86%削り、債券型では83〜90%が満了で終わって実質意味がありませんでした。</p>
 
 <h2 id="track">7. 実績 — 120取引日の単純保有（レバレッジ60日）</h2>
-<p>実績（Track Record）は毎取引日の終値で全銘柄のティアを記録し、<b>単純保有（満了精算）</b>で検証する公開フォワード記録です。一般ETFはエントリー終値から120取引日後の調整終値まで、レバレッジ・インバースは60取引日後まで保有したと仮定します。</p>
-<div class="formula">リターン(%) = (満了調整終値 ÷ エントリー調整終値 − 1) × 100
+<p>実績（Track Record）は毎取引日の終値で全銘柄のティアを記録し、<b>単純保有（満了精算）</b>で検証する公開フォワード記録です。一般ETFは観察開始終値から120取引日後の調整終値まで、レバレッジ・インバースは60取引日後まで保有したと仮定します。</p>
+<div class="formula">リターン(%) = (満了調整終値 ÷ 観察開始調整終値 − 1) × 100
 勝率 = 満了リターン &gt; 0 の割合 / 下位10% = 下位10%観測の平均</div>
 <p>調整終値（配当再投資）を使うため分配金が自動で含まれ、毎日のスナップショットは満期が重なる（重複観測）ため統計的に独立ではないことを実績ページに明記しています。進行中の観測は最新終値基準の評価損益を参考として表示します。</p>
 <div class="callout warn"><b>現在の実績をそのまま読んでください。</b>2026-06-26 のシードから 2026-12-28 までの累積観測は 22,500件（満了 2,220件・進行 20,280件）。満了平均リターンは −11.24%、勝率 29.8% で、シード以降が調整局面だったことを示します。ティア別の満了平均は S −4.44%・A −12.70%・B −17.13%・C +0.39% で、半年ほどでは統計的な結論には早すぎます。記録は修正せず公開します。</div>
@@ -695,19 +695,19 @@ TrendFlow = clip(base − penalty, 0, 100)</div>
 <p>回测中，杠杆 ETF 的 S 级在 60 个交易日的后 10% 平均亏损达 −33%~−51%。因此 StockTier ETF 对 22 只杠杆·反向基金设置两条规则：①原始分数即便达到 S·A，<b>显示分级最高为 B</b>（“最高B级上限 · 应用B上限”标签）；②战绩结算期改为 <b>60 个交易日</b>，而非普通 ETF 的 120 日。</p>
 
 <h2 id="range">6. 参考区间公式</h2>
-<p>详情卡片与 1080×1350 记分卡 PNG 上的<b>参考区间</b>是波动率的可视化辅助。下行离场与上方阻力由 ATR 计算，支撑参考区取最近 20 日最低价与布林带下轨。</p>
+<p>详情卡片与 1080×1350 记分卡 PNG 上的<b>参考区间</b>是波动率的可视化辅助。下行参考与上方阻力由 ATR 计算，支撑参考区取最近 20 日最低价与布林带下轨。</p>
 <div class="formula">band% = clip(2 × ATR(14)%, 2%, 12%)
-下行离场 = 收盘价 × (1 − band%)    上方阻力 = 收盘价 × (1 + band%)
-          ↳ 若支撑参考区下沿低于下行离场线，下行离场 = 支撑参考区下沿 × (1 − band%)
+下行参考 = 收盘价 × (1 − band%)    上方阻力 = 收盘价 × (1 + band%)
+          ↳ 若支撑参考区下沿低于下行参考线，下行参考 = 支撑参考区下沿 × (1 − band%)
 支撑参考区 = 20 日最低价 ~ 布林带下轨（20 日）
 NOW 指针 = 收盘价在区间内的位置</div>
 <p>区间条只是<b>展示参考</b>，不用于战绩结算。回测中固定 ±10%、±8% 或 ATR 倍数屏障把股票类收益削减了 60%~86%，债券类 83%~90% 直接到期，几乎失去意义。</p>
 
 <h2 id="track">7. 战绩 — 120 个交易日简单持有（杠杆 60 日）</h2>
-<p>战绩（Track Record）是公开的前瞻记录：每个交易日收盘为全部 ETF 记录分级快照，并以<b>简单持有到期结算</b>验证。普通 ETF 从入场收盘持有 120 个交易日至调整收盘价，杠杆·反向持有 60 个交易日。</p>
-<div class="formula">收益(%) = (到期调整收盘价 ÷ 入场调整收盘价 − 1) × 100
+<p>战绩（Track Record）是公开的前瞻记录：每个交易日收盘为全部 ETF 记录分级快照，并以<b>简单持有到期结算</b>验证。普通 ETF 从观察起点收盘持有 120 个交易日至调整收盘价，杠杆·反向持有 60 个交易日。</p>
+<div class="formula">收益(%) = (到期调整收盘价 ÷ 观察起点调整收盘价 − 1) × 100
 胜率 = 到期收益 &gt; 0 的占比 / 后 10% = 最弱 10% 观测的平均</div>
-<p>调整收盘价已计入股息再投资，入场与到期价格采用同一收盘口径。每日快照的到期日相互重叠，统计上不独立，战绩页面已明确说明。进行中的观测以最新收盘价浮动盈亏作参考。</p>
+<p>调整收盘价已计入股息再投资，观察起点与到期价格采用同一收盘口径。每日快照的到期日相互重叠，统计上不独立，战绩页面已明确说明。进行中的观测以最新收盘价浮动盈亏作参考。</p>
 <div class="callout warn"><b>请如实解读当前战绩。</b>种子日 2026-06-26 至 2026-12-28 累计观测 22,500 条（到期 2,220 · 进行 20,280）。到期平均收益 −11.24%，胜率 29.8%，说明种子期整体处于调整阶段。各级到期平均：S −4.44%、A −12.70%、B −17.13%、C +0.39%——半年时间尚不足以得统计结论。记录不做修改，原样公开。</div>
 
 <h2 id="backtest">8. 回测验证 — 训练与样本外分离</h2>
@@ -881,10 +881,10 @@ Contoh 2x: 100 → +20% = 120 → −18,18% = 98,2 (−1,8%)</div>
 <p>Dalam backtest, kerugian 10% terbawah ETF leverage ber-tier S selama 60 hari mencapai −33% hingga −51%. Karena itu StockTier ETF menerapkan dua aturan untuk 22 dana leverage/inverse: pertama, walau skor mentah masuk S atau A, <b>tier yang ditampilkan dibatasi B</b> (lencana “Batas tier B · Batas B”); kedua, horizon penyelesaian rekam jejak <b>60 hari bursa</b>, bukan 120.</p>
 
 <h2 id="range">6. Rumus bilah rentang referensi</h2>
-<p><b>Rentang referensi</b> di kartu detail dan PNG kartu skor 1080×1350 adalah panduan volatilitas visual. Batas exit dan resistance dihitung dari ATR di sekitar penutupan; zona support dari terendah 20 hari dan lower Bollinger band.</p>
+<p><b>Rentang referensi</b> di kartu detail dan PNG kartu skor 1080×1350 adalah panduan volatilitas visual. Batas referensi bawah dan resistance dihitung dari ATR di sekitar penutupan; zona support dari terendah 20 hari dan lower Bollinger band.</p>
 <div class="formula">band% = clip(2 × ATR(14)%, 2%, 12%)
-exit = penutupan × (1 − band%)      resistance = penutupan × (1 + band%)
-          ↳ jika batas bawah zona support berada di bawah garis exit, exit = batas bawah zona support × (1 − band%)
+referensi bawah = penutupan × (1 − band%)      resistance = penutupan × (1 + band%)
+          ↳ jika batas bawah zona support berada di bawah garis referensi bawah, referensi bawah = batas bawah zona support × (1 − band%)
 support = terendah 20 hari ~ lower Bollinger band (20 hari)
 pin NOW = posisi penutupan di dalam rentang</div>
 <p>Bilah rentang hanya <b>referensi visual</b> dan tidak dipakai menyelesaikan rekam jejak. Dalam backtest, barrier ±10%, ±8%, dan kelipatan ATR memotong return saham 60–86%, sedangkan 83–90% kasus obligasi hanya kedaluwarsa — hampir tanpa makna.</p>

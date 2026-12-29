@@ -655,15 +655,15 @@ def compute_levels(ind, grade, cfg, surge=False, leveraged=False, decimals=None)
     # 최소 익절 거리 보장: 현재가 대비 +3.0% 이상 & 지지 평균 기준 손익비 1.0 이상
     min_gain_pct = float(lv.get("resistance_min_gain_pct", 0.03))
     floor_res = _ceil_price(max(close * (1.0 + min_gain_pct), sup_avg + 1.0 * R), dec)
-    floor_basis = f"최소 +{min_gain_pct * 100:g}% 목표"
-    floor_basis_en = f"Min +{min_gain_pct * 100:g}% target"
+    floor_basis = f"최소 +{min_gain_pct * 100:g}% 기준 상단"
+    floor_basis_en = f"Min +{min_gain_pct * 100:g}% upper reference"
 
     if grade in ("S", "A"):
         cap_val = max(bbu, high60 if high60 is not None else bbu)
         target_raw = sup_avg + lv["resistance_sa_r"] * R
         min_target = sup_avg + lv.get("resistance_sa_min_r", 1.5) * R
         if cap_val >= target_raw:
-            resistance, res_basis, res_basis_en = target_raw, f"{lv['resistance_sa_r']:.0f}R 목표", f"{lv['resistance_sa_r']:.0f}R target"
+            resistance, res_basis, res_basis_en = target_raw, f"{lv['resistance_sa_r']:.0f}R 기준 상단", f"{lv['resistance_sa_r']:.0f}R upper reference"
         elif cap_val >= min_target:
             resistance = cap_val
             if high60 is not None and high60 >= bbu:
@@ -672,10 +672,10 @@ def compute_levels(ind, grade, cfg, surge=False, leveraged=False, decimals=None)
                 res_basis, res_basis_en = "볼린저 상단 기준", "Upper Bollinger band"
         else:
             # 60일 전고점·볼린저 상단이 1.5R도 안 될 만큼 가깝다(고점 부근·저변동성) → 1.5R 목표 사용
-            resistance, res_basis, res_basis_en = min_target, f"{lv.get('resistance_sa_min_r', 1.5):.1f}R 목표", f"{lv.get('resistance_sa_min_r', 1.5):.1f}R target"
+            resistance, res_basis, res_basis_en = min_target, f"{lv.get('resistance_sa_min_r', 1.5):.1f}R 기준 상단", f"{lv.get('resistance_sa_min_r', 1.5):.1f}R upper reference"
         if resistance < floor_res:
             if min_target >= floor_res:
-                resistance, res_basis, res_basis_en = min_target, f"{lv.get('resistance_sa_min_r', 1.5):.1f}R 목표", f"{lv.get('resistance_sa_min_r', 1.5):.1f}R target"
+                resistance, res_basis, res_basis_en = min_target, f"{lv.get('resistance_sa_min_r', 1.5):.1f}R 기준 상단", f"{lv.get('resistance_sa_min_r', 1.5):.1f}R upper reference"
             else:
                 resistance, res_basis, res_basis_en = floor_res, floor_basis, floor_basis_en
     else:
@@ -688,9 +688,9 @@ def compute_levels(ind, grade, cfg, surge=False, leveraged=False, decimals=None)
                 resistance = cap_val
                 res_basis, res_basis_en = ("볼린저 중심선 기준", "Bollinger midline") if cap_val == bbm else ("60일선 기준", "60-day MA")
             else:
-                resistance, res_basis, res_basis_en = target_raw, f"{lv['resistance_bc_r']:.1f}R 목표", f"{lv['resistance_bc_r']:.1f}R target"
+                resistance, res_basis, res_basis_en = target_raw, f"{lv['resistance_bc_r']:.1f}R 기준 상단", f"{lv['resistance_bc_r']:.1f}R upper reference"
         else:
-            resistance, res_basis, res_basis_en = target_raw, f"{lv['resistance_bc_r']:.1f}R 목표", f"{lv['resistance_bc_r']:.1f}R target"
+            resistance, res_basis, res_basis_en = target_raw, f"{lv['resistance_bc_r']:.1f}R 기준 상단", f"{lv['resistance_bc_r']:.1f}R upper reference"
         if resistance < floor_res:
             resistance, res_basis, res_basis_en = floor_res, floor_basis, floor_basis_en
     if resistance <= close:
@@ -1040,8 +1040,8 @@ def compute_levels_v8(ind, cfg, decimals=None):
     out = dict(lv)
     out.update({
         "resistance": res_out,
-        "resistance_basis": f"종가 +{tgt_pct * 100:.0f}% 목표",
-        "resistance_basis_en": f"+{tgt_pct * 100:.0f}% target from close",
+        "resistance_basis": f"종가 +{tgt_pct * 100:.0f}% 기준 상단",
+        "resistance_basis_en": f"+{tgt_pct * 100:.0f}% upper reference from close",
         "exit": exit_out, "exit_capped": False, "exit_cap_pct": round(ex_pct * 100, 1),
         "pct_to_resistance_from_support": round(pct_to_res, 1),
         "pct_to_exit_from_support": round(pct_to_exit, 1),

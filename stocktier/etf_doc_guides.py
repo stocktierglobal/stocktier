@@ -480,7 +480,7 @@ Four quarters of a flat market for a 3x fund:
     <li>Are AUM and turnover large enough?</li>
     <li>Did you check the expense ratio and dividend yield?</li>
     <li>Did you see which of the five unified axes is strong and weak?</li>
-    <li>Did you check the reference range (exit, resistance, support) against the price?</li>
+    <li>Did you check the reference range (downside reference, resistance, support) against the price?</li>
     <li>If leveraged/inverse: do you understand the B cap and 60-day settlement?</li>
   </ul>
 </div>
@@ -666,7 +666,7 @@ aux = (RS 50.0 + RSI 56.58 + バリュー 46.03) / 3 = 50.87
     <li>純資産・売買代金は十分か</li>
     <li>信託報酬と配当利回りを確認したか</li>
     <li>5大統合スコアでどの軸が強く弱いか見たか</li>
-    <li>参考レンジ（下値離脱・上値抵抗・サポート）と現在位置を確認したか</li>
+    <li>参考レンジ（下値参考・上値抵抗・サポート）と現在位置を確認したか</li>
     <li>レバレッジなら上限Bと60日精算を理解したか</li>
   </ul>
 </div>
@@ -850,7 +850,7 @@ aux = (RS 50.0 + RSI 56.58 + 估值 46.03) / 3 = 50.87
     <li>净资产与成交额是否充足</li>
     <li>是否确认了费率与股息率</li>
     <li>是否看过五大综合评分中哪一轴强、哪一轴弱</li>
-    <li>是否确认参考区间（下行离场·上方阻力·支撑）与现价位置</li>
+    <li>是否确认参考区间（下行参考·上方阻力·支撑）与现价位置</li>
     <li>若是杠杆·反向，是否理解 B 级上限与 60 日结算</li>
   </ul>
 </div>
@@ -1035,7 +1035,7 @@ Empat kuartal sideways untuk dana 3x: (0,945)^4 ≈ 0,797 → sekitar −20% dal
     <li>Apakah AUM dan nilai transaksi cukup besar?</li>
     <li>Apakah rasio biaya dan imbal hasil dividen sudah dicek?</li>
     <li>Apakah melihat sumbu mana yang kuat dan lemah di lima skor terpadu?</li>
-    <li>Apakah cek rentang referensi (exit, resistance, support) terhadap harga?</li>
+    <li>Apakah cek rentang referensi (referensi bawah, resistance, support) terhadap harga?</li>
     <li>Jika leverage/inverse: apakah paham batas B dan penyelesaian 60 hari?</li>
   </ul>
 </div>

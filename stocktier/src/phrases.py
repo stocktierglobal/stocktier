@@ -308,9 +308,9 @@ def trend_phrase(ind, scored, model="five", kind="stock", currency="KRW"):
         return _b("20일선 위에서 지지 확인 중", "Holding above the 20-day MA",
                   "20日線の上でサポートを確認中", "在20日均线上方确认支撑",
                   "Bertahan di atas MA 20 hari")
-    return _b("뚜렷한 추세 신호 없음, 방향 확인 필요", "No clear trend signal — direction unconfirmed",
-              "明確なトレンドシグナルなし、方向の確認が必要", "无明显趋势信号，方向有待确认",
-              "Sinyal tren belum jelas — arah perlu dikonfirmasi")
+    return _b("뚜렷한 추세 없음, 방향 확인 필요", "No clear trend — direction unconfirmed",
+              "明確なトレンドなし、方向の確認が必要", "无明显趋势，方向有待确认",
+              "Tren belum jelas — arah perlu dikonfirmasi")
 
 
 def flow_phrase(ind, scored):
@@ -528,33 +528,33 @@ def indicators_phrase(ind, scored, currency="KRW", model="five", bench=None):
     en = [
         (f"Support {sp_en(lv['support_min'])}" if single else f"Support {sp_en(lv['support_min'])}–{sp_en(lv['support_max'])}"),
         f"Resistance {sp_en(lv['resistance'])} ({rb_en})",
-        f"Exit {sp_en(lv['exit'])}" + cap_note_en,
-        f"vs support avg: resistance {lv['pct_to_resistance_from_support']:+.1f}%, exit {lv['pct_to_exit_from_support']:+.1f}%"
-        + (f"; vs current price: resistance {res_c_t}, exit {exit_c_t}" if res_c is not None and exit_c is not None else "")
+        f"Downside ref {sp_en(lv['exit'])}" + cap_note_en,
+        f"vs support avg: resistance {lv['pct_to_resistance_from_support']:+.1f}%, downside ref {lv['pct_to_exit_from_support']:+.1f}%"
+        + (f"; vs current price: resistance {res_c_t}, downside ref {exit_c_t}" if res_c is not None and exit_c is not None else "")
         + f" (R/R {lv['risk_reward']:.2f})",
     ]
     ja = [
         (f"サポート {sp_ja(lv['support_min'])}" if single else f"サポート {sp_ja(lv['support_min'])}〜{sp_ja(lv['support_max'])}"),
         f"レジスタンス {sp_ja(lv['resistance'])}（{rb_ja}）",
-        f"離脱 {sp_ja(lv['exit'])}" + cap_note_ja,
-        f"サポート平均比：レジスタンス {lv['pct_to_resistance_from_support']:+.1f}%・離脱 {lv['pct_to_exit_from_support']:+.1f}%"
-        + (f"、現在値比：レジスタンス {res_c_t}・離脱 {exit_c_t}" if res_c is not None and exit_c is not None else "")
+        f"下値参考 {sp_ja(lv['exit'])}" + cap_note_ja,
+        f"サポート平均比：レジスタンス {lv['pct_to_resistance_from_support']:+.1f}%・下値参考 {lv['pct_to_exit_from_support']:+.1f}%"
+        + (f"、現在値比：レジスタンス {res_c_t}・下値参考 {exit_c_t}" if res_c is not None and exit_c is not None else "")
         + f"（リスクリワード {lv['risk_reward']:.2f}）",
     ]
     zh = [
         (f"支撑 {sp_zh(lv['support_min'])}" if single else f"支撑 {sp_zh(lv['support_min'])}~{sp_zh(lv['support_max'])}"),
         f"阻力 {sp_zh(lv['resistance'])}（{rb_zh}）",
-        f"离场 {sp_zh(lv['exit'])}" + cap_note_zh,
-        f"较支撑均值：阻力 {lv['pct_to_resistance_from_support']:+.1f}%·离场 {lv['pct_to_exit_from_support']:+.1f}%"
-        + (f"；较现价：阻力 {res_c_t}·离场 {exit_c_t}" if res_c is not None and exit_c is not None else "")
+        f"下行参考 {sp_zh(lv['exit'])}" + cap_note_zh,
+        f"较支撑均值：阻力 {lv['pct_to_resistance_from_support']:+.1f}%·下行参考 {lv['pct_to_exit_from_support']:+.1f}%"
+        + (f"；较现价：阻力 {res_c_t}·下行参考 {exit_c_t}" if res_c is not None and exit_c is not None else "")
         + f"（盈亏比 {lv['risk_reward']:.2f}）",
     ]
     idt = [
         (f"Support {sp_id(lv['support_min'])}" if single else f"Support {sp_id(lv['support_min'])}–{sp_id(lv['support_max'])}"),
         f"Resistance {sp_id(lv['resistance'])} ({rb_id})",
-        f"Exit {sp_id(lv['exit'])}" + cap_note_id,
-        f"vs rata-rata support: resistance {lv['pct_to_resistance_from_support']:+.1f}%, exit {lv['pct_to_exit_from_support']:+.1f}%"
-        + (f"; vs harga saat ini: resistance {res_c_t}, exit {exit_c_t}" if res_c is not None and exit_c is not None else "")
+        f"Referensi bawah {sp_id(lv['exit'])}" + cap_note_id,
+        f"vs rata-rata support: resistance {lv['pct_to_resistance_from_support']:+.1f}%, referensi bawah {lv['pct_to_exit_from_support']:+.1f}%"
+        + (f"; vs harga saat ini: resistance {res_c_t}, referensi bawah {exit_c_t}" if res_c is not None and exit_c is not None else "")
         + f" (R/R {lv['risk_reward']:.2f})",
     ]
     if ind["atr_pct"] is not None and ind["atr_pct"] >= 3.0:

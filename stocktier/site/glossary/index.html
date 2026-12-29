@@ -247,7 +247,7 @@ RS 점수 = clamp(50 + 초과수익 평균(%p) × 5, 0, 100)</div>
 
   <article class="term" id="ko-support-resistance">
     <h2>지지 · 저항 · 하방 이탈 참고선</h2>
-    <div class="en-name">Support / Resistance / Downside Exit Reference Lines</div>
+    <div class="en-name">Support / Resistance / Downside Reference Lines</div>
     <p>가격이 내려올 때 수요가 유입될 수 있는 구간을 <b>지지 참고대</b>, 올라갈 때 공급 부담이 나올 수 있는 가격을 <b>상단 저항 참고선</b>, 지지가 무너졌을 때 위험 관리 기준으로 삼는 가격을 <b>하방 이탈 참고선</b>이라고 합니다. StockTier Global의 참고선은 사람의 주관이 아니라 이동평균·볼린저밴드·ATR 공식으로 계산됩니다.</p>
     <div class="formula">밴드 폭 = clamp(0.8 × ATR(14) ÷ 종가, 2.0%, 3.5%)
 종가 ≥ 20일선: 지지 하단 = max(중심선, 종가 − 0.8×ATR) · 지지 상단 = min(종가, 5일선) (밴드 폭 상한)
@@ -307,7 +307,7 @@ RS 점수 = clamp(50 + 초과수익 평균(%p) × 5, 0, 100)</div>
     <a href="#en-volatility-decay">Volatility decay</a>
     <a href="#en-trading-value">Turnover &amp; volume ratio</a>
     <a href="#en-investor-flow">Investor flow</a>
-    <a href="#en-support-resistance">Support / resistance / exit</a>
+    <a href="#en-support-resistance">Support / resistance / downside reference</a>
     <a href="#en-harmonic-mean">Cap-weighted harmonic mean</a>
     <a href="#en-tier-gate">Tiers &amp; v8 TrendFlow</a>
   </nav>
@@ -404,7 +404,7 @@ R/R = (study upper − close) ÷ (close − study lower) = 1.00</div>
     <h3>In StockTier</h3>
     <p>v8 TrendFlow fixes its reference study range (upper +10%, lower −10%) at <b>±10% of the close</b> for every instrument, so the published R/R is 1.00. Distances from the support-zone average to the study bounds are also shown, but R/R is not used in the grade calculation.</p>
     <h3>Example</h3>
-    <p>At a close of 305,500 the study upper bound is 336,050 and the lower bound 274,950 — R/R 1.00. With a support average of 298,000, resistance sits +12.8% and the downside exit −7.7% from the support average.</p>
+    <p>At a close of 305,500 the study upper bound is 336,050 and the lower bound 274,950 — R/R 1.00. With a support average of 298,000, resistance sits +12.8% and the downside reference −7.7% from the support average.</p>
   </article>
 
   <article class="term" id="en-volatility-decay">
@@ -440,12 +440,12 @@ Today's volume ratio = today's volume ÷ prior 20-day average volume</div>
   </article>
 
   <article class="term" id="en-support-resistance">
-    <h2>Support / Resistance / Downside Exit Reference Lines</h2>
-    <p>A <b>support zone</b> is where buying may appear on a pullback; <b>resistance</b> is a price where selling pressure may appear on the way up; a <b>downside exit line</b> is the risk-management reference if support breaks. StockTier Global calculates them mechanically from moving averages, Bollinger Bands and ATR.</p>
+    <h2>Support / Resistance / Downside Reference Lines</h2>
+    <p>A <b>support zone</b> is where buying may appear on a pullback; <b>resistance</b> is a price where selling pressure may appear on the way up; a <b>downside reference line</b> is the reference band if support breaks. StockTier Global calculates them mechanically from moving averages, Bollinger Bands and ATR.</p>
     <div class="formula">band width = clamp(0.8 × ATR(14) ÷ close, 2.0%, 3.5%)
 close ≥ 20-day MA: support bottom = max(midline, close − 0.8×ATR) · support top = min(close, 5-day MA) (capped to band width)
 close &lt; 20-day MA: support bottom = max(lower band, 20-day low) · support top = bottom × (1 + band width)
-study upper bound (resistance) = close × 1.10 (+10%) · study lower bound (downside exit) = close × 0.90 (−10%)</div>
+study upper bound (resistance) = close × 1.10 (+10%) · study lower bound (downside reference) = close × 0.90 (−10%)</div>
     <p>The support zone is used only as the observation window of the <b>Support-Zone Study (quantitative reference research)</b> and does not enter the score. Percentages are shown both against the support average and against the current price. Full formulas are on the <a href="../methodology/#en-levels">methodology page</a>.</p>
   </article>
 
@@ -474,7 +474,7 @@ study upper bound (resistance) = close × 1.10 (+10%) · study lower bound (down
     <p>Score = <b>0.95 × TrendFlow score + 0.05 × auxiliary 3-axis score</b>. The TrendFlow score maps the mean z-score of the six core features through 100 × sigmoid(2.2 × z_bar) and applies an −8-point penalty when the close is below the 200-day MA and in the 30–60% zone of the 250-day range. The reference study range (upper +10% · lower −10%) with a 60-day observation window, and the backtest evidence for the cut-offs, are on the <a href="../methodology/#en-grades">v8 TrendFlow methodology</a> page.</p>
   </article>
 
-  <div class="callout brand"><b>Read next</b> — the v8 TrendFlow six features, grade cut-offs and exit rules are on the <a href="../methodology/">Scoring Methodology page<span data-lang="ja">方法論</span><span data-lang="zh">计算方法</span></a>; service coverage and data sources are on <a href="../about/">About<span data-lang="ja">紹介</span><span data-lang="zh">关于</span></a>.</div>
+  <div class="callout brand"><b>Read next</b> — the v8 TrendFlow six features, grade cut-offs and settlement rules are on the <a href="../methodology/">Scoring Methodology page<span data-lang="ja">方法論</span><span data-lang="zh">计算方法</span></a>; service coverage and data sources are on <a href="../about/">About<span data-lang="ja">紹介</span><span data-lang="zh">关于</span></a>.</div>
 </div>
 
 
@@ -490,14 +490,14 @@ study upper bound (resistance) = close × 1.10 (+10%) · study lower bound (down
       <tr><td><b>移動平均線の順配列 / 逆配列</b></td><td>短期線が長期線の上に揃い上向きなら順配列、下に揃い下向きなら逆配列。v8 TrendFlow は 200日線の上・50日線 &gt; 200日線をコアファクターとして採点。</td></tr>
       <tr><td><b>ボリンジャーバンド (20, 2)</b></td><td>20日移動平均 ±2σ。価格がバンド内のどこにあるか、バンドが拡大しているかを見る。</td></tr>
       <tr><td><b>RSI (14)</b></td><td>0〜100 の過熱・売られ過ぎ指標。50〜68 が健全、70 以上は過熱警戒、30 以下は売られ過ぎ。</td></tr>
-      <tr><td><b>ATR (14)</b></td><td>平均的な値幅（ボラティリティ）。サポート・離脱線の算出に使う。</td></tr>
+      <tr><td><b>ATR (14)</b></td><td>平均的な値幅（ボラティリティ）。サポート・下値参考線の算出に使う。</td></tr>
       <tr><td><b>指数比相対強度（RS）</b></td><td>10日・20日の超過リターン平均（対ベンチマーク指数）。</td></tr>
       <tr><td><b>PER / PBR</b></td><td>株価収益率 / 株価純資産倍率。業種・セクター平均（時価総額加重調和平均）と比較する。</td></tr>
       <tr><td><b>リスクリワード（R/R）</b></td><td>研究基準上限 = 終値 × 1.10、研究基準下限 = 終値 × 0.90 の固定対称ブラケットで R/R 1.00。評価には使わない。</td></tr>
       <tr><td><b>ボラティリティ減衰</b></td><td>レバレッジ・インバース ETF が日次リセットで長期保有時に価値が減衰する現象。</td></tr>
       <tr><td><b>売買代金・出来高比率</b></td><td>5日/20日の出来高比・売買代金トレンド、当日出来高比の3つが TrendFlow コアファクター（需給・出来高軸 47.5%）。</td></tr>
       <tr><td><b>需給（外国人・機関の純買い）</b></td><td>韓国株の直近5営業日の外国人・機関の純買い。参考指標として表示し、v8 95:5 スコアには含めない。</td></tr>
-      <tr><td><b>サポート・レジスタンス・下値離脱参考線</b></td><td>移動平均・ボリンジャーバンド・ATR から算出する参考価格帯。</td></tr>
+      <tr><td><b>サポート・レジスタンス・下値参考線</b></td><td>移動平均・ボリンジャーバンド・ATR から算出する参考価格帯。</td></tr>
       <tr><td><b>時価総額加重調和平均</b></td><td>ピア平均 PER・PBR の算出方法。時価総額で加重した調和平均。</td></tr>
       <tr><td><b>評価（S・A・B・C）と v8 TrendFlow</b></td><td>v8-trendflow-1.2 の 95:5 統合スコアを市場別固定境界でS/A/B/Cに分類（韓国 77.33/50.57/31.73、その他 72.42/64.42/33.87）。レバレッジ・インバースETFのみ上限B。</td></tr>
     </tbody>
@@ -517,14 +517,14 @@ study upper bound (resistance) = close × 1.10 (+10%) · study lower bound (down
       <tr><td><b>均线多头 / 空头排列</b></td><td>短期均线位于长期均线之上且向上为多头排列，反之向下为空头排列。v8 TrendFlow 以 200 日均线上方、50 日均线 &gt; 200 日均线为核心因子评分。</td></tr>
       <tr><td><b>布林带 (20, 2)</b></td><td>20 日均线 ±2σ，观察价格在带内的位置以及带宽扩张或收缩。</td></tr>
       <tr><td><b>RSI (14)</b></td><td>0~100 的超买超卖指标。50~68 为健康区间，70 以上为过热警戒，30 以下为超卖。</td></tr>
-      <tr><td><b>ATR (14)</b></td><td>平均波动幅度，用于计算支撑与离场线。</td></tr>
+      <tr><td><b>ATR (14)</b></td><td>平均波动幅度，用于计算支撑与下行参考线。</td></tr>
       <tr><td><b>相对指数强度（RS）</b></td><td>10 日、20 日超额收益的平均值（相对基准指数）。</td></tr>
       <tr><td><b>PER / PBR</b></td><td>市盈率 / 市净率，与行业·板块平均（市值加权调和平均）比较。</td></tr>
       <tr><td><b>盈亏比（R/R）</b></td><td>研究基准上限 = 收盘 × 1.10、研究基准下限 = 收盘 × 0.90 的固定对称区间，R/R 为 1.00，不用于等级评分。</td></tr>
       <tr><td><b>波动衰减</b></td><td>杠杆·反向 ETF 每日重置导致长期持有时价值损耗的现象。</td></tr>
       <tr><td><b>成交额·成交量比率</b></td><td>5日/20日成交量比、成交额趋势与当日成交量比三项均为 TrendFlow 核心因子（量能流向轴 47.5%）。</td></tr>
       <tr><td><b>资金（外资·机构净买入）</b></td><td>韩国股票近 5 个交易日外资与机构净买入天数。作为参考指标显示，不计入 v8 95:5 评分。</td></tr>
-      <tr><td><b>支撑·阻力·下行离场参考线</b></td><td>由均线、布林带、ATR 计算得到的参考价位。</td></tr>
+      <tr><td><b>支撑·阻力·下行参考线</b></td><td>由均线、布林带、ATR 计算得到的参考价位。</td></tr>
       <tr><td><b>市值加权调和平均</b></td><td>同行平均 PER·PBR 的计算方法，按市值加权的调和平均。</td></tr>
       <tr><td><b>等级（S·A·B·C）与 v8 TrendFlow</b></td><td>v8-trendflow-1.2 的 95:5 综合评分按市场固定门槛分为 S/A/B/C（韩国 77.33/50.57/31.73，其他 72.42/64.42/33.87）。仅杠杆/反向 ETF 上限 B。</td></tr>
     </tbody>

@@ -313,10 +313,10 @@ UI = {
         "nav_board": "Tier board", "nav_etf": "ETF Tiers", "nav_guides": "Guides", "nav_methodology": "Methodology", "nav_glossary": "Glossary", "nav_about": "About",
         "anchor_home": "StockTier Global home", "anchor_menu": "Site menu",
         "foot_disc": "Reference figures are quantitative calculations from public market data, not investment advice or a recommendation. Final decisions and responsibility rest with the investor.",
-        "h_levels": "Support · Resistance · Exit", "lv_support": "Support zone", "lv_resistance": "Resistance line", "lv_exit": "Downside exit line",
+        "h_levels": "Support · Resistance · Downside reference", "lv_support": "Support zone", "lv_resistance": "Resistance line", "lv_exit": "Downside reference line",
         "lv_avg": "Avg {v}", "sub_res": "{basis} · vs current price {pct}", "sub_exit": "vs current price {pct}{capped}",
-        "capped": " · exit-distance cap applied", "rr_word": "Initial R/R",
-        "note": "Vs support-zone average <b>{avg}</b>: resistance {res}, exit {exit} · vs current price: resistance {rc}, exit {ec} · Initial R/R <b>{rr}</b> (from support average · from close {rrc}) · if the support zone's lower bound sits below the exit line, exit is measured from the support-zone low · <a href=\"../../methodology/#en-levels\">formula</a>",
+        "capped": " · downside-reference cap applied", "rr_word": "Initial R/R",
+        "note": "Vs support-zone average <b>{avg}</b>: resistance {res}, downside ref {exit} · vs current price: resistance {rc}, downside ref {ec} · Initial R/R <b>{rr}</b> (from support average · from close {rrc}) · if the support zone's lower bound sits below the downside reference line, the downside reference is measured from the support-zone low · <a href=\"../../methodology/#en-levels\">formula</a>",
         "h_breakdown": "5 unified scores (95:5 weights)", "th_axis": "Unified score", "th_score": "Score / 100 · weight", "total": "Total",
         "h_points": "Four key points",
         "cta_open": "Open the {name} scorecard in the tier board →", "cta_board": "Full {market} tier board", "cta_method": "Scoring methodology",
@@ -327,8 +327,8 @@ UI = {
         "notices_b": "Notices", "gates_b": "Gates &amp; adjustments applied",
         "lev": "Leveraged / inverse · cap B", "new": "New listing adjusted",
         "move": "{ar} {prev}→{grade} tier move",
-        "title": "{label} {grade} tier, {score} pts · Support · Resistance · Exit | StockTier Global",
-        "desc": "{name} ({ticker}) scored {grade} tier, {score} pts on the {date} close. Support zone {sup}, resistance {res}, downside exit {exit}, risk/reward {rr}. Key trend, volume & flow and valuation points.",
+        "title": "{label} {grade} tier, {score} pts · Support · Resistance · Downside reference | StockTier Global",
+        "desc": "{name} ({ticker}) scored {grade} tier, {score} pts on the {date} close. Support zone {sup}, resistance {res}, downside reference {exit}, risk/reward {rr}. Key trend, volume & flow and valuation points.",
         "pts_kr": "Key trend, volume & flow and valuation points, with v8 TrendFlow 95:5 unified scores.", "pts_other": "Key trend, volume & flow and valuation points, with v8 TrendFlow 95:5 unified scores.",
         "og_alt": "StockTier Global scorecard",
     },
@@ -336,10 +336,10 @@ UI = {
         "nav_board": "ティアボード", "nav_etf": "ETFティア", "nav_guides": "ガイド", "nav_methodology": "方法論", "nav_glossary": "用語集", "nav_about": "紹介",
         "anchor_home": "StockTier Global ホーム", "anchor_menu": "サイトメニュー",
         "foot_disc": "本ページは公開相場に基づく定量的な計算の参考値であり、売買推奨・投資助言ではありません。最終判断と責任は投資家ご本人にあります。",
-        "h_levels": "サポート・レジスタンス・離脱参考線", "lv_support": "サポート参考帯", "lv_resistance": "上値抵抗参考線", "lv_exit": "下値離脱参考線",
+        "h_levels": "サポート・レジスタンス・下値参考線", "lv_support": "サポート参考帯", "lv_resistance": "上値抵抗参考線", "lv_exit": "下値参考線",
         "lv_avg": "平均 {v}", "sub_res": "{basis} · 現在値比 {pct}", "sub_exit": "現在値比 {pct}{capped}",
-        "capped": " · 離脱幅上限適用", "rr_word": "一次リスクリワード",
-        "note": "サポート参考帯平均 <b>{avg}</b> 比：レジスタンス {res}・離脱 {exit} · 現在値比：レジスタンス {rc}・離脱 {ec} · 一次リスクリワード <b>{rr}</b>（サポート平均基準 · 現在値基準 {rrc}）· サポート参考帯の下限が下値離脱線より下にある場合、下値離脱はサポート参考帯の下限基準 · <a href=\"../../methodology/#en-levels\">算式</a>",
+        "capped": " · 下値参考幅上限適用", "rr_word": "一次リスクリワード",
+        "note": "サポート参考帯平均 <b>{avg}</b> 比：レジスタンス {res}・下値参考 {exit} · 現在値比：レジスタンス {rc}・下値参考 {ec} · 一次リスクリワード <b>{rr}</b>（サポート平均基準 · 現在値基準 {rrc}）· サポート参考帯の下限が下値参考線より下にある場合、下値参考はサポート参考帯の下限基準 · <a href=\"../../methodology/#en-levels\">算式</a>",
         "h_breakdown": "5大統合スコア構成（95:5 加重）", "th_axis": "統合指標", "th_score": "スコア / 100・重み", "total": "統合スコア",
         "h_points": "4つの主要ポイント",
         "cta_open": "ティアボードで {name} のスコアカードを開く →", "cta_board": "{market} 全体ティアボードを見る", "cta_method": "算出方法を見る",
@@ -350,8 +350,8 @@ UI = {
         "notices_b": "投資上の注意", "gates_b": "適用されたゲート・補正",
         "lev": "レバレッジ・インバース · 最大 B", "new": "新規上場 欠損補正",
         "move": "{ar} {prev}→{grade} 格付変動",
-        "title": "{label} {grade}評価 {score}点 · サポート・レジスタンス・離脱参考線 | StockTier Global",
-        "desc": "{base} {label} の定量スコア {grade}評価 {score}点。サポート参考帯 {sup}、上値抵抗 {res}、下値離脱 {exit}、一次リスクリワード {rr}。トレンド・需給・バリュエーションの主要ポイントと5軸スコア要約。",
+        "title": "{label} {grade}評価 {score}点 · サポート・レジスタンス・下値参考線 | StockTier Global",
+        "desc": "{base} {label} の定量スコア {grade}評価 {score}点。サポート参考帯 {sup}、上値抵抗 {res}、下値参考 {exit}、一次リスクリワード {rr}。トレンド・需給・バリュエーションの主要ポイントと5軸スコア要約。",
         "pts_kr": "トレンド・出来高・バリュエーションの主要ポイントと v8 TrendFlow 95:5 統合スコア要約。", "pts_other": "トレンド・出来高・バリュエーションの主要ポイントと v8 TrendFlow 95:5 統合スコア要約。",
         "og_alt": "StockTier Global スコアカード",
     },
@@ -359,10 +359,10 @@ UI = {
         "nav_board": "分级看板", "nav_etf": "ETF分级", "nav_guides": "研究指南", "nav_methodology": "计算方法", "nav_glossary": "指标词典", "nav_about": "关于",
         "anchor_home": "StockTier Global 首页", "anchor_menu": "网站菜单",
         "foot_disc": "本页面为基于公开行情的量化计算参考值，不构成买卖推荐或投资建议。最终判断与责任由投资者本人承担。",
-        "h_levels": "支撑 · 阻力 · 离场参考线", "lv_support": "支撑参考区", "lv_resistance": "上方阻力参考线", "lv_exit": "下行离场参考线",
+        "h_levels": "支撑 · 阻力 · 下行参考线", "lv_support": "支撑参考区", "lv_resistance": "上方阻力参考线", "lv_exit": "下行参考线",
         "lv_avg": "均值 {v}", "sub_res": "{basis} · 较现价 {pct}", "sub_exit": "较现价 {pct}{capped}",
-        "capped": " · 已适用离场幅度上限", "rr_word": "初级盈亏比",
-        "note": "较支撑参考区均值 <b>{avg}</b>：阻力 {res}·离场 {exit} · 较现价：阻力 {rc}·离场 {ec} · 初级盈亏比 <b>{rr}</b>（按支撑均值 · 按现价 {rrc}）· 若支撑参考区下沿位于下行离场线下方，下行离场以支撑参考区下沿为基准 · <a href=\"../../methodology/#en-levels\">查看公式</a>",
+        "capped": " · 已适用下行参考幅度上限", "rr_word": "初级盈亏比",
+        "note": "较支撑参考区均值 <b>{avg}</b>：阻力 {res}·下行参考 {exit} · 较现价：阻力 {rc}·下行参考 {ec} · 初级盈亏比 <b>{rr}</b>（按支撑均值 · 按现价 {rrc}）· 若支撑参考区下沿位于下行参考线下方，下行参考以支撑参考区下沿为基准 · <a href=\"../../methodology/#en-levels\">查看公式</a>",
         "h_breakdown": "5 大综合评分构成（95:5 权重）", "th_axis": "综合指标", "th_score": "得分 / 100 · 权重", "total": "综合评分",
         "h_points": "四大核心看点",
         "cta_open": "在分级看板打开 {name} 评分卡 →", "cta_board": "查看 {market} 全部看板", "cta_method": "查看计算方法",
@@ -373,8 +373,8 @@ UI = {
         "notices_b": "提示与注意", "gates_b": "已适用的门槛与修正",
         "lev": "杠杆·反向 · 最高 B", "new": "新上市 缺失修正",
         "move": "{ar} {prev}→{grade} 等级变动",
-        "title": "{label} {grade}级 {score}分 · 支撑·阻力·离场参考线 | StockTier Global",
-        "desc": "{base} {label} 量化评分 {grade}级 {score}分。支撑参考区 {sup}，上方阻力 {res}，下行离场 {exit}，初级盈亏比 {rr}。趋势·资金·估值核心看点与五轴评分摘要。",
+        "title": "{label} {grade}级 {score}分 · 支撑·阻力·下行参考线 | StockTier Global",
+        "desc": "{base} {label} 量化评分 {grade}级 {score}分。支撑参考区 {sup}，上方阻力 {res}，下行参考 {exit}，初级盈亏比 {rr}。趋势·资金·估值核心看点与五轴评分摘要。",
         "pts_kr": "趋势·成交量·估值核心看点与 v8 TrendFlow 95:5 综合评分摘要。", "pts_other": "趋势·成交量·估值核心看点与 v8 TrendFlow 95:5 综合评分摘要。",
         "og_alt": "StockTier Global 评分卡",
     },
@@ -652,8 +652,8 @@ def newsletter_html_stock(ticker, mk):
 
 RB_TITLE = {"ko": "참고 구간", "en": "Reference range", "ja": "参考レンジ", "zh": "参考区间", "id": "Rentang referensi"}
 RB_KICKER = {"ko": "REFERENCE RANGE", "en": "PRICE LEVELS", "ja": "PRICE LEVELS", "zh": "PRICE LEVELS", "id": "PRICE LEVELS"}
-RB_RANGE = {"ko": "하방 이탈 — 상단 저항", "en": "Exit — Resistance", "ja": "下値離脱 — 上値抵抗", "zh": "下行离场 — 上方阻力", "id": "Exit — Resistance"}
-RB_EXIT = {"ko": "하방 이탈", "en": "Exit", "ja": "下値離脱", "zh": "下行离场", "id": "Exit"}
+RB_RANGE = {"ko": "하방 이탈 — 상단 저항", "en": "Downside ref — Resistance", "ja": "下値参考 — 上値抵抗", "zh": "下行参考 — 上方阻力", "id": "Referensi bawah — Resistance"}
+RB_EXIT = {"ko": "하방 이탈", "en": "Downside ref", "ja": "下値参考", "zh": "下行参考", "id": "Referensi bawah"}
 RB_SUP = {"ko": "지지 참고대", "en": "Support", "ja": "サポート参考帯", "zh": "支撑参考区", "id": "Support"}
 RB_NOW = {"ko": "현재가", "en": "Now", "ja": "現在値", "zh": "现价", "id": "Harga"}
 RB_RES = {"ko": "상단 저항", "en": "Resistance", "ja": "上値抵抗", "zh": "上方阻力", "id": "Resistance"}
@@ -857,11 +857,16 @@ def _soft_text(txt):
     """데이터 문구(phrases)에 남은 투자 신호 톤('종가 +10% 목표' 등)을 표시 단계에서 정량 연구 톤으로 바꾼다."""
     if not txt:
         return txt
-    return (str(txt).replace("종가 +10% 목표", "종가 +10% 연구 기준 상단")
-                  .replace("+10% target from close", "study upper bound +10% from close")
-                  .replace("終値比 +10% 目標", "終値比 +10% 研究基準上限")
-                  .replace("较收盘价 +10% 目标", "较收盘价 +10% 研究基准上限")
-                  .replace("Target +10% dari harga penutupan", "Batas atas studi +10% dari penutupan"))
+    return (str(txt).replace("종가 +10% 목표", "종가 +10% 기준 상단")
+                  .replace("+10% target from close", "+10% upper reference from close")
+                  .replace("終値比 +10% 目標", "終値比 +10% 上値参考")
+                  .replace("较收盘价 +10% 目标", "较收盘价 +10% 上方参考")
+                  .replace("Target +10% dari harga penutupan", "Batas atas referensi +10% dari penutupan")
+                  .replace("종가 +10% 연구 기준 상단", "종가 +10% 기준 상단")
+                  .replace("study upper bound +10% from close", "+10% upper reference from close")
+                  .replace("終値比 +10% 研究基準上限", "終値比 +10% 上値参考")
+                  .replace("较收盘价 +10% 研究基准上限", "较收盘价 +10% 上方参考")
+                  .replace("Batas atas studi +10% dari penutupan", "Batas atas referensi +10% dari penutupan"))
 
 
 def points_html(s, mk):
@@ -1596,7 +1601,7 @@ def stock_page(s, mk, meta, stocks):
     </div>
   </section>
 
-  <h2>{h2({"ko": "지지 · 저항 · 이탈 참고선", "en": "Support · Resistance · Exit", "ja": "サポート・レジスタンス・離脱参考線", "zh": z("支撑 · 阻力 · 离场参考线", mk)})}</h2>
+  <h2>{h2({"ko": "지지 · 저항 · 이탈 참고선", "en": "Support · Resistance · Downside reference", "ja": "サポート・レジスタンス・下値参考線", "zh": z("支撑 · 阻力 · 下行参考线", mk)})}</h2>
   {levels_html(s, mk)}
 
   <h2>{h2({lg: hd[lg]["h_breakdown"] for lg in LANGS4})}</h2>

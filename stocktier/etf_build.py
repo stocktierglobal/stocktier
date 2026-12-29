@@ -156,7 +156,7 @@ PY = {
     "abv_below": {"ko": "아래", "en": "below", "ja": "下", "zh": "下方", "id": "di bawah"},
     "rb_title": {"ko": "참고 구간", "en": "Reference range", "ja": "参考レンジ", "zh": "参考区间", "id": "Rentang referensi"},
     "rb_kick": {"ko": "REFERENCE RANGE", "en": "REFERENCE RANGE", "ja": "REFERENCE RANGE", "zh": "REFERENCE RANGE", "id": "REFERENCE RANGE"},
-    "rb_range": {"ko": "하방 이탈 — 상단 저항", "en": "Exit — Resistance", "ja": "下値離脱 — 上値抵抗", "zh": "下行离场 — 上方阻力", "id": "Exit — Resistance"},
+    "rb_range": {"ko": "하방 이탈 — 상단 저항", "en": "Downside ref — Resistance", "ja": "下値参考 — 上値抵抗", "zh": "下行参考 — 上方阻力", "id": "Referensi bawah — Resistance"},
     "tier_word": {"ko": "TIER", "en": "TIER", "ja": "TIER", "zh": "TIER", "id": "TIER"},
     "as_of": {"ko": "기준일", "en": "As of", "ja": "基準日", "zh": "基准日", "id": "Per"},
     "prev_close": {"ko": "전일", "en": "Prev close", "ja": "前日終値", "zh": "前收盘", "id": "Penutupan sblm"},
@@ -180,17 +180,17 @@ PY = {
     "movers_empty": {"ko": "전일 대비 등급이 바뀐 ETF가 없습니다.", "en": "No tier changes versus the previous close.", "ja": "前日比でティアが変わったETFはありません。", "zh": "较前一交易日无分级变动。", "id": "Tidak ada perubahan tier dibanding penutupan sebelumnya."}, 
     "idx_grade": {"ko": "지수 추세 등급", "en": "index trend grade", "ja": "指数トレンド評価", "zh": "指数趋势分级", "id": "tier tren indeks"},
     "rb_note": {"ko": "±2×ATR(14)% · 표시용", "en": "±2×ATR(14)% · visual only", "ja": "±2×ATR(14)% · 表示用", "zh": "±2×ATR(14)% · 仅作参考", "id": "±2×ATR(14)% · visual saja"},
-    "rb_exit": {"ko": "하방 이탈", "en": "Exit", "ja": "下値離脱", "zh": "下行离场", "id": "Exit"},
+    "rb_exit": {"ko": "하방 이탈", "en": "Downside ref", "ja": "下値参考", "zh": "下行参考", "id": "Referensi bawah"},
     "rb_sup": {"ko": "지지 참고대", "en": "Support zone", "ja": "サポート参考帯", "zh": "支撑参考区", "id": "Zona support"},
     "rb_now": {"ko": "현재가", "en": "Now", "ja": "現在値", "zh": "现价", "id": "Harga"},
     "rb_res": {"ko": "상단 저항", "en": "Resistance", "ja": "上値抵抗", "zh": "上方阻力", "id": "Resistance"},
     "rb_base": {"ko": "기준", "en": "Base", "ja": "基準", "zh": "基准", "id": "Dasar"},
     "rb_avg": {"ko": "평균 {v}", "en": "Avg {v}", "ja": "平均 {v}", "zh": "均值 {v}", "id": "Rata-rata {v}"},
     "rb_info": {"ko": "하방 이탈·상단 저항 = 종가 ±clip(2×ATR(14)%, 2%, 12%) · 지지 참고대 하단이 이 기준선보다 아래면 하방 이탈은 지지 참고대 하단 × (1 − 같은 폭) · 지지 참고대 = 20일 최저 ~ 볼린저 하단. 레인지 바는 표시용 참고선이며 성적표 정산에는 쓰지 않습니다.",
-                "en": "Exit / resistance = close ± clip(2×ATR(14)%, 2%, 12%); if the support zone's lower bound sits below that line, exit = support-zone low × (1 − same band) · support zone = 20-day low to lower Bollinger band. The range bar is a visual reference only and is not used to settle the track record.",
-                "ja": "下値離脱・上値抵抗 = 終値 ±clip(2×ATR(14)%, 2%, 12%) · サポート参考帯の下限がその線より下にある場合、下値離脱はサポート参考帯の下限 × (1 − 同じ幅) · サポート参考帯 = 20日安値〜ボリンジャー下限。レンジバーは表示用の参考線で、実績の精算には使いません。",
-                "zh": "下行离场·上方阻力 = 收盘价 ±clip(2×ATR(14)%, 2%, 12%) · 若支撑参考区下沿位于该线下方，下行离场 = 支撑参考区下沿 × (1 − 相同幅度) · 支撑参考区 = 20日最低价至布林带下轨。区间条仅为展示参考，不用于战绩结算。",
-                "id": "Exit / resistance = penutupan ± clip(2×ATR(14)%, 2%, 12%) · jika batas bawah zona support berada di bawah garis tersebut, exit = batas bawah zona support × (1 − rentang yang sama) · zona support = terendah 20 hari hingga lower Bollinger. Bilah rentang hanya referensi visual dan tidak dipakai untuk penyelesaian rekam jejak."},
+                "en": "Downside ref / resistance = close ± clip(2×ATR(14)%, 2%, 12%); if the support zone's lower bound sits below that line, the downside ref = support-zone low × (1 − same band) · support zone = 20-day low to lower Bollinger band. The range bar is a visual reference only and is not used to settle the track record.",
+                "ja": "下値参考・上値抵抗 = 終値 ±clip(2×ATR(14)%, 2%, 12%) · サポート参考帯の下限がその線より下にある場合、下値参考はサポート参考帯の下限 × (1 − 同じ幅) · サポート参考帯 = 20日安値〜ボリンジャー下限。レンジバーは表示用の参考線で、実績の精算には使いません。",
+                "zh": "下行参考·上方阻力 = 收盘价 ±clip(2×ATR(14)%, 2%, 12%) · 若支撑参考区下沿位于该线下方，下行参考 = 支撑参考区下沿 × (1 − 相同幅度) · 支撑参考区 = 20日最低价至布林带下轨。区间条仅为展示参考，不用于战绩结算。",
+                "id": "Referensi bawah / resistance = penutupan ± clip(2×ATR(14)%, 2%, 12%) · jika batas bawah zona support berada di bawah garis tersebut, referensi bawah = batas bawah zona support × (1 − rentang yang sama) · zona support = terendah 20 hari hingga lower Bollinger. Bilah rentang hanya referensi visual dan tidak dipakai untuk penyelesaian rekam jejak."},
     "ext_tv": {"ko": "TradingView 차트", "en": "TradingView chart", "ja": "TradingView チャート", "zh": "TradingView 图表", "id": "Grafik TradingView"},
     "ext_yh": {"ko": "Yahoo Finance 시세", "en": "Yahoo Finance quote", "ja": "Yahoo Finance 相場", "zh": "Yahoo Finance 行情", "id": "Kutipan Yahoo Finance"},
     "ext_aria": {"ko": "외부 차트·시세 보기", "en": "Open external chart & quote", "ja": "外部チャート・相場を見る", "zh": "查看外部图表与行情", "id": "Buka grafik & kuotasi eksternal"},
@@ -245,10 +245,10 @@ PY = {
               "zh": "费率 {fee} · 股息率 {dy} → 估值分 {val}（同资产类别内费率与股息排名）。",
               "id": "Rasio biaya {fee} · imbal hasil {dy} → skor valuasi {val} (peringkat biaya & dividen di kelas aset)."},
     "p_range": {"ko": "참고 범위: 하방 이탈 {low} ~ 상단 저항 {high} (±{band}%, 2×ATR 기준) · 지지 참고대 {slo}~{shi} (20일 최저~볼린저 하단).",
-                "en": "Reference range: exit {low} — resistance {high} (±{band}%, 2×ATR) · support zone {slo}–{shi} (20-day low to lower Bollinger).",
-                "ja": "参考レンジ：下値離脱 {low}〜上値抵抗 {high}（±{band}%, 2×ATR）・サポート参考帯 {slo}〜{shi}（20日安値〜ボリンジャー下限）。",
-                "zh": "参考区间：下行离场 {low} ~ 上方阻力 {high}（±{band}%, 2×ATR）· 支撑参考区 {slo}~{shi}（20日最低至布林带下轨）。",
-                "id": "Rentang referensi: exit {low} — resistance {high} (±{band}%, 2×ATR) · zona support {slo}–{shi} (terendah 20 hari hingga lower Bollinger)."},
+                "en": "Reference range: downside ref {low} — resistance {high} (±{band}%, 2×ATR) · support zone {slo}–{shi} (20-day low to lower Bollinger).",
+                "ja": "参考レンジ：下値参考 {low}〜上値抵抗 {high}（±{band}%, 2×ATR）・サポート参考帯 {slo}〜{shi}（20日安値〜ボリンジャー下限）。",
+                "zh": "参考区间：下行参考 {low} ~ 上方阻力 {high}（±{band}%, 2×ATR）· 支撑参考区 {slo}~{shi}（20日最低至布林带下轨）。",
+                "id": "Rentang referensi: referensi bawah {low} — resistance {high} (±{band}%, 2×ATR) · zona support {slo}–{shi} (terendah 20 hari hingga lower Bollinger)."},
     "p_bond": {"ko": "채권형 내 상대 등급: 금리 방향과 신용 스프레드에 민감해 다른 자산군과 수익률 절대 수준이 다릅니다.",
                "en": "Asset-class relative: bond ETFs are driven by rate direction and credit spreads, so their absolute return level differs from equity ETFs.",
                "ja": "債券内の相対評価：金利方向と信用スプレッドに敏感で、他資産クラスとはリターンの絶対水準が異なります。",
@@ -277,9 +277,9 @@ PY = {
     "tr_since": {"ko": "시드 {d}부터 · 스냅샷 {n}일", "en": "Seed from {d} · {n} snapshot days", "ja": "シード {d}から · スナップショット {n}日", "zh": "种子自 {d} · 快照 {n}日", "id": "Seed sejak {d} · {n} hari snapshot"},
     "tr_update": {"ko": "갱신 {t}", "en": "Updated {t}", "ja": "更新 {t}", "zh": "更新 {t}", "id": "Diperbarui {t}"},
     "tr_rules_title": {"ko": "트래킹 규칙", "en": "Tracking rules", "ja": "トラッキングルール", "zh": "追踪规则", "id": "Aturan pelacakan"},
-    "tr_rule_1": {"ko": "신호: 매 거래일 종가 기준 전 종목 등급 스냅샷(진입가 = 해당 종가).", "en": "Signal: every trading day's close, a tier snapshot for every ETF (entry = that close).", "ja": "シグナル：毎取引日の終値で全銘柄のティアをスナップショット（エントリー＝その終値）。", "zh": "信号：每个交易日收盘，全部ETF的分级快照（入场价=该收盘价）。", "id": "Sinyal: setiap penutupan hari bursa, snapshot tier semua ETF (entri = penutupan itu)."},
-    "tr_rule_2": {"ko": "정산: 일반 ETF는 진입 후 120거래일, 레버리지·인버스는 60거래일째 조정 종가로 단순 보유 만료 정산.", "en": "Settlement: simple hold to the adjusted close 120 trading days later (60 for leveraged/inverse).", "ja": "精算：一般ETFは120取引日後、レバレッジ・インバースは60取引日後の調整終値で単純保有として満了精算。", "zh": "结算：普通ETF为入场后第120个交易日、杠杆/反向为第60个交易日的调整收盘价，简单持有到期结算。", "id": "Penyelesaian: hold sederhana ke penutupan disesuaikan 120 hari bursa kemudian (60 untuk leverage/inverse)."},
-    "tr_rule_3": {"ko": "수익률 = (만기 조정 종가 ÷ 진입 조정 종가 − 1) × 100 · 승률 = 수익률 > 0 비중.", "en": "Return = (exit adjusted close ÷ entry adjusted close − 1) × 100 · win rate = share of observations with return > 0.", "ja": "リターン =（満了調整終値 ÷ エントリー調整終値 − 1）× 100 · 勝率 = リターン > 0 の割合。", "zh": "收益 =（到期调整收盘价 ÷ 入场调整收盘价 − 1）× 100 · 胜率 = 收益 > 0 的占比。", "id": "Return = (penutupan disesuaikan akhir ÷ penutupan disesuaikan awal − 1) × 100 · win rate = porsi return > 0."},
+    "tr_rule_1": {"ko": "기록: 매 거래일 종가 기준 전 종목 등급 스냅샷(관찰 시작가 = 해당 종가).", "en": "Record: every trading day's close, a tier snapshot for every ETF (study start = that close).", "ja": "記録：毎取引日の終値で全銘柄のティアをスナップショット（観察開始＝その終値）。", "zh": "记录：每个交易日收盘，全部ETF的分级快照（观察起点价=该收盘价）。", "id": "Catatan: setiap penutupan hari bursa, snapshot tier semua ETF (mulai observasi = penutupan itu)."},
+    "tr_rule_2": {"ko": "정산: 일반 ETF는 관찰 시작 후 120거래일, 레버리지·인버스는 60거래일째 조정 종가로 단순 보유 만료 정산.", "en": "Settlement: simple hold to the adjusted close 120 trading days after the study start (60 for leveraged/inverse).", "ja": "精算：一般ETFは観察開始から120取引日後、レバレッジ・インバースは60取引日後の調整終値で単純保有として満了精算。", "zh": "结算：普通ETF为观察起点后第120个交易日、杠杆/反向为第60个交易日的调整收盘价，简单持有到期结算。", "id": "Penyelesaian: hold sederhana ke penutupan disesuaikan 120 hari bursa setelah mulai observasi (60 untuk leverage/inverse)."},
+    "tr_rule_3": {"ko": "수익률 = (만기 조정 종가 ÷ 관찰 시작 조정 종가 − 1) × 100 · 승률 = 수익률 > 0 비중.", "en": "Return = (settlement adjusted close ÷ start adjusted close − 1) × 100 · win rate = share of observations with return > 0.", "ja": "リターン =（満了調整終値 ÷ 観察開始調整終値 − 1）× 100 · 勝率 = リターン > 0 の割合。", "zh": "收益 =（到期调整收盘价 ÷ 观察起点调整收盘价 − 1）× 100 · 胜率 = 收益 > 0 的占比。", "id": "Return = (penutupan disesuaikan akhir ÷ penutupan disesuaikan awal − 1) × 100 · win rate = porsi return > 0."},
     "tr_rule_4": {"ko": "레버리지·인버스는 최대 B등급 상한 · 매일 스냅샷이 겹쳐(중첩) 있어 통계적 독립성은 없습니다.", "en": "Leveraged/inverse ETFs are capped at tier B · overlapping daily snapshots are not statistically independent.", "ja": "レバレッジ・インバースは上限B · 毎日のスナップショットは重複しており統計的に独立ではありません。", "zh": "杠杆·反向最高B级 · 每日快照相互重叠，不具统计独立性。", "id": "ETF leverage/inverse dibatasi tier B · snapshot harian saling tumpang tindih, tidak independen secara statistik."},
     "tr_kpi_total": {"ko": "누적 관측", "en": "Observations", "ja": "累積観測", "zh": "累计观测", "id": "Observasi"},
     "tr_kpi_closed": {"ko": "만기 정산", "en": "Settled", "ja": "満了精算", "zh": "到期结算", "id": "Selesai"},
@@ -562,6 +562,8 @@ def footer_html():
         lbl = "".join(f'<span data-lang="{lg}">{esc(PY[key][lg])}</span>' for lg in LANGS)
         parts.append(f'<a href="{href}">{lbl}</a>')
     parts.append('<a href="/etf/privacy/"><span data-lang="ko">개인정보처리방침</span><span data-lang="en">Privacy</span><span data-lang="ja">プライバシー</span><span data-lang="zh">隐私政策</span><span data-lang="id">Privasi</span></a>')
+    parts.append('<a href="/terms/"><span data-lang="ko">이용약관</span><span data-lang="en">Terms</span><span data-lang="ja">利用規約</span><span data-lang="zh">服务条款</span><span data-lang="id">Ketentuan</span></a>')
+    parts.append('<a href="/disclaimer/"><span data-lang="ko">면책·주의</span><span data-lang="en">Disclaimer</span><span data-lang="ja">免責事項</span><span data-lang="zh">免责声明</span><span data-lang="id">Penafian</span></a>')
     parts.append('<a href="/"><span data-lang="ko">주식 티어 ↗</span><span data-lang="en">Stock tiers ↗</span><span data-lang="ja">株式ティア ↗</span><span data-lang="zh">股票分级 ↗</span><span data-lang="id">Tier saham ↗</span></a>')
     nav = '<span class="fn-dot" aria-hidden="true">·</span>'.join(parts)
     nav += '<span class="fn-dot" aria-hidden="true">·</span><a href="https://x.com/Stocktierglobal" target="_blank" rel="noopener noreferrer">𝕏 @Stocktierglobal</a>'

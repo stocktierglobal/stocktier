@@ -285,7 +285,7 @@ v8 점수  = clamp(기본점수 − 페널티, 0, 100)</div>
         <p class="cmp-foot">Win rate S 60.5% · A 57.7% · B 53.6% · C 52.2% — the order held in the unseen out-of-sample window.</p>
       </figure>
     </div>
-    <p class="cmp-note">Both charts are actual backtests run under the same ±10% / 60-day exit rule (US 10-year daily bars, 2017–2026: backtest_5y_report.md · backtest_v8_stability.md). For Korea 5 years (2022–2026), v8-trendflow-1.2 confirms only that S is top (win rate 57.2% · avg +2.35%); the A·B·C order remains statistically unstable. Past-data validation, not a guarantee of future returns.</p>
+    <p class="cmp-note">Both charts are actual backtests run under the same ±10% / 60-day settlement rule (US 10-year daily bars, 2017–2026: backtest_5y_report.md · backtest_v8_stability.md). For Korea 5 years (2022–2026), v8-trendflow-1.2 confirms only that S is top (win rate 57.2% · avg +2.35%); the A·B·C order remains statistically unstable. Past-data validation, not a guarantee of future returns.</p>
   </section>
 
   <div class="page-hero">
@@ -627,7 +627,7 @@ v8 评分 = clamp(基础分 − 罚分, 0, 100)</div>
     </tbody></table></div>
   <p>门槛为 <b>95:5 综合评分</b>训练区间分布的 <b>15 / 35 / 65 分位</b>，在训练区间固定后，于未见过的样本外区间（韩国 2025~2026 · 美国 2024~2026）原样验证。</p>
   <div class="table-wrap"><table>
-    <thead><tr><th>验证摘要（观察起点：支撑参考区内普通股 · 结算：研究基准上限 +10% / 下限 −10% / 60 天）</th><th class="num">条数</th><th class="num">上界达成率</th><th class="num">离场均值</th><th class="num">PF</th></tr></thead>
+    <thead><tr><th>验证摘要（观察起点：支撑参考区内普通股 · 结算：研究基准上限 +10% / 下限 −10% / 60 天）</th><th class="num">条数</th><th class="num">上界达成率</th><th class="num">结算均值</th><th class="num">PF</th></tr></thead>
     <tbody>
       <tr><td><b>韩国 全区间（2022~2026）</b></td><td class="num">4,186</td><td class="num">54.4%</td><td class="num">+1.56%</td><td class="num">1.30</td></tr>
       <tr><td>韩国 训练（2022~2024）</td><td class="num">2,248</td><td class="num">52.0%</td><td class="num">+0.78%</td><td class="num">1.15</td></tr>

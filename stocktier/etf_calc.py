@@ -724,6 +724,7 @@ def build_calculator(boot):
                             "予想年率リターンは配当込みの税引前トータルリターンです。配当は毎年分配・再投資し、口座タイプ別の税率で分配金と最終売却益に課税します。",
                             "预期年收益率为含股息的税前总收益率。股息每年分配再投资，并按账户类型税率对分配额和最终收益课税。",
                             "Ekspektasi return adalah total return sebelum pajak termasuk dividen. Dividen didistribusikan & diinvestasikan ulang tiap tahun; distribusi dan keuntungan akhir dikenai pajak sesuai tarif akun.")}</p>
+    <div class="calc-neutral" role="note"><b>{L("예시용 복리 시뮬레이션 · 과거 가정에 기반한 참고치입니다. 수익을 보장하지 않습니다.", "Illustrative compound simulation · historical assumptions · not a guarantee of returns.", "例示用の複利シミュレーション・過去の仮定に基づく参考値であり、収益を保証しません。", "示例性复利模拟 · 基于历史假设的参考值，不保证收益。", "Simulasi bunga majemuk ilustratif · asumsi historis · bukan jaminan hasil.")}</b></div>
 
     <div class="preset-row" id="calcPresets">
       <span class="preset-lab">{L("대표 ETF 프리셋", "Popular ETF presets", "代表ETFプリセット", "代表ETF预设", "Preset ETF populer")}</span>

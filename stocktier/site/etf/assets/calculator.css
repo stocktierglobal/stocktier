@@ -14,6 +14,10 @@
 .sec-kick{font-size:11px;font-weight:900;color:var(--c-gold);letter-spacing:.14em}
 .calc-card h2{font-size:20px;font-weight:900;margin:4px 0 4px;letter-spacing:-.015em;line-height:1.25}
 .calc-sub{color:var(--c-text2);font-size:12.5px;line-height:1.6;margin:0;font-weight:600}
+.calc-neutral{margin:8px 0 2px;padding:9px 12px;border:1px solid #D9A441;border-left:4px solid #B7791F;border-radius:10px;background:rgba(250,204,21,.10);color:#6B4A0A;font-size:12px;line-height:1.5;font-weight:700}
+.calc-neutral b{font-weight:800}
+html[data-theme="dark"] .calc-neutral{background:rgba(250,204,21,.08);border-color:rgba(250,204,21,.45);color:#FDE68A}
+
 
 /* presets */
 .preset-row{display:flex;gap:7px;align-items:center;overflow-x:auto;padding:12px 0 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}

@@ -5,6 +5,7 @@
   "assets": {
     "directory": "./stocktier/site",
     "binding": "ASSETS",
+    "not_found_handling": "404-page",
     "run_worker_first": ["/api/*", "/", "/index.html"]
   },
   "d1_databases": [

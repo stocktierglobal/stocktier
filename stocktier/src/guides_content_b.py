@@ -353,7 +353,7 @@ VAL = clamp((2.2 − rel) × 50, 15, 95)</div>
         "title_zh": "量化研究中的时间窗口：为何 60 个交易日观察期至关重要",
         "short_en": "Time Stops in Quantitative Studies: Why a 60-Day Horizon Matters",
         "short_ko": "정량 연구의 시간 청산, 60거래일",
-        "desc_en": "Why the validation study exits at the study upper +10%, lower −10% or 60 trading days: how a time stop makes every case a settled outcome, how EXPIRED cases are counted, and why a wider upper bound lowered the reach rate into the 40s.",
+        "desc_en": "Why the validation study settles at the study upper +10%, lower −10% or 60 trading days: how a time-based settlement makes every case a settled outcome, how EXPIRED cases are counted, and why a wider upper bound lowered the reach rate into the 40s.",
         "desc_ko": "검증 연구가 +10%·−10%·60거래일에 청산하는 이유 — 시간 청산이 모든 관찰을 정산 결과로 만드는 방식, EXPIRED 처리, 기준 상단을 넓히면 상단 도달률이 40%대로 떨어지는 이유.",
         "desc_ja": "検証研究が +10%・−10%・60営業日で決済する理由：タイムストップがすべての案件を確定結果にする仕組み、EXPIRED の扱い、基準上限を広げると上端到達率が40%台に落ちる理由。",
         "desc_zh": "为何验证研究以研究基准上限 +10%、下限 −10% 或 60 个交易日结算：时间窗口如何让每个案例成为已结算结果、EXPIRED 如何计入，以及放宽基准上限为何令上界达成率降至四成。",
@@ -393,7 +393,7 @@ reward / risk = (study upper − entry) ÷ (entry − study lower) = 1.00</div>
 <p>This split matters. Excluding EXPIRED from the reach rate keeps the ratio about what it claims to measure — how often a directional move reached +10% before −10% — while including it in the average return makes sure the opportunity cost of a flat position is not hidden.</p>
 
 <h2>Why 60 days, and why not a wider study upper bound</h2>
-<p>The validation study compared exit brackets. A wider upper bound (for example +15% or +20%) produces larger average returns when it is reached, but the reach rate drops into the 40s and the spread between the S, A, B and C tiers compresses: the top tier no longer separates clearly from the rest. A narrower bound or shorter horizon produces a higher reach rate but tiny average returns that transaction costs would wipe out. The ±10% / 60-day bracket kept the highest reach rate (54–57% across the markets) and a consistent S &gt; A &gt; B &gt; C ordering in both training and test windows, so it was fixed for the public study.</p>
+<p>The validation study compared settlement brackets. A wider upper bound (for example +15% or +20%) produces larger average returns when it is reached, but the reach rate drops into the 40s and the spread between the S, A, B and C tiers compresses: the top tier no longer separates clearly from the rest. A narrower bound or shorter horizon produces a higher reach rate but tiny average returns that transaction costs would wipe out. The ±10% / 60-day bracket kept the highest reach rate (54–57% across the markets) and a consistent S &gt; A &gt; B &gt; C ordering in both training and test windows, so it was fixed for the public study.</p>
 
 <h2>Why the horizon matters for reading the score</h2>
 <p>A tier is a trend-and-flow reading, not a price forecast. The 60-day horizon is the window in which the study tests whether that reading had any observable follow-through at a fixed risk. When you look at a case on the <a href="../../track-record/">Track Record</a>, remember:</p>
@@ -405,7 +405,7 @@ reward / risk = (study upper − entry) ÷ (entry − study lower) = 1.00</div>
 </ul>
 
 <h2>What a 60-day study at the close implies for costs</h2>
-<p>Every number in the validation study is a close-to-close percentage return: entry at the close inside the support zone, exit at the close of the day a level is met, or at the 60th-day close. Commissions, taxes and slippage are not modelled, and a 10% move in a low-priced share can be a single tick at the open. An average return of +1.4% to +2.5% per resolved case in the US and Korean studies is before those costs — which is one reason the study is presented as a reference, not a trading system.</p>
+<p>Every number in the validation study is a close-to-close percentage return: study start at the close inside the support zone, settlement at the close of the day a level is met, or at the 60th-day close. Commissions, taxes and slippage are not modelled, and a 10% move in a low-priced share can be a single tick at the open. An average return of +1.4% to +2.5% per resolved case in the US and Korean studies is before those costs — which is one reason the study is presented as a reference, not a trading system.</p>
 
 <div class="callout warn"><b>Study convention, not a forecast.</b> The ±10% and 60-day bracket is the fixed convention of a quantitative validation study. It is not investment advice or a prediction that any price will reach a level within that time.</div>
 
@@ -497,13 +497,13 @@ reward / risk = (study upper − entry) ÷ (entry − study lower) = 1.00</div>
 <p>Every add-on had to improve the out-of-sample test windows without breaking the S &gt; A &gt; B &gt; C ordering. Three were rejected: a 90:10 weighting (it inverted the US S &gt; A order in training and was replaced by 95:5), an index 200-day MA filter (it lowered test-window average returns from 2.49% to 1.99% in Korea and 1.41% to 1.07% in the US), and a Korean foreign/institutional net-buying bonus (not statistically significant, p ≈ 0.36–0.39).</p>
 
 <h3>4. Define the outcome in advance</h3>
-<p>The study range — upper +10%, lower −10%, maximum observation 60 days — was fixed before the test. A model cannot be made to look better by changing the exit after seeing results. Hits are measured WIN ÷ (WIN + LOSS), with EXPIRED cases reported separately rather than silently dropped.</p>
+<p>The study range — upper +10%, lower −10%, maximum observation 60 days — was fixed before the test. A model cannot be made to look better by changing the settlement rule after seeing results. Hits are measured WIN ÷ (WIN + LOSS), with EXPIRED cases reported separately rather than silently dropped.</p>
 
 <h3>5. Same engine for T and T-1</h3>
 <p>The Tier Movers list compares today's score with yesterday's, computed by the identical engine on the identical data — no separate "optimised" formula for the historical comparison. All features use data up to the close being scored, so today's close is scored with today's close, not with future bars.</p>
 
 <h2>Why the train / test split is not a p-hacking test</h2>
-<p>An out-of-sample window is a strong check against direct fitting, but it is not foolproof: if you look at the test result, change the model, and look again, the test window has become another training set. The discipline is a single look — the cut-offs, weights and exit bracket were locked and published before the test windows were opened. Where a result surprised (the Korean test window was stronger than training, 56.8% vs 52.0%), the honest response is to report it with caution rather than to adjust the model to make the numbers look tidier.</p>
+<p>An out-of-sample window is a strong check against direct fitting, but it is not foolproof: if you look at the test result, change the model, and look again, the test window has become another training set. The discipline is a single look — the cut-offs, weights and settlement bracket were locked and published before the test windows were opened. Where a result surprised (the Korean test window was stronger than training, 56.8% vs 52.0%), the honest response is to report it with caution rather than to adjust the model to make the numbers look tidier.</p>
 
 <h2>A six-point checklist for any quant score</h2>
 <ol>

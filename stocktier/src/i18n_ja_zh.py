@@ -413,9 +413,9 @@ RULES = [
     (r"^Daily-reset product: volatility decay \(daily compounding\) risk — may be unsuitable for long-term holding$",
      "毎日リセット型商品：ボラティリティ減衰（複利・日割り）リスクがあり、長期保有に不向きな場合あり",
      "每日重置型产品：存在波动损耗（复利/按日）风险，可能不适合长期持有"),
-    (r"^Exit-distance cap applied: downside exit line limited to ([\d.]+)% below the support average$",
-     "乖離幅上限を適用：下値離脱ラインはサポート平均比 {1}%を超えないよう制限",
-     "已适用跌幅上限：下行离场线限制在支撑均值下方 {1}% 以内"),
+    (r"^Downside reference cap applied: downside reference line limited to ([\d.]+)% below the support average$",
+     "下値参考の上限を適用：下値参考ラインはサポート平均比 {1}%を超えないよう制限",
+     "已适用下行参考上限：下行参考线限制在支撑均值下方 {1}% 以内"),
     (r"^Reference lines based on index/basket indicators, not individual company earnings$",
      "個別企業の業績ではなく指数・バスケット指標に基づく参考ライン", "参考线基于指数/篮子指标，而非个股业绩"),
     (r"^Limited history: (\d+) trading days since listing — 60/120-day MAs unavailable$",
@@ -427,12 +427,12 @@ RULES = [
     # --- 참고 가격대 산출 근거 ---
     (r"^Near 20-day MA / Bollinger midline$", "20日線・ボリンジャー中心線付近", "20日均线/布林中轨附近"),
     (r"^Near 20-day low / lower Bollinger band$", "直近20日安値・下バンド付近", "20日低点/布林下轨附近"),
-    (r"^([\d.]+)R target$", "{1}R目標", "{1}R目标"),
+    (r"^([\d.]+)R upper reference$", "{1}R上値参考", "{1}R上方参考"),
     (r"^60-day high$", "60日高値基準", "60日高点基准"),
     (r"^Upper Bollinger band$", "ボリンジャー上バンド基準", "布林上轨基准"),
     (r"^Bollinger midline$", "ボリンジャー中心線基準", "布林中轨基准"),
     (r"^60-day MA$", "60日線基準", "60日均线基准"),
-    (r"^Min \+([\d.]+)% target$", "最低+{1}%目標", "最低+{1}%目标"),
+    (r"^Min \+([\d.]+)% upper reference$", "最低+{1}%上値参考", "最低+{1}%上方参考"),
     # --- 가치 비교 라벨 ---
     (r"^P/E / P/B not applied \(ETF\)$", "個別株PER/PBR非適用（ETF）", "个股PER/PBR不适用（ETF）"),
     (r"^Initial risk/reward ([\d.]+) < ([\d.]+) — grade capped at B, so B is kept \(no cascade downgrade\)$",
@@ -449,7 +449,7 @@ RULES = [
     (r"^50-day MA < 200-day MA$", "50日線 < 200日線", "50日均线 < 200日均线"),
     (r"^Position in 250-day range ([\d.]+)%$", "250日高安レンジ内の位置 {1}%", "250日高低区间内位置 {1}%"),
     (r"^250-day range unavailable \(short history\)$", "250日レンジ未算出（上場初期）", "250日区间无法计算（上市初期）"),
-    (r"^\+10% target from close$", "終値比 +10% 目標", "较收盘价 +10% 目标"),
+    (r"^\+10% upper reference from close$", "終値比 +10% 上値参考", "较收盘价 +10% 上方参考"),
 ]
 
 _COMPILED = [(re.compile(p), ja, zh) for p, ja, zh in RULES]
