@@ -995,6 +995,23 @@
   .ld-logo{display:block;width:60px;height:60px;border-radius:50%;object-fit:cover;flex:0 0 auto;animation:ldPulse 1.5s ease-in-out infinite;box-shadow:0 8px 22px -10px rgba(0,0,0,.45)}
   @keyframes ldPulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(.93);opacity:.72}}
   @media (prefers-reduced-motion:reduce){.ld-logo{animation:none}}
+
+  /* ---------- home: thin track-record shortcut banner + tile tap arrow + 🎯 new badge ---------- */
+  .tr-shortcut { display: flex; align-items: center; gap: 6px; margin: 0 0 8px; padding: 0 10px; min-height: 36px; border-radius: 11px; background: linear-gradient(160deg, rgba(250,204,21,.16), var(--panel) 70%); border: 1px solid rgba(202,158,62,.45); color: var(--text); font-size: 11.5px; font-weight: 800; text-decoration: none; line-height: 1.3; letter-spacing: -.01em; }
+  .tr-shortcut[hidden] { display: none; }
+  .tr-shortcut:hover, .tr-shortcut:focus-visible { border-color: var(--brand); text-decoration: none; }
+  .trs-dot { flex: 0 0 auto; width: 8px; height: 8px; border-radius: 50%; background: #22C55E; box-shadow: 0 0 0 3px rgba(34,197,94,.18); animation: trsPulse 2.2s ease-in-out infinite; }
+  @keyframes trsPulse { 0%, 100% { box-shadow: 0 0 0 3px rgba(34,197,94,.18); } 50% { box-shadow: 0 0 0 6px rgba(34,197,94,.05); } }
+  @media (prefers-reduced-motion: reduce) { .trs-dot { animation: none; } }
+  .trs-txt { flex: 1 1 auto; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .trs-go { flex: 0 0 auto; color: var(--brand); font-weight: 900; white-space: nowrap; font-size: 11.5px; }
+  html[data-theme="light"] .trs-go { color: #8A5A06; }
+  html[data-theme="light"] .tr-shortcut { background: linear-gradient(160deg, rgba(250,204,21,.18), var(--panel) 70%); border-color: rgba(202,158,62,.45); }
+  .tile-end { display: inline-flex; align-items: baseline; gap: 5px; }
+  .tile-arrow { color: var(--faint); font-size: 15px; font-weight: 900; line-height: 1; }
+  .tile:hover .tile-arrow, .tile:focus-visible .tile-arrow { color: var(--brand); }
+  .tile-new { flex: 0 0 auto; font-size: 10px; line-height: 1; padding: 1px 3px; border-radius: 5px; background: rgba(250,204,21,.18); border: 1px solid rgba(217,164,0,.45); }
+  html[data-theme="light"] .tile-new { background: rgba(250,204,21,.22); }
 </style>
 </head>
 <body>
@@ -1034,6 +1051,7 @@
 
   <main>
     <div class="dist dist-strip" id="distBar" aria-label="등급 분포"></div>
+    <a class="tr-shortcut" id="trShortcut" href="track-record/" hidden></a>
     <section id="moversSection" aria-label="등급 변동"></section>
     <div class="result-line"><span id="resultLine"></span><div class="sort-switch" id="sortSwitch" role="group"></div></div>
     <div id="board"><div class="no-result ld-box" role="status"><img class="ld-logo" src="/logo.png" alt="" width="60" height="60" decoding="async"><span>Loading market data…</span></div></div>

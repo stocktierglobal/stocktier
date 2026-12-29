@@ -108,6 +108,23 @@ def build(global_json_path=None):
     with open(sidx_path, "w", encoding="utf-8") as f:
         f.write(json.dumps(sidx, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/"))
 
+    # --- 오늘 성적표 '신규' 진입 인덱스 (홈 숏컷 배너·🎯 배지용 경량 JSON) ---
+    trp = os.path.join(site_data, "track_record.json")
+    if os.path.exists(trp):
+        try:
+            tr = json.load(open(trp, encoding="utf-8"))
+            md = tr.get("market_dates") or {}
+            new_keys = []
+            for s in (tr.get("signals") or []):
+                mk = str(s.get("market", "")).lower()
+                is_new = bool(md.get(mk) and s.get("entry_date") == md.get(mk)) or (s.get("status") == "OPEN" and int(s.get("days_held") or 0) == 0)
+                if is_new:
+                    new_keys.append(f"{mk}:{s.get('ticker')}")
+            with open(os.path.join(site_data, "tr_new.json"), "w", encoding="utf-8") as f:
+                json.dump({"date": max([v for v in md.values() if v] or [""]), "n": len(new_keys), "keys": new_keys}, f, ensure_ascii=False, separators=(",", ":"))
+        except Exception:  # noqa: BLE001
+            pass
+
     # --- 미니앱: 오프라인 사본 — 전 시장 인라인 유지, 런타임 표시를 mini 로, GA4·AdSense 제거 ---
     mini_html = tpl.replace(PLACEHOLDER, full_payload)
     mini_html = mini_html.replace('<meta name="st-runtime" content="site">', '<meta name="st-runtime" content="mini">')
@@ -125,7 +142,7 @@ def build(global_json_path=None):
 
     copied = []
     for name in ("global_latest.json", "kr_latest.json", "us_latest.json", "jp_latest.json", "hk_latest.json",
-                 "tw_latest.json", "in_latest.json", "ca_latest.json", "au_latest.json", "eu_latest.json", "id_latest.json"):
+                 "tw_latest.json", "in_latest.json", "ca_latest.json", "au_latest.json", "eu_latest.json", "id_latest.json", "tr_new.json"):
         src = os.path.join(site_data, name)
         if os.path.exists(src):
             dst = os.path.join(MINI_DIR, name)

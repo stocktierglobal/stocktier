@@ -73,6 +73,21 @@ KR_EN_NAMES = {
     "252670": "KODEX 200 Futures Inverse 2X", "418660": "TIGER US NASDAQ 100 Leverage (Synthetic)",
     "462330": "KODEX Secondary Battery Industry Leverage", "494310": "KODEX Semiconductor Leverage",
     "488080": "TIGER Semiconductor TOP10 Leverage",
+    "153130": "KODEX Short-term Bond", "449180": "KODEX US S&P 500 (H)", "251340": "KODEX KOSDAQ 150 Futures Inverse",
+    "409820": "KODEX US NASDAQ 100 Leverage (Synthetic H)", "272580": "TIGER Short-term Bond Active",
+    "139320": "TIGER Gold & Silver Futures (H)", "402970": "ACE US Dividend Dow Jones", "314250": "KODEX US Big Tech 10 (H)",
+    "489250": "KODEX US Dividend Dow Jones", "385540": "RISE Comprehensive Bond (A- or higher) Active",
+    "091180": "KODEX Automobile", "0091P0": "TIGER Korea Nuclear Power", "463250": "TIGER K-Defense & Space",
+    "225040": "TIGER US S&P 500 Leverage (Synthetic H)", "469150": "ACE AI Semiconductor TOP3+", "0080G0": "KODEX Defense TOP10",
+    "421320": "PLUS Aerospace", "434730": "HANARO Nuclear iSelect", "295040": "SOL 200 TR", "364970": "TIGER Bio TOP10",
+    "379780": "RISE US S&P 500", "294400": "KIWOOM 200 TR", "456600": "TIME Global AI Active", "449450": "PLUS K-Defense",
+    "494670": "TIGER Shipbuilding TOP10", "237350": "KODEX KOSPI 100", "476800": "KODEX Korea Real Estate REITs Infrastructure",
+    "441800": "TIME Korea Plus Dividend Active", "368590": "RISE US NASDAQ 100",
+    "423920": "TIGER US Philadelphia Semiconductor Leverage (Synthetic)", "278540": "KODEX MSCI Korea TR",
+    "441640": "KODEX US Dividend Covered Call Active", "305540": "TIGER Secondary Battery Theme",
+    "462900": "KoAct Bio Healthcare Active", "091230": "TIGER Semiconductor", "446770": "ACE Global Semiconductor TOP4 Plus",
+    "471990": "KODEX AI Semiconductor Core Equipment", "469070": "RISE AI & Robot", "453850": "ACE US 30-Year Treasury Active (H)",
+    "091170": "KODEX Bank",
 }
 
 
@@ -317,6 +332,9 @@ PY = {
     "tr_count": {"ko": "{shown} / {total}건 표시", "en": "{shown} of {total} shown", "ja": "{shown} / {total}件を表示", "zh": "显示 {shown} / {total} 条", "id": "{shown} dari {total} ditampilkan"},
     "tr_disc_title": {"ko": "해석 시 유의사항", "en": "How to read this record", "ja": "解釈上の注意", "zh": "解读须知", "id": "Cara membaca rekam jejak ini"},
     "loading_etf": {"ko": "ETF 데이터를 불러오는 중…", "en": "Loading ETF data…", "ja": "ETFデータを読み込み中…", "zh": "正在加载ETF数据…", "id": "Memuat data ETF…"},
+    "tr_short": {"ko": "오늘 지지 참고대 진입 {n}종목", "en": "Today's Support Zone entries: {n}", "ja": "本日のサポートゾーン新規 {n}종목", "zh": "今日支撑区新进 {n}只", "id": "Entri Support Zone hari ini: {n}"},
+    "tr_short_go": {"ko": "성적표 LIVE 보기", "en": "View Track Record LIVE", "ja": "実績 LIVE を見る", "zh": "查看战绩 LIVE", "id": "Lihat Track Record LIVE"},
+    "tr_new_badge": {"ko": "오늘 성적표 신규 진입", "en": "New in today's track record", "ja": "本日の実績に新規登場", "zh": "今日战绩新进", "id": "Baru di track record hari ini"},
 }
 
 
@@ -627,9 +645,9 @@ def range_bar_html(item):
 # ---------------------------------------------------------------------------
 # 홈 /etf/
 # ---------------------------------------------------------------------------
-def build_home(boot):
-    title = "Stocktier ETF — Global ETF Quantitative Tier Board (US 120 · KR 60)"
-    desc = ("Stocktier ETF — 120 US and 60 Korean ETFs scored every day with the v8 TrendFlow 95:5 engine inside each asset class. "
+def build_home(boot, n_us=120, n_kr=60):
+    title = f"Stocktier ETF — Global ETF Quantitative Tier Board (US {n_us} · KR {n_kr} · {n_us + n_kr} ETFs)"
+    desc = (f"Stocktier ETF — {n_us} US and {n_kr} Korean ETFs scored every day with the v8 TrendFlow 95:5 engine inside each asset class. "
             "S·A·B·C tiers, light-theme reference range bar, 5 unified scores, 1080×1350 scorecard PNG and a 120-day (leverage 60-day) track record. 5 languages.")
     canonical = DOMAIN + "/etf/"
     search_svg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>'
@@ -648,8 +666,9 @@ def build_home(boot):
     </div>
   </div>
   <div class="result-line"><span id="resultLine"></span><div class="sort-switch" id="etfSort" role="group" aria-label="Sort"></div></div>
-  <div class="grid" id="grid"><div class="loading"><img class="ld-logo" src="/logo.png" alt="" width="60" height="60" decoding="async"><span>{sp('loading_etf')}</span></div></div>
   <div class="dist dist-strip" id="distBox" aria-label="Tier distribution"></div>
+  <a class="tr-shortcut" id="trShortcut" href="track-record/" hidden></a>
+  <div class="grid" id="grid"><div class="loading"><img class="ld-logo" src="/logo.png" alt="" width="60" height="60" decoding="async"><span>{sp('loading_etf')}</span></div></div>
   <section id="moversBox" aria-label="Tier movers"></section>
   {newsletter_html()}
   {disclaimer_html()}
@@ -1130,7 +1149,12 @@ def build():
     removed_pages = cleanup_stale_pages(markets)
     if removed_pages:
         print(f"  정리: 유니버스 밖 상세 페이지 {removed_pages}개 디렉터리 삭제")
-    build_home(boot)
+    build_home(boot, len(us["stocks"]), len(kr["stocks"]))
+    # track-record "new today" index for the home shortcut banner + 🎯 tile badges
+    _ld = tr.get("last_date")
+    _new_keys = [f"{r.get('market')}:{r.get('ticker')}" for r in (tr.get("open") or []) if r.get("date") == _ld]
+    with open(os.path.join(DATA, "tr_new.json"), "w", encoding="utf-8") as f:
+        json.dump({"date": _ld, "n": len(_new_keys), "keys": _new_keys}, f, ensure_ascii=False, separators=(",", ":"))
     track_page(tr, boot)
     import etf_calc
     etf_calc.build_calculator(boot)
@@ -1158,8 +1182,8 @@ def validate(boot, markets, tr, urls):
         checks.append((name, bool(ok), detail))
 
     total = sum(len(markets[mk]["stocks"]) for mk in ("US", "KR"))
-    add("유니버스 데이터 (US 120 · KR 60)", len(markets["US"]["stocks"]) == 120 and len(markets["KR"]["stocks"]) == 60,
-        f"US {len(markets['US']['stocks'])} · KR {len(markets['KR']['stocks'])}")
+    add("유니버스 데이터 (US 120 · KR 60+)", len(markets["US"]["stocks"]) == 120 and len(markets["KR"]["stocks"]) >= 60,
+        f"US {len(markets['US']['stocks'])} · KR {len(markets['KR']['stocks'])} · total {total}")
 
     missing, bad_canon, bad_ga, bad_title, bad_lang, bad_h1, bad_ubar, bad_rb, bad_cta, bad_nl, bad_item, bad_grade = [], [], [], [], [], [], [], [], [], [], [], []
     titles = {}
@@ -1207,7 +1231,7 @@ def validate(boot, markets, tr, urls):
                         bad_item.append(tk)
                 except Exception:  # noqa: BLE001
                     bad_item.append(tk)
-    add("상세 페이지 180개 생성(canonical)", not missing and not bad_canon, f"파일 {total - len(missing)}/{total} · canonical 이상 {len(bad_canon)}")
+    add(f"상세 페이지 {total}개 생성(canonical)", not missing and not bad_canon, f"파일 {total - len(missing)}/{total} · canonical 이상 {len(bad_canon)}")
     add("GA4 단일 삽입(G-6FMZCMGSNY)", not bad_ga, f"{total - len(bad_ga)}/{total}")
     add("고유 title · meta description", not bad_title, f"title {len(titles)}종 · 이상 {len(bad_title)}")
     add("5개국어 정적 본문(ko·en·ja·zh·id data-lang)", not bad_lang, f"{total - len(bad_lang)}/{total}")
@@ -1300,12 +1324,12 @@ def validate(boot, markets, tr, urls):
     mp = os.path.join(DATA, "etf_pages.json")
     try:
         mj = json.load(open(mp, encoding="utf-8"))
-        man_ok = len(mj.get("urls", [])) == 189 and all(_url_to_file(u) and os.path.exists(_url_to_file(u)) for u in mj["urls"]) and (DOMAIN + "/etf/calculator/") in mj["urls"]
+        man_ok = len(mj.get("urls", [])) == 9 + total and all(_url_to_file(u) and os.path.exists(_url_to_file(u)) for u in mj["urls"]) and (DOMAIN + "/etf/calculator/") in mj["urls"]
         man_sub = all(u in mj["urls"] for u in (DOMAIN + "/etf/methodology/", DOMAIN + "/etf/guides/", DOMAIN + "/etf/glossary/", DOMAIN + "/etf/about/", DOMAIN + "/etf/contact/", DOMAIN + "/etf/privacy/"))
     except Exception:  # noqa: BLE001
         man_ok = False
         man_sub = False
-    add("sitemap 매니페스트 etf_pages.json (189 URL · 파일 존재)", man_ok and man_sub, f"홈 1 + 성적표 1 + 계산기 1 + 서브페이지 6 + 상세 180 · {len(mj.get('urls', [])) if 'mj' in dir() else 0} URL")
+    add(f"sitemap 매니페스트 etf_pages.json ({9 + total} URL · 파일 존재)", man_ok and man_sub, f"홈 1 + 성적표 1 + 계산기 1 + 서브페이지 6 + 상세 {total} · {len(mj.get('urls', [])) if 'mj' in dir() else 0} URL")
 
     # 서브페이지 (methodology·guides·glossary·about·contact·privacy)
     checks.extend(etf_pages.validate())

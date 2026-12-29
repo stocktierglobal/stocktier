@@ -129,6 +129,7 @@
       tr_both: '전체 시장', tr_mkt_us: '미국', tr_mkt_kr: '한국',
       theme_to_light: '라이트 테마로 전환', theme_to_dark: '다크 테마로 전환',
       tr_st_new: '신규', tr_st_win: 'WIN', tr_st_loss: 'LOSS', tr_st_expired: '만료', tr_st_col: '상태',
+      tr_short: '오늘 지지 참고대 진입 {n}종목', tr_short_go: '성적표 LIVE 보기', tr_new_badge: '오늘 성적표 신규 진입',
       tr_chart_group: '자산군별', tr_chart_grade: '등급별', tr_chart_market: '시장별',
       tr_mode_settled: '만기 정산 (120일 / 60일)', tr_mode_open: '진행 중 평가',
       tr_search_ph: '티커·ETF 이름 검색', tr_sort_label: '정렬',
@@ -193,6 +194,7 @@
       tr_both: 'All markets', tr_mkt_us: 'US', tr_mkt_kr: 'KR',
       theme_to_light: 'Switch to light theme', theme_to_dark: 'Switch to dark theme',
       tr_st_new: 'New', tr_st_win: 'WIN', tr_st_loss: 'LOSS', tr_st_expired: 'Expired', tr_st_col: 'Status',
+      tr_short: "Today's Support Zone entries: {n}", tr_short_go: 'View Track Record LIVE', tr_new_badge: "New in today's track record",
       tr_chart_group: 'By asset class', tr_chart_grade: 'By tier', tr_chart_market: 'By market',
       tr_mode_settled: 'Settled (120D / 60D)', tr_mode_open: 'Open (mark-to-market)',
       tr_search_ph: 'Search ticker or ETF name', tr_sort_label: 'Sort',
@@ -258,6 +260,7 @@
     tr_both: '全市場', tr_mkt_us: '米国', tr_mkt_kr: '韓国',
     theme_to_light: 'ライトテーマに切替', theme_to_dark: 'ダークテーマに切替',
     tr_st_new: '新規', tr_st_win: 'WIN', tr_st_loss: 'LOSS', tr_st_expired: '満了', tr_st_col: '状態',
+    tr_short: '本日のサポートゾーン新規 {n}종목', tr_short_go: '実績 LIVE を見る', tr_new_badge: '本日の実績に新規登場',
     tr_chart_group: '資産クラス別', tr_chart_grade: 'ティア別', tr_chart_market: '市場別',
     tr_mode_settled: '満了精算（120日/60日）', tr_mode_open: '進行中（評価損益）',
     tr_search_ph: 'ティッカー・ETF名を検索', tr_sort_label: '並び替え',
@@ -322,6 +325,7 @@
     tr_both: '全部市场', tr_mkt_us: '美国', tr_mkt_kr: '韩国',
     theme_to_light: '切换到浅色主题', theme_to_dark: '切换到深色主题',
     tr_st_new: '新入', tr_st_win: 'WIN', tr_st_loss: 'LOSS', tr_st_expired: '到期', tr_st_col: '状态',
+    tr_short: '今日支撑区新进 {n}只', tr_short_go: '查看战绩 LIVE', tr_new_badge: '今日战绩新进',
     tr_chart_group: '按资产类别', tr_chart_grade: '按分级', tr_chart_market: '按市场',
     tr_mode_settled: '到期结算（120日/60日）', tr_mode_open: '进行中（浮动盈亏）',
     tr_search_ph: '搜索代码或ETF名称', tr_sort_label: '排序',
@@ -386,6 +390,7 @@
     tr_both: 'Semua pasar', tr_mkt_us: 'AS', tr_mkt_kr: 'Korea',
     theme_to_light: 'Ganti ke tema terang', theme_to_dark: 'Ganti ke tema gelap',
     tr_st_new: 'Baru', tr_st_win: 'WIN', tr_st_loss: 'LOSS', tr_st_expired: 'Kedaluwarsa', tr_st_col: 'Status',
+    tr_short: 'Entri Support Zone hari ini: {n}', tr_short_go: 'Lihat Track Record LIVE', tr_new_badge: 'Baru di track record hari ini',
     tr_chart_group: 'Per kelas aset', tr_chart_grade: 'Per tieri', tr_chart_market: 'Per pasar',
     tr_mode_settled: 'Selesai (120H / 60H)', tr_mode_open: 'Terbuka (mark-to-market)',
     tr_search_ph: 'Cari ticker atau nama ETF', tr_sort_label: 'Urutkan',
@@ -1274,6 +1279,25 @@
   var HOME = null;
   var TAB_LABELS = { US: 'US', KR: 'KR', JP: 'JP', HK: 'HK', TW: 'TW', IN: 'IN', CA: 'CA', AU: 'AU', EU: 'EU', ID: 'ID' };
   function gRank(g) { return ({ S: 3, A: 2, B: 1, C: 0 })[g] || 0; }
+  /* today's new track-record entries (data/tr_new.json) — shown as the thin shortcut banner + 🎯 tile badge */
+  var TR_NEW = null;
+  function loadTrNew(cb) {
+    fetch('data/tr_new.json', { cache: 'no-cache' })
+      .then(function (r) { if (!r.ok) throw new Error('http'); return r.json(); })
+      .then(function (j) { var ks = {}; ((j && j.keys) || []).forEach(function (k) { ks[k] = 1; }); TR_NEW = { date: (j && j.date) || '', n: (j && j.n) || 0, keys: ks }; cb && cb(); })
+      .catch(function () { TR_NEW = { date: '', n: 0, keys: {} }; cb && cb(); });
+  }
+  function isTrNew(s) {
+    if (!TR_NEW || !TR_NEW.keys) return false;
+    return !!(s && (TR_NEW.keys[String(s.market).toUpperCase() + ':' + s.ticker]));
+  }
+  function renderTrShortcut() {
+    var el = document.getElementById('trShortcut'); if (!el) return;
+    if (!TR_NEW) { el.hidden = true; return; }
+    var n = Number(TR_NEW.n || 0);
+    el.hidden = false;
+    el.innerHTML = '<span class="trs-dot" aria-hidden="true"></span><span class="trs-txt">' + esc(t('tr_short', { n: n })) + '</span><span class="trs-go">' + esc(t('tr_short_go')) + ' ›</span>';
+  }
   function initHome() {
     HOME = { data: {}, boot: cfg(), state: { market: 'US', grade: 'all', group: 'all', q: '', sort: 'aum' }, loadToken: 0 };
     try {
@@ -1310,6 +1334,7 @@
     });
     renderHomeChrome();
     loadMarket(HOME.state.market, true);
+    loadTrNew(function () { renderTrShortcut(); if (HOME.data[HOME.state.market]) renderList(); });
   }
   function renderChips() {
     var seg = document.getElementById('gradeSeg'); if (!seg) return;
@@ -1363,6 +1388,7 @@
     }
     renderSortSwitch();
     renderChips();
+    renderTrShortcut();
   }
   function renderSortSwitch() {
     var el = document.getElementById('etfSort'); if (!el) return;
@@ -1495,11 +1521,12 @@
     var chg = s.change_pct == null ? '' : '<span class="chg ' + (s.change_pct > 0 ? 'up' : s.change_pct < 0 ? 'down' : 'flat') + '">' + fmtPct(s.change_pct) + '</span>';
     /* asset-class pill removed — only caution / cap badges stay on one line */
     var bd = (s.badges || []).map(function (b) { return '<span class="badge ' + badgeClass(b) + '">' + esc(badgeShort(b)) + '</span>'; }).join('');
+    var fresh = isTrNew(s) ? '<span class="tk-new" title="' + esc(t('tr_new_badge')) + '">🎯</span>' : '';
     return '<a class="tile-card g-' + esc(s.grade) + '" href="' + href + '" data-ticker="' + esc(s.ticker) + '">' +
-      '<div class="card-top">' + gradeBadge(s.grade) + '<span class="tk">' + esc(s.ticker) + '</span><span class="cat">' + esc(catLabel(s.cat)) + '</span></div>' +
+      '<div class="card-top">' + gradeBadge(s.grade) + '<span class="tk">' + esc(s.ticker) + '</span><span class="cat">' + esc(catLabel(s.cat)) + '</span>' + fresh + '</div>' +
       '<div class="card-name">' + esc(dispName(s)) + '</div>' +
       '<div class="card-mid"><div class="px"><span class="price">' + fmtPrice(s.close, s.currency, s.decimals) + '</span>' + chg + '</div>' +
-      '<div class="score-wrap"><span class="score">' + Number(s.score).toFixed(1) + '<small>' + esc(t('pts')) + '</small></span></div></div>' +
+      '<div class="score-wrap"><span class="score">' + Number(s.score).toFixed(1) + '<small>' + esc(t('pts')) + '</small></span><span class="tk-go" aria-hidden="true">›</span></div></div>' +
       (bd ? '<div class="badges">' + bd + '</div>' : '') +
     '</a>';
   }
@@ -1592,7 +1619,7 @@
     try { TR = JSON.parse(el.textContent); } catch (e) { return; }
     var state = { tab: 'grades', mode: 'settled', grade: 'all', market: 'all', status: 'all', q: '', sort: 'ret_desc', shown: 20 };
     function isClosedRow(r) { return typeof r.exit === 'number'; }
-    function isNewRow(r) { return !isClosedRow(r) && (r.date === TR.last_date || (r.days_left != null && r.days_left === r.horizon)); }
+    function isNewRow(r) { return !isClosedRow(r) && r.date === TR.last_date; }
     function matchStatus(r, st) {
       if (st === 'all') return true;
       if (st === 'new') return isNewRow(r);

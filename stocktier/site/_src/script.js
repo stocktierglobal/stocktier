@@ -96,12 +96,31 @@
     return false;
   }
 
+  /* ================= today's new track-record entries (data/tr_new.json) ================= */
+  var TR_NEW = null;
+  function loadTrNew() {
+    if (TR_NEW) return Promise.resolve(TR_NEW);
+    return fetch('data/tr_new.json', { cache: 'no-store' })
+      .then(function (r) { if (!r.ok) throw new Error('http'); return r.json(); })
+      .then(function (j) { var ks = {}; ((j && j.keys) || []).forEach(function (k) { ks[k] = 1; }); TR_NEW = { date: (j && j.date) || '', n: (j && j.n) || 0, keys: ks }; return TR_NEW; })
+      .catch(function () { TR_NEW = { n: 0, keys: {} }; return TR_NEW; });
+  }
+  function isTrNew(mk, tk) { return !!(TR_NEW && TR_NEW.keys && TR_NEW.keys[String(mk).toLowerCase() + ':' + tk]); }
+  function renderTrShortcut() {
+    var el = document.getElementById('trShortcut'); if (!el) return;
+    if (!TR_NEW) { el.hidden = true; return; }
+    var n = Number(TR_NEW.n || 0);
+    el.hidden = false;
+    el.innerHTML = '<span class="trs-dot" aria-hidden="true"></span><span class="trs-txt">' + esc(t('tr_short', { n: n })) + '</span><span class="trs-go">' + esc(t('tr_short_go')) + ' ›</span>';
+  }
+
   /* ================= i18n ================= */
   var I18N = {
     ko: {
       tagline: '글로벌 정량 티어보드',
       tagline_note: '이 등급은 기업 가치가 아니라 오늘의 추세·수급 상태를 나타내는 정량 참고치입니다.',
       dist_label: '오늘의 등급 분포',
+      tr_short: '오늘 지지 참고대 진입 {n}종목', tr_short_go: '성적표 LIVE 보기', tr_new_badge: '오늘 성적표 신규 진입',
       all: '전체',
       search_ph: '종목명 또는 티커 검색',
       search_clear: '검색어 지우기',
@@ -196,6 +215,7 @@
       tagline: 'Global quantitative tier board',
       tagline_note: 'These tiers reflect today’s trend and volume & flow setup, not company value — a quantitative reference.',
       dist_label: 'Today’s tier mix',
+      tr_short: "Today's Support Zone entries: {n}", tr_short_go: 'View Track Record LIVE', tr_new_badge: "New in today's track record",
       all: 'All',
       search_ph: 'Search name or ticker',
       search_clear: 'Clear search',
@@ -290,6 +310,7 @@
       tagline: 'グローバル定量ティアボード',
       tagline_note: 'この評価は企業価値ではなく、本日のトレンド・需給の状態を示す定量的な参考値です。',
       dist_label: '本日の評価分布',
+      tr_short: '本日のサポートゾーン新規 {n}銘柄', tr_short_go: '実績 LIVE を見る', tr_new_badge: '本日の実績に新規登場',
       all: 'すべて',
       search_ph: '銘柄名またはティッカーで検索',
       search_clear: '検索語をクリア',
@@ -384,6 +405,7 @@
       tagline: '全球量化分级看板',
       tagline_note: '该等级反映的是今日的趋势与资金状态，而非企业价值，仅供量化参考。',
       dist_label: '今日等级分布',
+      tr_short: '今日支撑区新进 {n}只', tr_short_go: '查看战绩 LIVE', tr_new_badge: '今日战绩新进',
       all: '全部',
       search_ph: '搜索名称或代码',
       search_clear: '清除搜索词',
@@ -478,6 +500,7 @@
       tagline: 'Papan tieri kuantitatif global',
       tagline_note: 'Tieri ini mencerminkan kondisi tren dan arus volume hari ini, bukan nilai perusahaan — referensi kuantitatif.',
       dist_label: 'Komposisi tieri hari ini',
+      tr_short: 'Entri Support Zone hari ini: {n}', tr_short_go: 'Lihat Track Record LIVE', tr_new_badge: 'Baru di track record hari ini',
       all: 'Semua',
       search_ph: 'Cari nama atau ticker',
       search_clear: 'Hapus pencarian',
@@ -1646,8 +1669,8 @@
     return '<div class="tile ' + s.grade + (moved ? ' moved' : '') + '" role="button" tabindex="0" data-mk="' + esc(mk) + '" data-ticker="' + esc(s.ticker) + '" aria-label="' + esc(nm(s)) + ' ' + s.grade + ' ' + s.score + (gb ? ' · ' + esc(gb.title) : '') + '">' +
       '<button class="tile-star' + (on ? ' on' : '') + '" type="button" data-wk="' + esc(wk) + '" data-mk="' + esc(mk) + '" data-ticker="' + esc(s.ticker) + '" aria-pressed="' + (on ? 'true' : 'false') + '" aria-label="' + esc(t('watch') + ' — ' + nm(s)) + '" title="' + esc(t('watch')) + '">' + (on ? '★' : '☆') + '</button>' +
       '<span class="tile-top"><span class="tile-name">' + esc(nm(s)) + '</span>' + gateHTML + '<span class="tile-score">' + fmtScore(s.score) + '</span></span>' +
-      '<span class="tile-sub"><span class="tk">' + esc(s.ticker) + '</span><span class="mk">' + esc(s.market) + '</span>' + mvHTML + '</span>' +
-      '<span class="tile-bot"><span class="tile-price mono">' + price(s.close, s.currency) + '</span><span class="tile-chg ' + cls(s.change_pct) + '">' + pct(s.change_pct) + '</span></span>' +
+      '<span class="tile-sub"><span class="tk">' + esc(s.ticker) + '</span><span class="mk">' + esc(s.market) + '</span>' + (isTrNew(mk, s.ticker) ? '<span class="tile-new" title="' + esc(t('tr_new_badge')) + '">🎯</span>' : '') + mvHTML + '</span>' +
+      '<span class="tile-bot"><span class="tile-price mono">' + price(s.close, s.currency) + '</span><span class="tile-end"><span class="tile-chg ' + cls(s.change_pct) + '">' + pct(s.change_pct) + '</span><span class="tile-arrow" aria-hidden="true">›</span></span></span>' +
       '</div>';
   }
   /* 전 시장 통합검색 · 관심종목 결과 행 (시장 국기·배지·등급·점수·등락률·상세 열기) */
@@ -4544,7 +4567,7 @@
     var sb = $('search');
     if (sb) sb.addEventListener('focus', function () { tb.classList.remove('compact'); });
   }
-  function renderAll() { renderHeader(); renderSortSwitch(); renderChips(); renderMovers(); renderBoard(); renderRules(); renderNewsletter(); syncViewMode(); if (visCache) renderVisitors(visCache.today, visCache.total, visCache.local); }
+  function renderAll() { renderHeader(); renderSortSwitch(); renderChips(); renderMovers(); renderBoard(); renderRules(); renderNewsletter(); syncViewMode(); try { renderTrShortcut(); } catch (e) {} if (visCache) renderVisitors(visCache.today, visCache.total, visCache.local); }
   /* StockTier Daily 뉴스레터 구독 폼 (Buttondown stocktierdaily · 홈 보드 하단 + 상세 뷰 하단) */
   function nlFormHTML(prefix) {
     return '<form class="nl-form" action="https://buttondown.com/api/emails/embed-subscribe/stocktierdaily" method="post" target="popupwindow">' +
@@ -4710,11 +4733,12 @@
     initPWA();
     var q = parseQuery();
     function ready(cb) {
-      if (marketLoaded(state.country)) { cb(); return; }
+      function run() { cb(); loadTrNew().then(function () { try { renderTrShortcut(); renderBoard(); } catch (e) {} }); }
+      if (marketLoaded(state.country)) { run(); return; }
       renderHeader(); renderChips(); renderLoading();
-      ensureMarket(state.country).then(cb).catch(function () {
+      ensureMarket(state.country).then(run).catch(function () {
         state.country = ORDER.indexOf('US') >= 0 ? 'US' : ORDER[0];
-        if (marketLoaded(state.country)) cb();
+        if (marketLoaded(state.country)) run();
         else { renderHeader(); renderChips(); renderLoading(); toast(t('err_network')); }
       });
     }

@@ -220,13 +220,13 @@ mark{background:#FDE68A;color:inherit;border-radius:3px;padding:0 1px}
 .tile-card.g-B{--gg:var(--g-B);--ggb:var(--g-B-bright);--ggt:var(--g-B-tint);--ggl:var(--g-B-line);border-color:var(--g-B-line)}
 .tile-card.g-C{--gg:var(--g-C);--ggb:var(--g-C-bright);--ggt:var(--g-C-tint);--ggl:var(--g-C-line);border-color:var(--g-C-line)}
 .tile-card .card-top{display:flex;align-items:center;gap:6px;min-width:0}
-.tile-card .card-top .tk{font-family:var(--mono);font-weight:800;font-size:15.5px;letter-spacing:.02em;color:var(--text)}
-.tile-card .cat{margin-left:auto;font-size:10px;font-weight:800;color:var(--quiet);background:var(--panel-2);border:1px solid var(--line);border-radius:5px;padding:1px 5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:56%;line-height:1.35}
+.tile-card .card-top .tk{font-family:var(--mono);font-weight:800;font-size:15.5px;letter-spacing:.02em;color:var(--text);flex:0 0 auto;white-space:nowrap}
+.tile-card .cat{margin-left:auto;font-size:10px;font-weight:800;color:var(--quiet);background:var(--panel-2);border:1px solid var(--line);border-radius:5px;padding:1px 5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:0 1 auto;min-width:0;max-width:56%;line-height:1.35}
 .tile-card .card-name{font-size:12px;color:var(--quiet);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tile-card .card-mid{display:flex;align-items:flex-end;justify-content:space-between;gap:6px;margin-top:4px}
 .tile-card .price{font-family:var(--font);font-size:15.5px;font-weight:900;letter-spacing:-.025em;color:var(--text);line-height:1.15;white-space:nowrap}
 .tile-card .chg{display:inline-block;margin-left:4px;font-family:var(--mono);font-size:11px;font-weight:800;letter-spacing:-.01em;line-height:1.3;white-space:nowrap}
-.tile-card .score-wrap{text-align:right;line-height:1.05;flex:0 0 auto}
+.tile-card .score-wrap{display:flex;align-items:baseline;gap:3px;text-align:right;line-height:1.05;flex:0 0 auto}
 .tile-card .score{font-family:var(--mono);font-size:15px;font-weight:800;letter-spacing:-.02em;color:var(--text)}
 .tile-card .score small{font-size:9.5px;color:var(--faint);font-weight:700;margin-left:2px;letter-spacing:0}
 .tile-card .badges{display:flex;flex-wrap:nowrap;gap:4px;margin-top:6px;overflow:hidden;white-space:nowrap;min-width:0}
@@ -751,3 +751,17 @@ html[data-theme="dark"] .tr-chip.g-S[aria-pressed="true"]{color:var(--brand-ink)
 html[data-theme="dark"] .tr-kpi{box-shadow:0 1px 2px rgba(0,0,0,.35)}
 html[data-theme="dark"] .tr-panel{box-shadow:0 1px 2px rgba(0,0,0,.35)}
 html[data-theme="dark"] .toast{background:var(--text);color:var(--ground)}
+
+/* ---------- home: thin track-record shortcut banner + tile tap arrow + 🎯 new badge ---------- */
+.tr-shortcut{display:flex;align-items:center;gap:6px;margin:7px 0 2px;padding:0 10px;min-height:36px;border-radius:11px;background:linear-gradient(160deg,rgba(250,204,21,.16),var(--panel) 70%);border:1px solid rgba(202,158,62,.45);color:var(--text);font-size:11.5px;font-weight:800;text-decoration:none;line-height:1.3;letter-spacing:-.01em}
+.tr-shortcut[hidden]{display:none}
+.tr-shortcut:hover,.tr-shortcut:focus-visible{border-color:var(--brand-text);text-decoration:none}
+.trs-dot{flex:0 0 auto;width:8px;height:8px;border-radius:50%;background:#22C55E;box-shadow:0 0 0 3px rgba(34,197,94,.18);animation:trPulse 2.2s ease-in-out infinite}
+.trs-txt{flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.trs-go{flex:0 0 auto;color:#8A5A06;font-weight:900;white-space:nowrap;font-size:11.5px}
+html[data-theme="dark"] .trs-go{color:var(--brand-text)}
+html[data-theme="dark"] .tr-shortcut{background:linear-gradient(160deg,rgba(250,204,21,.10),var(--panel) 70%);border-color:rgba(250,204,21,.32)}
+@media (prefers-reduced-motion:reduce){.trs-dot{animation:none}}
+.tk-go{flex:0 0 auto;color:var(--faint);font-size:16px;font-weight:900;line-height:1;margin-left:1px;vertical-align:baseline}
+.tile-card:hover .tk-go,.tile-card:focus-visible .tk-go{color:var(--brand-text)}
+.tk-new{flex:0 0 auto;font-size:10.5px;line-height:1;padding:2px 4px;border-radius:6px;background:rgba(250,204,21,.18);border:1px solid rgba(217,164,0,.45)}
