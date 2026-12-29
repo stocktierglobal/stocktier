@@ -16,7 +16,7 @@
   /* ================= i18n ================= */
   var I18N = {
     ko: {
-      nav_board: 'ETF 티어', nav_track: '성적표', nav_main: '본 사이트 ↗',
+      nav_board: 'ETF 티어', nav_track: '성적표', nav_calc: '계산기·절세', nav_main: '본 사이트 ↗',
       hero_kicker: 'STOCKTIER ETF · GLOBAL ETF TIER BOARD',
       hero_title: '글로벌 ETF 정량 티어보드',
       hero_lead: '미국 250 · 한국 100 대표 ETF를 자산군별로 같은 v8 TrendFlow 변형 A(95:5) 기준으로 채점해 매일 S·A·B·C 등급으로 정리합니다. 등급은 절대 수익률이 아니라 같은 자산군 안에서의 상대 위치입니다.',
@@ -48,6 +48,9 @@
       rb_title: '참고 구간', rb_kick: 'REFERENCE RANGE', rb_note: '±2×ATR(14)% · 표시용', rb_exit: '하방 이탈', rb_sup: '지지 참고대', rb_now: '현재가', rb_res: '상단 저항', rb_base: '기준', rb_avg: '평균 {v}',
       rb_info: '하방 이탈·상단 저항 = 종가 ±clip(2×ATR(14)%, 2%, 12%) · 지지 참고대 = 20일 최저 ~ 볼린저 하단. 레인지 바는 표시용 참고선이며 성적표 정산에는 쓰지 않습니다.',
       save_png: '스코어카드 PNG 저장', share_x: 'X에 공유', copy_link: '링크 복사', copied: '링크를 복사했어요', saved_png: '스코어카드를 저장했어요', save_fail: '저장에 실패했어요', share_text: '{name} ({ticker}) · {grade}티어 {score}점 · 보수율 {fee} · 배당률 {dy}',
+      save_hint: '스코어카드 PNG(1080×1350)로 저장해 공유할 수 있어요', rb_range: '하방 이탈 — 상단 저항', tier_word: 'TIER', as_of: '기준일', prev_close: '전일', card_prev: '전일', watch: '관심종목', watch_on: '관심종목에 추가했어요', watch_off: '관심종목에서 뺐어요',
+      vol_high: '고변동성 주의', vol_med: '중변동성', vol_low: '저변동성', card_disc: '모든 점수·등급·참고선은 공개 시세 기반의 정량 참고치이며 매매 추천·투자 자문이 아닙니다.',
+      movers_short: 'T-1 대비', movers_up: '상향', movers_down: '하향', idx_grade: '지수 추세 등급', search_clear: '검색어 지우기',
       basis_text: 'v8 TrendFlow 변형 A(95:5): 장기 추세 3지표(200일선 위 · 250일 고저 위치 · 50>200)와 거래량·대금 3지표(5/20일 거래량 비 · 거래대금 추세 · 당일 거래량 비)의 z점수 평균을 100·sigmoid(2.2·z̄)로 점수화하고(200일선 아래 & 250일 위치 30~60%면 −8), 보조 3축(지수 대비 상대강도 · RSI 모멘텀 · 보수율·배당률 가치)을 5% 섞습니다. 등급 경계는 자산군별 Train 분위수로 고정했고, 레버리지·인버스는 최대 B등급입니다.',
       nl_eyebrow: 'STOCKTIER DAILY', nl_title: '매일 아침 ETF 티어를 메일로', nl_desc: 'S등급 상향·하향과 자산군별 상위 ETF 요약을 무료로 보내드립니다.', nl_btn: '무료 구독', nl_ph: '이메일 주소', nl_note: 'Buttondown으로 발송하며 언제든 구독을 해지할 수 있습니다.',
       disclaimer: '모든 점수·등급·참고선은 공개 시세 기반의 정량 참고치이며 매매 추천·투자 자문이 아닙니다. ETF 등급은 자산군 내 상대 위치이고 과거 성과가 미래 수익을 보장하지 않습니다. 레버리지·인버스 ETF는 변동성 감쇠로 장기 보유 시 손실이 커질 수 있습니다.',
@@ -67,7 +70,7 @@
       tr_both: '전체 시장', tr_mkt_us: '미국', tr_mkt_kr: '한국'
     },
     en: {
-      nav_board: 'ETF Tiers', nav_track: 'Track Record', nav_main: 'Main site ↗',
+      nav_board: 'ETF Tiers', nav_track: 'Track Record', nav_calc: 'Calculator · Tax', nav_main: 'Main site ↗',
       hero_kicker: 'STOCKTIER ETF · GLOBAL ETF TIER BOARD',
       hero_title: 'Global ETF Quantitative Tier Board',
       hero_lead: '250 US and 100 Korean ETFs scored every day with the same v8 TrendFlow variant A (95:5) engine within each asset class. A tier is a relative position inside its own asset class, not an absolute return forecast.',
@@ -99,6 +102,9 @@
       rb_title: 'Reference range', rb_kick: 'REFERENCE RANGE', rb_note: '±2×ATR(14)% · visual only', rb_exit: 'Exit', rb_sup: 'Support zone', rb_now: 'Now', rb_res: 'Resistance', rb_base: 'Base', rb_avg: 'Avg {v}',
       rb_info: 'Exit / resistance = close ± clip(2×ATR(14)%, 2%, 12%) · support zone = 20-day low to lower Bollinger band. The range bar is a visual reference only and is not used to settle the track record.',
       save_png: 'Save scorecard PNG', share_x: 'Share on X', copy_link: 'Copy link', copied: 'Link copied', saved_png: 'Scorecard saved', save_fail: 'Could not save', share_text: '{name} ({ticker}) · {grade} tier {score} pts · fee {fee} · yield {dy}',
+      save_hint: 'Save the scorecard as a 1080×1350 PNG to share it', rb_range: 'Exit — Resistance', tier_word: 'TIER', as_of: 'As of', prev_close: 'Prev close', card_prev: 'Prev', watch: 'Watchlist', watch_on: 'Added to watchlist', watch_off: 'Removed from watchlist',
+      vol_high: 'High volatility', vol_med: 'Medium volatility', vol_low: 'Low volatility', card_disc: 'All scores, tiers and reference lines are quantitative references based on public price data, not trading recommendations or investment advice.',
+      movers_short: 'vs T-1', movers_up: 'up', movers_down: 'down', idx_grade: 'index trend grade', search_clear: 'Clear search',
       basis_text: 'v8 TrendFlow variant A (95:5): the mean z-score of three long-term trend features (above 200D MA · position in the 250D range · 50>200) and three volume/turnover features (5d/20d volume ratio · turnover trend · today\'s volume ratio) is mapped by 100·sigmoid(2.2·z̄), −8 below the 200D MA in the 30–60% zone, plus 5% auxiliary (relative strength vs index, RSI momentum, fee/dividend value). Tier cut-offs are frozen per asset class from the training period; leveraged and inverse ETFs are capped at tier B.',
       nl_eyebrow: 'STOCKTIER DAILY', nl_title: 'ETF tiers in your inbox every morning', nl_desc: 'Free daily digest of tier upgrades, downgrades and top ETFs by asset class.', nl_btn: 'Subscribe free', nl_ph: 'Email address', nl_note: 'Delivered via Buttondown. Unsubscribe at any time.',
       disclaimer: 'All scores, tiers and reference lines are quantitative references based on public price data, not trading recommendations or investment advice. ETF tiers are relative positions inside an asset class and past results do not guarantee future returns. Leveraged and inverse ETFs can suffer large losses from volatility decay.',
@@ -119,7 +125,7 @@
     }
   };
   I18N.ja = {
-    nav_board: 'ETFティア', nav_track: '実績', nav_main: '本サイト ↗',
+    nav_board: 'ETFティア', nav_track: '実績', nav_calc: '計算機・節税', nav_main: '本サイト ↗',
     hero_kicker: 'STOCKTIER ETF · GLOBAL ETF TIER BOARD',
     hero_title: 'グローバルETF定量ティアボード',
     hero_lead: '米国250・韓国100の代表的ETFを資産クラスごとに同じ v8 TrendFlow 変形A(95:5) で採点し、毎日 S・A・B・C に整理します。ティアは絶対リターンではなく同じ資産クラス内の相対位置です。',
@@ -151,6 +157,9 @@
     rb_title: '参考レンジ', rb_kick: 'REFERENCE RANGE', rb_note: '±2×ATR(14)% · 表示用', rb_exit: '下値離脱', rb_sup: 'サポート参考帯', rb_now: '現在値', rb_res: '上値抵抗', rb_base: '基準', rb_avg: '平均 {v}',
     rb_info: '下値離脱・上値抵抗 = 終値 ±clip(2×ATR(14)%, 2%, 12%) · サポート参考帯 = 20日安値〜ボリンジャー下限。レンジバーは表示用の参考線で、実績の精算には使いません。',
     save_png: 'スコアカードPNG保存', share_x: 'Xでシェア', copy_link: 'リンクをコピー', copied: 'リンクをコピーしました', saved_png: 'スコアカードを保存しました', save_fail: '保存に失敗しました', share_text: '{name} ({ticker}) · {grade}ティア {score}点 · 信託報酬 {fee} · 配当 {dy}',
+    save_hint: 'スコアカードPNG（1080×1350）で保存して共有できます', rb_range: '下値離脱 — 上値抵抗', tier_word: 'TIER', as_of: '基準日', prev_close: '前日終値', card_prev: '前日', watch: 'ウォッチ', watch_on: 'ウォッチリストに追加しました', watch_off: 'ウォッチリストから外しました',
+    vol_high: '高ボラティリティ注意', vol_med: '中ボラティリティ', vol_low: '低ボラティリティ', card_disc: 'すべてのスコア・ティア・参考線は公開相場に基づく定量参考値であり、売買推奨・投資助言ではありません。',
+    movers_short: 'T-1比', movers_up: '上昇', movers_down: '降格', idx_grade: '指数トレンド評価', search_clear: '検索語をクリア',
     basis_text: 'v8 TrendFlow 変形A(95:5)：長期トレンド3指標（200日線上・250日高安位置・50>200）と出来高・売買代金3指標（5/20日出来高比・売買代金トレンド・当日出来高比）のzスコア平均を 100·sigmoid(2.2·z̄) で採点し（200日線下かつ250日位置30〜60%は−8）、補助3軸（指数比相対強度・RSIモメンタム・信託報酬・配当のバリュー）を5%混ぜます。ティア境界は資産クラス別の訓練分位で固定、レバレッジ・インバースは上限Bです。',
     nl_eyebrow: 'STOCKTIER DAILY', nl_title: '毎朝、ETFティアをメールで', nl_desc: 'Sティアの昇格・降格と資産クラス別トップETFを無料でお届けします。', nl_btn: '無料購読', nl_ph: 'メールアドレス', nl_note: 'Buttondownで配信します。いつでも解除できます。',
     disclaimer: 'すべてのスコア・ティア・参考線は公開相場に基づく定量参考値であり、売買推奨・投資助言ではありません。ETFティアは資産クラス内の相対位置であり、過去の成果は将来の利益を保証しません。レバレッジ・インバースETFは変動性減価により長期保有で損失が拡大することがあります。',
@@ -170,7 +179,7 @@
     tr_both: '全市場', tr_mkt_us: '米国', tr_mkt_kr: '韓国'
   };
   I18N.zh = {
-    nav_board: 'ETF分级', nav_track: '战绩', nav_main: '主站 ↗',
+    nav_board: 'ETF分级', nav_track: '战绩', nav_calc: '计算器·节税', nav_main: '主站 ↗',
     hero_kicker: 'STOCKTIER ETF · GLOBAL ETF TIER BOARD',
     hero_title: '全球ETF量化分级看板',
     hero_lead: '对美国250只、韩国100只代表性ETF，在每个资产类别内用同一套 v8 TrendFlow 变体A(95:5) 每日打分，给出 S·A·B·C 分级。分级是同一资产类别内的相对位置，不是绝对收益预测。',
@@ -202,6 +211,9 @@
     rb_title: '参考区间', rb_kick: 'REFERENCE RANGE', rb_note: '±2×ATR(14)% · 仅作参考', rb_exit: '下行离场', rb_sup: '支撑参考区', rb_now: '现价', rb_res: '上方阻力', rb_base: '基准', rb_avg: '均值 {v}',
     rb_info: '下行离场·上方阻力 = 收盘价 ±clip(2×ATR(14)%, 2%, 12%) · 支撑参考区 = 20日最低价至布林带下轨。区间条仅为展示参考，不用于战绩结算。',
     save_png: '保存记分卡PNG', share_x: '分享到X', copy_link: '复制链接', copied: '已复制链接', saved_png: '记分卡已保存', save_fail: '保存失败', share_text: '{name} ({ticker}) · {grade}级 {score}分 · 费率 {fee} · 股息 {dy}',
+    save_hint: '可保存为1080×1350记分卡PNG后分享', rb_range: '下行离场 — 上方阻力', tier_word: 'TIER', as_of: '基准日', prev_close: '前收盘', card_prev: '前日', watch: '自选', watch_on: '已加入自选', watch_off: '已移出自选',
+    vol_high: '高波动警戒', vol_med: '中等波动', vol_low: '低波动', card_disc: '本页所有分数、分级与参考线均为基于公开行情的量化参考，不构成买卖建议或投资咨询。',
+    movers_short: '较T-1', movers_up: '上调', movers_down: '下调', idx_grade: '指数趋势分级', search_clear: '清除搜索',
     basis_text: 'v8 TrendFlow 变体A(95:5)：三大长期趋势指标（200日线上方·250日高低位置·50>200）与三大成交量·成交额指标（5/20日量比·成交额趋势·当日量比）的z分均值经 100·sigmoid(2.2·z̄) 映射（200日线下方且250日位置30~60%扣−8），再混入5%辅助三轴（相对指数强度·RSI动量·费率与股息估值）。分级边界按资产类别训练期分位数固定，杠杆与反向ETF最高B级。',
     nl_eyebrow: 'STOCKTIER DAILY', nl_title: '每天早上把ETF分级发到邮箱', nl_desc: '免费发送S级升降级与各资产类别领先ETF摘要。', nl_btn: '免费订阅', nl_ph: '邮箱地址', nl_note: '通过Buttondown发送，可随时退订。',
     disclaimer: '本页所有分数、分级与参考线均为基于公开行情的量化参考，不构成买卖建议或投资咨询。ETF分级是资产类别内的相对位置，过往表现不代表未来收益。杠杆及反向ETF可能因波动损耗在长期持有时扩大损失。',
@@ -221,7 +233,7 @@
     tr_both: '全部市场', tr_mkt_us: '美国', tr_mkt_kr: '韩国'
   };
   I18N.id = {
-    nav_board: 'Tieri ETF', nav_track: 'Rekam Jejak', nav_main: 'Situs utama ↗',
+    nav_board: 'Tieri ETF', nav_track: 'Rekam Jejak', nav_calc: 'Kalkulator · Pajak', nav_main: 'Situs utama ↗',
     hero_kicker: 'STOCKTIER ETF · GLOBAL ETF TIER BOARD',
     hero_title: 'Papan Tieri ETF Global Kuantitatif',
     hero_lead: '250 ETF AS dan 100 ETF Korea dinilai setiap hari dengan mesin v8 TrendFlow varian A (95:5) yang sama di dalam setiap kelas aset. Tieri adalah posisi relatif di kelas asetnya, bukan ramalan return absolut.',
@@ -253,6 +265,9 @@
     rb_title: 'Rentang referensi', rb_kick: 'REFERENCE RANGE', rb_note: '±2×ATR(14)% · visual saja', rb_exit: 'Exit', rb_sup: 'Zona support', rb_now: 'Harga', rb_res: 'Resistance', rb_base: 'Dasar', rb_avg: 'Rata-rata {v}',
     rb_info: 'Exit / resistance = penutupan ± clip(2×ATR(14)%, 2%, 12%) · zona support = terendah 20 hari hingga lower Bollinger. Bilah rentang hanya referensi visual dan tidak dipakai untuk penyelesaian rekam jejak.',
     save_png: 'Simpan PNG kartu skor', share_x: 'Bagikan di X', copy_link: 'Salin tautan', copied: 'Tautan disalin', saved_png: 'Kartu skor disimpan', save_fail: 'Gagal menyimpan', share_text: '{name} ({ticker}) · tieri {grade} {score} poin · biaya {fee} · dividen {dy}',
+    save_hint: 'Simpan kartu skor PNG (1080×1350) untuk dibagikan', rb_range: 'Exit — Resistance', tier_word: 'TIER', as_of: 'Per', prev_close: 'Penutupan sblm', card_prev: 'Sblm', watch: 'Daftar pantau', watch_on: 'Ditambahkan ke daftar pantau', watch_off: 'Dihapus dari daftar pantau',
+    vol_high: 'Volatilitas tinggi', vol_med: 'Volatilitas sedang', vol_low: 'Volatilitas rendah', card_disc: 'Semua skor, tieri, dan garis referensi adalah acuan kuantitatif berbasis data harga publik, bukan rekomendasi jual-beli atau nasihat investasi.',
+    movers_short: 'vs T-1', movers_up: 'naik', movers_down: 'turun', idx_grade: 'tieri tren indeks', search_clear: 'Hapus pencarian',
     basis_text: 'v8 TrendFlow varian A (95:5): rata-rata z dari tiga fitur tren jangka panjang (di atas MA 200 · posisi rentang 250 hari · 50>200) dan tiga fitur volume/nilai (rasio volume 5/20 hari · tren nilai transaksi · rasio volume hari ini) dipetakan dengan 100·sigmoid(2.2·z̄), −8 saat di bawah MA 200 di zona 30–60%, ditambah 5% tambahan (kekuatan relatif, momentum RSI, valuasi biaya/dividen). Batas tieri dibekukan per kelas aset dari periode latih; ETF leverage & inverse dibatasi tieri B.',
     nl_eyebrow: 'STOCKTIER DAILY', nl_title: 'Tieri ETF di email setiap pagi', nl_desc: 'Ringkasan gratis kenaikan/penurunan tieri dan ETF teratas per kelas aset.', nl_btn: 'Langganan gratis', nl_ph: 'Alamat email', nl_note: 'Dikirim via Buttondown. Berhenti berlangganan kapan saja.',
     disclaimer: 'Semua skor, tieri, dan garis referensi adalah acuan kuantitatif berbasis data harga publik, bukan rekomendasi jual-beli atau nasihat investasi. Tieri ETF adalah posisi relatif dalam kelas aset dan kinerja masa lalu tidak menjamin hasil di masa depan. ETF leverage dan inverse dapat merugi besar akibat peluruhan volatilitas.',
@@ -375,88 +390,123 @@
     return f.replace('class="flag-ic"', 'class="flag-ic" style="width:18px;height:12px;display:inline-block"');
   }
 
-  /* ================= range bar ================= */
-  function rbGeom(item) {
-    var rg = item.range;
-    var dmin = Math.min(rg.low, rg.support_low);
-    var dmax = Math.max(rg.high, rg.support_high);
-    if (!(dmax > dmin)) dmax = dmin + Math.max(1, Math.abs(dmin) * 0.01);
-    function p(x) { return Math.max(0, Math.min(100, (x - dmin) / (dmax - dmin) * 100)); }
-    return { p: p, pExit: p(rg.low), pRes: p(rg.high), pNow: p(rg.now), pSL: p(rg.support_low), pSH: p(rg.support_high) };
+  /* ================= range bar (layout algorithm — same as main site) ================= */
+  function placeRangeLabels(order, W, gap) {
+    var n = order.length, i, out = [], want = [];
+    for (i = 0; i < n; i++) {
+      var it = order[i];
+      if (it.al === 'left') want[i] = 0;
+      else if (it.al === 'right') want[i] = W - it.w;
+      else want[i] = it.a * W - it.w / 2;
+    }
+    for (i = 0; i < n; i++) {
+      if (order[i].al === 'left') out[i] = 0;
+      else out[i] = (i === 0) ? want[i] : Math.max(want[i], out[i - 1] + order[i - 1].w + gap);
+    }
+    for (i = n - 1; i >= 0; i--) {
+      if (order[i].al === 'right') out[i] = W - order[i].w;
+      else if (i < n - 1) out[i] = Math.min(out[i], out[i + 1] - order[i].w - gap);
+    }
+    var iNow = -1;
+    for (i = 0; i < n; i++) if (order[i].role === 'now') { iNow = i; break; }
+    if (iNow > 0) {
+      var need = out[iNow] - want[iNow];
+      if (need > 0.3) {
+        var lo = iNow - 1;
+        while (lo >= 0 && order[lo].al !== 'left') lo--;
+        lo += 1;
+        if (lo < iNow) {
+          var leftEdge = lo === 0 ? 0 : (out[lo - 1] + order[lo - 1].w + gap);
+          var slack = out[lo] - leftEdge;
+          var shift = Math.min(need, Math.max(0, slack));
+          if (shift > 0.3) for (var q = lo; q <= iNow; q++) out[q] -= shift;
+        }
+      }
+    }
+    return out;
   }
-  function rangeBarHTML(item) {
-    var g = rbGeom(item), rg = item.range, cur = item.currency, dec = item.decimals;
-    var supMid = (rg.support_low + rg.support_high) / 2;
-    function rel(x) { return fmtPct((x / rg.now - 1) * 100); }
-    var supVal = (cur === 'KRW' && dec === 0)
-      ? (fmtNum(rg.support_low, 0) + '~' + fmtNum(rg.support_high, 0))
-      : (fmtPrice(rg.support_low, cur, dec) + ' ~ ' + fmtPrice(rg.support_high, cur, dec));
-    return '<div class="rb" data-rb="1">' +
-      '<div class="rb-head"><span class="rb-kick">' + esc(t('rb_kick')) + '</span><span class="rb-t">' + esc(t('rb_title')) + '</span><span class="rb-note">' + esc(t('rb_note')) + '</span></div>' +
-      '<div class="rb-shell">' +
-        '<div class="rb-track"></div>' +
-        '<div class="rb-zone" style="left:' + g.pSL.toFixed(2) + '%;width:' + Math.max(1.5, g.pSH - g.pSL).toFixed(2) + '%"></div>' +
-        '<div class="rb-pin exit" style="left:' + g.pExit.toFixed(2) + '%"></div>' +
-        '<div class="rb-pin res" style="left:' + g.pRes.toFixed(2) + '%"></div>' +
-        '<div class="rb-pin now" style="left:' + g.pNow.toFixed(2) + '%"></div>' +
-        '<div class="rb-lab exit" data-role="exit" data-anchor="' + g.pExit.toFixed(2) + '" style="left:' + g.pExit.toFixed(2) + '%"><span class="k">' + esc(t('rb_exit')) + '</span><span class="v">' + fmtPrice(rg.low, cur, dec) + '</span><span class="s">' + rel(rg.low) + '</span></div>' +
-        '<div class="rb-lab sup" data-role="sup" data-anchor="' + (((g.pSL + g.pSH) / 2)).toFixed(2) + '" style="left:' + ((g.pSL + g.pSH) / 2).toFixed(2) + '%"><span class="k">' + esc(t('rb_sup')) + '</span><span class="v">' + esc(supVal) + '</span><span class="s">' + esc(t('rb_avg', { v: fmtPrice(supMid, cur, dec) })) + '</span></div>' +
-        '<div class="rb-lab now" data-role="now" data-anchor="' + g.pNow.toFixed(2) + '" style="left:' + g.pNow.toFixed(2) + '%"><span class="k">' + esc(t('rb_now')) + '</span><span class="v">' + fmtPrice(rg.now, cur, dec) + '</span><span class="s">' + esc(t('rb_base')) + '</span></div>' +
-        '<div class="rb-lab res" data-role="res" data-anchor="' + g.pRes.toFixed(2) + '" style="left:' + g.pRes.toFixed(2) + '%"><span class="k">' + esc(t('rb_res')) + '</span><span class="v">' + fmtPrice(rg.high, cur, dec) + '</span><span class="s">' + rel(rg.high) + '</span></div>' +
-      '</div>' +
-    '</div>';
+  function layoutRangeBar(bar) {
+    if (!bar || !bar.classList) return true;
+    var wrap = bar.querySelector('.rb-labels');
+    if (!wrap) return true;
+    var W = wrap.clientWidth;
+    if (!W) return false;
+    var els = Array.prototype.slice.call(wrap.querySelectorAll('.rb-lab'));
+    if (els.length < 2) return true;
+    var cs = window.getComputedStyle ? window.getComputedStyle(bar) : null;
+    var u = cs ? (parseFloat(cs.getPropertyValue('--u')) || 1) : 1;
+    var gap = Math.max(3, 5 * u);
+    function measure() {
+      return els.map(function (e, i) {
+        var r = e.getBoundingClientRect();
+        return { el: e, role: e.getAttribute('data-role') || '', a: parseFloat(e.getAttribute('data-anchor')) || 0,
+          al: e.getAttribute('data-align') || 'center', w: r.width, i: i };
+      });
+    }
+    if (bar.getAttribute('data-rb-fit')) { bar.removeAttribute('data-rb-fit'); bar.style.setProperty('--rb-f', '1'); }
+    var fit = 1, items, order, out, ok = false;
+    for (var round = 0; round < 5; round++) {
+      items = measure();
+      var sumW = 0;
+      for (var s = 0; s < items.length; s++) sumW += items[s].w;
+      var usable = W - gap * (items.length - 1) - 2 * (items.length - 1);
+      if (sumW > usable + 0.5 && fit > 0.6) {
+        fit = Math.max(0.6, fit * (usable / sumW) * 0.985);
+        bar.style.setProperty('--rb-f', fit.toFixed(3));
+        bar.setAttribute('data-rb-fit', fit.toFixed(3));
+        continue;
+      }
+      order = items.slice().sort(function (x, y) { return x.a - y.a || x.i - y.i; });
+      out = placeRangeLabels(order, W, gap);
+      ok = true;
+      for (var v = 0; v < order.length; v++) {
+        if (out[v] < -0.5 || out[v] + order[v].w > W + 0.5) ok = false;
+        if (v > 0 && out[v] < out[v - 1] + order[v - 1].w + gap - 0.5) ok = false;
+      }
+      if (ok) break;
+      if (fit <= 0.6) break;
+      fit = Math.max(0.6, fit * 0.96);
+      bar.style.setProperty('--rb-f', fit.toFixed(3));
+      bar.setAttribute('data-rb-fit', fit.toFixed(3));
+    }
+    for (var n = 0; n < order.length; n++) order[n].el.style.left = out[n].toFixed(1) + 'px';
+    bar.classList.add('rb-ready');
+    return true;
+  }
+  function scheduleRangeBarLayout(bar) {
+    if (bar.getAttribute('data-rb-q') === '1') return;
+    var tries = parseInt(bar.getAttribute('data-rb-wait') || '0', 10) || 0;
+    if (tries >= 10) return;
+    bar.setAttribute('data-rb-q', '1');
+    bar.setAttribute('data-rb-wait', String(tries + 1));
+    requestAnimationFrame(function () {
+      bar.removeAttribute('data-rb-q');
+      if (!layoutRangeBar(bar)) scheduleRangeBarLayout(bar);
+    });
   }
   function layoutRangeBars(root) {
-    var bars = (root || document).querySelectorAll('.rb[data-rb]');
-    for (var bi = 0; bi < bars.length; bi++) {
-      var bar = bars[bi];
-      var shell = bar.querySelector('.rb-shell');
-      if (!shell) continue;
-      var W = shell.clientWidth;
-      if (!W) continue;
-      var labs = Array.prototype.slice.call(bar.querySelectorAll('.rb-lab'));
-      if (!labs.length) continue;
-      var items = labs.map(function (el) {
-        el.style.top = '44px';
-        el.style.transform = 'none';
-        el.style.left = '0px';
-        var w = el.offsetWidth;
-        var anchor = parseFloat(el.getAttribute('data-anchor')) / 100 * W;
-        var role = el.getAttribute('data-role');
-        var left;
-        if (role === 'exit') left = anchor;
-        else if (role === 'res') left = anchor - w;
-        else left = anchor - w / 2;
-        return { el: el, role: role, anchor: anchor, w: w, left: left };
-      });
-      items.sort(function (a, b) { return a.left - b.left; });
-      var GAP = 6;
-      for (var i = 0; i < items.length; i++) {
-        if (items[i].left < 0) items[i].left = 0;
-        if (i > 0 && items[i].left < items[i - 1].left + items[i - 1].w + GAP) {
-          items[i].left = items[i - 1].left + items[i - 1].w + GAP;
-        }
-      }
-      for (var j = items.length - 1; j >= 0; j--) {
-        if (items[j].left + items[j].w > W) items[j].left = Math.max(0, W - items[j].w);
-        if (j < items.length - 1 && items[j].left + items[j].w > items[j + 1].left - GAP) {
-          items[j].left = Math.max(0, items[j + 1].left - GAP - items[j].w);
-        }
-      }
-      // 2차 왼쪽→오른쪽 재확인
-      for (var k = 1; k < items.length; k++) {
-        if (items[k].left < items[k - 1].left + items[k - 1].w + GAP) {
-          items[k].left = items[k - 1].left + items[k - 1].w + GAP;
-        }
-      }
-      for (var m = 0; m < items.length; m++) {
-        items[m].el.style.left = Math.round(items[m].left) + 'px';
-      }
-      bar.classList.add('rb-ready');
+    var list = (root || document).querySelectorAll('.rangebar[data-rb]');
+    for (var i = 0; i < list.length; i++) {
+      if (!layoutRangeBar(list[i])) scheduleRangeBarLayout(list[i]);
     }
   }
 
-  /* ================= canvas scorecard (1080×1350) ================= */
+  /* ================= canvas scorecard (1080×1350 — main site drawScorecard layout, light theme) ================= */
+  var FONT = 'Pretendard, "Noto Sans KR", "Noto Sans CJK KR", "Noto Sans CJK JP", "Noto Sans CJK SC", "Noto Sans JP", "Noto Sans SC", "Apple SD Gothic Neo", "Hiragino Sans", "Microsoft YaHei", system-ui, sans-serif';
+  var MONO = '"JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
+  var GC = {
+    S: { c: '#D9A400', b: '#FDE047', d: '#7A5A05', glow: 'rgba(217,164,0,.32)', soft: 'rgba(250,204,21,.16)', l1: '#FFFDEB', l2: '#FEF3C7' },
+    A: { c: '#10B981', b: '#6EE7B7', d: '#065F46', glow: 'rgba(16,185,129,.28)', soft: 'rgba(52,211,153,.14)', l1: '#F4FDF9', l2: '#D1FAE5' },
+    B: { c: '#3B82F6', b: '#93C5FD', d: '#1E3A8A', glow: 'rgba(59,130,246,.26)', soft: 'rgba(96,165,250,.14)', l1: '#F4F8FF', l2: '#DBEAFE' },
+    C: { c: '#F43F5E', b: '#FDA4AF', d: '#881337', glow: 'rgba(244,63,94,.24)', soft: 'rgba(251,113,133,.13)', l1: '#FFF5F6', l2: '#FFE4E6' }
+  };
+  var PT_TAGS = {
+    ko: ['#등급', '#추세', '#거래량', '#상대강도', '#가치', '#레인지', '#채권', '#원자재', '#레버리지'],
+    en: ['#Tier', '#Trend', '#Flow', '#RS', '#Value', '#Range', '#Bond', '#Commodity', '#Leverage'],
+    ja: ['#ティア', '#トレンド', '#出来高', '#相対強度', '#バリュー', '#レンジ', '#債券', '#コモディティ', '#レバレッジ'],
+    zh: ['#分级', '#趋势', '#成交', '#相对强度', '#估值', '#区间', '#债券', '#商品', '#杠杆'],
+    id: ['#Tieri', '#Tren', '#Arus', '#RS', '#Valuasi', '#Rentang', '#Obligasi', '#Komoditas', '#Leverage']
+  };
   function wrapLines(ctx, text, maxW, maxLines) {
     var words = String(text || '').split(/\s+/);
     var lines = [], cur = '';
@@ -464,10 +514,10 @@
       var test = cur ? cur + ' ' + words[i] : words[i];
       if (ctx.measureText(test).width <= maxW || !cur) { cur = test; }
       else { lines.push(cur); cur = words[i]; }
-      if (lines.length >= maxLines) break;
+      if (maxLines && lines.length >= maxLines) break;
     }
-    if (cur && lines.length < maxLines) lines.push(cur);
-    return lines;
+    if (cur && (!maxLines || lines.length < maxLines)) lines.push(cur);
+    return lines.length ? lines : [''];
   }
   function rr(ctx, x, y, w, h, r) {
     r = Math.min(r, w / 2, h / 2);
@@ -479,9 +529,300 @@
     ctx.arcTo(x, y, x + w, y, r);
     ctx.closePath();
   }
-  function drawScorecard(item, lang) {
+  function fitFont(ctx, text, weight, size, family, maxWidth) {
+    var s = size;
+    while (s > 10) { ctx.font = weight + ' ' + s + 'px ' + family; if (ctx.measureText(String(text)).width <= maxWidth) break; s -= 1; }
+    return s;
+  }
+  function fitEllipsis(ctx, text, weight, size, family, maxWidth) {
+    var s = size;
+    ctx.font = weight + ' ' + s + 'px ' + family;
+    while (s > 10 && ctx.measureText(String(text)).width > maxWidth) { s -= 0.5; ctx.font = weight + ' ' + s + 'px ' + family; }
+    var str = String(text);
+    if (ctx.measureText(str).width <= maxWidth) return { text: str, fs: s };
+    while (str.length > 1 && ctx.measureText(str + '…').width > maxWidth) str = str.slice(0, -1);
+    return { text: str.replace(/\s+$/, '') + '…', fs: s };
+  }
+  function spaced(ctx, text, x, y, gap) {
+    if (ctx.letterSpacing !== undefined) { ctx.letterSpacing = gap + 'px'; ctx.fillText(text, x, y); ctx.letterSpacing = '0px'; return; }
+    var cx = x;
+    for (var i = 0; i < text.length; i++) { ctx.fillText(text[i], cx, y); cx += ctx.measureText(text[i]).width + gap; }
+  }
+  function drawPill(ctx, x, y, text, fg, bg, bd, fs, h, pad) {
+    fs = fs || 19; h = h || 36; pad = pad || 13;
+    ctx.font = '800 ' + fs + 'px ' + FONT;
+    var tw = ctx.measureText(text).width, w = tw + pad * 2;
+    rr(ctx, x, y, w, h, h / 2); ctx.fillStyle = bg; ctx.fill(); ctx.strokeStyle = bd; ctx.lineWidth = 1.4; ctx.stroke();
+    ctx.fillStyle = fg; ctx.textAlign = 'left'; ctx.fillText(text, x + pad, y + Math.round(h * 0.66));
+    return w;
+  }
+  function rbHexA(hex, a) {
+    if (!hex || hex.charAt(0) !== '#') return hex;
+    var h = hex.replace('#', '');
+    if (h.length === 3) h = h.charAt(0) + h.charAt(0) + h.charAt(1) + h.charAt(1) + h.charAt(2) + h.charAt(2);
+    var n = parseInt(h, 16);
+    return 'rgba(' + ((n >> 16) & 255) + ',' + ((n >> 8) & 255) + ',' + (n & 255) + ',' + a + ')';
+  }
+  function fmtScoreTxt(v) { var r = Math.round(Number(v) * 10) / 10; return String(r); }
+  function pctCloseTxt(v) { var n = Number(v); if (!isFinite(n)) return '-'; return (n > 0 ? '+' : '') + n.toFixed(Math.abs(n) < 0.1 ? 2 : 1) + '%'; }
+
+  /* Reference range bar on the 1080×1350 scorecard — light version of the main site's drawRangeBar */
+  function drawRangeBar(ctx, item, gc, plan, m, W, PAD, innerW, tt) {
+    var boxX = PAD, boxY = plan.boxY, boxW = innerW, boxH = m.boxH;
+    var k = boxH / 232;
+    function FS(v) { return Math.max(10, Math.round(v * k)); }
+    var rg = item.range;
+    var exitV = Number(rg.low), resV = Number(rg.high), closeV = Number(rg.now);
+    var supMin = Number(rg.support_low), supMax = Number(rg.support_high), supAvg = Number(rg.support_avg);
+    var dom = resV - exitV;
+    if (!isFinite(dom) || Math.abs(dom) < 1e-9) dom = 1;
+    function pos(v) { var p = (Number(v) - exitV) / dom; return isFinite(p) ? Math.max(0, Math.min(1, p)) : 0; }
+    var pLo = pos(supMin), pAvg = pos(supAvg), pHi = pos(supMax), pNow = pos(closeV);
+    function tp(v) { return fmtPrice(v, item.currency, item.decimals); }
+    function relPct(v) { return pctCloseTxt((Number(v) / closeV - 1) * 100); }
+
+    var headBase = boxY + Math.round(boxH * 0.166);
+    var cy = boxY + Math.round(boxH * 0.455);
+    var chipCy = cy + Math.round(boxH * 0.200);
+    var priceBase = cy + Math.round(boxH * 0.360);
+    var subBase = cy + Math.round(boxH * 0.460);
+    var trackH = Math.max(10, Math.round(14 * k));
+    var inset = Math.round(46 * (boxW / 996));
+    var railL = boxX + inset, railR = boxX + boxW - inset;
+    var railW = railR - railL;
+    var nowX = railL + railW * pNow;
+    var exitC = '#E11D48', supC = '#2563EB', resC = '#16A34A', nowC = gc.c;
+
+    /* soft white card */
+    ctx.save();
+    ctx.shadowColor = 'rgba(15,23,42,.12)'; ctx.shadowBlur = Math.round(26 * k); ctx.shadowOffsetY = Math.round(10 * k);
+    rr(ctx, boxX, boxY, boxW, boxH, Math.round(28 * k)); ctx.fillStyle = '#FFFFFF'; ctx.fill();
+    ctx.restore();
+    var bgG = ctx.createLinearGradient(0, boxY, 0, boxY + boxH);
+    bgG.addColorStop(0, '#FFFFFF'); bgG.addColorStop(1, '#F1F5F9');
+    rr(ctx, boxX, boxY, boxW, boxH, Math.round(28 * k)); ctx.fillStyle = bgG; ctx.fill();
+    ctx.save(); rr(ctx, boxX, boxY, boxW, boxH, Math.round(28 * k)); ctx.clip();
+    var hg0 = ctx.createRadialGradient(nowX, cy, 6, nowX, cy, Math.round(300 * k));
+    hg0.addColorStop(0, gc.soft); hg0.addColorStop(1, 'rgba(255,255,255,0)');
+    ctx.fillStyle = hg0; ctx.fillRect(boxX, boxY, boxW, boxH);
+    ctx.restore();
+    rr(ctx, boxX + 0.5, boxY + 0.5, boxW - 1, boxH - 1, Math.round(28 * k));
+    ctx.strokeStyle = '#E2E8F0'; ctx.lineWidth = 1.6; ctx.stroke();
+
+    /* header */
+    var hPad = Math.round(30 * (boxW / 996));
+    var x0 = boxX + hPad, x1 = boxX + boxW - hPad;
+    ctx.save(); ctx.shadowColor = gc.c; ctx.shadowBlur = 8;
+    ctx.beginPath(); ctx.arc(x0 + 4, headBase - Math.round(6 * k), Math.max(3, Math.round(4 * k)), 0, Math.PI * 2);
+    ctx.fillStyle = gc.c; ctx.fill(); ctx.restore();
+    ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+    var titleTxt = tt('rb_title'), kickerTxt = tt('rb_kick'), rangeTxt = tt('rb_range');
+    ctx.fillStyle = '#0F172A'; ctx.font = '900 ' + FS(20) + 'px ' + FONT;
+    ctx.fillText(titleTxt, x0 + 16, headBase);
+    var tw = ctx.measureText(titleTxt).width;
+    ctx.fillStyle = '#94A3B8'; ctx.font = '800 ' + FS(12.5) + 'px ' + MONO;
+    spaced(ctx, kickerTxt, x0 + 16 + tw + 14, headBase - 1, 2.2 * k);
+    ctx.textAlign = 'right'; ctx.fillStyle = '#94A3B8'; ctx.font = '700 ' + FS(15.5) + 'px ' + FONT;
+    ctx.fillText(rangeTxt, x1, headBase);
+
+    /* gradient stops follow the real price ratios */
+    var grad = ctx.createLinearGradient(railL, 0, railR, 0);
+    grad.addColorStop(0, '#FF5C6C');
+    grad.addColorStop(Math.max(0.02, Math.min(pLo * 0.45, pLo - 0.01)), '#FB7185');
+    grad.addColorStop(pLo, '#60A5FA');
+    grad.addColorStop(Math.max(pLo + 0.001, pHi), '#60A5FA');
+    grad.addColorStop(Math.max(pHi + 0.001, pNow), nowC);
+    var t2 = pNow + (1 - pNow) * 0.45;
+    grad.addColorStop(Math.min(0.99, Math.max(pNow + 0.001, t2)), '#86EFAC');
+    grad.addColorStop(1, '#22C55E');
+
+    /* track glow */
+    ctx.save();
+    ctx.filter = 'blur(' + Math.max(8, Math.round(14 * k)) + 'px)';
+    ctx.globalAlpha = 0.30;
+    rr(ctx, railL, cy - trackH, railW, trackH * 2, trackH); ctx.fillStyle = grad; ctx.fill();
+    ctx.restore();
+
+    /* support band */
+    var bx0 = railL + railW * pLo, bx1 = railL + railW * pHi;
+    var bandH = Math.max(24, Math.round(34 * k)), bandY = cy - bandH / 2;
+    rr(ctx, bx0, bandY, bx1 - bx0, bandH, bandH / 2);
+    var bandG = ctx.createLinearGradient(0, bandY, 0, bandY + bandH);
+    bandG.addColorStop(0, 'rgba(96,165,250,.30)'); bandG.addColorStop(1, 'rgba(96,165,250,.12)');
+    ctx.fillStyle = bandG; ctx.fill();
+    rr(ctx, bx0, bandY, bx1 - bx0, bandH, bandH / 2);
+    ctx.strokeStyle = 'rgba(37,99,235,.50)'; ctx.lineWidth = 1.6; ctx.stroke();
+
+    /* track */
+    rr(ctx, railL, cy - trackH / 2, railW, trackH, trackH / 2); ctx.fillStyle = grad; ctx.fill();
+    ctx.save(); rr(ctx, railL, cy - trackH / 2, railW, trackH, trackH / 2); ctx.clip();
+    var hl = ctx.createLinearGradient(0, cy - trackH / 2, 0, cy + trackH / 2);
+    hl.addColorStop(0, 'rgba(255,255,255,.55)'); hl.addColorStop(.45, 'rgba(255,255,255,.06)'); hl.addColorStop(1, 'rgba(15,23,42,.12)');
+    ctx.fillStyle = hl; ctx.fillRect(railL, cy - trackH / 2, railW, trackH); ctx.restore();
+
+    /* dots */
+    function rbDot(cx, r, color, glowCol) {
+      ctx.beginPath(); ctx.arc(cx, cy, r + 3.0, 0, Math.PI * 2); ctx.fillStyle = '#FFFFFF'; ctx.fill();
+      ctx.save(); ctx.shadowColor = glowCol; ctx.shadowBlur = Math.round(14 * k);
+      ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.fillStyle = color; ctx.fill(); ctx.restore();
+    }
+    rbDot(railL, 7.5 * k, exitC, 'rgba(225,29,72,.55)');
+    rbDot(railL + railW * pAvg, 8.5 * k, supC, 'rgba(37,99,235,.55)');
+    rbDot(railR, 7.5 * k, resC, 'rgba(22,163,74,.55)');
+
+    /* NOW pin: halo ring + core */
+    var haloR = Math.round(27 * k);
+    ctx.save();
+    var hg = ctx.createRadialGradient(nowX, cy, 4, nowX, cy, haloR);
+    hg.addColorStop(0, 'rgba(255,255,255,.65)'); hg.addColorStop(.55, gc.glow); hg.addColorStop(1, 'rgba(255,255,255,0)');
+    ctx.beginPath(); ctx.arc(nowX, cy, haloR, 0, Math.PI * 2); ctx.fillStyle = hg; ctx.fill();
+    ctx.shadowColor = gc.glow; ctx.shadowBlur = Math.round(14 * k);
+    ctx.beginPath(); ctx.arc(nowX, cy, Math.round(haloR * 0.78), 0, Math.PI * 2);
+    ctx.globalAlpha = .95; ctx.strokeStyle = gc.c; ctx.lineWidth = 2.2; ctx.stroke();
+    ctx.restore();
+    ctx.beginPath(); ctx.arc(nowX, cy, 15 * k, 0, Math.PI * 2); ctx.fillStyle = '#FFFFFF'; ctx.fill();
+    ctx.save(); ctx.shadowColor = gc.c; ctx.shadowBlur = Math.round(18 * k);
+    var cg = ctx.createLinearGradient(0, cy - 11 * k, 0, cy + 11 * k);
+    cg.addColorStop(0, '#FFFFFF'); cg.addColorStop(.36, gc.b); cg.addColorStop(1, gc.c);
+    ctx.beginPath(); ctx.arc(nowX, cy, 11 * k, 0, Math.PI * 2); ctx.fillStyle = cg; ctx.fill(); ctx.restore();
+
+    /* NOW badge */
+    var badgeH = Math.round(24 * k), badgeFs = FS(13);
+    var spx = 1.6 * k;
+    ctx.font = '800 ' + badgeFs + 'px ' + MONO;
+    var ntw = 0;
+    if (ctx.letterSpacing !== undefined) { ctx.letterSpacing = spx + 'px'; ntw = ctx.measureText('NOW').width; ctx.letterSpacing = '0px'; }
+    else { ntw = ctx.measureText('NOW').width + spx * 2; }
+    var badgeW = ntw + Math.round(24 * k);
+    var badgeX = nowX - badgeW / 2, badgeY = cy - Math.round(33 * k) - badgeH;
+    ctx.save(); ctx.shadowColor = gc.glow; ctx.shadowBlur = Math.round(14 * k);
+    rr(ctx, badgeX, badgeY, badgeW, badgeH, badgeH / 2);
+    var nbg = ctx.createLinearGradient(0, badgeY, 0, badgeY + badgeH);
+    nbg.addColorStop(0, gc.b); nbg.addColorStop(1, gc.c);
+    ctx.fillStyle = nbg; ctx.fill(); ctx.restore();
+    rr(ctx, badgeX + 1, badgeY + 1, badgeW - 2, badgeH - 2, badgeH / 2 - 1);
+    ctx.strokeStyle = 'rgba(255,255,255,.65)'; ctx.lineWidth = 1; ctx.stroke();
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#1F1600';
+    ctx.font = '800 ' + badgeFs + 'px ' + MONO;
+    if (ctx.letterSpacing !== undefined) { ctx.letterSpacing = spx + 'px'; ctx.fillText('NOW', nowX + spx / 2, badgeY + badgeH / 2 + 0.5); ctx.letterSpacing = '0px'; }
+    else { ctx.fillText('NOW', nowX, badgeY + badgeH / 2 + 0.5); }
+    ctx.textBaseline = 'alphabetic';
+
+    /* labels */
+    var singleSup = Math.round(supMin) === Math.round(supMax);
+    var supPrice = singleSup ? tp(supMin) : (tp(supMin) + '~' + tp(supMax));
+    var supSub = singleSup ? relPct(supMin) : tt('rb_avg', { v: tp(supAvg) });
+    var items = [
+      { idx: 0, role: 'exit', align: 'left', anchor: railL, color: exitC, label: tt('rb_exit'), price: tp(exitV), sub: relPct(exitV), subColor: exitC, range: false },
+      { idx: 1, role: 'sup', align: 'center', anchor: railL + railW * pAvg, color: supC, label: tt('rb_sup'), price: supPrice, sub: supSub, subColor: '#64748B', range: !singleSup },
+      { idx: 2, role: 'now', align: 'center', anchor: nowX, color: nowC, label: tt('rb_now'), price: tp(closeV), sub: tt('rb_base'), subColor: '#64748B', range: false },
+      { idx: 3, role: 'res', align: 'right', anchor: railR, color: resC, label: tt('rb_res'), price: tp(resV), sub: relPct(resV), subColor: resC, range: false }
+    ];
+    var chipH = Math.round(21 * k), chipPad = Math.round(8 * k), dotR = Math.max(2, 2.3 * k), dotGap = Math.round(5 * k);
+    var chipFs = FS(14), priceFs = FS(24), rangeFs = FS(19.5), subFs = FS(16);
+    var gap = Math.round(14 * k);
+    function measureRbItems() {
+      items.forEach(function (it) {
+        ctx.font = '800 ' + chipFs + 'px ' + FONT; var cwText = ctx.measureText(it.label).width;
+        it.chipW = chipPad * 2 + dotR * 2 + dotGap + cwText;
+        ctx.font = '900 ' + (it.range ? rangeFs : priceFs) + 'px ' + FONT; it.priceW = ctx.measureText(it.price).width;
+        ctx.font = '700 ' + subFs + 'px ' + FONT; it.subW = ctx.measureText(it.sub).width;
+        it.w = Math.max(it.chipW, it.priceW, it.subW);
+      });
+    }
+    measureRbItems();
+    var totalRbW = 0;
+    items.forEach(function (it) { totalRbW += it.w; });
+    totalRbW += gap * (items.length - 1);
+    if (totalRbW > railW) {
+      var rbSc = Math.max(0.72, (railW / totalRbW) * 0.98);
+      chipFs = Math.max(9, Math.round(chipFs * rbSc)); priceFs = Math.max(10, Math.round(priceFs * rbSc));
+      rangeFs = Math.max(9, Math.round(rangeFs * rbSc)); subFs = Math.max(9, Math.round(subFs * rbSc));
+      gap = Math.max(8, Math.round(gap * rbSc));
+      measureRbItems();
+    }
+    var order = items.slice().sort(function (a, b) { return a.anchor - b.anchor || a.idx - b.idx; });
+    var wantX = order.map(function (it) {
+      if (it.align === 'left') return it.anchor;
+      if (it.align === 'right') return it.anchor - it.w;
+      return it.anchor - it.w / 2;
+    });
+    for (var ii = 0; ii < order.length; ii++) {
+      if (order[ii].align === 'left') order[ii].x = order[ii].anchor;
+      else order[ii].x = ii === 0 ? wantX[ii] : Math.max(wantX[ii], order[ii - 1].x + order[ii - 1].w + gap);
+    }
+    for (var jj = order.length - 1; jj >= 0; jj--) {
+      if (order[jj].align === 'right') order[jj].x = order[jj].anchor - order[jj].w;
+      else if (jj < order.length - 1) order[jj].x = Math.min(order[jj].x, order[jj + 1].x - order[jj].w - gap);
+    }
+    var iNow = 0;
+    for (var q = 0; q < order.length; q++) if (order[q].role === 'now') { iNow = q; break; }
+    if (iNow > 0) {
+      var need = order[iNow].x - wantX[iNow];
+      if (need > 0.3) {
+        var lo = iNow - 1;
+        while (lo >= 0 && order[lo].align !== 'left') lo--;
+        lo += 1;
+        if (lo < iNow) {
+          var leftEdge = lo === 0 ? boxX : (order[lo - 1].x + order[lo - 1].w + gap);
+          var slackPx = order[lo].x - leftEdge;
+          var shift = Math.min(need, Math.max(0, slackPx));
+          if (shift > 0.3) { for (var q2 = lo; q2 <= iNow; q2++) order[q2].x -= shift; }
+        }
+      }
+    }
+    order.forEach(function (it) {
+      var cx = it.x + it.w / 2;
+      var chipX = it.align === 'left' ? it.x : (it.align === 'right' ? it.x + it.w - it.chipW : cx - it.chipW / 2);
+      rr(ctx, chipX, chipCy - chipH / 2, it.chipW, chipH, chipH / 2);
+      ctx.fillStyle = rbHexA(it.color, .10); ctx.fill();
+      ctx.strokeStyle = rbHexA(it.color, .40); ctx.lineWidth = 1.2; ctx.stroke();
+      ctx.save(); ctx.shadowColor = it.color; ctx.shadowBlur = 5;
+      ctx.beginPath(); ctx.arc(chipX + chipPad + dotR, chipCy, dotR, 0, Math.PI * 2); ctx.fillStyle = it.color; ctx.fill(); ctx.restore();
+      ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillStyle = it.color; ctx.font = '800 ' + chipFs + 'px ' + FONT;
+      ctx.fillText(it.label, chipX + chipPad + dotR * 2 + dotGap, chipCy + 1);
+      ctx.textBaseline = 'alphabetic';
+      var pfs = it.range ? rangeFs : priceFs;
+      ctx.font = '900 ' + pfs + 'px ' + FONT; ctx.fillStyle = '#0F172A';
+      var px = it.align === 'left' ? it.x : (it.align === 'right' ? it.x + it.w : cx);
+      ctx.textAlign = it.align === 'left' ? 'left' : (it.align === 'right' ? 'right' : 'center');
+      ctx.fillText(it.price, px, priceBase);
+      ctx.font = '700 ' + subFs + 'px ' + FONT; ctx.fillStyle = it.subColor;
+      ctx.fillText(it.sub, px, subBase);
+    });
+    ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+  }
+
+  function drawUnifiedSection(ctx, m, plan, unis, gc, W, PAD, innerW, tt) {
+    ctx.textAlign = 'left'; ctx.fillStyle = '#94A3B8'; ctx.font = '800 ' + m.axisHeadFs + 'px ' + MONO;
+    spaced(ctx, tt('sec_unified'), PAD, plan.uniHeadY, 2);
+    var KEY = { trend: 'u_trend', flow: 'u_flow', rs: 'u_rs', mom: 'u_mom', val: 'u_val' };
+    unis.forEach(function (u, i) {
+      var ry = plan.uniTop + i * m.uniRowH;
+      var labY = ry + Math.round(m.uniLabelFs * 0.86);
+      var scoreTxt = fmtScoreTxt(u.score);
+      ctx.font = '800 ' + m.uniScoreFs + 'px ' + MONO;
+      var sw = ctx.measureText(scoreTxt).width;
+      ctx.textAlign = 'right'; ctx.fillStyle = '#0F172A'; ctx.font = '800 ' + m.uniScoreFs + 'px ' + MONO;
+      ctx.fillText(scoreTxt, W - PAD, labY);
+      var labFit = fitEllipsis(ctx, tt(KEY[u.key] || u.key), '800', m.uniLabelFs, FONT, Math.max(120, W - PAD - sw - 20 - PAD));
+      ctx.textAlign = 'left'; ctx.fillStyle = '#334155'; ctx.font = '800 ' + labFit.fs + 'px ' + FONT;
+      ctx.fillText(labFit.text, PAD, labY);
+      var barY = ry + Math.round(m.uniLabelFs * 1.2) + 2, bh = m.uniBarH, tw = innerW;
+      rr(ctx, PAD, barY, tw, bh, bh / 2); ctx.fillStyle = '#E2E8F0'; ctx.fill();
+      var frac = Math.max(0, Math.min(1, u.score / 100));
+      if (frac > 0.001) {
+        var fw = Math.max(bh, tw * frac);
+        var fg = ctx.createLinearGradient(PAD, 0, PAD + fw, 0); fg.addColorStop(0, gc.c); fg.addColorStop(1, gc.b);
+        rr(ctx, PAD, barY, fw, bh, bh / 2); ctx.fillStyle = fg; ctx.fill();
+      }
+    });
+  }
+
+  function drawScorecard(item, lang, bullets) {
+    var W = 1080, H = 1350, PAD = 42;
     var cv = document.createElement('canvas');
-    cv.width = 1080; cv.height = 1350;
+    cv.width = W; cv.height = H;
     var ctx = cv.getContext('2d');
     var tt = function (k, vars) {
       var d = I18N[lang] || I18N.en;
@@ -489,189 +830,288 @@
       if (vars) for (var x in vars) s = s.split('{' + x + '}').join(vars[x]);
       return s;
     };
-    var FONT = '-apple-system,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Noto Sans JP","Noto Sans SC",Arial,sans-serif';
-    var gc = GRADE_COLOR[item.grade] || '#0F172A';
-    var gbg = GRADE_BG[item.grade] || '#F1F5F9';
-    // background
-    ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, 0, 1080, 1350);
-    var grd = ctx.createLinearGradient(0, 0, 1080, 500);
-    grd.addColorStop(0, '#FFFDF7'); grd.addColorStop(1, '#F4F7FD');
-    ctx.fillStyle = grd; ctx.fillRect(0, 0, 1080, 470);
-    ctx.strokeStyle = '#E2E8F0'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(0, 470); ctx.lineTo(1080, 470); ctx.stroke();
-    // top blush
-    ctx.fillStyle = 'rgba(201,154,46,.10)'; ctx.beginPath(); ctx.arc(1010, 60, 220, 0, Math.PI * 2); ctx.fill();
-    // header
+    var gc = GC[item.grade] || GC.B;
+    var innerW = W - PAD * 2;
+    var footTop = H - 104;
+    var ind = item.indicators || {};
+    var v8f = (item.v8 && item.v8.features) || {};
+    var cur = item.currency, dec = item.decimals;
+    var scoreTxt = fmtScoreTxt(item.score);
+
+    /* ---- background: clean white with faint grid + grade glow ---- */
+    var bg = ctx.createLinearGradient(0, 0, W, H);
+    bg.addColorStop(0, '#FFFFFF'); bg.addColorStop(.55, '#FFFFFF'); bg.addColorStop(1, '#F8FAFC');
+    ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+    var rgd = ctx.createRadialGradient(W * 0.84, H * 0.10, 20, W * 0.84, H * 0.10, 620);
+    rgd.addColorStop(0, gc.glow); rgd.addColorStop(1, 'rgba(255,255,255,0)');
+    ctx.fillStyle = rgd; ctx.fillRect(0, 0, W, H);
+    ctx.strokeStyle = 'rgba(15,23,42,.03)'; ctx.lineWidth = 1;
+    for (var gx = PAD; gx < W; gx += 64) { ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, H); ctx.stroke(); }
+    for (var gy = 0; gy < H; gy += 64) { ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(W, gy); ctx.stroke(); }
     ctx.textBaseline = 'alphabetic';
-    ctx.fillStyle = '#0F172A'; ctx.font = '900 30px ' + FONT;
-    ctx.fillText('STOCKTIER', 60, 96);
-    var wST = ctx.measureText('STOCKTIER').width;
-    ctx.fillStyle = '#E7C35C'; rr(ctx, 60 + wST + 14, 66, 74, 36, 10); ctx.fill();
-    ctx.fillStyle = '#3B2B05'; ctx.font = '900 20px ' + FONT; ctx.fillText('ETF', 60 + wST + 14 + 20, 91);
-    ctx.fillStyle = '#94A3B8'; ctx.font = '800 22px ' + FONT; ctx.textAlign = 'right';
-    ctx.fillText('SCORECARD · ' + item.base_date, 1020, 94);
-    ctx.textAlign = 'left';
-    // ticker + name
-    ctx.fillStyle = '#0F172A'; ctx.font = '900 76px ' + FONT;
-    ctx.fillText(item.ticker, 60, 218);
-    var tw = ctx.measureText(item.ticker).width;
-    ctx.font = '800 22px ' + FONT; ctx.fillStyle = '#64748B';
-    ctx.fillText(groupLabel(item.group) + ' · ' + catLabel(item.cat), 60 + tw + 24, 214);
-    ctx.fillStyle = '#475569'; ctx.font = '600 27px ' + FONT;
-    var nameLines = wrapLines(ctx, item.name, 960, 2);
-    for (var i = 0; i < nameLines.length; i++) ctx.fillText(nameLines[i], 60, 258 + i * 34);
-    // grade badge
-    var by = 320;
-    ctx.fillStyle = gbg; rr(ctx, 60, by, 148, 148, 30); ctx.fill();
-    ctx.strokeStyle = gc; ctx.lineWidth = 4; rr(ctx, 60, by, 148, 148, 30); ctx.stroke();
-    ctx.fillStyle = gc; ctx.font = '900 104px ' + FONT; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    ctx.fillText(item.grade, 60 + 74, by + 78);
-    ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
-    // ring
-    var cx = 916, cy = by + 74, r = 80;
-    ctx.lineWidth = 18; ctx.strokeStyle = '#E8EDF5'; ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.stroke();
-    ctx.lineWidth = 18; ctx.lineCap = 'round'; ctx.strokeStyle = gc; ctx.beginPath();
-    ctx.arc(cx, cy, r, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * Math.max(0, Math.min(100, item.score)) / 100); ctx.stroke();
-    ctx.fillStyle = '#0F172A'; ctx.font = '900 52px ' + FONT; ctx.textAlign = 'center';
-    ctx.fillText(String(item.score), cx, cy + 10);
-    ctx.fillStyle = '#94A3B8'; ctx.font = '800 17px ' + FONT; ctx.fillText('/ 100', cx, cy + 40);
-    ctx.textAlign = 'left';
-    // auxiliary text near badge (score delta + tier word)
-    ctx.fillStyle = '#64748B'; ctx.font = '800 24px ' + FONT;
-    ctx.fillText('v8 TrendFlow ' + (lang === 'ko' ? '변형 A' : lang === 'ja' ? '変形A' : lang === 'zh' ? '变体A' : lang === 'id' ? 'varian A' : 'variant A') + ' · 95:5', 238, by + 52);
-    ctx.fillStyle = '#0F172A'; ctx.font = '900 34px ' + FONT;
-    ctx.fillText(groupLabel(item.group), 238, by + 98);
-    ctx.fillStyle = '#64748B'; ctx.font = '700 22px ' + FONT;
-    if (item.prev) ctx.fillText('T-1 ' + item.prev.grade + ' ' + item.prev.score + ' → ' + item.score + (item.prev.delta >= 0 ? ' (+' : ' (') + item.prev.delta + ')', 238, by + 134);
-    // badges row
-    var badges = (item.badges || []);
-    if (badges.length) {
-      var bx = 60, byy = 492;
-      ctx.font = '800 19px ' + FONT;
-      for (var b = 0; b < badges.length; b++) {
-        var bl = badgeLabel(badges[b]);
-        var bw = ctx.measureText(bl).width + 28;
-        if (bx + bw > 1020) break;
-        var bgcol = badges[b] === 'bond_relative' ? '#E2EBFF' : badges[b] === 'commodity_risk' ? '#FFF4E0' : badges[b] === 'captured' ? '#FCF3D9' : '#FCE4E7';
-        var fgcol = badges[b] === 'bond_relative' ? '#2356C9' : badges[b] === 'commodity_risk' ? '#B45309' : badges[b] === 'captured' ? '#A97A0E' : '#BE3243';
-        ctx.fillStyle = bgcol; rr(ctx, bx, byy, bw, 34, 10); ctx.fill();
-        ctx.fillStyle = fgcol; ctx.fillText(bl, bx + 14, byy + 24);
-        bx += bw + 8;
+
+    /* ---- content strings ---- */
+    var nameTxt = String(item.ticker);
+    var longName = String(item.name || '');
+    var catTxt = catLabel(item.cat), grpTxt = groupLabel(item.group);
+    var pills = [];
+    pills.push([grpTxt, '#475569', '#F1F5F9', '#E2E8F0']);
+    if (catTxt && catTxt !== grpTxt) pills.push([catTxt, gc.d, gc.l2, rbHexA(gc.c, 0.55)]);
+    (item.badges || []).forEach(function (b) {
+      if (b === 'bond_relative') pills.push([badgeLabel(b), '#2356C9', '#EAF1FF', '#B9CDFF']);
+      else if (b === 'commodity_risk') pills.push([badgeLabel(b), '#B45309', '#FFF4E0', '#FBD7A2']);
+      else if (b === 'captured') pills.push([badgeLabel(b), '#A97A0E', '#FEF7DC', '#E8C768']);
+      else pills.push([badgeLabel(b), '#BE3243', '#FDE8EB', '#F2B8C0']);
+    });
+    if (ind.atr_pct != null) {
+      var av = Number(ind.atr_pct);
+      var vl = av >= 6 ? 'high' : (av >= 3 ? 'medium' : 'low');
+      if (vl === 'high') pills.push([tt('vol_high') + ' · ATR ' + av.toFixed(1) + '%', '#BE3243', '#FDE8EB', '#F2B8C0']);
+      else if (vl === 'medium') pills.push([tt('vol_med') + ' · ATR ' + av.toFixed(1) + '%', '#A16207', '#FEF7DC', '#E8C768']);
+      else pills.push([tt('vol_low') + ' · ATR ' + av.toFixed(1) + '%', '#0C8A67', '#E3F8F0', '#9ADBC5']);
+    }
+    if (item.prev && item.prev.grade && item.prev.grade !== item.grade) {
+      var gR = { S: 3, A: 2, B: 1, C: 0 };
+      var mUp = (gR[item.grade] || 0) > (gR[item.prev.grade] || 0);
+      pills.push([tt('card_prev') + ' ' + item.prev.grade + ' → ' + item.grade, mUp ? (lang === 'en' ? '#16A34A' : '#E11D48') : (lang === 'en' ? '#DC2626' : '#2563EB'), '#F8FAFC', '#E2E8F0']);
+    }
+
+    /* ---- key points ---- */
+    var tags = PT_TAGS[lang] || PT_TAGS.en;
+    var pointDefs = [];
+    (bullets || []).forEach(function (b, i) {
+      var txt = b[lang] || b.en || b.ko || '';
+      if (txt) pointDefs.push({ tag: tags[i] || ('#' + (i + 1)), text: txt });
+    });
+    var unis = item.unified || [];
+
+    /* ---- metrics: t = 0 generous .. 1 compact ---- */
+    function metrics(t, ex) {
+      ex = ex || {};
+      function I(a, b) { return Math.round(a + (b - a) * t); }
+      function F(a, b) { return a + (b - a) * t; }
+      return {
+        bs: I(156, 148), by: 104, bRad: I(32, 30), gradeFs: I(112, 104), tierFs: I(15, 14), tierGap: 5,
+        GR: I(74, 66), ring: I(16, 14), scoreFs: I(48, 42), capFs: I(18, 16), asOfFs: I(23, 20), asOfPad: I(32, 28),
+        railGap: I(24, 20),
+        nameFs: I(64, 58), pillFs: I(20, 19), pillH: I(38, 36), pillStep: I(44, 42), pillY: I(194, 192),
+        priceFs: I(58, 52), chgFs: I(27, 25), prevFs: I(21, 20), priceGap: I(50, 46), prevGap: I(28, 28), topPad: I(54, 46),
+        boxH: I(232, 200), boxGap: I(18, 16),
+        noteFs: I(20, 19),
+        axisHeadFs: I(18, 17),
+        uniLabelFs: I(25, 21), uniScoreFs: I(26, 22), uniBarH: I(15, 12), uniRowH: I(64, 50),
+        pointFs: F(22, 20), pointLh: F(28, 25), pointTagGap: 12,
+        g1: I(22, 8) + (ex.g1 || 0), g2: I(20, 10) + (ex.g2 || 0), g3: I(44, 12) + (ex.g3 || 0), g3b: I(14, 6) + (ex.g3b || 0),
+        g4: I(28, 14) + (ex.g4 || 0), g4b: I(10, 4) + (ex.g4b || 0), gItem: I(11, 3) + (ex.gItem || 0)
+      };
+    }
+    function layout(m, clampToFoot) {
+      var p = { m: m };
+      p.gaugeOuter = m.GR + m.ring / 2;
+      p.cx = W - PAD - p.gaugeOuter;
+      p.rx = p.cx - p.gaugeOuter - m.railGap - m.bs;
+      p.lw = p.rx - PAD - 28;
+      p.asOfY = m.by + m.bs + m.asOfPad;
+
+      p.nameSize = fitFont(ctx, nameTxt, '900', m.nameFs, FONT, p.lw);
+
+      ctx.font = '800 ' + m.pillFs + 'px ' + FONT;
+      p.pillPad = Math.max(12, Math.round(m.pillFs * 0.65));
+      var px = PAD, py = m.pillY, rowsN = 1, pillPos = [];
+      pills.forEach(function (pl) {
+        var w = ctx.measureText(pl[0]).width + p.pillPad * 2;
+        if (px + w > PAD + p.lw && px > PAD) { px = PAD; py += m.pillStep; rowsN += 1; }
+        pillPos.push({ x: px, y: py, w: w, p: pl });
+        px += w + 8;
+      });
+      p.pillPos = pillPos; p.pillRows = rowsN;
+      p.pillsBottom = m.pillY + (rowsN - 1) * m.pillStep + m.pillH;
+      p.priceY = Math.round(p.pillsBottom + m.priceGap);
+      p.prevY = Math.round(p.priceY + m.prevGap);
+      p.topEnd = Math.round(Math.max(p.priceY + m.topPad, p.asOfY + 14));
+
+      p.boxY = p.topEnd + Math.round(m.g1);
+      p.boxBottom = p.boxY + m.boxH;
+
+      p.noteY = p.boxBottom + Math.round(m.g2);
+      p.noteSize = fitFont(ctx, tt('rb_info'), '600', m.noteFs, FONT, innerW);
+      var yc = p.noteY + Math.round(m.noteFs * 0.34);
+
+      p.uniHeadY = Math.round(yc + m.g3);
+      p.uniTop = Math.round(p.uniHeadY + m.g3b);
+      p.uniBottom = p.uniTop + unis.length * m.uniRowH;
+
+      p.pointsHeadY = Math.round(p.uniBottom + m.g4);
+      var y = Math.round(p.pointsHeadY + m.g4b);
+      p.pointsTop = y;
+      p.points = [];
+      for (var i = 0; i < pointDefs.length; i++) {
+        var ph = pointDefs[i];
+        ctx.font = '900 ' + m.pointFs + 'px ' + FONT;
+        var tagW = ctx.measureText(ph.tag).width + m.pointTagGap;
+        ctx.font = '500 ' + m.pointFs + 'px ' + FONT;
+        var lines = wrapLines(ctx, ph.text, innerW - tagW);
+        if (lines.length > 5) { lines = lines.slice(0, 5); lines[4] = lines[4].replace(/\s*\S$/, '') + '…'; }
+        if (clampToFoot) {
+          var room = Math.floor((footTop - 8 - (y + m.pointFs)) / m.pointLh) + 1;
+          if (room < 1) break;
+          if (lines.length > room) { lines = lines.slice(0, room); lines[room - 1] = lines[room - 1].replace(/\s*\S$/, '') + '…'; }
+        }
+        p.points.push({ tag: ph.tag, tagW: tagW, lines: lines, y: y });
+        y = Math.round(y + lines.length * m.pointLh + m.gItem);
+      }
+      var lastPt = p.points[p.points.length - 1];
+      if (lastPt) p.bottom = Math.round(lastPt.y + (lastPt.lines.length - 1) * m.pointLh + m.pointFs * 1.22);
+      else p.bottom = Math.round(p.pointsHeadY + m.axisHeadFs);
+      return p;
+    }
+    function spreadExtras(slack) {
+      var nI = pointDefs.length;
+      var capMap = { g1: 22, g2: 8, g3: 32, g3b: 10, g4: 30, g4b: 10, gItem: nI > 1 ? 12 * (nI - 1) : 0 };
+      var ex = {}, rem = slack, open = Object.keys(capMap).filter(function (k) { return capMap[k] > 0; });
+      for (var it = 0; it < 5 && rem > 0.5 && open.length; it++) {
+        var capSum = 0;
+        open.forEach(function (k) { capSum += capMap[k] - (ex[k] || 0); });
+        if (capSum <= 0.5) break;
+        var add = Math.min(rem, capSum), ratio = add / capSum;
+        open.forEach(function (k) { ex[k] = (ex[k] || 0) + (capMap[k] - (ex[k] || 0)) * ratio; });
+        rem -= add;
+        open = open.filter(function (k) { return (ex[k] || 0) < capMap[k] - 0.5; });
+      }
+      return {
+        g1: ex.g1 || 0, g2: ex.g2 || 0, g3: ex.g3 || 0, g3b: ex.g3b || 0, g4: ex.g4 || 0, g4b: ex.g4b || 0,
+        gItem: (nI > 1 && ex.gItem) ? ex.gItem / (nI - 1) : 0
+      };
+    }
+
+    var TARGET_END = 44, MIN_END = 30;
+    var plan = layout(metrics(0, null));
+    if (plan.bottom <= footTop - TARGET_END) {
+      var slack = (footTop - TARGET_END) - plan.bottom;
+      if (slack > 1) plan = layout(metrics(0, spreadExtras(slack)));
+    } else if (plan.bottom > footTop - MIN_END) {
+      for (var tt2 = 0.02; tt2 <= 1.0001; tt2 += 0.02) {
+        var pt = layout(metrics(tt2, null));
+        plan = pt;
+        if (pt.bottom <= footTop - MIN_END) break;
       }
     }
-    // range bar block
-    var ry = 548, rh = 246;
-    ctx.fillStyle = '#F8FAFC'; rr(ctx, 54, ry, 972, rh, 26); ctx.fill();
-    ctx.strokeStyle = '#E2E8F0'; ctx.lineWidth = 2; rr(ctx, 54, ry, 972, rh, 26); ctx.stroke();
-    ctx.fillStyle = '#94A3B8'; ctx.font = '900 17px ' + FONT;
-    ctx.fillText('REFERENCE RANGE', 84, ry + 40);
-    ctx.fillStyle = '#0F172A'; ctx.font = '900 24px ' + FONT;
-    ctx.fillText(tt('rb_title'), 84 + 190, ry + 41);
-    ctx.fillStyle = '#94A3B8'; ctx.font = '800 17px ' + FONT; ctx.textAlign = 'right';
-    ctx.fillText(tt('rb_note'), 996, ry + 40);
-    ctx.textAlign = 'left';
-    // rail
-    var rl = 96, rr2 = 984, railY = ry + 96, railW = rr2 - rl;
-    var gg = rbGeom(item);
-    function X(p) { return rl + railW * p / 100; }
-    var rg = item.range;
-    var grad = ctx.createLinearGradient(rl, 0, rr2, 0);
-    grad.addColorStop(0, '#F6CBD2'); grad.addColorStop(0.32, '#DCE6FF'); grad.addColorStop(0.5, '#EEF2F8'); grad.addColorStop(0.7, '#DCE6FF'); grad.addColorStop(1, '#D7F1E7');
-    ctx.fillStyle = grad; rr(ctx, rl, railY - 7, railW, 14, 7); ctx.fill();
-    ctx.strokeStyle = 'rgba(148,163,184,.4)'; ctx.lineWidth = 1.5; rr(ctx, rl, railY - 7, railW, 14, 7); ctx.stroke();
-    // support zone
-    var zx1 = X(gg.pSL), zx2 = X(gg.pSH);
-    ctx.fillStyle = 'rgba(37,86,201,.16)'; rr(ctx, zx1, railY - 19, Math.max(6, zx2 - zx1), 38, 10); ctx.fill();
-    ctx.strokeStyle = 'rgba(37,86,201,.55)'; ctx.lineWidth = 2; rr(ctx, zx1, railY - 19, Math.max(6, zx2 - zx1), 38, 10); ctx.stroke();
-    // pins
-    ctx.fillStyle = '#D0455A'; ctx.fillRect(X(gg.pExit) - 1.5, railY - 16, 3, 32);
-    ctx.fillStyle = '#15803D'; ctx.fillRect(X(gg.pRes) - 1.5, railY - 16, 3, 32);
-    ctx.beginPath(); ctx.arc(X(gg.pNow), railY, 11, 0, Math.PI * 2); ctx.fillStyle = '#FFFFFF'; ctx.fill();
-    ctx.beginPath(); ctx.arc(X(gg.pNow), railY, 8.5, 0, Math.PI * 2); ctx.fillStyle = '#0F172A'; ctx.fill();
-    // labels (4 columns, collision-free using simple lanes)
-    var dec = item.decimals, cur = item.currency;
-    function pr(x) { return cur === 'KRW' ? fmtNum(x, 0) + (lang === 'ko' ? '원' : '') : '$' + fmtNum(x, dec); }
-    function relpc(x) { var v = (x / rg.now - 1) * 100; return (v > 0 ? '+' : '') + v.toFixed(1) + '%'; }
-    var cols = [
-      { role: 'exit', x: X(gg.pExit), align: 'left', k: tt('rb_exit'), v: pr(rg.low), s: relpc(rg.low), c: '#C13A50' },
-      { role: 'sup', x: (X(gg.pSL) + X(gg.pSH)) / 2, align: 'center', k: tt('rb_sup'), v: cur === 'KRW' ? (fmtNum(rg.support_low, 0) + '~' + fmtNum(rg.support_high, 0)) : (pr(rg.support_low) + '~' + pr(rg.support_high)), s: tt('rb_avg', { v: pr((rg.support_low + rg.support_high) / 2) }), c: '#2356C9' },
-      { role: 'now', x: X(gg.pNow), align: 'center', k: tt('rb_now'), v: pr(rg.now), s: tt('rb_base'), c: '#0F172A' },
-      { role: 'res', x: X(gg.pRes), align: 'right', k: tt('rb_res'), v: pr(rg.high), s: relpc(rg.high), c: '#147A3B' }
-    ];
-    var boxes = [];
-    for (var q = 0; q < cols.length; q++) {
-      ctx.font = '900 26px ' + FONT;
-      var vw = ctx.measureText(cols[q].v).width;
-      ctx.font = '900 17px ' + FONT;
-      var kw = ctx.measureText(cols[q].k).width;
-      ctx.font = '800 18px ' + FONT;
-      var sw = ctx.measureText(cols[q].s).width;
-      var wdt = Math.max(vw, kw, sw) + 8;
-      var left = cols[q].align === 'left' ? cols[q].x : cols[q].align === 'right' ? cols[q].x - wdt : cols[q].x - wdt / 2;
-      boxes.push({ w: wdt, left: left, col: cols[q] });
+    if (plan.bottom > footTop - 6) plan = layout(plan.m, true);
+    var m = plan.m;
+
+    /* ---- header ---- */
+    rr(ctx, PAD, 36, 34, 34, 9); ctx.fillStyle = '#FACC15'; ctx.fill();
+    ctx.fillStyle = '#1F1600';
+    rr(ctx, PAD + 5, 55, 5, 10, 1.5); ctx.fill(); rr(ctx, PAD + 14.5, 48, 5, 17, 1.5); ctx.fill(); rr(ctx, PAD + 24, 41, 5, 24, 1.5); ctx.fill();
+    ctx.textAlign = 'left'; ctx.fillStyle = '#0F172A'; ctx.font = '900 25px ' + FONT;
+    ctx.fillText('STOCKTIER', PAD + 46, 63);
+    var wStock = ctx.measureText('STOCKTIER').width;
+    ctx.fillStyle = '#A16207'; ctx.font = '900 17px ' + MONO;
+    spaced(ctx, 'ETF', PAD + 46 + wStock + 12, 62, 2.5);
+    ctx.textAlign = 'right'; ctx.fillStyle = '#64748B'; ctx.font = '700 22px ' + MONO;
+    ctx.fillText((cur === 'KRW' ? 'KR' : 'US') + ' · ' + item.ticker, W - PAD, 63);
+    ctx.strokeStyle = '#E2E8F0'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(PAD, 88); ctx.lineTo(W - PAD, 88); ctx.stroke();
+
+    /* ---- right rail: 3D grade badge + thick score ring ---- */
+    var bs = m.bs, bx = plan.rx, by = m.by;
+    ctx.save(); ctx.shadowColor = gc.glow; ctx.shadowBlur = 36; ctx.shadowOffsetY = 10;
+    rr(ctx, bx, by, bs, bs, m.bRad); ctx.fillStyle = gc.l2; ctx.fill(); ctx.restore();
+    var bgr = ctx.createLinearGradient(bx, by, bx + bs, by + bs);
+    bgr.addColorStop(0, gc.l1); bgr.addColorStop(.55, gc.l2); bgr.addColorStop(1, rbHexA(gc.c, 0.22));
+    rr(ctx, bx, by, bs, bs, m.bRad); ctx.fillStyle = bgr; ctx.fill();
+    var hgr = ctx.createRadialGradient(bx + bs * 0.3, by + bs * 0.02, 4, bx + bs * 0.3, by + bs * 0.02, bs * 0.95);
+    hgr.addColorStop(0, 'rgba(255,255,255,.95)'); hgr.addColorStop(.42, 'rgba(255,255,255,.35)'); hgr.addColorStop(1, 'rgba(255,255,255,0)');
+    rr(ctx, bx, by, bs, bs, m.bRad); ctx.fillStyle = hgr; ctx.fill();
+    rr(ctx, bx + 2, by + 2, bs - 4, bs - 4, m.bRad - 2); ctx.strokeStyle = gc.c; ctx.lineWidth = 3.2; ctx.stroke();
+    var lg = ctx.createLinearGradient(0, by + 16, 0, by + bs - 18);
+    lg.addColorStop(0, gc.b); lg.addColorStop(.46, gc.c); lg.addColorStop(1, gc.d);
+    ctx.save(); ctx.textAlign = 'center'; ctx.font = '900 ' + m.gradeFs + 'px ' + FONT; ctx.shadowColor = gc.glow; ctx.shadowBlur = 16; ctx.fillStyle = lg;
+    ctx.fillText(item.grade, bx + bs / 2, by + bs - Math.round(bs * 0.21)); ctx.restore();
+    ctx.textAlign = 'center'; ctx.fillStyle = gc.d; ctx.font = '800 ' + m.tierFs + 'px ' + MONO;
+    spaced(ctx, 'TIER', bx + bs / 2 - Math.round(m.tierFs * 1.35), by + bs - Math.round(bs * 0.08), m.tierGap);
+
+    var cx = plan.cx, cy = by + bs / 2, GR = m.GR;
+    ctx.lineWidth = m.ring; ctx.lineCap = 'butt'; ctx.strokeStyle = '#E2E8F0';
+    ctx.beginPath(); ctx.arc(cx, cy, GR, 0, Math.PI * 2); ctx.stroke();
+    var frac = Math.max(0, Math.min(100, item.score)) / 100;
+    ctx.save(); ctx.shadowColor = gc.glow; ctx.shadowBlur = 12; ctx.strokeStyle = gc.c; ctx.lineCap = 'round'; ctx.lineWidth = m.ring;
+    if (frac > 0) { ctx.beginPath(); ctx.arc(cx, cy, GR, -Math.PI / 2, -Math.PI / 2 + frac * Math.PI * 2); ctx.stroke(); }
+    ctx.restore();
+    var scoreY = cy + Math.round(m.scoreFs * 0.21);
+    ctx.textAlign = 'center'; ctx.fillStyle = '#0F172A'; ctx.font = '800 ' + m.scoreFs + 'px ' + MONO; ctx.fillText(scoreTxt, cx, scoreY);
+    ctx.fillStyle = '#94A3B8'; ctx.font = '700 ' + m.capFs + 'px ' + MONO; ctx.fillText('/ 100', cx, scoreY + Math.round(m.capFs * 1.3));
+    ctx.textAlign = 'right'; ctx.fillStyle = '#94A3B8'; ctx.font = '700 ' + m.asOfFs + 'px ' + MONO;
+    ctx.fillText(tt('as_of') + ' ' + item.base_date, W - PAD, plan.asOfY);
+
+    /* ---- left column ---- */
+    var lx = PAD;
+    ctx.textAlign = 'left'; ctx.fillStyle = '#0F172A';
+    ctx.font = '900 ' + plan.nameSize + 'px ' + FONT; ctx.fillText(nameTxt, lx, 172);
+    var twName = ctx.measureText(nameTxt).width;
+    var nameRoom = plan.lw - twName - 18;
+    if (nameRoom > 90 && longName) {
+      var lnFit = fitEllipsis(ctx, longName, '700', 23, FONT, nameRoom);
+      ctx.fillStyle = '#64748B'; ctx.font = '700 ' + lnFit.fs + 'px ' + FONT;
+      ctx.fillText(lnFit.text, lx + twName + 18, 166);
     }
-    boxes.sort(function (a, b) { return a.left - b.left; });
-    for (var a1 = 0; a1 < boxes.length; a1++) { if (boxes[a1].left < 70) boxes[a1].left = 70; if (a1 > 0 && boxes[a1].left < boxes[a1 - 1].left + boxes[a1 - 1].w + 10) boxes[a1].left = boxes[a1 - 1].left + boxes[a1 - 1].w + 10; }
-    for (var a2 = boxes.length - 1; a2 >= 0; a2--) { if (boxes[a2].left + boxes[a2].w > 1010) boxes[a2].left = 1010 - boxes[a2].w; if (a2 < boxes.length - 1 && boxes[a2].left + boxes[a2].w > boxes[a2 + 1].left - 10) boxes[a2].left = boxes[a2 + 1].left - 10 - boxes[a2].w; }
-    for (var a3 = 0; a3 < boxes.length; a3++) {
-      var bb = boxes[a3], cc = bb.col;
-      var ly = ry + 148;
+    plan.pillPos.forEach(function (q) { drawPill(ctx, q.x, q.y, q.p[0], q.p[1], q.p[2], q.p[3], m.pillFs, m.pillH, plan.pillPad); });
+    ctx.textAlign = 'left'; ctx.fillStyle = '#0F172A';
+    var priceTxt = fmtPrice(item.close, cur, dec);
+    ctx.font = '900 ' + m.priceFs + 'px ' + MONO; ctx.fillText(priceTxt, lx, plan.priceY);
+    var pw = ctx.measureText(priceTxt).width;
+    var chgV = Number(item.change_pct);
+    var upCol = (lang === 'en') ? '#16A34A' : '#E11D48';
+    var dnCol = (lang === 'en') ? '#DC2626' : '#2563EB';
+    ctx.font = '800 ' + m.chgFs + 'px ' + FONT;
+    ctx.fillStyle = chgV > 0 ? upCol : (chgV < 0 ? dnCol : '#94A3B8');
+    ctx.fillText((chgV > 0 ? '▲' : (chgV < 0 ? '▼' : '')) + ' ' + fmtPct(chgV), lx + pw + 14, plan.priceY - Math.round(m.priceFs * 0.06));
+    ctx.fillStyle = '#64748B'; ctx.font = '600 ' + m.prevFs + 'px ' + FONT;
+    if (item.prev_close != null) {
+      var chgAbs = item.change == null ? null : Number(item.change);
+      var chgStr = chgAbs == null ? '' : (' (' + (chgAbs > 0 ? '+' : (chgAbs < 0 ? '-' : '')) + fmtPrice(Math.abs(chgAbs), cur, dec) + ')');
+      ctx.fillText(tt('prev_close') + ' ' + fmtPrice(item.prev_close, cur, dec) + chgStr, lx, plan.prevY);
+    }
+
+    var topEnd = plan.topEnd;
+    ctx.strokeStyle = '#E2E8F0'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(PAD, topEnd); ctx.lineTo(W - PAD, topEnd); ctx.stroke();
+
+    /* ---- reference range bar ---- */
+    drawRangeBar(ctx, item, gc, plan, m, W, PAD, innerW, tt);
+    ctx.textAlign = 'left';
+    ctx.fillStyle = '#64748B'; ctx.font = '600 ' + plan.noteSize + 'px ' + FONT;
+    ctx.fillText(tt('rb_info'), PAD, plan.noteY);
+
+    /* ---- 5 unified score bars ---- */
+    drawUnifiedSection(ctx, m, plan, unis, gc, W, PAD, innerW, tt);
+
+    /* ---- key points ---- */
+    ctx.fillStyle = '#94A3B8'; ctx.font = '800 ' + m.axisHeadFs + 'px ' + MONO; spaced(ctx, tt('sec_points'), PAD, plan.pointsHeadY, 2);
+    plan.points.forEach(function (pt) {
       ctx.textAlign = 'left';
-      ctx.fillStyle = cc.c; ctx.font = '900 17px ' + FONT; ctx.fillText(cc.k, bb.left, ly);
-      ctx.fillStyle = '#0F172A'; ctx.font = '900 26px ' + FONT; ctx.fillText(cc.v, bb.left, ly + 32);
-      ctx.fillStyle = '#94A3B8'; ctx.font = '800 18px ' + FONT; ctx.fillText(cc.s, bb.left, ly + 56);
-    }
+      ctx.font = '900 ' + m.pointFs + 'px ' + FONT; ctx.fillStyle = gc.c;
+      ctx.fillText(pt.tag, PAD, pt.y + m.pointFs);
+      ctx.fillStyle = '#334155'; ctx.font = '500 ' + m.pointFs + 'px ' + FONT;
+      for (var li = 0; li < pt.lines.length; li++) ctx.fillText(pt.lines[li], PAD + pt.tagW, pt.y + m.pointFs + li * m.pointLh);
+    });
     ctx.textAlign = 'left';
-    // unified bars
-    var uy = 828;
-    ctx.fillStyle = '#0F172A'; ctx.font = '900 24px ' + FONT; ctx.fillText(tt('sec_unified'), 60, uy);
-    ctx.fillStyle = '#94A3B8'; ctx.font = '800 17px ' + FONT; ctx.textAlign = 'right'; ctx.fillText(tt('sec_unified_note'), 1020, uy); ctx.textAlign = 'left';
-    var uni = item.unified || [];
-    var ax = { trend: 'u_trend', flow: 'u_flow', rs: 'u_rs', mom: 'u_mom', val: 'u_val' };
-    for (var u = 0; u < uni.length; u++) {
-      var yy = uy + 34 + u * 66;
-      var isAux = (u >= 2);
-      ctx.fillStyle = '#334155'; ctx.font = '800 21px ' + FONT; ctx.fillText(tt(ax[uni[u].key]), 60, yy + 18);
-      ctx.fillStyle = '#94A3B8'; ctx.font = '800 16px ' + FONT; ctx.textAlign = 'right'; ctx.fillText(uni[u].weight + '%', 928, yy + 18);
-      ctx.fillStyle = '#0F172A'; ctx.font = '900 25px ' + FONT; ctx.textAlign = 'right'; ctx.fillText(uni[u].score.toFixed(1), 1020, yy + 22); ctx.textAlign = 'left';
-      ctx.fillStyle = '#EDF1F6'; rr(ctx, 60, yy + 30, 860, 13, 6.5); ctx.fill();
-      var fw = Math.max(8, 860 * Math.max(0, Math.min(100, uni[u].score)) / 100);
-      var bgr = ctx.createLinearGradient(60, 0, 60 + fw, 0);
-      if (isAux) { bgr.addColorStop(0, '#F2D387'); bgr.addColorStop(1, '#C6962A'); }
-      else { bgr.addColorStop(0, '#A9BEF2'); bgr.addColorStop(1, '#3E6BDE'); }
-      ctx.fillStyle = bgr; rr(ctx, 60, yy + 30, fw, 13, 6.5); ctx.fill();
-    }
-    // metrics boxes
-    var my = 1218;
-    var feeTxt = fmtFee(item.expense_ratio), dyTxt = item.dividend_yield == null ? '—' : Number(item.dividend_yield).toFixed(2) + '%';
-    var posTxt = item.v8 && item.v8.features && item.v8.features.pos250 != null ? Number(item.v8.features.pos250).toFixed(0) + '%' : '—';
-    var rsiTxt = item.indicators && item.indicators.rsi != null ? Number(item.indicators.rsi).toFixed(1) : '—';
-    var mets = [
-      { k: tt('m_fee'), v: feeTxt, s: '' },
-      { k: tt('m_div'), v: dyTxt, s: '' },
-      { k: tt('m_pos250'), v: posTxt, s: (item.v8 && item.v8.features && item.v8.features.abv200 === 1 ? tt('m_above') : tt('m_below')) + ' 200D' },
-      { k: tt('m_rsi'), v: rsiTxt, s: 'ATR ' + (item.indicators && item.indicators.atr_pct != null ? Number(item.indicators.atr_pct).toFixed(1) + '%' : '—') }
-    ];
-    var mw = 230, mgap = 17;
-    for (var k = 0; k < mets.length; k++) {
-      var mx = 60 + k * (mw + mgap);
-      ctx.fillStyle = '#F8FAFC'; rr(ctx, mx, my, mw, 82, 16); ctx.fill();
-      ctx.strokeStyle = '#E2E8F0'; ctx.lineWidth = 1.5; rr(ctx, mx, my, mw, 82, 16); ctx.stroke();
-      ctx.fillStyle = '#94A3B8'; ctx.font = '800 15px ' + FONT; ctx.fillText(mets[k].k, mx + 14, my + 26);
-      ctx.fillStyle = '#0F172A'; ctx.font = '900 26px ' + FONT; ctx.fillText(mets[k].v, mx + 14, my + 58);
-      if (mets[k].s) { ctx.fillStyle = '#94A3B8'; ctx.font = '700 13px ' + FONT; ctx.textAlign = 'right'; ctx.fillText(mets[k].s, mx + mw - 12, my + 58); ctx.textAlign = 'left'; }
-    }
-    // footer
-    ctx.fillStyle = '#E2E8F0'; ctx.fillRect(60, 1318, 960, 1.5);
-    ctx.fillStyle = '#94A3B8'; ctx.font = '800 17px ' + FONT;
-    ctx.fillText('stocktierglobal.com/etf/' + (item.market === 'US' ? 'us' : 'kr') + '/' + item.ticker + '/', 60, 1344);
-    ctx.textAlign = 'right';
-    var dl = (I18N[lang] || I18N.en).disclaimer || '';
-    ctx.fillText(lang === 'ko' ? '정량 참고 지표 · 투자 자문 아님' : lang === 'ja' ? '定量参考値・投資助言ではありません' : lang === 'zh' ? '量化参考值 · 不构成投资建议' : lang === 'id' ? 'Referensi kuantitatif · bukan nasihat investasi' : 'Quantitative reference · not investment advice', 1020, 1344);
+
+    /* ---- footer ---- */
+    ctx.strokeStyle = '#E2E8F0'; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.moveTo(PAD, footTop + 2); ctx.lineTo(W - PAD, footTop + 2); ctx.stroke();
+    ctx.fillStyle = '#94A3B8'; ctx.font = '500 17px ' + FONT;
+    var disc = wrapLines(ctx, tt('card_disc'), innerW);
+    disc.slice(0, 2).forEach(function (ln, i) { ctx.fillText(ln, PAD, footTop + 28 + i * 22); });
+    ctx.font = '800 16px ' + MONO;
+    ctx.textAlign = 'left'; ctx.fillStyle = '#0F172A'; ctx.fillText('STOCKTIER', PAD, H - 24);
+    var wb = ctx.measureText('STOCKTIER').width;
+    ctx.fillStyle = '#A16207'; ctx.fillText('ETF', PAD + wb + 8, H - 24);
+    var wg = ctx.measureText('ETF').width;
+    ctx.fillStyle = '#94A3B8'; ctx.fillText(' · stocktierglobal.com/etf · X @Stocktierglobal', PAD + wb + wg + 8, H - 24);
+    ctx.fillStyle = '#94A3B8'; ctx.textAlign = 'right'; ctx.fillText(tt('as_of') + ' ' + item.base_date, W - PAD, H - 24);
     ctx.textAlign = 'left';
     return cv;
   }
 
-  /* ================= toast ================= */
+  /* ================= toast / ga ================= */
   var toastTimer = null;
   function toast(msg) {
     var el = document.getElementById('etfToast');
@@ -693,6 +1133,8 @@
 
   /* ================= home app ================= */
   var HOME = null;
+  var TAB_LABELS = { US: 'US', KR: 'KR', JP: 'JP', HK: 'HK', TW: 'TW', IN: 'IN', CA: 'CA', AU: 'AU', EU: 'EU', ID: 'ID' };
+  function gRank(g) { return ({ S: 3, A: 2, B: 1, C: 0 })[g] || 0; }
   function initHome() {
     HOME = { data: {}, boot: cfg(), state: { market: 'US', grade: 'all', group: 'all', q: '', sort: 'score' }, loadToken: 0 };
     try {
@@ -701,23 +1143,44 @@
       else { var sm = localStorage.getItem('etf_market'); if (sm === 'KR' || sm === 'US') HOME.state.market = sm; }
     } catch (e) {}
     var $ = function (id) { return document.getElementById(id); };
-    var qEl = $('etfQ'), sortEl = $('etfSort');
-    if (qEl) qEl.addEventListener('input', function () { HOME.state.q = this.value || ''; renderList(); });
+    var qEl = $('etfQ'), sortEl = $('etfSort'), clearBtn = $('searchClear');
+    if (qEl) qEl.addEventListener('input', function () {
+      HOME.state.q = this.value || '';
+      if (clearBtn) clearBtn.classList.toggle('show', !!HOME.state.q);
+      renderList();
+    });
+    if (clearBtn) clearBtn.addEventListener('click', function () {
+      if (qEl) { qEl.value = ''; qEl.focus(); }
+      HOME.state.q = ''; clearBtn.classList.remove('show'); renderList();
+    });
     if (sortEl) sortEl.addEventListener('change', function () { HOME.state.sort = this.value; renderList(); });
     var seg = $('gradeSeg');
     if (seg) seg.addEventListener('click', function (ev) {
       var b = ev.target.closest('[data-grade]'); if (!b) return;
-      HOME.state.grade = b.getAttribute('data-grade'); renderList();
+      HOME.state.grade = b.getAttribute('data-grade'); renderChips(); renderList();
     });
     wireLangButtons();
-    document.addEventListener('etf-lang', function () { renderHomeChrome(); if (HOME.data[HOME.state.market]) renderMarket(); });
-    window.addEventListener('resize', function () {});
+    document.addEventListener('etf-lang', function () {
+      renderHomeChrome();
+      if (HOME.data[HOME.state.market]) renderMarket();
+    });
     renderHomeChrome();
     loadMarket(HOME.state.market, true);
   }
-  var TAB_LABELS = { US: 'US', KR: 'KR', JP: 'JP', HK: 'HK', TW: 'TW', IN: 'IN', CA: 'CA', AU: 'AU', EU: 'EU', ID: 'ID' };
+  function renderChips() {
+    var seg = document.getElementById('gradeSeg'); if (!seg) return;
+    var d = HOME.data[HOME.state.market];
+    var stocks = (d && d.stocks) || [];
+    var counts = { all: stocks.length, S: 0, A: 0, B: 0, C: 0 };
+    stocks.forEach(function (s) { if (counts[s.grade] != null) counts[s.grade]++; });
+    var gs = ['all', 'S', 'A', 'B', 'C'];
+    seg.innerHTML = gs.map(function (g) {
+      var on = HOME.state.grade === g;
+      return '<button type="button" class="chip' + (g !== 'all' ? ' g-' + g : '') + '" data-grade="' + g + '" aria-pressed="' + (on ? 'true' : 'false') + '">' +
+        (g !== 'all' ? '<span class="dot" aria-hidden="true"></span>' : '') + esc(g === 'all' ? t('grade_all') : g) + ' <span class="n">' + counts[g] + '</span></button>';
+    }).join('');
+  }
   function renderHomeChrome() {
-    var b = HOME.boot || cfg();
     var $ = function (id) { return document.getElementById(id); };
     document.title = t('hero_title') + ' — Stocktier ETF';
     var set = function (id, txt) { var e = $(id); if (e) e.textContent = txt; };
@@ -726,26 +1189,21 @@
     set('hLead', t('hero_lead'));
     var m = $('hMeta');
     if (m) {
-      var d = HOME.data[HOME.state.market] ? HOME.data[HOME.state.market].meta : null;
-      var asof = d ? t('asof', { d: d.base_date, t: (d.generated_label || '').replace(' KST', '') }) : '';
       m.innerHTML = '<span class="pill gold"><b>' + esc(t('pill_universe')) + '</b></span>' +
         '<span class="pill"><b>' + esc(t('pill_model')) + '</b></span>' +
         '<span class="pill">' + esc(t('pill_rel')) + '</span>' +
-        '<span class="pill">' + esc(t('pill_horizon')) + '</span>' +
-        (asof ? '<span class="pill" id="asofPill">' + esc(asof) + '</span>' : '');
+        '<span class="pill">' + esc(t('pill_horizon')) + '</span>';
     }
+    // as-of line
+    var d = HOME.data[HOME.state.market] ? HOME.data[HOME.state.market].meta : null;
+    set('asOf', d ? t('asof', { d: d.base_date, t: (d.generated_label || '').replace(' KST', '') }) : '');
     // static labels
-    var sl = { idxTitle: 'idx_title', distTitle: 'dist_title', moversTitle: 'movers_title', nlEyebrow: 'nl_eyebrow', nlTitle: 'nl_title', nlDesc: 'nl_desc', nlNote: 'nl_note', discTitle: 'disclaimer', footData: 'foot_data' };
-    for (var k in sl) { var e2 = $(k); if (e2) e2.textContent = t(sl[k]); }
-    if ($('etfQ')) $('etfQ').placeholder = t('search_ph');
-    if ($('nlBtn')) $('nlBtn').textContent = t('nl_btn');
-    if ($('nlEmail')) $('nlEmail').placeholder = t('nl_ph');
-    if ($('footTr')) $('footTr').textContent = t('nav_track');
-    if ($('footBoard')) $('footBoard').textContent = t('nav_board');
-    if ($('navBoard')) $('navBoard').textContent = t('nav_board');
-    if ($('navTrack')) $('navTrack').textContent = t('nav_track');
-    if ($('navMain')) $('navMain').textContent = t('nav_main');
-    // tabs
+    if ($('etfQ')) {
+      $('etfQ').placeholder = t('search_ph'); $('etfQ').setAttribute('aria-label', t('search_ph'));
+    }
+    if ($('searchClear')) $('searchClear').setAttribute('aria-label', t('search_clear'));
+    if ($('etfSort')) $('etfSort').setAttribute('aria-label', t('sort_score'));
+    // country switch (main site .country-switch)
     var tabsEl = $('mkTabs');
     if (tabsEl) {
       var boot = cfg();
@@ -754,14 +1212,15 @@
       var html = '';
       for (var i = 0; i < tabs.length; i++) {
         var mk = tabs[i]; var on = active.indexOf(mk) >= 0;
-        if (on) html += '<button type="button" class="mk-tab' + (HOME.state.market === mk ? ' active' : '') + '" data-mk="' + mk + '">' + flagHTML(mk) + '<span>' + esc(TAB_LABELS[mk] || mk) + '</span></button>';
-        else html += '<button type="button" class="mk-tab off" disabled>' + flagHTML(mk) + '<span>' + esc(TAB_LABELS[mk] || mk) + '</span><span class="soon">' + esc(t('tab_soon')) + '</span></button>';
+        if (on) html += '<button type="button" data-mk="' + mk + '" aria-pressed="' + (HOME.state.market === mk ? 'true' : 'false') + '"><span class="flag" aria-hidden="true">' + flagHTML(mk) + '</span>' + esc(TAB_LABELS[mk] || mk) + '</button>';
+        else html += '<button type="button" class="off" disabled aria-pressed="false" title="' + esc(t('tab_soon')) + '"><span class="flag" aria-hidden="true">' + flagHTML(mk) + '</span>' + esc(TAB_LABELS[mk] || mk) + '</button>';
       }
       tabsEl.innerHTML = html;
       var btn = tabsEl.querySelectorAll('[data-mk]');
       for (var j = 0; j < btn.length; j++) btn[j].addEventListener('click', function () {
         var mk = this.getAttribute('data-mk'); if (mk === HOME.state.market) return;
         HOME.state.market = mk; HOME.state.grade = 'all'; HOME.state.group = 'all'; HOME.state.q = ''; if ($('etfQ')) $('etfQ').value = '';
+        if ($('searchClear')) $('searchClear').classList.remove('show');
         try { localStorage.setItem('etf_market', mk); history.replaceState(null, '', location.pathname + '?market=' + mk.toLowerCase()); } catch (e) {}
         gtagEvent('switch_market', { market: mk });
         renderHomeChrome();
@@ -772,14 +1231,10 @@
     var sEl = $('etfSort');
     if (sEl) {
       var opts = [['score', 'sort_score'], ['aum', 'sort_aum'], ['change', 'sort_change'], ['name', 'sort_name']];
-      var cur = HOME.state.sort; sEl.innerHTML = opts.map(function (o) { return '<option value="' + o[0] + '"' + (o[0] === cur ? ' selected' : '') + '>' + esc(t(o[1])) + '</option>'; }).join('');
+      var cur = HOME.state.sort;
+      sEl.innerHTML = opts.map(function (o) { return '<option value="' + o[0] + '"' + (o[0] === cur ? ' selected' : '') + '>' + esc(t(o[1])) + '</option>'; }).join('');
     }
-    // grade seg
-    var seg = $('gradeSeg');
-    if (seg) {
-      var gs = ['all', 'S', 'A', 'B', 'C'];
-      seg.innerHTML = gs.map(function (g) { return '<button type="button" data-grade="' + g + '" class="' + (HOME.state.grade === g ? 'on' : '') + '">' + esc(g === 'all' ? t('grade_all') : g) + '</button>'; }).join('');
-    }
+    renderChips();
   }
   function loadMarket(mk, first) {
     if (HOME.data[mk]) { renderMarket(); return; }
@@ -794,52 +1249,88 @@
   function renderMarket() {
     var d = HOME.data[HOME.state.market]; if (!d) return;
     var $ = function (id) { return document.getElementById(id); };
-    // indices
+    var meta = d.meta || {};
+    // as-of
+    var asOf = $('asOf');
+    if (asOf) asOf.textContent = t('asof', { d: meta.base_date || '', t: (meta.generated_label || '').replace(' KST', '') });
+    // index bar (main site .index-bar / .index-box)
     var ix = $('idxGrid');
-    if (ix) ix.innerHTML = (d.indices || []).map(function (x) {
-      var ch = x.change_pct == null ? '' : '<span class="ch ' + (x.change_pct > 0 ? 'up' : x.change_pct < 0 ? 'down' : 'flat') + '">' + fmtPct(x.change_pct) + '</span>';
-      return '<div class="idx-card">' + gradeBadge(x.grade) + '<div class="ix-body"><div class="nm">' + esc(LANG === 'ko' ? (x.name_ko || x.name) : x.name) + '</div>' +
-        '<div class="val">' + fmtNum(x.close, 2) + ch + '</div></div></div>';
-    }).join('');
-    // group chips
-    var gc = $('grpChips');
-    if (gc) {
-      var counts = d.meta.group_counts || {};
+    if (ix) {
+      var idxs = d.indices || [];
+      ix.className = 'index-bar' + (idxs.length === 1 ? ' n1' : (idxs.length === 2 ? ' n2' : ''));
+      ix.innerHTML = idxs.map(function (x) {
+        var g = (x.grade === 'S' || x.grade === 'A' || x.grade === 'B' || x.grade === 'C') ? x.grade : null;
+        var tip = (x.score != null ? Number(x.score).toFixed(1) + ' ' + t('pts') + ' · ' : '') + t('idx_grade');
+        var gb = g ? '<span class="ix-grade ' + g + '" title="' + esc(tip) + '" aria-label="' + esc(tip) + '">' + g + '</span>' : '';
+        var cp = x.change_pct;
+        var chg = cp == null ? '' : '<span class="ix-chg ' + (cp > 0 ? 'up' : cp < 0 ? 'down' : 'flat') + '">' + (cp > 0 ? '▲' : cp < 0 ? '▼' : '') + ' ' + fmtPct(cp) + '</span>';
+        return '<div class="index-box"><span class="ix-name-row"><span class="ix-name">' + esc(LANG === 'ko' ? (x.name_ko || x.name) : x.name) + '</span>' + gb + '</span>' +
+          '<span class="ix-close mono">' + fmtNum(x.close, 2) + '</span>' + chg + '</div>';
+      }).join('');
+    }
+    // group (asset class) chips
+    var gcEl = $('grpChips');
+    if (gcEl) {
+      var counts = meta.group_counts || {};
       var stocks = d.stocks || [];
       var gd = {};
       stocks.forEach(function (s) { (gd[s.group] = gd[s.group] || { S: 0, A: 0, B: 0, C: 0 })[s.grade]++; });
       var groups = Object.keys(counts);
-      var html = '<button type="button" class="grp-chip' + (HOME.state.group === 'all' ? ' on' : '') + '" data-group="all"><span>' + esc(t('grp_all')) + '</span><span class="cnt">' + stocks.length + '</span></button>';
-      var colors = { S: '#D4A730', A: '#2FB894', B: '#4E7BE8', C: '#DE6B79' };
+      var html = '<button type="button" class="grp-chip" data-group="all" aria-pressed="' + (HOME.state.group === 'all' ? 'true' : 'false') + '"><span>' + esc(t('grp_all')) + '</span><span class="cnt">' + stocks.length + '</span></button>';
+      var colors = { S: 'var(--g-S)', A: 'var(--g-A)', B: 'var(--g-B)', C: 'var(--g-C)' };
       groups.forEach(function (g) {
         var dd = gd[g] || {};
         var dots = ['S', 'A', 'B', 'C'].map(function (k) { return dd[k] ? '<i style="background:' + colors[k] + '" title="' + k + ' ' + dd[k] + '"></i>' : ''; }).join('');
-        html += '<button type="button" class="grp-chip' + (HOME.state.group === g ? ' on' : '') + '" data-group="' + esc(g) + '"><span>' + esc(groupLabel(g)) + '</span><span class="cnt">' + (counts[g] || 0) + '</span><span class="dots">' + dots + '</span></button>';
+        html += '<button type="button" class="grp-chip" data-group="' + esc(g) + '" aria-pressed="' + (HOME.state.group === g ? 'true' : 'false') + '"><span>' + esc(groupLabel(g)) + '</span><span class="cnt">' + (counts[g] || 0) + '</span><span class="dots" aria-hidden="true">' + dots + '</span></button>';
       });
-      gc.innerHTML = html;
-      var btns = gc.querySelectorAll('[data-group]');
+      gcEl.innerHTML = html;
+      var btns = gcEl.querySelectorAll('[data-group]');
       for (var i = 0; i < btns.length; i++) btns[i].addEventListener('click', function () { HOME.state.group = this.getAttribute('data-group'); renderMarket(); });
     }
-    // distribution
+    // tier distribution strip (main site markup)
     var db = $('distBox');
     if (db) {
-      var dd2 = d.meta.distribution || {};
-      var tot = (dd2.S || 0) + (dd2.A || 0) + (dd2.B || 0) + (dd2.C || 0) || 1;
-      var bar = ['S', 'A', 'B', 'C'].map(function (g) { return '<span class="d' + g + '" style="width:' + ((dd2[g] || 0) / tot * 100).toFixed(2) + '%"></span>'; }).join('');
-      var leg = ['S', 'A', 'B', 'C'].map(function (g) { return '<span>' + gradeBadge(g) + ' ' + g + '<b>' + (dd2[g] || 0) + '</b></span>'; }).join('');
-      db.innerHTML = '<div class="dist-head">' + esc(t('dist_title')) + '<span>' + esc(t('dist_note')) + '</span></div><div class="dist-bar">' + bar + '</div><div class="dist-legend">' + leg + '</div>';
+      var dd2 = meta.distribution || {};
+      var tot = 0; ['S', 'A', 'B', 'C'].forEach(function (g) { tot += Number(dd2[g] || 0); });
+      var bar = ['S', 'A', 'B', 'C'].map(function (g) { var n = Number(dd2[g] || 0); return (tot && n) ? '<i class="dg-' + g + '" style="width:' + (n / tot * 100).toFixed(2) + '%"></i>' : ''; }).join('');
+      var leg = ['S', 'A', 'B', 'C'].map(function (g) { var n = Number(dd2[g] || 0); return '<span class="dg-' + g + '"><b>' + g + '</b> ' + n + (tot ? ' <em>' + Math.round(n / tot * 100) + '%</em>' : '') + '</span>'; }).join('');
+      db.innerHTML = '<span class="dist-lab">' + esc(t('dist_title')) + '</span><span class="dist-bar" aria-hidden="true">' + bar + '</span><span class="dist-cnts">' + leg + '</span>';
     }
-    // movers
+    // tier movers (main site .movers / .mrow / .mchip)
     var mb = $('moversBox');
     if (mb) {
       var mv = d.tier_movers || [];
-      var head = '<div class="movers-head">' + esc(t('movers_title')) + ' <small>' + esc(t('movers_sub')) + ' · ' + mv.length + '</small></div>';
-      if (!mv.length) mb.innerHTML = head + '<div class="movers-row"><span class="pill">' + esc(t('movers_empty')) + '</span></div>';
-      else mb.innerHTML = head + '<div class="movers-row">' + mv.slice(0, 40).map(function (x) {
-        var href = (HOME.state.market === 'US' ? 'us/' : 'kr/') + encodeURIComponent(x.ticker) + '/';
-        return '<a class="mv ' + x.direction + '" href="' + href + '"><span class="arr">' + (x.direction === 'up' ? '▲' : '▼') + '</span>' + gradeBadge(x.prev_tier) + '<span class="dn">→</span>' + gradeBadge(x.tier) + '<b>' + esc(x.ticker) + '</b><span class="dn">' + fmtPctP(x.score_delta) + '</span></a>';
-      }).join('') + '</div>';
+      var up = mv.filter(function (x) { return x.direction === 'up'; }).length, down = mv.length - up;
+      var head = '<div class="section-head" title="' + esc(t('movers_sub')) + '"><h2>' + esc(t('movers_title')) + '</h2><span class="sub">' + esc(t('movers_short')) + '</span>' +
+        '<span class="cnt">' + (mv.length ? '▲ ' + esc(t('movers_up')) + ' <b>' + up + '</b> · ▼ ' + esc(t('movers_down')) + ' <i>' + down + '</i>' : '') + '</span></div>';
+      if (!mv.length) mb.innerHTML = head + '<div class="movers-empty">' + esc(t('movers_empty')) + '</div>';
+      else {
+        var groups2 = [], map = {};
+        mv.forEach(function (x) {
+          var key = x.direction + ':' + x.prev_tier + '>' + x.tier;
+          if (!map[key]) { map[key] = { key: key, direction: x.direction, from: x.prev_tier, to: x.tier, items: [] }; groups2.push(map[key]); }
+          map[key].items.push(x);
+        });
+        groups2.forEach(function (g) { g.items.sort(function (a, b) { return (b.score_delta || 0) - (a.score_delta || 0) || (a.ticker < b.ticker ? -1 : 1); }); });
+        groups2.sort(function (a, b) {
+          if (a.direction !== b.direction) return a.direction === 'up' ? -1 : 1;
+          if (a.direction === 'up') { if (gRank(b.to) !== gRank(a.to)) return gRank(b.to) - gRank(a.to); return gRank(a.from) - gRank(b.from); }
+          if (gRank(b.from) !== gRank(a.from)) return gRank(b.from) - gRank(a.from);
+          return gRank(b.to) - gRank(a.to);
+        });
+        var rows = groups2.map(function (g) {
+          var u = g.direction === 'up';
+          var chips = g.items.map(function (x) {
+            var href = (HOME.state.market === 'US' ? 'us/' : 'kr/') + encodeURIComponent(x.ticker) + '/';
+            var dlt = Number(x.score_delta);
+            return '<a class="mchip" href="' + href + '" title="' + esc(x.name + ' · ' + x.prev_tier + '→' + x.tier) + '"><b>' + esc(x.ticker) + '</b><em>' + (dlt > 0 ? '+' : '') + dlt.toFixed(1) + '</em></a>';
+          }).join('');
+          return '<div class="mrow ' + g.direction + '"><span class="mrow-lab"><i class="ar" aria-hidden="true">' + (u ? '▲' : '▼') + '</i><b class="gt ' + g.from + '">' + g.from + '</b><span class="to" aria-hidden="true">→</span><b class="gt ' + g.to + '">' + g.to + '</b></span><span class="mrow-chips">' + chips + '</span></div>';
+        }).join('');
+        mb.innerHTML = head + '<div class="movers">' + rows + '</div>';
+      }
     }
+    renderChips();
     renderList();
   }
   function renderList() {
@@ -853,13 +1344,11 @@
       return true;
     });
     if (st.sort === 'aum') list.sort(function (a, b) { return (b.aum || 0) - (a.aum || 0); });
-    else if (st.sort === 'change') list.sort(function (a, b) { return (b.change_pct || -999) - (a.change_pct || -999); });
+    else if (st.sort === 'change') list.sort(function (a, b) { return (b.change_pct == null ? -999 : b.change_pct) - (a.change_pct == null ? -999 : a.change_pct); });
     else if (st.sort === 'name') list.sort(function (a, b) { return a.ticker < b.ticker ? -1 : a.ticker > b.ticker ? 1 : 0; });
     else list.sort(function (a, b) { return (b.score || 0) - (a.score || 0) || (b.aum || 0) - (a.aum || 0); });
     var rl = document.getElementById('resultLine');
-    if (rl) rl.textContent = (list.length === (d.stocks || []).length) ? t('result_all', { n: list.length }) : t('result_shown', { n: list.length }) + ' / ' + (d.stocks || []).length;
-    var seg = document.getElementById('gradeSeg');
-    if (seg) Array.prototype.forEach.call(seg.children, function (b) { b.className = (b.getAttribute('data-grade') === st.grade ? 'on' : ''); });
+    if (rl) rl.textContent = (list.length === (d.stocks || []).length) ? t('result_all', { n: list.length }) : t('result_shown', { n: list.length });
     var grid = document.getElementById('grid');
     if (!grid) return;
     if (!list.length) { grid.innerHTML = '<div class="empty-note">' + esc(t('no_result')) + '</div>'; return; }
@@ -867,36 +1356,73 @@
   }
   function cardHTML(s) {
     var href = (s.market === 'US' ? 'us/' : 'kr/') + encodeURIComponent(s.ticker) + '/';
-    var pc = s.change_pct == null ? '' : '<span class="chg ' + (s.change_pct > 0 ? 'up' : s.change_pct < 0 ? 'down' : 'flat') + '"><span>' + fmtPct(s.change_pct) + '</span></span>';
+    var chg = s.change_pct == null ? '' : '<span class="chg ' + (s.change_pct > 0 ? 'up' : s.change_pct < 0 ? 'down' : 'flat') + '">' + fmtPct(s.change_pct) + '</span>';
     var bars = (s.unified || []).map(function (u, i) { return '<i class="f' + i + '"><span style="width:' + Math.max(3, Math.min(100, u.score)).toFixed(0) + '%"></span></i>'; }).join('');
     var bd = (s.badges || []).map(function (b) { return '<span class="badge ' + badgeClass(b) + '">' + esc(badgeLabel(b)) + '</span>'; }).join('');
-    return '<a class="card g-' + esc(s.grade) + '" href="' + href + '" data-ticker="' + esc(s.ticker) + '">' +
+    return '<a class="tile-card g-' + esc(s.grade) + '" href="' + href + '" data-ticker="' + esc(s.ticker) + '">' +
       '<div class="card-top">' + gradeBadge(s.grade) + '<span class="tk">' + esc(s.ticker) + '</span><span class="cat">' + esc(catLabel(s.cat)) + '</span></div>' +
       '<div class="card-name">' + esc(s.name) + '</div>' +
-      '<div class="card-mid"><div><div class="price">' + fmtPrice(s.close, s.currency, s.decimals) + '</div>' + pc + '</div>' +
+      '<div class="card-mid"><div><div class="price">' + fmtPrice(s.close, s.currency, s.decimals) + '</div>' + chg + '</div>' +
       '<div class="score-wrap"><span class="score">' + Number(s.score).toFixed(1) + '<small>' + esc(t('pts')) + '</small></span></div></div>' +
-      '<div class="ufive">' + bars + '</div>' +
+      '<div class="ufive" aria-hidden="true">' + bars + '</div>' +
       (bd ? '<div class="badges">' + bd + '</div>' : '') +
     '</a>';
   }
 
   /* ================= detail page ================= */
+  function readWatch() { try { return JSON.parse(localStorage.getItem('etf_watch') || '[]'); } catch (e) { return []; } }
+  function saveWatch(a) { try { localStorage.setItem('etf_watch', JSON.stringify(a)); } catch (e) {} }
   function initDetail() {
     var el = document.getElementById('etf-item');
     var item = null;
     try { item = JSON.parse(el.textContent); } catch (e) {}
     if (!item) return;
+    var ptsEl = document.getElementById('etf-points');
+    var bullets = [];
+    try { bullets = JSON.parse(ptsEl.textContent); } catch (e) {}
     wireLangButtons();
+    var dlang = document.getElementById('detailLang');
+    function syncShare() {
+      var sx = document.getElementById('shareXBtn'); if (!sx) return;
+      var url = location.origin + location.pathname;
+      var txt = t('share_text', { name: item.name, ticker: item.ticker, grade: item.grade, score: fmtScoreTxt(item.score), fee: fmtFee(item.expense_ratio), dy: (item.dividend_yield == null ? '—' : Number(item.dividend_yield).toFixed(2) + '%') });
+      sx.href = 'https://x.com/intent/post?text=' + encodeURIComponent(txt) + '&url=' + encodeURIComponent(url);
+    }
+    function relayout() { layoutRangeBars(); setTimeout(function () { layoutRangeBars(); }, 40); }
+    function syncLangUi() {
+      if (dlang) dlang.value = LANG;
+      syncShare();
+      relayout();
+    }
     layoutRangeBars();
-    var re = function () { setTimeout(function () { layoutRangeBars(); }, 30); };
-    window.addEventListener('resize', re);
-    document.addEventListener('etf-lang', function () { re(); });
+    window.addEventListener('resize', relayout);
+    document.addEventListener('etf-lang', syncLangUi);
     if (document.fonts && document.fonts.ready && document.fonts.ready.then) document.fonts.ready.then(function () { layoutRangeBars(); });
-    gtagEvent('view_stock', { market: item.market, ticker: item.ticker });
+    if (dlang) dlang.addEventListener('change', function () { applyLang(this.value); });
+    // watchlist star
+    var star = document.getElementById('detailStar');
+    var wk = item.market + ':' + item.ticker;
+    function syncStar() {
+      if (!star) return;
+      var on = readWatch().indexOf(wk) >= 0;
+      star.textContent = on ? '★' : '☆';
+      star.setAttribute('aria-pressed', on ? 'true' : 'false');
+      star.title = t('watch');
+      star.setAttribute('aria-label', t('watch') + ' — ' + item.ticker);
+    }
+    if (star) star.addEventListener('click', function () {
+      var arr = readWatch(); var i = arr.indexOf(wk); var wasOn = i >= 0;
+      if (wasOn) { arr.splice(i, 1); toast(t('watch_off')); } else { arr.push(wk); toast(t('watch_on')); }
+      saveWatch(arr); syncStar();
+      gtagEvent('watch_toggle', { ticker: item.ticker, market: item.market, on: !wasOn });
+    });
+    syncStar();
+    syncLangUi();
+    gtagEvent('view_stock', { market: item.market, ticker: item.ticker, grade: item.grade });
     var saveBtn = document.getElementById('saveBtn');
     if (saveBtn) saveBtn.addEventListener('click', function () {
       try {
-        var cv = drawScorecard(item, LANG);
+        var cv = drawScorecard(item, LANG, bullets);
         cv.toBlob(function (blob) {
           if (!blob) { toast(t('save_fail')); return; }
           var a = document.createElement('a');
@@ -909,14 +1435,8 @@
         }, 'image/png');
       } catch (e) { toast(t('save_fail')); }
     });
-    var shareBtn = document.getElementById('shareBtn');
-    if (shareBtn) shareBtn.addEventListener('click', function () {
-      var url = location.origin + location.pathname;
-      var txt = t('share_text', { name: item.name, ticker: item.ticker, grade: item.grade, score: item.score, fee: fmtFee(item.expense_ratio), dy: (item.dividend_yield == null ? '—' : Number(item.dividend_yield).toFixed(2) + '%') });
-      var u = 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(txt) + '&url=' + encodeURIComponent(url);
-      window.open(u, '_blank', 'noopener');
-      gtagEvent('share_link', { method: 'x', ticker: item.ticker });
-    });
+    var shareX = document.getElementById('shareXBtn');
+    if (shareX) shareX.addEventListener('click', function () { gtagEvent('share_link', { method: 'x', ticker: item.ticker }); });
     var copyBtn = document.getElementById('copyBtn');
     if (copyBtn) copyBtn.addEventListener('click', function () {
       var url = location.origin + location.pathname;
@@ -938,7 +1458,7 @@
     function renderTabs() {
       var tabs = $('trTabs'); if (!tabs) return;
       var defs = [['grades', 'tr_tab_grades'], ['group', 'tr_tab_group'], ['open', 'tr_tab_open'], ['closed', 'tr_tab_closed']];
-      tabs.innerHTML = defs.map(function (d) { return '<button type="button" class="tr-tab' + (state.tab === d[0] ? ' on' : '') + '" data-tab="' + d[0] + '">' + esc(t(d[1])) + '</button>'; }).join('');
+      tabs.innerHTML = defs.map(function (d) { return '<button type="button" class="tr-tab' + (state.tab === d[0] ? ' on' : '') + '" data-tab="' + d[0] + '" aria-pressed="' + (state.tab === d[0] ? 'true' : 'false') + '">' + esc(t(d[1])) + '</button>'; }).join('');
       Array.prototype.forEach.call(tabs.querySelectorAll('[data-tab]'), function (b) { b.addEventListener('click', function () { state.tab = this.getAttribute('data-tab'); state.page = 0; renderTabs(); renderPanel(); }); });
     }
     function renderPanel() {
@@ -961,7 +1481,7 @@
         : ['tr_col_date', 'tr_col_ticker', 'tr_col_name', 'tr_col_group', 'tr_col_grade', 'tr_col_entry', 'tr_col_exit', 'tr_col_ret'];
       var th = cols.map(function (c) { return '<th>' + esc(t(c)) + '</th>'; }).join('');
       var body = pageRows.map(function (r) {
-        var href = '/' + 'etf/' + r.market.toLowerCase() + '/' + encodeURIComponent(r.ticker) + '/';
+        var href = '/etf/' + r.market.toLowerCase() + '/' + encodeURIComponent(r.ticker) + '/';
         var tds = [];
         if (state.tab === 'open') {
           tds = ['<td>' + esc(r.date) + '</td>', '<td><a href="' + href + '"><b>' + esc(r.ticker) + '</b></a></td>', '<td>' + esc(r.name) + '</td>', '<td>' + esc(groupLabel(r.group)) + '</td>', '<td>' + gradeBadge(r.grade) + '</td>',

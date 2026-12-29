@@ -40,50 +40,57 @@
 <script defer src="/etf/assets/etf.js"></script>
 <script id="etf-boot" type="application/json">{"labels":{"group":{"us_equity":{"ko":"미국주식","en":"US Equity","ja":"米国株式","zh":"美国股票","id":"Saham AS"},"foreign_equity":{"ko":"해외주식","en":"International Equity","ja":"海外株式","zh":"海外股票","id":"Saham Internasional"},"bond":{"ko":"채권형","en":"Bonds","ja":"債券","zh":"债券","id":"Obligasi"},"commodity":{"ko":"원자재형","en":"Commodities","ja":"コモディティ","zh":"商品","id":"Komoditas"},"us_leverage":{"ko":"레버리지·인버스","en":"Leveraged · Inverse","ja":"レバレッジ・インバース","zh":"杠杆·反向","id":"Leveraged · Inverse"},"kr_equity":{"ko":"한국주식형","en":"Korea Equity","ja":"韓国株式","zh":"韩国股票","id":"Saham Korea"},"kr_bond":{"ko":"채권·파킹","en":"Bonds · Cash","ja":"債券・待機","zh":"债券·现金","id":"Obligasi · Tunai"},"kr_commodity":{"ko":"원자재","en":"Commodities","ja":"コモディティ","zh":"商品","id":"Komoditas"},"kr_leverage":{"ko":"레버리지·인버스","en":"Leveraged · Inverse","ja":"レバレッジ・インバース","zh":"杠杆·反向","id":"Leveraged · Inverse"}},"cat":{"index":{"ko":"지수","en":"Index","ja":"指数","zh":"指数","id":"Indeks"},"dividend":{"ko":"배당","en":"Dividend","ja":"配当","zh":"股息","id":"Dividen"},"factor":{"ko":"팩터","en":"Factor","ja":"ファクター","zh":"因子","id":"Faktor"},"sector":{"ko":"섹터","en":"Sector","ja":"セクター","zh":"行业","id":"Sektor"},"theme":{"ko":"테마","en":"Theme","ja":"テーマ","zh":"主题","id":"Tema"},"intl":{"ko":"해외지수","en":"International","ja":"海外指数","zh":"海外指数","id":"Internasional"},"bond":{"ko":"채권","en":"Bond","ja":"債券","zh":"债券","id":"Obligasi"},"commodity":{"ko":"원자재","en":"Commodity","ja":"コモディティ","zh":"商品","id":"Komoditas"},"leverage":{"ko":"레버리지·인버스","en":"Leveraged · Inverse","ja":"レバレッジ・インバース","zh":"杠杆·反向","id":"Leveraged · Inverse"},"kr_index":{"ko":"국내 지수·배당","en":"Korea Index · Dividend","ja":"韓国指数・配当","zh":"韩国指数·股息","id":"Indeks · Dividen Korea"},"kr_overseas":{"ko":"해외 지수·배당·테크","en":"Global Index · Dividend · Tech","ja":"海外指数・配当・テック","zh":"海外指数·股息·科技","id":"Indeks Global · Dividen · Teknologi"},"kr_sector":{"ko":"섹터·테마","en":"Sector · Theme","ja":"セクター・テーマ","zh":"行业·主题","id":"Sektor · Tema"},"kr_bond":{"ko":"채권·파킹","en":"Bond · Cash","ja":"債券・待機","zh":"债券·现金","id":"Obligasi · Tunai"},"kr_commodity":{"ko":"원자재","en":"Commodity","ja":"コモディティ","zh":"商品","id":"Komoditas"},"kr_leverage":{"ko":"레버리지·인버스","en":"Leveraged · Inverse","ja":"レバレッジ・インバース","zh":"杠杆·反向","id":"Leveraged · Inverse"}},"badge":{"bond_relative":{"ko":"채권형 내 상대 등급","en":"Asset-class relative","ja":"債券内の相対評価","zh":"债券内相对评级","id":"Peringkat relatif kelas aset"},"commodity_risk":{"ko":"원자재 변동성 · 꼬리손실 주의","en":"Commodity volatility · tail-loss caution","ja":"コモディティ変動性・テールリスク注意","zh":"商品波动·尾部损失注意","id":"Komoditas volatil · kerugian ekstrem"},"leverage_risk":{"ko":"고위험 레버리지 · 감쇠 주의","en":"High-risk leverage · decay warning","ja":"高リスク・レバレッジ減価注意","zh":"高风险杠杆·损耗注意","id":"Leverage risiko tinggi · perhatian peluruhan"},"leverage_cap":{"ko":"최대 B등급 상한","en":"Capped at tier B","ja":"上限B評価","zh":"最高B级上限","id":"Batas tieri B"},"captured":{"ko":"B상한 적용","en":"B cap applied","ja":"B上限適用","zh":"应用B上限","id":"Batas B diterapkan"}}},"tabs":["US","KR","JP","HK","TW","IN","CA","AU","EU","ID"],"active":["US","KR"]}</script>
 </head>
-<body><header class="site-head"><div class="wrap head-row">
-  <a class="brand" href="/etf/" aria-label="Stocktier ETF"><img src="/favicon-96x96.png" alt=""><span class="wm">STOCKTIER</span><span class="etf-tag">ETF</span></a>
-  <nav class="site-nav" aria-label="Site menu">
-    <a href="/etf/"><span id="navBoard">ETF 티어</span></a>
-    <a href="/etf/track-record/"><span id="navTrack">성적표</span></a>
-    <a href="/" class="ext"><span id="navMain">본 사이트 ↗</span></a>
+<body><div class="app" id="home-app">
+<header class="top">
+  <div class="top-row">
+    <a class="brand" href="/etf/" aria-label="Stocktier ETF">
+      <span class="brand-mark has-logo" aria-hidden="true"><img src="/logo.png" alt="" width="34" height="34" decoding="async"></span>
+      <span class="brand-text"><span class="wordmark"><span class="wm-main">STOCKTIER</span><span class="wm-global">ETF</span></span><span class="site">stocktierglobal.com/etf</span></span>
+    </a>
+    <div class="lang-switch" role="group" aria-label="Language"><button type="button" data-set-lang="en" aria-pressed="false">EN</button><button type="button" data-set-lang="ko" aria-pressed="true">KO</button><button type="button" data-set-lang="ja" aria-pressed="false">JA</button><button type="button" data-set-lang="zh" aria-pressed="false">ZH</button><button type="button" data-set-lang="id" aria-pressed="false">ID</button></div>
+  </div>
+  <nav class="main-nav" aria-label="Site menu">
+    <a href="/etf/" aria-current="page"><span data-lang="ko">ETF 티어</span><span data-lang="en">ETF Tiers</span><span data-lang="ja">ETFティア</span><span data-lang="zh">ETF分级</span><span data-lang="id">Tieri ETF</span></a><a href="/etf/track-record/"><span data-lang="ko">성적표</span><span data-lang="en">Track Record</span><span data-lang="ja">実績</span><span data-lang="zh">战绩</span><span data-lang="id">Rekam Jejak</span></a><a href="/etf/calculator/"><span data-lang="ko">계산기·절세</span><span data-lang="en">Calculator · Tax</span><span data-lang="ja">計算機・節税</span><span data-lang="zh">计算器·节税</span><span data-lang="id">Kalkulator · Pajak</span></a><a href="/" class="ext"><span data-lang="ko">본 사이트 ↗</span><span data-lang="en">Main site ↗</span><span data-lang="ja">本サイト ↗</span><span data-lang="zh">主站 ↗</span><span data-lang="id">Situs utama ↗</span></a>
   </nav>
-  <div class="lang-switch" role="group" aria-label="Language"><button type="button" data-set-lang="en" aria-pressed="false">EN</button><button type="button" data-set-lang="ko" aria-pressed="true">KO</button><button type="button" data-set-lang="ja" aria-pressed="false">JA</button><button type="button" data-set-lang="zh" aria-pressed="false">ZH</button><button type="button" data-set-lang="id" aria-pressed="false">ID</button></div>
-</div></header>
-<div class="wrap" id="home-app">
+</header>
   <section class="hero">
     <div class="kicker" id="hKicker">STOCKTIER ETF · GLOBAL ETF TIER BOARD</div>
     <h1 id="hTitle">글로벌 ETF 정량 티어보드</h1>
     <p class="lead" id="hLead"></p>
     <div class="hero-meta" id="hMeta"></div>
   </section>
-  <div class="mk-tabs" id="mkTabs" role="tablist" aria-label="Market"></div>
-  <div class="idx-grid" id="idxGrid"></div>
-  <div class="grp-chips" id="grpChips"></div>
+  <div class="top-row2"><div class="country-switch" id="mkTabs" role="group" aria-label="Market"></div></div>
+  <div class="index-bar" id="idxGrid" aria-label="Market indices"></div>
+  <div class="asof-line"><span class="dot-live" aria-hidden="true"></span><span id="asOf"></span></div>
+  <div class="grp-chips" id="grpChips" role="group" aria-label="Asset class"></div>
   <div class="toolbar">
-    <div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.2-3.2"></path></svg><input id="etfQ" type="search" autocomplete="off" placeholder="티커·ETF 이름 검색" aria-label="Search"></div>
-    <div class="seg" id="gradeSeg" role="group" aria-label="Tier filter"></div>
-    <select id="etfSort" class="sort" aria-label="Sort"></select>
+    <div class="toolbar-inner">
+      <div class="search-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="etfQ" type="search" inputmode="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="티커·ETF 이름 검색" aria-label="Search"><button class="search-clear" id="searchClear" type="button" aria-label="검색어 지우기">✕</button></div>
+      <div class="chips" id="gradeSeg" role="group" aria-label="Tier filter"></div>
+    </div>
   </div>
-  <div class="result-line" id="resultLine"></div>
-  <div class="dist" id="distBox"></div>
-  <div class="movers" id="moversBox"></div>
+  <div class="result-line"><span id="resultLine"></span><select id="etfSort" class="sort" aria-label="Sort"></select></div>
+  <div class="dist dist-strip" id="distBox" aria-label="Tier distribution"></div>
+  <section id="moversBox" aria-label="Tier movers"></section>
   <div class="grid" id="grid"><div class="loading">…</div></div>
-  <section class="nl" aria-label="StockTier Daily newsletter">
-  <div class="eyebrow"><span data-lang="ko">STOCKTIER DAILY</span><span data-lang="en">STOCKTIER DAILY</span><span data-lang="ja">STOCKTIER DAILY</span><span data-lang="zh">STOCKTIER DAILY</span><span data-lang="id">STOCKTIER DAILY</span></div>
-  <h2><span data-lang="ko">매일 아침 ETF 티어를 메일로</span><span data-lang="en">ETF tiers in your inbox every morning</span><span data-lang="ja">毎朝、ETFティアをメールで</span><span data-lang="zh">每天早上把ETF分级发到邮箱</span><span data-lang="id">Tieri ETF di email setiap pagi</span></h2>
-  <p><span data-lang="ko">S등급 상향·하향과 자산군별 상위 ETF 요약을 무료로 보내드립니다.</span><span data-lang="en">Free daily digest of tier upgrades, downgrades and top ETFs by asset class.</span><span data-lang="ja">Sティアの昇格・降格と資産クラス別トップETFを無料でお届けします。</span><span data-lang="zh">免费发送S级升降级与各资产类别领先ETF摘要。</span><span data-lang="id">Ringkasan gratis kenaikan/penurunan tieri dan ETF teratas per kelas aset.</span></p>
-  <form action="https://buttondown.com/api/emails/embed-subscribe/stocktierdaily" method="post" target="popupwindow">
+  <section class="nl-card" aria-label="StockTier Daily newsletter">
+  <div class="nl-eyebrow"><span data-lang="ko">STOCKTIER DAILY</span><span data-lang="en">STOCKTIER DAILY</span><span data-lang="ja">STOCKTIER DAILY</span><span data-lang="zh">STOCKTIER DAILY</span><span data-lang="id">STOCKTIER DAILY</span></div>
+  <h2 class="nl-title"><span data-lang="ko">매일 아침 ETF 티어를 메일로</span><span data-lang="en">ETF tiers in your inbox every morning</span><span data-lang="ja">毎朝、ETFティアをメールで</span><span data-lang="zh">每天早上把ETF分级发到邮箱</span><span data-lang="id">Tieri ETF di email setiap pagi</span></h2>
+  <p class="nl-desc"><span data-lang="ko">S등급 상향·하향과 자산군별 상위 ETF 요약을 무료로 보내드립니다.</span><span data-lang="en">Free daily digest of tier upgrades, downgrades and top ETFs by asset class.</span><span data-lang="ja">Sティアの昇格・降格と資産クラス別トップETFを無料でお届けします。</span><span data-lang="zh">免费发送S级升降级与各资产类别领先ETF摘要。</span><span data-lang="id">Ringkasan gratis kenaikan/penurunan tieri dan ETF teratas per kelas aset.</span></p>
+  <form class="nl-form" action="https://buttondown.com/api/emails/embed-subscribe/stocktierdaily" method="post" target="popupwindow">
     <input type="email" name="email" required placeholder="이메일 주소" aria-label="Email" autocomplete="email">
     <input type="hidden" value="1" name="embed">
     <button type="submit"><span data-lang="ko">무료 구독</span><span data-lang="en">Subscribe free</span><span data-lang="ja">無料購読</span><span data-lang="zh">免费订阅</span><span data-lang="id">Langganan gratis</span></button>
   </form>
-  <p class="note"><span data-lang="ko">Buttondown으로 발송하며 언제든 구독을 해지할 수 있습니다.</span><span data-lang="en">Delivered via Buttondown. Unsubscribe at any time.</span><span data-lang="ja">Buttondownで配信します。いつでも解除できます。</span><span data-lang="zh">通过Buttondown发送，可随时退订。</span><span data-lang="id">Dikirim via Buttondown. Berhenti berlangganan kapan saja.</span></p>
+  <p class="nl-note"><span data-lang="ko">Buttondown으로 발송하며 언제든 구독을 해지할 수 있습니다.</span><span data-lang="en">Delivered via Buttondown. Unsubscribe at any time.</span><span data-lang="ja">Buttondownで配信します。いつでも解除できます。</span><span data-lang="zh">通过Buttondown发送，可随时退订。</span><span data-lang="id">Dikirim via Buttondown. Berhenti berlangganan kapan saja.</span></p>
 </section>
-  <div class="disclaimer"><p style="margin:0"><span id="discTitle"></span></p><p style="margin:6px 0 0;opacity:.8"><span id="footData"></span></p></div>
+  <div class="rules"><p><span data-lang="ko">모든 점수·등급·참고선은 공개 시세 기반의 정량 참고치이며 매매 추천·투자 자문이 아닙니다. ETF 등급은 자산군 내 상대 위치이고 과거 성과가 미래 수익을 보장하지 않습니다. 레버리지·인버스 ETF는 변동성 감쇠로 장기 보유 시 손실이 커질 수 있습니다.</span><span data-lang="en">All scores, tiers and reference lines are quantitative references based on public price data, not trading recommendations or investment advice. ETF tiers are relative positions inside an asset class and past results do not guarantee future returns. Leveraged and inverse ETFs can suffer large losses from volatility decay.</span><span data-lang="ja">すべてのスコア・ティア・参考線は公開相場に基づく定量参考値であり、売買推奨・投資助言ではありません。ETFティアは資産クラス内の相対位置であり、過去の成果は将来の利益を保証しません。レバレッジ・インバースETFは変動性減価により長期保有で損失が拡大することがあります。</span><span data-lang="zh">本页所有分数、分级与参考线均为基于公开行情的量化参考，不构成买卖建议或投资咨询。ETF分级是资产类别内的相对位置，过往表现不代表未来收益。杠杆及反向ETF可能因波动损耗在长期持有时扩大损失。</span><span data-lang="id">Semua skor, tieri, dan garis referensi adalah acuan kuantitatif berbasis data harga publik, bukan rekomendasi jual-beli atau nasihat investasi. Tieri ETF adalah posisi relatif dalam kelas aset dan kinerja masa lalu tidak menjamin hasil di masa depan. ETF leverage dan inverse dapat merugi besar akibat peluruhan volatilitas.</span></p><p style="opacity:.85"><span data-lang="ko">데이터: Yahoo Finance 일봉 · Yahoo info (US 보수율·배당률) · Naver 통합 API (KR totalFee·dividendYieldTtm)</span><span data-lang="en">Data: Yahoo Finance daily bars · Yahoo info (US netExpenseRatio &amp; dividendYield) · Naver integration API (KR totalFee &amp; dividendYieldTtm)</span><span data-lang="ja">データ: Yahoo Finance 日足 · Yahoo info (US netExpenseRatio・dividendYield) · Naver統合API (KR totalFee・dividendYieldTtm)</span><span data-lang="zh">数据: Yahoo Finance 日线 · Yahoo info (US netExpenseRatio·dividendYield) · Naver 综合API (KR totalFee·dividendYieldTtm)</span><span data-lang="id">Data: Yahoo Finance harian · Yahoo info (US netExpenseRatio &amp; dividendYield) · Naver integration API (KR totalFee &amp; dividendYieldTtm)</span></p></div>
+  <footer class="foot">
+  <nav class="foot-nav" aria-label="Site links">
+    <a href="/etf/"><span data-lang="ko">ETF 티어</span><span data-lang="en">ETF Tiers</span><span data-lang="ja">ETFティア</span><span data-lang="zh">ETF分级</span><span data-lang="id">Tieri ETF</span></a><span class="fn-dot" aria-hidden="true">·</span><a href="/etf/track-record/"><span data-lang="ko">성적표</span><span data-lang="en">Track Record</span><span data-lang="ja">実績</span><span data-lang="zh">战绩</span><span data-lang="id">Rekam Jejak</span></a><span class="fn-dot" aria-hidden="true">·</span><a href="/etf/calculator/"><span data-lang="ko">계산기·절세</span><span data-lang="en">Calculator · Tax</span><span data-lang="ja">計算機・節税</span><span data-lang="zh">计算器·节税</span><span data-lang="id">Kalkulator · Pajak</span></a><span class="fn-dot" aria-hidden="true">·</span><a href="/"><span data-lang="ko">본 사이트 ↗</span><span data-lang="en">Main site ↗</span><span data-lang="ja">本サイト ↗</span><span data-lang="zh">主站 ↗</span><span data-lang="id">Situs utama ↗</span></a><span class="fn-dot" aria-hidden="true">·</span><a href="https://x.com/Stocktierglobal" target="_blank" rel="noopener noreferrer">𝕏 @Stocktierglobal</a>
+  </nav>
+  <p class="disclaimer">© 2026 Stocktier Global · Stocktier ETF · stocktierglobal.com/etf/</p>
+</footer>
 </div>
-<footer class="site-foot"><div class="wrap">
-  <div class="fn"><a href="/etf/"><span data-lang="ko">ETF 티어</span><span data-lang="en">ETF Tiers</span><span data-lang="ja">ETFティア</span><span data-lang="zh">ETF分级</span><span data-lang="id">Tieri ETF</span></a><a href="/etf/track-record/"><span data-lang="ko">성적표</span><span data-lang="en">Track Record</span><span data-lang="ja">実績</span><span data-lang="zh">战绩</span><span data-lang="id">Rekam Jejak</span></a><a href="/"><span data-lang="ko">본 사이트 ↗</span><span data-lang="en">Main site ↗</span><span data-lang="ja">本サイト ↗</span><span data-lang="zh">主站 ↗</span><span data-lang="id">Situs utama ↗</span></a><a href="https://x.com/Stocktierglobal" target="_blank" rel="noopener noreferrer">𝕏 @Stocktierglobal</a></div>
-  <div class="copy">© 2026 Stocktier Global · Stocktier ETF · stocktierglobal.com/etf/</div>
-</div></footer>
 </body>
 </html>

@@ -14,6 +14,7 @@ import math
 import os
 import re
 import sys
+import urllib.parse
 from html.parser import HTMLParser
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
@@ -53,6 +54,7 @@ def _load(p, default=None):
 PY = {
     "nav_board": {"ko": "ETF 티어", "en": "ETF Tiers", "ja": "ETFティア", "zh": "ETF分级", "id": "Tieri ETF"},
     "nav_track": {"ko": "성적표", "en": "Track Record", "ja": "実績", "zh": "战绩", "id": "Rekam Jejak"},
+    "nav_calc": {"ko": "계산기·절세", "en": "Calculator · Tax", "ja": "計算機・節税", "zh": "计算器·节税", "id": "Kalkulator · Pajak"},
     "nav_main": {"ko": "본 사이트 ↗", "en": "Main site ↗", "ja": "本サイト ↗", "zh": "主站 ↗", "id": "Situs utama ↗"},
     "back": {"ko": "ETF 티어보드", "en": "ETF tier board", "ja": "ETFティアボード", "zh": "ETF分级看板", "id": "Papan tieri ETF"},
     "asof": {"ko": "기준일 {d}", "en": "As of {d}", "ja": "基準日 {d}", "zh": "基准日 {d}", "id": "Per {d}"},
@@ -87,6 +89,29 @@ PY = {
     "abv_below": {"ko": "아래", "en": "below", "ja": "下", "zh": "下方", "id": "di bawah"},
     "rb_title": {"ko": "참고 구간", "en": "Reference range", "ja": "参考レンジ", "zh": "参考区间", "id": "Rentang referensi"},
     "rb_kick": {"ko": "REFERENCE RANGE", "en": "REFERENCE RANGE", "ja": "REFERENCE RANGE", "zh": "REFERENCE RANGE", "id": "REFERENCE RANGE"},
+    "rb_range": {"ko": "하방 이탈 — 상단 저항", "en": "Exit — Resistance", "ja": "下値離脱 — 上値抵抗", "zh": "下行离场 — 上方阻力", "id": "Exit — Resistance"},
+    "tier_word": {"ko": "TIER", "en": "TIER", "ja": "TIER", "zh": "TIER", "id": "TIER"},
+    "as_of": {"ko": "기준일", "en": "As of", "ja": "基準日", "zh": "基准日", "id": "Per"},
+    "prev_close": {"ko": "전일", "en": "Prev close", "ja": "前日終値", "zh": "前收盘", "id": "Penutupan sblm"},
+    "card_prev": {"ko": "전일", "en": "Prev", "ja": "前日", "zh": "前日", "id": "Sblm"},
+    "watch": {"ko": "관심종목", "en": "Watchlist", "ja": "ウォッチ", "zh": "自选", "id": "Daftar pantau"},
+    "save_hint": {"ko": "스코어카드 PNG(1080×1350)로 저장해 공유할 수 있어요", "en": "Save the scorecard as a 1080×1350 PNG to share it", "ja": "スコアカードPNG（1080×1350）で保存して共有できます", "zh": "可保存为1080×1350记分卡PNG后分享", "id": "Simpan kartu skor PNG (1080×1350) untuk dibagikan"},
+    "vol_high": {"ko": "고변동성 주의", "en": "High volatility", "ja": "高ボラティリティ注意", "zh": "高波动警戒", "id": "Volatilitas tinggi"},
+    "vol_med": {"ko": "중변동성", "en": "Medium volatility", "ja": "中ボラティリティ", "zh": "中等波动", "id": "Volatilitas sedang"},
+    "vol_low": {"ko": "저변동성", "en": "Low volatility", "ja": "低ボラティリティ", "zh": "低波动", "id": "Volatilitas rendah"},
+    "card_disc": {"ko": "모든 점수·등급·참고선은 공개 시세 기반의 정량 참고치이며 매매 추천·투자 자문이 아닙니다.",
+                  "en": "All scores, tiers and reference lines are quantitative references based on public price data, not trading recommendations or investment advice.",
+                  "ja": "すべてのスコア・ティア・参考線は公開相場に基づく定量参考値であり、売買推奨・投資助言ではありません。",
+                  "zh": "本页所有分数、分级与参考线均为基于公开行情的量化参考，不构成买卖建议或投资咨询。",
+                  "id": "Semua skor, tieri, dan garis referensi adalah acuan kuantitatif berbasis data harga publik, bukan rekomendasi jual-beli atau nasihat investasi."},
+    "dist_label": {"ko": "오늘의 등급 분포", "en": "Today's tier distribution", "ja": "本日のティア分布", "zh": "今日分级分布", "id": "Distribusi tieri hari ini"},
+    "dist_note": {"ko": "자산군 내 상대 등급", "en": "asset-class relative", "ja": "資産クラス内相対評価", "zh": "资产类别内相对评级", "id": "relatif kelas aset"},
+    "movers_title": {"ko": "등급 변동", "en": "Tier movers", "ja": "ティア変動", "zh": "分级变动", "id": "Pergerakan tieri"},
+    "movers_short": {"ko": "T-1 대비", "en": "vs T-1", "ja": "T-1比", "zh": "较T-1", "id": "vs T-1"},
+    "movers_up": {"ko": "상향", "en": "up", "ja": "上昇", "zh": "上调", "id": "naik"},
+    "movers_down": {"ko": "하향", "en": "down", "ja": "降格", "zh": "下调", "id": "turun"},
+    "movers_empty": {"ko": "전일 대비 등급이 바뀐 ETF가 없습니다.", "en": "No tier changes versus the previous close.", "ja": "前日比でティアが変わったETFはありません。", "zh": "较前一交易日无分级变动。", "id": "Tidak ada perubahan tieri dibanding penutupan sebelumnya."}, 
+    "idx_grade": {"ko": "지수 추세 등급", "en": "index trend grade", "ja": "指数トレンド評価", "zh": "指数趋势分级", "id": "tieri tren indeks"},
     "rb_note": {"ko": "±2×ATR(14)% · 표시용", "en": "±2×ATR(14)% · visual only", "ja": "±2×ATR(14)% · 表示用", "zh": "±2×ATR(14)% · 仅作参考", "id": "±2×ATR(14)% · visual saja"},
     "rb_exit": {"ko": "하방 이탈", "en": "Exit", "ja": "下値離脱", "zh": "下行离场", "id": "Exit"},
     "rb_sup": {"ko": "지지 참고대", "en": "Support zone", "ja": "サポート参考帯", "zh": "支撑参考区", "id": "Zona support"},
@@ -344,45 +369,56 @@ def boot_obj():
 
 
 def header_html(active=None, spans=True):
+    """Main-site header (2-row): brand + wordmark + ETF badge, pill language switch, 1-line nav."""
     def nav_a(href, key, slug, cls=""):
         cur = ' aria-current="page"' if active == slug else ""
         inner = sp(key) if spans else f'<span id="nav{slug.title()}">{esc(PY[key]["ko"])}</span>'
         return f'<a href="{href}"{cur}{(" class=\"" + cls + "\"") if cls else ""}>{inner}</a>'
-    lang_btns = "".join(f'<button type="button" data-set-lang="{lg}" aria-pressed="{"true" if lg == "ko" else "false"}">{lg.upper()}</button>' for lg in ("en", "ko", "ja", "zh", "id"))
-    return f"""<header class="site-head"><div class="wrap head-row">
-  <a class="brand" href="/etf/" aria-label="Stocktier ETF"><img src="/favicon-96x96.png" alt=""><span class="wm">STOCKTIER</span><span class="etf-tag">ETF</span></a>
-  <nav class="site-nav" aria-label="Site menu">
-    {nav_a('/etf/', 'nav_board', 'board')}
-    {nav_a('/etf/track-record/', 'nav_track', 'track')}
-    {nav_a('/', 'nav_main', 'main', 'ext')}
+    lang_btns = "".join(
+        f'<button type="button" data-set-lang="{lg}" aria-pressed="{"true" if lg == "ko" else "false"}">{lg.upper()}</button>'
+        for lg in ("en", "ko", "ja", "zh", "id"))
+    return f"""<header class="top">
+  <div class="top-row">
+    <a class="brand" href="/etf/" aria-label="Stocktier ETF">
+      <span class="brand-mark has-logo" aria-hidden="true"><img src="/logo.png" alt="" width="34" height="34" decoding="async"></span>
+      <span class="brand-text"><span class="wordmark"><span class="wm-main">STOCKTIER</span><span class="wm-global">ETF</span></span><span class="site">stocktierglobal.com/etf</span></span>
+    </a>
+    <div class="lang-switch" role="group" aria-label="Language">{lang_btns}</div>
+  </div>
+  <nav class="main-nav" aria-label="Site menu">
+    {nav_a('/etf/', 'nav_board', 'board')}{nav_a('/etf/track-record/', 'nav_track', 'track')}{nav_a('/etf/calculator/', 'nav_calc', 'calc')}{nav_a('/', 'nav_main', 'main', 'ext')}
   </nav>
-  <div class="lang-switch" role="group" aria-label="Language">{lang_btns}</div>
-</div></header>"""
+</header>"""
 
 
 def newsletter_html():
-    return f"""<section class="nl" aria-label="StockTier Daily newsletter">
-  <div class="eyebrow">{sp('nl_eyebrow')}</div>
-  <h2>{sp('nl_title')}</h2>
-  <p>{sp('nl_desc')}</p>
-  <form action="https://buttondown.com/api/emails/embed-subscribe/stocktierdaily" method="post" target="popupwindow">
+    return f"""<section class="nl-card" aria-label="StockTier Daily newsletter">
+  <div class="nl-eyebrow">{sp('nl_eyebrow')}</div>
+  <h2 class="nl-title">{sp('nl_title')}</h2>
+  <p class="nl-desc">{sp('nl_desc')}</p>
+  <form class="nl-form" action="https://buttondown.com/api/emails/embed-subscribe/stocktierdaily" method="post" target="popupwindow">
     <input type="email" name="email" required placeholder="{esc(PY['nl_ph']['ko'])}" aria-label="Email" autocomplete="email">
     <input type="hidden" value="1" name="embed">
     <button type="submit">{sp('nl_btn')}</button>
   </form>
-  <p class="note">{sp('nl_note')}</p>
+  <p class="nl-note">{sp('nl_note')}</p>
 </section>"""
 
 
 def disclaimer_html():
-    return f"""<div class="disclaimer"><p style="margin:0">{sp('disclaimer')}</p><p style="margin:6px 0 0;opacity:.8">{sp('foot_data')}</p></div>"""
+    return f"""<div class="rules"><p>{sp('disclaimer')}</p><p style="opacity:.85">{sp('foot_data')}</p></div>"""
 
 
 def footer_html():
-    return f"""<footer class="site-foot"><div class="wrap">
-  <div class="fn"><a href="/etf/">{sp('nav_board')}</a><a href="/etf/track-record/">{sp('nav_track')}</a><a href="/">{sp('nav_main')}</a><a href="https://x.com/Stocktierglobal" target="_blank" rel="noopener noreferrer">𝕏 @Stocktierglobal</a></div>
-  <div class="copy">© 2026 Stocktier Global · Stocktier ETF · stocktierglobal.com/etf/</div>
-</div></footer>"""
+    foot_lab = {"nav_board": PY["nav_board"], "nav_track": PY["nav_track"], "nav_calc": PY["nav_calc"], "nav_main": PY["nav_main"]}
+    def fl(key):
+        return "".join(f'<span data-lang="{lg}">{esc(foot_lab[key][lg])}</span>' for lg in LANGS)
+    return f"""<footer class="foot">
+  <nav class="foot-nav" aria-label="Site links">
+    <a href="/etf/">{fl('nav_board')}</a><span class="fn-dot" aria-hidden="true">·</span><a href="/etf/track-record/">{fl('nav_track')}</a><span class="fn-dot" aria-hidden="true">·</span><a href="/etf/calculator/">{fl('nav_calc')}</a><span class="fn-dot" aria-hidden="true">·</span><a href="/">{fl('nav_main')}</a><span class="fn-dot" aria-hidden="true">·</span><a href="https://x.com/Stocktierglobal" target="_blank" rel="noopener noreferrer">𝕏 @Stocktierglobal</a>
+  </nav>
+  <p class="disclaimer">© 2026 Stocktier Global · Stocktier ETF · stocktierglobal.com/etf/</p>
+</footer>"""
 
 
 def grade_badge(g, cls=""):
@@ -390,43 +426,104 @@ def grade_badge(g, cls=""):
 
 
 def badge_html(b):
-    key = {"bond_relative": "bond_relative", "commodity_risk": "commodity_risk", "leverage_risk": "leverage_risk", "leverage_cap": "leverage_cap", "captured": "captured"}[b]
     labels = {"bond_relative": U.BADGE_BOND, "commodity_risk": U.BADGE_COMMODITY, "leverage_risk": U.BADGE_LEVERAGE, "leverage_cap": U.BADGE_LEVERAGE_CAP, "captured": PY["captured"]}[b]
     spans = "".join(f'<span data-lang="{lg}">{esc(labels[lg])}</span>' for lg in LANGS)
-    return f'<span class="badge {key}">{spans}</span>'
+    return f'<span class="badge {b}">{spans}</span>'
+
+
+def pct_close(n):
+    n = float(n)
+    d = 2 if abs(n) < 0.1 else 1
+    return ("+" if n > 0 else "") + f"{n:.{d}f}%"
+
+
+def fmt_score(v):
+    r = round(float(v), 1)
+    return str(int(r)) if r == int(r) else f"{r:.1f}"
+
+
+def _mono_stops(stops):
+    out, last = [], 0.0
+    for c, p in stops:
+        p = max(last, min(1.0, float(p)))
+        out.append((c, p)); last = p
+    return out
 
 
 def range_geom(item):
+    """Same geometry as the main site's rangeBarGeom: domain = exit(low) → resistance(high)."""
     rg = item["range"]
-    dmin = min(rg["low"], rg["support_low"])
-    dmax = max(rg["high"], rg["support_high"])
-    if dmax <= dmin:
-        dmax = dmin + 1.0
-    p = lambda x: max(0.0, min(100.0, (x - dmin) / (dmax - dmin) * 100.0))
-    return p(rg["low"]), p(rg["high"]), p(rg["now"]), p(rg["support_low"]), p(rg["support_high"])
+    lo, hi = float(rg["low"]), float(rg["high"])
+    dom = hi - lo
+    if abs(dom) < 1e-9:
+        dom = 1.0
+    def pos(x):
+        v = (float(x) - lo) / dom
+        return max(0.0, min(1.0, v)) if math.isfinite(v) else 0.0
+    return {"pLo": pos(rg["support_low"]), "pHi": pos(rg["support_high"]), "pNow": pos(rg["now"]),
+            "pAvg": pos((float(rg["support_low"]) + float(rg["support_high"])) / 2.0)}
 
 
 def range_bar_html(item):
+    """Reference range bar — identical component to the main site (.rangebar / rb-stage / rb-labels)."""
     rg = item["range"]; cur = item["currency"]; dec = item["decimals"]
-    pE, pR, pN, pSL, pSH = range_geom(item)
-    sup_mid = (rg["support_low"] + rg["support_high"]) / 2.0
-    sup_val = f"{fmt_num(rg['support_low'], 0)}~{fmt_num(rg['support_high'], 0)}" if (cur == "KRW" and dec == 0) else f"{fmt_price(rg['support_low'], cur, dec)} ~ {fmt_price(rg['support_high'], cur, dec)}"
-    def rel(x):
-        return fmt_pct((x / rg["now"] - 1) * 100)
-    return f"""<div class="rb" data-rb="1">
-  <div class="rb-head"><span class="rb-kick">{sp('rb_kick')}</span><span class="rb-t">{sp('rb_title')}</span><span class="rb-note">{sp('rb_note')}</span></div>
-  <div class="rb-shell">
-    <div class="rb-track"></div>
-    <div class="rb-zone" style="left:{pSL:.2f}%;width:{max(1.5, pSH - pSL):.2f}%"></div>
-    <div class="rb-pin exit" style="left:{pE:.2f}%"></div>
-    <div class="rb-pin res" style="left:{pR:.2f}%"></div>
-    <div class="rb-pin now" style="left:{pN:.2f}%"></div>
-    <div class="rb-lab exit" data-role="exit" data-anchor="{pE:.2f}" style="left:{pE:.2f}%"><span class="k">{sp('rb_exit')}</span><span class="v">{fmt_price(rg['low'], cur, dec)}</span><span class="s">{rel(rg['low'])}</span></div>
-    <div class="rb-lab sup" data-role="sup" data-anchor="{(pSL + pSH) / 2:.2f}" style="left:{(pSL + pSH) / 2:.2f}%"><span class="k">{sp('rb_sup')}</span><span class="v">{esc(sup_val)}</span><span class="s">{sp('rb_avg', {'v': fmt_price(sup_mid, cur, dec)})}</span></div>
-    <div class="rb-lab now" data-role="now" data-anchor="{pN:.2f}" style="left:{pN:.2f}%"><span class="k">{sp('rb_now')}</span><span class="v">{fmt_price(rg['now'], cur, dec)}</span><span class="s">{sp('rb_base')}</span></div>
-    <div class="rb-lab res" data-role="res" data-anchor="{pR:.2f}" style="left:{pR:.2f}%"><span class="k">{sp('rb_res')}</span><span class="v">{fmt_price(rg['high'], cur, dec)}</span><span class="s">{rel(rg['high'])}</span></div>
+    g = range_geom(item)
+    pLo, pHi, pNow, pAvg = g["pLo"], g["pHi"], g["pNow"], g["pAvg"]
+    t2 = pNow + (1 - pNow) * 0.45
+    stops = _mono_stops([
+        ("#FF5C6C", 0.0),
+        ("#FB7185", max(0.02, min(pLo * 0.45, pLo - 0.01))),
+        ("#60A5FA", pLo),
+        ("#60A5FA", max(pLo + 0.001, pHi)),
+        ("var(--rb-now)", max(pHi + 0.001, pNow)),
+        ("#86EFAC", min(0.99, max(pNow + 0.001, t2))),
+        ("#22C55E", 1.0),
+    ])
+    grad = "linear-gradient(90deg," + ",".join(f"{c} {p * 100:.2f}%" for c, p in stops) + ")"
+    single = round(float(rg["support_low"])) == round(float(rg["support_high"]))
+    sup_txt = fmt_price(rg["support_low"], cur, dec) if single else f"{fmt_price(rg['support_low'], cur, dec)} ~ {fmt_price(rg['support_high'], cur, dec)}"
+    sup_avg = fmt_price(rg["support_avg"], cur, dec)
+    sup_sub = pct_close((float(rg["support_low"]) / float(rg["now"]) - 1) * 100) if single else sp("rb_avg", {"v": sup_avg})
+    now_v = float(rg["now"])
+    pct_exit = pct_close((float(rg["low"]) / now_v - 1) * 100)
+    pct_res = pct_close((float(rg["high"]) / now_v - 1) * 100)
+    aria = f"{PY['rb_title']['en']}: {fmt_price(rg['low'], cur, dec)} — {sup_txt} — {fmt_price(rg['now'], cur, dec)} — {fmt_price(rg['high'], cur, dec)}"
+    return f"""<div class="rangebar" role="img" data-rb="1" aria-label="{esc(aria)}" style="--rb-now-x:{pNow * 100:.2f}%">
+  <div class="rb-head">
+    <span class="rb-title"><i class="rb-ey"></i>{sp('rb_title')}<em>{sp('rb_kick')}</em></span>
+    <span class="rb-range">{sp('rb_range')}</span>
   </div>
-  <p class="rb-info" style="margin:8px 0 0;font-size:10.5px;color:var(--ink3);font-weight:600;line-height:1.5">{sp('rb_info')}</p>
+  <div class="rb-stage">
+    <div class="rb-glow" style="background:{grad}"></div>
+    <div class="rb-track" style="background:{grad}"></div>
+    <div class="rb-band" style="left:{pLo * 100:.2f}%;width:{max(0.0, (pHi - pLo) * 100):.2f}%"></div>
+    <span class="rb-pt rb-exit" style="left:0%"></span>
+    <span class="rb-pt rb-sup" style="left:{pAvg * 100:.2f}%"></span>
+    <span class="rb-pt rb-res" style="left:100%"></span>
+    <span class="rb-pt rb-now" style="left:{pNow * 100:.2f}%"><span class="rb-halo"></span><span class="rb-core"></span><span class="rb-now-badge">NOW</span></span>
+  </div>
+  <div class="rb-labels">
+    <div class="rb-lab rb-exit" data-role="exit" data-anchor="0" data-align="left">
+      <span class="rb-chip"><i></i>{sp('rb_exit')}</span>
+      <span class="rb-price">{fmt_price(rg['low'], cur, dec)}</span>
+      <span class="rb-sub rb-neg">{pct_exit}</span>
+    </div>
+    <div class="rb-lab rb-sup" data-role="sup" data-anchor="{pAvg:.4f}" data-align="center">
+      <span class="rb-chip"><i></i>{sp('rb_sup')}</span>
+      <span class="rb-price{' rb-sm' if not single else ''}">{esc(sup_txt)}</span>
+      <span class="rb-sub">{sup_sub if single else sup_sub}</span>
+    </div>
+    <div class="rb-lab rb-now" data-role="now" data-anchor="{pNow:.4f}" data-align="center">
+      <span class="rb-chip"><i></i>{sp('rb_now')}</span>
+      <span class="rb-price">{fmt_price(rg['now'], cur, dec)}</span>
+      <span class="rb-sub">{sp('rb_base')}</span>
+    </div>
+    <div class="rb-lab rb-res" data-role="res" data-anchor="1" data-align="right">
+      <span class="rb-chip"><i></i>{sp('rb_res')}</span>
+      <span class="rb-price">{fmt_price(rg['high'], cur, dec)}</span>
+      <span class="rb-sub {'rb-pos' if float(rg['high']) >= now_v else 'rb-neg'}">{pct_res}</span>
+    </div>
+  </div>
 </div>"""
 
 
@@ -438,31 +535,34 @@ def build_home(boot):
     desc = ("Stocktier ETF — 250 US and 100 Korean ETFs scored every day with the v8 TrendFlow 95:5 engine inside each asset class. "
             "S·A·B·C tiers, light-theme reference range bar, 5 unified scores, 1080×1350 scorecard PNG and a 120-day (leverage 60-day) track record. 5 languages.")
     canonical = DOMAIN + "/etf/"
-    search_svg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.2-3.2"></path></svg>'
-    body = f"""{header_html(active=None, spans=False)}
-<div class="wrap" id="home-app">
+    search_svg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>'
+    clear_svg = '✕'
+    body = f"""<div class="app" id="home-app">
+{header_html(active='board', spans=True)}
   <section class="hero">
     <div class="kicker" id="hKicker">STOCKTIER ETF · GLOBAL ETF TIER BOARD</div>
     <h1 id="hTitle">글로벌 ETF 정량 티어보드</h1>
     <p class="lead" id="hLead"></p>
     <div class="hero-meta" id="hMeta"></div>
   </section>
-  <div class="mk-tabs" id="mkTabs" role="tablist" aria-label="Market"></div>
-  <div class="idx-grid" id="idxGrid"></div>
-  <div class="grp-chips" id="grpChips"></div>
+  <div class="top-row2"><div class="country-switch" id="mkTabs" role="group" aria-label="Market"></div></div>
+  <div class="index-bar" id="idxGrid" aria-label="Market indices"></div>
+  <div class="asof-line"><span class="dot-live" aria-hidden="true"></span><span id="asOf"></span></div>
+  <div class="grp-chips" id="grpChips" role="group" aria-label="Asset class"></div>
   <div class="toolbar">
-    <div class="search">{search_svg}<input id="etfQ" type="search" autocomplete="off" placeholder="티커·ETF 이름 검색" aria-label="Search"></div>
-    <div class="seg" id="gradeSeg" role="group" aria-label="Tier filter"></div>
-    <select id="etfSort" class="sort" aria-label="Sort"></select>
+    <div class="toolbar-inner">
+      <div class="search-wrap">{search_svg}<input id="etfQ" type="search" inputmode="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="티커·ETF 이름 검색" aria-label="Search"><button class="search-clear" id="searchClear" type="button" aria-label="검색어 지우기">{clear_svg}</button></div>
+      <div class="chips" id="gradeSeg" role="group" aria-label="Tier filter"></div>
+    </div>
   </div>
-  <div class="result-line" id="resultLine"></div>
-  <div class="dist" id="distBox"></div>
-  <div class="movers" id="moversBox"></div>
+  <div class="result-line"><span id="resultLine"></span><select id="etfSort" class="sort" aria-label="Sort"></select></div>
+  <div class="dist dist-strip" id="distBox" aria-label="Tier distribution"></div>
+  <section id="moversBox" aria-label="Tier movers"></section>
   <div class="grid" id="grid"><div class="loading">…</div></div>
   {newsletter_html()}
-  <div class="disclaimer"><p style="margin:0"><span id="discTitle"></span></p><p style="margin:6px 0 0;opacity:.8"><span id="footData"></span></p></div>
+  {disclaimer_html()}
+  {footer_html()}
 </div>
-{footer_html()}
 </body>
 </html>"""
     os.makedirs(ETF, exist_ok=True)
@@ -517,8 +617,10 @@ def detail_page(item, market_data, boot):
     mk = item["market"]; mkl = mk.lower(); tk = item["ticker"]
     url = f"{DOMAIN}/etf/{mkl}/{tk}/"
     name = item["name"]
-    title = f"{tk} {name} — {item['grade']} Tier · {item['score']} pts | Stocktier ETF"
-    desc = (f"{tk} ({name}) — v8 TrendFlow 95:5 score {item['score']}, {item['grade']} tier inside {U.GROUP_LABELS[item['group']]['en']}. "
+    grade = item["grade"]
+    score_s = fmt_score(item["score"])
+    title = f"{tk} {name} — {grade} Tier · {score_s} pts | Stocktier ETF"
+    desc = (f"{tk} ({name}) — v8 TrendFlow 95:5 score {score_s}, {grade} tier inside {U.GROUP_LABELS[item['group']]['en']}. "
             f"Expense ratio {fmt_fee(item.get('expense_ratio'))}, dividend yield {0 if item.get('dividend_yield') is None else item.get('dividend_yield')}%. "
             f"Reference range bar, five unified scores and the 120-day track record.")
     stocks = market_data["stocks"]
@@ -528,16 +630,18 @@ def detail_page(item, market_data, boot):
     gn = len(group_list)
     ctx = {"gn": gn, "grank": grank, "pct": round(grank / max(1, gn) * 100, 1)}
     bullets = point_texts(item, ctx)
-    # score ring
-    r = 42.0
+
+    # ---- gauge (thick circular score ring, same as main site) ----
+    r = 44.0
     circ = 2 * math.pi * r
     off = circ * (1 - max(0.0, min(100.0, float(item["score"]))) / 100.0)
-    gcol = {"S": "#C99A2E", "A": "#159577", "B": "#3E6BDE", "C": "#C94054"}.get(item["grade"], "#0F172A")
-    ring = (f'<div class="ring"><svg width="104" height="104" viewBox="0 0 104 104" aria-hidden="true">'
-            f'<circle cx="52" cy="52" r="{r:.0f}" fill="none" stroke="#EEF2F7" stroke-width="9"></circle>'
-            f'<circle cx="52" cy="52" r="{r:.0f}" fill="none" stroke="{gcol}" stroke-width="9" stroke-linecap="round" stroke-dasharray="{circ:.2f}" stroke-dashoffset="{off:.2f}"></circle>'
-            f'</svg><div class="num"><b>{item["score"]}</b><small>/ 100</small></div></div>')
-    # unified bars
+    gauge = (f'<div class="gauge-wrap" role="img" aria-label="score {esc(score_s)} / 100">'
+             f'<svg class="gauge-svg" viewBox="0 0 112 112" aria-hidden="true">'
+             f'<circle class="g-track" cx="56" cy="56" r="{r:.0f}"></circle>'
+             f'<circle class="g-val" cx="56" cy="56" r="{r:.0f}" stroke-dasharray="{circ:.1f}" stroke-dashoffset="{off:.1f}"></circle>'
+             f'</svg><div class="gauge-center"><b>{esc(score_s)}</b><span>/ 100</span></div></div>')
+
+    # ---- 5 unified score bars (main site layout: label + score / track / sub note) ----
     def exfmt(x):
         return "—" if x is None else f"{float(x):+.2f}"
     rsi = (item.get("indicators") or {}).get("rsi")
@@ -556,87 +660,125 @@ def detail_page(item, market_data, boot):
         u = next((x for x in item["unified"] if x["key"] == k), None)
         if not u:
             continue
-        cls = " aux" if k in ("rs", "mom", "val") else ""
-        ubars.append(f'<div class="ubar-row{cls}">'
-                     f'<div class="ubar-top"><span>{sp(lk)}<span class="w">{u["weight"]}%</span></span><span class="sub">{sub_by_key[k]}</span></div>'
-                     f'<div class="ubar-val">{float(u["score"]):.1f}</div>'
-                     f'<div class="ubar-track"><div class="ubar-fill" style="width:{max(1.0, min(100.0, float(u["score"]))):.1f}%"></div></div></div>')
-    # metrics
+        w = max(3, min(100, round(float(u["score"]))))
+        ubars.append(f'<div class="ubar" data-key="{k}">'
+                     f'<div class="ubar-top"><span class="ubar-lab">{sp(lk)}</span><span class="ubar-num">{float(u["score"]):.1f}</span></div>'
+                     f'<div class="ubar-track" role="img" aria-label="{esc(lk)} {float(u["score"]):.1f} / 100"><span class="ubar-fill" style="width:{w}%"></span></div>'
+                     f'<div class="ubar-sub">{sub_by_key[k]}</div></div>')
+
+    # ---- key metrics (kv cells, main site .kv style) ----
     ind = item.get("indicators") or {}
     f = item["v8"]["features"]
-    def metric(kkey, v, s=""):
-        return f'<div class="metric"><div class="k">{sp(kkey)}</div><div class="v">{esc(v)}</div><div class="s">{s}</div></div>'
+    def cell(kkey, v, s=""):
+        return f'<div class="cell"><label>{sp(kkey)}</label><b>{esc(v)}</b>' + (f'<small>{s}</small>' if s else '') + '</div>'
     pos_v = f.get("pos250")
     pos_txt = "—" if pos_v is None else f"{float(pos_v):.0f}%"
     abv_lbl = sp("m_above") if f.get("abv200") == 1 else sp("m_below")
-    ms = [
-        metric("m_fee", fee_s),
-        metric("m_div", dy_s),
-        metric("m_aum", fmt_aum(item.get("aum"), mk)),
-        metric("m_pos250", pos_txt, abv_lbl),
-        metric("m_rsi", rsi_s),
-        metric("m_atr", "—" if ind.get("atr_pct") is None else f"{float(ind['atr_pct']):.1f}%"),
-        metric("m_volratio", "—" if ind.get("vol_ratio") is None else f"{float(ind['vol_ratio']):.2f}x", sp("m_of20")),
-        metric("m_ma200", fmt_price(ind.get("ma200"), item["currency"], item["decimals"]), abv_lbl),
+    cells = [
+        cell("m_fee", fee_s),
+        cell("m_div", dy_s),
+        cell("m_aum", fmt_aum(item.get("aum"), mk)),
+        cell("m_pos250", pos_txt, abv_lbl + " 200D"),
+        cell("m_rsi", rsi_s),
+        cell("m_atr", "—" if ind.get("atr_pct") is None else f"{float(ind['atr_pct']):.1f}%"),
+        cell("m_volratio", "—" if ind.get("vol_ratio") is None else f"{float(ind['vol_ratio']):.2f}x", sp("m_of20")),
+        cell("m_ma200", fmt_price(ind.get("ma200"), item["currency"], item["decimals"]), abv_lbl),
     ]
-    # points html
+
+    # ---- key points ----
     pts_html = []
     for b in bullets:
-        lis = "".join(f'<li data-lang="{lg}">{esc(b[lg])}</li>' for lg in LANGS)
-        pts_html.append(lis)
-    # badges
-    badges_html = "".join(badge_html(b) for b in item.get("badges", []))
-    # related
-    rel = [s for s in group_list if s["ticker"] != tk][:6]
-    rel_html = "".join(
-        f'<a class="rel" href="/etf/{mkl}/{s["ticker"]}/">{grade_badge(s["grade"])}<div style="min-width:0"><div class="rt">{esc(s["ticker"])}</div><div class="rn">{esc(s["name"])}</div></div><div class="rs">{float(s["score"]):.1f}</div></a>'
-        for s in rel)
+        spans = "".join(f'<span data-lang="{lg}">{esc(b[lg])}</span>' for lg in LANGS)
+        pts_html.append(f'<div class="point"><span class="pt-dot" aria-hidden="true"></span><span class="pt-text">{spans}</span></div>')
+
+    # ---- badges: group, category(theme), asset-class notices, volatility, T-1 move ----
     cat_lbl = U.CATEGORY_LABELS[item["cat"]]
     grp_lbl = U.GROUP_LABELS[item["group"]]
     catsp = "".join(f'<span data-lang="{lg}">{esc(cat_lbl[lg])}</span>' for lg in LANGS)
     grpsp = "".join(f'<span data-lang="{lg}">{esc(grp_lbl[lg])}</span>' for lg in LANGS)
+    theme_html = "" if all(cat_lbl[lg] == grp_lbl[lg] for lg in LANGS) else f'<span class="badge theme">{catsp}</span>'
+    badges_html = "".join(badge_html(b) for b in item.get("badges", []))
+    atr_pct = ind.get("atr_pct")
+    vol_html = ""
+    if atr_pct is not None:
+        lvl = "high" if float(atr_pct) >= 6 else ("medium" if float(atr_pct) >= 3 else "low")
+        vkey = {"high": "vol_high", "medium": "vol_med", "low": "vol_low"}[lvl]
+        vol_html = f'<span class="badge vol {lvl}">{sp(vkey)} · ATR {float(atr_pct):.1f}%</span>'
+    prev = item.get("prev") or {}
+    move_html = ""
+    if prev and prev.get("grade") and prev.get("grade") != grade:
+        updown = "up" if {"S": 3, "A": 2, "B": 1, "C": 0}.get(grade, 0) > {"S": 3, "A": 2, "B": 1, "C": 0}.get(prev.get("grade"), 0) else "down"
+        move_html = f'<span class="badge move {updown}">{sp("card_prev")} {esc(prev["grade"])} → {esc(grade)}</span>'
+
+    # ---- related ----
+    rel = [s for s in group_list if s["ticker"] != tk][:6]
+    rel_html = "".join(
+        f'<a class="rel" href="/etf/{mkl}/{s["ticker"]}/">{grade_badge(s["grade"])}<div style="min-width:0"><div class="rt">{esc(s["ticker"])}</div><div class="rn">{esc(s["name"])}</div></div><div class="rs">{float(s["score"]):.1f}</div></a>'
+        for s in rel)
+
     item_json = json.dumps(item, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    bullets_json = json.dumps(bullets, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     pc = item.get("change_pct")
     pc_cls = "up" if (pc or 0) > 0 else ("down" if (pc or 0) < 0 else "flat")
-    body = f"""{header_html(active=None)}
-<div class="detail-wrap">
-  <div class="crumb"><a href="/etf/">{sp('back')}</a><span>/</span><a href="/etf/?market={mkl}">{esc(mk)}</a><span>/</span><span>{esc(tk)}</span></div>
-  <article class="dcard">
-    <div class="dhead">
-      {grade_badge(item['grade'], 'lg')}
-      <div class="dtitles">
-        <div class="tkline"><h1 class="tk">{esc(tk)}</h1><span class="badge">{catsp}</span></div>
-        <div class="nm">{esc(name)}</div>
+    arrow = "▲" if (pc or 0) > 0 else ("▼" if (pc or 0) < 0 else "")
+    prev_close = item.get("prev_close")
+    chg = item.get("change")
+    prev_line = ""
+    if prev_close is not None:
+        prev_line = f'{sp("prev_close")} {fmt_price(prev_close, item["currency"], item["decimals"])}'
+        if chg is not None:
+            sign = "+" if float(chg) > 0 else ("-" if float(chg) < 0 else "")
+            prev_line += f' · {sign}{fmt_price(abs(float(chg)), item["currency"], item["decimals"])}'
+    share_text = f"{tk} ({name}) · {grade} tier {score_s} pts"
+    share_href = "https://x.com/intent/post?text=" + urllib.parse.quote(share_text) + "&url=" + urllib.parse.quote(url)
+    body = f"""<main class="detail-inner" id="detail">
+  <div class="detail-top">
+    <a class="back" href="/etf/" aria-label="ETF tier board"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg><span>{sp('back')}</span></a>
+    <select class="dlang" id="detailLang" aria-label="Language">
+      <option value="en">English</option><option value="ko">한국어</option><option value="ja">日本語</option><option value="zh">简体中文</option><option value="id">Bahasa Indonesia</option>
+    </select>
+    <button class="detail-star" id="detailStar" type="button" aria-pressed="false" aria-label="{esc(PY['watch']['ko'])}">☆</button>
+    <button class="save-btn" id="saveBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 19h16"/></svg><span>{sp('save_png')}</span></button>
+  </div>
+  <div class="share-row">
+    <a class="share-x" id="shareXBtn" href="{esc(share_href)}" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg><span>{sp('share_x')}</span></a>
+    <button class="copy-link" id="copyBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg><span>{sp('copy_link')}</span></button>
+  </div>
+  <div class="save-hint" id="saveHint">{sp('save_hint')}</div>
+  <article class="card {esc(grade)}" id="card" aria-label="ETF scorecard">
+    <div class="card-head">
+      <div class="card-left">
+        <div class="card-eyebrow"><span class="brandline">STOCKTIER ETF</span><span class="sep"></span><span class="exch mono">{esc(mk)} · {esc(tk)}</span></div>
+        <h1 class="card-name">{esc(tk)}</h1>
+        <div class="card-subname">{esc(name)}</div>
+        <div class="card-badges"><span class="badge">{grpsp}</span>{theme_html}{badges_html}{vol_html}{move_html}</div>
+        <div class="card-price-row"><span class="card-price mono">{fmt_price(item['close'], item['currency'], item['decimals'])}</span><span class="card-chg {pc_cls}">{arrow} {fmt_pct(pc)}</span></div>
+        <div class="card-sub">{prev_line}</div>
       </div>
-      {ring}
+      <div class="card-rail">
+        <div class="grade-badge-lg" role="img" aria-label="grade {esc(grade)}"><span class="gb-letter">{esc(grade)}</span><span class="gb-label">{sp('tier_word')}</span></div>
+        {gauge}
+        <div class="card-asof mono">{sp('as_of')} {esc(item['base_date'])}</div>
+      </div>
     </div>
-    <div class="price-row">
-      <span class="px">{fmt_price(item['close'], item['currency'], item['decimals'])}</span>
-      <span class="pc ch {pc_cls}">{fmt_pct(pc)}</span>
-      <span class="asof">{sp('asof', {'d': item['base_date']})}</span>
-    </div>
-    <div class="dbadges"><span class="badge">{grpsp}</span>{badges_html}</div>
-    <div id="rbHost">{range_bar_html(item)}</div>
-    <div class="sec-h"><h3>{sp('sec_unified')}</h3><span>{sp('sec_unified_note')}</span></div>
+    {range_bar_html(item)}
+    <div class="lv-note">{sp('rb_info')}</div>
+    <div class="card-sec-title">{sp('sec_unified')}</div>
     <div class="ubars">{''.join(ubars)}</div>
-    <div class="sec-h"><h3>{sp('sec_metrics')}</h3></div>
-    <div class="metrics">{''.join(ms)}</div>
-    <div class="points"><h3>{sp('sec_points')}</h3><ul>{''.join(pts_html)}</ul></div>
-    <div class="cta-row">
-      <button type="button" class="btn gold" id="saveBtn">⬇ {sp('save_png')}</button>
-      <button type="button" class="btn" id="shareBtn">𝕏 {sp('share_x')}</button>
-      <button type="button" class="btn" id="copyBtn">🔗 {sp('copy_link')}</button>
-    </div>
+    <div class="card-sec-title">{sp('sec_points')}</div>
+    <div class="points">{''.join(pts_html)}</div>
+    <div class="card-foot">{sp('card_disc')}</div>
+    <div class="card-brand"><span>STOCKTIER ETF · stocktierglobal.com/etf/</span><span>{sp('as_of')} {esc(item['base_date'])}</span></div>
   </article>
+  <section class="panel" aria-label="Key metrics"><h3>{sp('sec_metrics')}</h3><div class="kv">{''.join(cells)}</div></section>
+  <section class="panel" aria-label="Related ETFs"><h3>{sp('sec_related')}</h3><div class="related">{rel_html}</div></section>
+  <section class="rules" aria-label="How it is calculated"><b>{sp('sec_basis')}</b><p style="margin-top:6px">{sp('basis_text')}</p></section>
   {newsletter_html()}
   {disclaimer_html()}
-  <div class="sec-h"><h3>{sp('sec_related')}</h3></div>
-  <div class="related">{rel_html}</div>
-  <div class="sec-h"><h3>{sp('sec_basis')}</h3></div>
-  <div class="rules">{sp('basis_text')}</div>
+  {footer_html()}
   <script id="etf-item" type="application/json">{item_json}</script>
-</div>
-{footer_html()}
+  <script id="etf-points" type="application/json">{bullets_json}</script>
+</main>
 </body>
 </html>"""
     d = os.path.join(ETF, mkl, tk)
@@ -688,8 +830,8 @@ def track_page(tr, boot):
     by_group_html = f'<div class="tr-scroll"><table class="tr-table"><thead><tr>{grp_head}</tr></thead><tbody>{"".join(grp_rows)}</tbody></table></div>'
     tr_json = json.dumps({"open": tr["open"], "closed": tr["closed"]}, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     mkt_opts = f'<option value="all">{sp("tr_both")}</option><option value="US">{sp("tr_mkt_us")}</option><option value="KR">{sp("tr_mkt_kr")}</option>'
-    body = f"""{header_html(active='track')}
-<div class="detail-wrap">
+    body = f"""<div class="app" id="track-app">
+{header_html(active='track', spans=True)}
   <section class="hero" style="padding:8px 0 0">
     <div class="kicker">{sp('tr_kicker')}</div>
     <h1>{sp('tr_title')}</h1>
@@ -715,12 +857,12 @@ def track_page(tr, boot):
     <div id="trListHost"></div>
     <div class="pager" id="trPager"></div>
   </div>
-  <p class="rb-info" style="margin:12px 2px 0;font-size:11px;color:var(--ink3);font-weight:600;line-height:1.6">{sp('tr_note')}</p>
+  <p class="lv-note" style="margin:12px 2px 0;font-size:11px">{sp('tr_note')}</p>
   {newsletter_html()}
   {disclaimer_html()}
+  {footer_html()}
   <script id="etf-tr" type="application/json">{tr_json}</script>
 </div>
-{footer_html()}
 </body>
 </html>"""
     d = os.path.join(ETF, "track-record")
@@ -783,7 +925,7 @@ def build():
     if not tr:
         raise SystemExit("site/etf/data/track_record.json 이 없습니다. 먼저 etf_tracker.py --update 를 실행하세요.")
     markets = {"US": us, "KR": kr}
-    urls = [DOMAIN + "/etf/", DOMAIN + "/etf/track-record/"]
+    urls = [DOMAIN + "/etf/", DOMAIN + "/etf/track-record/", DOMAIN + "/etf/calculator/"]
     pages = []
     for mk in ("US", "KR"):
         for s in markets[mk]["stocks"]:
@@ -793,10 +935,12 @@ def build():
         urls.append(f"{DOMAIN}/etf/{mk.lower()}/{s['ticker']}/")
     build_home(boot)
     track_page(tr, boot)
+    import etf_calc
+    etf_calc.build_calculator(boot)
     manifest = {"generated_at": dt.datetime.now(dt.timezone(dt.timedelta(hours=9))).strftime("%Y-%m-%dT%H:%M:%S+09:00"), "urls": urls}
     with open(os.path.join(DATA, "etf_pages.json"), "w", encoding="utf-8") as f:
         json.dump(manifest, f, ensure_ascii=False, separators=(",", ":"))
-    print(f"  빌드: site/etf/index.html · site/etf/track-record/index.html · 상세 페이지 {len(pages)}개 · etf_pages.json {len(urls)} URL")
+    print(f"  빌드: site/etf/index.html · site/etf/track-record/index.html · site/etf/calculator/index.html · 상세 페이지 {len(pages)}개 · etf_pages.json {len(urls)} URL")
     ok, checks = validate(boot, markets, tr, urls)
     print("\n=== ETF 사이트 검증 ===")
     for name, passed, detail in checks:
@@ -841,17 +985,17 @@ def validate(boot, markets, tr, urls):
                 titles[m.group(1)] = tk
             if not all(f'data-lang="{lg}"' in txt for lg in LANGS):
                 bad_lang.append(tk)
-            if f'<h1 class="tk">{tk}</h1>' not in txt:
+            if f'<h1 class="card-name">{tk}</h1>' not in txt:
                 bad_h1.append(tk)
-            if txt.count('class="ubar-row') != 5 or txt.count("ubar-fill") != 5:
+            if txt.count('class="ubar" data-key') != 5 or txt.count('class="ubar-fill"') != 5:
                 bad_ubar.append(tk)
-            if txt.count('class="rb-lab') != 4:
+            if txt.count('class="rb-lab ') != 4:
                 bad_rb.append(tk)
-            if 'id="saveBtn"' not in txt or 'id="shareBtn"' not in txt or 'id="copyBtn"' not in txt:
+            if 'id="saveBtn"' not in txt or 'id="shareXBtn"' not in txt or 'id="copyBtn"' not in txt:
                 bad_cta.append(tk)
             if "buttondown.com/api/emails/embed-subscribe/stocktierdaily" not in txt:
                 bad_nl.append(tk)
-            if f'class="gb lg {s["grade"]}"' not in txt:
+            if f'class="card {s["grade"]}"' not in txt or f'class="gb-letter">{s["grade"]}<' not in txt:
                 bad_grade.append(tk)
             mm = re.search(r'<script id="etf-item" type="application/json">(.*?)</script>', txt, re.S)
             if not mm:
@@ -899,10 +1043,31 @@ def validate(boot, markets, tr, urls):
     add("ETF 성적표 /etf/track-record/ (등급별·자산군별·진행 중·만기 완료)", tr_ok and tr_json_ok,
         f"스냅샷 {tr.get('snapshots')}일 · 관측 {tr['summary']['total']:,} (만기 {tr['summary']['closed']:,}) · open 목록 {len(tr.get('open', []))}건")
 
-    # 내부 링크 무결성 (상세 350 + 홈 + 성적표)
+    # 계산기 · 절세 가이드 /etf/calculator/
+    cp = os.path.join(ETF, "calculator", "index.html")
+    ctxt = open(cp, encoding="utf-8").read() if os.path.exists(cp) else ""
+    calc_required = ('<link rel="canonical" href="' + DOMAIN + '/etf/calculator/">',
+                     "googletagmanager.com/gtag/js?id=G-6FMZCMGSNY",
+                     'id="calcForm"', 'id="calcChart"', 'id="calcPresets"',
+                     'data-acc="kr_general"', 'data-acc="kr_isa"', 'data-acc="kr_pension"', 'data-acc="us_roth"', 'data-acc="us_401k"',
+                     'data-preset="spy"', 'data-preset="voo"', 'data-preset="schd"', 'data-preset="kodex"', 'data-preset="tqqq"',
+                     'data-panel="kr"', 'data-panel="us"', 'data-panel="jp"', 'data-panel="ca"',
+                     "/etf/assets/calculator.css", "/etf/assets/calculator.js",
+                     "buttondown.com/api/emails/embed-subscribe/stocktierdaily",
+                     'id="calcI18n"')
+    calc_missing = [x for x in calc_required if x not in ctxt]
+    calc_langs = all(f'data-lang="{lg}"' in ctxt for lg in LANGS)
+    calc_h1 = ctxt.count("<h1") == 1
+    calc_title = bool(re.search(r"<title>(.*?)</title>", ctxt)) and (re.search(r"<title>(.*?)</title>", ctxt).group(1) not in titles)
+    calc_nav = all('/etf/calculator/' in open(f, encoding="utf-8").read() for f in (hp, tp, os.path.join(ETF, "us", markets["US"]["stocks"][0]["ticker"], "index.html")))
+    add("ETF 계산기·절세 가이드 /etf/calculator/ (시뮬레이터 · 5개국어 · 절세 계좌 4개국 · GA4)",
+        os.path.exists(cp) and not calc_missing and calc_langs and calc_h1 and calc_title and calc_nav,
+        f"{len(ctxt) / 1024:.0f} KB · 누락 {len(calc_missing)}" + (f" ({calc_missing[:3]})" if calc_missing else "") + f" · 5개국어 {'OK' if calc_langs else 'FAIL'} · 내비 링크 {'OK' if calc_nav else 'FAIL'}")
+
+    # 내부 링크 무결성 (상세 350 + 홈 + 성적표 + 계산기)
     broken = []
     checked = 0
-    files = [hp, tp] + [os.path.join(ETF, mk.lower(), s["ticker"], "index.html") for mk in ("US", "KR") for s in markets[mk]["stocks"]]
+    files = [hp, tp, cp] + [os.path.join(ETF, mk.lower(), s["ticker"], "index.html") for mk in ("US", "KR") for s in markets[mk]["stocks"]]
     for pf in files:
         if not os.path.exists(pf):
             continue
@@ -920,16 +1085,16 @@ def validate(boot, markets, tr, urls):
             checked += 1
             if not os.path.exists(tgt):
                 broken.append((os.path.relpath(pf, SITE), val))
-    add("내부 링크 무결성(상세·홈·성적표)", not broken, f"{checked}개 확인 · 깨진 링크 {len(broken)}" + (f" (예: {broken[:3]})" if broken else ""))
+    add("내부 링크 무결성(상세·홈·성적표·계산기)", not broken, f"{checked}개 확인 · 깨진 링크 {len(broken)}" + (f" (예: {broken[:3]})" if broken else ""))
 
     # sitemap 매니페스트
     mp = os.path.join(DATA, "etf_pages.json")
     try:
         mj = json.load(open(mp, encoding="utf-8"))
-        man_ok = len(mj.get("urls", [])) == 352 and all(_url_to_file(u) and os.path.exists(_url_to_file(u)) for u in mj["urls"])
+        man_ok = len(mj.get("urls", [])) == 353 and all(_url_to_file(u) and os.path.exists(_url_to_file(u)) for u in mj["urls"]) and (DOMAIN + "/etf/calculator/") in mj["urls"]
     except Exception:  # noqa: BLE001
         man_ok = False
-    add("sitemap 매니페스트 etf_pages.json (352 URL · 파일 존재)", man_ok, "홈 1 + 성적표 1 + 상세 350")
+    add("sitemap 매니페스트 etf_pages.json (353 URL · 파일 존재)", man_ok, "홈 1 + 성적표 1 + 계산기 1 + 상세 350")
 
     ok = all(c[1] for c in checks)
     return ok, checks
