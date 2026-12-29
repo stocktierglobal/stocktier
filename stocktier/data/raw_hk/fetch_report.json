@@ -62,279 +62,279 @@
    "currency": "HKD",
    "instrumentType": "EQUITY",
    "longName": "Tencent Holdings Limited",
-   "bars": 247,
+   "bars": 248,
    "first": "20251229",
-   "last": "20261228",
-   "price": 351.8
+   "last": "20261229",
+   "price": 348.2
   },
   "9988.HK": {
    "exchange": "HKSE",
    "currency": "HKD",
    "instrumentType": "EQUITY",
    "longName": "Alibaba Group Holding Limited",
-   "bars": 247,
+   "bars": 248,
    "first": "20251229",
-   "last": "20261228",
-   "price": 81.2
+   "last": "20261229",
+   "price": 80.95
   },
   "3690.HK": {
    "exchange": "HKSE",
    "currency": "HKD",
    "instrumentType": "EQUITY",
    "longName": "Meituan",
-   "bars": 247,
+   "bars": 248,
    "first": "20251229",
-   "last": "20261228",
-   "price": 69.8
+   "last": "20261229",
+   "price": 68.75
   },
   "1810.HK": {
    "exchange": "HKSE",
    "currency": "HKD",
    "instrumentType": "EQUITY",
    "longName": "Xiaomi Corporation",
-   "bars": 247,
+   "bars": 248,
    "first": "20251229",
-   "last": "20261228",
-   "price": 23.94
+   "last": "20261229",
+   "price": 24.02
   },
   "9618.HK": {
    "exchange": "HKSE",
    "currency": "HKD",
    "instrumentType": "EQUITY",
    "longName": "JD.com, Inc.",
-   "bars": 247,
+   "bars": 248,
    "first": "20251229",
-   "last": "20261228",
-   "price": 108.0
+   "last": "20261229",
+   "price": 107.2
   },
   "9888.HK": {
    "exchange": "HKSE",
    "currency": "HKD",
    "instrumentType": "EQUITY",
    "longName": "Baidu, Inc.",
-   "bars": 247,
+   "bars": 248,
    "first": "20251229",
-   "last": "20261228",
-   "price": 59.45
+   "last": "20261229",
+   "price": 58.95
   },
   "9999.HK": {
    "exchange": "HKSE",
    "currency": "HKD",
    "instrumentType": "EQUITY",
    "longName": "NetEase, Inc.",
-   "bars": 247,
+   "bars": 248,
    "first": "20251229",
-   "last": "20261228",
-   "price": 173.8
+   "last": "20261229",
+   "price": 174.5
   },
   "1211.HK": {
    "exchange": "HKSE",
    "currency": "HKD",
    "instrumentType": "EQUITY",
    "longName": "BYD Company Limited",
-   "bars": 247,
+   "bars": 248,
    "first": "20251229",
-   "last": "20261228",
-   "price": 55.0
+   "last": "20261229",
+   "price": 55.7
   },
   "0175.HK": {
    "exchange": "HKSE",
    "currency": "HKD",
    "instrumentType": "EQUITY",
    "longName": "Geely Automobile Holdings Limited",
-   "bars": 247,
+   "bars": 248,
    "first": "20251229",
-   "last": "20261228",
-   "price": 14.1
+   "last": "20261229",
+   "price": 14.37
   },
   "2015.HK": {
    "exchange": "HKSE",
    "currency": "HKD",
    "instrumentType": "EQUITY",
    "longName": "Li Auto Inc.",
-   "bars": 247,
+   "bars": 248,
    "first": "20251229",
-   "last": "20261228",
-   "price": 46.98
+   "last": "20261229",
+   "price": 46.44
   },
   "9868.HK": {
    "exchange": "HKSE",
    "currency": "HKD",
    "instrumentType": "EQUITY",
    "longName": "XPeng Inc.",
-   "bars": 247,
+   "bars": 248,
    "first": "20251229",
-   "last": "20261228",
-   "price": 36.12
+   "last": "20261229",
+   "price": 36.06
   },
   "9866.HK": {
    "exchange": "HKSE",
    "currency": "HKD",
    "instrumentType": "EQUITY",
    "longName": "NIO Inc.",
-   "bars": 247,
+   "bars": 248,
    "first": "20251229",
-   "last": "20261228",
-   "price": 20.1
+   "last": "20261229",
+   "price": 19.91
   },
   "0981.HK": {
    "exchange": "HKSE",
    "currency": "HKD",
    "instrumentType": "EQUITY",
    "longName": "Semiconductor Manufacturing International Corporation",
-   "bars": 247,
+   "bars": 248,
    "first": "20251229",
-   "last": "20261228",
-   "price": 41.58
+   "last": "20261229",
+   "price": 42.14
   },
   "0992.HK": {
    "exchange": "HKSE",
    "currency": "HKD",
    "instrumentType": "EQUITY",
    "longName": "Lenovo Group Limited",
-   "bars": 247,
+   "bars": 248,
    "first": "20251229",
-   "last": "20261228",
-   "price": 18.35
+   "last": "20261229",
+   "price": 19.72
   },
   "9961.HK": {
    "exchange": "HKSE",
    "currency": "HKD",
    "instrumentType": "EQUITY",
    "longName": "Trip.com Group Limited",
-   "bars": 247,
+   "bars": 248,
    "first": "20251229",
-   "last": "20261228",
-   "price": 332.0
+   "last": "20261229",
+   "price": 329.4
   },
   "1024.HK": {
    "exchange": "HKSE",
    "currency": "HKD",
    "instrumentType": "EQUITY",
    "longName": "Kuaishou Technology",
-   "bars": 247,
+   "bars": 248,
    "first": "20251229",
-   "last": "20261228",
-   "price": 22.12
+   "last": "20261229",
+   "price": 22.08
   },
   "9626.HK": {
    "exchange": "HKSE",
    "currency": "HKD",
    "instrumentType": "EQUITY",
    "longName": "Bilibili Inc.",
-   "bars": 247,
+   "bars": 248,
    "first": "20251229",
-   "last": "20261228",
-   "price": 98.15
+   "last": "20261229",
+   "price": 94.75
   },
   "0941.HK": {
    "exchange": "HKSE",
    "currency": "HKD",
    "instrumentType": "EQUITY",
    "longName": "China Mobile Limited",
-   "bars": 247,
+   "bars": 248,
    "first": "20251229",
-   "last": "20261228",
-   "price": 79.2
+   "last": "20261229",
+   "price": 79.35
   },
   "0883.HK": {
    "exchange": "HKSE",
    "currency": "HKD",
    "instrumentType": "EQUITY",
    "longName": "CNOOC Limited",
-   "bars": 247,
+   "bars": 248,
    "first": "20251229",
-   "last": "20261228",
-   "price": 22.08
+   "last": "20261229",
+   "price": 22.12
   },
   "0857.HK": {
    "exchange": "HKSE",
    "currency": "HKD",
    "instrumentType": "EQUITY",
    "longName": "PetroChina Company Limited",
-   "bars": 247,
+   "bars": 248,
    "first": "20251229",
-   "last": "20261228",
-   "price": 9.85
+   "last": "20261229",
+   "price": 9.89
   },
   "1398.HK": {
    "exchange": "HKSE",
    "currency": "HKD",
    "instrumentType": "EQUITY",
    "longName": "Industrial and Commercial Bank of China Limited",
-   "bars": 247,
+   "bars": 248,
    "first": "20251229",
-   "last": "20261228",
-   "price": 7.95
+   "last": "20261229",
+   "price": 7.975
   },
   "0939.HK": {
    "exchange": "HKSE",
    "currency": "HKD",
    "instrumentType": "EQUITY",
    "longName": "China Construction Bank Corporation",
-   "bars": 247,
+   "bars": 248,
    "first": "20251229",
-   "last": "20261228",
-   "price": 10.4
+   "last": "20261229",
+   "price": 10.5
   },
   "3988.HK": {
    "exchange": "HKSE",
    "currency": "HKD",
    "instrumentType": "EQUITY",
    "longName": "Bank of China Limited",
-   "bars": 247,
+   "bars": 248,
    "first": "20251229",
-   "last": "20261228",
-   "price": 6.055
+   "last": "20261229",
+   "price": 6.1
   },
   "0005.HK": {
    "exchange": "HKSE",
    "currency": "HKD",
    "instrumentType": "EQUITY",
    "longName": "HSBC Holdings plc",
-   "bars": 247,
+   "bars": 248,
    "first": "20251229",
-   "last": "20261228",
-   "price": 123.0
+   "last": "20261229",
+   "price": 123.9
   },
   "1299.HK": {
    "exchange": "HKSE",
    "currency": "HKD",
    "instrumentType": "EQUITY",
    "longName": "AIA Group Limited",
-   "bars": 247,
+   "bars": 248,
    "first": "20251229",
-   "last": "20261228",
-   "price": 72.9
+   "last": "20261229",
+   "price": 73.15
   },
   "2318.HK": {
    "exchange": "HKSE",
    "currency": "HKD",
    "instrumentType": "EQUITY",
    "longName": "Ping An Insurance (Group) Company of China, Ltd.",
-   "bars": 247,
+   "bars": 248,
    "first": "20251229",
-   "last": "20261228",
-   "price": 51.5
+   "last": "20261229",
+   "price": 51.8
   },
   "0388.HK": {
    "exchange": "HKSE",
    "currency": "HKD",
    "instrumentType": "EQUITY",
    "longName": "Hong Kong Exchanges and Clearing Limited",
-   "bars": 247,
+   "bars": 248,
    "first": "20251229",
-   "last": "20261228",
-   "price": 355.0
+   "last": "20261229",
+   "price": 357.0
   },
   "6030.HK": {
    "exchange": "HKSE",
    "currency": "HKD",
    "instrumentType": "EQUITY",
    "longName": "CITIC Securities Company Limited",
-   "bars": 247,
+   "bars": 248,
    "first": "20251229",
-   "last": "20261228",
+   "last": "20261229",
    "price": 20.04
   },
   "2628.HK": {
@@ -342,270 +342,270 @@
    "currency": "HKD",
    "instrumentType": "EQUITY",
    "longName": "China Life Insurance Company Limited",
-   "bars": 247,
+   "bars": 248,
    "first": "20251229",
-   "last": "20261228",
-   "price": 22.8
+   "last": "20261229",
+   "price": 23.16
   },
   "3968.HK": {
    "exchange": "HKSE",
    "currency": "HKD",
    "instrumentType": "EQUITY",
    "longName": "China Merchants Bank Co., Ltd.",
-   "bars": 247,
+   "bars": 248,
    "first": "20251229",
-   "last": "20261228",
-   "price": 54.0
+   "last": "20261229",
+   "price": 54.45
   },
   "6862.HK": {
    "exchange": "HKSE",
    "currency": "HKD",
    "instrumentType": "EQUITY",
    "longName": "Haidilao International Holding Ltd.",
-   "bars": 247,
+   "bars": 248,
    "first": "20251229",
-   "last": "20261228",
-   "price": 10.37
+   "last": "20261229",
+   "price": 10.56
   },
   "2020.HK": {
    "exchange": "HKSE",
    "currency": "HKD",
    "instrumentType": "EQUITY",
    "longName": "ANTA Sports Products Limited",
-   "bars": 247,
+   "bars": 248,
    "first": "20251229",
-   "last": "20261228",
-   "price": 78.7
+   "last": "20261229",
+   "price": 78.6
   },
   "2331.HK": {
    "exchange": "HKSE",
    "currency": "HKD",
    "instrumentType": "EQUITY",
    "longName": "Li Ning Company Limited",
-   "bars": 247,
+   "bars": 248,
    "first": "20251229",
-   "last": "20261228",
-   "price": 12.82
+   "last": "20261229",
+   "price": 12.86
   },
   "9992.HK": {
    "exchange": "HKSE",
    "currency": "HKD",
    "instrumentType": "EQUITY",
    "longName": "Pop Mart International Group Limited",
-   "bars": 247,
+   "bars": 248,
    "first": "20251229",
-   "last": "20261228",
-   "price": 138.2
+   "last": "20261229",
+   "price": 141.0
   },
   "9633.HK": {
    "exchange": "HKSE",
    "currency": "HKD",
    "instrumentType": "EQUITY",
    "longName": "Nongfu Spring Co., Ltd.",
-   "bars": 247,
+   "bars": 248,
    "first": "20251229",
-   "last": "20261228",
-   "price": 48.04
+   "last": "20261229",
+   "price": 48.36
   },
   "2319.HK": {
    "exchange": "HKSE",
    "currency": "HKD",
    "instrumentType": "EQUITY",
    "longName": "China Mengniu Dairy Company Limited",
-   "bars": 247,
+   "bars": 248,
    "first": "20251229",
-   "last": "20261228",
-   "price": 21.36
+   "last": "20261229",
+   "price": 21.74
   },
   "2269.HK": {
    "exchange": "HKSE",
    "currency": "HKD",
    "instrumentType": "EQUITY",
    "longName": "WuXi Biologics (Cayman) Inc.",
-   "bars": 247,
+   "bars": 248,
    "first": "20251229",
-   "last": "20261228",
-   "price": 50.8
+   "last": "20261229",
+   "price": 51.4
   },
   "1801.HK": {
    "exchange": "HKSE",
    "currency": "HKD",
    "instrumentType": "EQUITY",
    "longName": "Innovent Biologics, Inc.",
-   "bars": 247,
+   "bars": 248,
    "first": "20251229",
-   "last": "20261228",
-   "price": 80.85
+   "last": "20261229",
+   "price": 82.85
   },
   "6160.HK": {
    "exchange": "HKSE",
    "currency": "HKD",
    "instrumentType": "EQUITY",
    "longName": "BeOne Medicines AG",
-   "bars": 247,
+   "bars": 248,
    "first": "20251229",
-   "last": "20261228",
-   "price": 267.4
+   "last": "20261229",
+   "price": 272.2
   },
   "2899.HK": {
    "exchange": "HKSE",
    "currency": "HKD",
    "instrumentType": "EQUITY",
    "longName": "Zijin Mining Group Company Limited",
-   "bars": 247,
+   "bars": 248,
    "first": "20251229",
-   "last": "20261228",
-   "price": 24.3
+   "last": "20261229",
+   "price": 24.4
   },
   "1088.HK": {
    "exchange": "HKSE",
    "currency": "HKD",
    "instrumentType": "EQUITY",
    "longName": "China Shenhua Energy Company Limited",
-   "bars": 247,
+   "bars": 248,
    "first": "20251229",
-   "last": "20261228",
-   "price": 42.12
+   "last": "20261229",
+   "price": 42.14
   },
   "0291.HK": {
    "exchange": "HKSE",
    "currency": "HKD",
    "instrumentType": "EQUITY",
    "longName": "China Resources Beer (Holdings) Company Limited",
-   "bars": 247,
+   "bars": 248,
    "first": "20251229",
-   "last": "20261228",
-   "price": 23.26
+   "last": "20261229",
+   "price": 23.5
   },
   "0001.HK": {
    "exchange": "HKSE",
    "currency": "HKD",
    "instrumentType": "EQUITY",
    "longName": "CK Hutchison Holdings Limited",
-   "bars": 247,
+   "bars": 248,
    "first": "20251229",
-   "last": "20261228",
-   "price": 63.75
+   "last": "20261229",
+   "price": 64.5
   },
   "0016.HK": {
    "exchange": "HKSE",
    "currency": "HKD",
    "instrumentType": "EQUITY",
    "longName": "Sun Hung Kai Properties Limited",
-   "bars": 247,
+   "bars": 248,
    "first": "20251229",
-   "last": "20261228",
-   "price": 106.6
+   "last": "20261229",
+   "price": 106.7
   },
   "0823.HK": {
    "exchange": "HKSE",
    "currency": "HKD",
    "instrumentType": "EQUITY",
    "longName": "Link Real Estate Investment Trust",
-   "bars": 247,
+   "bars": 248,
    "first": "20251229",
-   "last": "20261228",
-   "price": 39.6
+   "last": "20261229",
+   "price": 39.74
   },
   "2382.HK": {
    "exchange": "HKSE",
    "currency": "HKD",
    "instrumentType": "EQUITY",
    "longName": "Sunny Optical Technology (Group) Company Limited",
-   "bars": 247,
+   "bars": 248,
    "first": "20251229",
-   "last": "20261228",
-   "price": 65.5
+   "last": "20261229",
+   "price": 66.35
   },
   "0285.HK": {
    "exchange": "HKSE",
    "currency": "HKD",
    "instrumentType": "EQUITY",
    "longName": "BYD Electronic (International) Company Limited",
-   "bars": 247,
+   "bars": 248,
    "first": "20251229",
-   "last": "20261228",
-   "price": 17.88
+   "last": "20261229",
+   "price": 17.85
   },
   "3888.HK": {
    "exchange": "HKSE",
    "currency": "HKD",
    "instrumentType": "EQUITY",
    "longName": "Kingsoft Corporation Limited",
-   "bars": 247,
+   "bars": 248,
    "first": "20251229",
-   "last": "20261228",
-   "price": 19.43
+   "last": "20261229",
+   "price": 19.38
   },
   "0020.HK": {
    "exchange": "HKSE",
    "currency": "HKD",
    "instrumentType": "EQUITY",
    "longName": "SenseTime Group Inc.",
-   "bars": 247,
+   "bars": 248,
    "first": "20251229",
-   "last": "20261228",
-   "price": 0.925
+   "last": "20261229",
+   "price": 0.935
   },
   "3750.HK": {
    "exchange": "HKSE",
    "currency": "HKD",
    "instrumentType": "EQUITY",
    "longName": "Contemporary Amperex Technology Co., Limited",
-   "bars": 247,
+   "bars": 248,
    "first": "20251229",
-   "last": "20261228",
-   "price": 298.0
+   "last": "20261229",
+   "price": 299.8
   },
   "9987.HK": {
    "exchange": "HKSE",
    "currency": "HKD",
    "instrumentType": "EQUITY",
    "longName": "Yum China Holdings, Inc.",
-   "bars": 247,
+   "bars": 248,
    "first": "20251229",
-   "last": "20261228",
-   "price": 410.6
+   "last": "20261229",
+   "price": 416.0
   },
   "0241.HK": {
    "exchange": "HKSE",
    "currency": "HKD",
    "instrumentType": "EQUITY",
    "longName": "Alibaba Health Information Technology Limited",
-   "bars": 247,
+   "bars": 248,
    "first": "20251229",
-   "last": "20261228",
-   "price": 2.7
+   "last": "20261229",
+   "price": 2.675
   },
   "6690.HK": {
    "exchange": "HKSE",
    "currency": "HKD",
    "instrumentType": "EQUITY",
    "longName": "Haier Smart Home Co., Ltd.",
-   "bars": 247,
+   "bars": 248,
    "first": "20251229",
-   "last": "20261228",
-   "price": 22.3
+   "last": "20261229",
+   "price": 22.46
   },
   "^HSCE": {
    "exchange": "HKSE",
    "currency": "HKD",
    "instrumentType": "INDEX",
    "longName": "HANG SENG CHINA ENTERPRISES IND",
-   "bars": 307,
+   "bars": 308,
    "first": "20250929",
-   "last": "20261228",
-   "price": 7609.85
+   "last": "20261229",
+   "price": 7642.63
   },
   "^HSI": {
    "exchange": "HKSE",
    "currency": "HKD",
    "instrumentType": "INDEX",
    "longName": "HANG SENG INDEX",
-   "bars": 307,
+   "bars": 308,
    "first": "20250929",
-   "last": "20261228",
-   "price": 22383.55
+   "last": "20261229",
+   "price": 22488.38
   }
  },
  "tickers": {
@@ -614,9 +614,9 @@
    "group": "internet",
    "kind": "stock",
    "status": "ok",
-   "history_days": 247,
+   "history_days": 248,
    "first_date": "2025-12-29",
-   "last_date": "2026-12-28",
+   "last_date": "2026-12-29",
    "benchmark": "^HSI",
    "invert": false,
    "fundamentals": true
@@ -626,9 +626,9 @@
    "group": "internet",
    "kind": "stock",
    "status": "ok",
-   "history_days": 247,
+   "history_days": 248,
    "first_date": "2025-12-29",
-   "last_date": "2026-12-28",
+   "last_date": "2026-12-29",
    "benchmark": "^HSI",
    "invert": false,
    "fundamentals": true
@@ -638,9 +638,9 @@
    "group": "internet",
    "kind": "stock",
    "status": "ok",
-   "history_days": 247,
+   "history_days": 248,
    "first_date": "2025-12-29",
-   "last_date": "2026-12-28",
+   "last_date": "2026-12-29",
    "benchmark": "^HSI",
    "invert": false,
    "fundamentals": true
@@ -650,9 +650,9 @@
    "group": "tech",
    "kind": "stock",
    "status": "ok",
-   "history_days": 247,
+   "history_days": 248,
    "first_date": "2025-12-29",
-   "last_date": "2026-12-28",
+   "last_date": "2026-12-29",
    "benchmark": "^HSI",
    "invert": false,
    "fundamentals": true
@@ -662,9 +662,9 @@
    "group": "internet",
    "kind": "stock",
    "status": "ok",
-   "history_days": 247,
+   "history_days": 248,
    "first_date": "2025-12-29",
-   "last_date": "2026-12-28",
+   "last_date": "2026-12-29",
    "benchmark": "^HSI",
    "invert": false,
    "fundamentals": true
@@ -674,9 +674,9 @@
    "group": "internet",
    "kind": "stock",
    "status": "ok",
-   "history_days": 247,
+   "history_days": 248,
    "first_date": "2025-12-29",
-   "last_date": "2026-12-28",
+   "last_date": "2026-12-29",
    "benchmark": "^HSI",
    "invert": false,
    "fundamentals": true
@@ -686,9 +686,9 @@
    "group": "internet",
    "kind": "stock",
    "status": "ok",
-   "history_days": 247,
+   "history_days": 248,
    "first_date": "2025-12-29",
-   "last_date": "2026-12-28",
+   "last_date": "2026-12-29",
    "benchmark": "^HSI",
    "invert": false,
    "fundamentals": true
@@ -698,9 +698,9 @@
    "group": "tech",
    "kind": "stock",
    "status": "ok",
-   "history_days": 247,
+   "history_days": 248,
    "first_date": "2025-12-29",
-   "last_date": "2026-12-28",
+   "last_date": "2026-12-29",
    "benchmark": "^HSI",
    "invert": false,
    "fundamentals": true
@@ -710,9 +710,9 @@
    "group": "tech",
    "kind": "stock",
    "status": "ok",
-   "history_days": 247,
+   "history_days": 248,
    "first_date": "2025-12-29",
-   "last_date": "2026-12-28",
+   "last_date": "2026-12-29",
    "benchmark": "^HSI",
    "invert": false,
    "fundamentals": true
@@ -722,9 +722,9 @@
    "group": "tech",
    "kind": "stock",
    "status": "ok",
-   "history_days": 247,
+   "history_days": 248,
    "first_date": "2025-12-29",
-   "last_date": "2026-12-28",
+   "last_date": "2026-12-29",
    "benchmark": "^HSI",
    "invert": false,
    "fundamentals": true
@@ -734,9 +734,9 @@
    "group": "tech",
    "kind": "stock",
    "status": "ok",
-   "history_days": 247,
+   "history_days": 248,
    "first_date": "2025-12-29",
-   "last_date": "2026-12-28",
+   "last_date": "2026-12-29",
    "benchmark": "^HSI",
    "invert": false,
    "fundamentals": true
@@ -746,9 +746,9 @@
    "group": "tech",
    "kind": "stock",
    "status": "ok",
-   "history_days": 247,
+   "history_days": 248,
    "first_date": "2025-12-29",
-   "last_date": "2026-12-28",
+   "last_date": "2026-12-29",
    "benchmark": "^HSI",
    "invert": false,
    "fundamentals": true
@@ -758,9 +758,9 @@
    "group": "tech",
    "kind": "stock",
    "status": "ok",
-   "history_days": 247,
+   "history_days": 248,
    "first_date": "2025-12-29",
-   "last_date": "2026-12-28",
+   "last_date": "2026-12-29",
    "benchmark": "^HSI",
    "invert": false,
    "fundamentals": true
@@ -770,9 +770,9 @@
    "group": "tech",
    "kind": "stock",
    "status": "ok",
-   "history_days": 247,
+   "history_days": 248,
    "first_date": "2025-12-29",
-   "last_date": "2026-12-28",
+   "last_date": "2026-12-29",
    "benchmark": "^HSI",
    "invert": false,
    "fundamentals": true
@@ -782,9 +782,9 @@
    "group": "internet",
    "kind": "stock",
    "status": "ok",
-   "history_days": 247,
+   "history_days": 248,
    "first_date": "2025-12-29",
-   "last_date": "2026-12-28",
+   "last_date": "2026-12-29",
    "benchmark": "^HSI",
    "invert": false,
    "fundamentals": true
@@ -794,9 +794,9 @@
    "group": "internet",
    "kind": "stock",
    "status": "ok",
-   "history_days": 247,
+   "history_days": 248,
    "first_date": "2025-12-29",
-   "last_date": "2026-12-28",
+   "last_date": "2026-12-29",
    "benchmark": "^HSI",
    "invert": false,
    "fundamentals": true
@@ -806,9 +806,9 @@
    "group": "internet",
    "kind": "stock",
    "status": "ok",
-   "history_days": 247,
+   "history_days": 248,
    "first_date": "2025-12-29",
-   "last_date": "2026-12-28",
+   "last_date": "2026-12-29",
    "benchmark": "^HSI",
    "invert": false,
    "fundamentals": true
@@ -818,9 +818,9 @@
    "group": "energy",
    "kind": "stock",
    "status": "ok",
-   "history_days": 247,
+   "history_days": 248,
    "first_date": "2025-12-29",
-   "last_date": "2026-12-28",
+   "last_date": "2026-12-29",
    "benchmark": "^HSI",
    "invert": false,
    "fundamentals": true
@@ -830,9 +830,9 @@
    "group": "energy",
    "kind": "stock",
    "status": "ok",
-   "history_days": 247,
+   "history_days": 248,
    "first_date": "2025-12-29",
-   "last_date": "2026-12-28",
+   "last_date": "2026-12-29",
    "benchmark": "^HSI",
    "invert": false,
    "fundamentals": true
@@ -842,9 +842,9 @@
    "group": "energy",
    "kind": "stock",
    "status": "ok",
-   "history_days": 247,
+   "history_days": 248,
    "first_date": "2025-12-29",
-   "last_date": "2026-12-28",
+   "last_date": "2026-12-29",
    "benchmark": "^HSI",
    "invert": false,
    "fundamentals": true
@@ -854,9 +854,9 @@
    "group": "finance",
    "kind": "stock",
    "status": "ok",
-   "history_days": 247,
+   "history_days": 248,
    "first_date": "2025-12-29",
-   "last_date": "2026-12-28",
+   "last_date": "2026-12-29",
    "benchmark": "^HSI",
    "invert": false,
    "fundamentals": true
@@ -866,9 +866,9 @@
    "group": "finance",
    "kind": "stock",
    "status": "ok",
-   "history_days": 247,
+   "history_days": 248,
    "first_date": "2025-12-29",
-   "last_date": "2026-12-28",
+   "last_date": "2026-12-29",
    "benchmark": "^HSI",
    "invert": false,
    "fundamentals": true
@@ -878,9 +878,9 @@
    "group": "finance",
    "kind": "stock",
    "status": "ok",
-   "history_days": 247,
+   "history_days": 248,
    "first_date": "2025-12-29",
-   "last_date": "2026-12-28",
+   "last_date": "2026-12-29",
    "benchmark": "^HSI",
    "invert": false,
    "fundamentals": true
@@ -890,9 +890,9 @@
    "group": "finance",
    "kind": "stock",
    "status": "ok",
-   "history_days": 247,
+   "history_days": 248,
    "first_date": "2025-12-29",
-   "last_date": "2026-12-28",
+   "last_date": "2026-12-29",
    "benchmark": "^HSI",
    "invert": false,
    "fundamentals": true
@@ -902,9 +902,9 @@
    "group": "finance",
    "kind": "stock",
    "status": "ok",
-   "history_days": 247,
+   "history_days": 248,
    "first_date": "2025-12-29",
-   "last_date": "2026-12-28",
+   "last_date": "2026-12-29",
    "benchmark": "^HSI",
    "invert": false,
    "fundamentals": true
@@ -914,9 +914,9 @@
    "group": "finance",
    "kind": "stock",
    "status": "ok",
-   "history_days": 247,
+   "history_days": 248,
    "first_date": "2025-12-29",
-   "last_date": "2026-12-28",
+   "last_date": "2026-12-29",
    "benchmark": "^HSI",
    "invert": false,
    "fundamentals": true
@@ -926,9 +926,9 @@
    "group": "finance",
    "kind": "stock",
    "status": "ok",
-   "history_days": 247,
+   "history_days": 248,
    "first_date": "2025-12-29",
-   "last_date": "2026-12-28",
+   "last_date": "2026-12-29",
    "benchmark": "^HSI",
    "invert": false,
    "fundamentals": true
@@ -938,9 +938,9 @@
    "group": "finance",
    "kind": "stock",
    "status": "ok",
-   "history_days": 247,
+   "history_days": 248,
    "first_date": "2025-12-29",
-   "last_date": "2026-12-28",
+   "last_date": "2026-12-29",
    "benchmark": "^HSI",
    "invert": false,
    "fundamentals": true
@@ -950,9 +950,9 @@
    "group": "finance",
    "kind": "stock",
    "status": "ok",
-   "history_days": 247,
+   "history_days": 248,
    "first_date": "2025-12-29",
-   "last_date": "2026-12-28",
+   "last_date": "2026-12-29",
    "benchmark": "^HSI",
    "invert": false,
    "fundamentals": true
@@ -962,9 +962,9 @@
    "group": "finance",
    "kind": "stock",
    "status": "ok",
-   "history_days": 247,
+   "history_days": 248,
    "first_date": "2025-12-29",
-   "last_date": "2026-12-28",
+   "last_date": "2026-12-29",
    "benchmark": "^HSI",
    "invert": false,
    "fundamentals": true
@@ -974,9 +974,9 @@
    "group": "consumer",
    "kind": "stock",
    "status": "ok",
-   "history_days": 247,
+   "history_days": 248,
    "first_date": "2025-12-29",
-   "last_date": "2026-12-28",
+   "last_date": "2026-12-29",
    "benchmark": "^HSI",
    "invert": false,
    "fundamentals": true
@@ -986,9 +986,9 @@
    "group": "consumer",
    "kind": "stock",
    "status": "ok",
-   "history_days": 247,
+   "history_days": 248,
    "first_date": "2025-12-29",
-   "last_date": "2026-12-28",
+   "last_date": "2026-12-29",
    "benchmark": "^HSI",
    "invert": false,
    "fundamentals": true
@@ -998,9 +998,9 @@
    "group": "consumer",
    "kind": "stock",
    "status": "ok",
-   "history_days": 247,
+   "history_days": 248,
    "first_date": "2025-12-29",
-   "last_date": "2026-12-28",
+   "last_date": "2026-12-29",
    "benchmark": "^HSI",
    "invert": false,
    "fundamentals": true
@@ -1010,9 +1010,9 @@
    "group": "consumer",
    "kind": "stock",
    "status": "ok",
-   "history_days": 247,
+   "history_days": 248,
    "first_date": "2025-12-29",
-   "last_date": "2026-12-28",
+   "last_date": "2026-12-29",
    "benchmark": "^HSI",
    "invert": false,
    "fundamentals": true
@@ -1022,9 +1022,9 @@
    "group": "consumer",
    "kind": "stock",
    "status": "ok",
-   "history_days": 247,
+   "history_days": 248,
    "first_date": "2025-12-29",
-   "last_date": "2026-12-28",
+   "last_date": "2026-12-29",
    "benchmark": "^HSI",
    "invert": false,
    "fundamentals": true
@@ -1034,9 +1034,9 @@
    "group": "consumer",
    "kind": "stock",
    "status": "ok",
-   "history_days": 247,
+   "history_days": 248,
    "first_date": "2025-12-29",
-   "last_date": "2026-12-28",
+   "last_date": "2026-12-29",
    "benchmark": "^HSI",
    "invert": false,
    "fundamentals": true
@@ -1046,9 +1046,9 @@
    "group": "consumer",
    "kind": "stock",
    "status": "ok",
-   "history_days": 247,
+   "history_days": 248,
    "first_date": "2025-12-29",
-   "last_date": "2026-12-28",
+   "last_date": "2026-12-29",
    "benchmark": "^HSI",
    "invert": false,
    "fundamentals": true
@@ -1058,9 +1058,9 @@
    "group": "consumer",
    "kind": "stock",
    "status": "ok",
-   "history_days": 247,
+   "history_days": 248,
    "first_date": "2025-12-29",
-   "last_date": "2026-12-28",
+   "last_date": "2026-12-29",
    "benchmark": "^HSI",
    "invert": false,
    "fundamentals": true
@@ -1070,9 +1070,9 @@
    "group": "consumer",
    "kind": "stock",
    "status": "ok",
-   "history_days": 247,
+   "history_days": 248,
    "first_date": "2025-12-29",
-   "last_date": "2026-12-28",
+   "last_date": "2026-12-29",
    "benchmark": "^HSI",
    "invert": false,
    "fundamentals": true
@@ -1082,9 +1082,9 @@
    "group": "energy",
    "kind": "stock",
    "status": "ok",
-   "history_days": 247,
+   "history_days": 248,
    "first_date": "2025-12-29",
-   "last_date": "2026-12-28",
+   "last_date": "2026-12-29",
    "benchmark": "^HSI",
    "invert": false,
    "fundamentals": true
@@ -1094,9 +1094,9 @@
    "group": "energy",
    "kind": "stock",
    "status": "ok",
-   "history_days": 247,
+   "history_days": 248,
    "first_date": "2025-12-29",
-   "last_date": "2026-12-28",
+   "last_date": "2026-12-29",
    "benchmark": "^HSI",
    "invert": false,
    "fundamentals": true
@@ -1106,9 +1106,9 @@
    "group": "consumer",
    "kind": "stock",
    "status": "ok",
-   "history_days": 247,
+   "history_days": 248,
    "first_date": "2025-12-29",
-   "last_date": "2026-12-28",
+   "last_date": "2026-12-29",
    "benchmark": "^HSI",
    "invert": false,
    "fundamentals": true
@@ -1118,9 +1118,9 @@
    "group": "energy",
    "kind": "stock",
    "status": "ok",
-   "history_days": 247,
+   "history_days": 248,
    "first_date": "2025-12-29",
-   "last_date": "2026-12-28",
+   "last_date": "2026-12-29",
    "benchmark": "^HSI",
    "invert": false,
    "fundamentals": true
@@ -1130,9 +1130,9 @@
    "group": "energy",
    "kind": "stock",
    "status": "ok",
-   "history_days": 247,
+   "history_days": 248,
    "first_date": "2025-12-29",
-   "last_date": "2026-12-28",
+   "last_date": "2026-12-29",
    "benchmark": "^HSI",
    "invert": false,
    "fundamentals": true
@@ -1142,9 +1142,9 @@
    "group": "energy",
    "kind": "stock",
    "status": "ok",
-   "history_days": 247,
+   "history_days": 248,
    "first_date": "2025-12-29",
-   "last_date": "2026-12-28",
+   "last_date": "2026-12-29",
    "benchmark": "^HSI",
    "invert": false,
    "fundamentals": true
@@ -1154,9 +1154,9 @@
    "group": "tech",
    "kind": "stock",
    "status": "ok",
-   "history_days": 247,
+   "history_days": 248,
    "first_date": "2025-12-29",
-   "last_date": "2026-12-28",
+   "last_date": "2026-12-29",
    "benchmark": "^HSI",
    "invert": false,
    "fundamentals": true
@@ -1166,9 +1166,9 @@
    "group": "tech",
    "kind": "stock",
    "status": "ok",
-   "history_days": 247,
+   "history_days": 248,
    "first_date": "2025-12-29",
-   "last_date": "2026-12-28",
+   "last_date": "2026-12-29",
    "benchmark": "^HSI",
    "invert": false,
    "fundamentals": true
@@ -1178,9 +1178,9 @@
    "group": "internet",
    "kind": "stock",
    "status": "ok",
-   "history_days": 247,
+   "history_days": 248,
    "first_date": "2025-12-29",
-   "last_date": "2026-12-28",
+   "last_date": "2026-12-29",
    "benchmark": "^HSI",
    "invert": false,
    "fundamentals": true
@@ -1190,9 +1190,9 @@
    "group": "internet",
    "kind": "stock",
    "status": "ok",
-   "history_days": 247,
+   "history_days": 248,
    "first_date": "2025-12-29",
-   "last_date": "2026-12-28",
+   "last_date": "2026-12-29",
    "benchmark": "^HSI",
    "invert": false,
    "fundamentals": true
@@ -1202,9 +1202,9 @@
    "group": "tech",
    "kind": "stock",
    "status": "ok",
-   "history_days": 247,
+   "history_days": 248,
    "first_date": "2025-12-29",
-   "last_date": "2026-12-28",
+   "last_date": "2026-12-29",
    "benchmark": "^HSI",
    "invert": false,
    "fundamentals": true
@@ -1214,9 +1214,9 @@
    "group": "consumer",
    "kind": "stock",
    "status": "ok",
-   "history_days": 247,
+   "history_days": 248,
    "first_date": "2025-12-29",
-   "last_date": "2026-12-28",
+   "last_date": "2026-12-29",
    "benchmark": "^HSI",
    "invert": false,
    "fundamentals": true
@@ -1226,9 +1226,9 @@
    "group": "consumer",
    "kind": "stock",
    "status": "ok",
-   "history_days": 247,
+   "history_days": 248,
    "first_date": "2025-12-29",
-   "last_date": "2026-12-28",
+   "last_date": "2026-12-29",
    "benchmark": "^HSI",
    "invert": false,
    "fundamentals": true
@@ -1238,9 +1238,9 @@
    "group": "consumer",
    "kind": "stock",
    "status": "ok",
-   "history_days": 247,
+   "history_days": 248,
    "first_date": "2025-12-29",
-   "last_date": "2026-12-28",
+   "last_date": "2026-12-29",
    "benchmark": "^HSI",
    "invert": false,
    "fundamentals": true
