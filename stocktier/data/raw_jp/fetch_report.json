@@ -66,9 +66,9 @@
    "instrumentType": "EQUITY",
    "longName": "Toyota Motor Corporation",
    "bars": 243,
-   "first": "20251229",
-   "last": "20261229",
-   "price": 3559.0
+   "first": "20251230",
+   "last": "20261230",
+   "price": 3627.0
   },
   "6758.T": {
    "exchange": "Tokyo",
@@ -76,9 +76,9 @@
    "instrumentType": "EQUITY",
    "longName": "Sony Group Corporation",
    "bars": 243,
-   "first": "20251229",
-   "last": "20261229",
-   "price": 4282.0
+   "first": "20251230",
+   "last": "20261230",
+   "price": 4284.0
   },
   "8035.T": {
    "exchange": "Tokyo",
@@ -86,9 +86,9 @@
    "instrumentType": "EQUITY",
    "longName": "Tokyo Electron Limited",
    "bars": 243,
-   "first": "20251229",
-   "last": "20261229",
-   "price": 8193.0
+   "first": "20251230",
+   "last": "20261230",
+   "price": 8136.0
   },
   "6857.T": {
    "exchange": "Tokyo",
@@ -96,9 +96,9 @@
    "instrumentType": "EQUITY",
    "longName": "Advantest Corporation",
    "bars": 243,
-   "first": "20251229",
-   "last": "20261229",
-   "price": 27200.0
+   "first": "20251230",
+   "last": "20261230",
+   "price": 27210.0
   },
   "6146.T": {
    "exchange": "Tokyo",
@@ -106,9 +106,9 @@
    "instrumentType": "EQUITY",
    "longName": "Disco Corporation",
    "bars": 243,
-   "first": "20251229",
-   "last": "20261229",
-   "price": 46660.0
+   "first": "20251230",
+   "last": "20261230",
+   "price": 46500.0
   },
   "6920.T": {
    "exchange": "Tokyo",
@@ -116,9 +116,9 @@
    "instrumentType": "EQUITY",
    "longName": "Lasertec Corporation",
    "bars": 243,
-   "first": "20251229",
-   "last": "20261229",
-   "price": 37820.0
+   "first": "20251230",
+   "last": "20261230",
+   "price": 37700.0
   },
   "6723.T": {
    "exchange": "Tokyo",
@@ -126,9 +126,9 @@
    "instrumentType": "EQUITY",
    "longName": "Renesas Electronics Corporation",
    "bars": 243,
-   "first": "20251229",
-   "last": "20261229",
-   "price": 2535.0
+   "first": "20251230",
+   "last": "20261230",
+   "price": 2522.5
   },
   "6861.T": {
    "exchange": "Tokyo",
@@ -136,9 +136,9 @@
    "instrumentType": "EQUITY",
    "longName": "Keyence Corporation",
    "bars": 243,
-   "first": "20251229",
-   "last": "20261229",
-   "price": 15625.0
+   "first": "20251230",
+   "last": "20261230",
+   "price": 15575.0
   },
   "9984.T": {
    "exchange": "Tokyo",
@@ -146,9 +146,9 @@
    "instrumentType": "EQUITY",
    "longName": "SoftBank Group Corp.",
    "bars": 243,
-   "first": "20251229",
-   "last": "20261229",
-   "price": 4368.0
+   "first": "20251230",
+   "last": "20261230",
+   "price": 4387.0
   },
   "7974.T": {
    "exchange": "Tokyo",
@@ -156,9 +156,9 @@
    "instrumentType": "EQUITY",
    "longName": "Nintendo Co., Ltd.",
    "bars": 243,
-   "first": "20251229",
-   "last": "20261229",
-   "price": 9534.0
+   "first": "20251230",
+   "last": "20261230",
+   "price": 9707.0
   },
   "9983.T": {
    "exchange": "Tokyo",
@@ -166,9 +166,9 @@
    "instrumentType": "EQUITY",
    "longName": "Fast Retailing Co., Ltd.",
    "bars": 243,
-   "first": "20251229",
-   "last": "20261229",
-   "price": 75920.0
+   "first": "20251230",
+   "last": "20261230",
+   "price": 76500.0
   },
   "8306.T": {
    "exchange": "Tokyo",
@@ -176,9 +176,9 @@
    "instrumentType": "EQUITY",
    "longName": "Mitsubishi UFJ Financial Group, Inc.",
    "bars": 243,
-   "first": "20251229",
-   "last": "20261229",
-   "price": 3095.0
+   "first": "20251230",
+   "last": "20261230",
+   "price": 3100.0
   },
   "8031.T": {
    "exchange": "Tokyo",
@@ -186,9 +186,9 @@
    "instrumentType": "EQUITY",
    "longName": "Mitsui & Co., Ltd.",
    "bars": 243,
-   "first": "20251229",
-   "last": "20261229",
-   "price": 4882.0
+   "first": "20251230",
+   "last": "20261230",
+   "price": 4966.0
   },
   "8058.T": {
    "exchange": "Tokyo",
@@ -196,9 +196,9 @@
    "instrumentType": "EQUITY",
    "longName": "Mitsubishi Corporation",
    "bars": 243,
-   "first": "20251229",
-   "last": "20261229",
-   "price": 5209.0
+   "first": "20251230",
+   "last": "20261230",
+   "price": 5283.0
   },
   "8001.T": {
    "exchange": "Tokyo",
@@ -206,9 +206,9 @@
    "instrumentType": "EQUITY",
    "longName": "ITOCHU Corporation",
    "bars": 243,
-   "first": "20251229",
-   "last": "20261229",
-   "price": 2374.0
+   "first": "20251230",
+   "last": "20261230",
+   "price": 2393.0
   },
   "7011.T": {
    "exchange": "Tokyo",
@@ -216,9 +216,9 @@
    "instrumentType": "EQUITY",
    "longName": "Mitsubishi Heavy Industries, Ltd.",
    "bars": 243,
-   "first": "20251229",
-   "last": "20261229",
-   "price": 3571.0
+   "first": "20251230",
+   "last": "20261230",
+   "price": 3541.0
   },
   "7012.T": {
    "exchange": "Tokyo",
@@ -226,9 +226,9 @@
    "instrumentType": "EQUITY",
    "longName": "Kawasaki Heavy Industries, Ltd.",
    "bars": 243,
-   "first": "20251229",
-   "last": "20261229",
-   "price": 2054.5
+   "first": "20251230",
+   "last": "20261230",
+   "price": 2047.0
   },
   "6501.T": {
    "exchange": "Tokyo",
@@ -236,9 +236,9 @@
    "instrumentType": "EQUITY",
    "longName": "Hitachi, Ltd.",
    "bars": 243,
-   "first": "20251229",
-   "last": "20261229",
-   "price": 5963.0
+   "first": "20251230",
+   "last": "20261230",
+   "price": 6008.0
   },
   "6702.T": {
    "exchange": "Tokyo",
@@ -246,9 +246,9 @@
    "instrumentType": "EQUITY",
    "longName": "Fujitsu Limited",
    "bars": 243,
-   "first": "20251229",
-   "last": "20261229",
-   "price": 4203.0
+   "first": "20251230",
+   "last": "20261230",
+   "price": 4308.0
   },
   "6701.T": {
    "exchange": "Tokyo",
@@ -256,9 +256,9 @@
    "instrumentType": "EQUITY",
    "longName": "NEC Corporation",
    "bars": 243,
-   "first": "20251229",
-   "last": "20261229",
-   "price": 6027.0
+   "first": "20251230",
+   "last": "20261230",
+   "price": 6198.0
   },
   "7267.T": {
    "exchange": "Tokyo",
@@ -266,9 +266,9 @@
    "instrumentType": "EQUITY",
    "longName": "Honda Motor Co., Ltd.",
    "bars": 243,
-   "first": "20251229",
-   "last": "20261229",
-   "price": 1890.0
+   "first": "20251230",
+   "last": "20261230",
+   "price": 1928.0
   },
   "4063.T": {
    "exchange": "Tokyo",
@@ -276,9 +276,9 @@
    "instrumentType": "EQUITY",
    "longName": "Shin-Etsu Chemical Co., Ltd.",
    "bars": 243,
-   "first": "20251229",
-   "last": "20261229",
-   "price": 5579.0
+   "first": "20251230",
+   "last": "20261230",
+   "price": 5590.0
   },
   "6762.T": {
    "exchange": "Tokyo",
@@ -286,9 +286,9 @@
    "instrumentType": "EQUITY",
    "longName": "TDK Corporation",
    "bars": 243,
-   "first": "20251229",
-   "last": "20261229",
-   "price": 2746.0
+   "first": "20251230",
+   "last": "20261230",
+   "price": 2735.5
   },
   "6981.T": {
    "exchange": "Tokyo",
@@ -296,9 +296,9 @@
    "instrumentType": "EQUITY",
    "longName": "Murata Manufacturing Co., Ltd.",
    "bars": 243,
-   "first": "20251229",
-   "last": "20261229",
-   "price": 5322.0
+   "first": "20251230",
+   "last": "20261230",
+   "price": 5291.0
   },
   "6954.T": {
    "exchange": "Tokyo",
@@ -306,9 +306,9 @@
    "instrumentType": "EQUITY",
    "longName": "Fanuc Corporation",
    "bars": 243,
-   "first": "20251229",
-   "last": "20261229",
-   "price": 6334.0
+   "first": "20251230",
+   "last": "20261230",
+   "price": 6275.0
   },
   "6098.T": {
    "exchange": "Tokyo",
@@ -316,9 +316,9 @@
    "instrumentType": "EQUITY",
    "longName": "Recruit Holdings Co., Ltd.",
    "bars": 243,
-   "first": "20251229",
-   "last": "20261229",
-   "price": 16335.0
+   "first": "20251230",
+   "last": "20261230",
+   "price": 16650.0
   },
   "9433.T": {
    "exchange": "Tokyo",
@@ -326,9 +326,9 @@
    "instrumentType": "EQUITY",
    "longName": "KDDI Corporation",
    "bars": 243,
-   "first": "20251229",
-   "last": "20261229",
-   "price": 2887.5
+   "first": "20251230",
+   "last": "20261230",
+   "price": 2940.0
   },
   "9432.T": {
    "exchange": "Tokyo",
@@ -336,9 +336,9 @@
    "instrumentType": "EQUITY",
    "longName": "NTT, Inc.",
    "bars": 243,
-   "first": "20251229",
-   "last": "20261229",
-   "price": 182.4
+   "first": "20251230",
+   "last": "20261230",
+   "price": 187.5
   },
   "9434.T": {
    "exchange": "Tokyo",
@@ -346,9 +346,9 @@
    "instrumentType": "EQUITY",
    "longName": "SoftBank Corp.",
    "bars": 243,
-   "first": "20251229",
-   "last": "20261229",
-   "price": 252.3
+   "first": "20251230",
+   "last": "20261230",
+   "price": 258.1
   },
   "4755.T": {
    "exchange": "Tokyo",
@@ -356,9 +356,9 @@
    "instrumentType": "EQUITY",
    "longName": "Rakuten Group, Inc.",
    "bars": 243,
-   "first": "20251229",
-   "last": "20261229",
-   "price": 601.7
+   "first": "20251230",
+   "last": "20261230",
+   "price": 600.0
   },
   "3382.T": {
    "exchange": "Tokyo",
@@ -366,9 +366,9 @@
    "instrumentType": "EQUITY",
    "longName": "Seven & i Holdings Co., Ltd.",
    "bars": 243,
-   "first": "20251229",
-   "last": "20261229",
-   "price": 2281.0
+   "first": "20251230",
+   "last": "20261230",
+   "price": 2314.5
   },
   "4502.T": {
    "exchange": "Tokyo",
@@ -376,9 +376,9 @@
    "instrumentType": "EQUITY",
    "longName": "Takeda Pharmaceutical Company Limited",
    "bars": 243,
-   "first": "20251229",
-   "last": "20261229",
-   "price": 7005.0
+   "first": "20251230",
+   "last": "20261230",
+   "price": 7078.0
   },
   "4568.T": {
    "exchange": "Tokyo",
@@ -386,9 +386,9 @@
    "instrumentType": "EQUITY",
    "longName": "Daiichi Sankyo Company, Limited",
    "bars": 243,
-   "first": "20251229",
-   "last": "20261229",
-   "price": 3023.0
+   "first": "20251230",
+   "last": "20261230",
+   "price": 3067.0
   },
   "4519.T": {
    "exchange": "Tokyo",
@@ -396,9 +396,9 @@
    "instrumentType": "EQUITY",
    "longName": "Chugai Pharmaceutical Co., Ltd.",
    "bars": 243,
-   "first": "20251229",
-   "last": "20261229",
-   "price": 7129.0
+   "first": "20251230",
+   "last": "20261230",
+   "price": 7101.0
   },
   "7733.T": {
    "exchange": "Tokyo",
@@ -406,9 +406,9 @@
    "instrumentType": "EQUITY",
    "longName": "Olympus Corporation",
    "bars": 243,
-   "first": "20251229",
-   "last": "20261229",
-   "price": 1988.0
+   "first": "20251230",
+   "last": "20261230",
+   "price": 2000.0
   },
   "7741.T": {
    "exchange": "Tokyo",
@@ -416,9 +416,9 @@
    "instrumentType": "EQUITY",
    "longName": "HOYA Corporation",
    "bars": 243,
-   "first": "20251229",
-   "last": "20261229",
-   "price": 25085.0
+   "first": "20251230",
+   "last": "20261230",
+   "price": 24800.0
   },
   "8316.T": {
    "exchange": "Tokyo",
@@ -426,9 +426,9 @@
    "instrumentType": "EQUITY",
    "longName": "Sumitomo Mitsui Financial Group, Inc.",
    "bars": 243,
-   "first": "20251229",
-   "last": "20261229",
-   "price": 2994.0
+   "first": "20251230",
+   "last": "20261230",
+   "price": 2999.0
   },
   "8411.T": {
    "exchange": "Tokyo",
@@ -436,9 +436,9 @@
    "instrumentType": "EQUITY",
    "longName": "Mizuho Financial Group, Inc.",
    "bars": 243,
-   "first": "20251229",
-   "last": "20261229",
-   "price": 7647.0
+   "first": "20251230",
+   "last": "20261230",
+   "price": 7630.0
   },
   "8766.T": {
    "exchange": "Tokyo",
@@ -446,9 +446,9 @@
    "instrumentType": "EQUITY",
    "longName": "Tokio Marine Holdings, Inc.",
    "bars": 243,
-   "first": "20251229",
-   "last": "20261229",
-   "price": 587.7
+   "first": "20251230",
+   "last": "20261230",
+   "price": 597.2
   },
   "8604.T": {
    "exchange": "Tokyo",
@@ -456,9 +456,9 @@
    "instrumentType": "EQUITY",
    "longName": "Nomura Holdings, Inc.",
    "bars": 243,
-   "first": "20251229",
-   "last": "20261229",
-   "price": 1419.0
+   "first": "20251230",
+   "last": "20261230",
+   "price": 1428.0
   },
   "8591.T": {
    "exchange": "Tokyo",
@@ -466,9 +466,9 @@
    "instrumentType": "EQUITY",
    "longName": "ORIX Corporation",
    "bars": 243,
-   "first": "20251229",
-   "last": "20261229",
-   "price": 5457.0
+   "first": "20251230",
+   "last": "20261230",
+   "price": 5528.0
   },
   "8801.T": {
    "exchange": "Tokyo",
@@ -476,9 +476,9 @@
    "instrumentType": "EQUITY",
    "longName": "Mitsui Fudosan Co., Ltd.",
    "bars": 243,
-   "first": "20251229",
-   "last": "20261229",
-   "price": 1651.0
+   "first": "20251230",
+   "last": "20261230",
+   "price": 1659.5
   },
   "5401.T": {
    "exchange": "Tokyo",
@@ -486,9 +486,9 @@
    "instrumentType": "EQUITY",
    "longName": "Nippon Steel Corporation",
    "bars": 243,
-   "first": "20251229",
-   "last": "20261229",
-   "price": 723.4
+   "first": "20251230",
+   "last": "20261230",
+   "price": 735.8
   },
   "5411.T": {
    "exchange": "Tokyo",
@@ -496,9 +496,9 @@
    "instrumentType": "EQUITY",
    "longName": "JFE Holdings, Inc.",
    "bars": 243,
-   "first": "20251229",
-   "last": "20261229",
-   "price": 1950.5
+   "first": "20251230",
+   "last": "20261230",
+   "price": 1989.0
   },
   "1605.T": {
    "exchange": "Tokyo",
@@ -506,9 +506,9 @@
    "instrumentType": "EQUITY",
    "longName": "Inpex Corporation",
    "bars": 243,
-   "first": "20251229",
-   "last": "20261229",
-   "price": 3376.0
+   "first": "20251230",
+   "last": "20261230",
+   "price": 3418.0
   },
   "2802.T": {
    "exchange": "Tokyo",
@@ -516,9 +516,9 @@
    "instrumentType": "EQUITY",
    "longName": "Ajinomoto Co., Inc.",
    "bars": 243,
-   "first": "20251229",
-   "last": "20261229",
-   "price": 4306.0
+   "first": "20251230",
+   "last": "20261230",
+   "price": 4301.0
   },
   "2503.T": {
    "exchange": "Tokyo",
@@ -526,9 +526,9 @@
    "instrumentType": "EQUITY",
    "longName": "Kirin Holdings Company, Limited",
    "bars": 243,
-   "first": "20251229",
-   "last": "20261229",
-   "price": 2908.5
+   "first": "20251230",
+   "last": "20261230",
+   "price": 2927.0
   },
   "4911.T": {
    "exchange": "Tokyo",
@@ -536,9 +536,9 @@
    "instrumentType": "EQUITY",
    "longName": "Shiseido Company, Limited",
    "bars": 243,
-   "first": "20251229",
-   "last": "20261229",
-   "price": 3956.0
+   "first": "20251230",
+   "last": "20261230",
+   "price": 3948.0
   },
   "7832.T": {
    "exchange": "Tokyo",
@@ -546,9 +546,9 @@
    "instrumentType": "EQUITY",
    "longName": "BANDAI NAMCO Holdings Inc.",
    "bars": 243,
-   "first": "20251229",
-   "last": "20261229",
-   "price": 7115.0
+   "first": "20251230",
+   "last": "20261230",
+   "price": 7293.0
   },
   "8136.T": {
    "exchange": "Tokyo",
@@ -556,9 +556,9 @@
    "instrumentType": "EQUITY",
    "longName": "Sanrio Company, Ltd.",
    "bars": 243,
-   "first": "20251229",
-   "last": "20261229",
-   "price": 955.1
+   "first": "20251230",
+   "last": "20261230",
+   "price": 973.8
   },
   "285A.T": {
    "exchange": "Tokyo",
@@ -566,9 +566,9 @@
    "instrumentType": "EQUITY",
    "longName": "Kioxia Holdings Corporation",
    "bars": 243,
-   "first": "20251229",
-   "last": "20261229",
-   "price": 8768.0
+   "first": "20251230",
+   "last": "20261230",
+   "price": 9081.0
   },
   "7013.T": {
    "exchange": "Tokyo",
@@ -576,9 +576,9 @@
    "instrumentType": "EQUITY",
    "longName": "IHI Corporation",
    "bars": 243,
-   "first": "20251229",
-   "last": "20261229",
-   "price": 2868.0
+   "first": "20251230",
+   "last": "20261230",
+   "price": 2856.5
   },
   "6301.T": {
    "exchange": "Tokyo",
@@ -586,9 +586,9 @@
    "instrumentType": "EQUITY",
    "longName": "Komatsu Ltd.",
    "bars": 243,
-   "first": "20251229",
-   "last": "20261229",
-   "price": 6196.0
+   "first": "20251230",
+   "last": "20261230",
+   "price": 6270.0
   },
   "4503.T": {
    "exchange": "Tokyo",
@@ -596,9 +596,9 @@
    "instrumentType": "EQUITY",
    "longName": "Astellas Pharma Inc.",
    "bars": 243,
-   "first": "20251229",
-   "last": "20261229",
-   "price": 2685.5
+   "first": "20251230",
+   "last": "20261230",
+   "price": 2712.0
   },
   "9101.T": {
    "exchange": "Tokyo",
@@ -606,9 +606,9 @@
    "instrumentType": "EQUITY",
    "longName": "Nippon Yusen Kabushiki Kaisha",
    "bars": 243,
-   "first": "20251229",
-   "last": "20261229",
-   "price": 7288.0
+   "first": "20251230",
+   "last": "20261230",
+   "price": 7576.0
   },
   "8725.T": {
    "exchange": "Tokyo",
@@ -616,9 +616,9 @@
    "instrumentType": "EQUITY",
    "longName": "MS&AD Insurance Group Holdings, Inc.",
    "bars": 243,
-   "first": "20251229",
-   "last": "20261229",
-   "price": 5313.0
+   "first": "20251230",
+   "last": "20261230",
+   "price": 5382.0
   },
   "6594.T": {
    "exchange": "Tokyo",
@@ -626,9 +626,9 @@
    "instrumentType": "EQUITY",
    "longName": "Nidec Corporation",
    "bars": 243,
-   "first": "20251229",
-   "last": "20261229",
-   "price": 2174.0
+   "first": "20251230",
+   "last": "20261230",
+   "price": 2179.0
   },
   "^N225": {
    "exchange": "Osaka",
@@ -636,9 +636,9 @@
    "instrumentType": "INDEX",
    "longName": "Nikkei 225",
    "bars": 305,
-   "first": "20250929",
-   "last": "20261229",
-   "price": 60707.72
+   "first": "20250930",
+   "last": "20261230",
+   "price": 61060.46
   }
  },
  "tickers": {
@@ -648,8 +648,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 243,
-   "first_date": "2025-12-29",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-30",
+   "last_date": "2026-12-30",
    "benchmark": "^N225",
    "invert": false,
    "fundamentals": true
@@ -660,8 +660,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 243,
-   "first_date": "2025-12-29",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-30",
+   "last_date": "2026-12-30",
    "benchmark": "^N225",
    "invert": false,
    "fundamentals": true
@@ -672,8 +672,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 243,
-   "first_date": "2025-12-29",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-30",
+   "last_date": "2026-12-30",
    "benchmark": "^N225",
    "invert": false,
    "fundamentals": true
@@ -684,8 +684,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 243,
-   "first_date": "2025-12-29",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-30",
+   "last_date": "2026-12-30",
    "benchmark": "^N225",
    "invert": false,
    "fundamentals": true
@@ -696,8 +696,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 243,
-   "first_date": "2025-12-29",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-30",
+   "last_date": "2026-12-30",
    "benchmark": "^N225",
    "invert": false,
    "fundamentals": true
@@ -708,8 +708,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 243,
-   "first_date": "2025-12-29",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-30",
+   "last_date": "2026-12-30",
    "benchmark": "^N225",
    "invert": false,
    "fundamentals": true
@@ -720,8 +720,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 243,
-   "first_date": "2025-12-29",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-30",
+   "last_date": "2026-12-30",
    "benchmark": "^N225",
    "invert": false,
    "fundamentals": true
@@ -732,8 +732,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 243,
-   "first_date": "2025-12-29",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-30",
+   "last_date": "2026-12-30",
    "benchmark": "^N225",
    "invert": false,
    "fundamentals": true
@@ -744,8 +744,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 243,
-   "first_date": "2025-12-29",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-30",
+   "last_date": "2026-12-30",
    "benchmark": "^N225",
    "invert": false,
    "fundamentals": true
@@ -756,8 +756,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 243,
-   "first_date": "2025-12-29",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-30",
+   "last_date": "2026-12-30",
    "benchmark": "^N225",
    "invert": false,
    "fundamentals": true
@@ -768,8 +768,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 243,
-   "first_date": "2025-12-29",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-30",
+   "last_date": "2026-12-30",
    "benchmark": "^N225",
    "invert": false,
    "fundamentals": true
@@ -780,8 +780,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 243,
-   "first_date": "2025-12-29",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-30",
+   "last_date": "2026-12-30",
    "benchmark": "^N225",
    "invert": false,
    "fundamentals": true
@@ -792,8 +792,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 243,
-   "first_date": "2025-12-29",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-30",
+   "last_date": "2026-12-30",
    "benchmark": "^N225",
    "invert": false,
    "fundamentals": true
@@ -804,8 +804,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 243,
-   "first_date": "2025-12-29",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-30",
+   "last_date": "2026-12-30",
    "benchmark": "^N225",
    "invert": false,
    "fundamentals": true
@@ -816,8 +816,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 243,
-   "first_date": "2025-12-29",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-30",
+   "last_date": "2026-12-30",
    "benchmark": "^N225",
    "invert": false,
    "fundamentals": true
@@ -828,8 +828,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 243,
-   "first_date": "2025-12-29",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-30",
+   "last_date": "2026-12-30",
    "benchmark": "^N225",
    "invert": false,
    "fundamentals": true
@@ -840,8 +840,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 243,
-   "first_date": "2025-12-29",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-30",
+   "last_date": "2026-12-30",
    "benchmark": "^N225",
    "invert": false,
    "fundamentals": true
@@ -852,8 +852,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 243,
-   "first_date": "2025-12-29",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-30",
+   "last_date": "2026-12-30",
    "benchmark": "^N225",
    "invert": false,
    "fundamentals": true
@@ -864,8 +864,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 243,
-   "first_date": "2025-12-29",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-30",
+   "last_date": "2026-12-30",
    "benchmark": "^N225",
    "invert": false,
    "fundamentals": true
@@ -876,8 +876,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 243,
-   "first_date": "2025-12-29",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-30",
+   "last_date": "2026-12-30",
    "benchmark": "^N225",
    "invert": false,
    "fundamentals": true
@@ -888,8 +888,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 243,
-   "first_date": "2025-12-29",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-30",
+   "last_date": "2026-12-30",
    "benchmark": "^N225",
    "invert": false,
    "fundamentals": true
@@ -900,8 +900,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 243,
-   "first_date": "2025-12-29",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-30",
+   "last_date": "2026-12-30",
    "benchmark": "^N225",
    "invert": false,
    "fundamentals": true
@@ -912,8 +912,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 243,
-   "first_date": "2025-12-29",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-30",
+   "last_date": "2026-12-30",
    "benchmark": "^N225",
    "invert": false,
    "fundamentals": true
@@ -924,8 +924,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 243,
-   "first_date": "2025-12-29",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-30",
+   "last_date": "2026-12-30",
    "benchmark": "^N225",
    "invert": false,
    "fundamentals": true
@@ -936,8 +936,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 243,
-   "first_date": "2025-12-29",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-30",
+   "last_date": "2026-12-30",
    "benchmark": "^N225",
    "invert": false,
    "fundamentals": true
@@ -948,8 +948,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 243,
-   "first_date": "2025-12-29",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-30",
+   "last_date": "2026-12-30",
    "benchmark": "^N225",
    "invert": false,
    "fundamentals": true
@@ -960,8 +960,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 243,
-   "first_date": "2025-12-29",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-30",
+   "last_date": "2026-12-30",
    "benchmark": "^N225",
    "invert": false,
    "fundamentals": true
@@ -972,8 +972,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 243,
-   "first_date": "2025-12-29",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-30",
+   "last_date": "2026-12-30",
    "benchmark": "^N225",
    "invert": false,
    "fundamentals": true
@@ -984,8 +984,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 243,
-   "first_date": "2025-12-29",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-30",
+   "last_date": "2026-12-30",
    "benchmark": "^N225",
    "invert": false,
    "fundamentals": true
@@ -996,8 +996,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 243,
-   "first_date": "2025-12-29",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-30",
+   "last_date": "2026-12-30",
    "benchmark": "^N225",
    "invert": false,
    "fundamentals": true
@@ -1008,8 +1008,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 243,
-   "first_date": "2025-12-29",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-30",
+   "last_date": "2026-12-30",
    "benchmark": "^N225",
    "invert": false,
    "fundamentals": true
@@ -1020,8 +1020,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 243,
-   "first_date": "2025-12-29",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-30",
+   "last_date": "2026-12-30",
    "benchmark": "^N225",
    "invert": false,
    "fundamentals": true
@@ -1032,8 +1032,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 243,
-   "first_date": "2025-12-29",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-30",
+   "last_date": "2026-12-30",
    "benchmark": "^N225",
    "invert": false,
    "fundamentals": true
@@ -1044,8 +1044,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 243,
-   "first_date": "2025-12-29",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-30",
+   "last_date": "2026-12-30",
    "benchmark": "^N225",
    "invert": false,
    "fundamentals": true
@@ -1056,8 +1056,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 243,
-   "first_date": "2025-12-29",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-30",
+   "last_date": "2026-12-30",
    "benchmark": "^N225",
    "invert": false,
    "fundamentals": true
@@ -1068,8 +1068,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 243,
-   "first_date": "2025-12-29",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-30",
+   "last_date": "2026-12-30",
    "benchmark": "^N225",
    "invert": false,
    "fundamentals": true
@@ -1080,8 +1080,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 243,
-   "first_date": "2025-12-29",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-30",
+   "last_date": "2026-12-30",
    "benchmark": "^N225",
    "invert": false,
    "fundamentals": true
@@ -1092,8 +1092,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 243,
-   "first_date": "2025-12-29",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-30",
+   "last_date": "2026-12-30",
    "benchmark": "^N225",
    "invert": false,
    "fundamentals": true
@@ -1104,8 +1104,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 243,
-   "first_date": "2025-12-29",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-30",
+   "last_date": "2026-12-30",
    "benchmark": "^N225",
    "invert": false,
    "fundamentals": true
@@ -1116,8 +1116,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 243,
-   "first_date": "2025-12-29",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-30",
+   "last_date": "2026-12-30",
    "benchmark": "^N225",
    "invert": false,
    "fundamentals": true
@@ -1128,8 +1128,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 243,
-   "first_date": "2025-12-29",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-30",
+   "last_date": "2026-12-30",
    "benchmark": "^N225",
    "invert": false,
    "fundamentals": true
@@ -1140,8 +1140,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 243,
-   "first_date": "2025-12-29",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-30",
+   "last_date": "2026-12-30",
    "benchmark": "^N225",
    "invert": false,
    "fundamentals": true
@@ -1152,8 +1152,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 243,
-   "first_date": "2025-12-29",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-30",
+   "last_date": "2026-12-30",
    "benchmark": "^N225",
    "invert": false,
    "fundamentals": true
@@ -1164,8 +1164,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 243,
-   "first_date": "2025-12-29",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-30",
+   "last_date": "2026-12-30",
    "benchmark": "^N225",
    "invert": false,
    "fundamentals": true
@@ -1176,8 +1176,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 243,
-   "first_date": "2025-12-29",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-30",
+   "last_date": "2026-12-30",
    "benchmark": "^N225",
    "invert": false,
    "fundamentals": true
@@ -1188,8 +1188,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 243,
-   "first_date": "2025-12-29",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-30",
+   "last_date": "2026-12-30",
    "benchmark": "^N225",
    "invert": false,
    "fundamentals": true
@@ -1200,8 +1200,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 243,
-   "first_date": "2025-12-29",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-30",
+   "last_date": "2026-12-30",
    "benchmark": "^N225",
    "invert": false,
    "fundamentals": true
@@ -1212,8 +1212,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 243,
-   "first_date": "2025-12-29",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-30",
+   "last_date": "2026-12-30",
    "benchmark": "^N225",
    "invert": false,
    "fundamentals": true
@@ -1224,8 +1224,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 243,
-   "first_date": "2025-12-29",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-30",
+   "last_date": "2026-12-30",
    "benchmark": "^N225",
    "invert": false,
    "fundamentals": true
@@ -1236,8 +1236,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 243,
-   "first_date": "2025-12-29",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-30",
+   "last_date": "2026-12-30",
    "benchmark": "^N225",
    "invert": false,
    "fundamentals": true
@@ -1248,8 +1248,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 243,
-   "first_date": "2025-12-29",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-30",
+   "last_date": "2026-12-30",
    "benchmark": "^N225",
    "invert": false,
    "fundamentals": true
@@ -1260,8 +1260,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 243,
-   "first_date": "2025-12-29",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-30",
+   "last_date": "2026-12-30",
    "benchmark": "^N225",
    "invert": false,
    "fundamentals": true
@@ -1272,8 +1272,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 243,
-   "first_date": "2025-12-29",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-30",
+   "last_date": "2026-12-30",
    "benchmark": "^N225",
    "invert": false,
    "fundamentals": true
@@ -1284,8 +1284,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 243,
-   "first_date": "2025-12-29",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-30",
+   "last_date": "2026-12-30",
    "benchmark": "^N225",
    "invert": false,
    "fundamentals": true
@@ -1296,8 +1296,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 243,
-   "first_date": "2025-12-29",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-30",
+   "last_date": "2026-12-30",
    "benchmark": "^N225",
    "invert": false,
    "fundamentals": true
@@ -1308,8 +1308,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 243,
-   "first_date": "2025-12-29",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-30",
+   "last_date": "2026-12-30",
    "benchmark": "^N225",
    "invert": false,
    "fundamentals": true
@@ -1320,8 +1320,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 243,
-   "first_date": "2025-12-29",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-30",
+   "last_date": "2026-12-30",
    "benchmark": "^N225",
    "invert": false,
    "fundamentals": true

@@ -1,7 +1,7 @@
 {
  "version": 1,
  "created_at": "2026-12-29T16:56:41+09:00",
- "updated_at": "2026-12-30T14:46:57+09:00",
+ "updated_at": "2026-12-30T15:51:49+09:00",
  "rules": {
   "entry": "v8 TrendFlow 등급 ETF(상장 120거래일 이상) · support_min <= close <= support_max (종가 기준, 관찰 시작가 = 해당 종가)",
   "win": "close >= upper reference (관찰 시작 종가 × 1.10, +10%)",
@@ -23,7 +23,7 @@
   "hk": "2026-12-29",
   "eu": "2026-12-29",
   "in": "2026-12-29",
-  "jp": "2026-12-29",
+  "jp": "2026-12-30",
   "kr": "2026-12-29",
   "tw": "2026-12-30"
  },
@@ -396,7 +396,7 @@
    "decimals": 2,
    "market_cap": 101640003584.0,
    "market_cap_usd": 624953890,
-   "rank": 45,
+   "rank": 46,
    "entry_date": "2026-12-29",
    "entry_price": 959.0,
    "support_min": 954.45,
@@ -406,12 +406,12 @@
    "exit_price": 863.1,
    "horizon_days": 120,
    "status": "OPEN",
-   "last_price": 959.0,
-   "last_date": "2026-12-29",
-   "return_pct": 0.0,
-   "best_price": 959.0,
+   "last_price": 964.0,
+   "last_date": "2026-12-30",
+   "return_pct": 0.52,
+   "best_price": 964.0,
    "worst_price": 959.0,
-   "days_held": 0,
+   "days_held": 1,
    "exit_date": null,
    "exit_close": null,
    "exit_reason": null,
@@ -693,7 +693,7 @@
   }
  ],
  "last_run": {
-  "at": "2026-12-30T14:46:57+09:00",
+  "at": "2026-12-30T15:51:49+09:00",
   "new": 0,
   "new_by_grade": {
    "S": 0,
