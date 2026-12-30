@@ -20,8 +20,8 @@
       tab_us: 'US Market Board', tab_kr: 'Korea Market Board', updated: 'Updated', asof: 'Session',
       col_time: 'Time (ET)', col_note: 'Note / result',
       col_kr: ['KOSPI', 'KOSDAQ', 'Futures'], col_us: ['S&P 500', 'Nasdaq', 'SOX'],
-      cap_us: '08:30 ET pre-open → 09:30 open → hourly → 16:00 ET close',
-      cap_kr: '06:30 pre-open base → hourly → 15:30 close (KST)',
+      cap_us: '8:30 AM ET pre-open → 9:30 AM open → hourly → 4:00 PM ET close',
+      cap_kr: '6:30 AM pre-open base → hourly → 3:30 PM close (KST)',
       track_foot: 'Base = pre-open scenario band · Confirmed = actual change · Scheduled = pending. Band widths scale with 20-day realized volatility.',
       comment_title: '🧭 Market analysis',
       leaders_kr_empty: 'No matching candidates.',
@@ -76,7 +76,7 @@
       tab_us: '米国マーケットボード', tab_kr: '韓国マーケットボード', updated: '最終更新', asof: 'セッション',
       col_time: '時刻 (ET)', col_note: '備考 / 結果',
       col_kr: ['KOSPI', 'KOSDAQ', '先物'], col_us: ['S&P 500', 'ナスダック', 'SOX'],
-      cap_us: '08:30 ET 寄り前 → 09:30 寄り付き → 毎時 → 16:00 ET 引け',
+      cap_us: '8:30 AM ET 寄り前 → 9:30 AM 寄り付き → 毎時 → 4:00 PM ET 引け',
       cap_kr: '06:30 寄り前基準 → 毎正時 → 15:30 引け (KST)',
       track_foot: '基準＝寄り前シナリオの予想バンド・確定＝実際の騰落率・予定＝待機。バンド幅は直近20営業日の変動性に比例します。',
       comment_title: '🧭 市場分析コメント', leaders_kr_empty: '条件に合う銘柄はありません。',
@@ -103,7 +103,7 @@
       tab_us: '美国市场看板', tab_kr: '韩国市场看板', updated: '最后更新', asof: '交易日',
       col_time: '时间 (ET)', col_note: '备注 / 结果',
       col_kr: ['KOSPI', 'KOSDAQ', '期货'], col_us: ['S&P 500', '纳斯达克', 'SOX'],
-      cap_us: '08:30 ET 盘前 → 09:30 开盘 → 每小时 → 16:00 ET 收盘',
+      cap_us: '8:30 AM ET 盘前 → 9:30 AM 开盘 → 每小时 → 4:00 PM ET 收盘',
       cap_kr: '06:30 盘前基准 → 每小时 → 15:30 收盘 (KST)',
       track_foot: '基准＝盘前情景预期区间 · 确认＝实际涨跌幅 · 预计＝待定。区间宽度按近20日波动性比例调整。',
       comment_title: '🧭 市场分析评论', leaders_kr_empty: '没有符合条件的候选。',
@@ -130,7 +130,7 @@
       tab_us: 'Papan Pasar AS', tab_kr: 'Papan Pasar Korea', updated: 'Diperbarui', asof: 'Sesi',
       col_time: 'Waktu (ET)', col_note: 'Catatan / hasil',
       col_kr: ['KOSPI', 'KOSDAQ', 'Futures'], col_us: ['S&P 500', 'Nasdaq', 'SOX'],
-      cap_us: '08:30 ET pra-pembukaan → 09:30 pembukaan → tiap jam → 16:00 ET penutupan',
+      cap_us: '8:30 AM ET pra-pembukaan → 9:30 AM pembukaan → tiap jam → 4:00 PM ET penutupan',
       cap_kr: '06:30 basis pra-pembukaan → tiap jam → 15:30 penutupan (KST)',
       track_foot: 'Basis = pita skenario pra-pembukaan · Terkonfirmasi = perubahan aktual · Terjadwal = menunggu. Lebar pita mengikuti volatilitas 20 hari.',
       comment_title: '🧭 Komentar analisis pasar', leaders_kr_empty: 'Tidak ada kandidat yang cocok.',
@@ -153,7 +153,7 @@
   };
 
   var TIER_LBL = {
-    en: { strong_long: 'Strong Long', long: 'Long', mild_long: 'Mild Long', neutral: 'Neutral', mild_short: 'Mild Short', short: 'Short', strong_short: 'Strong Short' },
+    en: { strong_long: 'Strongly Bullish', long: 'Bullish', mild_long: 'Slightly Bullish', neutral: 'Neutral', mild_short: 'Slightly Bearish', short: 'Bearish', strong_short: 'Strongly Bearish' },
     ko: { strong_long: '강롱', long: '롱', mild_long: '약롱', neutral: '중립', mild_short: '약숏', short: '숏', strong_short: '강숏' },
     ja: { strong_long: '強ロング', long: 'ロング', mild_long: '弱ロング', neutral: '中立', mild_short: '弱ショート', short: 'ショート', strong_short: '強ショート' },
     zh: { strong_long: '强多', long: '多', mild_long: '弱多', neutral: '中性', mild_short: '弱空', short: '空', strong_short: '强空' },
@@ -175,6 +175,21 @@
   function tr(o, lang) { if (o && typeof o === 'object') { return o[lang] || o.en || o.ko || ''; } return o === null || o === undefined ? '' : String(o); }
   function t(lang, key) { return (I18N[lang] && I18N[lang][key]) || I18N.en[key] || key; }
   function signCls(v) { return v === null || v === undefined || isNaN(v) ? 'flat' : (v > 0 ? 'up' : (v < 0 ? 'down' : 'flat')); }
+  /* US English formatting: 24h 'HH:MM' → '8:30 AM' / '4:00 PM' */
+  function time12(hhmm) {
+    var m = /^(\d{1,2}):(\d{2})$/.exec(String(hhmm === null || hhmm === undefined ? '' : hhmm).trim());
+    if (!m) return hhmm;
+    var h = parseInt(m[1], 10), ap = h < 12 ? 'AM' : 'PM';
+    return (h % 12 || 12) + ':' + m[2] + ' ' + ap;
+  }
+  /* '-0.4%~+0.8%' → '-0.4% / +0.8%' · '7,364~7,453' → '7,364–7,453' (KO keeps '~') */
+  function rangeEn(s) {
+    if (s === null || s === undefined) return '—';
+    var str = String(s);
+    if (str.indexOf('~') < 0) return str;
+    var p = str.split('~');
+    return (str.indexOf('%') >= 0 ? p[0] + ' / ' + p[1] : p[0] + '–' + p[1]);
+  }
   function pct(v) { return (v === null || v === undefined || isNaN(v)) ? '—' : ((v > 0 ? '+' : '') + Number(v).toFixed(2) + '%'); }
   function eokEn(v) { if (v === null || v === undefined) return '—'; var s = v > 0 ? '+' : (v < 0 ? '-' : ''); return s + 'KRW ' + (Math.abs(v) / 10).toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + 'bn'; }
   function eokKo(v) { if (v === null || v === undefined) return '—'; return (v > 0 ? '+' : '') + Math.round(v).toLocaleString('ko-KR') + '억'; }
@@ -199,10 +214,11 @@
     var st = c.status || 'confirmed';
     var state = c.state || 'flat';
     var line3 = c.line3 ? '<div class="vsub">' + esc(tr(c.line3, lang)) + '</div>' : '';
+    var ko = (lang === 'ko');
     return '<div class="vcell st-' + st + ' tone-' + state + '">' +
       '<div class="vbadge vb-' + state + '"><span class="vb-l">' + esc(tierLbl(lang, c.tier, state)) + '</span>' +
-      '<span class="vb-r">' + esc(c.box_range || '—') + '</span></div>' +
-      '<div class="vnum"><div class="vnow">' + esc(c.line2 || '—') + '</div>' + line3 + '</div></div>';
+      '<span class="vb-r">' + esc((ko ? (c.box_range || '—') : rangeEn(c.box_range))) + '</span></div>' +
+      '<div class="vnum"><div class="vnow">' + esc(ko ? (c.line2 || '—') : rangeEn(c.line2)) + '</div>' + line3 + '</div></div>';
   }
 
   function slotsHtml(b, lang) {
@@ -212,7 +228,9 @@
       '<div class="vc-note">' + esc(t(lang, 'col_note')) + '</div></div>'];
     (b.slots || []).forEach(function (s) {
       var st = s.status || 'confirmed';
-      var tm = (b.key === 'us' && lang === 'ko') ? (s.time_kst || s.time) : s.time;
+      var tm;
+      if (lang === 'ko') tm = (b.key === 'us') ? (s.time_kst || s.time) : s.time;
+      else tm = time12(s.time);
       rows.push('<div class="vrow tslot st-' + st + '" data-status="' + st + '">' +
         '<div class="vtime"><span class="vt">' + esc(tm) + '</span><span class="vtag tag-' + st + '">' + esc(statusLbl(lang, st)) + '</span></div>' +
         '<div class="vcells">' + (s.cells || []).map(function (c) { return cellHtml(c, lang); }).join('') + '</div>' +
@@ -231,8 +249,9 @@
 
   function commentHtml(b, lang) {
     var cm = b.comment || {};
+    var upd = (lang === 'ko') ? (b.updated || '') : time12(b.updated || '');
     return '<section class="card comment-card"><div class="card-head"><h2>' + esc(t(lang, 'comment_title')) + '</h2>' +
-      '<span class="cap">' + esc(t(lang, 'updated')) + ' ' + esc(b.updated || '') + ' ' + esc(b.cycle || '') + '</span></div>' +
+      '<span class="cap">' + esc(t(lang, 'updated')) + ' ' + esc(upd) + ' ' + esc(b.cycle || '') + '</span></div>' +
       '<p class="comment-body">' + esc(tr(cm.body, lang)) + '</p>' +
       (cm.disclaimer ? '<p class="disc-line">' + esc(tr(cm.disclaimer, lang)) + '</p>' : '') + '</section>';
   }
@@ -309,9 +328,11 @@
   }
 
   function panelHtml(b, lang) {
+    var dline = tr(b.date_line, lang);
     return '<section class="card verdict-card board-card">' +
       '<div class="card-head"><h2>' + esc(tr(b.title, lang)) + '</h2><span class="cap">' + esc(t(lang, b.key === 'kr' ? 'cap_kr' : 'cap_us')) + '</span></div>' +
       regimeHtml(b.regime, lang) +
+      (dline ? '<div class="board-date"><span class="bd-ico" aria-hidden="true">📅</span><span>' + esc(dline) + '</span></div>' : '') +
       '<div class="vtbl">' + slotsHtml(b, lang) + '</div>' +
       '<p class="hint board-foot">' + esc(t(lang, 'track_foot')) + '</p></section>' +
       commentHtml(b, lang) +
@@ -356,7 +377,9 @@
 
   function renderVisitors(lang) {
     var el = document.getElementById('pulseVisitors');
-    if (!el || !visitStats) return;
+    if (!el) return;
+    /* 방문자 카운터는 KO 모드에서만 표시 (EN·JA·ZH·ID 숨김) */
+    if (lang !== 'ko' || !visitStats) { el.hidden = true; el.innerHTML = ''; return; }
     var tpl = t(lang, 'visitors');
     el.hidden = false;
     el.innerHTML = esc(tpl).replace('{t}', '<b>' + esc(Number(visitStats.today || 0).toLocaleString('en-US')) + '</b>')

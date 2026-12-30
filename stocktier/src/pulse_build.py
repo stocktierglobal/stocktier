@@ -183,6 +183,76 @@ def date_label_en(iso_date: str) -> str:
     return t.strftime("%a, %b ") + str(t.day) + t.strftime(", %Y")
 
 
+def date_short_en(iso_date: str) -> str:
+    """'2026-12-29' → 'Tue, Dec 29'."""
+    try:
+        t = dt.date.fromisoformat(iso_date)
+        return f"{t.strftime('%a')}, {t.strftime('%b')} {t.day}"
+    except Exception:  # noqa: BLE001
+        return iso_date or ""
+
+
+def en_time12(hhmm_: str) -> str:
+    """24h 'HH:MM' → US 12h '8:30 AM' / '4:00 PM' (non-time strings unchanged)."""
+    m = re.match(r"^(\d{1,2}):(\d{2})$", str(hhmm_ or "").strip())
+    if not m:
+        return hhmm_
+    h, mi = int(m.group(1)), int(m.group(2))
+    if h > 23 or mi > 59:
+        return hhmm_
+    return f"{h % 12 or 12}:{mi:02d} {'AM' if h < 12 else 'PM'}"
+
+
+def en_range(s) -> str:
+    """EN 범위 표기 — '-0.4%~+0.8%' → '-0.4% / +0.8%' · '7,364~7,453' → '7,364–7,453'."""
+    s = str(s if s is not None else "—")
+    if "~" not in s:
+        return s
+    a, b = s.split("~", 1)
+    return f"{a.strip()} / {b.strip()}" if "%" in s else f"{a.strip()}–{b.strip()}"
+
+
+def en_localize(s: str) -> str:
+    """US English tone for board text — %p→pp · 24h HH:MM→12h AM/PM · A~B→A to B."""
+    if not isinstance(s, str) or not s:
+        return s
+    x = s.replace("%p", "pp")
+    x = re.sub(r"(?<![\d:])(\d{2}):(\d{2})(?![\d:])", lambda m: en_time12(m.group(0)), x)
+
+    def _rng(m):
+        a, b = m.group(1), m.group(3)
+        return f"{a}% to {b}%" if (m.group(2) or m.group(4)) else f"{a} to {b}"
+
+    x = re.sub(r"([+\-−]?[\d.,]+)\s*(%?)\s*~\s*([+\-−]?[\d.,]+)\s*(%?)", _rng, x)
+    return x
+
+
+def localize_board_en(obj):
+    """보드 데이터의 모든 {'en': ...} 문자열에 en_localize 적용 (KO·숫자 필드는 그대로)."""
+    if isinstance(obj, dict):
+        for k, v in obj.items():
+            if k == "en" and isinstance(v, str):
+                obj[k] = en_localize(v)
+            else:
+                localize_board_en(v)
+    elif isinstance(obj, list):
+        for v in obj:
+            localize_board_en(v)
+    return obj
+
+
+def hhmm_et(iso):
+    """ISO 시각 → 미국 동부시각 HH:MM."""
+    t = kst_dt(iso)
+    if not t:
+        return ""
+    try:
+        from zoneinfo import ZoneInfo
+        return t.astimezone(ZoneInfo("America/New_York")).strftime("%H:%M")
+    except Exception:  # noqa: BLE001
+        return (t - dt.timedelta(hours=14)).strftime("%H:%M")
+
+
 def series_at(series, hhmm_):
     """[[HH:MM, value], ...] 오름차순에서 hhmm_ 이하 마지막 값."""
     out = None
@@ -401,8 +471,8 @@ def build_scenario_obj(side: str, snap: dict) -> dict:
 #   |c| ≤ 0.4 → 중립 · ±(0.4~1.0] → 약롱/약숏 · ±(1.0~2.0] → 롱/숏 · ±(2.0 초과) → 강롱/강숏
 TIER_KO = {"strong_long": "강롱", "long": "롱", "mild_long": "약롱", "neutral": "중립",
            "mild_short": "약숏", "short": "숏", "strong_short": "강숏"}
-TIER_EN = {"strong_long": "Strong Long", "long": "Long", "mild_long": "Mild Long", "neutral": "Neutral",
-           "mild_short": "Mild Short", "short": "Short", "strong_short": "Strong Short"}
+TIER_EN = {"strong_long": "Strongly Bullish", "long": "Bullish", "mild_long": "Slightly Bullish", "neutral": "Neutral",
+           "mild_short": "Slightly Bearish", "short": "Bearish", "strong_short": "Strongly Bearish"}
 TIER_TONE = {"strong_long": "up", "long": "up", "mild_long": "up", "neutral": "flat",
              "mild_short": "down", "short": "down", "strong_short": "down"}
 BAND_HALF = 0.5          # (기본) 밴드 반폭 — ATR 비례이면 band_half(atr) 사용
@@ -951,6 +1021,8 @@ def build_kr(snaps, intraday_kr, intraday_us, leaders, burst, today):
         "title": L("Korea Market Board — KOSPI · KOSDAQ · KOSPI 200 futures", "한국 마켓보드 — 코스피 · 코스닥 · 코스피200 선물"),
         "session_date": today,
         "session_label": L(f"{date_label_en(today)} · KRX", f"{date_label_kr(today)} · KRX"),
+        "date_line": L(f"{date_short_en(today)} · {en_time12('06:30')} – {en_time12('15:30')} KST",
+                        f"{date_label_kr(today)} · 06:30 – 15:30 KST"),
         "prev_label_date": prev_label_date,
         "status": status,
         "status_label": {"open": L("Session open", "장중"), "closed": L("Session closed", "마감"), "pre": L("Pre-open", "장전")}[status],
@@ -1526,7 +1598,8 @@ def build_us(snaps, intraday_us, today):
 
     def sec_label(x, lang):
         nm = (SECTOR_KO if lang == "ko" else SECTOR_EN).get(x.get("ticker"), x.get("name") or x.get("ticker"))
-        return f"{nm}({x.get('ticker')} {pct_txt(x.get('chg_pct'))})"
+        sp = "" if lang == "ko" else " "
+        return f"{nm}{sp}({x.get('ticker')} {pct_txt(x.get('chg_pct'))})"
 
     spx_c, spx_cp = num(spx.get("close")), num(spx.get("chg_pct"))
     ixic_c, ixic_cp = num(ixic.get("close")), num(ixic.get("chg_pct"))
@@ -1593,6 +1666,8 @@ def build_us(snaps, intraday_us, today):
         "title": L("US Market Board — S&P 500 · Nasdaq · SOX", "미국 마켓보드 — S&P 500 · 나스닥 · SOX"),
         "session_date": session_date,
         "session_label": L(f"{date_label_en(session_date)} · US session", f"{date_label_kr(session_date)} 미국장"),
+        "date_line": L(f"{date_short_en(session_date)} · {en_time12('08:30')} – {en_time12('16:00')} ET",
+                        f"{date_label_kr(session_date)} · {slots[0].get('time_kst') or '22:30'} – {slots[-1].get('time_kst') or '06:00'} KST"),
         "prev_label_date": ymd_short(session_date),
         "status": "closed",
         "status_label": L("Session closed · next session scenario below", "마감 · 아래는 다음 세션 시나리오"),
@@ -1603,7 +1678,7 @@ def build_us(snaps, intraday_us, today):
         "comment": {"title": L("Market analysis", "시장 분석 코멘트"), "body": L(com_en, com_ko), "disclaimer": disc},
         "leaders": sectors,
         "evidence": build_evidence("us"),
-        "updated": hhmm(latest.get("fetched_at")),
+        "updated": hhmm_et(latest.get("fetched_at")),
     }
 
 
@@ -1695,7 +1770,7 @@ def build_evidence(side: str) -> dict:
          "n": L("gap-up 92.9%, intraday green only 41.1% (N=324)", "갭업 92.9% · 장중 양봉 41.1%(N=324)")},
         {"k": L("Downside alert: S&P ≤ −1% & SOX ≤ −2% → KODEX 200 close win rate", "하방 경계: S&P −1% 이하 & SOX −2% 이하 → KODEX200 종가 승률"), "v": "18.1%",
          "n": L("avg −1.26% · all 12 years negative (N=204)", "평균 −1.26% · 12개년 전부 마이너스(N=204)")},
-        {"k": L("US 22:30 gap → S&P close direction hit rate", "미국 22:30 갭 → S&P 종가 방향 적중률"), "v": "70.5%",
+        {"k": L("US 9:30 AM ET opening gap → S&P close direction hit rate", "미국 22:30 갭 → S&P 종가 방향 적중률"), "v": "70.5%",
          "n": L("r 0.637 · gap > +0.5% continues intraday 67.3% (N=284)", "r 0.637 · 갭 +0.5% 초과 시 장중 이어짐 67.3%(N=284)")},
         {"k": L("MU → SK Hynix excess-return hit rate", "MU → SK하이닉스 초과수익 적중률"), "v": "60.0%",
          "n": L("r_ex 0.32 · 12/12 years 54–67% · gap only, not intraday", "r_ex 0.32 · 12/12년 54~67% · 갭에서만 발생")},
@@ -1731,7 +1806,7 @@ def build_evidence(side: str) -> dict:
         formula = L(
             "US scenario score = weighted average (−2 ~ +2) of pre-open index futures (ES/NQ), semiconductor after-hours "
             "(NVDA·MU·AVGO·SOXX), prior US session close, the Korean session close (Asia leads the US open), US sector breadth, "
-            "VIX, US 10Y and USD/KRW. Score ≥ +0.45 → Long · ≤ −0.45 → Short · otherwise Neutral. "
+            "VIX, US 10Y and USD/KRW. Score ≥ +0.45 → Bullish · ≤ −0.45 → Bearish · otherwise Neutral. "
             "Expected band = 0.20 × score × ATR(20) ± (0.22 × ATR(20)), interpolated through the session. "
             "Backtest: a US opening gap above +0.5% continues intraday 67.3% of the time (N=284); gap direction hit rate 70.5% (r 0.637).",
             "미국 시나리오 점수 = 장전 지수 선물(ES/NQ), 반도체 시간외(NVDA·MU·AVGO·SOXX), 전일 미국장 마감, 한국장 당일 마감, "
@@ -1873,9 +1948,11 @@ def build_board():
     us_b["regime"] = regime_block
     try:
         from zoneinfo import ZoneInfo
-        gen_et = now_dt.astimezone(ZoneInfo("America/New_York")).strftime("%Y-%m-%d %H:%M ET")
+        et_now = now_dt.astimezone(ZoneInfo("America/New_York"))
     except Exception:  # noqa: BLE001
-        gen_et = (now_dt - dt.timedelta(hours=14)).strftime("%Y-%m-%d %H:%M ET")
+        et_now = now_dt - dt.timedelta(hours=14)
+    # US 톤: 'Dec 30, 2026 12:57 AM ET' (24h·ISO 표기 대신 12시간제)
+    gen_et = f"{et_now.strftime('%b')} {et_now.day}, {et_now.year} {en_time12(et_now.strftime('%H:%M'))} ET"
     board = {
         "generated_at": latest.get("fetched_at"),
         "generated_kst": now_dt.strftime("%Y-%m-%d %H:%M KST"),
@@ -1886,6 +1963,8 @@ def build_board():
         "kr": kr_b,
         "us": us_b,
     }
+    # EN 문자열 현지화 — %p→pp · 24h HH:MM→12h AM/PM · A~B→A to B (KO는 그대로)
+    localize_board_en(board)
     return board
 
 
@@ -1913,11 +1992,15 @@ def static_cell_html(c, lang="en"):
     st = c.get("status") or "confirmed"
     state = c.get("state") or "flat"
     line3 = c.get("line3")
+    box = c.get("box_range") or "—"
+    l2 = c.get("line2") or "—"
+    if lang != "ko":
+        box, l2 = en_range(box), en_range(l2)
     return (
         f'<div class="vcell st-{st} tone-{state}">'
         f'<div class="vbadge vb-{state}"><span class="vb-l">{esc(T(c.get("state_label"), lang))}</span>'
-        f'<span class="vb-r">{esc(c.get("box_range") or "—")}</span></div>'
-        f'<div class="vnum"><div class="vnow">{esc(c.get("line2") or "—")}</div>'
+        f'<span class="vb-r">{esc(box)}</span></div>'
+        f'<div class="vnum"><div class="vnow">{esc(l2)}</div>'
         + (f'<div class="vsub">{esc(T(line3, lang))}</div>' if line3 else "")
         + "</div></div>"
     )
@@ -1935,6 +2018,8 @@ def static_slots_html(b, lang="en"):
         st = s.get("status") or "confirmed"
         cells = "".join(static_cell_html(c, lang) for c in (s.get("cells") or []))
         tm = s.get("time") or ""
+        if lang != "ko":
+            tm = en_time12(tm)
         rows.append(
             f'<div class="vrow tslot st-{st}" data-status="{st}">'
             f'<div class="vtime"><span class="vt">{esc(tm)}</span><span class="vtag tag-{st}">{esc(T(s.get("status_label"), lang))}</span></div>'
@@ -2047,18 +2132,21 @@ def static_evidence_html(b, lang="en"):
 
 def static_comment_html(b, lang="en"):
     cm = b.get("comment") or {}
+    upd = b.get("updated") or ""
+    if lang != "ko":
+        upd = en_time12(upd)
     return (
         f'<section class="card comment-card"><div class="card-head">'
         f'<h2>🧭 {esc(T(cm.get("title"), lang))}</h2>'
-        f'<span class="cap">Updated {esc(b.get("updated") or "")} {esc(b.get("cycle") or "")}</span></div>'
+        f'<span class="cap">Updated {esc(upd)} {esc(b.get("cycle") or "")}</span></div>'
         f'<p class="comment-body">{esc(T(cm.get("body"), lang))}</p>'
         f'<p class="disc-line">{esc(T(cm.get("disclaimer"), lang))}</p></section>'
     )
 
 
 STATIC_CAP = {
-    "kr": "06:30 pre-open base → hourly → 15:30 close (KST)",
-    "us": "08:30 ET pre-open futures → 09:30 open → hourly → 16:00 ET close",
+    "kr": "6:30 AM pre-open base → hourly → 3:30 PM close (KST)",
+    "us": "8:30 AM ET pre-open → 9:30 AM open → hourly → 4:00 PM ET close",
 }
 STATIC_FOOT = ("Base = pre-open scenario band · Confirmed = actual change · Scheduled = pending. "
                "Band widths scale with 20-day realized volatility.")
@@ -2071,7 +2159,9 @@ def static_panel_html(b, lang="en"):
         f'<section class="card verdict-card board-card">'
         f'<div class="card-head"><h2>{esc(T(b.get("title"), lang))}</h2><span class="cap">{esc(STATIC_CAP[key])}</span></div>'
         f'{static_regime_html(b.get("regime"), lang)}'
-        f'<div class="vtbl">{static_slots_html(b, lang)}</div>'
+        + (f'<div class="board-date"><span class="bd-ico" aria-hidden="true">📅</span><span>{esc(T(b.get("date_line"), lang))}</span></div>'
+           if T(b.get("date_line"), lang) else "")
+        + f'<div class="vtbl">{static_slots_html(b, lang)}</div>'
         f'<p class="hint board-foot">{esc(STATIC_FOOT)}</p>'
         f'</section>'
         f'{static_comment_html(b, lang)}'
@@ -2099,7 +2189,7 @@ def render_html(board):
     us = board["us"]
     title = "Market Pulse — US Pre-Market Scenario Board (Hourly Tracking) | StockTier Global"
     desc = ("StockTier Market Pulse: a US pre-market scenario board for S&P 500 · Nasdaq · SOX. "
-            "Macro strip (WTI · VIX · US 10Y), an hourly tracking board from 08:30 ET pre-open futures to the 16:00 ET close, "
+            "Macro strip (WTI · VIX · US 10Y), an hourly tracking board from 8:30 AM ET pre-open futures to the 4:00 PM ET close, "
             "a market analysis note, US sector ETF leaders and representative stocks with intuitive badges, "
             "and the 12-year backtest behind the model. Reference scenario based on past statistics — not investment advice.")
     html_doc = f"""<!DOCTYPE html>
@@ -2148,8 +2238,8 @@ def render_html(board):
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=2">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2">
 <link rel="manifest" href="/manifest.webmanifest?v=2">
-<link rel="stylesheet" href="/pulse/pulse.css?v=2">
-<script defer src="/pulse/pulse.js?v=2"></script>
+<link rel="stylesheet" href="/pulse/pulse.css?v=3">
+<script defer src="/pulse/pulse.js?v=3"></script>
 <script type="application/ld+json">{{\"@context\":\"https://schema.org\",\"@type\":\"WebPage\",\"name\":\"StockTier Market Pulse\",\"url\":\"{PULSE_URL}\",\"description\":{json.dumps(desc)},\"isPartOf\":{{\"@type\":\"WebSite\",\"name\":\"StockTier Global\",\"url\":\"https://stocktierglobal.com/\"}}}}</script>
 </head>
 <body>
