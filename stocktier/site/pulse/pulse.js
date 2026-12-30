@@ -426,6 +426,20 @@
     if (ico) ico.textContent = (th === 'dark') ? '☀️' : '🌙';
   }
 
+  /* Korea visitor detection — timezone Asia/Seoul OR navigator.language starts with ko.
+     Used only when there is no manual choice (localStorage) and no URL parameter. */
+  function isKoreaVisitor() {
+    try {
+      var tz = (Intl.DateTimeFormat().resolvedOptions().timeZone) || '';
+      if (tz === 'Asia/Seoul') return true;
+    } catch (e) {}
+    try {
+      var nl = String((navigator.languages && navigator.languages[0]) || navigator.language || '').toLowerCase();
+      if (nl.indexOf('ko') === 0) return true;
+    } catch (e) {}
+    return false;
+  }
+
   function detectLang() {
     var q = '';
     try { q = String(new URLSearchParams(location.search).get('lang') || '').toLowerCase(); } catch (e) {}
@@ -434,16 +448,23 @@
       var s = localStorage.getItem(KEY);
       if (s && LANGS.includes(s)) return s;
     } catch (e) {}
-    var list = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || 'en'];
-    for (var i = 0; i < list.length; i++) {
-      var p = String(list[i] || '').toLowerCase().replace(/_/g, '-').split('-')[0];
-      if (p === 'ko') return 'ko';
-      if (p === 'ja') return 'ja';
-      if (p === 'zh') return 'zh';
-      if (p === 'id' || p === 'in') return 'id';
-      if (p === 'en') return 'en';
-    }
+    // auto: Korean visitor → KO + KR board; everyone else → EN + US board (the site default)
+    if (isKoreaVisitor()) return 'ko';
     return 'en';
+  }
+
+  function detectMarket(lang) {
+    var q = '';
+    try {
+      var sp = new URLSearchParams(location.search);
+      q = String(sp.get('market') || sp.get('tab') || '').toLowerCase();
+    } catch (e) {}
+    if (q === 'us' || q === 'kr') return { market: q, manual: true };
+    try {
+      var m = localStorage.getItem('stg_pulse_market');
+      if (m === 'us' || m === 'kr') return { market: m, manual: true };
+    } catch (e) {}
+    return { market: (lang === 'ko') ? 'kr' : 'us', manual: false };
   }
 
   function boot() {
@@ -452,13 +473,12 @@
     try { th = localStorage.getItem('stg_theme') || 'dark'; } catch (e) {}
     applyTheme(th === 'light' ? 'light' : 'dark');
 
-    var qTab = '';
-    try { qTab = String(new URLSearchParams(location.search).get('tab') || '').toLowerCase(); } catch (e) {}
     var lang = detectLang();
     document.documentElement.lang = lang;
     document.documentElement.setAttribute('data-lang', lang);
-    if (qTab === 'us' || qTab === 'kr') { activeTab = qTab; userPickedTab = true; }
-    else { activeTab = (lang === 'ko') ? 'kr' : 'us'; }
+    var mk = detectMarket(lang);
+    activeTab = mk.market;
+    userPickedTab = mk.manual;
 
     document.querySelectorAll('.lang-switch button').forEach(function (b) {
       b.addEventListener('click', function () { setLang(b.getAttribute('data-set-lang'), true); });
@@ -471,7 +491,11 @@
     });
     ['us', 'kr'].forEach(function (x) {
       var btn = document.getElementById('tabbtn-' + x);
-      if (btn) btn.addEventListener('click', function () { userPickedTab = true; showTab(x); });
+      if (btn) btn.addEventListener('click', function () {
+        userPickedTab = true;
+        try { localStorage.setItem('stg_pulse_market', x); } catch (e) {}
+        showTab(x);
+      });
     });
 
     // first paint with the resolved language (static HTML is EN)
