@@ -94,6 +94,7 @@ CHARTTIER_PATH = "/charttier/"
 CHARTTIER_URL = DOMAIN + CHARTTIER_PATH
 TRACK_RECORD_PATH = "/track-record/"
 TRACK_RECORD_URL = DOMAIN + TRACK_RECORD_PATH
+PULSE_URL = DOMAIN + "/pulse/"   # StockTier Market Pulse (마켓보드) — 항상 sitemap 에 포함
 TRACK_RECORD_LABELS = {
     "ko": "성적표",
     "en": "Track Record",
@@ -1793,6 +1794,15 @@ def build_sitemap(pages, guide_urls=None, etf_urls=None, compare_urls=None):
         entries.append((f"{DOMAIN}/{slug}/", home_lastmod, "monthly", priority))
     entries.append((CHARTTIER_URL, home_lastmod, "weekly", "0.9"))
     entries.append((TRACK_RECORD_URL, home_lastmod, "daily", "0.9"))
+    pulse_lastmod = home_lastmod
+    try:
+        _pj = os.path.join(SITE, "data", "pulse_latest.json")
+        if os.path.exists(_pj):
+            with open(_pj, encoding="utf-8") as _f:
+                pulse_lastmod = (json.load(_f).get("generated_date") or home_lastmod)
+    except Exception:  # noqa: BLE001
+        pulse_lastmod = home_lastmod
+    entries.append((PULSE_URL, pulse_lastmod, "daily", "0.9"))
     entries.append((COMPARE_URL, home_lastmod, "daily", "0.85"))
     for cu in (compare_urls or []):
         entries.append((cu, home_lastmod, "weekly", "0.75"))
@@ -2166,16 +2176,16 @@ def validate_site(data, pages, sitemap_urls, guide_res=None, etf_urls=None, comp
             tree = ET.parse(sm_path)
             ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
             locs = [x.text for x in tree.getroot().findall("s:url/s:loc", ns)]
-            expected = [DOMAIN + "/"] + [f"{DOMAIN}/{slug}/" for slug in GUIDE_SLUGS] + [CHARTTIER_URL] + [TRACK_RECORD_URL] + [COMPARE_URL] + list(compare_urls or []) + guide_urls + list(etf_urls or []) + [p["canonical"] for p in pages]
+            expected = [DOMAIN + "/"] + [f"{DOMAIN}/{slug}/" for slug in GUIDE_SLUGS] + [CHARTTIER_URL] + [TRACK_RECORD_URL] + [PULSE_URL] + [COMPARE_URL] + list(compare_urls or []) + guide_urls + list(etf_urls or []) + [p["canonical"] for p in pages]
             missing = [u for u in expected if u not in locs]
             missing_files = [u for u in locs if not os.path.exists(_url_to_file(u))]
             sm_ok = len(locs) == len(expected) and not missing and not missing_files and len(set(locs)) == len(locs)
-            sm_detail = f"{len(locs)} URL (홈 1 + 가이드 {len(GUIDE_SLUGS)} + ChartTier 1 + Track Record 1 + Compare {1 + len(compare_urls or [])} + Guides {len(guide_urls)} + ETF {len(etf_urls or [])} + 종목 {len(pages)})" + \
+            sm_detail = f"{len(locs)} URL (홈 1 + 가이드 {len(GUIDE_SLUGS)} + ChartTier 1 + Track Record 1 + Pulse 1 + Compare {1 + len(compare_urls or [])} + Guides {len(guide_urls)} + ETF {len(etf_urls or [])} + 종목 {len(pages)})" + \
                         (f" · 누락 {len(missing)}" if missing else "") + \
                         (f" · 파일 없음 {missing_files[:3]}" if missing_files else "")
         except Exception as ex:  # noqa
             sm_detail = f"파싱 오류: {ex}"
-    add(f"sitemap.xml ({1 + len(GUIDE_SLUGS) + 1 + 1 + 1 + len(compare_urls or []) + len(guide_urls) + len(etf_urls or []) + len(pages)} URL · 파일 존재)", sm_ok, sm_detail)
+    add(f"sitemap.xml ({1 + len(GUIDE_SLUGS) + 1 + 1 + 1 + 1 + len(compare_urls or []) + len(guide_urls) + len(etf_urls or []) + len(pages)} URL · 파일 존재)", sm_ok, sm_detail)
 
     rb_path = os.path.join(SITE, "robots.txt")
     rb_txt = open(rb_path, encoding="utf-8").read() if os.path.exists(rb_path) else ""
