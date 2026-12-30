@@ -37,9 +37,9 @@ GA4_ID = "G-6FMZCMGSNY"
 # 시간 슬롯 — 한국: 06:30 장전 기준선(KRX 야간선물 마감 직후) → 매시 정각 → 15:30 마감 확정
 KR_SLOTS = [("06:30", "pre"), ("09:00", "intra"), ("10:00", "intra"), ("11:00", "intra"), ("12:00", "intra"),
             ("13:00", "intra"), ("14:00", "intra"), ("15:00", "intra"), ("15:30", "close")]
-# 미국: 09:00 ET 장전 기준선(선물) → 09:30 개장 → 10:30 · 12:00 · 14:00 → 16:00 마감
-US_SLOTS = [("09:00", "pre"), ("09:30", "open"), ("10:30", "intra"), ("12:00", "intra"),
-            ("14:00", "intra"), ("16:00", "close")]
+# 미국: 08:30 ET 장전 기준선(선물) → 09:30 개장 → 매시(10:30~15:30) → 16:00 마감 = 9행
+US_SLOTS = [("08:30", "pre"), ("09:30", "open"), ("10:30", "intra"), ("11:30", "intra"), ("12:30", "intra"),
+            ("13:30", "intra"), ("14:30", "intra"), ("15:30", "intra"), ("16:00", "close")]
 
 STATE_LABEL = {
     "up": {"en": "Upside tilt", "ko": "상방 우위"},
@@ -582,7 +582,7 @@ def fut_slot_score(chg_pct, basis):
     return wavg([(clip((chg_pct or 0.0) * 0.8), 1.5), (clip(basis * 0.5) if basis is not None else None, 1.2)])
 
 
-def build_kr(snaps, intraday_kr, intraday_us, leaders, today):
+def build_kr(snaps, intraday_kr, intraday_us, leaders, burst, today):
     todays = [s for s in snaps if kdate(s.get("fetched_at")) == today]
     if not todays:
         todays = snaps[-1:]
@@ -607,7 +607,6 @@ def build_kr(snaps, intraday_kr, intraday_us, leaders, today):
     prev_f = num(krx0.get("close")) if krx0.get("ok") and krx0.get("close") else num(fut_obj0.get("price"))
     prev_date = kdate(baseline.get("fetched_at"))
     prev_trade_date = str(k0.get("trade_date") or "")[:4] + "-" + str(k0.get("trade_date") or "")[4:6] + "-" + str(k0.get("trade_date") or "")[6:8] if k0.get("trade_date") else None
-    # 장전 스냅샷의 trade_date(전일)가 곧 직전 거래일
     prev_label_date = ymd_short(prev_trade_date) if prev_trade_date else ymd_short(prev_date)
 
     bv = (baseline.get("verdicts") or {}).get("kr") or {}
@@ -635,6 +634,9 @@ def build_kr(snaps, intraday_kr, intraday_us, leaders, today):
     spx_g = next((num(x.get("chg_pct")) for x in gidx0 if x.get("ticker") == "^GSPC"), None)
     sox_g = next((num(x.get("chg_pct")) for x in gidx0 if x.get("ticker") == "^SOX"), None)
     gap_est = num((baseline.get("scenario") or {}).get("kr", {}).get("gap_est"))
+    gm = {x.get("ticker"): x for x in ((latest.get("global") or {}).get("macro") or [])}
+    tnx_close = num((gm.get("^TNX") or {}).get("close"))
+    vix_close = num((gm.get("^VIX") or {}).get("close"))
 
     # 06:30 장전 기준 밴드 — 중심값 기준 7단계 라벨로 정규화 (동적 캡 max(3.5, 1.8×ATR))
     NB = {kk: norm_band((bv.get(kk) or {}).get("band"), PREV[kk], ATR[kk]) for kk in ("kospi", "kosdaq", "fut")}
@@ -648,7 +650,7 @@ def build_kr(snaps, intraday_kr, intraday_us, leaders, today):
     sc["label"] = tier_label(NB["kospi"]["tier"])
     sc["band"] = NB["kospi"]
 
-    # ---- 지수 카드 (전일 종가 → 장전 예상 범위 → 현재) ----
+    # ---- 지수 카드 (JSON 호환용 — 화면 히어로는 제거됨) ----
     def idx_card(key, name, prev_close, verdict_key, cur_close, cur_pct, extra=None):
         nb = NB[verdict_key]
         card = {
@@ -687,22 +689,15 @@ def build_kr(snaps, intraday_kr, intraday_us, leaders, today):
             return None
         return round((value / prev - 1.0) * 100.0, 2)
 
-    def state_of(score):
-        return tone_from_score(score)
-
     # 장전(기준) 행
-    def fc_state(key_verdict):
-        return NB[key_verdict]["tone"]
-
     pre_cells = []
     for _key, _kk, _prev in (("KOSPI", "kospi", prev_k), ("KOSDAQ", "kosdaq", prev_q), ("FUT", "fut", prev_f)):
         _nb = NB[_kk]
         pre_cells.append(cell(_key, _nb["tone"], _nb["txt"], _nb["pt_txt"], "base", value=_prev, tier=_nb["tier"],
-                              line3=L(f"prev close {px_txt(_prev)}", f"전일 종가 {px_txt(_prev)}")))
-    pre_note_ko = []
-    pre_note_en = []
+                              line3=L(f"Prev {px_txt(_prev)}", f"전일 {px_txt(_prev)}")))
+    pre_note_ko, pre_note_en = [], []
     if night_pct is not None:
-        pre_note_ko.append(f"야간선물 {night_pct:+.2f}% 반영")
+        pre_note_ko.append(f"야간선물 {night_pct:+.2f}%")
         pre_note_en.append(f"night futures {night_pct:+.2f}%")
     if gap_est is not None:
         pre_note_ko.append(f"갭 {gap_est:+.2f}% 예상")
@@ -711,24 +706,26 @@ def build_kr(snaps, intraday_kr, intraday_us, leaders, today):
         pre_note_ko.append(f"원/달러 {fx_rate:,.1f}원")
         pre_note_en.append(f"USD/KRW {fx_rate:,.1f}")
     slots = [{
-        "time": "06:30", "kind": "pre", "status": "base",
+        "time": "06:30", "time_kst": "06:30", "kind": "pre", "status": "base",
         "status_label": STATUS_LABEL["base"],
         "state": NB["kospi"]["tone"], "tier": NB["kospi"]["tier"], "state_label": NB["kospi"]["state_label"],
         "cells": pre_cells,
         "flows": None,
         "note": L(" · ".join(pre_note_en) or "pre-open baseline", " · ".join(pre_note_ko) or "장전 기준선"),
         "detail": L(
-            f"Night futures {night_pct:+.2f}% (if available) · S&P 500 {pct_txt(spx_g)} · SOX {pct_txt(sox_g)} · USD/KRW {fx_rate or 0:,.1f} ({pct_txt(fx_pct)}) → gap est. {pct_txt(gap_est)}. 12-year backtest: gap hit 74.5% — the gap is priced in at the open."
+            f"Night futures {pct_txt(night_pct)} · S&P 500 {pct_txt(spx_g)} · SOX {pct_txt(sox_g)} · USD/KRW {fx_rate or 0:,.1f} ({pct_txt(fx_pct)}) → gap est. {pct_txt(gap_est)}. 12-year backtest: gap hit 74.5% — the gap is priced in at the open."
             if night_pct is not None else f"Pre-open baseline snapshot. Gap est. {pct_txt(gap_est)}.",
             f"야간선물 {pct_txt(night_pct)} · S&P500 {pct_txt(spx_g)} · SOX {pct_txt(sox_g)} · 원/달러 {fx_rate or 0:,.1f}원({pct_txt(fx_pct)}) → 갭 {pct_txt(gap_est)} 예상. 12년 백테스트 갭 적중 74.5% — 갭은 시가에 선반영."),
         "updated": hhmm(baseline.get("fetched_at")),
     }]
 
-    prev_vals = {"kospi": prev_k, "kosdaq": prev_q, "fut": prev_f}
     prev_flow = None
-    prev_prog = None
     prev_tier = {"kospi": NB["kospi"]["tier"], "kosdaq": NB["kosdaq"]["tier"], "fut": NB["fut"]["tier"]}
     prev_fx = None
+    # 코멘트용 최신 확정값 기본값
+    vk = vq = vf = basis = None
+    ck = cq = cf = None
+    tk, tq, tf = NB["kospi"]["tier"], NB["kosdaq"]["tier"], NB["fut"]["tier"]
 
     for t, kind in KR_SLOTS[1:]:
         need_min = "15:25" if t == "15:30" else t
@@ -741,7 +738,7 @@ def build_kr(snaps, intraday_kr, intraday_us, leaders, today):
                 cells.append(cell(key, bd["tone"], bd["txt"], bd.get("pt_txt", ""), "forecast", tier=bd["tier"]))
             _sl = cells[0]
             slots.append({
-                "time": t, "kind": kind, "status": "forecast", "status_label": STATUS_LABEL["forecast"],
+                "time": t, "time_kst": t, "kind": kind, "status": "forecast", "status_label": STATUS_LABEL["forecast"],
                 "state": _sl["state"], "tier": _sl["tier"], "state_label": _sl["state_label"],
                 "cells": cells, "flows": None,
                 "note": L("Scheduled — pre-open scenario path", "예정 — 장전 시나리오 경로 기준"),
@@ -772,14 +769,12 @@ def build_kr(snaps, intraday_kr, intraday_us, leaders, today):
         cells = [
             cell("KOSPI", sk, pct_txt(ck), px_txt(vk), "confirmed", value=vk, chg_pct=ck, tier=tk),
             cell("KOSDAQ", sq, pct_txt(cq), px_txt(vq), "confirmed", value=vq, chg_pct=cq, tier=tq),
-            cell("FUT", sf, pct_txt(cf), px_txt(vf), "confirmed", value=vf, chg_pct=cf, tier=tf,
-                 line3=(L(f"basis {basis:+.2f}p", f"베이시스 {basis:+.2f}p") if basis is not None else None)),
+            cell("FUT", sf, pct_txt(cf), px_txt(vf), "confirmed", value=vf, chg_pct=cf, tier=tf),
         ]
 
-        # ---- 짧은 비고 한 줄 (수급·환율·선물 변화 기반 자동 서술) ----
+        # ---- 짧은 비고 한 줄 (수급·환율·선물 변화 기반 자동 서술 · 1줄 압축) ----
         ko_parts, en_parts = [], []
         detail_ko, detail_en = [], []
-        # 수급
         if fl:
             d_ko, d_en = [], []
             f_now = num(fl.get("foreign")) or 0.0
@@ -788,26 +783,24 @@ def build_kr(snaps, intraday_kr, intraday_us, leaders, today):
                 dfv = f_now - (num(prev_flow.get("foreign")) or 0.0)
                 div = i_now - (num(prev_flow.get("inst")) or 0.0)
                 if dfv <= -250 and div <= -400:
-                    d_ko.append(f"외국인·기관 매도 확대(외국인 {f_now:+,.0f}억·기관 {i_now:+,.0f}억)")
-                    d_en.append(f"foreign and institutional selling expands ({f_now:+,.0f} / {i_now:+,.0f} eok)")
+                    d_ko.append(f"외인·기관 매도 확대(외 {f_now:+,.0f}억·기 {i_now:+,.0f}억)")
+                    d_en.append(f"Foreign·inst selling expands (F {f_now / 10:+,.1f}bn·I {i_now / 10:+,.1f}bn)")
                 elif dfv <= -250:
-                    d_ko.append(f"외국인 매도 확대({f_now:+,.0f}억)"); d_en.append(f"foreign selling expands ({f_now:+,.0f} eok)")
+                    d_ko.append(f"외인 매도 확대(외 {f_now:+,.0f}억)"); d_en.append(f"Foreign selling expands (F {f_now / 10:+,.1f}bn)")
                 elif dfv >= 250:
-                    d_ko.append(f"외국인 매수 확대({f_now:+,.0f}억)"); d_en.append(f"foreign buying expands ({f_now:+,.0f} eok)")
+                    d_ko.append(f"외인 매수 확대(외 {f_now:+,.0f}억)"); d_en.append(f"Foreign buying expands (F {f_now / 10:+,.1f}bn)")
                 elif dfv > 0 and f_now < 0:
-                    d_ko.append("외국인 매도 둔화"); d_en.append("foreign selling slows")
+                    d_ko.append("외인 매도 둔화"); d_en.append("Foreign selling slows")
                 if div <= -400 and dfv > -250:
-                    d_ko.append(f"기관 매도 확대({i_now:+,.0f}억)"); d_en.append(f"institutional selling expands ({i_now:+,.0f} eok)")
+                    d_ko.append(f"기관 매도 확대(기 {i_now:+,.0f}억)"); d_en.append(f"Inst selling expands (I {i_now / 10:+,.1f}bn)")
                 elif div >= 400:
-                    d_ko.append(f"기관 매수 확대({i_now:+,.0f}억)"); d_en.append(f"institutional buying expands ({i_now:+,.0f} eok)")
+                    d_ko.append(f"기관 매수 확대(기 {i_now:+,.0f}억)"); d_en.append(f"Inst buying expands (I {i_now / 10:+,.1f}bn)")
             if not d_ko:
                 fb = flow_brief(fl, pg)
                 if fb:
                     d_ko.append(fb["ko"]); d_en.append(fb["en"])
-            for x in d_ko:
-                ko_parts.append(x)
-            for x in d_en:
-                en_parts.append(x)
+            ko_parts.extend(d_ko)
+            en_parts.extend(d_en)
             detail_ko.append(f"외국인 {eok_txt(f_now)} · 기관 {eok_txt(i_now)} · 연기금 {eok_txt(num(fl.get('pension')) or 0.0)} · 개인 {eok_txt(num(fl.get('personal')) or 0.0)}")
             detail_en.append(f"Foreign {eok_en(f_now)} · Institutions {eok_en(i_now)} · Pension {eok_en(num(fl.get('pension')) or 0.0)} · Retail {eok_en(num(fl.get('personal')) or 0.0)}")
         if pg is not None:
@@ -819,7 +812,7 @@ def build_kr(snaps, intraday_kr, intraday_us, leaders, today):
         if fx_now is not None and prev_fx is not None:
             dfx = round(fx_now - prev_fx, 1)
             if abs(dfx) >= 1.0:
-                ko_parts.append(f"원/달러 {fx_now:,.1f}원({dfx:+.1f})")
+                ko_parts.append(f"달러 {fx_now:,.1f}원({dfx:+.1f})")
                 en_parts.append(f"USD/KRW {fx_now:,.1f} ({dfx:+.1f})")
         if fx_now is not None:
             detail_ko.append(f"원/달러 {fx_now:,.1f}원")
@@ -853,7 +846,7 @@ def build_kr(snaps, intraday_kr, intraday_us, leaders, today):
             en_parts = [f"close {px_txt(vk)} ({pct_txt(ck)})"] + en_parts[1:]
 
         slots.append({
-            "time": t, "kind": kind, "status": "confirmed", "status_label": STATUS_LABEL["confirmed"],
+            "time": t, "time_kst": t, "kind": kind, "status": "confirmed", "status_label": STATUS_LABEL["confirmed"],
             "state": sk, "tier": tk, "state_label": tier_label(tk),
             "cells": cells, "flows": ({"foreign": fl.get("foreign"), "inst": fl.get("inst"),
                                        "pension": fl.get("pension"), "program": pg} if fl else None),
@@ -867,61 +860,95 @@ def build_kr(snaps, intraday_kr, intraday_us, leaders, today):
         if fx_now is not None:
             prev_fx = fx_now
 
-        # 마지막 확정 슬롯이 실제 마감(15:30)보다 이르면 이후 행은 예정/확정 처리 그대로 두되
-        # 15:30 마감 행은 마지막 분봉이 15:30에 도달했을 때만 확정이다.
-
-    # ---- 시장 분석 코멘트 ----
+    # ---- 시장 분석 코멘트 (의견형 2~3문장: 수급·매크로 해석 + 관전 포인트) ----
     cur_k = num(ki1.get("close"))
     cur_kp = num(ki1.get("chg_pct"))
     cur_q = num(kq1.get("close"))
     cur_qp = num(kq1.get("chg_pct"))
-    last_conf = [s for s in slots if s["status"] == "confirmed"]
     last_flow = None
-    for s in reversed(last_conf):
-        if s.get("flows"):
+    for s in reversed(slots):
+        if s.get("status") == "confirmed" and s.get("flows"):
             last_flow = s["flows"]
             break
-    lk = ((latest.get("korea") or {}).get("indices") or {}).get("KOSPI") or {}
-    if last_flow and last_flow.get("foreign") is not None:
-        fl_txt_ko = f"외국인 {eok_txt(last_flow.get('foreign'))}·기관 {eok_txt(last_flow.get('inst'))} 누적"
-        fl_txt_en = f"cumulative foreign {eok_en(last_flow.get('foreign'))} and institutional {eok_en(last_flow.get('inst'))} net flow"
-    elif lk.get("investor_yuk"):
-        iv = lk["investor_yuk"]
-        fl_txt_ko = f"외국인 {eok_txt(iv.get('foreign'))}·기관 {eok_txt(iv.get('institutional'))}"
-        fl_txt_en = f"foreign {eok_en(iv.get('foreign'))} · institutions {eok_en(iv.get('institutional'))}"
-    else:
-        fl_txt_ko, fl_txt_en = "", ""
-    sc_lbl_ko = sc["label"]["ko"]
-    sc_lbl_en = sc["label"]["en"]
-    com_ko = (
-        f"코스피는 {px_txt(cur_k)}({pct_txt(cur_kp)}), 코스닥은 {px_txt(cur_q)}({pct_txt(cur_qp)})입니다. "
-        f"06:30 장전 시나리오는 '{sc_lbl_ko}'(예상 {sc['band']['txt']})였고, "
-        + (f"장중 누적 수급은 {fl_txt_ko}이고 " if fl_txt_ko else "")
-        + f"현재 등락률 기준 단계는 '{TIER_KO[tk]}'(코스피 {pct_txt(ck)}, 예상 중심값 {sc['band']['mid']:+.1f}%)입니다. "
-        + (f"선물은 {px_txt(vf)}({pct_txt(cf)}), 베이시스 {basis:+.2f}p, " if (vf is not None and basis is not None) else "")
-        + (f"원/달러는 {fx_rate:,.1f}원, " if fx_rate else "")
-        + (f"야간선물은 {night_pct:+.2f}%였습니다. " if night_pct is not None else "")
-        + "모든 수치는 공개 시세 기반 참고 시나리오이며 투자 권유가 아닙니다."
-    )
-    com_en = (
-        f"KOSPI trades at {px_txt(cur_k)} ({pct_txt(cur_kp)}) and KOSDAQ at {px_txt(cur_q)} ({pct_txt(cur_qp)}). "
-        f"The 06:30 pre-open scenario was '{sc_lbl_en}' (expected {sc['band']['txt']}); "
-        + (f"intraday flows show {fl_txt_en}, and " if fl_txt_en else "")
-        + f"the current step (by actual change) is '{TIER_EN[tk]}' (KOSPI {pct_txt(ck)}, expected midpoint {sc['band']['mid']:+.1f}%). "
-        + (f"Futures trade at {px_txt(vf)} ({pct_txt(cf)}) with basis {basis:+.2f}p, " if (vf is not None and basis is not None) else "")
-        + (f"USD/KRW is {fx_rate:,.1f}, " if fx_rate else "")
-        + (f"and night futures closed {night_pct:+.2f}%. " if night_pct is not None else "")
-        + "All figures are reference scenarios based on public market data, not investment advice."
-    )
+    if not last_flow:
+        iv = (ki1.get("investor_yuk") or {})
+        if iv:
+            last_flow = {"foreign": iv.get("foreign"), "inst": iv.get("institutional")}
+        else:
+            invd = (k1.get("investor_detail") or {}).get("KOSPI") or {}
+            if invd:
+                last_flow = {"foreign": invd.get("외국인합계"), "inst": invd.get("기관합계")}
 
-    # ---- 주도주 (연속 순매수) ----
-    leaders_block = build_kr_leaders(leaders, load_grades())
+    band = sc["band"]
+    lo, hi = band.get("lo"), band.get("hi")
+    if cur_kp is None:
+        pos_ko, pos_en = "방향을 탐색하며", "searching for direction"
+    elif lo is not None and cur_kp < lo:
+        pos_ko, pos_en = f"예상 밴드({band['txt']}) 하단을 밑돌며", f"below its pre-open band ({band['txt']})"
+    elif hi is not None and cur_kp > hi:
+        pos_ko, pos_en = f"예상 밴드({band['txt']}) 상단을 넘어서며", f"above its pre-open band ({band['txt']})"
+    else:
+        pos_ko, pos_en = f"예상 밴드({band['txt']}) 안에서", f"inside its pre-open band ({band['txt']})"
+    lbl_ko = sc["label"]["ko"]
+    lbl_en = sc["label"]["en"]
+
+    # 해석 문장
+    interp_ko = f"코스피는 {pct_txt(cur_kp)}({px_txt(cur_k)})로 06:30 장전 '{lbl_ko}' {pos_ko} 움직이고, 코스닥은 {pct_txt(cur_qp)}({px_txt(cur_q)})입니다."
+    interp_en = f"KOSPI trades at {pct_txt(cur_kp)} ({px_txt(cur_k)}) {pos_en} with the 06:30 pre-open scenario '{lbl_en}'; KOSDAQ is {pct_txt(cur_qp)}."
+    if last_flow and (last_flow.get("foreign") is not None or last_flow.get("inst") is not None):
+        f = num(last_flow.get("foreign")); i = num(last_flow.get("inst"))
+        if f is not None and i is not None:
+            if f < -100 and i < -100:
+                interp_ko += f" 외국인 {eok_txt(f)}·기관 {eok_txt(i)} 누적 순매도가 대형주 수급 부담으로 이어지고 있습니다."
+                interp_en += f" Cumulative foreign ({eok_en(f)}) and institutional ({eok_en(i)}) selling is weighing on large caps."
+            elif f > 100 and i > 100:
+                interp_ko += f" 외국인 {eok_txt(f)}·기관 {eok_txt(i)} 누적 순매수가 지수 하단을 받치고 있습니다."
+                interp_en += f" Cumulative foreign ({eok_en(f)}) and institutional ({eok_en(i)}) buying is supporting the index."
+            else:
+                interp_ko += f" 외국인 {eok_txt(f)}·기관 {eok_txt(i)}로 수급 주체가 엇갈리고 있습니다."
+                interp_en += f" Foreign ({eok_en(f)}) and institutional ({eok_en(i)}) flows are mixed."
+        elif f is not None:
+            interp_ko += f" 외국인 {eok_txt(f)} 순매도가 부담입니다."
+            interp_en += f" Foreign net selling ({eok_en(f)}) is the main drag."
+    if cur_kp is not None and cur_qp is not None:
+        if cur_kp <= -0.5 and cur_qp >= 0.5:
+            interp_ko += " 코스닥이 상대 강세를 보여 매도가 전면적 위험회피로 번지지는 않고 있습니다."
+            interp_en += " KOSDAQ is outperforming, so the selling has not spread into broad risk-off."
+        elif cur_kp >= 0.5 and cur_qp <= -0.5:
+            interp_ko += " 코스닥이 상대 약세를 보여 중소형주 수급이 더 약합니다."
+            interp_en += " KOSDAQ is underperforming — smaller caps look weaker."
+
+    # 배경
+    bg_ko, bg_en = [], []
+    if spx_g is not None or sox_g is not None:
+        bg_ko.append(f"S&P 500 {pct_txt(spx_g)}·SOX {pct_txt(sox_g)}")
+        bg_en.append(f"S&P 500 {pct_txt(spx_g)}·SOX {pct_txt(sox_g)}")
+    if night_pct is not None:
+        bg_ko.append(f"야간선물 {night_pct:+.2f}%"); bg_en.append(f"night futures {night_pct:+.2f}%")
+    if fx_rate is not None:
+        bg_ko.append(f"원/달러 {fx_rate:,.1f}원"); bg_en.append(f"USD/KRW {fx_rate:,.1f}")
+    if tnx_close is not None:
+        bg_ko.append(f"미 10년물 {tnx_close:.3f}%"); bg_en.append(f"US 10Y {tnx_close:.3f}%")
+
+    # 관전 포인트
+    w_ko, w_en = _kr_watch_items(sc, band, prev_k, prev_q, prev_f, basis, fx_rate, tnx_close, vix_close)
+    tail_ko = (" 배경은 " + " · ".join(bg_ko) + "입니다." if bg_ko else "")
+    tail_en = (" Overnight: " + " · ".join(bg_en) + "." if bg_en else "")
+    if w_ko:
+        tail_ko += f" 장 후반 분기점은 {', '.join(w_ko)}입니다."
+        tail_en += f" Into the close, watch {', '.join(w_en)}."
+    com_ko = interp_ko + tail_ko
+    com_en = interp_en + tail_en
+    disc = L("All figures are reference scenarios based on public market data, not investment advice.",
+             "모든 수치는 공개 시세 기반 참고 시나리오이며 투자 권유가 아닙니다.")
+
+    # ---- 주도주: ① 수급 주도주(연속 순매수) ② 주도주 후보(거래대금 폭발) ----
+    leaders_block = build_kr_leaders(leaders, burst, load_grades())
 
     return {
         "key": "kr",
-        "flag": "🇰🇷",
         "tab_label": L("Korea Market Board", "한국 마켓보드"),
-        "title": L("KOSPI · KOSDAQ · KOSPI 200 futures", "코스피 · 코스닥 · 코스피200 선물"),
+        "title": L("Korea Market Board — KOSPI · KOSDAQ · KOSPI 200 futures", "한국 마켓보드 — 코스피 · 코스닥 · 코스피200 선물"),
         "session_date": today,
         "session_label": L(f"{date_label_en(today)} · KRX", f"{date_label_kr(today)} · KRX"),
         "prev_label_date": prev_label_date,
@@ -931,11 +958,49 @@ def build_kr(snaps, intraday_kr, intraday_us, leaders, today):
         "scenario": sc,
         "indices": indices,
         "slots": slots,
-        "comment": {"title": L("Market analysis", "시장 분석 코멘트"), "body": L(com_en, com_ko)},
+        "comment": {"title": L("Market analysis", "시장 분석 코멘트"), "body": L(com_en, com_ko), "disclaimer": disc},
         "leaders": leaders_block,
         "evidence": build_evidence("kr"),
         "updated": hhmm(latest.get("fetched_at")),
     }
+
+
+def _kr_watch_items(sc, band, prev_k, prev_q, prev_f, basis, fx_rate, tnx_close, vix_close):
+    """장 후반 관전 포인트 — 06:30 시나리오 checks(기준선)에서 핵심 레벨만 추출."""
+    checks = {}
+    for c in (sc.get("checks") or []):
+        nm = c.get("name")
+        key = nm.get("ko") if isinstance(nm, dict) else str(nm or "")
+        tx = c.get("text")
+        checks[key] = {"level": c.get("level") or "", "text": (tx.get("ko") if isinstance(tx, dict) else str(tx or ""))}
+    ko, en = [], []
+    pts = (band or {}).get("pt_txt") or ""
+    low_pt = pts.split("~")[0].strip() if "~" in pts else ""
+    kc = checks.get("코스피") or {}
+    k_lvl = kc.get("level") or (px_txt(prev_k) if prev_k else "")
+    if low_pt and k_lvl:
+        ko.append(f"코스피 {low_pt} 지지·{k_lvl} 회복 여부")
+        en.append(f"KOSPI {low_pt} support / {k_lvl} reclaim")
+    elif k_lvl:
+        ko.append(f"코스피 {k_lvl} 회복 여부"); en.append(f"KOSPI {k_lvl} reclaim")
+    fc = checks.get("코스피200 선물(최근월물)") or {}
+    if fc.get("level"):
+        ko.append(f"선물 {fc['level']} 회복" + (f"(현재 베이시스 {basis:+.2f}p)" if basis is not None else ""))
+        en.append(f"KOSPI 200 futures {fc['level']}" + (f" (basis {basis:+.2f}p)" if basis is not None else ""))
+    elif basis is not None:
+        ko.append(f"베이시스 {basis:+.2f}p 유지"); en.append(f"basis {basis:+.2f}p")
+    fx = checks.get("원/달러 환율") or {}
+    m = re.search(r"([\d,]+)\s*원\s*상회.*?([\d,]+)\s*원\s*하회", fx.get("text") or "")
+    if m:
+        ko.append(f"원/달러 {m.group(1)}원 상회·{m.group(2)}원 하회")
+        en.append(f"USD/KRW {m.group(1)} / {m.group(2)}")
+    vc = checks.get("VIX") or {}
+    vm = re.search(r"(\d+(?:\.\d+)?)\s*상회", vc.get("text") or "")
+    if vm:
+        ko.append(f"VIX {vm.group(1)}선"); en.append(f"VIX {vm.group(1)}")
+    elif vix_close is not None:
+        ko.append("VIX 20선"); en.append("VIX 20")
+    return ko[:4], en[:4]
 
 
 def load_grades():
@@ -955,14 +1020,42 @@ def load_grades():
     return out
 
 
-def build_kr_leaders(leaders, grades=None):
+def _mcap_txt(v):
+    """억원 → '1.2조' / '4,320억'."""
+    v = num(v)
+    if v is None:
+        return "—"
+    if v >= 10000:
+        return f"{v / 10000:.1f}조"
+    return f"{v:,.0f}억"
+
+
+def _mcap_txt_en(v):
+    v = num(v)
+    if v is None:
+        return "—"
+    if v >= 10000:
+        return f"KRW {v / 10000:.1f}tn"
+    return f"KRW {v / 100:.1f}bn"
+
+
+MIN_LEADER_MCAP = 5000.0   # 억원 — 한국 주도주 시총 5,000억 원 미만 제외
+
+
+def build_kr_leaders(leaders, burst=None, grades=None):
+    """한국 주도주 2단 — ① 수급 주도주(외국인·기관 연속 순매수) ② 주도주 후보(거래대금 폭발).
+    둘 다 시총 5,000억 원 미만 제외 · 등급은 종목 우측 [A 티어 보기 ↗] 링크 칩으로."""
     grades = grades if grades is not None else load_grades()
-    """KRX 연속 순매수 주도주 블록 (스톡티어 /kr/{code}/ 링크)."""
     items = (leaders or {}).get("items") or []
     asof = (leaders or {}).get("asof") or ""
     asof_lbl = ymd_short(f"{asof[:4]}-{asof[4:6]}-{asof[6:8]}") if len(asof) == 8 else ""
-    out_items = []
+
+    # ① 수급 주도주 — 외국인·기관 연속 순매수
+    flow_items = []
     for it in items:
+        mc = num(it.get("mcap_eok"))
+        if mc is not None and mc < MIN_LEADER_MCAP:
+            continue
         classes = it.get("classes") or {}
         cls_list = []
         for cls in ("foreign", "inst", "pension"):
@@ -970,31 +1063,67 @@ def build_kr_leaders(leaders, grades=None):
                 c = classes[cls]
                 cls_list.append({"key": cls, "streak": c.get("streak"), "net_cum_yuk": c.get("net_cum_yuk"),
                                  "net_last_yuk": c.get("net_last_yuk")})
-        out_items.append({
+        flow_items.append({
             "code": it.get("code"), "name": it.get("name"), "link": it.get("link") or f"/kr/{it.get('code')}/",
             "grade": (grades or {}).get(f"KR:{it.get('code')}"),
             "classes": cls_list, "streak_max": it.get("streak_max"),
             "net_cum_yuk": it.get("net_cum_yuk"), "net_last_yuk": it.get("net_last_yuk"),
             "price": it.get("price"), "chg_pct": it.get("chg_pct"), "ret_period": it.get("ret_period"),
+            "mcap_eok": mc,
         })
+
+    # ② 주도주 후보 — 거래대금 폭발 (거래대금 2배 이상 + RS20 양수)
+    burst_items = []
+    for it in (burst or {}).get("items") or []:
+        mc = num(it.get("mcap_eok"))
+        if mc is not None and mc < MIN_LEADER_MCAP:
+            continue
+        code = it.get("code")
+        turn = num(it.get("turn")) or 0.0
+        rs20 = num(it.get("rs20"))
+        dw = num(it.get("down_win"))
+        desc_ko = f"거래대금 {turn:.1f}배" + (f" · RS20 {rs20:+.1f}%p" if rs20 is not None else "") + (f" · 방어승률 {dw:.0f}%" if dw is not None else "")
+        desc_en = f"Trading value {turn:.1f}×" + (f" · RS20 {rs20:+.1f}%p" if rs20 is not None else "") + (f" · Down-day win {dw:.0f}%" if dw is not None else "")
+        burst_items.append({
+            "code": code, "name": it.get("name"), "link": f"/kr/{code}/",
+            "grade": (grades or {}).get(f"KR:{code}"),
+            "price": it.get("price"), "chg_pct": it.get("chg_pct"),
+            "turn": turn, "rs20": rs20, "rs5": it.get("rs5"), "down_win": dw,
+            "value_eok": it.get("value_eok"), "mcap_eok": mc,
+            "desc": L(desc_en, desc_ko),
+        })
+
     return {
         "kind": "kr",
-        "title": L("Leaders — consecutive net buying (foreign · institutions · pension)",
-                   "주도주 — 외국인·기관·연기금 연속 순매수"),
-        "cap": L(f"Investor net-buy rankings · as of {asof_lbl} (latest completed session) · up to 10 trading days",
-                 f"투자자별 순매수 상위 · {asof_lbl} 기준(최근 완료 거래일) · 최대 10거래일"),
-        "items": out_items,
-        "note": L("Source: KRX Information Data System investor net-buy rankings (MDCSTAT02401); when KRX is unavailable, "
-                  "Naver Finance per-stock investor trend (10 sessions, net-buy quantity × close approximation) plus the KRX pension scan. "
-                  "Institutions = securities + investment trust + private equity (KRX basis). "
-                  "Period return = close before the streak began → current price. Reference statistics, not a recommendation.",
-                  "출처: KRX 정보데이터시스템 투자자별 순매매(순매수 상위종목 MDCSTAT02401), KRX 응답이 없으면 네이버 증권 개별종목 투자자별 매매동향(10거래일 · 순매수 수량×종가 근사)과 KRX 연기금 스캔을 함께 사용합니다. "
-                  "기관 = 금융투자+투신+사모(KRX 기준). "
-                  "기간 수익률 = 연속 순매수 시작 전일 종가 → 현재가. 참고 통계이며 투자 권유가 아닙니다."),
         "asof": asof,
+        "flow": {
+            "key": "flow",
+            "title": L("Flow leaders — foreign · institutions consecutive net buying",
+                       "수급 주도주 — 외국인·기관 연속 순매수"),
+            "cap": L(f"Investor net-buy rankings · as of {asof_lbl} (latest completed session) · up to 10 sessions · market cap ≥ KRW 500bn",
+                     f"투자자별 순매수 상위 · {asof_lbl} 기준(최근 완료 거래일) · 최대 10거래일 · 시총 5,000억 원 이상"),
+            "items": flow_items,
+            "note": L("Source: KRX Information Data System investor net-buy rankings (MDCSTAT02401); when KRX is unavailable, "
+                      "Naver Finance per-stock investor trend (10 sessions, net-buy quantity × close approximation) plus the KRX pension scan. "
+                      "Institutions = securities + investment trust + private equity (KRX basis). "
+                      "Period return = close before the streak began → current price. Reference statistics, not a recommendation.",
+                      "출처: KRX 정보데이터시스템 투자자별 순매매(순매수 상위종목 MDCSTAT02401), KRX 응답이 없으면 네이버 증권 개별종목 투자자별 매매동향(10거래일 · 순매수 수량×종가 근사)과 KRX 연기금 스캔을 함께 사용합니다. "
+                      "기관 = 금융투자+투신+사모(KRX 기준). "
+                      "기간 수익률 = 연속 순매수 시작 전일 종가 → 현재가. 참고 통계이며 투자 권유가 아닙니다."),
+        },
+        "burst": {
+            "key": "burst",
+            "title": L("Leader candidates — trading-value surge", "주도주 후보 — 거래대금 폭발"),
+            "cap": L("Trading value ≥ 2.0× its 20-day average with RS20 > 0 vs the index · market cap ≥ KRW 500bn",
+                     "거래대금 20일 평균 대비 2.0배 이상 + 지수 대비 20일 상대강도(RS20) 양수 · 시총 5,000억 원 이상"),
+            "items": burst_items,
+            "note": L("Source: Naver Finance daily charts (trading value = close × volume; multiple = highest of the last 3 sessions ÷ 20-day average) "
+                      "and KOSPI/KOSDAQ indices · RS20 = 20-day return − index return · Down-day win = share of index-down days the stock rose · "
+                      "Reference list, not a recommendation.",
+                      "출처: 네이버 증권 일봉(거래대금 = 종가×거래량, 배수 = 최근 3거래일 중 최대 ÷ 20일 평균)와 코스피·코스닥 지수 · "
+                      "RS20 = 20거래일 수익률 − 지수 수익률 · 방어승률 = 지수 하락일 중 상승 비율 · 참고 목록이며 투자 권유가 아닙니다."),
+        },
     }
-
-
 # ---------------------------------------------------------------------------
 # 미국 보드
 # ---------------------------------------------------------------------------
@@ -1011,6 +1140,18 @@ def among(lst, ticker):
     return {}
 
 
+def et_to_kst(session_date: str, hhmm_: str) -> str:
+    """미국 동부시각(HH:MM) → 한국시각 HH:MM (서머타임 자동 반영)."""
+    try:
+        from zoneinfo import ZoneInfo
+        et, kst = ZoneInfo("America/New_York"), ZoneInfo("Asia/Seoul")
+        d = dt.date.fromisoformat(session_date)
+        t = dt.datetime(d.year, d.month, d.day, int(hhmm_[:2]), int(hhmm_[3:5]), tzinfo=et)
+        return t.astimezone(kst).strftime("%H:%M")
+    except Exception:  # noqa: BLE001
+        return hhmm_
+
+
 def build_us(snaps, intraday_us, today):
     latest = snaps[-1]
     g = latest.get("global") or {}
@@ -1022,11 +1163,6 @@ def build_us(snaps, intraday_us, today):
 
     spx, ixic, sox = gi.get("^GSPC") or {}, gi.get("^IXIC") or {}, gi.get("^SOX") or {}
     session_date = spx.get("date") or intraday_us.get("date") or today
-    prev_session_date = None
-    try:
-        prev_session_date = (dt.date.fromisoformat(session_date) - dt.timedelta(days=3)).isoformat()
-    except Exception:  # noqa: BLE001
-        pass
 
     # ATR20% (S&P·나스닥·SOX) — 밴드 폭·동적 캡
     ATR_US = {"spx": num(spx.get("atr20"), 1.3) or 1.3, "ndx": num(ixic.get("atr20"), 1.6) or 1.6,
@@ -1063,12 +1199,11 @@ def build_us(snaps, intraday_us, today):
         idx_card("SOX", "PHLX Semiconductor (SOX)", sox, "sox"),
     ]
 
-    # ---- 슬롯: 최근 미국 세션의 실제 장중 데이터 ----
+    # ---- 슬롯: 최근 미국 세션의 실제 장중 데이터 (08:30 장전 → 09:30 개장 → 매시 → 16:00 마감 = 9행) ----
     spx_s = intraday_us.get("spx") or []
     ixic_s = intraday_us.get("ixic") or []
     sox_s = intraday_us.get("sox") or []
     vix_s = intraday_us.get("vix") or []
-    esf_s = intraday_us.get("esf") or []
     intr_date = intraday_us.get("date")
     have_intr = bool(spx_s) and intr_date == session_date
 
@@ -1080,61 +1215,83 @@ def build_us(snaps, intraday_us, today):
     vc = num((gm.get("^VIX") or {}).get("chg"))
     if vix_close is not None and vc is not None:
         vix_prev = vix_close - vc
+    tnx_close = num((gm.get("^TNX") or {}).get("close"))
 
     def chg(value, prev):
         if value is None or not prev:
             return None
         return round((value / prev - 1.0) * 100.0, 2)
 
-    slots = []
-    pre_es = (intraday_us.get("pre") or {}).get("es") or {}
-    pre_nq = (intraday_us.get("pre") or {}).get("nq") or {}
+    def _t(et_hhmm):
+        return et_to_kst(session_date, et_hhmm)
 
-    # 09:00 ET 장전 기준선 — ES/NQ 선물
+    # 08:30 ET 장전 기준선 (기준 행) — ES/NQ 선물 + SOXX 시간외
+    pre = intraday_us.get("pre") or {}
+    pre_es = pre.get("es") or {}
+    pre_nq = pre.get("nq") or {}
     es_val, nq_val = num(pre_es.get("value")), num(pre_nq.get("value"))
     es_pct, nq_pct = num(pre_es.get("chg_pct")), num(pre_nq.get("chg_pct"))
-    pre_tk = tier_of(es_pct or 0.0)
-    pre_tq = tier_of(nq_pct or 0.0)
-    pre_st = TIER_TONE[pre_tk]
-    pre_vix = series_at(vix_s, "09:00")
-    pre_cvix = chg(pre_vix, vix_prev)
-    pre_tv = tier_of(-(pre_cvix or 0.0))
-    slots.append({
-        "time": "09:00", "kind": "pre", "status": "base", "status_label": STATUS_LABEL["base"],
-        "state": pre_st, "tier": pre_tk, "state_label": tier_label(pre_tk),
-        "cells": [
-            cell("SPX", pre_st, pct_txt(es_pct), px_txt(es_val), "base", value=es_val, chg_pct=es_pct, tier=pre_tk,
-                 line3=L("ES futures", "ES 선물")),
-            cell("NDX", TIER_TONE[pre_tq], pct_txt(nq_pct), px_txt(nq_val), "base", value=nq_val, chg_pct=nq_pct, tier=pre_tq,
-                 line3=L("NQ futures", "NQ 선물")),
-            cell("VIX", TIER_TONE[pre_tv], pct_txt(pre_cvix) if pre_vix is not None else "—",
-                 px_txt(pre_vix) if pre_vix is not None else "—", "base",
-                 value=pre_vix, chg_pct=pre_cvix, tier=pre_tv,
-                 line3=L("VIX · ES " + px_txt(es_val), "VIX · ES " + px_txt(es_val))),
-        ],
+    soxx_ext = num(((((latest.get("us_watch") or {}).get("quotes") or {}).get("SOXX") or {}).get("ext") or {}).get("chg_pct"))
+    sox_prev_chg = num(sox.get("chg_pct"))
+    base_cells = []
+    for key, kk, prev in (("SPX", "spx", PREV_US["spx"]), ("NDX", "ndx", PREV_US["ndx"]), ("SOX", "sox", PREV_US["sox"])):
+        nb = NB_US[kk]
+        base_cells.append(cell(key, nb["tone"], nb["txt"], nb.get("pt_txt", ""), "base", value=prev, tier=nb["tier"],
+                               line3=L(f"Prev {px_txt(prev)}", f"전일 {px_txt(prev)}")))
+    base_note_ko, base_note_en = [], []
+    if es_pct is not None or nq_pct is not None:
+        base_note_ko.append(f"ES {pct_txt(es_pct)}·NQ {pct_txt(nq_pct)} 선물")
+        base_note_en.append(f"ES {pct_txt(es_pct)}·NQ {pct_txt(nq_pct)}")
+    if soxx_ext is not None:
+        base_note_ko.append(f"SOXX 시간외 {pct_txt(soxx_ext)}")
+        base_note_en.append(f"SOXX AH {pct_txt(soxx_ext)}")
+    base_note_ko.append(f"전일 S&P 500 {pct_txt(num(spx.get('chg_pct')))}·SOX {pct_txt(sox_prev_chg)}")
+    base_note_en.append(f"prior S&P 500 {pct_txt(num(spx.get('chg_pct')))}·SOX {pct_txt(sox_prev_chg)}")
+    slots = [{
+        "time": "08:30", "time_kst": _t("08:30"), "kind": "pre", "status": "base",
+        "status_label": STATUS_LABEL["base"],
+        "state": NB_US["spx"]["tone"], "tier": NB_US["spx"]["tier"], "state_label": NB_US["spx"]["state_label"],
+        "cells": base_cells,
         "flows": None,
-        "note": L(f"ES {pct_txt(es_pct)} · NQ {pct_txt(nq_pct)} · prior session S&P 500 {pct_txt(num(spx.get('chg_pct')))} · SOX {pct_txt(num(sox.get('chg_pct')))}",
-                  f"ES {pct_txt(es_pct)}·NQ {pct_txt(nq_pct)} 선물 · 전일 S&P500 {pct_txt(num(spx.get('chg_pct')))}·SOX {pct_txt(num(sox.get('chg_pct')))} 반영"),
-        "detail": L("Pre-open futures baseline at 09:00 ET (22:00 KST).",
-                    "09:00 ET(22:00 KST) 장전 선물 기준선."),
-        "updated": "09:00 ET",
-    })
+        "note": L(" · ".join(base_note_en), " · ".join(base_note_ko)),
+        "detail": L(f"Pre-open futures baseline at 08:30 ET · ES {px_txt(es_val)} ({pct_txt(es_pct)}) · "
+                    f"NQ {px_txt(nq_val)} ({pct_txt(nq_pct)}) · VIX {px_txt(vix_close)} · SOX prior {pct_txt(sox_prev_chg)}",
+                    f"08:30 ET({_t('08:30')} KST) 장전 선물 기준선 · ES {px_txt(es_val)} ({pct_txt(es_pct)}) · "
+                    f"NQ {px_txt(nq_val)} ({pct_txt(nq_pct)}) · VIX {px_txt(vix_close)} · SOX 전일 {pct_txt(sox_prev_chg)}"),
+        "updated": "08:30 ET",
+    }]
 
-    prev = {"spx": prev_close_spx, "ixic": prev_close_ixic, "sox": prev_close_sox, "vix": vix_prev}
-    prev_state = pre_st
+    prev = {"spx": prev_close_spx, "ixic": prev_close_ixic, "sox": prev_close_sox}
+    v_spx = v_ixic = v_sox = None
+    c_spx = c_ixic = c_sox = None
+    tk, tq, ts = NB_US["spx"]["tier"], NB_US["ndx"]["tier"], NB_US["sox"]["tier"]
+
+    # ---- 시간대별 비고 문구 순환 상태 (같은 표현이 연속 반복되지 않게) ----
+    us_note_use = {}
+
+    def us_pick(key, variants):
+        i = us_note_use.get(key, 0)
+        us_note_use[key] = i + 1
+        return variants[i % len(variants)]
+
+    prev_chg = None      # 직전 확정 슬롯의 누적 등락률 (%) — 슬롯 간 변화(%p) 계산용
+    prev_chg_t = None    # 직전 확정 슬롯 시각
+    open_sox_lag = None  # 개장(09:30) 시점 SOX − S&P 괴리 (%p)
+
     for t, kind in US_SLOTS[1:]:
         need_min = "15:55" if t == "16:00" else t
-        if not have_intr or not (spx_s and spx_s[-1][0] >= need_min):
-            # 데이터 없음 → 예정 표시(다음 세션에 데이터가 쌓이면 확정으로 바뀜)
+        reached = bool(have_intr and spx_s and spx_s[-1][0] >= need_min and ixic_s and sox_s)
+        if not reached:
+            # 데이터 없음 → 예정 표시(장전 시나리오 밴드)
             cells = []
-            for key, kk in (("SPX", "spx"), ("NDX", "ndx"), ("VIX", "sox")):
+            for key, kk in (("SPX", "spx"), ("NDX", "ndx"), ("SOX", "sox")):
                 bd = NB_US[kk]
                 cells.append(cell(key, bd["tone"], bd["txt"], bd.get("pt_txt", ""), "forecast", tier=bd["tier"]))
             slots.append({
-                "time": t, "kind": kind, "status": "forecast", "status_label": STATUS_LABEL["forecast"],
+                "time": t, "time_kst": _t(t), "kind": kind, "status": "forecast", "status_label": STATUS_LABEL["forecast"],
                 "state": NB_US["spx"]["tone"], "tier": NB_US["spx"]["tier"], "state_label": NB_US["spx"]["state_label"],
                 "cells": cells, "flows": None,
-                "note": L("Scheduled — next US session", "예정 — 다음 미국 세션"),
+                "note": L("Scheduled — pre-open scenario path", "예정 — 장전 시나리오 경로 기준"),
                 "detail": L("Filled with confirmed values when the US session data arrives.",
                             "미국 세션 데이터가 들어오면 확정치로 갱신됩니다."),
                 "updated": None,
@@ -1145,118 +1302,297 @@ def build_us(snaps, intraday_us, today):
         v_ixic = series_at(ixic_s, t)
         v_sox = series_at(sox_s, t)
         v_vix = series_at(vix_s, t)
-        v_es = series_at(esf_s, t)
         c_spx, c_ixic, c_sox = chg(v_spx, prev_close_spx), chg(v_ixic, prev_close_ixic), chg(v_sox, prev_close_sox)
-        c_vix = chg(v_vix, vix_prev)
-        # 확정 셀 라벨 = 실제 등락률 기준 7단계 (VIX 는 역방향)
-        tk = tier_of(c_spx or 0.0)
-        tq = tier_of(c_ixic or 0.0)
-        tv = tier_of(-(c_vix or 0.0))
+        tk, tq, ts = tier_of(c_spx or 0.0), tier_of(c_ixic or 0.0), tier_of(c_sox or 0.0)
         st = TIER_TONE[tk]
-        vix_state = TIER_TONE[tv]
 
         prev_spx = prev["spx"]
         d_spx = round((v_spx / prev_spx - 1) * 100, 2) if prev_spx else None
-        ko_parts, en_parts = [], []
         detail_ko = [f"S&P 500 {px_txt(v_spx)} ({pct_txt(c_spx)}) · 나스닥 {px_txt(v_ixic)} ({pct_txt(c_ixic)}) · SOX {px_txt(v_sox)} ({pct_txt(c_sox)})"]
         detail_en = [f"S&P 500 {px_txt(v_spx)} ({pct_txt(c_spx)}) · Nasdaq {px_txt(v_ixic)} ({pct_txt(c_ixic)}) · SOX {px_txt(v_sox)} ({pct_txt(c_sox)})"]
         if v_vix is not None:
             detail_ko.append(f"VIX {px_txt(v_vix)}")
             detail_en.append(f"VIX {px_txt(v_vix)}")
+
+        note_en = ""
+        note_ko = ""
         if t == "09:30":
+            # 개장 첫 줄 — 출발 방향 + 그 시점 주도 축(반도체/나스닥 괴리)
             if c_spx is not None and c_spx <= -0.2:
-                ko_parts.append(f"하락 출발({pct_txt(c_spx)})"); en_parts.append(f"opens {pct_txt(c_spx)}")
+                open_ko, open_en = f"하락 출발({pct_txt(c_spx)})", f"opens {pct_txt(c_spx)}"
             elif c_spx is not None and c_spx >= 0.2:
-                ko_parts.append(f"상승 출발({pct_txt(c_spx)})"); en_parts.append(f"opens {pct_txt(c_spx)}")
+                open_ko, open_en = f"상승 출발({pct_txt(c_spx)})", f"opens {pct_txt(c_spx)}"
             else:
-                ko_parts.append(f"보합 출발({pct_txt(c_spx)})"); en_parts.append(f"flat open ({pct_txt(c_spx)})")
-            if c_sox is not None and c_sox <= -1.0:
-                ko_parts.append(f"반도체 약세(SOX {pct_txt(c_sox)})"); en_parts.append(f"semis weak (SOX {pct_txt(c_sox)})")
+                open_ko, open_en = f"보합 출발({pct_txt(c_spx)})", f"flat open ({pct_txt(c_spx)})"
+            tail_ko = tail_en = ""
+            if c_spx is not None and c_ixic is not None and c_sox is not None:
+                open_sox_lag = round(c_spx - c_sox, 2)
+                open_ndx_lag = round(c_spx - c_ixic, 2)
+                if open_sox_lag >= 0.4:
+                    tail_en, tail_ko = f"semis drag (SOX {pct_txt(c_sox)})", f"반도체 약세(SOX {pct_txt(c_sox)})"
+                elif open_sox_lag <= -0.4:
+                    tail_en, tail_ko = f"semis lead (SOX {pct_txt(c_sox)})", f"반도체 강세(SOX {pct_txt(c_sox)})"
+                elif open_ndx_lag >= 0.3:
+                    tail_en, tail_ko = f"Nasdaq weighs (NQ {pct_txt(c_ixic)})", f"나스닥 약세(NQ {pct_txt(c_ixic)})"
+                elif open_ndx_lag <= -0.3:
+                    tail_en, tail_ko = f"tech leads (NQ {pct_txt(c_ixic)})", f"기술주 강세(NQ {pct_txt(c_ixic)})"
+            note_en = " · ".join(x for x in (open_en, tail_en) if x)
+            note_ko = " · ".join(x for x in (open_ko, tail_ko) if x)
         else:
-            if d_spx is not None:
-                if d_spx <= -0.15:
-                    ko_parts.append(f"전 슬롯 대비 {d_spx:+.2f}% 하락")
-                    en_parts.append(f"{d_spx:+.2f}% since last slot")
-                elif d_spx >= 0.15:
-                    ko_parts.append(f"전 슬롯 대비 {d_spx:+.2f}% 상승")
-                    en_parts.append(f"{d_spx:+.2f}% since last slot")
-            if c_sox is not None and c_ixic is not None and c_sox <= c_ixic - 1.0:
-                ko_parts.append(f"반도체 낙폭 확대(SOX {pct_txt(c_sox)})")
-                en_parts.append(f"semis underperform (SOX {pct_txt(c_sox)})")
-            elif c_sox is not None and c_ixic is not None and c_sox >= c_ixic + 1.0:
-                ko_parts.append(f"반도체 상대 강세(SOX {pct_txt(c_sox)})")
-                en_parts.append(f"semis outperform (SOX {pct_txt(c_sox)})")
+            pp_spx = pp_ndx = pp_sox = None
+            if c_spx is not None and prev_chg and prev_chg.get("spx") is not None:
+                pp_spx = round(c_spx - prev_chg["spx"], 2)
+            if c_ixic is not None and prev_chg and prev_chg.get("ndx") is not None:
+                pp_ndx = round(c_ixic - prev_chg["ndx"], 2)
+            if c_sox is not None and prev_chg and prev_chg.get("sox") is not None:
+                pp_sox = round(c_sox - prev_chg["sox"], 2)
+            ups = downs = None
             if kind == "close":
                 gsec = g.get("sectors") or []
                 ups = sum(1 for x in gsec if (num(x.get("chg_pct")) or 0) > 0)
                 downs = sum(1 for x in gsec if (num(x.get("chg_pct")) or 0) < 0)
-                ko_parts = [f"마감 {px_txt(v_spx)} ({pct_txt(c_spx)})"] + ko_parts
-                en_parts = [f"close {px_txt(v_spx)} ({pct_txt(c_spx)})"] + en_parts
-                ko_parts.append(f"섹터 상승 {ups}·하락 {downs}")
-                en_parts.append(f"sectors {ups} up / {downs} down")
-                detail_ko.append(f"11개 섹터 ETF 중 상승 {ups}·하락 {downs}")
+                detail_ko.append(f"12개 섹터 ETF 중 상승 {ups}·하락 {downs}")
                 detail_en.append(f"of 12 sector ETFs, {ups} advanced and {downs} declined")
-        if not ko_parts:
-            ko_parts.append(f"S&P 500 {pct_txt(c_spx)} · 나스닥 {pct_txt(c_ixic)}")
-            en_parts.append(f"S&P 500 {pct_txt(c_spx)} · Nasdaq {pct_txt(c_ixic)}")
+                day = [p for p in spx_s if p[0] <= t]
+                if day:
+                    lo_p = min(day, key=lambda p: p[1])
+                    hi_p = max(day, key=lambda p: p[1])
+                    detail_en.append(f"session low {px_txt(lo_p[1])} ({pct_txt(chg(lo_p[1], prev_close_spx))}) at {lo_p[0]} ET · high {px_txt(hi_p[1])} ({pct_txt(chg(hi_p[1], prev_close_spx))}) at {hi_p[0]} ET")
+                    detail_ko.append(f"장중 저점 {px_txt(lo_p[1])}({pct_txt(chg(lo_p[1], prev_close_spx))}, {lo_p[0]} ET) · 고점 {px_txt(hi_p[1])}({pct_txt(chg(hi_p[1], prev_close_spx))}, {hi_p[0]} ET)")
+
+            if None not in (pp_spx, pp_ndx, pp_sox) and None not in (c_spx, c_ixic, c_sox):
+                detail_en.append(f"vs {prev_chg_t} ET: S&P {pp_spx:+.2f}%p · NQ {pp_ndx:+.2f}%p · SOX {pp_sox:+.2f}%p")
+                detail_ko.append(f"직전 {prev_chg_t} 대비: S&P {pp_spx:+.2f}%p · NQ {pp_ndx:+.2f}%p · SOX {pp_sox:+.2f}%p")
+                sox_lag = round(c_spx - c_sox, 2)
+                ndx_lag = round(c_spx - c_ixic, 2)
+                lead_en = lead_ko = tail_en = tail_ko = ""
+
+                if kind == "close":
+                    # 마감 — 종가 + 하루를 관통한 한 가지(반도체 주도 여부·괴리·섹터 breadth)
+                    lead_en, lead_ko = f"closes {px_txt(v_spx)} ({pct_txt(c_spx)})", f"마감 {px_txt(v_spx)} ({pct_txt(c_spx)})"
+                    if sox_lag >= 1.0 and (open_sox_lag or 0) >= 0.3 and c_sox < 0:
+                        tail_en, tail_ko = f"semis lagged all day (SOX {pct_txt(c_sox)})", f"하루 종일 반도체 약세(SOX {pct_txt(c_sox)})"
+                    elif sox_lag <= -1.0 and (open_sox_lag or 0) <= -0.3 and c_sox > 0:
+                        tail_en, tail_ko = f"semis led all day (SOX {pct_txt(c_sox)})", f"하루 종일 반도체 강세(SOX {pct_txt(c_sox)})"
+                    elif ndx_lag >= 0.6:
+                        tail_en, tail_ko = f"Nasdaq lagged (NQ {pct_txt(c_ixic)})", f"나스닥 부진(NQ {pct_txt(c_ixic)})"
+                    elif ndx_lag <= -0.6:
+                        tail_en, tail_ko = f"Nasdaq led (NQ {pct_txt(c_ixic)})", f"나스닥 강세 주도(NQ {pct_txt(c_ixic)})"
+                    else:
+                        tail_en, tail_ko = f"sectors {ups} up / {downs} down", f"섹터 상승 {ups}·하락 {downs}"
+                elif pp_spx >= 0.08:
+                    # S&P 반등 — 낙폭 만회 / 상승 전환 / 상승 확대
+                    if c_spx < -0.05:
+                        if t >= "15:00":
+                            lead_en, lead_ko = us_pick("trim_late", [
+                                (f"late dip-buying trims losses ({pp_spx:+.2f}%p)", f"저가 매수 유입으로 낙폭 일부 만회({pp_spx:+.2f}%p)"),
+                                (f"late rebound trims losses ({pp_spx:+.2f}%p)", f"장 막판 반등으로 낙폭 만회({pp_spx:+.2f}%p)"),
+                            ])
+                        else:
+                            lead_en, lead_ko = us_pick("trim", [
+                                (f"dip-buying trims losses ({pp_spx:+.2f}%p)", f"저가 매수로 낙폭 축소({pp_spx:+.2f}%p)"),
+                                (f"bounce off lows trims losses ({pp_spx:+.2f}%p)", f"저점 반등으로 낙폭 만회({pp_spx:+.2f}%p)"),
+                                (f"rebound trims losses ({pp_spx:+.2f}%p)", f"반등으로 낙폭 축소({pp_spx:+.2f}%p)"),
+                            ])
+                        if sox_lag >= 0.8:
+                            tail_en, tail_ko = f"SOX still lags ({pct_txt(c_sox)})", f"반도체 약세 지속(SOX {pct_txt(c_sox)})"
+                        elif ndx_lag >= 0.5:
+                            tail_en, tail_ko = f"NQ still lags ({pct_txt(c_ixic)})", f"나스닥 상대 약세(NQ {pct_txt(c_ixic)})"
+                        else:
+                            tail_en = tail_ko = f"S&P {pct_txt(c_spx)}"
+                    elif prev_chg.get("spx") is not None and prev_chg["spx"] < 0:
+                        lead_en, lead_ko = f"turns positive · S&P {pct_txt(c_spx)} ({pp_spx:+.2f}%p)", f"상승 전환 · S&P {pct_txt(c_spx)}({pp_spx:+.2f}%p)"
+                        if pp_ndx >= pp_spx + 0.10:
+                            tail_en, tail_ko = f"NQ {pct_txt(c_ixic)} leads", f"나스닥({pct_txt(c_ixic)}) 주도"
+                        elif pp_sox >= pp_spx + 0.10:
+                            tail_en, tail_ko = f"SOX {pct_txt(c_sox)} leads", f"반도체(SOX {pct_txt(c_sox)}) 주도"
+                    else:
+                        lead_en, lead_ko = us_pick("rally", [
+                            (f"rally extends ({pp_spx:+.2f}%p) · S&P {pct_txt(c_spx)}", f"상승 확대({pp_spx:+.2f}%p) · S&P {pct_txt(c_spx)}"),
+                            (f"buyers step in ({pp_spx:+.2f}%p) · S&P {pct_txt(c_spx)}", f"매수세 유입({pp_spx:+.2f}%p) · S&P {pct_txt(c_spx)}"),
+                            (f"upside extends ({pp_spx:+.2f}%p) · S&P {pct_txt(c_spx)}", f"상승폭 확대({pp_spx:+.2f}%p) · S&P {pct_txt(c_spx)}"),
+                        ])
+                        if pp_ndx >= pp_spx + 0.10:
+                            tail_en, tail_ko = f"NQ {pct_txt(c_ixic)} leads", f"나스닥({pct_txt(c_ixic)}) 주도"
+                        elif pp_sox >= pp_spx + 0.10:
+                            tail_en, tail_ko = f"SOX {pct_txt(c_sox)} leads", f"반도체(SOX {pct_txt(c_sox)}) 주도"
+                elif pp_sox <= -0.15 and pp_sox <= pp_spx - 0.12:
+                    # 반도체가 이번 시간 하락을 주도
+                    if pp_spx <= -0.08:
+                        lead_en, lead_ko = us_pick("sox_drag", [
+                            (f"semis drag widens (SOX {pct_txt(c_sox)}, {pp_sox:+.2f}%p)", f"반도체(SOX {pct_txt(c_sox)}) 주도로 하락 확대({pp_sox:+.2f}%p)"),
+                            (f"semis selloff deepens (SOX {pct_txt(c_sox)}, {pp_sox:+.2f}%p)", f"반도체 낙폭 심화(SOX {pct_txt(c_sox)}, {pp_sox:+.2f}%p)"),
+                            (f"chips weigh on index (SOX {pct_txt(c_sox)}, {pp_sox:+.2f}%p)", f"반도체 약세가 지수 압박(SOX {pct_txt(c_sox)}, {pp_sox:+.2f}%p)"),
+                            (f"semis weakness deepens ({pct_txt(c_sox)}, {pp_sox:+.2f}%p)", f"반도체 낙폭 심화({pct_txt(c_sox)}) · 지수 압박"),
+                            (f"semis lead slide (SOX {pct_txt(c_sox)}, {pp_sox:+.2f}%p)", f"반도체가 하락 주도(SOX {pct_txt(c_sox)}, {pp_sox:+.2f}%p)"),
+                        ])
+                        if pp_ndx <= pp_spx - 0.10:
+                            tail_en, tail_ko = f"NQ {pct_txt(c_ixic)}", f"나스닥 {pct_txt(c_ixic)}"
+                        else:
+                            tail_en, tail_ko = f"S&P {pct_txt(c_spx)}", f"S&P {pct_txt(c_spx)}"
+                    else:
+                        lead_en, lead_ko = f"semis weakness deepens ({pct_txt(c_sox)})", f"반도체 낙폭 심화({pct_txt(c_sox)}) · 지수 압박"
+                        if c_spx <= -0.15:
+                            tail_en, tail_ko = f"S&P holds {pct_txt(c_spx)}", f"S&P {pct_txt(c_spx)} 유지"
+                        else:
+                            tail_en = tail_ko = f"S&P {pct_txt(c_spx)}"
+                elif pp_ndx <= -0.12 and pp_ndx <= pp_spx - 0.05 and pp_ndx < pp_sox:
+                    # 나스닥(기술주)이 이번 시간 하락을 주도
+                    if pp_sox <= -0.10 and c_sox < 0:
+                        lead_en, lead_ko = us_pick("tech_drag", [
+                            (f"tech & semis weigh on index · NQ {pct_txt(c_ixic)}", f"나스닥({pct_txt(c_ixic)})·반도체 동반 약세"),
+                            (f"tech leads slide (NQ {pct_txt(c_ixic)}, {pp_ndx:+.2f}%p)", f"나스닥({pct_txt(c_ixic)}) 주도 하락({pp_ndx:+.2f}%p)"),
+                            (f"Nasdaq drags index (NQ {pct_txt(c_ixic)}, {pp_ndx:+.2f}%p)", f"나스닥 약세가 지수 압박(NQ {pct_txt(c_ixic)}, {pp_ndx:+.2f}%p)"),
+                            (f"tech weakness deepens (NQ {pct_txt(c_ixic)})", f"나스닥 약세 심화(NQ {pct_txt(c_ixic)})"),
+                        ])
+                        if sox_lag >= 0.8:
+                            tail_en, tail_ko = f"SOX {pct_txt(c_sox)}", f"반도체 {pct_txt(c_sox)}"
+                        else:
+                            tail_en, tail_ko = f"S&P {pct_txt(c_spx)}", f"S&P {pct_txt(c_spx)}"
+                    else:
+                        lead_en, lead_ko = f"Nasdaq slips to {pct_txt(c_ixic)}", f"나스닥 {pct_txt(c_ixic)}로 하락"
+                        if abs(pp_sox) <= 0.05:
+                            tail_en, tail_ko = f"SOX steadies ({pct_txt(c_sox)})", f"반도체 낙폭 멈춤(SOX {pct_txt(c_sox)})"
+                        else:
+                            tail_en, tail_ko = f"S&P {pct_txt(c_spx)}", f"S&P {pct_txt(c_spx)}"
+                elif pp_spx <= -0.08:
+                    # 지수 전반 하락
+                    lead_en, lead_ko = us_pick("spx_drop", [
+                        (f"selloff deepens · S&P {pct_txt(c_spx)} ({pp_spx:+.2f}%p)", f"하락 확대 · S&P {pct_txt(c_spx)}({pp_spx:+.2f}%p)"),
+                        (f"S&P slides to {pct_txt(c_spx)} ({pp_spx:+.2f}%p)", f"S&P {pct_txt(c_spx)}로 하락({pp_spx:+.2f}%p)"),
+                        (f"decline accelerates ({pp_spx:+.2f}%p) · S&P {pct_txt(c_spx)}", f"낙폭 확대({pp_spx:+.2f}%p) · S&P {pct_txt(c_spx)}"),
+                        (f"sellers press · S&P {pct_txt(c_spx)} ({pp_spx:+.2f}%p)", f"매도 압력 확대 · S&P {pct_txt(c_spx)}({pp_spx:+.2f}%p)"),
+                    ])
+                    if sox_lag >= 0.6:
+                        tail_en, tail_ko = f"SOX {pct_txt(c_sox)}", f"반도체 {pct_txt(c_sox)}"
+                    elif ndx_lag >= 0.4:
+                        tail_en, tail_ko = f"NQ {pct_txt(c_ixic)}", f"나스닥 {pct_txt(c_ixic)}"
+                else:
+                    # 완만·보합 구간 — 교차 관찰(주도 섹터 괴리·숨 고르기)
+                    if pp_ndx <= -0.08 and pp_sox >= -0.03:
+                        lead_en, lead_ko = f"Nasdaq slips to {pct_txt(c_ixic)}", f"나스닥 {pct_txt(c_ixic)}로 하락"
+                        tail_en, tail_ko = f"SOX steadies ({pct_txt(c_sox)})", f"반도체 낙폭 멈춤(SOX {pct_txt(c_sox)})"
+                    elif sox_lag >= 0.8 and c_sox < 0:
+                        lead_en, lead_ko = us_pick("sox_lag", [
+                            (f"semis lag persists (SOX {pct_txt(c_sox)})", f"반도체 소외 지속(SOX {pct_txt(c_sox)})"),
+                            (f"semis stay heavy (SOX {pct_txt(c_sox)})", f"반도체 약세 이어짐(SOX {pct_txt(c_sox)})"),
+                        ])
+                        tail_en, tail_ko = f"S&P {pct_txt(c_spx)}", f"S&P {pct_txt(c_spx)}"
+                    elif ndx_lag >= 0.5:
+                        lead_en, lead_ko = f"Nasdaq lags (NQ {pct_txt(c_ixic)})", f"나스닥 상대 약세(NQ {pct_txt(c_ixic)})"
+                        tail_en, tail_ko = f"S&P {pct_txt(c_spx)}", f"S&P {pct_txt(c_spx)}"
+                    elif ndx_lag <= -0.5:
+                        lead_en, lead_ko = f"Nasdaq leads (NQ {pct_txt(c_ixic)})", f"나스닥 강세 주도(NQ {pct_txt(c_ixic)})"
+                        tail_en, tail_ko = f"S&P {pct_txt(c_spx)}", f"S&P {pct_txt(c_spx)}"
+                    elif c_spx >= 0.15:
+                        lead_en, lead_ko = f"holds gains at {pct_txt(c_spx)}", f"상승분 {pct_txt(c_spx)} 유지 · 숨 고르기"
+                        tail_en, tail_ko = f"NQ {pct_txt(c_ixic)}", f"나스닥 {pct_txt(c_ixic)}"
+                    else:
+                        lead_en, lead_ko = f"S&P steady at {pct_txt(c_spx)}", f"S&P {pct_txt(c_spx)} 보합권"
+                        tail_en, tail_ko = f"NQ {pct_txt(c_ixic)} · SOX {pct_txt(c_sox)}", f"나스닥 {pct_txt(c_ixic)} · SOX {pct_txt(c_sox)}"
+
+                note_en = " · ".join(x for x in (lead_en, tail_en) if x)
+                note_ko = " · ".join(x for x in (lead_ko, tail_ko) if x)
+
+            if not note_en:
+                note_en = f"S&P 500 {pct_txt(c_spx)} · Nasdaq {pct_txt(c_ixic)}"
+                note_ko = f"S&P 500 {pct_txt(c_spx)} · 나스닥 {pct_txt(c_ixic)}"
 
         cells = [
             cell("SPX", st, pct_txt(c_spx), px_txt(v_spx), "confirmed", value=v_spx, chg_pct=c_spx, tier=tk),
             cell("NDX", TIER_TONE[tq], pct_txt(c_ixic), px_txt(v_ixic), "confirmed", value=v_ixic, chg_pct=c_ixic, tier=tq),
+            cell("SOX", TIER_TONE[ts], pct_txt(c_sox), px_txt(v_sox), "confirmed", value=v_sox, chg_pct=c_sox, tier=ts),
         ]
-        if v_vix is not None:
-            cells.append(cell("VIX", vix_state, pct_txt(c_vix), px_txt(v_vix), "confirmed", value=v_vix, chg_pct=c_vix, tier=tv,
-                              line3=L(f"VIX · ES {px_txt(v_es)}" if v_es is not None else "VIX",
-                                      f"VIX · ES {px_txt(v_es)}" if v_es is not None else "VIX")))
-        else:
-            ts = tier_of(c_sox or 0.0)
-            cells.append(cell("VIX", TIER_TONE[ts], pct_txt(c_sox), px_txt(v_sox), "confirmed", value=v_sox, chg_pct=c_sox,
-                              tier=ts, line3=L("SOX")))
         slots.append({
-            "time": t, "kind": kind, "status": "confirmed", "status_label": STATUS_LABEL["confirmed"],
+            "time": t, "time_kst": _t(t), "kind": kind, "status": "confirmed", "status_label": STATUS_LABEL["confirmed"],
             "state": st, "tier": tk, "state_label": tier_label(tk),
             "cells": cells, "flows": None,
-            "note": L(" · ".join(en_parts[:2]), " · ".join(ko_parts[:2])),
+            "note": L(note_en, note_ko),
             "detail": L(" · ".join(detail_en), " · ".join(detail_ko)),
             "updated": t + " ET",
         })
-        prev = {"spx": v_spx, "ixic": v_ixic, "sox": v_sox, "vix": v_vix}
-        prev_state = st
+        prev = {"spx": v_spx, "ixic": v_ixic, "sox": v_sox}
+        prev_chg = {"spx": c_spx, "ndx": c_ixic, "sox": c_sox}
+        prev_chg_t = t
 
     # ---- 섹터 ETF · 대표 주도주 ----
     sectors = build_us_leaders(g)
 
-    # ---- 코멘트 ----
+    # ---- 코멘트 (마지막 미국장 해석 + 다음 세션 관전 포인트) ----
     gsec = g.get("sectors") or []
     by_chg = sorted([x for x in gsec if x.get("chg_pct") is not None], key=lambda x: -x["chg_pct"])
-    top = by_chg[:3]
-    bot = by_chg[-3:][::-1]
-    top_txt = ", ".join(f"{x['ticker']} {pct_txt(x['chg_pct'])}" for x in top)
-    bot_txt = ", ".join(f"{x['ticker']} {pct_txt(x['chg_pct'])}" for x in bot)
-    com_en = (
-        f"On {date_label_en(session_date)}, the S&P 500 closed at {px_txt(num(spx.get('close')))} ({pct_txt(num(spx.get('chg_pct')))}) "
-        f"and the Nasdaq Composite at {px_txt(num(ixic.get('close')))} ({pct_txt(num(ixic.get('chg_pct')))}) with SOX at {pct_txt(num(sox.get('chg_pct')))}. "
-        f"Sector ETFs: leaders {top_txt}; laggards {bot_txt}. "
-        f"For the next session the pre-open scenario is '{sc['label']['en']}' (expected band {sc['band']['txt']}, midpoint {sc['band']['mid']:+.1f}%); "
-        f"futures ES {pct_txt(es_p)} · NQ {pct_txt(nq_p)}, VIX {px_txt(vix_close)}. "
-        "Reference scenario based on public data — not investment advice."
-    )
+    top = by_chg[:2]
+    bot = by_chg[-2:][::-1] if by_chg else []
+
+    def sec_label(x, lang):
+        nm = (SECTOR_KO if lang == "ko" else SECTOR_EN).get(x.get("ticker"), x.get("name") or x.get("ticker"))
+        return f"{nm}({x.get('ticker')} {pct_txt(x.get('chg_pct'))})"
+
+    spx_c, spx_cp = num(spx.get("close")), num(spx.get("chg_pct"))
+    ixic_c, ixic_cp = num(ixic.get("close")), num(ixic.get("chg_pct"))
+    sox_cp = num(sox.get("chg_pct"))
+    lbl_ko, lbl_en = sc["label"]["ko"], sc["label"]["en"]
+    band = sc["band"]
+    if spx_cp is not None and spx_cp < 0:
+        move_ko, move_en = "하락 마감하며", "closed lower"
+    elif spx_cp is not None and spx_cp > 0:
+        move_ko, move_en = "상승 마감하며", "closed higher"
+    else:
+        move_ko, move_en = "보합 마감하며", "closed flat"
+    semis_ko = ""
+    semis_en = ""
+    if sox_cp is not None and ixic_cp is not None:
+        if sox_cp <= ixic_cp - 0.8:
+            semis_ko = " 반도체(SOX)가 지수보다 더 약했습니다."
+            semis_en = " Semiconductors (SOX) lagged the index."
+        elif sox_cp >= ixic_cp + 0.8:
+            semis_ko = " 반도체(SOX)가 지수보다 강했습니다."
+            semis_en = " Semiconductors (SOX) led the index."
+    sec_ko = (f" {sec_label(top[0], 'ko')}·{sec_label(top[1], 'ko')}가 버텼고 {sec_label(bot[0], 'ko')}·{sec_label(bot[1], 'ko')}가 약했습니다." if top and bot else " 섹터 흐름은 엇갈렸습니다.")
+    sec_en = (f" {sec_label(top[0], 'en')} and {sec_label(top[1], 'en')} held up, while {sec_label(bot[0], 'en')} and {sec_label(bot[1], 'en')} lagged." if top and bot else "")
     com_ko = (
-        f"{date_label_kr(session_date)} 미국장은 S&P 500 {px_txt(num(spx.get('close')))}({pct_txt(num(spx.get('chg_pct')))}), "
-        f"나스닥 {px_txt(num(ixic.get('close')))}({pct_txt(num(ixic.get('chg_pct')))}), SOX {pct_txt(num(sox.get('chg_pct')))}로 마감했습니다. "
-        f"섹터 ETF는 {top_txt}가 강했고 {bot_txt}가 약했습니다. "
-        f"다음 세션 장전 시나리오는 '{sc['label']['ko']}'(예상 {sc['band']['txt']}, 중심값 {sc['band']['mid']:+.1f}%)이며, "
-        f"선물 ES {pct_txt(es_p)}·NQ {pct_txt(nq_p)}, VIX {px_txt(vix_close)}입니다. "
-        "공개 시세 기반 참고 시나리오이며 투자 권유가 아닙니다."
+        f"{date_label_kr(session_date)} 미국장은 S&P 500 {pct_txt(spx_cp)}({px_txt(spx_c)}), 나스닥 {pct_txt(ixic_cp)}({px_txt(ixic_c)}), "
+        f"SOX {pct_txt(sox_cp)}로 {move_ko}," + sec_ko + ("" if (top and bot) else semis_ko)
+        + f" 다음 세션 08:30 ET 장전 시나리오는 '{lbl_ko}'(예상 밴드 {band['txt']})이며, 선물은 ES {pct_txt(es_p)}·NQ {pct_txt(nq_p)}, VIX {px_txt(vix_close)}입니다."
     )
+    com_en = (
+        f"On {date_label_en(session_date)} the S&P 500 closed at {px_txt(spx_c)} ({pct_txt(spx_cp)}), the Nasdaq at {px_txt(ixic_c)} ({pct_txt(ixic_cp)}) "
+        f"and SOX at {pct_txt(sox_cp)}." + (sec_en if (top and bot) else semis_en + " Sector moves were mixed.")
+        + f" The next-session 08:30 ET pre-open scenario is '{lbl_en}' (band {band['txt']}); futures ES {pct_txt(es_p)}·NQ {pct_txt(nq_p)}, VIX {px_txt(vix_close)}."
+    )
+    # 다음 세션 관전 포인트 (US scenario checks)
+    uchecks = {}
+    for c in (sc.get("checks") or []):
+        nm = c.get("name")
+        key = nm.get("ko") if isinstance(nm, dict) else str(nm or "")
+        tx = c.get("text")
+        uchecks[key] = {"level": c.get("level") or "", "text": (tx.get("ko") if isinstance(tx, dict) else str(tx or ""))}
+    w_ko, w_en = [], []
+    es_chk = uchecks.get("S&P500 선물(ES)") or {}
+    if es_chk.get("level"):
+        w_ko.append(f"ES {es_chk['level']} 회복"); w_en.append(f"ES {es_chk['level']}")
+    y10 = uchecks.get("미 10년물 금리") or {}
+    m10 = re.search(r"([\d.]+)%\s*상회.*?([\d.]+)%\s*하회", y10.get("text") or "")
+    if m10:
+        w_ko.append(f"미 10년물 {m10.group(1)}% 상회·{m10.group(2)}% 하회"); w_en.append(f"US 10Y {m10.group(1)}% / {m10.group(2)}%")
+    elif tnx_close is not None:
+        w_ko.append(f"미 10년물 {tnx_close:.3f}%"); w_en.append(f"US 10Y {tnx_close:.3f}%")
+    vchk = uchecks.get("VIX") or {}
+    mv = re.search(r"(\d+(?:\.\d+)?)\s*상회", vchk.get("text") or "")
+    if mv:
+        w_ko.append(f"VIX {mv.group(1)}선"); w_en.append(f"VIX {mv.group(1)}")
+    if w_ko:
+        com_ko += f" 다음 세션 관전 포인트는 {', '.join(w_ko)}입니다."
+        com_en += f" For the next session, watch {', '.join(w_en)}."
+    disc = L("All figures are reference scenarios based on public market data, not investment advice.",
+             "모든 수치는 공개 시세 기반 참고 시나리오이며 투자 권유가 아닙니다.")
 
     return {
         "key": "us",
-        "flag": "🇺🇸",
         "tab_label": L("US Market Board", "미국 마켓보드"),
-        "title": L("S&P 500 · Nasdaq · SOX", "S&P 500 · 나스닥 · SOX"),
+        "title": L("US Market Board — S&P 500 · Nasdaq · SOX", "미국 마켓보드 — S&P 500 · 나스닥 · SOX"),
         "session_date": session_date,
-        "session_label": L(f"{date_label_en(session_date)} · US session (close)", f"{date_label_kr(session_date)} 미국장 마감"),
+        "session_label": L(f"{date_label_en(session_date)} · US session", f"{date_label_kr(session_date)} 미국장"),
         "prev_label_date": ymd_short(session_date),
         "status": "closed",
         "status_label": L("Session closed · next session scenario below", "마감 · 아래는 다음 세션 시나리오"),
@@ -1264,7 +1600,7 @@ def build_us(snaps, intraday_us, today):
         "scenario": sc,
         "indices": indices,
         "slots": slots,
-        "comment": {"title": L("Market analysis", "시장 분석 코멘트"), "body": L(com_en, com_ko)},
+        "comment": {"title": L("Market analysis", "시장 분석 코멘트"), "body": L(com_en, com_ko), "disclaimer": disc},
         "leaders": sectors,
         "evidence": build_evidence("us"),
         "updated": hhmm(latest.get("fetched_at")),
@@ -1275,13 +1611,16 @@ def build_us_leaders(g):
     grades = load_grades()
     secs = g.get("sectors") or []
     leaders = g.get("leaders") or []
-    smap = {m["etf"]: m for m in (g.get("sector_leaders_map") or [])}
     by_sec = {}
     for x in leaders:
         by_sec.setdefault(x.get("sector"), []).append(x)
-    out = []
-    order = ["XLK", "XLF", "XLE", "XLV", "XLI", "XLY", "XLP", "XLU", "XLB", "XLRE", "XLC", "SOXX"]
+    # 질문 15: 기술 → 커뮤니케이션 → 반도체 → 경기소비재 → 금융 → 산업 → 헬스 → 에너지 → 필수소비 → 유틸 → 소재 → 부동산(맨 아래)
+    order = ["XLK", "XLC", "SOXX", "XLY", "XLF", "XLI", "XLV", "XLE", "XLP", "XLU", "XLB", "XLRE"]
     sec_by = {x.get("ticker"): x for x in secs}
+    valid = [x for x in secs if x.get("chg_pct") is not None]
+    best = max(valid, key=lambda x: x["chg_pct"])["ticker"] if valid else None
+    worst = min(valid, key=lambda x: x["chg_pct"])["ticker"] if valid else None
+    out = []
     for etf in order:
         x = sec_by.get(etf)
         if not x:
@@ -1296,27 +1635,43 @@ def build_us_leaders(g):
                 "chg_pct": s.get("chg_pct"), "rs5": s.get("rs5"), "rs20": s.get("rs20"),
                 "vol_ratio": s.get("vol_ratio"), "close": s.get("close"),
             })
+        chg = num(x.get("chg_pct")); rs5 = num(x.get("rs5")); rs20 = num(x.get("rs20")); vr = num(x.get("vol_ratio"))
+        chips = []
+        if etf == best:
+            chips.append({"k": "rank", "text": L("🔥 Today's top gainer", "🔥 오늘 강세 1위")})
+        if vr is not None and vr >= 1.2:
+            chips.append({"k": "flow", "text": L("🔥 Inflow" if (chg or 0) > 0 else "🔥 Volume surge",
+                                                  "🔥 자금 유입" if (chg or 0) > 0 else "🔥 거래 급증")})
+        if rs5 is not None:
+            if rs5 >= 0.3:
+                chips.append({"k": "rel", "text": L(f"{rs5:+.1f}% vs S&P (5d)", f"S&P 대비 {rs5:+.1f}% 강세(5일)")})
+            elif rs5 <= -0.3:
+                chips.append({"k": "rel", "text": L(f"{rs5:+.1f}% vs S&P (5d)", f"S&P 대비 {rs5:+.1f}% 약세(5일)")})
+        if vr is not None:
+            chips.append({"k": "vol", "text": L(f"Volume {vr:.1f}×", f"거래량 {vr:.1f}배")})
+        if etf == worst:
+            chips.append({"k": "rank", "text": L("Today's weakest", "오늘 약세 1위")})
         out.append({
             "etf": etf,
             "name": L(SECTOR_EN.get(etf, x.get("name") or etf), SECTOR_KO.get(etf, x.get("name") or etf)),
             "link": f"/etf/us/{etf}/",
             "grade": grades.get(f"ETFUS:{etf}"),
-            "chg_pct": x.get("chg_pct"), "rs5": x.get("rs5"), "rs20": x.get("rs20"),
-            "vol_ratio": x.get("vol_ratio"), "ret5": x.get("ret5"), "ret20": x.get("ret20"),
+            "chg_pct": chg, "rs5": rs5, "rs20": rs20,
+            "vol_ratio": vr, "ret5": x.get("ret5"), "ret20": x.get("ret20"),
+            "chips": chips,
             "leaders": le,
         })
     return {
         "kind": "us",
-        "title": L("Sector ETFs & leaders — relative strength / flow",
-                   "섹터 ETF · 대표 주도주 — 상대강도·거래량 흐름"),
-        "cap": L("11 GICS sector ETFs + SOXX · relative strength vs SPY (5d · 20d) · volume vs 20-day avg",
-                 "11개 업종 ETF + SOXX · SPY 대비 상대강도(5일·20일) · 20일 평균 대비 거래량"),
+        "title": L("US leaders — sector ETFs & representative stocks", "미국 주도주 — 섹터 ETF · 대표 종목"),
+        "cap": L("12 sector ETFs in fixed order (Tech → Communication → Semis → … → Real Estate last) · 5-day relative move vs S&P 500 · volume vs 20-day average",
+                 "12개 섹터 ETF 고정 순서(기술 → 커뮤니케이션 → 반도체 → … → 부동산 맨 아래) · S&P 500 대비 5일 상대 강도 · 20일 평균 대비 거래량"),
         "sectors": out,
-        "note": L("Sector ETFs link to the StockTier ETF pages (/etf/us/), representative leaders to StockTier stock pages (/us/). "
-                  "Relative strength = ETF return − SPY return over the period. Volume ratio = last session volume ÷ 20-day average. "
+        "note": L("Sector ETFs link to the StockTier ETF pages (/etf/us/), representative stocks to StockTier stock pages (/us/). "
+                  "Relative move = 5-day return − S&P 500 return. Volume multiple = last session volume ÷ 20-day average. "
                   "Reference data only, not a recommendation.",
-                  "섹터 ETF는 스톡티어 ETF 상세(/etf/us/), 대표 주도주는 종목 상세(/us/)로 연결됩니다. "
-                  "상대강도 = 기간 수익률 − SPY 수익률, 거래량 배수 = 전일 거래량 ÷ 20일 평균. 참고 데이터이며 투자 권유가 아닙니다."),
+                  "섹터 ETF는 스톡티어 ETF 상세(/etf/us/), 대표 종목은 종목 상세(/us/)로 연결됩니다. "
+                  "상대 강도 = 5거래일 수익률 − S&P 500 수익률, 거래량 배수 = 전일 거래량 ÷ 20일 평균. 참고 데이터이며 투자 권유가 아닙니다."),
     }
 
 
@@ -1371,6 +1726,18 @@ def build_evidence(side: str) -> dict:
         L("Past statistics do not guarantee future results. This page is a reference scenario, not investment advice.",
           "과거 통계가 미래 수익을 보장하지 않습니다. 이 페이지는 과거 통계 기반 참고 시나리오이며 투자 권유가 아닙니다."),
     ]
+    if side == "us":
+        rows = [rows[5], rows[7]]
+        formula = L(
+            "US scenario score = weighted average (−2 ~ +2) of pre-open index futures (ES/NQ), semiconductor after-hours "
+            "(NVDA·MU·AVGO·SOXX), prior US session close, the Korean session close (Asia leads the US open), US sector breadth, "
+            "VIX, US 10Y and USD/KRW. Score ≥ +0.45 → Long · ≤ −0.45 → Short · otherwise Neutral. "
+            "Expected band = 0.20 × score × ATR(20) ± (0.22 × ATR(20)), interpolated through the session. "
+            "Backtest: a US opening gap above +0.5% continues intraday 67.3% of the time (N=284); gap direction hit rate 70.5% (r 0.637).",
+            "미국 시나리오 점수 = 장전 지수 선물(ES/NQ), 반도체 시간외(NVDA·MU·AVGO·SOXX), 전일 미국장 마감, 한국장 당일 마감, "
+            "미국 섹터 확산도, VIX, 미 국채 10년물, 원/달러 환율의 가중 평균(−2 ~ +2). "
+            "점수 ≥ +0.45 → 롱 · ≤ −0.45 → 숏 · 그 외 중립. 예상 밴드 = 0.20 × 점수 × ATR(20) ± (0.22 × ATR(20)), 장중 경로 보간. "
+            "백테스트: 미국 개장 갭 +0.5% 초과 시 장중 이어짐 67.3%(N=284) · 갭 방향 적중 70.5%(r 0.637).")
     return {
         "title": L("How this scenario is built — 12-year backtest & model",
                    "예측 근거 — 12년 백테스트 & 모델 산출 근거"),
@@ -1385,6 +1752,8 @@ def build_evidence(side: str) -> dict:
 # ---------------------------------------------------------------------------
 
 def build_macro(snaps, latest):
+    """상단 매크로 3개 — 보드별로 완전히 분리.
+    US: WTI 유가 · VIX · 미 10년물 국채 / KR: 코스피200 야간선물 · 코스닥 · 원/달러 환율."""
     k = latest.get("korea") or {}
     g = latest.get("global") or {}
     gm = {x.get("ticker"): x for x in (g.get("macro") or [])}
@@ -1396,36 +1765,37 @@ def build_macro(snaps, latest):
             if x.get("ok"):
                 nf = x
                 break
-    items = []
 
-    def add(key, label, value, chg_pct=None, chg_txt=None, sub=None, unit=""):
-        items.append({"key": key, "label": label, "value": value, "unit": unit,
-                      "chg_pct": round(chg_pct, 2) if chg_pct is not None else None,
-                      "chg_txt": chg_txt, "sub": sub})
+    def add(key, label, value, chg_pct=None, unit=""):
+        return {"key": key, "label": label, "value": value, "unit": unit,
+                "chg_pct": round(chg_pct, 2) if chg_pct is not None else None}
 
-    if fx.get("rate") is not None:
-        add("fx", L("USD/KRW", "원/달러 환율"), f"{num(fx.get('rate')):,.1f}", num(fx.get("chg_pct")),
-            f"{num(fx.get('chg'), 0):+.1f} KRW", L("Hana Bank base rate", "하나은행 기준환율"))
-    tnx = gm.get("^TNX") or {}
-    if tnx.get("close") is not None:
-        bp = (num(tnx.get("chg"), 0.0) or 0.0) * 100
-        add("tnx", L("US 10Y", "미 10년물"), f"{num(tnx.get('close')):.3f}%", num(tnx.get("chg_pct")), f"{bp:+.1f} bp")
-    vix = gm.get("^VIX") or {}
-    if vix.get("close") is not None:
-        add("vix", L("VIX", "VIX"), f"{num(vix.get('close')):.2f}", num(vix.get("chg_pct")))
+    us = []
     wti = gm.get("CL=F") or {}
     if wti.get("close") is not None:
-        add("wti", L("WTI", "WTI 유가"), f"${num(wti.get('close')):,.2f}", num(wti.get("chg_pct")))
-    gold = gm.get("GC=F") or {}
-    if gold.get("close") is not None:
-        add("gold", L("Gold", "금"), f"${num(gold.get('close')):,.2f}", num(gold.get("chg_pct")))
-    btc = gm.get("BTC-USD") or {}
-    if btc.get("close") is not None:
-        add("btc", L("Bitcoin", "비트코인"), f"${num(btc.get('close')):,.0f}", num(btc.get("chg_pct")))
+        us.append(add("wti", L("WTI crude", "WTI 유가"), f"${num(wti.get('close')):,.2f}", num(wti.get("chg_pct"))))
+    vix = gm.get("^VIX") or {}
+    if vix.get("close") is not None:
+        us.append(add("vix", L("VIX", "VIX"), f"{num(vix.get('close')):.2f}", num(vix.get("chg_pct"))))
+    tnx = gm.get("^TNX") or {}
+    if tnx.get("close") is not None:
+        us.append(add("tnx", L("US 10Y", "미 10년물 국채"), f"{num(tnx.get('close')):.3f}%", num(tnx.get("chg_pct"))))
+
+    kr = []
     if nf.get("ok") and nf.get("close") is not None:
-        add("night", L("KOSPI 200 night futures", "코스피200 야간선물"), f"{num(nf.get('close')):,.2f}", num(nf.get("chg_pct")),
-            f"{num(nf.get('chg'), 0):+.2f}", L(f"{nf.get('date_label', '')} close", f"{nf.get('date_label', '')} 종가"))
-    return items
+        kr.append(add("night", L("KOSPI 200 night futures", "코스피200 야간선물"), f"{num(nf.get('close')):,.2f}", num(nf.get("chg_pct"))))
+    else:
+        kr.append(add("night", L("KOSPI 200 night futures", "코스피200 야간선물"), "—"))
+    kq = (k.get("indices") or {}).get("KOSDAQ") or {}
+    if kq.get("close") is not None:
+        kr.append(add("kosdaq", L("KOSDAQ", "코스닥"), f"{num(kq.get('close')):,.2f}", num(kq.get("chg_pct"))))
+    else:
+        kr.append(add("kosdaq", L("KOSDAQ", "코스닥"), "—"))
+    if fx.get("rate") is not None:
+        kr.append(add("fx", L("USD/KRW", "원/달러 환율"), f"{num(fx.get('rate')):,.1f}", num(fx.get("chg_pct"))))
+    else:
+        kr.append(add("fx", L("USD/KRW", "원/달러 환율"), "—"))
+    return {"us": us[:3], "kr": kr[:3]}
 
 
 def build_board():
@@ -1439,6 +1809,7 @@ def build_board():
     intraday_kr = load_json(os.path.join(PULSE_DIR, "intraday_kr.json"), {}) or {}
     intraday_us = load_json(os.path.join(PULSE_DIR, "intraday_us.json"), {}) or {}
     leaders = load_json(os.path.join(PULSE_DIR, "leaders_kr.json"), {}) or {}
+    burst = load_json(os.path.join(PULSE_DIR, "burst_kr.json"), {}) or {}
     if (intraday_kr.get("date") or "")[:4] + "-" + (intraday_kr.get("date") or "")[4:6] + "-" + (intraday_kr.get("date") or "")[6:8] != today:
         intraday_kr = {"date": (intraday_kr.get("date") or ""), "kospi": [], "kosdaq": [], "fut": [], "kpi200": [],
                        "flow_kospi": [], "flow_kosdaq": [], "prog_kospi": [], "prog_kosdaq": []}
@@ -1448,14 +1819,14 @@ def build_board():
     reasons = regime.get("reasons") or []
     REASON_EN = {
         "선물·옵션 만기일": "Futures & options expiry",
-        "선물·옵션 동시만기일": "Quad witching (futures & options expiry)",
-        "연말·연초 수급 공백": "Year-end / New-year flow gap (12/26–1/5)",
-        "연말·연초 수급 공백(12/26~1/5)": "Year-end / New-year flow gap (12/26–1/5)",
-        "배당락 전후": "Around the ex-dividend date",
-        "FOMC 발표 전후": "Around the FOMC decision",
-        "FOMC 금리 결정 발표": "FOMC rate decision",
-        "미 CPI 발표 전후": "Around the US CPI release",
-        "미국 CPI 발표": "US CPI release",
+        "선물·옵션 동시만기일": "Quad witching",
+        "연말·연초 수급 공백": "Year-end flow gap",
+        "연말·연초 수급 공백(12/26~1/5)": "Year-end flow gap",
+        "배당락 전후": "Ex-dividend date",
+        "FOMC 발표 전후": "Around FOMC",
+        "FOMC 금리 결정 발표": "FOMC decision",
+        "미 CPI 발표 전후": "Around US CPI",
+        "미국 CPI 발표": "US CPI",
     }
     DETAIL_NOTE_EN = {
         "expiry": "Second Thursday of each month · roll-over flows can distort the tape",
@@ -1475,11 +1846,9 @@ def build_board():
         if r in REASON_EN:
             return REASON_EN[r]
         if r.startswith("휴장일"):
-            nm = r.split(":", 1)[-1].strip(" ()") if ":" in r else ""
-            return "Market holiday" + (": " + HOLIDAY_EN.get(nm, nm) if nm else "")
+            return "Market holiday"
         if r.startswith("내일 휴장"):
-            nm = r.split(":", 1)[-1].strip(" ()") if ":" in r else ""
-            return "Holiday tomorrow" + (": " + HOLIDAY_EN.get(nm, nm) if nm else "")
+            return "Holiday tomorrow"
         return ko2en_value(r)
 
     notes = []
@@ -1493,18 +1862,24 @@ def build_board():
     if not notes:
         notes = [{"date": today, "name": L("No scheduled event note today", "오늘 일정 메모 없음"), "note": L("", "")}]
     regime_block = {
-        "title": L("📌 Today's Market Regime · Event Note", "📌 시장 변수 · 일정 메모"),
+        "title": L("📌 Event note", "📌 시장 변수·일정"),
         "low_confidence": bool(regime.get("low_confidence")),
         "reasons": L(", ".join(reason_en(r) for r in reasons), ", ".join(reasons)),
         "notes": notes,
     }
-    kr_b = build_kr(snaps, intraday_kr, intraday_us, leaders, today)
+    kr_b = build_kr(snaps, intraday_kr, intraday_us, leaders, burst, today)
     us_b = build_us(snaps, intraday_us, today)
     kr_b["regime"] = regime_block
     us_b["regime"] = regime_block
+    try:
+        from zoneinfo import ZoneInfo
+        gen_et = now_dt.astimezone(ZoneInfo("America/New_York")).strftime("%Y-%m-%d %H:%M ET")
+    except Exception:  # noqa: BLE001
+        gen_et = (now_dt - dt.timedelta(hours=14)).strftime("%Y-%m-%d %H:%M ET")
     board = {
         "generated_at": latest.get("fetched_at"),
         "generated_kst": now_dt.strftime("%Y-%m-%d %H:%M KST"),
+        "generated_et": gen_et,
         "generated_date": today,
         "macro": build_macro(snaps, latest),
         "regime": regime_block,
@@ -1540,30 +1915,29 @@ def static_cell_html(c, lang="en"):
     line3 = c.get("line3")
     return (
         f'<div class="vcell st-{st} tone-{state}">'
-        f'<div class="vbadge vb-{state}">{esc(T(c.get("state_label"), lang))}'
+        f'<div class="vbadge vb-{state}"><span class="vb-l">{esc(T(c.get("state_label"), lang))}</span>'
         f'<span class="vb-r">{esc(c.get("box_range") or "—")}</span></div>'
-        f'<div class="vnow">{esc(c.get("line2") or "—")}</div>'
+        f'<div class="vnum"><div class="vnow">{esc(c.get("line2") or "—")}</div>'
         + (f'<div class="vsub">{esc(T(line3, lang))}</div>' if line3 else "")
-        + "</div>"
+        + "</div></div>"
     )
 
 
 def static_slots_html(b, lang="en"):
-    rows = []
-    idx_names = {"kr": ["KOSPI", "KOSDAQ", "Futures"], "us": ["S&P 500", "Nasdaq", "VIX · ES"]}[b["key"]]
-    rows.append(
-        '<div class="vrow vhead">'
-        '<div class="vc-time">Time / status</div>'
-        f'<div class="vc-idx">{idx_names[0]}</div><div class="vc-idx">{idx_names[1]}</div><div class="vc-idx">{idx_names[2]}</div>'
-        '<div class="vc-note">Note / result</div></div>'
-    )
+    key = b["key"]
+    idx_names = {"kr": ["KOSPI", "KOSDAQ", "Futures"], "us": ["S&P 500", "Nasdaq", "SOX"]}[key]
+    tcol = "Time (ET)" if key == "us" else "Time (KST)"
+    rows = ['<div class="vrow vhead">'
+            f'<div class="vc-time">{tcol}</div>'
+            f'<div class="vcells"><div class="vc-idx">{idx_names[0]}</div><div class="vc-idx">{idx_names[1]}</div><div class="vc-idx">{idx_names[2]}</div></div>'
+            '<div class="vc-note">Note / result</div></div>']
     for s in b["slots"]:
         st = s.get("status") or "confirmed"
         cells = "".join(static_cell_html(c, lang) for c in (s.get("cells") or []))
+        tm = s.get("time") or ""
         rows.append(
             f'<div class="vrow tslot st-{st}" data-status="{st}">'
-            f'<div class="vtime"><span class="vt">{esc(s.get("time"))}</span>'
-            f'<span class="vtag tag-{st}">{esc(T(s.get("status_label"), lang))}</span></div>'
+            f'<div class="vtime"><span class="vt">{esc(tm)}</span><span class="vtag tag-{st}">{esc(T(s.get("status_label"), lang))}</span></div>'
             f'<div class="vcells">{cells}</div>'
             f'<div class="vnote" title="{esc(T(s.get("detail"), lang))}">{esc(T(s.get("note"), lang))}</div>'
             f'</div>'
@@ -1571,94 +1945,82 @@ def static_slots_html(b, lang="en"):
     return "".join(rows)
 
 
-def static_hero_html(b, lang="en"):
-    sc = b["scenario"]
-    tone = sc.get("tone") or "flat"
-    chips = []
-    for ix in b["indices"]:
-        band = ix.get("band") or {}
-        now = ix.get("now")
-        now_html = ""
-        if now and now.get("value") is not None:
-            now_html = (f'<div class="ic-row"><span class="ic-k">Now</span>'
-                        f'<span class="ic-v {cls_sign(now.get("chg_pct"))}">{esc(px_txt(now.get("value")))} '
-                        f'<small>{esc(pct_txt(now.get("chg_pct")))}</small></span></div>')
-        elif ix.get("chg_pct") is not None:
-            now_html = (f'<div class="ic-row"><span class="ic-k">Close</span>'
-                        f'<span class="ic-v {cls_sign(ix.get("chg_pct"))}">{esc(pct_txt(ix.get("chg_pct")))}</span></div>')
-        extra = ix.get("extra")
-        extra_html = ""
-        if extra:
-            extra_html = (f'<div class="ic-row"><span class="ic-k">{esc(T(extra.get("label"), lang))}</span>'
-                          f'<span class="ic-v">{esc(T(extra.get("value"), lang))}</span></div>')
-        chips.append(
-            f'<div class="idx-card">'
-            f'<div class="ic-top"><span class="ic-name">{esc(T(ix.get("name"), lang))}</span>'
-            f'<span class="chip tone-{ix.get("state")}">{esc(T(ix.get("state_label"), lang))}</span></div>'
-            f'<div class="ic-row"><span class="ic-k">Prev close</span><span class="ic-v">{esc(px_txt(ix.get("prev_close")))}</span></div>'
-            f'<div class="ic-row"><span class="ic-k">Expected range</span><span class="ic-v band">{esc(band.get("txt") or "—")}</span></div>'
-            + (f'<div class="ic-row"><span class="ic-k"></span><span class="ic-v pt">{esc(band.get("pt_txt") or "")}</span></div>' if band.get("pt_txt") else "")
-            + now_html + extra_html +
-            "</div>"
+def static_regime_html(regime, lang="en"):
+    if not regime:
+        return ""
+    chips = "".join(
+        f'<span class="rchip" title="{esc(T(n.get("note"), lang))}">{esc(T(n.get("name"), lang))}</span>'
+        for n in regime.get("notes") or []
+    )
+    return f'<div class="regime-line"><span class="regime-title">{esc(T(regime.get("title"), lang))}</span>{chips}</div>'
+
+
+def _static_tier_chip(lang, grade, link, cls=""):
+    if lang == "ko":
+        txt = f"{grade} 티어 보기 ↗" if grade else "티어 보기 ↗"
+    else:
+        txt = f"{grade} Tier ↗" if grade else "View tier ↗"
+    g = f" g-{esc(grade)}" if grade else ""
+    return f'<a class="tier-chip{g}{(" " + cls) if cls else ""}" href="{esc(link)}">{esc(txt)}</a>'
+
+
+def _static_kr_section(sec, lang="en"):
+    rows = []
+    empty_html = '<div class="empty">No matching candidates.</div>'
+    for it in sec.get("items") or []:
+        badges = []
+        for c in it.get("classes") or []:
+            nm = {"foreign": "Foreign", "inst": "Institutions", "pension": "Pension"}[c["key"]]
+            badges.append(f'<span class="bdg warn">{nm} {c["streak"]}d</span>')
+        ret = it.get("ret_period")
+        if sec.get("key") == "flow":
+            meta = (f'Period return {pct_txt(ret)} · net buying {eok_en(it.get("net_cum_yuk"))} · '
+                    f'mcap {_mcap_txt_en(it.get("mcap_eok"))}')
+            badges.append(f'<span class="bdg">mcap {_mcap_txt_en(it.get("mcap_eok"))}</span>')
+        else:
+            meta = T(it.get("desc"), lang)
+            badges.append(f'<span class="bdg">Trading value {eok_en(it.get("value_eok"))}</span>')
+            badges.append(f'<span class="bdg">mcap {_mcap_txt_en(it.get("mcap_eok"))}</span>')
+        rows.append(
+            f'<div class="rec-row">'
+            f'<div class="rec-top"><div class="rec-name"><a href="{esc(it.get("link"))}">{esc(it.get("name"))}</a>'
+            f'<span>{esc(it.get("code"))}</span></div>'
+            f'<div class="rec-px"><span class="{cls_sign(it.get("chg_pct"))}">{esc(pct_txt(it.get("chg_pct")))}</span></div></div>'
+            f'<div class="rec-meta">{esc(meta)}</div>'
+            f'<div class="rec-foot"><div class="rec-badges">{"".join(badges)}</div>'
+            f'{_static_tier_chip(lang, it.get("grade"), it.get("link") or ("/kr/" + str(it.get("code")) + "/"))}</div></div>'
         )
-    factors_html = "".join(
-        f'<div class="frow"><div class="fname">{esc(T(f["name"], lang))}</div>'
-        f'<div class="fscore {"pos" if f["ws"] > 0.05 else ("neg" if f["ws"] < -0.05 else "zero")}">{f["ws"]:+.1f}</div>'
-        f'<div class="fval">{esc(T(f["value"], lang))}</div>'
-        + (f'<div class="fnote">{esc(T(f["note"], lang))}</div>' if T(f.get("note"), lang) else "")
-        + "</div>"
-        for f in (sc.get("factors") or [])
-    )
-    return (
-        f'<div class="hero-top">'
-        f'<div><div class="cap">{esc(T(b.get("session_label"), lang))}</div>'
-        f'<div class="hero-label {tone}">{esc(T(sc.get("label"), lang))}</div></div>'
-        f'<div class="score"><span class="score-num {tone}">{sc.get("score", 0):+.2f}</span>'
-        f'<span class="score-cap">weighted score (−2 ~ +2)</span></div></div>'
-        f'<p class="summary">{esc(T(sc.get("summary"), lang))}</p>'
-        + (f'<div class="hint">Gap estimate {pct_txt(sc.get("gap_est"))} · {esc(T(sc.get("intra_tag"), lang))}</div>' if sc.get("gap_est") is not None else "")
-        + f'<div class="idx-cards">{"".join(chips)}</div>'
-        + f'<div class="hint bt-note">📊 {esc(T(sc.get("backtest_note"), lang))}</div>'
-        + f'<details class="sub-factors"><summary>Data drivers — score × weight</summary><div class="facs">{factors_html}</div></details>'
-    )
+    return (f'<div class="lsec"><div class="lsec-head"><h3>{esc(T(sec.get("title"), lang))}</h3>'
+            f'<span class="cap">{esc(T(sec.get("cap"), lang))}</span></div>'
+            f'<div class="rec">{"".join(rows) or empty_html}</div></div>')
 
 
 def static_leaders_html(b, lang="en"):
     ld = b.get("leaders") or {}
     if ld.get("kind") == "kr":
-        rows = []
-        for it in ld.get("items") or []:
-            badges = []
-            for c in it.get("classes") or []:
-                nm = {"foreign": "Foreign", "inst": "Institutions", "pension": "Pension"}[c["key"]]
-                badges.append(f'<span class="bdg warn">{nm} {c["streak"]}d</span>')
-            ret = it.get("ret_period")
-            rows.append(
-                f'<div class="rec-row">'
-                f'<div class="rec-top"><div class="rec-name"><a href="{esc(it.get("link"))}">{esc(it.get("name"))}</a>'
-                f'<span>{esc(it.get("code"))}</span></div>'
-                f'<div class="rec-px"><span class="{cls_sign(it.get("ret_period"))}">{esc(pct_txt(ret))}</span></div></div>'
-                f'<div class="rec-meta">Period return {esc(pct_txt(ret))} · net buying {esc(eok_en(it.get("net_cum_yuk")))} (last day {esc(eok_en(it.get("net_last_yuk")))}) · '
-                f'price {esc(px_txt(it.get("price"), 0))} ({esc(pct_txt(it.get("chg_pct")))})</div>'
-                f'<div class="rec-badges">{"".join(badges)}</div></div>'
-            )
-        body = f'<div class="rec">{"".join(rows)}</div>' if rows else '<div class="empty">No consecutive net-buy candidates.</div>'
-        return (f'<div class="card-head"><h2>🏦 {esc(T(ld.get("title"), lang))}</h2>'
-                f'<span class="cap">{esc(T(ld.get("cap"), lang))}</span></div>{body}'
-                f'<div class="hint" style="margin-top:8px">{esc(T(ld.get("note"), lang))}</div>')
+        parts = [_static_kr_section(ld.get("flow") or {}, lang), _static_kr_section(ld.get("burst") or {}, lang)]
+        notes = "".join(f'<div class="hint" style="margin-top:6px">{esc(T(sec.get("note"), lang))}</div>'
+                        for sec in (ld.get("flow") or {}, ld.get("burst") or {}) if T(sec.get("note"), lang))
+        return "".join(parts) + notes
     rows = []
     for s in ld.get("sectors") or []:
-        le = " · ".join(f'<a href="{esc(x.get("link"))}">{esc(x.get("ticker"))}</a> '
-                        f'<span class="{cls_sign(x.get("chg_pct"))}">{esc(pct_txt(x.get("chg_pct")))}</span>' for x in s.get("leaders") or [])
+        chips = "".join(f'<span class="chipk k-{esc(c.get("k"))}">{esc(T(c.get("text"), lang))}</span>'
+                        for c in s.get("chips") or [])
+        le = []
+        for x in s.get("leaders") or []:
+            le.append(
+                f'<span class="slead-item"><a href="{esc(x.get("link"))}">{esc(x.get("ticker"))}</a> '
+                f'<span class="{cls_sign(x.get("chg_pct"))}">{esc(pct_txt(x.get("chg_pct")))}</span> '
+                f'{_static_tier_chip(lang, x.get("grade"), x.get("link") or ("/us/" + str(x.get("ticker")) + "/"), "sm")}</span>'
+            )
         rows.append(
             f'<div class="srow">'
             f'<div class="srow-top"><a class="setf" href="{esc(s.get("link"))}">{esc(s.get("etf"))}</a>'
             f'<span class="snm">{esc(T(s.get("name"), lang))}</span>'
-            f'<span class="schg {cls_sign(s.get("chg_pct"))}">{esc(pct_txt(s.get("chg_pct")))}</span></div>'
-            f'<div class="smeta">RS 5d <b class="{cls_sign(s.get("rs5"))}">{esc(pct_txt(s.get("rs5")))}</b> · '
-            f'RS 20d <b class="{cls_sign(s.get("rs20"))}">{esc(pct_txt(s.get("rs20")))}</b> · '
-            f'Vol ×{esc(f"{s.get("vol_ratio"):.2f}" if s.get("vol_ratio") is not None else "—")}</div>'
-            f'<div class="slead">{le or "—"}</div></div>'
+            f'<span class="schg {cls_sign(s.get("chg_pct"))}">{esc(pct_txt(s.get("chg_pct")))}</span>'
+            f'{_static_tier_chip(lang, s.get("grade"), s.get("link") or ("/etf/us/" + str(s.get("etf")) + "/"), "sm")}</div>'
+            f'<div class="schips">{chips}</div>'
+            f'<div class="slead">{" ".join(le) or "—"}</div></div>'
         )
     return (f'<div class="card-head"><h2>📊 {esc(T(ld.get("title"), lang))}</h2>'
             f'<span class="cap">{esc(T(ld.get("cap"), lang))}</span></div>'
@@ -1683,69 +2045,62 @@ def static_evidence_html(b, lang="en"):
     )
 
 
-def static_regime_notes(regime, lang="en"):
-    chips = []
-    for n in regime.get("notes") or []:
-        nm = esc(T(n.get("name"), lang))
-        nt = T(n.get("note"), lang)
-        chips.append(f'<span class="rchip" title="{esc(nt)}">{nm}</span>')
-    return (f'<div class="r-reasons">{"".join(chips)}</div>' if chips else "")
+def static_comment_html(b, lang="en"):
+    cm = b.get("comment") or {}
+    return (
+        f'<section class="card comment-card"><div class="card-head">'
+        f'<h2>🧭 {esc(T(cm.get("title"), lang))}</h2>'
+        f'<span class="cap">Updated {esc(b.get("updated") or "")} {esc(b.get("cycle") or "")}</span></div>'
+        f'<p class="comment-body">{esc(T(cm.get("body"), lang))}</p>'
+        f'<p class="disc-line">{esc(T(cm.get("disclaimer"), lang))}</p></section>'
+    )
+
+
+STATIC_CAP = {
+    "kr": "06:30 pre-open base → hourly → 15:30 close (KST)",
+    "us": "08:30 ET pre-open futures → 09:30 open → hourly → 16:00 ET close",
+}
+STATIC_FOOT = ("Base = pre-open scenario band · Confirmed = actual change · Scheduled = pending. "
+               "Band widths scale with 20-day realized volatility.")
 
 
 def static_panel_html(b, lang="en"):
     key = b["key"]
-    sc = b["scenario"]
-    regime = b.get("regime") or {}
-    regime_html = f'<div class="regime"><div class="regime-title">{esc(T(regime.get("title"), lang))}</div>{static_regime_notes(regime, lang)}</div>'
-    title_en = {"kr": "Korea Market Board — KOSPI · KOSDAQ · KOSPI 200 futures",
-                "us": "US Market Board — S&P 500 · Nasdaq · SOX"}[key]
-    cap = {"kr": "06:30 pre-open base (after KRX night futures close) → hourly → 15:30 close · KST",
-           "us": "09:00 ET pre-open futures → 09:30 open → 16:00 ET close"}[key]
     return (
-        f'<section class="tab-panel" id="tab-{key}" data-board="{key}" role="tabpanel"{"" if key == "us" else " hidden"}>'
-        f'<section class="card verdict-card hero-card">'
-        f'<div class="card-head"><h2>{title_en}</h2><span class="cap">{cap}</span></div>'
-        f'{static_hero_html(b, lang)}{regime_html}'
-        f'</section>'
-        f'<section class="card verdict-card track-card">'
-        f'<div class="card-head"><h2>⏱ Hourly tracking — verdict &amp; notes</h2>'
-        f'<span class="cap">Status: Base (pre-open scenario) · Confirmed (actual) · Scheduled (pending)</span></div>'
-        f'<p class="band-note">Band widths scale with 20-day realized volatility</p>'
+        f'<section class="tab-panel" id="tab-{key}" data-board="{key}" role="tabpanel"{" hidden" if key != "us" else ""}>'
+        f'<section class="card verdict-card board-card">'
+        f'<div class="card-head"><h2>{esc(T(b.get("title"), lang))}</h2><span class="cap">{esc(STATIC_CAP[key])}</span></div>'
+        f'{static_regime_html(b.get("regime"), lang)}'
         f'<div class="vtbl">{static_slots_html(b, lang)}</div>'
-        f'<p class="hint" style="margin-top:8px">Scenario states: Upside tilt · Neutral · mixed · Downside caution. '
-        f'Each box shows the state together with the expected range (reference) or actual change. '
-        f'Reference scenario based on past statistics — not investment advice.</p>'
+        f'<p class="hint board-foot">{esc(STATIC_FOOT)}</p>'
         f'</section>'
-        f'<section class="card comment-card"><div class="card-head"><h2>🧭 {esc(T(b["comment"]["title"], lang))}</h2>'
-        f'<span class="cap">Updated {esc(b.get("updated") or "")} {esc(b.get("cycle") or "")}</span></div>'
-        f'<p class="comment-body">{esc(T(b["comment"]["body"], lang))}</p></section>'
+        f'{static_comment_html(b, lang)}'
         f'<section class="card leaders-card">{static_leaders_html(b, lang)}</section>'
-        f'<a class="cta-banner" href="https://stocktierglobal.com/" target="_blank" rel="noopener">'
-        f'🔍 Curious where your watchlist stocks rank today? → Open StockTier Global Tier Board ↗</a>'
+        f'<a class="cta-banner" href="/" rel="noopener">🔍 Curious where your watchlist stocks rank today? → Open StockTier Global Tier Board ↗</a>'
         f'{static_evidence_html(b, lang)}'
         f'</section>'
     )
 
 
-def static_macro_html(board, lang="en"):
+def static_macro_html(board, lang="en", key="us"):
     out = []
-    for m in board.get("macro") or []:
+    for m in ((board.get("macro") or {}).get(key) or []):
         cp = m.get("chg_pct")
         out.append(
             f'<div class="m-item"><span class="m-k">{esc(T(m.get("label"), lang))}</span>'
-            f'<span class="m-v">{esc(m.get("value"))}</span>'
-            f'<span class="m-c {cls_sign(cp)}">{esc(pct_txt(cp))}</span></div>'
+            f'<span class="m-v">{esc(m.get("value") or "—")}'
+            + (f'<span class="m-c {cls_sign(cp)}">{esc(pct_txt(cp))}</span>' if cp is not None else "")
+            + '</span></div>'
         )
     return "".join(out)
 
 
 def render_html(board):
-    kr, us = board["kr"], board["us"]
-    title = "Market Pulse — US & Korea Pre-Market Scenario Board (Hourly Tracking) | StockTier Global"
-    desc = ("StockTier Market Pulse: a pre-market scenario board for the US and Korean markets. "
-            "Macro strip (USD/KRW · US 10Y · VIX · WTI · Gold · Bitcoin · KOSPI 200 night futures), "
-            "scenario state (upside tilt / neutral / downside caution) with an expected range, an hourly tracking table "
-            "with notes, consecutive net-buy leaders (foreign · institutions · pension), US sector ETF relative strength, "
+    us = board["us"]
+    title = "Market Pulse — US Pre-Market Scenario Board (Hourly Tracking) | StockTier Global"
+    desc = ("StockTier Market Pulse: a US pre-market scenario board for S&P 500 · Nasdaq · SOX. "
+            "Macro strip (WTI · VIX · US 10Y), an hourly tracking board from 08:30 ET pre-open futures to the 16:00 ET close, "
+            "a market analysis note, US sector ETF leaders and representative stocks with intuitive badges, "
             "and the 12-year backtest behind the model. Reference scenario based on past statistics — not investment advice.")
     html_doc = f"""<!DOCTYPE html>
 <html lang="en" data-lang="en" data-theme="dark" data-theme-default="dark">
@@ -1773,7 +2128,7 @@ def render_html(board):
 <link rel="alternate" hreflang="x-default" href="{PULSE_URL}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="StockTier Global">
-<meta property="og:title" content="Market Pulse — US &amp; Korea Pre-Market Scenario Board">
+<meta property="og:title" content="Market Pulse — US Pre-Market Scenario Board">
 <meta property="og:description" content="{esc(desc)}">
 <meta property="og:url" content="{PULSE_URL}">
 <meta property="og:image" content="https://stocktierglobal.com/og-cover.png">
@@ -1784,7 +2139,7 @@ def render_html(board):
 <meta property="og:locale:alternate" content="id_ID">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@Stocktierglobal">
-<meta name="twitter:title" content="Market Pulse — US &amp; Korea Pre-Market Scenario Board">
+<meta name="twitter:title" content="Market Pulse — US Pre-Market Scenario Board">
 <meta name="twitter:description" content="{esc(desc)}">
 <meta name="twitter:image" content="https://stocktierglobal.com/og-cover.png">
 <link rel="icon" href="/favicon.ico?v=2" sizes="any">
@@ -1793,9 +2148,9 @@ def render_html(board):
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=2">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2">
 <link rel="manifest" href="/manifest.webmanifest?v=2">
-<link rel="stylesheet" href="/pulse/pulse.css">
-<script defer src="/pulse/pulse.js"></script>
-<script type="application/ld+json">{{"@context":"https://schema.org","@type":"WebPage","name":"StockTier Market Pulse","url":"{PULSE_URL}","description":{json.dumps(desc)},"isPartOf":{{"@type":"WebSite","name":"StockTier Global","url":"https://stocktierglobal.com/"}}}}</script>
+<link rel="stylesheet" href="/pulse/pulse.css?v=2">
+<script defer src="/pulse/pulse.js?v=2"></script>
+<script type="application/ld+json">{{\"@context\":\"https://schema.org\",\"@type\":\"WebPage\",\"name\":\"StockTier Market Pulse\",\"url\":\"{PULSE_URL}\",\"description\":{json.dumps(desc)},\"isPartOf\":{{\"@type\":\"WebSite\",\"name\":\"StockTier Global\",\"url\":\"https://stocktierglobal.com/\"}}}}</script>
 </head>
 <body>
 <div class="app">
@@ -1805,7 +2160,6 @@ def render_html(board):
       <span class="brand-mark has-logo" aria-hidden="true"><img src="/logo.png" alt="" width="34" height="34" decoding="async"></span>
       <span class="brand-text"><span class="wordmark"><span class="wm-main">STOCKTIER</span><span class="wm-global">PULSE</span></span><span class="site">stocktierglobal.com/pulse</span></span>
     </a>
-    <a class="brand-switch" href="/" aria-label="StockTier Global — stock tier board"><span><span data-i18n="back_board">Tier Board</span></span><span class="ar" aria-hidden="true">↗</span></a>
     <div class="lang-switch" role="group" aria-label="Language"><button type="button" data-set-lang="en" aria-pressed="true">EN</button><button type="button" data-set-lang="ko" aria-pressed="false">KO</button><button type="button" data-set-lang="ja" aria-pressed="false">JA</button><button type="button" data-set-lang="zh" aria-pressed="false">ZH</button><button type="button" data-set-lang="id" aria-pressed="false">ID</button></div>
     <button class="theme-toggle" id="themeToggle" type="button" data-theme-toggle aria-label="Switch theme" title="Switch theme"><span class="tt-ico" aria-hidden="true">☀️</span></button>
   </div>
@@ -1813,11 +2167,11 @@ def render_html(board):
     <a href="/pulse/" aria-current="page"><span class="ni" aria-hidden="true">📡</span><span data-i18n="nav_pulse">Market Pulse</span></a>
     <a href="/"><span class="ni" aria-hidden="true">📊</span><span data-i18n="nav_board">Tier Board</span></a>
     <a href="/etf/"><span class="ni" aria-hidden="true">🔁</span><span data-i18n="nav_etf">ETF Tiers</span></a>
-    <a href="/track-record/" class="tr-live"><span class="ni" aria-hidden="true">🏆</span><span data-i18n="nav_tr">Track Record</span></a>
-    <a href="/compare/"><span class="ni" aria-hidden="true">⚔️</span><span data-i18n="nav_compare">Stock vs Stock</span></a>
     <details class="nav-more">
       <summary class="nav-more-btn" aria-haspopup="true"><span data-i18n="nav_more">More</span> <span class="nm-caret" aria-hidden="true">▾</span></summary>
       <div class="nav-more-menu">
+        <a href="/track-record/"><span data-i18n="nav_tr">Track Record</span></a>
+        <a href="/compare/"><span data-i18n="nav_compare">Stock vs Stock</span></a>
         <a href="/methodology/"><span data-i18n="nav_method">Methodology</span></a>
         <a href="/guides/"><span data-i18n="nav_guides">Guides</span></a>
         <a href="/about/"><span data-i18n="nav_about">About</span></a>
@@ -1829,18 +2183,16 @@ def render_html(board):
 </header>
 
 <div class="pulse-top">
-  <div class="pulse-tabs" role="tablist" aria-label="Market board">
-    <button class="seg-btn" type="button" role="tab" id="tabbtn-us" data-tab="us" aria-selected="true">🇺🇸 <span data-i18n="tab_us">US Market Board</span></button>
-    <button class="seg-btn" type="button" role="tab" id="tabbtn-kr" data-tab="kr" aria-selected="false">🇰🇷 <span data-i18n="tab_kr">한국 마켓보드</span></button>
+  <div class="pulse-tabs" role="tablist" aria-label="Market board" hidden>
+    <button class="seg-btn" type="button" role="tab" id="tabbtn-us" data-tab="us" aria-selected="true"><span data-i18n="tab_us">US Market Board</span></button>
   </div>
-  <div class="pulse-meta"><span class="dot-live" aria-hidden="true"></span><span data-i18n="updated">Updated</span> <strong id="updAt">{esc(board.get("generated_kst"))}</strong> · <span data-i18n="asof">Session</span> <strong id="metaSession">{esc(board["kr"]["session_label"]["en"])}</strong></div>
+  <div class="pulse-meta"><span class="dot-live" aria-hidden="true"></span><span data-i18n="updated">Updated</span> <strong id="updAt">{esc(board.get("generated_et"))}</strong> · <span data-i18n="asof">Session</span> <strong id="metaSession">{esc(us["session_label"]["en"])}</strong></div>
 </div>
 
-<div class="macro-strip" id="macroStrip" aria-label="Macro indicators">{static_macro_html(board, "en")}</div>
+<div class="macro-strip" id="macroStrip" data-board="us" aria-label="Macro indicators">{static_macro_html(board, "en", "us")}</div>
 
 <main id="boardRoot">
 {static_panel_html(us, "en")}
-{static_panel_html(kr, "en")}
 </main>
 
 <section class="card nl-card" aria-label="StockTier Daily newsletter">
@@ -1916,9 +2268,11 @@ def main() -> int:
     with open(OUT_HTML, "w", encoding="utf-8") as f:
         f.write(doc)
     kr, us = board["kr"], board["us"]
-    print(f"[pulse_build] {board['generated_kst']} · /pulse/ {len(doc) / 1024:.1f} KB · pulse_latest.json {os.path.getsize(OUT_JSON) / 1024:.1f} KB")
+    print(f"[pulse_build] {board['generated_kst']} ({board['generated_et']}) · /pulse/ {len(doc) / 1024:.1f} KB · pulse_latest.json {os.path.getsize(OUT_JSON) / 1024:.1f} KB")
+    lk = kr.get("leaders") or {}
     print(f"  KR: {kr['scenario']['label']['ko']} ({kr['scenario']['score']:+.2f}) · slots {len(kr['slots'])} "
-          f"(confirmed {sum(1 for s in kr['slots'] if s['status'] == 'confirmed')}) · leaders {len(kr['leaders']['items'])}")
+          f"(confirmed {sum(1 for s in kr['slots'] if s['status'] == 'confirmed')}) · "
+          f"flow {len((lk.get('flow') or {}).get('items') or [])} · burst {len((lk.get('burst') or {}).get('items') or [])}")
     print(f"  US: {us['scenario']['label']['ko']} ({us['scenario']['score']:+.2f}) · slots {len(us['slots'])} "
           f"(confirmed {sum(1 for s in us['slots'] if s['status'] == 'confirmed')}) · sectors {len(us['leaders']['sectors'])}")
     return 0

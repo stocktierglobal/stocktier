@@ -966,9 +966,12 @@ def _pension_scan(trade_date: str) -> dict:
     return res
 
 
+MIN_LEADER_MCAP = 5000.0     # 주도주 최소 시가총액 (억원) — 5,000억 원 미만 제외
+
+
 def _pool_from_naver() -> list:
     out = []
-    for mkt, n in (("KOSPI", 62), ("KOSDAQ", 40)):
+    for mkt, n in (("KOSPI", 80), ("KOSDAQ", 60)):
         try:
             j = _get_json(f"{M}/api/stocks/marketValue/{mkt}?page=1&pageSize=100", timeout=8)
         except Exception:
@@ -979,7 +982,32 @@ def _pool_from_naver() -> list:
                 continue
             out.append({"code": s.get("itemCode"), "name": nm, "mkt": mkt,
                         "price": _num(s.get("closePrice")), "chg_pct": _num(s.get("fluctuationsRatio")),
-                        "value_eok": round((_num(s.get("accumulatedTradingValue"), 0) or 0) / 100.0, 1)})
+                        "value_eok": round((_num(s.get("accumulatedTradingValue"), 0) or 0) / 100.0, 1),
+                        "mcap_eok": _num(s.get("marketValue"))})
+    return out
+
+
+def _kr_mcap_map(codes) -> dict:
+    """종목코드 → 시가총액(억원). 네이버 시가총액 순위(코스피·코스닥, 100개씩)에서 필요한 코드가 나올 때까지 조회."""
+    want = set(str(c) for c in codes if c)
+    out = {}
+    if not want:
+        return out
+    for mkt in ("KOSPI", "KOSDAQ"):
+        for page in range(1, 9):
+            try:
+                j = _get_json(f"{M}/api/stocks/marketValue/{mkt}?page={page}&pageSize=100", timeout=8)
+            except Exception:
+                break
+            stocks = (j.get("stocks") or [])
+            if not stocks:
+                break
+            for s in stocks:
+                c = str(s.get("itemCode") or "")
+                if c in want and c not in out:
+                    out[c] = _num(s.get("marketValue"))
+            if want <= set(out.keys()) or len(stocks) < 100:
+                break
     return out
 
 
@@ -1007,7 +1035,12 @@ def _strength_scan() -> dict:
     with ThreadPoolExecutor(max_workers=32) as ex:
         rows = list(ex.map(work, pool))
     out = []
+    kr_dir = os.path.join(ROOT, "site", "kr")
     for p, h in rows:
+        if (p.get("mcap_eok") or 0) < MIN_LEADER_MCAP:   # 시총 5,000억 원 미만 제외
+            continue
+        if not os.path.isdir(os.path.join(kr_dir, str(p.get("code") or ""))):   # 스톡티어 상세 페이지가 있는 종목만
+            continue
         if len(h) < 22:
             continue
         st = _rs_calc(h, idx_k if p["mkt"] == "KOSPI" else idx_q)
@@ -1031,9 +1064,20 @@ def _strength_scan() -> dict:
                     "turn": round(t3, 2), "turn_last": round(t_last, 2),
                     "value_eok": round(last / 1e8, 1), "avg20_eok": round(avg20 / 1e8, 1),
                     "spike_date": h[-1]["d"] if vals[-1] >= max(vals[-3:]) else (h[-2]["d"] if vals[-2] >= vals[-3] else h[-3]["d"]),
+                    "link": f"/kr/{p['code']}/",
                     "score": round(score, 2)})
     out.sort(key=lambda x: -x["score"])
-    res.update({"ok": True, "items": out[:8], "n_hit": len(out)})
+    res.update({"ok": True, "items": out[:8], "n_hit": len(out), "errors": []})
+    return res
+
+
+def fetch_kr_burst() -> dict:
+    """주도주 후보 — 거래대금 폭발(20일 평균 대비 2.0배 이상) + 지수 대비 RS20 양수 · 시총 5,000억 원 이상."""
+    res = _strength_scan()
+    res["min_mcap_eok"] = MIN_LEADER_MCAP
+    if res.get("ok"):
+        res["note"] = ("네이버 일봉 거래대금(종가×거래량) · 배수 = 최근 3거래일 중 최대 ÷ 20일 평균 · "
+                       "RS20 = 20거래일 수익률 − 지수 수익률 · 방어승률 = 지수 하락일 중 상승 비율 · 시총 5,000억 원 이상")
     return res
 
 
@@ -2232,16 +2276,23 @@ def fetch_us_intraday() -> dict:
     try:
         d = yf.download(["^GSPC", "^IXIC", "^SOX", "^VIX", "ES=F"], period="5d", interval="5m", progress=False,
                         auto_adjust=False, group_by="ticker", threads=True)
+        # 세션 날짜는 반드시 ^GSPC(현물 지수)의 마지막 봉 날짜로 고정 — ES=F 선물이 자정 넘어 다음 날짜 봉을 가져도 섞이지 않게
+        sdate = None
+        try:
+            base = _clean(d, "^GSPC")
+            if len(base):
+                sdate = base.index[-1].date()
+                out["date"] = sdate.isoformat()
+        except Exception as e:  # noqa: BLE001
+            out["errors"].append(f"date: {type(e).__name__}: {str(e)[:60]}")
         for tk, key in (("^GSPC", "spx"), ("^IXIC", "ixic"), ("^SOX", "sox"), ("^VIX", "vix"), ("ES=F", "esf")):
             try:
                 sub = _clean(d, tk)
-                if len(sub) == 0:
+                if len(sub) == 0 or sdate is None:
                     continue
-                lastd = sub.index[-1].date()
-                day = sub[sub.index.date == lastd]
+                day = sub[sub.index.date == sdate]
                 out[key] = [[t.strftime("%H:%M"), round(float(c), 2)]
                             for t, c in zip(day.index, day["Close"]) if not math.isnan(float(c))]
-                out["date"] = lastd.isoformat()
             except Exception as e:  # noqa: BLE001
                 out["errors"].append(f"{key}: {type(e).__name__}: {str(e)[:60]}")
     except Exception as e:  # noqa: BLE001
@@ -2252,7 +2303,7 @@ def fetch_us_intraday() -> dict:
         f = yf.download(["ES=F", "NQ=F"], period="5d", interval="15m", progress=False,
                         auto_adjust=False, group_by="ticker", threads=True)
         sdate = out.get("date")
-        pre = {"date": sdate, "time": "09:00 ET"}
+        pre = {"date": sdate, "time": "08:30 ET"}
         for tk, key in (("ES=F", "es"), ("NQ=F", "nq")):
             try:
                 sub = _clean(f, tk)
@@ -2260,7 +2311,11 @@ def fetch_us_intraday() -> dict:
                     continue
                 sd = dt.date.fromisoformat(sdate)
                 cur = sub[sub.index.date == sd]
-                cur = cur[(cur.index.hour * 60 + cur.index.minute) <= 9 * 60 + 15]
+                # 08:30 ET 장전 기준선 (08:30 봉까지). 없으면 09:30 개장 전 마지막 봉으로 대체.
+                cur = cur[(cur.index.hour * 60 + cur.index.minute) <= 8 * 60 + 30]
+                if len(cur) == 0:
+                    cur = sub[sub.index.date == sd]
+                    cur = cur[(cur.index.hour * 60 + cur.index.minute) < 9 * 60 + 30]
                 if len(cur) == 0:
                     continue
                 v = float(cur["Close"].iloc[-1])
@@ -2510,6 +2565,16 @@ def fetch_kr_leaders(anchor_yyyymmdd: str | None = None) -> dict:
         it["link"] = f"/kr/{it['code']}/"
         out_items.append(it)
     out_items.sort(key=lambda x: (-x["streak_max"], -x["net_cum_yuk"]))
+    # 시가총액 5,000억 원 미만 종목 제외 (질문 9: 대놓고 종목이 나오므로 시총 하한)
+    caps = _kr_mcap_map([it["code"] for it in out_items])
+    kept = []
+    for it in out_items:
+        mc = caps.get(it["code"])
+        it["mcap_eok"] = mc
+        if mc is not None and mc < MIN_LEADER_MCAP:
+            continue
+        kept.append(it)
+    out_items = kept
     note = ("KRX 투자자별 순매매(순매수 상위종목 MDCSTAT02401) 최근 5거래일 · 기간 수익률 = 연속 순매수 시작 전일 종가 → 현재가"
             if src == "KRX" else
             "네이버 증권 투자자별 매매동향(개별종목 · 최근 10거래일 순매수 수량 × 종가 근사) · 연기금은 KRX 연기금 스캔 시드 · 기간 수익률 = 연속 순매수 시작 전일 종가 → 현재가")
@@ -2606,6 +2671,14 @@ def main() -> int:
                 prev = _load_json(lead_path, {}) or {}
                 out["leaders_kr"] = {"ok": False, "n": len(prev.get("items") or []), "error": lead.get("error"),
                                      "kept_previous": bool(prev.get("items"))}
+            burst = fetch_kr_burst()
+            burst_path = os.path.join(PULSE_DIR, "burst_kr.json")
+            if burst.get("ok") and burst.get("items"):
+                _write_json(burst_path, burst)
+                out["burst_kr"] = {"ok": True, "n": len(burst.get("items") or []), "n_hit": burst.get("n_hit")}
+            else:
+                prevb = _load_json(burst_path, {}) or {}
+                out["burst_kr"] = {"ok": False, "n": len(prevb.get("items") or []), "errors": burst.get("errors")}
     out["errors"] = snap.get("errors")
     out["took_s"] = round(time.time() - t0, 1)
     if not a.quiet:
