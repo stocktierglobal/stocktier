@@ -1,8 +1,8 @@
 {
  "source": "Yahoo Finance quoteSummary (trailingPE, priceToBook, marketCap)",
  "method": "시총 가중 조화평균 Σcap / Σ(cap/지표), 양수 값만",
- "universe_per_avg": 23.2391,
- "universe_pbr_avg": 0.0449,
+ "universe_per_avg": 23.0316,
+ "universe_pbr_avg": 0.0446,
  "sectors": {
   "Basic Materials": {
    "name": "Basic Materials",
@@ -12,8 +12,8 @@
     "USAR",
     "LIN"
    ],
-   "per_avg": 33.9947,
-   "pbr_avg": 5.3122,
+   "per_avg": 33.6169,
+   "pbr_avg": 5.2479,
    "basis": "섹터 구성 종목 시총 가중 조화평균"
   },
   "Communication Services": {
@@ -33,8 +33,8 @@
     "VZ",
     "SKYD"
    ],
-   "per_avg": 17.3847,
-   "pbr_avg": 4.7762,
+   "per_avg": 17.1345,
+   "pbr_avg": 4.7061,
    "basis": "섹터 구성 종목 시총 가중 조화평균"
   },
   "Consumer Cyclical": {
@@ -56,8 +56,8 @@
     "STLA",
     "CVNA"
    ],
-   "per_avg": 31.3204,
-   "pbr_avg": 5.9435,
+   "per_avg": 31.197,
+   "pbr_avg": 5.9199,
    "basis": "섹터 구성 종목 시총 가중 조화평균"
   },
   "Consumer Defensive": {
@@ -70,8 +70,8 @@
     "MO",
     "PEP"
    ],
-   "per_avg": 34.0206,
-   "pbr_avg": 11.1954,
+   "per_avg": 33.7204,
+   "pbr_avg": 11.0951,
    "basis": "섹터 구성 종목 시총 가중 조화평균"
   },
   "Energy": {
@@ -85,8 +85,8 @@
     "LEU",
     "UEC"
    ],
-   "per_avg": 16.3737,
-   "pbr_avg": 2.5487,
+   "per_avg": 16.1915,
+   "pbr_avg": 2.5297,
    "basis": "섹터 구성 종목 시총 가중 조화평균"
   },
   "Financial Services": {
@@ -122,8 +122,8 @@
     "C",
     "WFC"
    ],
-   "per_avg": 17.0362,
-   "pbr_avg": 0.0047,
+   "per_avg": 16.8993,
+   "pbr_avg": 0.0046,
    "basis": "섹터 구성 종목 시총 가중 조화평균"
   },
   "Healthcare": {
@@ -146,8 +146,8 @@
     "TMO",
     "ALNY"
    ],
-   "per_avg": 32.9098,
-   "pbr_avg": 6.828,
+   "per_avg": 32.621,
+   "pbr_avg": 6.7792,
    "basis": "섹터 구성 종목 시총 가중 조화평균"
   },
   "Industrials": {
@@ -175,8 +175,8 @@
     "ACHR",
     "FIX"
    ],
-   "per_avg": 83.676,
-   "pbr_avg": 9.762,
+   "per_avg": 82.3357,
+   "pbr_avg": 9.6056,
    "basis": "섹터 구성 종목 시총 가중 조화평균"
   },
   "Technology": {
@@ -239,8 +239,8 @@
     "CIFR",
     "ADP"
    ],
-   "per_avg": 22.4387,
-   "pbr_avg": 10.9062,
+   "per_avg": 22.2687,
+   "pbr_avg": 10.8246,
    "basis": "섹터 구성 종목 시총 가중 조화평균"
   },
   "Utilities": {
@@ -253,8 +253,8 @@
     "TLN",
     "NRG"
    ],
-   "per_avg": 21.079,
-   "pbr_avg": 4.1832,
+   "per_avg": 20.5342,
+   "pbr_avg": 4.0773,
    "basis": "섹터 구성 종목 시총 가중 조화평균"
   }
  }

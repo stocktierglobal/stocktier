@@ -176,9 +176,9 @@
    "instrumentType": "EQUITY",
    "longName": "NVIDIA Corporation",
    "bars": 251,
-   "first": "20251230",
-   "last": "20261229",
-   "price": 140.11
+   "first": "20251231",
+   "last": "20261230",
+   "price": 136.67
   },
   "AVGO": {
    "exchange": "NasdaqGS",
@@ -186,9 +186,9 @@
    "instrumentType": "EQUITY",
    "longName": "Broadcom Inc.",
    "bars": 251,
-   "first": "20251230",
-   "last": "20261229",
-   "price": 397.98
+   "first": "20251231",
+   "last": "20261230",
+   "price": 393.69
   },
   "AMD": {
    "exchange": "NasdaqGS",
@@ -196,9 +196,9 @@
    "instrumentType": "EQUITY",
    "longName": "Advanced Micro Devices, Inc.",
    "bars": 251,
-   "first": "20251230",
-   "last": "20261229",
-   "price": 476.95
+   "first": "20251231",
+   "last": "20261230",
+   "price": 473.05
   },
   "TSM": {
    "exchange": "NYSE",
@@ -206,9 +206,9 @@
    "instrumentType": "EQUITY",
    "longName": "Taiwan Semiconductor Manufacturing Company Limited",
    "bars": 251,
-   "first": "20251230",
-   "last": "20261229",
-   "price": 342.59
+   "first": "20251231",
+   "last": "20261230",
+   "price": 341.38
   },
   "ASML": {
    "exchange": "NasdaqGS",
@@ -216,9 +216,9 @@
    "instrumentType": "EQUITY",
    "longName": "ASML Holding N.V.",
    "bars": 251,
-   "first": "20251230",
-   "last": "20261229",
-   "price": 1375.28
+   "first": "20251231",
+   "last": "20261230",
+   "price": 1367.67
   },
   "MU": {
    "exchange": "NasdaqGS",
@@ -226,29 +226,29 @@
    "instrumentType": "EQUITY",
    "longName": "Micron Technology, Inc.",
    "bars": 251,
-   "first": "20251230",
-   "last": "20261229",
-   "price": 712.35
+   "first": "20251231",
+   "last": "20261230",
+   "price": 698.22
   },
   "ANT": {
    "exchange": "NasdaqGS",
    "currency": "USD",
    "instrumentType": "EQUITY",
    "longName": "Anthropic, PBC Class A Common Stock",
-   "bars": 27,
+   "bars": 28,
    "first": "20261119",
-   "last": "20261229",
-   "price": 150.34
+   "last": "20261230",
+   "price": 153.37
   },
   "SKHY": {
    "exchange": "NasdaqGS",
    "currency": "USD",
    "instrumentType": "EQUITY",
    "longName": "SK hynix Inc.",
-   "bars": 120,
+   "bars": 121,
    "first": "20260710",
-   "last": "20261229",
-   "price": 117.32
+   "last": "20261230",
+   "price": 116.08
   },
   "SNDK": {
    "exchange": "NasdaqGS",
@@ -256,9 +256,9 @@
    "instrumentType": "EQUITY",
    "longName": "Sandisk Corporation",
    "bars": 251,
-   "first": "20251230",
-   "last": "20261229",
-   "price": 86.52
+   "first": "20251231",
+   "last": "20261230",
+   "price": 85.55
   },
   "INTC": {
    "exchange": "NasdaqGS",
@@ -266,9 +266,9 @@
    "instrumentType": "EQUITY",
    "longName": "Intel Corporation",
    "bars": 251,
-   "first": "20251230",
-   "last": "20261229",
-   "price": 57.5
+   "first": "20251231",
+   "last": "20261230",
+   "price": 56.57
   },
   "AAPL": {
    "exchange": "NasdaqGS",
@@ -276,9 +276,9 @@
    "instrumentType": "EQUITY",
    "longName": "Apple Inc.",
    "bars": 251,
-   "first": "20251230",
-   "last": "20261229",
-   "price": 343.4
+   "first": "20251231",
+   "last": "20261230",
+   "price": 339.98
   },
   "MSFT": {
    "exchange": "NasdaqGS",
@@ -286,9 +286,9 @@
    "instrumentType": "EQUITY",
    "longName": "Microsoft Corporation",
    "bars": 251,
-   "first": "20251230",
-   "last": "20261229",
-   "price": 461.84
+   "first": "20251231",
+   "last": "20261230",
+   "price": 462.17
   },
   "GOOGL": {
    "exchange": "NasdaqGS",
@@ -296,9 +296,9 @@
    "instrumentType": "EQUITY",
    "longName": "Alphabet Inc.",
    "bars": 251,
-   "first": "20251230",
-   "last": "20261229",
-   "price": 285.55
+   "first": "20251231",
+   "last": "20261230",
+   "price": 282.05
   },
   "AMZN": {
    "exchange": "NasdaqGS",
@@ -306,9 +306,9 @@
    "instrumentType": "EQUITY",
    "longName": "Amazon.com, Inc.",
    "bars": 251,
-   "first": "20251230",
-   "last": "20261229",
-   "price": 273.99
+   "first": "20251231",
+   "last": "20261230",
+   "price": 271.84
   },
   "META": {
    "exchange": "NasdaqGS",
@@ -316,9 +316,9 @@
    "instrumentType": "EQUITY",
    "longName": "Meta Platforms, Inc.",
    "bars": 251,
-   "first": "20251230",
-   "last": "20261229",
-   "price": 722.07
+   "first": "20251231",
+   "last": "20261230",
+   "price": 705.19
   },
   "NFLX": {
    "exchange": "NasdaqGS",
@@ -326,9 +326,9 @@
    "instrumentType": "EQUITY",
    "longName": "Netflix, Inc.",
    "bars": 251,
-   "first": "20251230",
-   "last": "20261229",
-   "price": 63.03
+   "first": "20251231",
+   "last": "20261230",
+   "price": 62.28
   },
   "TSLA": {
    "exchange": "NasdaqGS",
@@ -336,9 +336,9 @@
    "instrumentType": "EQUITY",
    "longName": "Tesla, Inc.",
    "bars": 251,
-   "first": "20251230",
-   "last": "20261229",
-   "price": 384.24
+   "first": "20251231",
+   "last": "20261230",
+   "price": 387.54
   },
   "PLTR": {
    "exchange": "NasdaqGS",
@@ -346,9 +346,9 @@
    "instrumentType": "EQUITY",
    "longName": "Palantir Technologies Inc.",
    "bars": 251,
-   "first": "20251230",
-   "last": "20261229",
-   "price": 208.53
+   "first": "20251231",
+   "last": "20261230",
+   "price": 212.92
   },
   "COIN": {
    "exchange": "NasdaqGS",
@@ -356,9 +356,9 @@
    "instrumentType": "EQUITY",
    "longName": "Coinbase Global, Inc.",
    "bars": 251,
-   "first": "20251230",
-   "last": "20261229",
-   "price": 96.4
+   "first": "20251231",
+   "last": "20261230",
+   "price": 93.3
   },
   "MSTR": {
    "exchange": "NasdaqGS",
@@ -366,9 +366,9 @@
    "instrumentType": "EQUITY",
    "longName": "Strategy Inc",
    "bars": 251,
-   "first": "20251230",
-   "last": "20261229",
-   "price": 62.61
+   "first": "20251231",
+   "last": "20261230",
+   "price": 62.42
   },
   "IONQ": {
    "exchange": "NYSE",
@@ -376,19 +376,19 @@
    "instrumentType": "EQUITY",
    "longName": "IonQ, Inc.",
    "bars": 251,
-   "first": "20251230",
-   "last": "20261229",
-   "price": 32.05
+   "first": "20251231",
+   "last": "20261230",
+   "price": 33.92
   },
   "SPCX": {
    "exchange": "NasdaqGS",
    "currency": "USD",
    "instrumentType": "EQUITY",
    "longName": "Space Exploration Technologies Corp.",
-   "bars": 138,
+   "bars": 139,
    "first": "20260612",
-   "last": "20261229",
-   "price": 154.5
+   "last": "20261230",
+   "price": 151.0
   },
   "JPM": {
    "exchange": "NYSE",
@@ -396,9 +396,9 @@
    "instrumentType": "EQUITY",
    "longName": "JPMorgan Chase & Co.",
    "bars": 251,
-   "first": "20251230",
-   "last": "20261229",
-   "price": 311.19
+   "first": "20251231",
+   "last": "20261230",
+   "price": 308.22
   },
   "COST": {
    "exchange": "NasdaqGS",
@@ -406,9 +406,9 @@
    "instrumentType": "EQUITY",
    "longName": "Costco Wholesale Corporation",
    "bars": 251,
-   "first": "20251230",
-   "last": "20261229",
-   "price": 1056.83
+   "first": "20251231",
+   "last": "20261230",
+   "price": 1053.83
   },
   "GE": {
    "exchange": "NYSE",
@@ -416,9 +416,9 @@
    "instrumentType": "EQUITY",
    "longName": "GE Aerospace",
    "bars": 251,
-   "first": "20251230",
-   "last": "20261229",
-   "price": 354.47
+   "first": "20251231",
+   "last": "20261230",
+   "price": 351.43
   },
   "ORCL": {
    "exchange": "NYSE",
@@ -426,9 +426,9 @@
    "instrumentType": "EQUITY",
    "longName": "Oracle Corporation",
    "bars": 251,
-   "first": "20251230",
-   "last": "20261229",
-   "price": 115.26
+   "first": "20251231",
+   "last": "20261230",
+   "price": 113.42
   },
   "ARM": {
    "exchange": "NasdaqGS",
@@ -436,9 +436,9 @@
    "instrumentType": "EQUITY",
    "longName": "Arm Holdings plc",
    "bars": 251,
-   "first": "20251230",
-   "last": "20261229",
-   "price": 179.79
+   "first": "20251231",
+   "last": "20261230",
+   "price": 175.4
   },
   "MRVL": {
    "exchange": "NasdaqGS",
@@ -446,9 +446,9 @@
    "instrumentType": "EQUITY",
    "longName": "Marvell Technology, Inc.",
    "bars": 251,
-   "first": "20251230",
-   "last": "20261229",
-   "price": 159.62
+   "first": "20251231",
+   "last": "20261230",
+   "price": 157.96
   },
   "QCOM": {
    "exchange": "NasdaqGS",
@@ -456,9 +456,9 @@
    "instrumentType": "EQUITY",
    "longName": "QUALCOMM Incorporated",
    "bars": 251,
-   "first": "20251230",
-   "last": "20261229",
-   "price": 163.08
+   "first": "20251231",
+   "last": "20261230",
+   "price": 160.38
   },
   "TXN": {
    "exchange": "NasdaqGS",
@@ -466,9 +466,9 @@
    "instrumentType": "EQUITY",
    "longName": "Texas Instruments Incorporated",
    "bars": 251,
-   "first": "20251230",
-   "last": "20261229",
-   "price": 292.01
+   "first": "20251231",
+   "last": "20261230",
+   "price": 287.08
   },
   "AMAT": {
    "exchange": "NasdaqGS",
@@ -476,9 +476,9 @@
    "instrumentType": "EQUITY",
    "longName": "Applied Materials, Inc.",
    "bars": 251,
-   "first": "20251230",
-   "last": "20261229",
-   "price": 298.04
+   "first": "20251231",
+   "last": "20261230",
+   "price": 291.13
   },
   "SMCI": {
    "exchange": "NasdaqGS",
@@ -486,9 +486,9 @@
    "instrumentType": "EQUITY",
    "longName": "Super Micro Computer, Inc.",
    "bars": 251,
-   "first": "20251230",
-   "last": "20261229",
-   "price": 26.34
+   "first": "20251231",
+   "last": "20261230",
+   "price": 26.07
   },
   "CRWD": {
    "exchange": "NasdaqGS",
@@ -496,9 +496,9 @@
    "instrumentType": "EQUITY",
    "longName": "CrowdStrike Holdings, Inc.",
    "bars": 251,
-   "first": "20251230",
-   "last": "20261229",
-   "price": 263.13
+   "first": "20251231",
+   "last": "20261230",
+   "price": 272.1
   },
   "PANW": {
    "exchange": "NasdaqGS",
@@ -506,9 +506,9 @@
    "instrumentType": "EQUITY",
    "longName": "Palo Alto Networks, Inc.",
    "bars": 251,
-   "first": "20251230",
-   "last": "20261229",
-   "price": 507.71
+   "first": "20251231",
+   "last": "20261230",
+   "price": 522.92
   },
   "APP": {
    "exchange": "NasdaqGS",
@@ -516,9 +516,9 @@
    "instrumentType": "EQUITY",
    "longName": "AppLovin Corporation",
    "bars": 251,
-   "first": "20251230",
-   "last": "20261229",
-   "price": 493.94
+   "first": "20251231",
+   "last": "20261230",
+   "price": 495.14
   },
   "CRWV": {
    "exchange": "NasdaqGS",
@@ -526,9 +526,9 @@
    "instrumentType": "EQUITY",
    "longName": "CoreWeave, Inc.",
    "bars": 251,
-   "first": "20251230",
-   "last": "20261229",
-   "price": 56.46
+   "first": "20251231",
+   "last": "20261230",
+   "price": 53.82
   },
   "NBIS": {
    "exchange": "NasdaqGS",
@@ -536,9 +536,9 @@
    "instrumentType": "EQUITY",
    "longName": "Nebius Group N.V.",
    "bars": 251,
-   "first": "20251230",
-   "last": "20261229",
-   "price": 91.11
+   "first": "20251231",
+   "last": "20261230",
+   "price": 88.2
   },
   "IREN": {
    "exchange": "NasdaqGS",
@@ -546,9 +546,9 @@
    "instrumentType": "EQUITY",
    "longName": "IREN Limited",
    "bars": 251,
-   "first": "20251230",
-   "last": "20261229",
-   "price": 14.12
+   "first": "20251231",
+   "last": "20261230",
+   "price": 13.04
   },
   "NOW": {
    "exchange": "NYSE",
@@ -556,9 +556,9 @@
    "instrumentType": "EQUITY",
    "longName": "ServiceNow, Inc.",
    "bars": 251,
-   "first": "20251230",
-   "last": "20261229",
-   "price": 80.25
+   "first": "20251231",
+   "last": "20261230",
+   "price": 81.02
   },
   "RKLB": {
    "exchange": "NasdaqGS",
@@ -566,9 +566,9 @@
    "instrumentType": "EQUITY",
    "longName": "Rocket Lab Corporation",
    "bars": 251,
-   "first": "20251230",
-   "last": "20261229",
-   "price": 53.67
+   "first": "20251231",
+   "last": "20261230",
+   "price": 53.46
   },
   "ASTS": {
    "exchange": "NasdaqGS",
@@ -576,9 +576,9 @@
    "instrumentType": "EQUITY",
    "longName": "AST SpaceMobile, Inc.",
    "bars": 251,
-   "first": "20251230",
-   "last": "20261229",
-   "price": 26.47
+   "first": "20251231",
+   "last": "20261230",
+   "price": 25.19
   },
   "LUNR": {
    "exchange": "NasdaqGM",
@@ -586,9 +586,9 @@
    "instrumentType": "EQUITY",
    "longName": "Intuitive Machines, Inc.",
    "bars": 251,
-   "first": "20251230",
-   "last": "20261229",
-   "price": 9.32
+   "first": "20251231",
+   "last": "20261230",
+   "price": 9.17
   },
   "JOBY": {
    "exchange": "NYSE",
@@ -596,9 +596,9 @@
    "instrumentType": "EQUITY",
    "longName": "Joby Aviation, Inc.",
    "bars": 251,
-   "first": "20251230",
-   "last": "20261229",
-   "price": 3.41
+   "first": "20251231",
+   "last": "20261230",
+   "price": 3.31
   },
   "ONDS": {
    "exchange": "NasdaqCM",
@@ -606,9 +606,9 @@
    "instrumentType": "EQUITY",
    "longName": "Ondas Inc.",
    "bars": 251,
-   "first": "20251230",
-   "last": "20261229",
-   "price": 4.98
+   "first": "20251231",
+   "last": "20261230",
+   "price": 4.89
   },
   "BA": {
    "exchange": "NYSE",
@@ -616,9 +616,9 @@
    "instrumentType": "EQUITY",
    "longName": "The Boeing Company",
    "bars": 251,
-   "first": "20251230",
-   "last": "20261229",
-   "price": 160.87
+   "first": "20251231",
+   "last": "20261230",
+   "price": 160.59
   },
   "RTX": {
    "exchange": "NYSE",
@@ -626,9 +626,9 @@
    "instrumentType": "EQUITY",
    "longName": "RTX Corporation",
    "bars": 251,
-   "first": "20251230",
-   "last": "20261229",
-   "price": 208.96
+   "first": "20251231",
+   "last": "20261230",
+   "price": 209.3
   },
   "OKLO": {
    "exchange": "NYSE",
@@ -636,9 +636,9 @@
    "instrumentType": "EQUITY",
    "longName": "Oklo Inc.",
    "bars": 251,
-   "first": "20251230",
-   "last": "20261229",
-   "price": 20.23
+   "first": "20251231",
+   "last": "20261230",
+   "price": 19.45
   },
   "SMR": {
    "exchange": "NYSE",
@@ -646,9 +646,9 @@
    "instrumentType": "EQUITY",
    "longName": "NuScale Power Corporation",
    "bars": 251,
-   "first": "20251230",
-   "last": "20261229",
-   "price": 3.0
+   "first": "20251231",
+   "last": "20261230",
+   "price": 2.85
   },
   "CEG": {
    "exchange": "NasdaqGS",
@@ -656,9 +656,9 @@
    "instrumentType": "EQUITY",
    "longName": "Constellation Energy Corporation",
    "bars": 251,
-   "first": "20251230",
-   "last": "20261229",
-   "price": 278.82
+   "first": "20251231",
+   "last": "20261230",
+   "price": 270.99
   },
   "VST": {
    "exchange": "NYSE",
@@ -666,9 +666,9 @@
    "instrumentType": "EQUITY",
    "longName": "Vistra Corp.",
    "bars": 251,
-   "first": "20251230",
-   "last": "20261229",
-   "price": 146.81
+   "first": "20251231",
+   "last": "20261230",
+   "price": 142.48
   },
   "CCJ": {
    "exchange": "NYSE",
@@ -676,9 +676,9 @@
    "instrumentType": "EQUITY",
    "longName": "Cameco Corporation",
    "bars": 251,
-   "first": "20251230",
-   "last": "20261229",
-   "price": 66.29
+   "first": "20251231",
+   "last": "20261230",
+   "price": 65.48
   },
   "RGTI": {
    "exchange": "NasdaqCM",
@@ -686,9 +686,9 @@
    "instrumentType": "EQUITY",
    "longName": "Rigetti Computing, Inc.",
    "bars": 251,
-   "first": "20251230",
-   "last": "20261229",
-   "price": 10.56
+   "first": "20251231",
+   "last": "20261230",
+   "price": 10.47
   },
   "QBTS": {
    "exchange": "NasdaqGS",
@@ -696,9 +696,9 @@
    "instrumentType": "EQUITY",
    "longName": "D-Wave Quantum Inc.",
    "bars": 251,
-   "first": "20251230",
-   "last": "20261229",
-   "price": 8.99
+   "first": "20251231",
+   "last": "20261230",
+   "price": 8.81
   },
   "HOOD": {
    "exchange": "NasdaqGS",
@@ -706,9 +706,9 @@
    "instrumentType": "EQUITY",
    "longName": "Robinhood Markets, Inc.",
    "bars": 251,
-   "first": "20251230",
-   "last": "20261229",
-   "price": 72.07
+   "first": "20251231",
+   "last": "20261230",
+   "price": 70.28
   },
   "SOFI": {
    "exchange": "NasdaqGS",
@@ -716,9 +716,9 @@
    "instrumentType": "EQUITY",
    "longName": "SoFi Technologies, Inc.",
    "bars": 251,
-   "first": "20251230",
-   "last": "20261229",
-   "price": 12.78
+   "first": "20251231",
+   "last": "20261230",
+   "price": 12.7
   },
   "PYPL": {
    "exchange": "NasdaqGS",
@@ -726,9 +726,9 @@
    "instrumentType": "EQUITY",
    "longName": "PayPal Holdings, Inc.",
    "bars": 251,
-   "first": "20251230",
-   "last": "20261229",
-   "price": 56.49
+   "first": "20251231",
+   "last": "20261230",
+   "price": 55.84
   },
   "XYZ": {
    "exchange": "NYSE",
@@ -736,9 +736,9 @@
    "instrumentType": "EQUITY",
    "longName": "Block, Inc.",
    "bars": 251,
-   "first": "20251230",
-   "last": "20261229",
-   "price": 72.64
+   "first": "20251231",
+   "last": "20261230",
+   "price": 72.49
   },
   "V": {
    "exchange": "NYSE",
@@ -746,9 +746,9 @@
    "instrumentType": "EQUITY",
    "longName": "Visa Inc.",
    "bars": 251,
-   "first": "20251230",
-   "last": "20261229",
-   "price": 446.89
+   "first": "20251231",
+   "last": "20261230",
+   "price": 443.11
   },
   "MA": {
    "exchange": "NYSE",
@@ -756,9 +756,9 @@
    "instrumentType": "EQUITY",
    "longName": "Mastercard Incorporated",
    "bars": 251,
-   "first": "20251230",
-   "last": "20261229",
-   "price": 683.18
+   "first": "20251231",
+   "last": "20261230",
+   "price": 676.52
   },
   "BRK-B": {
    "exchange": "NYSE",
@@ -766,9 +766,9 @@
    "instrumentType": "EQUITY",
    "longName": "Berkshire Hathaway Inc.",
    "bars": 251,
-   "first": "20251230",
-   "last": "20261229",
-   "price": 590.88
+   "first": "20251231",
+   "last": "20261230",
+   "price": 591.36
   },
   "NU": {
    "exchange": "NYSE",
@@ -776,9 +776,9 @@
    "instrumentType": "EQUITY",
    "longName": "Nu Holdings Ltd.",
    "bars": 251,
-   "first": "20251230",
-   "last": "20261229",
-   "price": 13.02
+   "first": "20251231",
+   "last": "20261230",
+   "price": 12.81
   },
   "BMNR": {
    "exchange": "NYSE",
@@ -786,9 +786,9 @@
    "instrumentType": "EQUITY",
    "longName": "Bitmine Immersion Technologies, Inc.",
    "bars": 251,
-   "first": "20251230",
-   "last": "20261229",
-   "price": 12.75
+   "first": "20251231",
+   "last": "20261230",
+   "price": 12.55
   },
   "LLY": {
    "exchange": "NYSE",
@@ -796,9 +796,9 @@
    "instrumentType": "EQUITY",
    "longName": "Eli Lilly and Company",
    "bars": 251,
-   "first": "20251230",
-   "last": "20261229",
-   "price": 1350.39
+   "first": "20251231",
+   "last": "20261230",
+   "price": 1339.25
   },
   "NVO": {
    "exchange": "NYSE",
@@ -806,9 +806,9 @@
    "instrumentType": "EQUITY",
    "longName": "Novo Nordisk A/S",
    "bars": 251,
-   "first": "20251230",
-   "last": "20261229",
-   "price": 40.31
+   "first": "20251231",
+   "last": "20261230",
+   "price": 39.83
   },
   "UNH": {
    "exchange": "NYSE",
@@ -816,9 +816,9 @@
    "instrumentType": "EQUITY",
    "longName": "UnitedHealth Group Incorporated",
    "bars": 251,
-   "first": "20251230",
-   "last": "20261229",
-   "price": 353.85
+   "first": "20251231",
+   "last": "20261230",
+   "price": 349.5
   },
   "JNJ": {
    "exchange": "NYSE",
@@ -826,9 +826,9 @@
    "instrumentType": "EQUITY",
    "longName": "Johnson & Johnson",
    "bars": 251,
-   "first": "20251230",
-   "last": "20261229",
-   "price": 259.8
+   "first": "20251231",
+   "last": "20261230",
+   "price": 257.93
   },
   "ABBV": {
    "exchange": "NYSE",
@@ -836,9 +836,9 @@
    "instrumentType": "EQUITY",
    "longName": "AbbVie Inc.",
    "bars": 251,
-   "first": "20251230",
-   "last": "20261229",
-   "price": 295.04
+   "first": "20251231",
+   "last": "20261230",
+   "price": 291.99
   },
   "MRNA": {
    "exchange": "NasdaqGS",
@@ -846,9 +846,9 @@
    "instrumentType": "EQUITY",
    "longName": "Moderna, Inc.",
    "bars": 251,
-   "first": "20251230",
-   "last": "20261229",
-   "price": 251.0
+   "first": "20251231",
+   "last": "20261230",
+   "price": 259.88
   },
   "TEM": {
    "exchange": "NasdaqGS",
@@ -856,9 +856,9 @@
    "instrumentType": "EQUITY",
    "longName": "Tempus AI, Inc.",
    "bars": 251,
-   "first": "20251230",
-   "last": "20261229",
-   "price": 64.84
+   "first": "20251231",
+   "last": "20261230",
+   "price": 64.75
   },
   "HIMS": {
    "exchange": "NYSE",
@@ -866,9 +866,9 @@
    "instrumentType": "EQUITY",
    "longName": "Hims & Hers Health, Inc.",
    "bars": 251,
-   "first": "20251230",
-   "last": "20261229",
-   "price": 12.6
+   "first": "20251231",
+   "last": "20261230",
+   "price": 12.29
   },
   "UBER": {
    "exchange": "NYSE",
@@ -876,9 +876,9 @@
    "instrumentType": "EQUITY",
    "longName": "Uber Technologies, Inc.",
    "bars": 251,
-   "first": "20251230",
-   "last": "20261229",
-   "price": 58.86
+   "first": "20251231",
+   "last": "20261230",
+   "price": 58.27
   },
   "SHOP": {
    "exchange": "NasdaqGS",
@@ -886,9 +886,9 @@
    "instrumentType": "EQUITY",
    "longName": "Shopify Inc.",
    "bars": 251,
-   "first": "20251230",
-   "last": "20261229",
-   "price": 177.28
+   "first": "20251231",
+   "last": "20261230",
+   "price": 176.06
   },
   "WMT": {
    "exchange": "NasdaqGS",
@@ -896,9 +896,9 @@
    "instrumentType": "EQUITY",
    "longName": "Walmart Inc.",
    "bars": 251,
-   "first": "20251230",
-   "last": "20261229",
-   "price": 124.61
+   "first": "20251231",
+   "last": "20261230",
+   "price": 123.3
   },
   "NKE": {
    "exchange": "NYSE",
@@ -906,9 +906,9 @@
    "instrumentType": "EQUITY",
    "longName": "NIKE, Inc.",
    "bars": 251,
-   "first": "20251230",
-   "last": "20261229",
-   "price": 33.42
+   "first": "20251231",
+   "last": "20261230",
+   "price": 32.47
   },
   "DIS": {
    "exchange": "NYSE",
@@ -916,9 +916,9 @@
    "instrumentType": "EQUITY",
    "longName": "The Walt Disney Company",
    "bars": 251,
-   "first": "20251230",
-   "last": "20261229",
-   "price": 135.5
+   "first": "20251231",
+   "last": "20261230",
+   "price": 134.86
   },
   "GME": {
    "exchange": "NYSE",
@@ -926,9 +926,9 @@
    "instrumentType": "EQUITY",
    "longName": "GameStop Corp.",
    "bars": 251,
-   "first": "20251230",
-   "last": "20261229",
-   "price": 21.11
+   "first": "20251231",
+   "last": "20261230",
+   "price": 20.91
   },
   "AMC": {
    "exchange": "NYSE",
@@ -936,9 +936,9 @@
    "instrumentType": "EQUITY",
    "longName": "AMC Entertainment Holdings, Inc.",
    "bars": 251,
-   "first": "20251230",
-   "last": "20261229",
-   "price": 3.8
+   "first": "20251231",
+   "last": "20261230",
+   "price": 3.73
   },
   "RDDT": {
    "exchange": "NYSE",
@@ -946,9 +946,9 @@
    "instrumentType": "EQUITY",
    "longName": "Reddit, Inc.",
    "bars": 251,
-   "first": "20251230",
-   "last": "20261229",
-   "price": 107.67
+   "first": "20251231",
+   "last": "20261230",
+   "price": 107.59
   },
   "RIVN": {
    "exchange": "NasdaqGS",
@@ -956,9 +956,9 @@
    "instrumentType": "EQUITY",
    "longName": "Rivian Automotive, Inc.",
    "bars": 251,
-   "first": "20251230",
-   "last": "20261229",
-   "price": 12.8
+   "first": "20251231",
+   "last": "20261230",
+   "price": 12.73
   },
   "NIO": {
    "exchange": "NYSE",
@@ -966,9 +966,9 @@
    "instrumentType": "EQUITY",
    "longName": "NIO Inc.",
    "bars": 251,
-   "first": "20251230",
-   "last": "20261229",
-   "price": 2.53
+   "first": "20251231",
+   "last": "20261230",
+   "price": 2.5
   },
   "CRCL": {
    "exchange": "NYSE",
@@ -976,9 +976,9 @@
    "instrumentType": "EQUITY",
    "longName": "Circle Internet Group",
    "bars": 251,
-   "first": "20251230",
-   "last": "20261229",
-   "price": 45.03
+   "first": "20251231",
+   "last": "20261230",
+   "price": 43.38
   },
   "MP": {
    "exchange": "NYSE",
@@ -986,9 +986,9 @@
    "instrumentType": "EQUITY",
    "longName": "MP Materials Corp.",
    "bars": 251,
-   "first": "20251230",
-   "last": "20261229",
-   "price": 42.77
+   "first": "20251231",
+   "last": "20261230",
+   "price": 42.05
   },
   "USAR": {
    "exchange": "NasdaqGM",
@@ -996,9 +996,9 @@
    "instrumentType": "EQUITY",
    "longName": "USA Rare Earth, Inc.",
    "bars": 251,
-   "first": "20251230",
-   "last": "20261229",
-   "price": 7.24
+   "first": "20251231",
+   "last": "20261230",
+   "price": 6.63
   },
   "QUBT": {
    "exchange": "NasdaqCM",
@@ -1006,9 +1006,9 @@
    "instrumentType": "EQUITY",
    "longName": "Quantum Computing Inc.",
    "bars": 251,
-   "first": "20251230",
-   "last": "20261229",
-   "price": 5.32
+   "first": "20251231",
+   "last": "20261230",
+   "price": 5.3
   },
   "RDW": {
    "exchange": "NYSE",
@@ -1016,9 +1016,9 @@
    "instrumentType": "EQUITY",
    "longName": "Redwire Corporation",
    "bars": 251,
-   "first": "20251230",
-   "last": "20261229",
-   "price": 6.14
+   "first": "20251231",
+   "last": "20261230",
+   "price": 6.07
   },
   "DXYZ": {
    "exchange": "NYSE",
@@ -1026,9 +1026,9 @@
    "instrumentType": "EQUITY",
    "longName": "Destiny Tech100 Inc.",
    "bars": 251,
-   "first": "20251230",
-   "last": "20261229",
-   "price": 24.76
+   "first": "20251231",
+   "last": "20261230",
+   "price": 24.75
   },
   "LMT": {
    "exchange": "NYSE",
@@ -1036,9 +1036,9 @@
    "instrumentType": "EQUITY",
    "longName": "Lockheed Martin Corporation",
    "bars": 251,
-   "first": "20251230",
-   "last": "20261229",
-   "price": 627.32
+   "first": "20251231",
+   "last": "20261230",
+   "price": 634.31
   },
   "NET": {
    "exchange": "NYSE",
@@ -1046,9 +1046,9 @@
    "instrumentType": "EQUITY",
    "longName": "Cloudflare, Inc.",
    "bars": 251,
-   "first": "20251230",
-   "last": "20261229",
-   "price": 397.54
+   "first": "20251231",
+   "last": "20261230",
+   "price": 417.01
   },
   "DDOG": {
    "exchange": "NasdaqGS",
@@ -1056,9 +1056,9 @@
    "instrumentType": "EQUITY",
    "longName": "Datadog, Inc.",
    "bars": 251,
-   "first": "20251230",
-   "last": "20261229",
-   "price": 195.04
+   "first": "20251231",
+   "last": "20261230",
+   "price": 202.44
   },
   "IBM": {
    "exchange": "NYSE",
@@ -1066,9 +1066,9 @@
    "instrumentType": "EQUITY",
    "longName": "International Business Machines Corporation",
    "bars": 251,
-   "first": "20251230",
-   "last": "20261229",
-   "price": 284.51
+   "first": "20251231",
+   "last": "20261230",
+   "price": 285.59
   },
   "SNOW": {
    "exchange": "NYSE",
@@ -1076,9 +1076,9 @@
    "instrumentType": "EQUITY",
    "longName": "Snowflake Inc.",
    "bars": 251,
-   "first": "20251230",
-   "last": "20261229",
-   "price": 303.62
+   "first": "20251231",
+   "last": "20261230",
+   "price": 306.89
   },
   "AI": {
    "exchange": "NYSE",
@@ -1086,9 +1086,9 @@
    "instrumentType": "EQUITY",
    "longName": "C3.ai, Inc.",
    "bars": 251,
-   "first": "20251230",
-   "last": "20261229",
-   "price": 4.84
+   "first": "20251231",
+   "last": "20261230",
+   "price": 4.77
   },
   "CRM": {
    "exchange": "NYSE",
@@ -1096,9 +1096,9 @@
    "instrumentType": "EQUITY",
    "longName": "Salesforce, Inc.",
    "bars": 251,
-   "first": "20251230",
-   "last": "20261229",
-   "price": 156.29
+   "first": "20251231",
+   "last": "20261230",
+   "price": 152.95
   },
   "OKTA": {
    "exchange": "NasdaqGS",
@@ -1106,9 +1106,9 @@
    "instrumentType": "EQUITY",
    "longName": "Okta, Inc.",
    "bars": 251,
-   "first": "20251230",
-   "last": "20261229",
-   "price": 242.5
+   "first": "20251231",
+   "last": "20261230",
+   "price": 254.05
   },
   "GLW": {
    "exchange": "NYSE",
@@ -1116,9 +1116,9 @@
    "instrumentType": "EQUITY",
    "longName": "Corning Incorporated",
    "bars": 251,
-   "first": "20251230",
-   "last": "20261229",
-   "price": 105.91
+   "first": "20251231",
+   "last": "20261230",
+   "price": 104.44
   },
   "WDC": {
    "exchange": "NasdaqGS",
@@ -1126,9 +1126,9 @@
    "instrumentType": "EQUITY",
    "longName": "Western Digital Corporation",
    "bars": 251,
-   "first": "20251230",
-   "last": "20261229",
-   "price": 350.88
+   "first": "20251231",
+   "last": "20261230",
+   "price": 352.82
   },
   "LRCX": {
    "exchange": "NasdaqGS",
@@ -1136,9 +1136,9 @@
    "instrumentType": "EQUITY",
    "longName": "Lam Research Corporation",
    "bars": 251,
-   "first": "20251230",
-   "last": "20261229",
-   "price": 181.22
+   "first": "20251231",
+   "last": "20261230",
+   "price": 175.84
   },
   "KLAC": {
    "exchange": "NasdaqGS",
@@ -1146,9 +1146,9 @@
    "instrumentType": "EQUITY",
    "longName": "KLA Corporation",
    "bars": 251,
-   "first": "20251230",
-   "last": "20261229",
-   "price": 139.43
+   "first": "20251231",
+   "last": "20261230",
+   "price": 137.29
   },
   "ANET": {
    "exchange": "NYSE",
@@ -1156,9 +1156,9 @@
    "instrumentType": "EQUITY",
    "longName": "Arista Networks, Inc.",
    "bars": 251,
-   "first": "20251230",
-   "last": "20261229",
-   "price": 232.72
+   "first": "20251231",
+   "last": "20261230",
+   "price": 233.24
   },
   "DELL": {
    "exchange": "NYSE",
@@ -1166,9 +1166,9 @@
    "instrumentType": "EQUITY",
    "longName": "Dell Technologies Inc.",
    "bars": 251,
-   "first": "20251230",
-   "last": "20261229",
-   "price": 357.18
+   "first": "20251231",
+   "last": "20261230",
+   "price": 359.36
   },
   "ALAB": {
    "exchange": "NasdaqGS",
@@ -1176,9 +1176,9 @@
    "instrumentType": "EQUITY",
    "longName": "Astera Labs, Inc.",
    "bars": 251,
-   "first": "20251230",
-   "last": "20261229",
-   "price": 197.75
+   "first": "20251231",
+   "last": "20261230",
+   "price": 195.03
   },
   "CRDO": {
    "exchange": "NasdaqGS",
@@ -1186,9 +1186,9 @@
    "instrumentType": "EQUITY",
    "longName": "Credo Technology Group Holding Ltd",
    "bars": 251,
-   "first": "20251230",
-   "last": "20261229",
-   "price": 89.53
+   "first": "20251231",
+   "last": "20261230",
+   "price": 88.23
   },
   "APLD": {
    "exchange": "NasdaqGS",
@@ -1196,9 +1196,9 @@
    "instrumentType": "EQUITY",
    "longName": "Applied Digital Corporation",
    "bars": 251,
-   "first": "20251230",
-   "last": "20261229",
-   "price": 11.69
+   "first": "20251231",
+   "last": "20261230",
+   "price": 10.94
   },
   "AVAV": {
    "exchange": "NasdaqGS",
@@ -1206,9 +1206,9 @@
    "instrumentType": "EQUITY",
    "longName": "AeroVironment, Inc.",
    "bars": 251,
-   "first": "20251230",
-   "last": "20261229",
-   "price": 128.23
+   "first": "20251231",
+   "last": "20261230",
+   "price": 128.67
   },
   "KTOS": {
    "exchange": "NasdaqGS",
@@ -1216,9 +1216,9 @@
    "instrumentType": "EQUITY",
    "longName": "Kratos Defense & Security Solutions, Inc.",
    "bars": 251,
-   "first": "20251230",
-   "last": "20261229",
-   "price": 32.145
+   "first": "20251231",
+   "last": "20261230",
+   "price": 32.31
   },
   "PFE": {
    "exchange": "NYSE",
@@ -1226,9 +1226,9 @@
    "instrumentType": "EQUITY",
    "longName": "Pfizer Inc.",
    "bars": 251,
-   "first": "20251230",
-   "last": "20261229",
-   "price": 26.67
+   "first": "20251231",
+   "last": "20261230",
+   "price": 26.55
   },
   "RXRX": {
    "exchange": "NasdaqGS",
@@ -1236,9 +1236,9 @@
    "instrumentType": "EQUITY",
    "longName": "Recursion Pharmaceuticals, Inc.",
    "bars": 251,
-   "first": "20251230",
-   "last": "20261229",
-   "price": 3.03
+   "first": "20251231",
+   "last": "20261230",
+   "price": 2.93
   },
   "ABNB": {
    "exchange": "NasdaqGS",
@@ -1246,9 +1246,9 @@
    "instrumentType": "EQUITY",
    "longName": "Airbnb, Inc.",
    "bars": 251,
-   "first": "20251230",
-   "last": "20261229",
-   "price": 182.12
+   "first": "20251231",
+   "last": "20261230",
+   "price": 181.71
   },
   "HD": {
    "exchange": "NYSE",
@@ -1256,9 +1256,9 @@
    "instrumentType": "EQUITY",
    "longName": "The Home Depot, Inc.",
    "bars": 251,
-   "first": "20251230",
-   "last": "20261229",
-   "price": 330.36
+   "first": "20251231",
+   "last": "20261230",
+   "price": 324.49
   },
   "MCD": {
    "exchange": "NYSE",
@@ -1266,9 +1266,9 @@
    "instrumentType": "EQUITY",
    "longName": "McDonald's Corporation",
    "bars": 251,
-   "first": "20251230",
-   "last": "20261229",
-   "price": 290.14
+   "first": "20251231",
+   "last": "20261230",
+   "price": 288.72
   },
   "SBUX": {
    "exchange": "NasdaqGS",
@@ -1276,9 +1276,9 @@
    "instrumentType": "EQUITY",
    "longName": "Starbucks Corporation",
    "bars": 251,
-   "first": "20251230",
-   "last": "20261229",
-   "price": 107.82
+   "first": "20251231",
+   "last": "20261230",
+   "price": 107.37
   },
   "KO": {
    "exchange": "NYSE",
@@ -1286,9 +1286,9 @@
    "instrumentType": "EQUITY",
    "longName": "The Coca-Cola Company",
    "bars": 251,
-   "first": "20251230",
-   "last": "20261229",
-   "price": 94.7
+   "first": "20251231",
+   "last": "20261230",
+   "price": 94.11
   },
   "LCID": {
    "exchange": "NasdaqGS",
@@ -1296,9 +1296,9 @@
    "instrumentType": "EQUITY",
    "longName": "Lucid Group, Inc.",
    "bars": 251,
-   "first": "20251230",
-   "last": "20261229",
-   "price": 2.82
+   "first": "20251231",
+   "last": "20261230",
+   "price": 2.69
   },
   "F": {
    "exchange": "NYSE",
@@ -1306,9 +1306,9 @@
    "instrumentType": "EQUITY",
    "longName": "Ford Motor Company",
    "bars": 251,
-   "first": "20251230",
-   "last": "20261229",
-   "price": 12.52
+   "first": "20251231",
+   "last": "20261230",
+   "price": 12.43
   },
   "MARA": {
    "exchange": "NasdaqCM",
@@ -1316,9 +1316,9 @@
    "instrumentType": "EQUITY",
    "longName": "MARA Holdings, Inc.",
    "bars": 251,
-   "first": "20251230",
-   "last": "20261229",
-   "price": 4.74
+   "first": "20251231",
+   "last": "20261230",
+   "price": 4.47
   },
   "RIOT": {
    "exchange": "NasdaqCM",
@@ -1326,9 +1326,9 @@
    "instrumentType": "EQUITY",
    "longName": "Riot Platforms, Inc.",
    "bars": 251,
-   "first": "20251230",
-   "last": "20261229",
-   "price": 17.81
+   "first": "20251231",
+   "last": "20261230",
+   "price": 17.0
   },
   "AFRM": {
    "exchange": "NasdaqGS",
@@ -1336,9 +1336,9 @@
    "instrumentType": "EQUITY",
    "longName": "Affirm Holdings, Inc.",
    "bars": 251,
-   "first": "20251230",
-   "last": "20261229",
-   "price": 66.86
+   "first": "20251231",
+   "last": "20261230",
+   "price": 66.08
   },
   "AXP": {
    "exchange": "NYSE",
@@ -1346,9 +1346,9 @@
    "instrumentType": "EQUITY",
    "longName": "American Express Company",
    "bars": 251,
-   "first": "20251230",
-   "last": "20261229",
-   "price": 305.86
+   "first": "20251231",
+   "last": "20261230",
+   "price": 301.47
   },
   "BAC": {
    "exchange": "NYSE",
@@ -1356,9 +1356,9 @@
    "instrumentType": "EQUITY",
    "longName": "Bank of America Corporation",
    "bars": 251,
-   "first": "20251230",
-   "last": "20261229",
-   "price": 47.19
+   "first": "20251231",
+   "last": "20261230",
+   "price": 46.7
   },
   "SNAP": {
    "exchange": "NYSE",
@@ -1366,9 +1366,9 @@
    "instrumentType": "EQUITY",
    "longName": "Snap Inc.",
    "bars": 251,
-   "first": "20251230",
-   "last": "20261229",
-   "price": 5.58
+   "first": "20251231",
+   "last": "20261230",
+   "price": 5.9
   },
   "GRAB": {
    "exchange": "NasdaqGS",
@@ -1376,9 +1376,9 @@
    "instrumentType": "EQUITY",
    "longName": "Grab Holdings Limited",
    "bars": 251,
-   "first": "20251230",
-   "last": "20261229",
-   "price": 2.67
+   "first": "20251231",
+   "last": "20261230",
+   "price": 2.61
   },
   "AAL": {
    "exchange": "NasdaqGS",
@@ -1386,9 +1386,9 @@
    "instrumentType": "EQUITY",
    "longName": "American Airlines Group Inc.",
    "bars": 251,
-   "first": "20251230",
-   "last": "20261229",
-   "price": 12.17
+   "first": "20251231",
+   "last": "20261230",
+   "price": 12.37
   },
   "MO": {
    "exchange": "NYSE",
@@ -1396,9 +1396,9 @@
    "instrumentType": "EQUITY",
    "longName": "Altria Group, Inc.",
    "bars": 251,
-   "first": "20251230",
-   "last": "20261229",
-   "price": 77.78
+   "first": "20251231",
+   "last": "20261230",
+   "price": 77.26
   },
   "PEP": {
    "exchange": "NasdaqGS",
@@ -1406,9 +1406,9 @@
    "instrumentType": "EQUITY",
    "longName": "PepsiCo, Inc.",
    "bars": 251,
-   "first": "20251230",
-   "last": "20261229",
-   "price": 141.85
+   "first": "20251231",
+   "last": "20261230",
+   "price": 138.78
   },
   "XOM": {
    "exchange": "NYSE",
@@ -1416,9 +1416,9 @@
    "instrumentType": "EQUITY",
    "longName": "ExxonMobil Holdings Corporation",
    "bars": 251,
-   "first": "20251230",
-   "last": "20261229",
-   "price": 162.84
+   "first": "20251231",
+   "last": "20261230",
+   "price": 161.81
   },
   "CVX": {
    "exchange": "NYSE",
@@ -1426,9 +1426,9 @@
    "instrumentType": "EQUITY",
    "longName": "Chevron Corporation",
    "bars": 251,
-   "first": "20251230",
-   "last": "20261229",
-   "price": 215.13
+   "first": "20251231",
+   "last": "20261230",
+   "price": 213.12
   },
   "BP": {
    "exchange": "NYSE",
@@ -1436,9 +1436,9 @@
    "instrumentType": "EQUITY",
    "longName": "BP p.l.c.",
    "bars": 251,
-   "first": "20251230",
-   "last": "20261229",
-   "price": 44.27
+   "first": "20251231",
+   "last": "20261230",
+   "price": 44.06
   },
   "T": {
    "exchange": "NYSE",
@@ -1446,9 +1446,9 @@
    "instrumentType": "EQUITY",
    "longName": "AT&T Inc.",
    "bars": 251,
-   "first": "20251230",
-   "last": "20261229",
-   "price": 24.41
+   "first": "20251231",
+   "last": "20261230",
+   "price": 24.21
   },
   "VZ": {
    "exchange": "NYSE",
@@ -1456,9 +1456,9 @@
    "instrumentType": "EQUITY",
    "longName": "Verizon Communications Inc.",
    "bars": 251,
-   "first": "20251230",
-   "last": "20261229",
-   "price": 51.45
+   "first": "20251231",
+   "last": "20261230",
+   "price": 51.23
   },
   "CSCO": {
    "exchange": "NasdaqGS",
@@ -1466,9 +1466,9 @@
    "instrumentType": "EQUITY",
    "longName": "Cisco Systems, Inc.",
    "bars": 251,
-   "first": "20251230",
-   "last": "20261229",
-   "price": 134.95
+   "first": "20251231",
+   "last": "20261230",
+   "price": 137.38
   },
   "NOK": {
    "exchange": "NYSE",
@@ -1476,9 +1476,9 @@
    "instrumentType": "EQUITY",
    "longName": "Nokia Oyj",
    "bars": 251,
-   "first": "20251230",
-   "last": "20261229",
-   "price": 8.24
+   "first": "20251231",
+   "last": "20261230",
+   "price": 8.26
   },
   "STLA": {
    "exchange": "NYSE",
@@ -1486,9 +1486,9 @@
    "instrumentType": "EQUITY",
    "longName": "Stellantis N.V.",
    "bars": 251,
-   "first": "20251230",
-   "last": "20261229",
-   "price": 3.1
+   "first": "20251231",
+   "last": "20261230",
+   "price": 3.03
   },
   "SKYD": {
    "exchange": "NYSE",
@@ -1496,9 +1496,9 @@
    "instrumentType": "EQUITY",
    "longName": "Skydance Corporation",
    "bars": 251,
-   "first": "20251230",
-   "last": "20261229",
-   "price": 8.68
+   "first": "20251231",
+   "last": "20261230",
+   "price": 8.13
   },
   "PURR": {
    "exchange": "NasdaqCM",
@@ -1506,9 +1506,9 @@
    "instrumentType": "EQUITY",
    "longName": "Hyperliquid Strategies Inc.",
    "bars": 251,
-   "first": "20251230",
-   "last": "20261229",
-   "price": 7.47
+   "first": "20251231",
+   "last": "20261230",
+   "price": 7.65
   },
   "QXO": {
    "exchange": "NYSE",
@@ -1516,9 +1516,9 @@
    "instrumentType": "EQUITY",
    "longName": "QXO, Inc.",
    "bars": 251,
-   "first": "20251230",
-   "last": "20261229",
-   "price": 10.75
+   "first": "20251231",
+   "last": "20261230",
+   "price": 10.21
   },
   "BLK": {
    "exchange": "NYSE",
@@ -1526,9 +1526,9 @@
    "instrumentType": "EQUITY",
    "longName": "BlackRock, Inc.",
    "bars": 251,
-   "first": "20251230",
-   "last": "20261229",
-   "price": 1138.94
+   "first": "20251231",
+   "last": "20261230",
+   "price": 1121.94
   },
   "GS": {
    "exchange": "NYSE",
@@ -1536,9 +1536,9 @@
    "instrumentType": "EQUITY",
    "longName": "The Goldman Sachs Group, Inc.",
    "bars": 251,
-   "first": "20251230",
-   "last": "20261229",
-   "price": 813.62
+   "first": "20251231",
+   "last": "20261230",
+   "price": 803.22
   },
   "SCHW": {
    "exchange": "NYSE",
@@ -1546,9 +1546,9 @@
    "instrumentType": "EQUITY",
    "longName": "The Charles Schwab Corporation",
    "bars": 251,
-   "first": "20251230",
-   "last": "20261229",
-   "price": 94.92
+   "first": "20251231",
+   "last": "20261230",
+   "price": 93.47
   },
   "WULF": {
    "exchange": "NasdaqCM",
@@ -1556,9 +1556,9 @@
    "instrumentType": "EQUITY",
    "longName": "TeraWulf Inc.",
    "bars": 251,
-   "first": "20251230",
-   "last": "20261229",
-   "price": 10.61
+   "first": "20251231",
+   "last": "20261230",
+   "price": 9.79
   },
   "CIFR": {
    "exchange": "NasdaqGS",
@@ -1566,9 +1566,9 @@
    "instrumentType": "EQUITY",
    "longName": "Cipher Digital Inc.",
    "bars": 251,
-   "first": "20251230",
-   "last": "20261229",
-   "price": 6.85
+   "first": "20251231",
+   "last": "20261230",
+   "price": 6.41
   },
   "GLXY": {
    "exchange": "NasdaqGS",
@@ -1576,9 +1576,9 @@
    "instrumentType": "EQUITY",
    "longName": "Galaxy Digital",
    "bars": 251,
-   "first": "20251230",
-   "last": "20261229",
-   "price": 9.98
+   "first": "20251231",
+   "last": "20261230",
+   "price": 9.4
   },
   "HUT": {
    "exchange": "NasdaqGS",
@@ -1586,9 +1586,9 @@
    "instrumentType": "EQUITY",
    "longName": "Hut 8 Corp.",
    "bars": 251,
-   "first": "20251230",
-   "last": "20261229",
-   "price": 57.48
+   "first": "20251231",
+   "last": "20261230",
+   "price": 53.35
   },
   "CLSK": {
    "exchange": "NasdaqCM",
@@ -1596,9 +1596,9 @@
    "instrumentType": "EQUITY",
    "longName": "CleanSpark, Inc.",
    "bars": 251,
-   "first": "20251230",
-   "last": "20261229",
-   "price": 5.1
+   "first": "20251231",
+   "last": "20261230",
+   "price": 4.74
   },
   "NNE": {
    "exchange": "NasdaqCM",
@@ -1606,9 +1606,9 @@
    "instrumentType": "EQUITY",
    "longName": "NANO Nuclear Energy Inc.",
    "bars": 251,
-   "first": "20251230",
-   "last": "20261229",
-   "price": 7.8
+   "first": "20251231",
+   "last": "20261230",
+   "price": 7.53
   },
   "LEU": {
    "exchange": "NYSE",
@@ -1616,9 +1616,9 @@
    "instrumentType": "EQUITY",
    "longName": "Centrus Energy Corp.",
    "bars": 251,
-   "first": "20251230",
-   "last": "20261229",
-   "price": 78.14
+   "first": "20251231",
+   "last": "20261230",
+   "price": 76.7
   },
   "UEC": {
    "exchange": "NYSE American",
@@ -1626,9 +1626,9 @@
    "instrumentType": "EQUITY",
    "longName": "Uranium Energy Corp.",
    "bars": 251,
-   "first": "20251230",
-   "last": "20261229",
-   "price": 5.77
+   "first": "20251231",
+   "last": "20261230",
+   "price": 5.48
   },
   "BWXT": {
    "exchange": "NYSE",
@@ -1636,9 +1636,9 @@
    "instrumentType": "EQUITY",
    "longName": "BWX Technologies, Inc.",
    "bars": 251,
-   "first": "20251230",
-   "last": "20261229",
-   "price": 139.17
+   "first": "20251231",
+   "last": "20261230",
+   "price": 136.92
   },
   "TLN": {
    "exchange": "NasdaqGS",
@@ -1646,9 +1646,9 @@
    "instrumentType": "EQUITY",
    "longName": "Talen Energy Corporation",
    "bars": 251,
-   "first": "20251230",
-   "last": "20261229",
-   "price": 445.02
+   "first": "20251231",
+   "last": "20261230",
+   "price": 437.03
   },
   "NRG": {
    "exchange": "NYSE",
@@ -1656,9 +1656,9 @@
    "instrumentType": "EQUITY",
    "longName": "NRG Energy, Inc.",
    "bars": 251,
-   "first": "20251230",
-   "last": "20261229",
-   "price": 107.61
+   "first": "20251231",
+   "last": "20261230",
+   "price": 106.74
   },
   "EOSE": {
    "exchange": "NasdaqCM",
@@ -1666,9 +1666,9 @@
    "instrumentType": "EQUITY",
    "longName": "Eos Energy Enterprises, Inc.",
    "bars": 251,
-   "first": "20251230",
-   "last": "20261229",
-   "price": 1.78
+   "first": "20251231",
+   "last": "20261230",
+   "price": 1.67
   },
   "PL": {
    "exchange": "NYSE",
@@ -1676,9 +1676,9 @@
    "instrumentType": "EQUITY",
    "longName": "Planet Labs PBC",
    "bars": 251,
-   "first": "20251230",
-   "last": "20261229",
-   "price": 11.9
+   "first": "20251231",
+   "last": "20261230",
+   "price": 11.64
   },
   "ACHR": {
    "exchange": "NYSE",
@@ -1686,9 +1686,9 @@
    "instrumentType": "EQUITY",
    "longName": "Archer Aviation Inc.",
    "bars": 251,
-   "first": "20251230",
-   "last": "20261229",
-   "price": 2.86
+   "first": "20251231",
+   "last": "20261230",
+   "price": 2.73
   },
   "ISRG": {
    "exchange": "NasdaqGS",
@@ -1696,9 +1696,9 @@
    "instrumentType": "EQUITY",
    "longName": "Intuitive Surgical, Inc.",
    "bars": 251,
-   "first": "20251230",
-   "last": "20261229",
-   "price": 432.49
+   "first": "20251231",
+   "last": "20261230",
+   "price": 429.76
   },
   "VRTX": {
    "exchange": "NasdaqGS",
@@ -1706,9 +1706,9 @@
    "instrumentType": "EQUITY",
    "longName": "Vertex Pharmaceuticals Incorporated",
    "bars": 251,
-   "first": "20251230",
-   "last": "20261229",
-   "price": 522.24
+   "first": "20251231",
+   "last": "20261230",
+   "price": 513.85
   },
   "REGN": {
    "exchange": "NasdaqGS",
@@ -1716,9 +1716,9 @@
    "instrumentType": "EQUITY",
    "longName": "Regeneron Pharmaceuticals, Inc.",
    "bars": 251,
-   "first": "20251230",
-   "last": "20261229",
-   "price": 1048.05
+   "first": "20251231",
+   "last": "20261230",
+   "price": 1038.25
   },
   "TMO": {
    "exchange": "NYSE",
@@ -1726,9 +1726,9 @@
    "instrumentType": "EQUITY",
    "longName": "Thermo Fisher Scientific Inc.",
    "bars": 251,
-   "first": "20251230",
-   "last": "20261229",
-   "price": 729.65
+   "first": "20251231",
+   "last": "20261230",
+   "price": 724.79
   },
   "ADP": {
    "exchange": "NasdaqGS",
@@ -1736,9 +1736,9 @@
    "instrumentType": "EQUITY",
    "longName": "Automatic Data Processing, Inc.",
    "bars": 251,
-   "first": "20251230",
-   "last": "20261229",
-   "price": 321.36
+   "first": "20251231",
+   "last": "20261230",
+   "price": 321.51
   },
   "C": {
    "exchange": "NYSE",
@@ -1746,9 +1746,9 @@
    "instrumentType": "EQUITY",
    "longName": "Citigroup Inc.",
    "bars": 251,
-   "first": "20251230",
-   "last": "20261229",
-   "price": 111.68
+   "first": "20251231",
+   "last": "20261230",
+   "price": 110.65
   },
   "WFC": {
    "exchange": "NYSE",
@@ -1756,9 +1756,9 @@
    "instrumentType": "EQUITY",
    "longName": "Wells Fargo & Company",
    "bars": 251,
-   "first": "20251230",
-   "last": "20261229",
-   "price": 79.33
+   "first": "20251231",
+   "last": "20261230",
+   "price": 78.48
   },
   "LIN": {
    "exchange": "NasdaqGS",
@@ -1766,9 +1766,9 @@
    "instrumentType": "EQUITY",
    "longName": "Linde plc",
    "bars": 251,
-   "first": "20251230",
-   "last": "20261229",
-   "price": 511.96
+   "first": "20251231",
+   "last": "20261230",
+   "price": 506.27
   },
   "CVNA": {
    "exchange": "NYSE",
@@ -1776,9 +1776,9 @@
    "instrumentType": "EQUITY",
    "longName": "Carvana Co.",
    "bars": 251,
-   "first": "20251230",
-   "last": "20261229",
-   "price": 79.76
+   "first": "20251231",
+   "last": "20261230",
+   "price": 78.02
   },
   "ALNY": {
    "exchange": "NasdaqGS",
@@ -1786,9 +1786,9 @@
    "instrumentType": "EQUITY",
    "longName": "Alnylam Pharmaceuticals, Inc.",
    "bars": 251,
-   "first": "20251230",
-   "last": "20261229",
-   "price": 172.14
+   "first": "20251231",
+   "last": "20261230",
+   "price": 172.91
   },
   "FIX": {
    "exchange": "NYSE",
@@ -1796,59 +1796,59 @@
    "instrumentType": "EQUITY",
    "longName": "Comfort Systems USA, Inc.",
    "bars": 251,
-   "first": "20251230",
-   "last": "20261229",
-   "price": 1183.71
+   "first": "20251231",
+   "last": "20261230",
+   "price": 1174.53
   },
   "^DJI": {
    "exchange": "DJI",
    "currency": "USD",
    "instrumentType": "INDEX",
    "longName": "Dow Jones Industrial Average",
-   "bars": 314,
+   "bars": 315,
    "first": "20250930",
-   "last": "20261229",
-   "price": 50455.94
+   "last": "20261230",
+   "price": 49962.51
   },
   "^GSPC": {
    "exchange": "SNP",
    "currency": "USD",
    "instrumentType": "INDEX",
    "longName": "S&P 500",
-   "bars": 314,
+   "bars": 315,
    "first": "20250930",
-   "last": "20261229",
-   "price": 7393.4
+   "last": "20261230",
+   "price": 7331.44
   },
   "^IXIC": {
    "exchange": "Nasdaq GIDS",
    "currency": "USD",
    "instrumentType": "INDEX",
    "longName": "NASDAQ Composite",
-   "bars": 314,
+   "bars": 315,
    "first": "20250930",
-   "last": "20261229",
-   "price": 24936.332
+   "last": "20261230",
+   "price": 24729.818
   },
   "^NDX": {
    "exchange": "Nasdaq GIDS",
    "currency": "USD",
    "instrumentType": "INDEX",
    "longName": "NASDAQ-100",
-   "bars": 314,
+   "bars": 315,
    "first": "20250930",
-   "last": "20261229",
-   "price": 27755.77
+   "last": "20261230",
+   "price": 27555.184
   },
   "^SOX": {
    "exchange": "Nasdaq GIDS",
    "currency": "USD",
    "instrumentType": "INDEX",
    "longName": "PHLX Semiconductor",
-   "bars": 314,
+   "bars": 315,
    "first": "20250930",
-   "last": "20261229",
-   "price": 9634.797
+   "last": "20261230",
+   "price": 9491.351
   }
  },
  "tickers": {
@@ -1858,8 +1858,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 251,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-30",
    "benchmark": "^IXIC",
    "invert": false,
    "fundamentals": true
@@ -1870,8 +1870,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 251,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-30",
    "benchmark": "^IXIC",
    "invert": false,
    "fundamentals": true
@@ -1882,8 +1882,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 251,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-30",
    "benchmark": "^IXIC",
    "invert": false,
    "fundamentals": true
@@ -1894,8 +1894,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 251,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-30",
    "benchmark": "^GSPC",
    "invert": false,
    "fundamentals": true
@@ -1906,8 +1906,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 251,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-30",
    "benchmark": "^IXIC",
    "invert": false,
    "fundamentals": true
@@ -1918,8 +1918,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 251,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-30",
    "benchmark": "^IXIC",
    "invert": false,
    "fundamentals": true
@@ -1929,9 +1929,9 @@
    "group": "ai",
    "kind": "stock",
    "status": "new_listing",
-   "history_days": 27,
+   "history_days": 28,
    "first_date": "2026-11-19",
-   "last_date": "2026-12-29",
+   "last_date": "2026-12-30",
    "benchmark": "^IXIC",
    "invert": false,
    "fundamentals": true
@@ -1941,9 +1941,9 @@
    "group": "ai",
    "kind": "stock",
    "status": "ok",
-   "history_days": 120,
+   "history_days": 121,
    "first_date": "2026-07-10",
-   "last_date": "2026-12-29",
+   "last_date": "2026-12-30",
    "benchmark": "^IXIC",
    "invert": false,
    "fundamentals": true
@@ -1954,8 +1954,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 251,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-30",
    "benchmark": "^IXIC",
    "invert": false,
    "fundamentals": true
@@ -1966,8 +1966,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 251,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-30",
    "benchmark": "^IXIC",
    "invert": false,
    "fundamentals": true
@@ -1978,8 +1978,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 251,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-30",
    "benchmark": "^IXIC",
    "invert": false,
    "fundamentals": true
@@ -1990,8 +1990,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 251,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-30",
    "benchmark": "^IXIC",
    "invert": false,
    "fundamentals": true
@@ -2002,8 +2002,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 251,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-30",
    "benchmark": "^IXIC",
    "invert": false,
    "fundamentals": true
@@ -2014,8 +2014,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 251,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-30",
    "benchmark": "^IXIC",
    "invert": false,
    "fundamentals": true
@@ -2026,8 +2026,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 251,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-30",
    "benchmark": "^IXIC",
    "invert": false,
    "fundamentals": true
@@ -2038,8 +2038,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 251,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-30",
    "benchmark": "^IXIC",
    "invert": false,
    "fundamentals": true
@@ -2050,8 +2050,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 251,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-30",
    "benchmark": "^IXIC",
    "invert": false,
    "fundamentals": true
@@ -2062,8 +2062,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 251,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-30",
    "benchmark": "^IXIC",
    "invert": false,
    "fundamentals": true
@@ -2074,8 +2074,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 251,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-30",
    "benchmark": "^IXIC",
    "invert": false,
    "fundamentals": true
@@ -2086,8 +2086,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 251,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-30",
    "benchmark": "^IXIC",
    "invert": false,
    "fundamentals": true
@@ -2098,8 +2098,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 251,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-30",
    "benchmark": "^GSPC",
    "invert": false,
    "fundamentals": true
@@ -2109,9 +2109,9 @@
    "group": "big",
    "kind": "stock",
    "status": "ok",
-   "history_days": 138,
+   "history_days": 139,
    "first_date": "2026-06-12",
-   "last_date": "2026-12-29",
+   "last_date": "2026-12-30",
    "benchmark": "^IXIC",
    "invert": false,
    "fundamentals": true
@@ -2122,8 +2122,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 251,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-30",
    "benchmark": "^GSPC",
    "invert": false,
    "fundamentals": true
@@ -2134,8 +2134,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 251,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-30",
    "benchmark": "^IXIC",
    "invert": false,
    "fundamentals": true
@@ -2146,8 +2146,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 251,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-30",
    "benchmark": "^GSPC",
    "invert": false,
    "fundamentals": true
@@ -2158,8 +2158,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 251,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-30",
    "benchmark": "^GSPC",
    "invert": false,
    "fundamentals": true
@@ -2170,8 +2170,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 251,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-30",
    "benchmark": "^IXIC",
    "invert": false,
    "fundamentals": true
@@ -2182,8 +2182,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 251,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-30",
    "benchmark": "^IXIC",
    "invert": false,
    "fundamentals": true
@@ -2194,8 +2194,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 251,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-30",
    "benchmark": "^IXIC",
    "invert": false,
    "fundamentals": true
@@ -2206,8 +2206,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 251,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-30",
    "benchmark": "^IXIC",
    "invert": false,
    "fundamentals": true
@@ -2218,8 +2218,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 251,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-30",
    "benchmark": "^IXIC",
    "invert": false,
    "fundamentals": true
@@ -2230,8 +2230,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 251,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-30",
    "benchmark": "^IXIC",
    "invert": false,
    "fundamentals": true
@@ -2242,8 +2242,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 251,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-30",
    "benchmark": "^IXIC",
    "invert": false,
    "fundamentals": true
@@ -2254,8 +2254,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 251,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-30",
    "benchmark": "^IXIC",
    "invert": false,
    "fundamentals": true
@@ -2266,8 +2266,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 251,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-30",
    "benchmark": "^IXIC",
    "invert": false,
    "fundamentals": true
@@ -2278,8 +2278,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 251,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-30",
    "benchmark": "^IXIC",
    "invert": false,
    "fundamentals": true
@@ -2290,8 +2290,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 251,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-30",
    "benchmark": "^IXIC",
    "invert": false,
    "fundamentals": true
@@ -2302,8 +2302,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 251,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-30",
    "benchmark": "^IXIC",
    "invert": false,
    "fundamentals": true
@@ -2314,8 +2314,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 251,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-30",
    "benchmark": "^GSPC",
    "invert": false,
    "fundamentals": true
@@ -2326,8 +2326,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 251,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-30",
    "benchmark": "^IXIC",
    "invert": false,
    "fundamentals": true
@@ -2338,8 +2338,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 251,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-30",
    "benchmark": "^IXIC",
    "invert": false,
    "fundamentals": true
@@ -2350,8 +2350,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 251,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-30",
    "benchmark": "^IXIC",
    "invert": false,
    "fundamentals": true
@@ -2362,8 +2362,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 251,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-30",
    "benchmark": "^GSPC",
    "invert": false,
    "fundamentals": true
@@ -2374,8 +2374,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 251,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-30",
    "benchmark": "^IXIC",
    "invert": false,
    "fundamentals": true
@@ -2386,8 +2386,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 251,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-30",
    "benchmark": "^GSPC",
    "invert": false,
    "fundamentals": true
@@ -2398,8 +2398,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 251,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-30",
    "benchmark": "^GSPC",
    "invert": false,
    "fundamentals": true
@@ -2410,8 +2410,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 251,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-30",
    "benchmark": "^GSPC",
    "invert": false,
    "fundamentals": true
@@ -2422,8 +2422,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 251,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-30",
    "benchmark": "^GSPC",
    "invert": false,
    "fundamentals": true
@@ -2434,8 +2434,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 251,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-30",
    "benchmark": "^IXIC",
    "invert": false,
    "fundamentals": true
@@ -2446,8 +2446,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 251,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-30",
    "benchmark": "^GSPC",
    "invert": false,
    "fundamentals": true
@@ -2458,8 +2458,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 251,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-30",
    "benchmark": "^GSPC",
    "invert": false,
    "fundamentals": true
@@ -2470,8 +2470,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 251,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-30",
    "benchmark": "^IXIC",
    "invert": false,
    "fundamentals": true
@@ -2482,8 +2482,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 251,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-30",
    "benchmark": "^IXIC",
    "invert": false,
    "fundamentals": true
@@ -2494,8 +2494,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 251,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-30",
    "benchmark": "^IXIC",
    "invert": false,
    "fundamentals": true
@@ -2506,8 +2506,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 251,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-30",
    "benchmark": "^IXIC",
    "invert": false,
    "fundamentals": true
@@ -2518,8 +2518,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 251,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-30",
    "benchmark": "^IXIC",
    "invert": false,
    "fundamentals": true
@@ -2530,8 +2530,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 251,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-30",
    "benchmark": "^GSPC",
    "invert": false,
    "fundamentals": true
@@ -2542,8 +2542,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 251,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-30",
    "benchmark": "^GSPC",
    "invert": false,
    "fundamentals": true
@@ -2554,8 +2554,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 251,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-30",
    "benchmark": "^GSPC",
    "invert": false,
    "fundamentals": true
@@ -2566,8 +2566,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 251,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-30",
    "benchmark": "^GSPC",
    "invert": false,
    "fundamentals": true
@@ -2578,8 +2578,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 251,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-30",
    "benchmark": "^GSPC",
    "invert": false,
    "fundamentals": true
@@ -2590,8 +2590,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 251,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-30",
    "benchmark": "^GSPC",
    "invert": false,
    "fundamentals": true
@@ -2602,8 +2602,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 251,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-30",
    "benchmark": "^GSPC",
    "invert": false,
    "fundamentals": true
@@ -2614,8 +2614,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 251,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-30",
    "benchmark": "^GSPC",
    "invert": false,
    "fundamentals": true
@@ -2626,8 +2626,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 251,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-30",
    "benchmark": "^GSPC",
    "invert": false,
    "fundamentals": true
@@ -2638,8 +2638,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 251,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-30",
    "benchmark": "^GSPC",
    "invert": false,
    "fundamentals": true
@@ -2650,8 +2650,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 251,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-30",
    "benchmark": "^GSPC",
    "invert": false,
    "fundamentals": true
@@ -2662,8 +2662,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 251,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-30",
    "benchmark": "^IXIC",
    "invert": false,
    "fundamentals": true
@@ -2674,8 +2674,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 251,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-30",
    "benchmark": "^IXIC",
    "invert": false,
    "fundamentals": true
@@ -2686,8 +2686,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 251,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-30",
    "benchmark": "^GSPC",
    "invert": false,
    "fundamentals": true
@@ -2698,8 +2698,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 251,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-30",
    "benchmark": "^GSPC",
    "invert": false,
    "fundamentals": true
@@ -2710,8 +2710,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 251,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-30",
    "benchmark": "^IXIC",
    "invert": false,
    "fundamentals": true
@@ -2722,8 +2722,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 251,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-30",
    "benchmark": "^IXIC",
    "invert": false,
    "fundamentals": true
@@ -2734,8 +2734,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 251,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-30",
    "benchmark": "^GSPC",
    "invert": false,
    "fundamentals": true
@@ -2746,8 +2746,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 251,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-30",
    "benchmark": "^GSPC",
    "invert": false,
    "fundamentals": true
@@ -2758,8 +2758,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 251,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-30",
    "benchmark": "^GSPC",
    "invert": false,
    "fundamentals": true
@@ -2770,8 +2770,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 251,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-30",
    "benchmark": "^GSPC",
    "invert": false,
    "fundamentals": true
@@ -2782,8 +2782,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 251,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-30",
    "benchmark": "^GSPC",
    "invert": false,
    "fundamentals": true
@@ -2794,8 +2794,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 251,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-30",
    "benchmark": "^IXIC",
    "invert": false,
    "fundamentals": true
@@ -2806,8 +2806,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 251,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-30",
    "benchmark": "^GSPC",
    "invert": false,
    "fundamentals": true
@@ -2818,8 +2818,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 251,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-30",
    "benchmark": "^GSPC",
    "invert": false,
    "fundamentals": true
@@ -2830,8 +2830,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 251,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-30",
    "benchmark": "^GSPC",
    "invert": false,
    "fundamentals": true
@@ -2842,8 +2842,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 251,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-30",
    "benchmark": "^IXIC",
    "invert": false,
    "fundamentals": true
@@ -2854,8 +2854,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 251,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-30",
    "benchmark": "^IXIC",
    "invert": false,
    "fundamentals": true
@@ -2866,8 +2866,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 251,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-30",
    "benchmark": "^GSPC",
    "invert": false,
    "fundamentals": true
@@ -2878,8 +2878,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 251,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-30",
    "benchmark": "^GSPC",
    "invert": false,
    "fundamentals": true
@@ -2890,8 +2890,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 251,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-30",
    "benchmark": "^GSPC",
    "invert": false,
    "fundamentals": true
@@ -2902,8 +2902,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 251,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-30",
    "benchmark": "^GSPC",
    "invert": false,
    "fundamentals": true
@@ -2914,8 +2914,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 251,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-30",
    "benchmark": "^IXIC",
    "invert": false,
    "fundamentals": true
@@ -2926,8 +2926,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 251,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-30",
    "benchmark": "^GSPC",
    "invert": false,
    "fundamentals": true
@@ -2938,8 +2938,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 251,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-30",
    "benchmark": "^GSPC",
    "invert": false,
    "fundamentals": true
@@ -2950,8 +2950,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 251,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-30",
    "benchmark": "^GSPC",
    "invert": false,
    "fundamentals": true
@@ -2962,8 +2962,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 251,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-30",
    "benchmark": "^GSPC",
    "invert": false,
    "fundamentals": true
@@ -2974,8 +2974,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 251,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-30",
    "benchmark": "^IXIC",
    "invert": false,
    "fundamentals": true
@@ -2986,8 +2986,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 251,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-30",
    "benchmark": "^GSPC",
    "invert": false,
    "fundamentals": true
@@ -2998,8 +2998,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 251,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-30",
    "benchmark": "^IXIC",
    "invert": false,
    "fundamentals": true
@@ -3010,8 +3010,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 251,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-30",
    "benchmark": "^IXIC",
    "invert": false,
    "fundamentals": true
@@ -3022,8 +3022,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 251,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-30",
    "benchmark": "^IXIC",
    "invert": false,
    "fundamentals": true
@@ -3034,8 +3034,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 251,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-30",
    "benchmark": "^GSPC",
    "invert": false,
    "fundamentals": true
@@ -3046,8 +3046,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 251,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-30",
    "benchmark": "^GSPC",
    "invert": false,
    "fundamentals": true
@@ -3058,8 +3058,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 251,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-30",
    "benchmark": "^IXIC",
    "invert": false,
    "fundamentals": true
@@ -3070,8 +3070,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 251,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-30",
    "benchmark": "^IXIC",
    "invert": false,
    "fundamentals": true
@@ -3082,8 +3082,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 251,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-30",
    "benchmark": "^IXIC",
    "invert": false,
    "fundamentals": true
@@ -3094,8 +3094,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 251,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-30",
    "benchmark": "^IXIC",
    "invert": false,
    "fundamentals": true
@@ -3106,8 +3106,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 251,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-30",
    "benchmark": "^IXIC",
    "invert": false,
    "fundamentals": true
@@ -3118,8 +3118,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 251,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-30",
    "benchmark": "^GSPC",
    "invert": false,
    "fundamentals": true
@@ -3130,8 +3130,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 251,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-30",
    "benchmark": "^IXIC",
    "invert": false,
    "fundamentals": true
@@ -3142,8 +3142,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 251,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-30",
    "benchmark": "^IXIC",
    "invert": false,
    "fundamentals": true
@@ -3154,8 +3154,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 251,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-30",
    "benchmark": "^GSPC",
    "invert": false,
    "fundamentals": true
@@ -3166,8 +3166,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 251,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-30",
    "benchmark": "^GSPC",
    "invert": false,
    "fundamentals": true
@@ -3178,8 +3178,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 251,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-30",
    "benchmark": "^IXIC",
    "invert": false,
    "fundamentals": true
@@ -3190,8 +3190,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 251,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-30",
    "benchmark": "^GSPC",
    "invert": false,
    "fundamentals": true
@@ -3202,8 +3202,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 251,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-30",
    "benchmark": "^IXIC",
    "invert": false,
    "fundamentals": true
@@ -3214,8 +3214,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 251,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-30",
    "benchmark": "^GSPC",
    "invert": false,
    "fundamentals": true
@@ -3226,8 +3226,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 251,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-30",
    "benchmark": "^IXIC",
    "invert": false,
    "fundamentals": true
@@ -3238,8 +3238,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 251,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-30",
    "benchmark": "^IXIC",
    "invert": false,
    "fundamentals": true
@@ -3250,8 +3250,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 251,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-30",
    "benchmark": "^IXIC",
    "invert": false,
    "fundamentals": true
@@ -3262,8 +3262,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 251,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-30",
    "benchmark": "^GSPC",
    "invert": false,
    "fundamentals": true
@@ -3274,8 +3274,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 251,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-30",
    "benchmark": "^GSPC",
    "invert": false,
    "fundamentals": true
@@ -3286,8 +3286,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 251,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-30",
    "benchmark": "^GSPC",
    "invert": false,
    "fundamentals": true
@@ -3298,8 +3298,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 251,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-30",
    "benchmark": "^IXIC",
    "invert": false,
    "fundamentals": true
@@ -3310,8 +3310,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 251,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-30",
    "benchmark": "^IXIC",
    "invert": false,
    "fundamentals": true
@@ -3322,8 +3322,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 251,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-30",
    "benchmark": "^GSPC",
    "invert": false,
    "fundamentals": true
@@ -3334,8 +3334,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 251,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-30",
    "benchmark": "^IXIC",
    "invert": false,
    "fundamentals": true
@@ -3346,8 +3346,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 251,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-30",
    "benchmark": "^GSPC",
    "invert": false,
    "fundamentals": true
@@ -3358,8 +3358,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 251,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-30",
    "benchmark": "^GSPC",
    "invert": false,
    "fundamentals": true
@@ -3370,8 +3370,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 251,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-30",
    "benchmark": "^GSPC",
    "invert": false,
    "fundamentals": true
@@ -3382,8 +3382,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 251,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-30",
    "benchmark": "^GSPC",
    "invert": false,
    "fundamentals": true
@@ -3394,8 +3394,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 251,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-30",
    "benchmark": "^GSPC",
    "invert": false,
    "fundamentals": true
@@ -3406,8 +3406,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 251,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-30",
    "benchmark": "^IXIC",
    "invert": false,
    "fundamentals": true
@@ -3418,8 +3418,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 251,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-30",
    "benchmark": "^GSPC",
    "invert": false,
    "fundamentals": true
@@ -3430,8 +3430,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 251,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-30",
    "benchmark": "^GSPC",
    "invert": false,
    "fundamentals": true
@@ -3442,8 +3442,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 251,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-30",
    "benchmark": "^GSPC",
    "invert": false,
    "fundamentals": true
@@ -3454,8 +3454,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 251,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-30",
    "benchmark": "^IXIC",
    "invert": false,
    "fundamentals": true
@@ -3466,8 +3466,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 251,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-30",
    "benchmark": "^GSPC",
    "invert": false,
    "fundamentals": true
@@ -3478,8 +3478,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 251,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-30",
    "benchmark": "^GSPC",
    "invert": false,
    "fundamentals": true
@@ -3490,8 +3490,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 251,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-30",
    "benchmark": "^GSPC",
    "invert": false,
    "fundamentals": true
@@ -3502,8 +3502,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 251,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-30",
    "benchmark": "^GSPC",
    "invert": false,
    "fundamentals": true
@@ -3514,8 +3514,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 251,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-30",
    "benchmark": "^IXIC",
    "invert": false,
    "fundamentals": true
@@ -3526,8 +3526,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 251,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-30",
    "benchmark": "^IXIC",
    "invert": false,
    "fundamentals": true
@@ -3538,8 +3538,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 251,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-30",
    "benchmark": "^IXIC",
    "invert": false,
    "fundamentals": true
@@ -3550,8 +3550,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 251,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-30",
    "benchmark": "^IXIC",
    "invert": false,
    "fundamentals": true
@@ -3562,8 +3562,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 251,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-30",
    "benchmark": "^IXIC",
    "invert": false,
    "fundamentals": true
@@ -3574,8 +3574,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 251,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-30",
    "benchmark": "^IXIC",
    "invert": false,
    "fundamentals": true
@@ -3586,8 +3586,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 251,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-30",
    "benchmark": "^GSPC",
    "invert": false,
    "fundamentals": true
@@ -3598,8 +3598,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 251,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-30",
    "benchmark": "^GSPC",
    "invert": false,
    "fundamentals": true
@@ -3610,8 +3610,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 251,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-30",
    "benchmark": "^GSPC",
    "invert": false,
    "fundamentals": true
@@ -3622,8 +3622,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 251,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-30",
    "benchmark": "^IXIC",
    "invert": false,
    "fundamentals": true
@@ -3634,8 +3634,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 251,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-30",
    "benchmark": "^GSPC",
    "invert": false,
    "fundamentals": true
@@ -3646,8 +3646,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 251,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-30",
    "benchmark": "^IXIC",
    "invert": false,
    "fundamentals": true
@@ -3658,8 +3658,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 251,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-30",
    "benchmark": "^GSPC",
    "invert": false,
    "fundamentals": true
@@ -3670,8 +3670,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 251,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-30",
    "benchmark": "^GSPC",
    "invert": false,
    "fundamentals": true
@@ -3682,8 +3682,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 251,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-30",
    "benchmark": "^IXIC",
    "invert": false,
    "fundamentals": true
@@ -3694,8 +3694,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 251,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-30",
    "benchmark": "^IXIC",
    "invert": false,
    "fundamentals": true
@@ -3706,8 +3706,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 251,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-30",
    "benchmark": "^IXIC",
    "invert": false,
    "fundamentals": true
@@ -3718,8 +3718,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 251,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-30",
    "benchmark": "^GSPC",
    "invert": false,
    "fundamentals": true
@@ -3730,8 +3730,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 251,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-30",
    "benchmark": "^IXIC",
    "invert": false,
    "fundamentals": true
@@ -3742,8 +3742,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 251,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-30",
    "benchmark": "^GSPC",
    "invert": false,
    "fundamentals": true
@@ -3754,8 +3754,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 251,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-30",
    "benchmark": "^GSPC",
    "invert": false,
    "fundamentals": true
@@ -3766,8 +3766,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 251,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-30",
    "benchmark": "^IXIC",
    "invert": false,
    "fundamentals": true
@@ -3778,8 +3778,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 251,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-30",
    "benchmark": "^GSPC",
    "invert": false,
    "fundamentals": true
@@ -3790,8 +3790,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 251,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-30",
    "benchmark": "^IXIC",
    "invert": false,
    "fundamentals": true
@@ -3802,8 +3802,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 251,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-30",
    "benchmark": "^GSPC",
    "invert": false,
    "fundamentals": true
