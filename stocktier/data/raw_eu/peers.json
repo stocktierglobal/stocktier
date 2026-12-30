@@ -1,8 +1,8 @@
 {
  "source": "Yahoo Finance quoteSummary (trailingPE, priceToBook, marketCap)",
  "method": "시총 가중 조화평균 Σcap / Σ(cap/지표), 양수 값만",
- "universe_per_avg": 17.0899,
- "universe_pbr_avg": 3.1658,
+ "universe_per_avg": 17.1169,
+ "universe_pbr_avg": 3.1709,
  "sectors": {
   "Basic Materials": {
    "name": "Basic Materials",
@@ -12,8 +12,8 @@
     "BAS.DE",
     "HEI.DE"
    ],
-   "per_avg": 25.6304,
-   "pbr_avg": 2.3288,
+   "per_avg": 25.6957,
+   "pbr_avg": 2.3347,
    "basis": "섹터 구성 종목 시총 가중 조화평균"
   },
   "Communication Services": {
@@ -24,8 +24,8 @@
     "ORA.PA",
     "SCMN.SW"
    ],
-   "per_avg": 10.689,
-   "pbr_avg": 2.11,
+   "per_avg": 10.6902,
+   "pbr_avg": 2.1102,
    "basis": "섹터 구성 종목 시총 가중 조화평균"
   },
   "Consumer Cyclical": {
@@ -39,8 +39,8 @@
     "RACE.MI",
     "CFR.SW"
    ],
-   "per_avg": 22.2315,
-   "pbr_avg": 2.5975,
+   "per_avg": 22.1715,
+   "pbr_avg": 2.5905,
    "basis": "섹터 구성 종목 시총 가중 조화평균"
   },
   "Consumer Defensive": {
@@ -53,8 +53,8 @@
     "AD.AS",
     "ULVR.L"
    ],
-   "per_avg": 22.71,
-   "pbr_avg": 4.7497,
+   "per_avg": 22.7956,
+   "pbr_avg": 4.7675,
    "basis": "섹터 구성 종목 시총 가중 조화평균"
   },
   "Energy": {
@@ -64,8 +64,8 @@
     "TTE.PA",
     "SHEL.L"
    ],
-   "per_avg": 9.1755,
-   "pbr_avg": 1.5035,
+   "per_avg": 9.1844,
+   "pbr_avg": 1.505,
    "basis": "섹터 구성 종목 시총 가중 조화평균"
   },
   "Financial Services": {
@@ -83,8 +83,8 @@
     "ZURN.SW",
     "HSBA.L"
    ],
-   "per_avg": 12.6341,
-   "pbr_avg": 1.7276,
+   "per_avg": 12.6537,
+   "pbr_avg": 1.7303,
    "basis": "섹터 구성 종목 시총 가중 조화평균"
   },
   "Healthcare": {
@@ -100,8 +100,8 @@
     "AZN.L",
     "GSK.L"
    ],
-   "per_avg": 14.4326,
-   "pbr_avg": 4.5686,
+   "per_avg": 14.4729,
+   "pbr_avg": 4.5818,
    "basis": "섹터 구성 종목 시총 가중 조화평균"
   },
   "Industrials": {
@@ -120,8 +120,8 @@
     "SGO.PA",
     "MTX.DE"
    ],
-   "per_avg": 26.8817,
-   "pbr_avg": 5.1073,
+   "per_avg": 26.8906,
+   "pbr_avg": 5.109,
    "basis": "섹터 구성 종목 시총 가중 조화평균"
   },
   "Technology": {
@@ -133,8 +133,8 @@
     "IFX.DE",
     "DSY.PA"
    ],
-   "per_avg": 33.751,
-   "pbr_avg": 8.5329,
+   "per_avg": 33.8434,
+   "pbr_avg": 8.5562,
    "basis": "섹터 구성 종목 시총 가중 조화평균"
   },
   "Utilities": {
@@ -145,8 +145,8 @@
     "ENGI.PA",
     "IBE.MC"
    ],
-   "per_avg": 27.8753,
-   "pbr_avg": 2.1481,
+   "per_avg": 27.8646,
+   "pbr_avg": 2.1473,
    "basis": "섹터 구성 종목 시총 가중 조화평균"
   }
  }
