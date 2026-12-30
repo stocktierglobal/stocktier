@@ -69,6 +69,9 @@ mark{background:#FDE68A;color:inherit;border-radius:3px;padding:0 1px}
 .main-nav a{flex:0 0 auto;color:var(--quiet);font-size:12px;font-weight:800;padding:5px 8px;border-radius:999px;white-space:nowrap;text-decoration:none;transition:color .12s,background .12s}
 .main-nav a:hover{color:var(--text);background:var(--panel-3)}
 .main-nav a[aria-current="page"]{color:var(--brand-text);background:rgba(250,204,21,.16)}
+.main-nav .ni{font-size:.95em;line-height:1;margin-right:2px}
+.main-nav .nm-ar{color:var(--brand-text);font-size:10.5px;font-weight:900;margin-left:1px}
+.main-nav a.tr-live .ni{margin-right:0}
 .main-nav a.ext{color:var(--faint)}
 .main-nav a.ext:hover{color:var(--text)}
 /* 상단 메뉴 다이어트 — More ▾ 드롭다운 (핵심 4개: Tier Board · ETF Tiers · Track Record · ChartTier) */
@@ -86,8 +89,9 @@ mark{background:#FDE68A;color:inherit;border-radius:3px;padding:0 1px}
 .main-nav .nav-more-menu a[aria-current="page"]{color:var(--brand-text);background:rgba(250,204,21,.16)}
 html[data-theme="dark"] .nav-more-menu{box-shadow:0 16px 38px -12px rgba(0,0,0,.6)}
 @media (max-width:640px){.nav-more-menu{left:auto;right:0}}
-@media (max-width:420px){.nav-more-btn{font-size:11.5px;padding:5px 6px}.nav-more-menu{min-width:176px}}
-@media (max-width:360px){.nav-more-btn{font-size:11px;padding:5px 4px}}
+@media (max-width:420px){.nav-more-btn{font-size:10px;padding:4px 3px}.nav-more-menu{min-width:176px}}
+@media (max-width:360px){.nav-more-btn{font-size:9.5px;padding:4px 2px}}
+@media (max-width:340px){.main-nav a{font-size:9px;padding:4px 1px;letter-spacing:-.03em}.nav-more-btn{font-size:9px;padding:4px 1px}.main-nav .ni{margin-right:0}}
 .main-nav a.tr-live{display:inline-flex;align-items:center;gap:4px;color:var(--brand-text);border:1px solid rgba(202,158,62,.42);background:rgba(250,204,21,.10);padding:4px 8px}
 .main-nav a.tr-live:hover{color:#6B4705;background:rgba(250,204,21,.18);border-color:rgba(202,158,62,.62)}
 .main-nav a.tr-live[aria-current="page"]{color:#5C4205;background:rgba(250,204,21,.22);border-color:rgba(202,158,62,.75)}
@@ -685,8 +689,8 @@ select.dlang{appearance:none;-webkit-appearance:none;padding-right:22px;backgrou
   .hero h1{font-size:25px}
 }
 @media (max-width:420px){
-  .main-nav{gap:0}.main-nav a{font-size:11.5px;padding:5px 6px;letter-spacing:-.01em}
-  .main-nav a.tr-live{padding:4px 6px;gap:3px}
+  .main-nav{gap:0}.main-nav a{font-size:10px;padding:4px 3px;letter-spacing:-.02em}
+  .main-nav a.tr-live{padding:4px 4px;gap:3px}
   .brand-switch{height:24px;padding:0 7px 0 8px;font-size:10.5px;gap:2px}
   .brand-switch .ar{font-size:10px}
   .lang-switch button{min-width:26px;padding:0 4px;font-size:10.5px}
@@ -697,7 +701,7 @@ select.dlang{appearance:none;-webkit-appearance:none;padding-right:22px;backgrou
   .country-switch button{font-size:9px;padding:0 1px}
   .country-switch .flag-ic{width:16px;height:10.67px}
   .lang-switch button{min-width:26px;padding:0 3px;font-size:10px}
-  .main-nav a{font-size:11px;padding:5px 4px}
+  .main-nav a{font-size:9.5px;padding:4px 2px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 

@@ -125,6 +125,7 @@ PY = {
     "nav_more": {"ko": "더보기", "en": "More", "ja": "その他", "zh": "更多", "id": "Lainnya"},
     "nav_charttier": {"ko": "🎮 ChartTier", "en": "🎮 ChartTier", "ja": "🎮 ChartTier", "zh": "🎮 ChartTier", "id": "🎮 ChartTier"},
     "nav_track": {"ko": "성적표", "en": "Track Record", "ja": "実績", "zh": "战绩", "id": "Rekam Jejak"},
+    "nav_vs": {"ko": "주식 vs 주식", "en": "Stock vs Stock", "ja": "株式 vs 株式", "zh": "股票 vs 股票", "id": "Saham vs Saham"},
     "nav_calc": {"ko": "계산기·절세", "en": "Calculator · Tax", "ja": "計算機・節税", "zh": "计算器·节税", "id": "Kalkulator · Pajak"},
     "nav_method": {"ko": "산출 방법론", "en": "Methodology", "ja": "算出方法", "zh": "计算方法", "id": "Metodologi"},
     "nav_guides": {"ko": "ETF 가이드", "en": "ETF Guides", "ja": "ETFガイド", "zh": "ETF指南", "id": "Panduan ETF"},
@@ -533,17 +534,19 @@ def boot_obj():
 
 def header_html(active=None, spans=True):
     """ETF site header (main-site 2-row layout): brand + [주식 티어 ↗] switch pill + language switch, 1-line nav.
-    상단 메뉴 다이어트 — 핵심 4개(Tier Board · ETF Tiers · Track Record · ChartTier)만 노출하고,
-    Calculator · Methodology · ETF Guides · Glossary · About · Contact · Compare 는 작은 `More ▾` 드롭다운(<details>) + 푸터 일반 링크."""
-    def nav_a(href, key, slug, cls=""):
+    상단 메뉴 v2 — 핵심 4개(📊 Tier Board · 🔁 ETF Tiers · 🏆 Track Record · ⚔️ Stock vs Stock)만 노출하고,
+    🎮 ChartTier · Calculator · Methodology · ETF Guides · Glossary · About · Contact 는 작은 `More ▾` 드롭다운(<details>) + 푸터 일반 링크."""
+    def nav_a(href, key, slug, cls="", ico=""):
         cur = ' aria-current="page"' if active == slug else ""
         inner = sp(key) if spans else f'<span id="nav{slug.title()}">{esc(PY[key]["ko"])}</span>'
         c = f' class="{cls}"' if cls else ""
-        return f'<a href="{href}"{cur}{c}>{inner}</a>'
+        e_ = f'<span class="ni" aria-hidden="true">{ico}</span>' if ico else ""
+        return f'<a href="{href}"{cur}{c}>{e_}{inner}</a>'
     tr_cur = ' aria-current="page"' if active == "track" else ""
     tr_badge = "".join(f'<span data-lang="{lg}">{esc(PY["nav_live"][lg])}</span>' for lg in LANGS)
-    tr_live = (f'<a href="/etf/track-record/" class="tr-live"{tr_cur}>{sp("nav_track")}'
+    tr_live = (f'<a href="/etf/track-record/" class="tr-live"{tr_cur}><span class="ni" aria-hidden="true">🏆</span>{sp("nav_track")}'
                f'<span class="tr-live-badge" aria-hidden="true"><i></i>{tr_badge}</span></a>')
+    vs_cur = ' aria-current="page"' if active == "compare" else ""
     lang_btns = "".join(
         f'<button type="button" data-set-lang="{lg}" aria-pressed="{"true" if lg == "en" else "false"}">{lg.upper()}</button>'
         for lg in ("en", "ko", "ja", "zh", "id"))
@@ -556,9 +559,8 @@ def header_html(active=None, spans=True):
         ("/etf/contact/", "nav_contact", "contact"),
     ]
     more_html = "\n          ".join(nav_a(href, key, slug) for href, key, slug in more_items)
-    cmp_spans = "".join(f'<span data-lang="{lg}">{esc(COMPARE_NAV_LABELS[lg])}</span>' for lg in LANGS)
-    more_html += f'\n          <a href="/compare/">{cmp_spans} ⇄</a>'
-    more_active = " nav-more-active" if active in ("calc", "method", "guides", "glossary", "about", "contact", "compare") else ""
+    more_html += f'\n          {nav_a("/charttier/", "nav_charttier", "charttier")}'
+    more_active = " nav-more-active" if active in ("calc", "method", "guides", "glossary", "about", "contact", "charttier") else ""
     return f"""<header class="top">
   <div class="top-row">
     <a class="brand" href="/etf/" aria-label="StockTier ETF">
@@ -569,10 +571,10 @@ def header_html(active=None, spans=True):
     <div class="lang-switch" role="group" aria-label="Language">{lang_btns}</div>{THEME_BTN}
   </div>
   <nav class="main-nav" aria-label="Site menu">
-    <a href="/">{sp('nav_tier_board')}</a>
-    {nav_a('/etf/', 'nav_board', 'board')}
+    <a href="/"><span class="ni" aria-hidden="true">📊</span>{sp('nav_tier_board')}</a>
+    {nav_a('/etf/', 'nav_board', 'board', ico='🔁')}
     {tr_live}
-    {nav_a('/charttier/', 'nav_charttier', 'charttier')}
+    <a href="/compare/"{vs_cur}><span class="ni" aria-hidden="true">⚔️</span>{sp('nav_vs')}</a>
     <details class="nav-more">
       <summary class="nav-more-btn{more_active}" aria-haspopup="true">{sp('nav_more')} <span class="nm-caret" aria-hidden="true">▾</span></summary>
       <div class="nav-more-menu">

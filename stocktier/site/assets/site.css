@@ -70,32 +70,36 @@ html[lang="zh"] .lang-switch .hant-btn { display: inline-flex; }
 
 /* ---------- Header ---------- */
 .site-head { position: sticky; top: 0; z-index: 50; background: rgba(9, 10, 13, .88); backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
-.head-row { display: flex; align-items: center; gap: 14px; min-height: 58px; }
+.head-row { display: flex; align-items: center; gap: 8px; min-height: 54px; }
 .brand { display: inline-flex; align-items: center; gap: 9px; color: inherit; text-decoration: none; flex: 0 0 auto; }
 .brand:hover { text-decoration: none; }
 .brand-mark { width: 30px; height: 30px; border-radius: 9px; display: inline-flex; align-items: center; justify-content: center; background: linear-gradient(180deg, #FDE047 0%, #FACC15 48%, #F59E0B 100%); box-shadow: 0 0 0 1px rgba(250, 204, 21, .28), 0 5px 14px rgba(245, 158, 11, .22); }
 .brand-mark svg { width: 17px; height: 17px; display: block; }
 .brand-text { display: flex; flex-direction: column; line-height: 1; }
 .wordmark { display: inline-flex; align-items: center; gap: 5px; }
-.wm-main { font-size: 19px; font-weight: 900; letter-spacing: -0.045em; color: var(--text); }
+.wm-main { font-size: 18px; font-weight: 900; letter-spacing: -0.045em; color: var(--text); }
 .wm-global { font-size: 10px; font-weight: 900; letter-spacing: .12em; color: var(--brand-ink); background: var(--brand); padding: 3px 5px 2px; border-radius: 4px; }
 .site-url { font-size: 10.5px; color: var(--faint); margin-top: 3px; }
 /* Brand-adjacent cross-site switch pill: [ETF 티어 ↗] (mirrors the ETF site's [주식 티어 ↗]) */
-.brand-switch { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 3px; height: 28px; padding: 0 10px 0 11px; border-radius: 999px; border: 1px solid rgba(250, 204, 21, .42); background: rgba(250, 204, 21, .08); color: #FDE68A; font-size: 12px; font-weight: 900; letter-spacing: -.01em; line-height: 1; text-decoration: none; white-space: nowrap; transition: background .12s, border-color .12s, color .12s; }
+.brand-switch { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 3px; height: 26px; padding: 0 8px 0 9px; border-radius: 999px; border: 1px solid rgba(250, 204, 21, .42); background: rgba(250, 204, 21, .08); color: #FDE68A; font-size: 11.5px; font-weight: 900; letter-spacing: -.01em; line-height: 1; text-decoration: none; white-space: nowrap; transition: background .12s, border-color .12s, color .12s; }
 .brand-switch:hover, .brand-switch:focus-visible { color: #FFF3C4; background: rgba(250, 204, 21, .14); border-color: rgba(250, 204, 21, .62); text-decoration: none; }
 .brand-switch .ar { color: var(--brand); font-weight: 900; font-size: 11.5px; }
 .site-nav { display: flex; align-items: center; gap: 2px; margin-left: auto; overflow-x: auto; scrollbar-width: none; }
 .site-nav::-webkit-scrollbar { display: none; }
-.site-nav a { color: var(--quiet); font-size: 13px; font-weight: 800; padding: 7px 10px; border-radius: 999px; white-space: nowrap; text-decoration: none; transition: color .12s, background .12s; }
+.site-nav a { color: var(--quiet); font-size: 12px; font-weight: 800; padding: 6px 6px; border-radius: 999px; white-space: nowrap; text-decoration: none; transition: color .12s, background .12s; }
 .site-nav a:hover { color: var(--text); background: var(--panel-2); }
 .site-nav a[aria-current="page"] { color: var(--brand); background: rgba(250, 204, 21, .09); }
+/* 상단 메뉴 v2 이모지 아이콘·외부 화살표 */
+.site-nav .ni { font-size: .95em; line-height: 1; margin-right: 2px; }
+.site-nav .nm-ar { color: var(--brand); font-size: 10.5px; font-weight: 900; margin-left: 1px; }
+.site-nav a.tr-live .ni { margin-right: 0; }
 
 /* 상단 메뉴 다이어트 — More ▾ 드롭다운 (핵심 4개 + More) */
 [hidden] { display: none !important; }
 .site-nav { position: relative; }
 .site-nav:has(.nav-more[open]) { overflow: visible; }
 .site-nav .nav-more { position: relative; flex: 0 0 auto; }
-.site-nav .nav-more-btn { list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 3px; color: var(--quiet); font-size: 13px; font-weight: 800; padding: 7px 10px; border-radius: 999px; white-space: nowrap; user-select: none; transition: color .12s, background .12s; }
+.site-nav .nav-more-btn { list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 3px; color: var(--quiet); font-size: 12px; font-weight: 800; padding: 6px 6px; border-radius: 999px; white-space: nowrap; user-select: none; transition: color .12s, background .12s; }
 .site-nav .nav-more-btn::-webkit-details-marker { display: none; }
 .site-nav .nav-more-btn:hover, .site-nav .nav-more[open] .nav-more-btn { color: var(--text); background: var(--panel-2); }
 .site-nav .nav-more-btn .nm-caret { font-size: 10px; color: var(--brand); line-height: 1; }
@@ -103,11 +107,11 @@ html[lang="zh"] .lang-switch .hant-btn { display: inline-flex; }
 .site-nav .nav-more-menu a { display: block; padding: 7px 10px; border-radius: 9px; font-size: 12.5px; font-weight: 800; color: var(--quiet); white-space: nowrap; }
 .site-nav .nav-more-menu a:hover, .site-nav .nav-more-menu a:focus-visible { color: var(--text); background: var(--panel-2); }
 .site-nav .nav-more-menu a[aria-current="page"] { color: var(--brand); background: rgba(250, 204, 21, .09); }
-@media (max-width: 520px) { .site-nav .nav-more-btn { padding: 6px 6px; font-size: 12px; } }
+@media (max-width: 520px) { .site-nav .nav-more-btn { padding: 6px 5px; font-size: 11px; } }
 @media (max-width: 640px) { .site-nav .nav-more-menu { left: auto; right: 0; } }
-@media (max-width: 420px) { .site-nav .nav-more-btn { padding: 6px 5px; font-size: 11.5px; } .site-nav .nav-more-menu { min-width: 170px; } }
+@media (max-width: 420px) { .site-nav .nav-more-btn { padding: 4px 3px; font-size: 10px; } .site-nav .nav-more-menu { min-width: 170px; } }
 @media (max-width: 420px) { .site-nav .tr-live-badge { display: none; } }
-@media (max-width: 380px) { .site-nav .nav-more-btn { padding: 6px 4px; font-size: 11px; } }
+@media (max-width: 380px) { .site-nav .nav-more-btn { padding: 4px 2px; font-size: 9.5px; } }
 html[data-theme="light"] .site-nav .nav-more-menu { box-shadow: 0 16px 38px -16px rgba(72, 58, 32, .35); }
 html[data-theme="light"] .site-nav .nav-more-menu a[aria-current="page"] { color: #8A5A06; background: rgba(250, 204, 21, .16); }
 
@@ -119,17 +123,17 @@ html[data-theme="light"] .onetake { background: rgba(250, 204, 21, .10); border-
 html[data-theme="light"] .onetake .ot-lab { color: #8A5A06; }
 
 /* Track Record nav — subtle gold pill + LIVE dot badge */
-.site-nav a.tr-live { display: inline-flex; align-items: center; gap: 5px; color: #FDE68A; border: 1px solid rgba(250, 204, 21, .42); background: rgba(250, 204, 21, .07); padding: 6px 9px; }
+.site-nav a.tr-live { display: inline-flex; align-items: center; gap: 4px; color: #FDE68A; border: 1px solid rgba(250, 204, 21, .42); background: rgba(250, 204, 21, .07); padding: 5px 7px; }
 .site-nav a.tr-live:hover { color: #FFF3C4; background: rgba(250, 204, 21, .13); border-color: rgba(250, 204, 21, .62); }
 .site-nav a.tr-live[aria-current="page"] { color: #FDE047; background: rgba(250, 204, 21, .15); border-color: rgba(250, 204, 21, .7); }
-.tr-live-badge { display: inline-flex; align-items: center; gap: 3px; font-size: 8.5px; font-weight: 900; letter-spacing: .06em; color: #FACC15; line-height: 1; padding: 2px 4px; border-radius: 999px; background: rgba(250, 204, 21, .13); }
+.tr-live-badge { display: inline-flex; align-items: center; gap: 2px; font-size: 8px; font-weight: 900; letter-spacing: .04em; color: #FACC15; line-height: 1; padding: 1px 3px; border-radius: 999px; background: rgba(250, 204, 21, .13); }
 .tr-live-badge i { width: 5px; height: 5px; border-radius: 50%; background: #22C55E; box-shadow: 0 0 6px rgba(34, 197, 94, .9); animation: tr-live-pulse 1.8s ease-in-out infinite; }
 @keyframes tr-live-pulse { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
 @media (prefers-reduced-motion: reduce) { .tr-live-badge i { animation: none; } }
 @media (max-width: 520px) { .site-nav a.tr-live { padding: 5px 7px; gap: 4px; } }
 
 .lang-switch { display: inline-flex; align-items: center; gap: 1px; padding: 2px; background: var(--panel); border: 1px solid var(--line); border-radius: 999px; flex: 0 0 auto; }
-.lang-switch button { height: 28px; padding: 0 9px; border: 0; border-radius: 999px; background: none; color: var(--quiet); font: inherit; font-size: 11.5px; font-weight: 800; cursor: pointer; }
+.lang-switch button { height: 26px; min-width: 28px; padding: 0 6px; border: 0; border-radius: 999px; background: none; color: var(--quiet); font: inherit; font-size: 11px; font-weight: 800; cursor: pointer; }
 .lang-switch button[aria-pressed="true"] { background: var(--brand); color: var(--brand-ink); }
 
 /* ---------- Page hero ---------- */
@@ -276,6 +280,15 @@ td.num, th.num { text-align: right; font-family: "JetBrains Mono", ui-monospace,
 .foot-copy { margin-top: 8px; font-size: 11.5px; color: var(--faint); display: flex; flex-wrap: wrap; gap: 4px 12px; justify-content: space-between; }
 
 /* ---------- Responsive ---------- */
+/* 태블릿~소형 노트북: 상단 메뉴 v2(4개 + More)가 한 줄에 다 안 들어가면 2줄 헤더로 내린다 */
+@media (max-width: 1080px) {
+  .head-row { flex-wrap: wrap; gap: 6px 10px; min-height: 0; padding-top: 8px; padding-bottom: 8px; }
+  .brand { order: 1; }
+  .brand-switch { order: 2; }
+  .lang-switch { order: 3; margin-left: auto; }
+  .theme-toggle { order: 4; }
+  .site-nav { order: 5; flex: 1 0 100%; margin-left: 0; gap: 0; }
+}
 @media (max-width: 720px) {
   .wrap { padding: 0 16px; }
   /* Two-row mobile header: brand + language switch on row 1, full-width nav on row 2 (no clipped "Tier b") */
@@ -301,7 +314,7 @@ td.num, th.num { text-align: right; font-family: "JetBrains Mono", ui-monospace,
 }
 @media (max-width: 420px) {
   .site-nav { gap: 0; }
-  .site-nav a { padding: 6px 5px; font-size: 11.5px; }
+  .site-nav a { padding: 4px 3px; font-size: 10px; letter-spacing: -0.02em; }
   .head-row { gap: 6px 6px; }
   .brand-switch { height: 24px; padding: 0 7px 0 8px; font-size: 10.5px; gap: 2px; }
   .brand-switch .ar { font-size: 10px; }
@@ -309,7 +322,12 @@ td.num, th.num { text-align: right; font-family: "JetBrains Mono", ui-monospace,
   .theme-toggle { width: 26px; height: 24px; font-size: 12px; }
 }
 @media (max-width: 380px) {
-  .site-nav a { padding: 6px 4px; font-size: 11px; }
+  .site-nav a { padding: 4px 2px; font-size: 9.5px; }
+}
+@media (max-width: 340px) {
+  .site-nav a { padding: 4px 1px; font-size: 9px; letter-spacing: -0.03em; }
+  .site-nav .nav-more-btn { padding: 4px 1px; font-size: 9px; }
+  .site-nav .ni { margin-right: 0; }
 }
 @media (max-width: 480px) {
   .wordmark .wm-main { font-size: 16px; }

@@ -205,7 +205,7 @@
       foot_extra: '등급 변동(Tier Movers)은 최신 종가일(T)과 직전 거래일(T-1)을 같은 엔진으로 계산한 결과입니다.',
       foot_nav_title: 'STOCKTIER 안내',
       nav_board: '티어보드', nav_etf: 'ETF 티어', nav_track_record: '성적표', nav_guides: '가이드', nav_methodology: '산출 방법론', nav_glossary: '지표 용어사전', nav_about: '소개', nav_contact: '문의', nav_privacy: '개인정보처리방침', nav_terms: '이용약관', nav_disclaimer: '투자 유의·면책',
-      nav_more: '더보기', nav_charttier: '🎮 ChartTier', nav_compare: '비교', movers_show_all: '전체 {n}개 변동 보기 ▾', movers_show_less: '변동 접기 ▴', seo_index_title: '전체 종목 색인 보기',
+      nav_more: '더보기', nav_charttier: '🎮 ChartTier', nav_compare: '비교', nav_vs: '주식 vs 주식', movers_show_all: '전체 {n}개 변동 보기 ▾', movers_show_less: '변동 접기 ▴', seo_index_title: '전체 종목 색인 보기',
       info_lead: '{name} 페이지는 StockTier Global 웹사이트(stocktierglobal.com)에서 확인하실 수 있어요. 티어보드 앱에서는 요약만 제공합니다.',
       info_open: '{name} 웹사이트에서 열기',
       info_note: '새 창으로 웹사이트의 같은 페이지가 열립니다. 지금 보던 앱 화면은 그대로 유지됩니다.',
@@ -301,7 +301,7 @@
       foot_extra: 'Tier Movers compares the latest close (T) with the previous session (T-1) using the same engine.',
       foot_nav_title: 'STOCKTIER GUIDES',
       nav_board: 'Tier Board', nav_etf: 'ETF Tiers', nav_track_record: 'Track Record', nav_guides: 'Guides', nav_methodology: 'Methodology', nav_glossary: 'Glossary', nav_about: 'About', nav_contact: 'Contact', nav_privacy: 'Privacy', nav_terms: 'Terms', nav_disclaimer: 'Disclaimer',
-      nav_more: 'More', nav_charttier: '🎮 ChartTier', nav_compare: 'Compare', movers_show_all: 'Show all {n} movers ▾', movers_show_less: 'Show fewer ▴', seo_index_title: 'Full stock index',
+      nav_more: 'More', nav_charttier: '🎮 ChartTier', nav_compare: 'Compare', nav_vs: 'Stock vs Stock', movers_show_all: 'Show all {n} movers ▾', movers_show_less: 'Show fewer ▴', seo_index_title: 'Full stock index',
       info_lead: 'The {name} page is available on the StockTier Global website (stocktierglobal.com). The tier-board app shows only the summary.',
       info_open: 'Open {name} on the website',
       info_note: 'Opens the same page of the website in a new window. Your current app screen stays as it is.',
@@ -397,7 +397,7 @@
       foot_extra: '格付変動(Tier Movers)は最新終値日(T)と前営業日(T-1)を同じエンジンで計算した結果です。',
       foot_nav_title: 'STOCKTIER 案内',
       nav_board: 'ティアボード', nav_etf: 'ETFティア', nav_track_record: '実績', nav_guides: 'ガイド', nav_methodology: '算出方法', nav_glossary: '指標用語集', nav_about: '紹介', nav_contact: 'お問い合わせ', nav_privacy: 'プライバシーポリシー', nav_terms: '利用規約', nav_disclaimer: '投資上の注意・免責',
-      nav_more: 'その他', nav_charttier: '🎮 ChartTier', nav_compare: '比較', movers_show_all: '全{n}件の変動を見る ▾', movers_show_less: '変動を閉じる ▴', seo_index_title: '全銘柄インデックスを見る',
+      nav_more: 'その他', nav_charttier: '🎮 ChartTier', nav_compare: '比較', nav_vs: '株式 vs 株式', movers_show_all: '全{n}件の変動を見る ▾', movers_show_less: '変動を閉じる ▴', seo_index_title: '全銘柄インデックスを見る',
       info_lead: '{name} ページは StockTier Global ウェブサイト(stocktierglobal.com)でご覧いただけます。ティアボードアプリでは要約のみを提供します。',
       info_open: '{name} をウェブサイトで開く',
       info_note: '新しいウィンドウでウェブサイトの同じページが開きます。ご覧中のアプリ画面はそのまま保持されます。',
@@ -493,7 +493,7 @@
       foot_extra: '等级变动(Tier Movers)为最新收盘日(T)与上一交易日(T-1)用同一引擎计算的结果。',
       foot_nav_title: 'STOCKTIER 指南',
       nav_board: '分级看板', nav_etf: 'ETF分级', nav_track_record: '战绩', nav_guides: '研究指南', nav_methodology: '计算方法', nav_glossary: '指标词典', nav_about: '关于', nav_contact: '联系我们', nav_privacy: '隐私政策', nav_terms: '服务条款', nav_disclaimer: '投资提示·免责声明',
-      nav_more: '更多', nav_charttier: '🎮 ChartTier', nav_compare: '对比', movers_show_all: '查看全部 {n} 个变动 ▾', movers_show_less: '收起变动 ▴', seo_index_title: '查看全部标的索引',
+      nav_more: '更多', nav_charttier: '🎮 ChartTier', nav_compare: '对比', nav_vs: '股票 vs 股票', movers_show_all: '查看全部 {n} 个变动 ▾', movers_show_less: '收起变动 ▴', seo_index_title: '查看全部标的索引',
       info_lead: '{name} 页面可在 StockTier Global 网站(stocktierglobal.com)查看。分级看板应用仅提供摘要。',
       info_open: '在网站打开 {name}',
       info_note: '将在新窗口打开网站的同一页面，当前应用画面保持不变。',
@@ -589,7 +589,7 @@
       foot_extra: 'Pergeseran Tier membandingkan penutupan terbaru (T) dengan sesi sebelumnya (T-1) memakai mesin yang sama.',
       foot_nav_title: 'PANDUAN STOCKTIER',
       nav_board: 'Papan Tier', nav_etf: 'Tier ETF', nav_track_record: 'Rekam Jejak', nav_guides: 'Panduan', nav_methodology: 'Metodologi', nav_glossary: 'Glosarium', nav_about: 'Tentang', nav_contact: 'Kontak', nav_privacy: 'Privasi', nav_terms: 'Ketentuan', nav_disclaimer: 'Penafian',
-      nav_more: 'Lainnya', nav_charttier: '🎮 ChartTier', nav_compare: 'Bandingkan', movers_show_all: 'Lihat semua {n} perubahan ▾', movers_show_less: 'Tutup perubahan ▴', seo_index_title: 'Lihat indeks saham lengkap',
+      nav_more: 'Lainnya', nav_charttier: '🎮 ChartTier', nav_compare: 'Bandingkan', nav_vs: 'Saham vs Saham', movers_show_all: 'Lihat semua {n} perubahan ▾', movers_show_less: 'Tutup perubahan ▴', seo_index_title: 'Lihat indeks saham lengkap',
       info_lead: 'Halaman {name} tersedia di situs StockTier Global (stocktierglobal.com). Aplikasi papan tier hanya menampilkan ringkasan.',
       info_open: 'Buka {name} di situs web',
       info_note: 'Membuka halaman yang sama di situs web pada jendela baru. Layar aplikasi Anda tetap seperti saat ini.',
@@ -1913,8 +1913,8 @@
       bs.setAttribute('href', (mini ? SITE_ORIGIN + 'etf/' : 'etf/') + q);
       bs.setAttribute('aria-label', 'StockTier ETF — ' + t('nav_etf'));
     }
-    /* 상단 메뉴 다이어트 — 핵심 4개(Tier Board · ETF Tiers · Track Record · ChartTier)만 노출,
-       Guides · Methodology · Glossary · About · Contact 는 작은 More ▾ 드롭다운(DOM 에는 일반 <a href> 로 그대로 존재) */
+    /* 상단 메뉴 v2 — 핵심 4개(📊 Tier Board · 🔁 ETF Tiers ↗ · 🏆 Track Record · ⚔️ Stock vs Stock)만 노출,
+       🎮 ChartTier · Guides · Methodology · Glossary · About · Contact 는 작은 More ▾ 드롭다운(DOM 에는 일반 <a href> 로 그대로 존재) */
     function navLink(href, labelHtml, o) {
       o = o || {};
       return '<a href="' + esc(href) + '"' + (o.cur ? ' aria-current="page"' : '') + (o.foot ? ' data-foot="' + o.foot + '"' : '') +
@@ -1922,17 +1922,17 @@
         (o.live ? '<span class="tr-live-badge" aria-hidden="true"><i></i>' + esc(t('tr_badge')) + '</span>' : '') + '</a>';
     }
     var html = '';
-    html += navLink(mini ? '#' : 'index.html', esc(t('nav_board')), { cur: true });
-    html += navLink((mini ? SITE_ORIGIN + 'etf/' : 'etf/') + q, esc(t('nav_etf')), { foot: 'etf' });
-    html += navLink('track-record/' + q, esc(t('nav_track_record')), { foot: 'track-record', cls: 'tr-live', live: true });
-    html += navLink((mini ? SITE_ORIGIN + 'charttier/' : 'charttier/') + q, esc(t('nav_charttier')), { foot: 'charttier' });
+    html += navLink(mini ? '#' : 'index.html', '<span class="ni" aria-hidden="true">📊</span>' + esc(t('nav_board')), { cur: true });
+    html += navLink((mini ? SITE_ORIGIN + 'etf/' : 'etf/') + q, '<span class="ni" aria-hidden="true">🔁</span>' + esc(t('nav_etf')) + '<span class="nm-ar" aria-hidden="true">↗</span>', { foot: 'etf' });
+    html += navLink('track-record/' + q, '<span class="ni" aria-hidden="true">🏆</span>' + esc(t('nav_track_record')), { foot: 'track-record', cls: 'tr-live', live: true });
+    html += navLink((mini ? SITE_ORIGIN + 'compare/' : 'compare/') + q, '<span class="ni" aria-hidden="true">⚔️</span>' + esc(t('nav_vs')), { foot: 'compare' });
     var moreItems = [
       { key: 'nav_guides', href: 'guides/' + q, foot: 'guides' },
       { key: 'nav_methodology', href: 'methodology/' + q, foot: 'methodology' },
       { key: 'nav_glossary', href: 'glossary/' + q, foot: 'glossary' },
       { key: 'nav_about', href: 'about/' + q, foot: 'about' },
       { key: 'nav_contact', href: 'contact/' + q, foot: 'contact' },
-      { key: 'nav_compare', href: (mini ? SITE_ORIGIN + 'compare/' : 'compare/') + q, foot: 'compare' }
+      { key: 'nav_charttier', href: (mini ? SITE_ORIGIN + 'charttier/' : 'charttier/') + q, foot: 'charttier' }
     ];
     html += '<details class="nav-more"><summary class="nav-more-btn" aria-haspopup="true">' + esc(t('nav_more')) +
       ' <span class="nm-caret" aria-hidden="true">▾</span></summary><div class="nav-more-menu">';

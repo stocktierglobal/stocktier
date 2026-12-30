@@ -67,6 +67,42 @@
     <priority>0.85</priority>
   </url>
   <url>
+    <loc>https://stocktierglobal.com/compare/005930-vs-000660/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://stocktierglobal.com/compare/005380-vs-000270/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://stocktierglobal.com/compare/035420-vs-035720/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://stocktierglobal.com/compare/034020-vs-267260/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://stocktierglobal.com/compare/012450-vs-079550/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://stocktierglobal.com/compare/069500-vs-360750/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
     <loc>https://stocktierglobal.com/compare/spy-vs-qqq/</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
@@ -79,19 +115,7 @@
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://stocktierglobal.com/compare/voo-vs-spy/</loc>
-    <lastmod>2026-12-29</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
     <loc>https://stocktierglobal.com/compare/schd-vs-jepi/</loc>
-    <lastmod>2026-12-29</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
-    <loc>https://stocktierglobal.com/compare/schd-vs-vym/</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
@@ -103,19 +127,7 @@
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://stocktierglobal.com/compare/qqq-vs-qqqm/</loc>
-    <lastmod>2026-12-29</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
-    <loc>https://stocktierglobal.com/compare/ivv-vs-voo/</loc>
-    <lastmod>2026-12-29</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
-    <loc>https://stocktierglobal.com/compare/tlt-vs-ief/</loc>
+    <loc>https://stocktierglobal.com/compare/smh-vs-soxx/</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
@@ -127,25 +139,7 @@
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://stocktierglobal.com/compare/smh-vs-soxx/</loc>
-    <lastmod>2026-12-29</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
-    <loc>https://stocktierglobal.com/compare/arkk-vs-qqq/</loc>
-    <lastmod>2026-12-29</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
     <loc>https://stocktierglobal.com/compare/nvda-vs-mu/</loc>
-    <lastmod>2026-12-29</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
-    <loc>https://stocktierglobal.com/compare/nvda-vs-amd/</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
@@ -163,12 +157,6 @@
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://stocktierglobal.com/compare/meta-vs-nflx/</loc>
-    <lastmod>2026-12-29</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
     <loc>https://stocktierglobal.com/compare/tsla-vs-rivn/</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
@@ -176,36 +164,6 @@
   </url>
   <url>
     <loc>https://stocktierglobal.com/compare/ma-vs-v/</loc>
-    <lastmod>2026-12-29</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
-    <loc>https://stocktierglobal.com/compare/jpm-vs-bac/</loc>
-    <lastmod>2026-12-29</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
-    <loc>https://stocktierglobal.com/compare/lly-vs-nvo/</loc>
-    <lastmod>2026-12-29</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
-    <loc>https://stocktierglobal.com/compare/cost-vs-wmt/</loc>
-    <lastmod>2026-12-29</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
-    <loc>https://stocktierglobal.com/compare/005930-vs-000660/</loc>
-    <lastmod>2026-12-29</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
-    <loc>https://stocktierglobal.com/compare/069500-vs-360750/</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>

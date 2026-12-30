@@ -7,7 +7,7 @@
   var LANGS = ['en', 'ko', 'ja', 'zh', 'id'];
   var DICT = {
     en: {
-      tier: 'Tier', score: 'Score', five: 'Five-axis scores', levels: 'Price levels',
+      tier: 'Tier', score: 'Score', five: 'Five-axis scores', levels: 'Reference price levels & key figures',
       axes: ['Trend', 'RS vs index', 'Volume & flow', 'Momentum', 'Valuation'],
       price: 'Price', support: 'Support zone', exit: 'Downside ref', resistance: 'Resistance',
       size_stock: 'Market cap', size_etf: 'Net assets (AUM)', size_mixed: 'Market cap / AUM',
@@ -18,14 +18,14 @@
       sum_axes: '{w} leads {n} of 5 axes',
       copied: 'Compare link copied', copy_fail: 'Copy failed — copy the URL from the address bar',
       not_found: 'No matching ticker or name',
-      placeholder: 'Search ticker or name (SPY, NVDA, 005930)',
+      placeholder: 'Ticker or name (SPY, NVDA)',
       add_c: '+ Add third', remove_c: 'Remove third',
       pick_hint: 'Pick two instruments above to compare.',
       aria_a: 'Search stock or ETF A', aria_b: 'Search stock or ETF B', aria_c: 'Search stock or ETF C',
       rm: 'Remove'
     },
     ko: {
-      tier: '종합 등급', score: '종합 점수', five: '5대 축 점수', levels: '참고 가격대',
+      tier: '종합 등급', score: '종합 점수', five: '5대 축 점수', levels: '참고 가격대 · 핵심 지표',
       axes: ['추세', '상대강도', '수급·거래량', '모멘텀', '가치'],
       price: '현재가', support: '지지 참고대', exit: '하방 이탈', resistance: '상단 저항',
       size_stock: '시가총액', size_etf: '순자산 (AUM)', size_mixed: '시가총액 / 순자산',
@@ -36,14 +36,14 @@
       sum_axes: '{w}가 5대 축 중 {n}개에서 앞섬',
       copied: '비교 링크를 복사했어요', copy_fail: '복사에 실패했어요 — 주소창 URL을 복사해 주세요',
       not_found: '일치하는 티커·종목명이 없어요',
-      placeholder: '티커 또는 종목명 검색 (SPY, NVDA, 005930)',
+      placeholder: '티커·종목명 (SPY, 삼성전자)',
       add_c: '+ 3번째 추가', remove_c: '3번째 빼기',
       pick_hint: '위에서 두 종목을 선택하면 나란히 비교합니다.',
       aria_a: '주식·ETF A 검색', aria_b: '주식·ETF B 검색', aria_c: '주식·ETF C 검색',
       rm: '빼기'
     },
     ja: {
-      tier: '総合格付', score: '総合スコア', five: '5軸スコア', levels: '参考価格帯',
+      tier: '総合格付', score: '総合スコア', five: '5軸スコア', levels: '参考価格帯・主要指標',
       axes: ['トレンド', '相対強度', '需給・出来高', 'モメンタム', 'バリュエーション'],
       price: '現在値', support: 'サポート参考帯', exit: '下値参考', resistance: '上値抵抗',
       size_stock: '時価総額', size_etf: '純資産 (AUM)', size_mixed: '時価総額 / 純資産',
@@ -54,14 +54,14 @@
       sum_axes: '{w} が5軸のうち {n} 軸で先行',
       copied: '比較リンクをコピーしました', copy_fail: 'コピーに失敗しました — アドレスバーのURLをコピーしてください',
       not_found: '一致するティッカー・銘柄名はありません',
-      placeholder: 'ティッカーまたは銘柄名で検索（SPY、NVDA、005930）',
+      placeholder: 'ティッカー・銘柄名（SPY、NVDA）',
       add_c: '+ 3件目を追加', remove_c: '3件目を外す',
       pick_hint: '上で2銘柄を選ぶと並べて比較します。',
       aria_a: '株式・ETF A を検索', aria_b: '株式・ETF B を検索', aria_c: '株式・ETF C を検索',
       rm: '外す'
     },
     zh: {
-      tier: '综合等级', score: '综合评分', five: '五大轴评分', levels: '参考价位',
+      tier: '综合等级', score: '综合评分', five: '五大轴评分', levels: '参考价位 · 关键指标',
       axes: ['趋势', '相对强度', '资金·成交量', '动量', '估值'],
       price: '现价', support: '支撑参考区', exit: '下行参考', resistance: '上方阻力',
       size_stock: '市值', size_etf: '净资产 (AUM)', size_mixed: '市值 / 净资产',
@@ -72,14 +72,14 @@
       sum_axes: '{w} 在五大轴中领先 {n} 轴',
       copied: '已复制对比链接', copy_fail: '复制失败 — 请复制地址栏中的 URL',
       not_found: '没有匹配的代码或名称',
-      placeholder: '按代码或名称搜索（SPY、NVDA、005930）',
+      placeholder: '代码·名称（SPY、NVDA）',
       add_c: '+ 添加第三个', remove_c: '移除第三个',
       pick_hint: '选择上方两个标的即可并排对比。',
       aria_a: '搜索股票·ETF A', aria_b: '搜索股票·ETF B', aria_c: '搜索股票·ETF C',
       rm: '移除'
     },
     id: {
-      tier: 'Tier', score: 'Skor', five: 'Skor lima sumbu', levels: 'Level harga referensi',
+      tier: 'Tier', score: 'Skor', five: 'Skor lima sumbu', levels: 'Level harga referensi & metrik utama',
       axes: ['Tren', 'Kekuatan relatif', 'Volume & aliran', 'Momentum', 'Valuasi'],
       price: 'Harga', support: 'Zona support', exit: 'Referensi bawah', resistance: 'Resistance',
       size_stock: 'Kapitalisasi pasar', size_etf: 'Aset bersih (AUM)', size_mixed: 'Kapitalisasi / AUM',
@@ -90,7 +90,7 @@
       sum_axes: '{w} unggul {n} dari 5 sumbu',
       copied: 'Tautan perbandingan disalin', copy_fail: 'Gagal menyalin — salin URL dari bilah alamat',
       not_found: 'Tidak ada ticker atau nama yang cocok',
-      placeholder: 'Cari ticker atau nama (SPY, NVDA, 005930)',
+      placeholder: 'Ticker atau nama (SPY, NVDA)',
       add_c: '+ Tambah ketiga', remove_c: 'Hapus ketiga',
       pick_hint: 'Pilih dua instrumen di atas untuk membandingkan.',
       aria_a: 'Cari saham atau ETF A', aria_b: 'Cari saham atau ETF B', aria_c: 'Cari saham atau ETF C',
@@ -231,21 +231,24 @@
     return '<article class="cmp-card g-' + esc(g) + '">' +
       '<div class="cmp-card-top">' +
         '<div class="cmp-card-id">' +
-          '<div class="cmp-tags"><span class="badge brand">' + esc(typeLabel(it, t)) + '</span><span class="badge">' + esc(mkName) + '</span><span class="badge mono">' + esc(it.ex || it.mk) + '</span></div>' +
+          '<div class="cmp-tags"><span class="badge brand">' + esc(typeLabel(it, t)) + '</span><span class="badge">' + esc(mkName) + '</span><span class="badge mono cmp-ex">' + esc(it.ex || it.mk) + '</span></div>' +
           '<h3 class="cmp-name">' + esc(nm(it, lang)) + '</h3>' +
           '<div class="cmp-ticker mono">' + esc(it.tk) + '</div>' +
         '</div>' +
         '<div class="cmp-grade"><span class="grade lg ' + esc(g) + '">' + esc(g) + '</span>' +
           '<span class="cmp-score mono">' + fmtScore(it.s) + '<small>/100</small></span></div>' +
       '</div>' +
-      '<div class="onetake"><span class="ot-lab">' + esc(olLabel(lang)) + '</span><p class="ot-text">' + esc(olText(it, lang)) + '</p></div>' +
-      '<div class="cmp-price-row"><span class="cmp-price mono">' + esc(fmtPrice(it.px, it.cur, lang)) + '</span>' +
+      '<div class="cmp-pxblock">' +
+      '<div class="cmp-price-row"><span class="cmp-px-k">' + esc(t.price) + '</span>' +
+        '<span class="cmp-price mono">' + esc(fmtPrice(it.px, it.cur, lang)) + '</span>' +
         '<span class="cmp-chg ' + cls + '">' + arrow + ' ' + esc(fmtPct(it.ch)) + '</span></div>' +
       '<div class="cmp-lv-grid">' +
         '<div class="cmp-lv"><span class="k">' + esc(t.support) + '</span><b class="mono">' + esc(fmtPrice(it.lv.sup, it.cur, lang)) + '</b></div>' +
         '<div class="cmp-lv"><span class="k">' + esc(t.exit) + '</span><b class="mono">' + esc(fmtPrice(it.lv.exit, it.cur, lang)) + '</b></div>' +
         '<div class="cmp-lv"><span class="k">' + esc(t.resistance) + '</span><b class="mono">' + esc(fmtPrice(it.lv.res, it.cur, lang)) + '</b></div>' +
       '</div>' +
+      '</div>' +
+      '<div class="onetake"><span class="ot-lab">' + esc(olLabel(lang)) + '</span><p class="ot-text">' + esc(olText(it, lang)) + '</p></div>' +
       '<a class="btn ghost cmp-detail" href="' + esc(href) + '">' + esc(t.view_detail) + '</a>' +
     '</article>';
   }
@@ -268,15 +271,7 @@
       return s + '</tr>';
     }
     var rows = [];
-    rows.push(row(t.tier, list.map(function (it) { return '<span class="grade sm ' + esc(it.g) + '">' + esc(it.g) + '</span>'; })));
-    var sv = list.map(function (it) { return it.s; });
-    rows.push(row(t.score, sv.map(function (v) { return fmtScore(v) + ' <span class="faint">/ 100</span>'; }), best(sv, true)));
-    for (var i = 0; i < 5; i++) {
-      (function (i) {
-        var av = list.map(function (it) { return it.ax[i]; });
-        rows.push(row(t.axes[i], av.map(function (v) { return fmtScore(v); }), best(av, true)));
-      })(i);
-    }
+    // 참고 가격대(현재가·지지 참고대·하방 이탈·상단 저항)를 먼저, 그 아래 등급·점수·규모 — 5대 축은 아래 컴팩트 바 전용
     rows.push(row(t.price, list.map(function (it) { return esc(fmtPrice(it.px, it.cur, lang)); })));
     rows.push(row(t.support, list.map(function (it) {
       var s = esc(fmtPrice(it.lv.sup, it.cur, lang));
@@ -285,6 +280,9 @@
     })));
     rows.push(row(t.exit, list.map(function (it) { return esc(fmtPrice(it.lv.exit, it.cur, lang)); })));
     rows.push(row(t.resistance, list.map(function (it) { return esc(fmtPrice(it.lv.res, it.cur, lang)); })));
+    rows.push(row(t.tier, list.map(function (it) { return '<span class="grade sm ' + esc(it.g) + '">' + esc(it.g) + '</span>'; })));
+    var sv = list.map(function (it) { return it.s; });
+    rows.push(row(t.score, sv.map(function (v) { return fmtScore(v) + ' <span class="faint">/ 100</span>'; }), best(sv, true)));
     var allEtf = list.every(function (it) { return it.ty === 'etf'; });
     var allStock = list.every(function (it) { return it.ty === 'stock'; });
     var szLab = allEtf ? t.size_etf : (allStock ? t.size_stock : t.size_mixed);
@@ -358,8 +356,8 @@
     var cards = list.map(function (it) { return cardHtml(it, lang, t); }).join('');
     var html = summaryHtml(list, lang, t) +
       '<div class="cmp-cards-grid" style="--n:' + list.length + '">' + cards + '</div>' +
-      '<div class="cmp-block-h">' + esc(t.five) + '</div>' + axesHtml(list, lang, t) +
-      '<div class="cmp-block-h">' + esc(t.levels) + '</div>' + tableHtml(list, lang, t);
+      '<div class="cmp-block-h">' + esc(t.levels) + '</div>' + tableHtml(list, lang, t) +
+      '<div class="cmp-block-h">' + esc(t.five) + '</div>' + axesHtml(list, lang, t);
     els.result.innerHTML = html;
   }
 

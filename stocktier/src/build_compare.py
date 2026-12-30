@@ -23,6 +23,7 @@ import html as H
 import json
 import os
 import re
+import shutil
 import sys
 from html.parser import HTMLParser
 from urllib.parse import urlsplit
@@ -61,42 +62,42 @@ FAVICON = ('<link rel="icon" href="/favicon.ico?v=2" sizes="any">\n'
            '<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2">\n'
            '<link rel="manifest" href="/manifest.webmanifest?v=2">')
 
-# 인기 검색 VS 정적 SEO 페이지 24종 — 전부 실제 유니버스(주식 643 · ETF 535)에 존재하는 티커만 사용
+# 인기 검색 VS 정적 SEO 페이지 17종 — 전부 실제 유니버스(주식 643 · ETF 535)에 존재하는 티커만 사용
+#   한국(KR) 6쌍(종목명 표시) + 미국(US) 11쌍(기존 22쌍에서 절반으로 축소)
 PAIRS = [
-    ("US:SPY", "US:QQQ"),        # 1  미국 ETF
-    ("US:VOO", "US:VTI"),        # 2
-    ("US:VOO", "US:SPY"),        # 3
-    ("US:SCHD", "US:JEPI"),      # 4
-    ("US:SCHD", "US:VYM"),       # 5
-    ("US:TQQQ", "US:SOXL"),      # 6
-    ("US:QQQ", "US:QQQM"),       # 7
-    ("US:IVV", "US:VOO"),        # 8
-    ("US:TLT", "US:IEF"),        # 9  (SHY 는 유니버스 밖 → 7-10년 국채 IEF 로 대체)
-    ("US:GLD", "US:SLV"),        # 10
+    # --- 한국 주식 5쌍 + 한국 ETF 1쌍 (종목코드가 아닌 종목명으로 노출) ---
+    ("KR:005930", "KR:000660"),  # 1 삼성전자 vs SK하이닉스
+    ("KR:005380", "KR:000270"),  # 2 현대차 vs 기아
+    ("KR:035420", "KR:035720"),  # 3 NAVER vs 카카오
+    ("KR:034020", "KR:267260"),  # 4 두산에너빌리티 vs HD현대일렉트릭
+    ("KR:012450", "KR:079550"),  # 5 한화에어로스페이스 vs LIG디펜스앤에어로스페이스 (현대로템은 KR 유니버스 밖 → 동종 방산으로 대체)
+    ("KR:069500", "KR:360750"),  # 6 KODEX 200 vs TIGER 미국S&P500 (ETF)
+    # --- 미국 ETF 6쌍 ---
+    ("US:SPY", "US:QQQ"),        # 7
+    ("US:VOO", "US:VTI"),        # 8
+    ("US:SCHD", "US:JEPI"),      # 9
+    ("US:TQQQ", "US:SOXL"),      # 10
     ("US:SMH", "US:SOXX"),       # 11
-    ("US:ARKK", "US:QQQ"),       # 12
-    ("US:NVDA", "US:MU"),        # 13 미국 주식
-    ("US:NVDA", "US:AMD"),       # 14
-    ("US:AAPL", "US:MSFT"),      # 15
-    ("US:AMZN", "US:GOOGL"),     # 16
-    ("US:META", "US:NFLX"),      # 17
-    ("US:TSLA", "US:RIVN"),      # 18
-    ("US:MA", "US:V"),           # 19
-    ("US:JPM", "US:BAC"),        # 20
-    ("US:LLY", "US:NVO"),        # 21
-    ("US:COST", "US:WMT"),       # 22
-    ("KR:005930", "KR:000660"),  # 23 한국 주식
-    ("KR:069500", "KR:360750"),  # 24 한국 ETF
+    ("US:GLD", "US:SLV"),        # 12
+    # --- 미국 주식 5쌍 ---
+    ("US:NVDA", "US:MU"),        # 13
+    ("US:AAPL", "US:MSFT"),      # 14
+    ("US:AMZN", "US:GOOGL"),     # 15
+    ("US:TSLA", "US:RIVN"),      # 16
+    ("US:MA", "US:V"),           # 17
 ]
 
+# 빠른 프리셋 버튼 — 한국 대표 3개(종목명) + 미국 대표 4개 균형
 PRESETS = [
     ("US:SPY", "US:QQQ"),
-    ("US:VOO", "US:VTI"),
-    ("US:SCHD", "US:JEPI"),
-    ("US:NVDA", "US:MU"),
-    ("US:AAPL", "US:MSFT"),
     ("KR:005930", "KR:000660"),
+    ("US:NVDA", "US:MU"),
+    ("KR:005380", "KR:000270"),
+    ("US:SCHD", "US:JEPI"),
+    ("KR:035420", "KR:035720"),
+    ("US:AAPL", "US:MSFT"),
 ]
+DEFAULT_PAIR = ("US:SPY", "US:QQQ")
 
 # ---------------------------------------------------------------------------
 # 공통 텍스트 (5개국어)
@@ -444,14 +445,44 @@ def _display_name(v):
     return {lg: (v["nm"][lg] if v["tk"] in v["nm"][lg] else f"{v['nm'][lg]} ({v['tk']})") for lg in LANGS}
 
 
+def _is_kr_pair(va, vb):
+    return va["mk"] == "KR" and vb["mk"] == "KR"
+
+
+def pair_label(va, vb, lg="en"):
+    """'A vs B' 표시 라벨 — 한국(KR) 쌍은 종목명(각 언어), 그 외는 티커."""
+    if _is_kr_pair(va, vb):
+        return f"{va['nm'][lg]} vs {vb['nm'][lg]}"
+    return f"{va['tk']} vs {vb['tk']}"
+
+
+def pair_label_spans(va, vb):
+    """'A vs B' 5개국어 data-lang 스팬 — KR 종목은 종목명, 그 외는 고정 티커."""
+    if _is_kr_pair(va, vb):
+        return "".join(f'<span data-lang="{lg}">{e(pair_label(va, vb, lg))}</span>' for lg in LANGS)
+    return e(f"{va['tk']} vs {vb['tk']}")
+
+
+def pair_h1_html(va, vb):
+    """H1 — KR 종목은 종목명(data-lang 5개국어), 그 외는 티커."""
+    if _is_kr_pair(va, vb):
+        a_sp = "".join(f'<span data-lang="{lg}">{e(va["nm"][lg])}</span>' for lg in LANGS)
+        b_sp = "".join(f'<span data-lang="{lg}">{e(vb["nm"][lg])}</span>' for lg in LANGS)
+        return f'{a_sp} <span class="cmp-vs-word">vs</span> {b_sp}'
+    return f'{e(va["tk"])} <span class="cmp-vs-word">vs</span> {e(vb["tk"])}'
+
+
 def _pair_copy(va, vb):
     """두 종목의 정적 페이지용 5개국어 문장 묶음."""
     A, B = va["tk"], vb["tk"]
+    krp = _is_kr_pair(va, vb)
+    Al = {lg: (va["nm"][lg] if krp else A) for lg in LANGS}
+    Bl = {lg: (vb["nm"][lg] if krp else B) for lg in LANGS}
     na, nb = _display_name(va), _display_name(vb)
     gA, gB = va["g"], vb["g"]
     sA, sB = fmt_score(va["s"]), fmt_score(vb["s"])
     d = round((va["s"] or 0) - (vb["s"] or 0), 1)
-    W = A if d > 0 else (B if d < 0 else None)
+    Wl = {lg: (Al[lg] if d > 0 else (Bl[lg] if d < 0 else None)) for lg in LANGS} if d != 0 else None
     ad = abs(d)
     date_ = va["bd"] or vb["bd"] or ""
     supA, supB = price_by_lang(va["lv"]["sup"], va["cur"]), price_by_lang(vb["lv"]["sup"], vb["cur"])
@@ -462,21 +493,20 @@ def _pair_copy(va, vb):
     szLab = _size_label(va, vb)
 
     # 점수 문장
-    score_sent = {}
-    if W is None:
+    if Wl is None:
         score_sent = L(
-            f"종합 점수는 {A} {sA}점, {B} {sB}점으로 같습니다.",
-            f"{A} and {B} both score {sA} pts.",
-            f"総合スコアは {A} {sA}点、{B} {sB}点で同じです。",
-            f"综合评分 {A} {sA}分、{B} {sB}分，相同。",
-            f"Skor {A} {sA} poin dan {B} {sB} poin, sama.")
+            f"종합 점수는 {Al['ko']} {sA}점, {Bl['ko']} {sB}점으로 같습니다.",
+            f"{Al['en']} and {Bl['en']} both score {sA} pts.",
+            f"総合スコアは {Al['ja']} {sA}点、{Bl['ja']} {sB}点で同じです。",
+            f"综合评分 {Al['zh']} {sA}分、{Bl['zh']} {sB}分，相同。",
+            f"Skor {Al['id']} {sA} poin dan {Bl['id']} {sB} poin, sama.")
     else:
         score_sent = L(
-            f"종합 점수는 {A} {sA}점, {B} {sB}점으로 {W}가 {ad}점 높습니다.",
-            f"{A} scores {sA} pts vs {B} {sB} pts — {W} is higher by {ad}.",
-            f"総合スコアは {A} {sA}点、{B} {sB}点で、{W}が {ad}点高いです。",
-            f"综合评分 {A} {sA}分 vs {B} {sB}分，{W}高出 {ad} 分。",
-            f"Skor {A} {sA} poin vs {B} {sB} poin — {W} lebih tinggi {ad} poin.")
+            f"종합 점수는 {Al['ko']} {sA}점, {Bl['ko']} {sB}점으로 {Wl['ko']}가 {ad}점 높습니다.",
+            f"{Al['en']} scores {sA} pts vs {Bl['en']} {sB} pts — {Wl['en']} is higher by {ad}.",
+            f"総合スコアは {Al['ja']} {sA}点、{Bl['ja']} {sB}点で、{Wl['ja']}が {ad}点高いです。",
+            f"综合评分 {Al['zh']} {sA}分 vs {Bl['zh']} {sB}分，{Wl['zh']}高出 {ad} 分。",
+            f"Skor {Al['id']} {sA} poin vs {Bl['id']} {sB} poin — {Wl['id']} lebih tinggi {ad} poin.")
     # 등급 문장
     if gA == gB:
         tier_sent = L(
@@ -487,11 +517,11 @@ def _pair_copy(va, vb):
             f"Keduanya berada di tier {gA}.")
     else:
         tier_sent = L(
-            f"종합 등급은 {A} {gA}등급, {B} {gB}등급입니다.",
-            f"Tiers: {A} {gA}, {B} {gB}.",
-            f"総合格付は {A} {gA}、{B} {gB} です。",
-            f"综合等级：{A} {gA} 级，{B} {gB} 级。",
-            f"Tier: {A} {gA}, {B} {gB}.")
+            f"종합 등급은 {Al['ko']} {gA}등급, {Bl['ko']} {gB}등급입니다.",
+            f"Tiers: {Al['en']} {gA}, {Bl['en']} {gB}.",
+            f"総合格付は {Al['ja']} {gA}、{Bl['ja']} {gB} です。",
+            f"综合等级：{Al['zh']} {gA} 级，{Bl['zh']} {gB} 级。",
+            f"Tier: {Al['id']} {gA}, {Bl['id']} {gB}.")
     # 5대 축 문장
     na_win = sum(1 for i in range(5) if va["ax"][i] > vb["ax"][i])
     nb_win = sum(1 for i in range(5) if va["ax"][i] < vb["ax"][i])
@@ -501,39 +531,39 @@ def _pair_copy(va, vb):
     axis_key = AXIS_KEYS[imax]
     ax_lab = AXIS_LABELS[axis_key]
     ax_lead = L(
-        f"5대 축 중 {A}가 {na_win}개, {B}가 {nb_win}개에서 앞서고 {ties}개는 같습니다. 차이가 가장 큰 축은 {ax_lab['ko']}({fmt_score(va['ax'][imax])} vs {fmt_score(vb['ax'][imax])})입니다.",
-        f"{A} leads {na_win} of 5 axes, {B} leads {nb_win}, with {ties} tied. The widest gap is {ax_lab['en']} ({fmt_score(va['ax'][imax])} vs {fmt_score(vb['ax'][imax])}).",
-        f"5軸のうち {A} が {na_win}、{B} が {nb_win} で先行し、{ties} 軸は同等です。差が最も大きい軸は {ax_lab['ja']}（{fmt_score(va['ax'][imax])} vs {fmt_score(vb['ax'][imax])}）です。",
-        f"五大轴中 {A} 领先 {na_win} 轴，{B} 领先 {nb_win} 轴，另有 {ties} 轴持平。差距最大的轴是{ax_lab['zh']}（{fmt_score(va['ax'][imax])} vs {fmt_score(vb['ax'][imax])}）。",
-        f"Dari 5 sumbu, {A} unggul {na_win}, {B} unggul {nb_win}, {ties} sama. Selisih terbesar ada di {ax_lab['id']} ({fmt_score(va['ax'][imax])} vs {fmt_score(vb['ax'][imax])}).",
+        f"5대 축 중 {Al['ko']}가 {na_win}개, {Bl['ko']}가 {nb_win}개에서 앞서고 {ties}개는 같습니다. 차이가 가장 큰 축은 {ax_lab['ko']}({fmt_score(va['ax'][imax])} vs {fmt_score(vb['ax'][imax])})입니다.",
+        f"{Al['en']} leads {na_win} of 5 axes, {Bl['en']} leads {nb_win}, with {ties} tied. The widest gap is {ax_lab['en']} ({fmt_score(va['ax'][imax])} vs {fmt_score(vb['ax'][imax])}).",
+        f"5軸のうち {Al['ja']} が {na_win}、{Bl['ja']} が {nb_win} で先行し、{ties} 軸は同等です。差が最も大きい軸は {ax_lab['ja']}（{fmt_score(va['ax'][imax])} vs {fmt_score(vb['ax'][imax])}）です。",
+        f"五大轴中 {Al['zh']} 领先 {na_win} 轴，{Bl['zh']} 领先 {nb_win} 轴，另有 {ties} 轴持平。差距最大的轴是{ax_lab['zh']}（{fmt_score(va['ax'][imax])} vs {fmt_score(vb['ax'][imax])}）。",
+        f"Dari 5 sumbu, {Al['id']} unggul {na_win}, {Bl['id']} unggul {nb_win}, {ties} sama. Selisih terbesar ada di {ax_lab['id']} ({fmt_score(va['ax'][imax])} vs {fmt_score(vb['ax'][imax])}).",
     )
     # 규모 문장
     size_sent = L(
-        f"규모 — {szLab['ko']}: {A} {szA['ko']}, {B} {szB['ko']}입니다.",
-        f"Size — {szLab['en']}: {A} {szA['en']} vs {B} {szB['en']}.",
-        f"規模 — {szLab['ja']}: {A} {szA['ja']}、{B} {szB['ja']}。",
-        f"规模 — {szLab['zh']}：{A} {szA['zh']} vs {B} {szB['zh']}。",
-        f"Ukuran — {szLab['id']}: {A} {szA['id']} vs {B} {szB['id']}.")
+        f"규모 — {szLab['ko']}: {Al['ko']} {szA['ko']}, {Bl['ko']} {szB['ko']}입니다.",
+        f"Size — {szLab['en']}: {Al['en']} {szA['en']} vs {Bl['en']} {szB['en']}.",
+        f"規模 — {szLab['ja']}: {Al['ja']} {szA['ja']}、{Bl['ja']} {szB['ja']}。",
+        f"规模 — {szLab['zh']}：{Al['zh']} {szA['zh']} vs {Bl['zh']} {szB['zh']}。",
+        f"Ukuran — {szLab['id']}: {Al['id']} {szA['id']} vs {Bl['id']} {szB['id']}.")
 
     # 제목·메타 설명
     title = {}
     for lg in LANGS:
-        title[lg] = PAIR_TEXTS["title"][lg].format(A=A, B=B)
+        title[lg] = PAIR_TEXTS["title"][lg].format(A=Al[lg], B=Bl[lg])
     desc = {}
     date_en = va["bd"] or vb["bd"] or ""
-    desc["ko"] = (f"{A} vs {B} — {date_} 종가 기준 등급 {gA} vs {gB}, 점수 {sA} vs {sB}, TrendFlow 5대 축, "
+    desc["ko"] = (f"{Al['ko']} vs {Bl['ko']} — {date_} 종가 기준 등급 {gA} vs {gB}, 점수 {sA} vs {sB}, TrendFlow 5대 축, "
                   f"지지 참고대 {supA['ko']} vs {supB['ko']}, 하방 이탈 {exitA['ko']} vs {exitB['ko']}, "
                   f"상단 저항 {resA['ko']} vs {resB['ko']}, {szLab['ko']} {szA['ko']} vs {szB['ko']}를 비교합니다.")
-    desc["en"] = (f"{A} vs {B} compared as of {date_en}: tier {gA} vs {gB}, score {sA} vs {sB}, five TrendFlow axes, "
+    desc["en"] = (f"{Al['en']} vs {Bl['en']} compared as of {date_en}: tier {gA} vs {gB}, score {sA} vs {sB}, five TrendFlow axes, "
                   f"support zone {supA['en']} vs {supB['en']}, downside reference {exitA['en']} vs {exitB['en']}, "
                   f"resistance {resA['en']} vs {resB['en']}, and {szLab['en']} {szA['en']} vs {szB['en']}.")
-    desc["ja"] = (f"{A} vs {B} を {date_} 終値基準で比較：格付 {gA} vs {gB}、スコア {sA} vs {sB}、TrendFlow 5軸、"
+    desc["ja"] = (f"{Al['ja']} vs {Bl['ja']} を {date_} 終値基準で比較：格付 {gA} vs {gB}、スコア {sA} vs {sB}、TrendFlow 5軸、"
                   f"サポート参考帯 {supA['ja']} vs {supB['ja']}、下値参考 {exitA['ja']} vs {exitB['ja']}、"
                   f"上値抵抗 {resA['ja']} vs {resB['ja']}、{szLab['ja']} {szA['ja']} vs {szB['ja']}。")
-    desc["zh"] = (f"{A} vs {B}，按 {date_} 收盘对比：等级 {gA} vs {gB}、评分 {sA} vs {sB}、TrendFlow 五大轴、"
+    desc["zh"] = (f"{Al['zh']} vs {Bl['zh']}，按 {date_} 收盘对比：等级 {gA} vs {gB}、评分 {sA} vs {sB}、TrendFlow 五大轴、"
                   f"支撑参考区 {supA['zh']} vs {supB['zh']}、下行参考 {exitA['zh']} vs {exitB['zh']}、"
                   f"上方阻力 {resA['zh']} vs {resB['zh']}、{szLab['zh']} {szA['zh']} vs {szB['zh']}。")
-    desc["id"] = (f"{A} vs {B} per {date_}: tier {gA} vs {gB}, skor {sA} vs {sB}, lima sumbu TrendFlow, "
+    desc["id"] = (f"{Al['id']} vs {Bl['id']} per {date_}: tier {gA} vs {gB}, skor {sA} vs {sB}, lima sumbu TrendFlow, "
                   f"zona support {supA['id']} vs {supB['id']}, referensi bawah {exitA['id']} vs {exitB['id']}, "
                   f"resistance {resA['id']} vs {resB['id']}, dan {szLab['id']} {szA['id']} vs {szB['id']}.")
     # 리드 문장
@@ -553,6 +583,9 @@ def _pair_copy(va, vb):
 def _faq_qa(va, vb, copy):
     """정적 페이지 FAQ 4~5문항 (5개국어) + 영문 JSON-LD 용."""
     A, B = va["tk"], vb["tk"]
+    krp = _is_kr_pair(va, vb)
+    Al = {lg: (va["nm"][lg] if krp else A) for lg in LANGS}
+    Bl = {lg: (vb["nm"][lg] if krp else B) for lg in LANGS}
     na, nb = _display_name(va), _display_name(vb)
     gA, gB = va["g"], vb["g"]
     sA, sB = fmt_score(va["s"]), fmt_score(vb["s"])
@@ -560,34 +593,33 @@ def _faq_qa(va, vb, copy):
     qa = []
 
     # Q1 — 무엇을 비교하는 두 종목인가
-    what = {}
     if va["ty"] == "etf" and vb["ty"] == "etf":
         what = L(
-            f"{A}({na['ko']})와 {B}({nb['ko']})는 둘 다 ETF입니다. {A}는 {MARKET_NAMES[va['mk']]['ko']} 상장 ETF(순자산 {size_fmt(va['sz'], va['szc'], 'ko')}, 운용보수 {fmt_fee(va['er'], 'ko')}), {B}는 {MARKET_NAMES[vb['mk']]['ko']} 상장 ETF(순자산 {size_fmt(vb['sz'], vb['szc'], 'ko')}, 운용보수 {fmt_fee(vb['er'], 'ko')})입니다.",
-            f"Both {A} ({na['en']}) and {B} ({nb['en']}) are ETFs. {A} is a {MARKET_NAMES[va['mk']]['en']}-listed ETF (net assets {size_fmt(va['sz'], va['szc'], 'en')}, expense ratio {fmt_fee(va['er'], 'en')}); {B} is a {MARKET_NAMES[vb['mk']]['en']}-listed ETF (net assets {size_fmt(vb['sz'], vb['szc'], 'en')}, expense ratio {fmt_fee(vb['er'], 'en')}).",
-            f"{A}（{na['ja']}）と {B}（{nb['ja']}）はどちらもETFです。{A} は{MARKET_NAMES[va['mk']]['ja']}上場のETF（純資産 {size_fmt(va['sz'], va['szc'], 'ja')}、経費率 {fmt_fee(va['er'], 'ja')}）、{B} は{MARKET_NAMES[vb['mk']]['ja']}上場のETF（純資産 {size_fmt(vb['sz'], vb['szc'], 'ja')}、経費率 {fmt_fee(vb['er'], 'ja')}）です。",
-            f"{A}（{na['zh']}）与 {B}（{nb['zh']}）都是 ETF。{A} 是{MARKET_NAMES[va['mk']]['zh']}上市 ETF（净资产 {size_fmt(va['sz'], va['szc'], 'zh')}，费率 {fmt_fee(va['er'], 'zh')}）；{B} 是{MARKET_NAMES[vb['mk']]['zh']}上市 ETF（净资产 {size_fmt(vb['sz'], vb['szc'], 'zh')}，费率 {fmt_fee(vb['er'], 'zh')}）。",
-            f"{A} ({na['id']}) dan {B} ({nb['id']}) keduanya ETF. {A} adalah ETF yang tercatat di {MARKET_NAMES[va['mk']]['id']} (aset bersih {size_fmt(va['sz'], va['szc'], 'id')}, beban pengelolaan {fmt_fee(va['er'], 'id')}); {B} adalah ETF yang tercatat di {MARKET_NAMES[vb['mk']]['id']} (aset bersih {size_fmt(vb['sz'], vb['szc'], 'id')}, beban pengelolaan {fmt_fee(vb['er'], 'id')}).")
+            f"{Al['ko']}({na['ko']})와 {Bl['ko']}({nb['ko']})는 둘 다 ETF입니다. {Al['ko']}는 {MARKET_NAMES[va['mk']]['ko']} 상장 ETF(순자산 {size_fmt(va['sz'], va['szc'], 'ko')}, 운용보수 {fmt_fee(va['er'], 'ko')}), {Bl['ko']}는 {MARKET_NAMES[vb['mk']]['ko']} 상장 ETF(순자산 {size_fmt(vb['sz'], vb['szc'], 'ko')}, 운용보수 {fmt_fee(vb['er'], 'ko')})입니다.",
+            f"Both {Al['en']} ({na['en']}) and {Bl['en']} ({nb['en']}) are ETFs. {Al['en']} is a {MARKET_NAMES[va['mk']]['en']}-listed ETF (net assets {size_fmt(va['sz'], va['szc'], 'en')}, expense ratio {fmt_fee(va['er'], 'en')}); {Bl['en']} is a {MARKET_NAMES[vb['mk']]['en']}-listed ETF (net assets {size_fmt(vb['sz'], vb['szc'], 'en')}, expense ratio {fmt_fee(vb['er'], 'en')}).",
+            f"{Al['ja']}（{na['ja']}）と {Bl['ja']}（{nb['ja']}）はどちらもETFです。{Al['ja']} は{MARKET_NAMES[va['mk']]['ja']}上場のETF（純資産 {size_fmt(va['sz'], va['szc'], 'ja')}、経費率 {fmt_fee(va['er'], 'ja')}）、{Bl['ja']} は{MARKET_NAMES[vb['mk']]['ja']}上場のETF（純資産 {size_fmt(vb['sz'], vb['szc'], 'ja')}、経費率 {fmt_fee(vb['er'], 'ja')}）です。",
+            f"{Al['zh']}（{na['zh']}）与 {Bl['zh']}（{nb['zh']}）都是 ETF。{Al['zh']} 是{MARKET_NAMES[va['mk']]['zh']}上市 ETF（净资产 {size_fmt(va['sz'], va['szc'], 'zh')}，费率 {fmt_fee(va['er'], 'zh')}）；{Bl['zh']} 是{MARKET_NAMES[vb['mk']]['zh']}上市 ETF（净资产 {size_fmt(vb['sz'], vb['szc'], 'zh')}，费率 {fmt_fee(vb['er'], 'zh')}）。",
+            f"{Al['id']} ({na['id']}) dan {Bl['id']} ({nb['id']}) keduanya ETF. {Al['id']} adalah ETF yang tercatat di {MARKET_NAMES[va['mk']]['id']} (aset bersih {size_fmt(va['sz'], va['szc'], 'id')}, beban pengelolaan {fmt_fee(va['er'], 'id')}); {Bl['id']} adalah ETF yang tercatat di {MARKET_NAMES[vb['mk']]['id']} (aset bersih {size_fmt(vb['sz'], vb['szc'], 'id')}, beban pengelolaan {fmt_fee(vb['er'], 'id')}).")
     else:
         what = L(
-            f"{A}({na['ko']})와 {B}({nb['ko']})는 {MARKET_NAMES[va['mk']]['ko']}·{MARKET_NAMES[vb['mk']]['ko']} 유니버스의 주식입니다. {A} 시가총액 {size_fmt(va['sz'], va['szc'], 'ko')}, {B} 시가총액 {size_fmt(vb['sz'], vb['szc'], 'ko')}입니다.",
-            f"{A} ({na['en']}) and {B} ({nb['en']}) are stocks in the {MARKET_NAMES[va['mk']]['en']} and {MARKET_NAMES[vb['mk']]['en']} universe. Market cap: {A} {size_fmt(va['sz'], va['szc'], 'en')}, {B} {size_fmt(vb['sz'], vb['szc'], 'en')}.",
-            f"{A}（{na['ja']}）と {B}（{nb['ja']}）は{MARKET_NAMES[va['mk']]['ja']}・{MARKET_NAMES[vb['mk']]['ja']}ユニバースの株式です。時価総額は {A} {size_fmt(va['sz'], va['szc'], 'ja')}、{B} {size_fmt(vb['sz'], vb['szc'], 'ja')} です。",
-            f"{A}（{na['zh']}）与 {B}（{nb['zh']}）是{MARKET_NAMES[va['mk']]['zh']}·{MARKET_NAMES[vb['mk']]['zh']}股票池中的股票。市值：{A} {size_fmt(va['sz'], va['szc'], 'zh')}，{B} {size_fmt(vb['sz'], vb['szc'], 'zh')}。",
-            f"{A} ({na['id']}) dan {B} ({nb['id']}) adalah saham di universe {MARKET_NAMES[va['mk']]['id']} dan {MARKET_NAMES[vb['mk']]['id']}. Kapitalisasi: {A} {size_fmt(va['sz'], va['szc'], 'id')}, {B} {size_fmt(vb['sz'], vb['szc'], 'id')}.")
-    qa.append((L(f"{A}와 {B}는 어떤 대상인가요?", f"What are {A} and {B}?", f"{A} と {B} はどんな銘柄ですか？", f"{A} 与 {B} 是什么标的？", f"Apa itu {A} dan {B}?"), what))
+            f"{Al['ko']}({na['ko']})와 {Bl['ko']}({nb['ko']})는 {MARKET_NAMES[va['mk']]['ko']}·{MARKET_NAMES[vb['mk']]['ko']} 유니버스의 주식입니다. {Al['ko']} 시가총액 {size_fmt(va['sz'], va['szc'], 'ko')}, {Bl['ko']} 시가총액 {size_fmt(vb['sz'], vb['szc'], 'ko')}입니다.",
+            f"{Al['en']} ({na['en']}) and {Bl['en']} ({nb['en']}) are stocks in the {MARKET_NAMES[va['mk']]['en']} and {MARKET_NAMES[vb['mk']]['en']} universe. Market cap: {Al['en']} {size_fmt(va['sz'], va['szc'], 'en')}, {Bl['en']} {size_fmt(vb['sz'], vb['szc'], 'en')}.",
+            f"{Al['ja']}（{na['ja']}）と {Bl['ja']}（{nb['ja']}）は{MARKET_NAMES[va['mk']]['ja']}・{MARKET_NAMES[vb['mk']]['ja']}ユニバースの株式です。時価総額は {Al['ja']} {size_fmt(va['sz'], va['szc'], 'ja')}、{Bl['ja']} {size_fmt(vb['sz'], vb['szc'], 'ja')} です。",
+            f"{Al['zh']}（{na['zh']}）与 {Bl['zh']}（{nb['zh']}）是{MARKET_NAMES[va['mk']]['zh']}·{MARKET_NAMES[vb['mk']]['zh']}股票池中的股票。市值：{Al['zh']} {size_fmt(va['sz'], va['szc'], 'zh')}，{Bl['zh']} {size_fmt(vb['sz'], vb['szc'], 'zh')}。",
+            f"{Al['id']} ({na['id']}) dan {Bl['id']} ({nb['id']}) adalah saham di universe {MARKET_NAMES[va['mk']]['id']} dan {MARKET_NAMES[vb['mk']]['id']}. Kapitalisasi: {Al['id']} {size_fmt(va['sz'], va['szc'], 'id')}, {Bl['id']} {size_fmt(vb['sz'], vb['szc'], 'id')}.")
+    qa.append((L(f"{Al['ko']}와 {Bl['ko']}는 어떤 대상인가요?", f"What are {Al['en']} and {Bl['en']}?", f"{Al['ja']} と {Bl['ja']} はどんな銘柄ですか？", f"{Al['zh']} 与 {Bl['zh']} 是什么标的？", f"Apa itu {Al['id']} dan {Bl['id']}?"), what))
 
     # Q2 — 등급·점수
-    q2 = L(f"{A}와 {B}의 현재 등급과 점수는 얼마인가요?",
-           f"What are the current tier and score of {A} and {B}?",
-           f"{A} と {B} の現在の格付とスコアは？",
-           f"{A} 与 {B} 当前的等级和评分是多少？",
-           f"Berapa tier dan skor {A} dan {B} saat ini?")
-    a2 = L(f"{date_} 종가 기준 {A}는 {gA}등급 {sA}점, {B}는 {gB}등급 {sB}점입니다. 등급은 같은 v8 TrendFlow 엔진의 0~100 점수를 시장·자산군 경계로 나눈 결과입니다.",
-           f"As of the {date_} close, {A} is tier {gA} at {sA} pts and {B} is tier {gB} at {sB} pts. Tiers are cut from the same v8 TrendFlow 0–100 score using market / asset-class thresholds.",
-           f"{date_} 終値基準で {A} は {gA} 評価 {sA} 点、{B} は {gB} 評価 {sB} 点です。格付は同じ v8 TrendFlow エンジンの 0〜100 スコアを市場・資産クラスの境界で区切ったものです。",
-           f"按 {date_} 收盘，{A} 为 {gA} 级 {sA} 分，{B} 为 {gB} 级 {sB} 分。等级由同一套 v8 TrendFlow 的 0~100 评分按市场/资产类别阈值划分。",
-           f"Per penutupan {date_}, {A} tier {gA} dengan {sA} poin dan {B} tier {gB} dengan {sB} poin. Tier dipotong dari skor v8 TrendFlow 0–100 yang sama dengan ambang per pasar / kelas aset.")
+    q2 = L(f"{Al['ko']}와 {Bl['ko']}의 현재 등급과 점수는 얼마인가요?",
+           f"What are the current tier and score of {Al['en']} and {Bl['en']}?",
+           f"{Al['ja']} と {Bl['ja']} の現在の格付とスコアは？",
+           f"{Al['zh']} 与 {Bl['zh']} 当前的等级和评分是多少？",
+           f"Berapa tier dan skor {Al['id']} dan {Bl['id']} saat ini?")
+    a2 = L(f"{date_} 종가 기준 {Al['ko']}는 {gA}등급 {sA}점, {Bl['ko']}는 {gB}등급 {sB}점입니다. 등급은 같은 v8 TrendFlow 엔진의 0~100 점수를 시장·자산군 경계로 나눈 결과입니다.",
+           f"As of the {date_} close, {Al['en']} is tier {gA} at {sA} pts and {Bl['en']} is tier {gB} at {sB} pts. Tiers are cut from the same v8 TrendFlow 0–100 score using market / asset-class thresholds.",
+           f"{date_} 終値基準で {Al['ja']} は {gA} 評価 {sA} 点、{Bl['ja']} は {gB} 評価 {sB} 点です。格付は同じ v8 TrendFlow エンジンの 0〜100 スコアを市場・資産クラスの境界で区切ったものです。",
+           f"按 {date_} 收盘，{Al['zh']} 为 {gA} 级 {sA} 分，{Bl['zh']} 为 {gB} 级 {sB} 分。等级由同一套 v8 TrendFlow 的 0~100 评分按市场/资产类别阈值划分。",
+           f"Per penutupan {date_}, {Al['id']} tier {gA} dengan {sA} poin dan {Bl['id']} tier {gB} dengan {sB} poin. Tier dipotong dari skor v8 TrendFlow 0–100 yang sama dengan ambang per pasar / kelas aset.")
     qa.append((q2, a2))
 
     # Q3 — 5대 축
@@ -600,41 +632,41 @@ def _faq_qa(va, vb, copy):
     nb_win = sum(1 for i in range(5) if va["ax"][i] < vb["ax"][i])
     ties = 5 - na_win - nb_win
     ax_pairs = " · ".join(f"{AXIS_LABELS[k]['en'].split(' (')[0]} {fmt_score(va['ax'][i])}/{fmt_score(vb['ax'][i])}" for i, k in enumerate(AXIS_KEYS))
-    a3 = L(f"{A}가 {na_win}개 축, {B}가 {nb_win}개 축에서 앞서고 {ties}개는 같습니다. 축별 점수({A}/{B}): " + " · ".join(f"{AXIS_LABELS[k]['ko'].split(' (')[0]} {fmt_score(va['ax'][i])}/{fmt_score(vb['ax'][i])}" for i, k in enumerate(AXIS_KEYS)) + ".",
-           f"{A} leads {na_win} axes, {B} leads {nb_win}, with {ties} tied. Axis scores ({A}/{B}): " + ax_pairs + ".",
-           f"{A} が {na_win} 軸、{B} が {nb_win} 軸で先行し、{ties} 軸は同等です。軸別スコア（{A}/{B}）：" + " · ".join(f"{AXIS_LABELS[k]['ja'].split('（')[0]} {fmt_score(va['ax'][i])}/{fmt_score(vb['ax'][i])}" for i, k in enumerate(AXIS_KEYS)) + "。",
-           f"{A} 领先 {na_win} 轴，{B} 领先 {nb_win} 轴，{ties} 轴持平。各轴评分（{A}/{B}）：" + " · ".join(f"{AXIS_LABELS[k]['zh'].split('（')[0]} {fmt_score(va['ax'][i])}/{fmt_score(vb['ax'][i])}" for i, k in enumerate(AXIS_KEYS)) + "。",
-           f"{A} unggul {na_win} sumbu, {B} unggul {nb_win}, {ties} sama. Skor per sumbu ({A}/{B}): " + " · ".join(f"{AXIS_LABELS[k]['id'].split(' (')[0]} {fmt_score(va['ax'][i])}/{fmt_score(vb['ax'][i])}" for i, k in enumerate(AXIS_KEYS)) + ".")
+    a3 = L(f"{Al['ko']}가 {na_win}개 축, {Bl['ko']}가 {nb_win}개 축에서 앞서고 {ties}개는 같습니다. 축별 점수({Al['ko']}/{Bl['ko']}): " + " · ".join(f"{AXIS_LABELS[k]['ko'].split(' (')[0]} {fmt_score(va['ax'][i])}/{fmt_score(vb['ax'][i])}" for i, k in enumerate(AXIS_KEYS)) + ".",
+           f"{Al['en']} leads {na_win} axes, {Bl['en']} leads {nb_win}, with {ties} tied. Axis scores ({Al['en']}/{Bl['en']}): " + ax_pairs + ".",
+           f"{Al['ja']} が {na_win} 軸、{Bl['ja']} が {nb_win} 軸で先行し、{ties} 軸は同等です。軸別スコア（{Al['ja']}/{Bl['ja']}）：" + " · ".join(f"{AXIS_LABELS[k]['ja'].split('（')[0]} {fmt_score(va['ax'][i])}/{fmt_score(vb['ax'][i])}" for i, k in enumerate(AXIS_KEYS)) + "。",
+           f"{Al['zh']} 领先 {na_win} 轴，{Bl['zh']} 领先 {nb_win} 轴，{ties} 轴持平。各轴评分（{Al['zh']}/{Bl['zh']}）：" + " · ".join(f"{AXIS_LABELS[k]['zh'].split('（')[0]} {fmt_score(va['ax'][i])}/{fmt_score(vb['ax'][i])}" for i, k in enumerate(AXIS_KEYS)) + "。",
+           f"{Al['id']} unggul {na_win} sumbu, {Bl['id']} unggul {nb_win}, {ties} sama. Skor per sumbu ({Al['id']}/{Bl['id']}): " + " · ".join(f"{AXIS_LABELS[k]['id'].split(' (')[0]} {fmt_score(va['ax'][i])}/{fmt_score(vb['ax'][i])}" for i, k in enumerate(AXIS_KEYS)) + ".")
     qa.append((q3, a3))
 
     # Q4 — 가격 참고대
-    q4 = L(f"{A}와 {B}의 지지 참고대·하방 이탈·상단 저항은 각각 얼마인가요?",
-           f"What are the support zone, downside reference and resistance levels for {A} and {B}?",
-           f"{A} と {B} のサポート参考帯・下値参考・上値抵抗はそれぞれいくらですか？",
-           f"{A} 与 {B} 的支撑参考区、下行参考和上方阻力分别是多少？",
-           f"Berapa zona support, referensi bawah, dan resistance untuk {A} dan {B}?")
+    q4 = L(f"{Al['ko']}와 {Bl['ko']}의 지지 참고대·하방 이탈·상단 저항은 각각 얼마인가요?",
+           f"What are the support zone, downside reference and resistance levels for {Al['en']} and {Bl['en']}?",
+           f"{Al['ja']} と {Bl['ja']} のサポート参考帯・下値参考・上値抵抗はそれぞれいくらですか？",
+           f"{Al['zh']} 与 {Bl['zh']} 的支撑参考区、下行参考和上方阻力分别是多少？",
+           f"Berapa zona support, referensi bawah, dan resistance untuk {Al['id']} dan {Bl['id']}?")
     pA_sup, pB_sup = price_by_lang(va["lv"]["sup"], va["cur"]), price_by_lang(vb["lv"]["sup"], vb["cur"])
     pA_ex, pB_ex = price_by_lang(va["lv"]["exit"], va["cur"]), price_by_lang(vb["lv"]["exit"], vb["cur"])
     pA_res, pB_res = price_by_lang(va["lv"]["res"], va["cur"]), price_by_lang(vb["lv"]["res"], vb["cur"])
-    a4 = L(f"{A}는 지지 참고대 {pA_sup['ko']}, 하방 이탈 {pA_ex['ko']}, 상단 저항 {pA_res['ko']}이고, {B}는 지지 참고대 {pB_sup['ko']}, 하방 이탈 {pB_ex['ko']}, 상단 저항 {pB_res['ko']}입니다. 모두 기준일 종가와 변동성·이동평균에서 계산한 참고선입니다.",
-           f"{A}: support zone {pA_sup['en']}, downside reference {pA_ex['en']}, resistance {pA_res['en']}. {B}: support zone {pB_sup['en']}, downside reference {pB_ex['en']}, resistance {pB_res['en']}. All are reference lines computed from the base-date close, volatility and moving averages.",
-           f"{A} はサポート参考帯 {pA_sup['ja']}、下値参考 {pA_ex['ja']}、上値抵抗 {pA_res['ja']}、{B} はサポート参考帯 {pB_sup['ja']}、下値参考 {pB_ex['ja']}、上値抵抗 {pB_res['ja']} です。いずれも基準日の終値とボラティリティ・移動平均から計算した参考線です。",
-           f"{A}：支撑参考区 {pA_sup['zh']}、下行参考 {pA_ex['zh']}、上方阻力 {pA_res['zh']}；{B}：支撑参考区 {pB_sup['zh']}、下行参考 {pB_ex['zh']}、上方阻力 {pB_res['zh']}。均为按基准日收盘价、波动率与移动均线计算的参考线。",
-           f"{A}: zona support {pA_sup['id']}, referensi bawah {pA_ex['id']}, resistance {pA_res['id']}. {B}: zona support {pB_sup['id']}, referensi bawah {pB_ex['id']}, resistance {pB_res['id']}. Semua adalah garis referensi dari penutupan tanggal dasar, volatilitas, dan rata-rata bergerak.")
+    a4 = L(f"{Al['ko']}는 지지 참고대 {pA_sup['ko']}, 하방 이탈 {pA_ex['ko']}, 상단 저항 {pA_res['ko']}이고, {Bl['ko']}는 지지 참고대 {pB_sup['ko']}, 하방 이탈 {pB_ex['ko']}, 상단 저항 {pB_res['ko']}입니다. 모두 기준일 종가와 변동성·이동평균에서 계산한 참고선입니다.",
+           f"{Al['en']}: support zone {pA_sup['en']}, downside reference {pA_ex['en']}, resistance {pA_res['en']}. {Bl['en']}: support zone {pB_sup['en']}, downside reference {pB_ex['en']}, resistance {pB_res['en']}. All are reference lines computed from the base-date close, volatility and moving averages.",
+           f"{Al['ja']} はサポート参考帯 {pA_sup['ja']}、下値参考 {pA_ex['ja']}、上値抵抗 {pA_res['ja']}、{Bl['ja']} はサポート参考帯 {pB_sup['ja']}、下値参考 {pB_ex['ja']}、上値抵抗 {pB_res['ja']} です。いずれも基準日の終値とボラティリティ・移動平均から計算した参考線です。",
+           f"{Al['zh']}：支撑参考区 {pA_sup['zh']}、下行参考 {pA_ex['zh']}、上方阻力 {pA_res['zh']}；{Bl['zh']}：支撑参考区 {pB_sup['zh']}、下行参考 {pB_ex['zh']}、上方阻力 {pB_res['zh']}。均为按基准日收盘价、波动率与移动均线计算的参考线。",
+           f"{Al['id']}: zona support {pA_sup['id']}, referensi bawah {pA_ex['id']}, resistance {pA_res['id']}. {Bl['id']}: zona support {pB_sup['id']}, referensi bawah {pB_ex['id']}, resistance {pB_res['id']}. Semua adalah garis referensi dari penutupan tanggal dasar, volatilitas, dan rata-rata bergerak.")
     qa.append((q4, a4))
 
     # Q5 — ETF 전용: 보수·배당
     if va["ty"] == "etf" and vb["ty"] == "etf" and (va.get("er") is not None or vb.get("er") is not None):
-        q5 = L(f"{A}와 {B}의 운용보수와 배당수익률은 어떻게 다른가요?",
-               f"How do {A} and {B} differ in expense ratio and dividend yield?",
-               f"{A} と {B} の経費率と配当利回りはどう違いますか？",
-               f"{A} 与 {B} 的费率和股息率有何不同？",
-               f"Bagaimana perbedaan beban pengelolaan dan imbal hasil dividen {A} dan {B}?")
-        a5 = L(f"{A}는 운용보수 {fmt_fee(va['er'], 'ko')}, 배당수익률 {fmt_yield(va['dy'], 'ko')}이고 {B}는 운용보수 {fmt_fee(vb['er'], 'ko')}, 배당수익률 {fmt_yield(vb['dy'], 'ko')}입니다.",
-               f"{A}: expense ratio {fmt_fee(va['er'], 'en')}, dividend yield {fmt_yield(va['dy'], 'en')}. {B}: expense ratio {fmt_fee(vb['er'], 'en')}, dividend yield {fmt_yield(vb['dy'], 'en')}.",
-               f"{A} は経費率 {fmt_fee(va['er'], 'ja')}、配当利回り {fmt_yield(va['dy'], 'ja')}、{B} は経費率 {fmt_fee(vb['er'], 'ja')}、配当利回り {fmt_yield(vb['dy'], 'ja')} です。",
-               f"{A}：费率 {fmt_fee(va['er'], 'zh')}，股息率 {fmt_yield(va['dy'], 'zh')}；{B}：费率 {fmt_fee(vb['er'], 'zh')}，股息率 {fmt_yield(vb['dy'], 'zh')}。",
-               f"{A}: beban pengelolaan {fmt_fee(va['er'], 'id')}, imbal hasil dividen {fmt_yield(va['dy'], 'id')}. {B}: beban pengelolaan {fmt_fee(vb['er'], 'id')}, imbal hasil dividen {fmt_yield(vb['dy'], 'id')}.")
+        q5 = L(f"{Al['ko']}와 {Bl['ko']}의 운용보수와 배당수익률은 어떻게 다른가요?",
+               f"How do {Al['en']} and {Bl['en']} differ in expense ratio and dividend yield?",
+               f"{Al['ja']} と {Bl['ja']} の経費率と配当利回りはどう違いますか？",
+               f"{Al['zh']} 与 {Bl['zh']} 的费率和股息率有何不同？",
+               f"Bagaimana perbedaan beban pengelolaan dan imbal hasil dividen {Al['id']} dan {Bl['id']}?")
+        a5 = L(f"{Al['ko']}는 운용보수 {fmt_fee(va['er'], 'ko')}, 배당수익률 {fmt_yield(va['dy'], 'ko')}이고 {Bl['ko']}는 운용보수 {fmt_fee(vb['er'], 'ko')}, 배당수익률 {fmt_yield(vb['dy'], 'ko')}입니다.",
+               f"{Al['en']}: expense ratio {fmt_fee(va['er'], 'en')}, dividend yield {fmt_yield(va['dy'], 'en')}. {Bl['en']}: expense ratio {fmt_fee(vb['er'], 'en')}, dividend yield {fmt_yield(vb['dy'], 'en')}.",
+               f"{Al['ja']} は経費率 {fmt_fee(va['er'], 'ja')}、配当利回り {fmt_yield(va['dy'], 'ja')}、{Bl['ja']} は経費率 {fmt_fee(vb['er'], 'ja')}、配当利回り {fmt_yield(vb['dy'], 'ja')} です。",
+               f"{Al['zh']}：费率 {fmt_fee(va['er'], 'zh')}，股息率 {fmt_yield(va['dy'], 'zh')}；{Bl['zh']}：费率 {fmt_fee(vb['er'], 'zh')}，股息率 {fmt_yield(vb['dy'], 'zh')}。",
+               f"{Al['id']}: beban pengelolaan {fmt_fee(va['er'], 'id')}, imbal hasil dividen {fmt_yield(va['dy'], 'id')}. {Bl['id']}: beban pengelolaan {fmt_fee(vb['er'], 'id')}, imbal hasil dividen {fmt_yield(vb['dy'], 'id')}.")
         qa.append((q5, a5))
     return qa
 
@@ -693,7 +725,7 @@ def _card_html(v):
     return f'''    <article class="cmp-card g-{e(g)}">
       <div class="cmp-card-top">
         <div class="cmp-card-id">
-          <div class="cmp-tags"><span class="badge brand">{sp_text(_type_label(v))}</span><span class="badge">{sp_text(MARKET_NAMES.get(v["mk"], MARKET_NAMES["US"]))}</span><span class="badge mono">{e(v["ex"])}</span></div>
+          <div class="cmp-tags"><span class="badge brand">{sp_text(_type_label(v))}</span><span class="badge">{sp_text(MARKET_NAMES.get(v["mk"], MARKET_NAMES["US"]))}</span><span class="badge mono cmp-ex">{e(v["ex"])}</span></div>
           <h3 class="cmp-name">{sp_text(v["nm"])}</h3>
           <div class="cmp-ticker mono">{e(v["tk"])}</div>
         </div>
@@ -702,16 +734,19 @@ def _card_html(v):
           <span class="cmp-score mono">{fmt_score(v["s"])}<small>/100</small></span>
         </div>
       </div>
+      <div class="cmp-pxblock">
+        <div class="cmp-price-row">
+          <span class="cmp-px-k">{sp_text(LBL_PRICE)}</span>
+          <span class="cmp-price mono">{sp_text(px)}</span>
+          <span class="cmp-chg {cls}">{arrow} {sp_text({lg: fmt_pct(ch) for lg in LANGS})}</span>
+        </div>
+        <div class="cmp-lv-grid">
+          <div class="cmp-lv"><span class="k">{sp_text(LBL_SUPPORT)}</span><b class="mono">{sp_text(sup)}</b></div>
+          <div class="cmp-lv"><span class="k">{sp_text(LBL_EXIT)}</span><b class="mono">{sp_text(ex)}</b></div>
+          <div class="cmp-lv"><span class="k">{sp_text(LBL_RES)}</span><b class="mono">{sp_text(res)}</b></div>
+        </div>
+      </div>
       <div class="onetake"><span class="ot-lab">{sp_text(LBL_ONE_LINER)}</span><p class="ot-text">{sp_text(olt5)}</p></div>
-      <div class="cmp-price-row">
-        <span class="cmp-price mono">{sp_text(px)}</span>
-        <span class="cmp-chg {cls}">{arrow} {sp_text({lg: fmt_pct(ch) for lg in LANGS})}</span>
-      </div>
-      <div class="cmp-lv-grid">
-        <div class="cmp-lv"><span class="k">{sp_text(LBL_SUPPORT)}</span><b class="mono">{sp_text(sup)}</b></div>
-        <div class="cmp-lv"><span class="k">{sp_text(LBL_EXIT)}</span><b class="mono">{sp_text(ex)}</b></div>
-        <div class="cmp-lv"><span class="k">{sp_text(LBL_RES)}</span><b class="mono">{sp_text(res)}</b></div>
-      </div>
       <a class="btn ghost cmp-detail" href="../..{e(v["url"])}">{sp_text(LBL_VIEW_DETAIL)}</a>
     </article>'''
 
@@ -736,18 +771,16 @@ def pair_page(va, vb, slug, related, copy, qa):
     eyebrow = type_eyebrow or L("종목 비교", "COMPARISON", "比較", "对比", "PERBANDINGAN")
     szLab = copy["size_label"]
 
-    # 비교 표 행
+    # 비교 표 행 — 참고 가격대(현재가·지지 참고대·하방 이탈·상단 저항)를 먼저, 그 아래 등급·점수·규모. 5대 축은 아래 컴팩트 바 전용
     rows = []
-    rows.append(f'<tr><th scope="row">{sp_text(LBL_TIER)}</th><td><span class="grade sm {e(va["g"])}">{e(va["g"])}</span></td><td><span class="grade sm {e(vb["g"])}">{e(vb["g"])}</span></td></tr>')
-    rows.append(_row_axis(LBL_SCORE, va, vb, va["s"], vb["s"], fmt=fmt_score))
-    for i, k in enumerate(AXIS_KEYS):
-        rows.append(_row_axis(AXIS_LABELS[k], va, vb, va["ax"][i], vb["ax"][i], fmt=fmt_score))
     rows.append(_row_axis(LBL_PRICE, va, vb, price_by_lang(va["px"], va["cur"]), price_by_lang(vb["px"], vb["cur"]), fmt=None, win=False))
     sup_a = {lg: (f"{price_by_lang(va['lv']['sup'], va['cur'])[lg]} ({price_by_lang(va['lv']['smin'], va['cur'])[lg]} ~ {price_by_lang(va['lv']['smax'], va['cur'])[lg]})" if va["lv"]["smin"] is not None and va["lv"]["smax"] is not None else price_by_lang(va["lv"]["sup"], va["cur"])[lg]) for lg in LANGS}
     sup_b = {lg: (f"{price_by_lang(vb['lv']['sup'], vb['cur'])[lg]} ({price_by_lang(vb['lv']['smin'], vb['cur'])[lg]} ~ {price_by_lang(vb['lv']['smax'], vb['cur'])[lg]})" if vb["lv"]["smin"] is not None and vb["lv"]["smax"] is not None else price_by_lang(vb["lv"]["sup"], vb["cur"])[lg]) for lg in LANGS}
     rows.append(_row_axis(LBL_SUPPORT, va, vb, sup_a, sup_b, fmt=None, win=False))
     rows.append(_row_axis(LBL_EXIT, va, vb, price_by_lang(va["lv"]["exit"], va["cur"]), price_by_lang(vb["lv"]["exit"], vb["cur"]), fmt=None, win=False))
     rows.append(_row_axis(LBL_RES, va, vb, price_by_lang(va["lv"]["res"], va["cur"]), price_by_lang(vb["lv"]["res"], vb["cur"]), fmt=None, win=False))
+    rows.append(f'<tr><th scope="row">{sp_text(LBL_TIER)}</th><td><span class="grade sm {e(va["g"])}">{e(va["g"])}</span></td><td><span class="grade sm {e(vb["g"])}">{e(vb["g"])}</span></td></tr>')
+    rows.append(_row_axis(LBL_SCORE, va, vb, va["s"], vb["s"], fmt=fmt_score))
     sz_a = {lg: size_fmt(va["sz"], va["szc"], lg) for lg in LANGS}
     sz_b = {lg: size_fmt(vb["sz"], vb["szc"], lg) for lg in LANGS}
     rows.append(_row_axis(szLab, va, vb, sz_a, sz_b, fmt=None,
@@ -770,6 +803,13 @@ def pair_page(va, vb, slug, related, copy, qa):
             f'<span>{sp_text({lg: r["nm"][lg] for lg in LANGS})}</span></a>')
     related_block = "\n      ".join(rel_html)
 
+    # 표 머리글 — KR 쌍은 종목명 + 종목코드
+    if _is_kr_pair(va, vb):
+        th_a = f'<span class="cmp-th-nm">{sp_text(va["nm"])}</span><span class="cmp-th-tk mono">{e(va["tk"])}</span>'
+        th_b = f'<span class="cmp-th-nm">{sp_text(vb["nm"])}</span><span class="cmp-th-tk mono">{e(vb["tk"])}</span>'
+    else:
+        th_a, th_b = f'<span class="mono">{e(A)}</span>', f'<span class="mono">{e(B)}</span>'
+
     # JSON-LD
     ld_page = {
         "@context": "https://schema.org", "@type": "WebPage",
@@ -783,7 +823,7 @@ def pair_page(va, vb, slug, related, copy, qa):
         "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "StockTier Global", "item": DOMAIN + "/"},
             {"@type": "ListItem", "position": 2, "name": "Compare", "item": DOMAIN + "/compare/"},
-            {"@type": "ListItem", "position": 3, "name": f"{A} vs {B}", "item": canonical},
+            {"@type": "ListItem", "position": 3, "name": pair_label(va, vb, "en"), "item": canonical},
         ],
     }
     ld_faq = {
@@ -837,12 +877,12 @@ def pair_page(va, vb, slug, related, copy, qa):
   <nav class="crumb" aria-label="Breadcrumb">
     <a href="../../index.html">StockTier Global</a><span aria-hidden="true">/</span>
     <a href="../">{sp_text(PAIR_TEXTS["crumb_cmp"])}</a><span aria-hidden="true">/</span>
-    <span>{e(A)} vs {e(B)}</span>
+    <span>{pair_label_spans(va, vb)}</span>
   </nav>
 
   <section class="cmp-hero">
     <div class="eyebrow">{sp_text(eyebrow)}</div>
-    <h1>{e(A)} <span class="cmp-vs-word">vs</span> {e(B)}</h1>
+    <h1>{pair_h1_html(va, vb)}</h1>
     <p class="lead">{sp_text(copy["lead"])}</p>
     <div class="meta-line"><span class="dot-live" aria-hidden="true"></span><b>{e(copy["date"])}</b> · {sp_text(LBL_ASOF)}</div>
   </section>
@@ -859,7 +899,7 @@ def pair_page(va, vb, slug, related, copy, qa):
   <h2>{sp_text(PAIR_TEXTS["h2_table"])}</h2>
   <div class="table-wrap">
     <table class="cmp-table">
-      <thead><tr><th scope="col">{sp_text(PAIR_TEXTS["th_metric"])}</th><th scope="col" class="mono">{e(A)}</th><th scope="col" class="mono">{e(B)}</th></tr></thead>
+      <thead><tr><th scope="col">{sp_text(PAIR_TEXTS["th_metric"])}</th><th scope="col">{th_a}</th><th scope="col">{th_b}</th></tr></thead>
       <tbody>
 {chr(10).join(rows)}
       </tbody>
@@ -923,15 +963,26 @@ def hub_page(data, items, pair_rows):
         ib = next((it for it in items if it["k"] == b_k), None)
         if not ia or not ib:
             continue
-        label = f"{ia['tk']} vs {ib['tk']}"
-        preset_btns.append(f'<button type="button" class="cmp-preset" data-a="{e(a_k)}" data-b="{e(b_k)}">{e(label)}</button>')
+        if ia["mk"] == "KR" and ib["mk"] == "KR":
+            # 한국 종목은 종목코드 대신 종목명(5개국어 스팬 — 한국어 모드에서 한국 종목명으로 표시)
+            label = "".join(f'<span data-lang="{lg}">{e(pair_label(ia, ib, lg))}</span>' for lg in LANGS)
+            cls = "cmp-preset cmp-preset-kr"
+        else:
+            label = e(f"{ia['tk']} vs {ib['tk']}")
+            cls = "cmp-preset"
+        preset_btns.append(f'<button type="button" class="{cls}" data-a="{e(a_k)}" data-b="{e(b_k)}">{label}</button>')
 
     pop_links = []
     for r in pair_rows:
         a, b = r["va"], r["vb"]
+        krp = (a["mk"] == "KR" and b["mk"] == "KR")
+        bcls = "" if krp else ' class="mono"'
+        sub = f'{sp_text(TYPE_NAMES[a["ty"]])} · {sp_text(MARKET_NAMES.get(a["mk"], MARKET_NAMES["US"]))}'
+        if krp:
+            sub += f' <span class="cmp-pop-code mono">{e(a["tk"])} · {e(b["tk"])}</span>'
         pop_links.append(
-            f'<a class="cmp-pop-item" href="{e(r["slug"])}/"><b class="mono">{e(a["tk"])} vs {e(b["tk"])}</b>'
-            f'<span class="cmp-pop-sub">{sp_text(TYPE_NAMES[a["ty"]])} · {sp_text(MARKET_NAMES.get(a["mk"], MARKET_NAMES["US"]))}</span></a>')
+            f'<a class="cmp-pop-item" href="{e(r["slug"])}/"><b{bcls}>{pair_label_spans(a, b)}</b>'
+            f'<span class="cmp-pop-sub">{sub}</span></a>')
 
     boot = {
         "olLabel": oneliner.LABEL,
@@ -939,7 +990,7 @@ def hub_page(data, items, pair_rows):
         "market": MARKET_NAMES,
         "type": TYPE_NAMES,
         "dataUrl": "/data/compare_data.json",
-        "default": {"a": PRESETS[0][0], "b": PRESETS[0][1]},
+        "default": {"a": DEFAULT_PAIR[0], "b": DEFAULT_PAIR[1]},
     }
     boot_json = json.dumps(boot, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
 
@@ -960,7 +1011,7 @@ def hub_page(data, items, pair_rows):
         "@context": "https://schema.org", "@type": "ItemList",
         "name": "Popular StockTier comparisons",
         "itemListElement": [
-            {"@type": "ListItem", "position": i + 1, "name": f"{r['va']['tk']} vs {r['vb']['tk']}", "url": r["canonical"]}
+            {"@type": "ListItem", "position": i + 1, "name": pair_label(r["va"], r["vb"], "en"), "url": r["canonical"]}
             for i, r in enumerate(pair_rows)
         ],
     }
@@ -1022,11 +1073,12 @@ def hub_page(data, items, pair_rows):
   </section>
 
   <section class="cmp-picker" aria-label="Compare picker">
+    <div class="cmp-picker-row">
     <div class="cmp-slots">
       <div class="cmp-slot" data-slot="a">
         <label class="cmp-lab" for="cmpSearchA">{sp_text(HUB_TEXTS["label_a"])}</label>
         <div class="cmp-search">
-          <input id="cmpSearchA" class="cmp-input" type="search" inputmode="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Search ticker or name (SPY, NVDA, 005930)" aria-label="Stock or ETF A">
+          <input id="cmpSearchA" class="cmp-input" type="search" inputmode="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Ticker or name (SPY, NVDA)" aria-label="Stock or ETF A">
           <div class="cmp-dd" id="cmpDdA" role="listbox" hidden></div>
         </div>
         <div class="cmp-chip" id="cmpChipA"></div>
@@ -1035,7 +1087,7 @@ def hub_page(data, items, pair_rows):
       <div class="cmp-slot" data-slot="b">
         <label class="cmp-lab" for="cmpSearchB">{sp_text(HUB_TEXTS["label_b"])}</label>
         <div class="cmp-search">
-          <input id="cmpSearchB" class="cmp-input" type="search" inputmode="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Search ticker or name (SPY, NVDA, 005930)" aria-label="Stock or ETF B">
+          <input id="cmpSearchB" class="cmp-input" type="search" inputmode="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Ticker or name (SPY, NVDA)" aria-label="Stock or ETF B">
           <div class="cmp-dd" id="cmpDdB" role="listbox" hidden></div>
         </div>
         <div class="cmp-chip" id="cmpChipB"></div>
@@ -1043,7 +1095,7 @@ def hub_page(data, items, pair_rows):
       <div class="cmp-slot cmp-slot-c" id="cmpSlotC" hidden>
         <label class="cmp-lab" for="cmpSearchC">{sp_text(HUB_TEXTS["label_c"])}</label>
         <div class="cmp-search">
-          <input id="cmpSearchC" class="cmp-input" type="search" inputmode="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Search ticker or name (SPY, NVDA, 005930)" aria-label="Stock or ETF C">
+          <input id="cmpSearchC" class="cmp-input" type="search" inputmode="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Ticker or name (SPY, NVDA)" aria-label="Stock or ETF C">
           <div class="cmp-dd" id="cmpDdC" role="listbox" hidden></div>
         </div>
         <div class="cmp-chip" id="cmpChipC"></div>
@@ -1052,6 +1104,7 @@ def hub_page(data, items, pair_rows):
     <div class="cmp-actions">
       <button class="btn ghost cmp-btn" id="cmpAddC" type="button">{sp_text(HUB_TEXTS["add_c"])}</button>
       <button class="btn primary cmp-btn" id="cmpCopy" type="button">{sp_text(HUB_TEXTS["copy"])}</button>
+    </div>
     </div>
   </section>
 
@@ -1215,8 +1268,11 @@ def validate(pair_rows, items_by_key):
     add("데이터셋 compare_data.json (주식 643 + ETF 535 = 1,178종목)", n_stock == 643 and n_etf == 535,
         f"주식 {n_stock} · ETF {n_etf} · 합계 {n_stock + n_etf} · {os.path.getsize(COMPARE_DATA_JSON) / 1024:.0f} KB")
 
-    # 2) 정적 페이지 24
-    add("인기 VS 정적 페이지 24종 생성", len(pair_rows) >= 24, f"{len(pair_rows)}쌍 · " + ", ".join(f"{r['va']['tk']}-vs-{r['vb']['tk']}" for r in pair_rows[:4]) + " …")
+    # 2) 정적 페이지 17 (한국 6쌍 + 미국 11쌍)
+    n_kr = sum(1 for r in pair_rows if r["va"]["mk"] == "KR" and r["vb"]["mk"] == "KR")
+    n_us = sum(1 for r in pair_rows if r["va"]["mk"] == "US" and r["vb"]["mk"] == "US")
+    add("인기 VS 정적 페이지 17종 생성 (한국 6쌍 + 미국 11쌍)", len(pair_rows) == len(PAIRS) and n_kr == 6 and n_us == 11,
+        f"{len(pair_rows)}쌍 (KR {n_kr} · US {n_us}) · " + ", ".join(r["slug"] for r in pair_rows))
 
     bad_canon, bad_meta, bad_tag, bad_lang, bad_h1, bad_table, bad_faq, bad_ld = [], [], [], [], [], [], [], []
     titles, descs = {}, {}
@@ -1244,7 +1300,7 @@ def validate(pair_rows, items_by_key):
                 pack = json.load(open(pp, encoding="utf-8"))
         if 'data-i18n="' not in txt or not all(lg in _pack_langs(pack) for lg in ("ko", "ja", "zh", "id")):
             bad_lang.append(r["slug"])
-        if r["va"]["tk"] not in c.h1 or r["vb"]["tk"] not in c.h1:
+        if pair_label(r["va"], r["vb"], "en") not in c.h1:
             bad_h1.append(r["slug"])
         if txt.count('class="cmp-table"') != 1 or txt.count('class="cmp-axis"') != 5 or 'class="onetake"' not in txt:
             bad_table.append(r["slug"])
@@ -1269,12 +1325,30 @@ def validate(pair_rows, items_by_key):
             checked_links += 1
             if not os.path.exists(tgt):
                 broken.append((r["slug"], href))
-    add("정적 24페이지 canonical · OG/meta", not bad_canon and not bad_meta, f"canonical 이상 {len(bad_canon)} · meta 이상 {len(bad_meta)}")
-    add("정적 24페이지 GA4·AdSense 정확히 1개 · 5개 언어 스위치 · 테마 토글", not bad_tag, f"이상 {len(bad_tag)}" + (f" {bad_tag[:3]}" if bad_tag else ""))
-    add("정적 24페이지 EN 기본 HTML + ko·ja·zh·id 언어팩(data-i18n)", not bad_lang, f"이상 {len(bad_lang)}" + (f" {bad_lang[:3]}" if bad_lang else ""))
-    add("정적 24페이지 H1에 두 티커 · 비교 표 · 5대 축 바 · 한 줄평", not bad_h1 and not bad_table, f"H1 이상 {len(bad_h1)} · 표/축 이상 {len(bad_table)}")
-    add("정적 24페이지 FAQ(4문항+) · FAQPage/WebPage/Breadcrumb 구조화 데이터", not bad_faq and not bad_ld, f"FAQ 이상 {len(bad_faq)} · LD 이상 {len(bad_ld)}")
-    add("정적 24페이지 고유 title·description", not dup_titles and not dup_descs, f"title {len(titles)}종 · description {len(descs)}종 · 중복 {len(dup_titles)}/{len(dup_descs)}")
+    add("정적 17페이지 canonical · OG/meta", not bad_canon and not bad_meta, f"canonical 이상 {len(bad_canon)} · meta 이상 {len(bad_meta)}")
+    add("정적 17페이지 GA4·AdSense 정확히 1개 · 5개 언어 스위치 · 테마 토글", not bad_tag, f"이상 {len(bad_tag)}" + (f" {bad_tag[:3]}" if bad_tag else ""))
+    add("정적 17페이지 EN 기본 HTML + ko·ja·zh·id 언어팩(data-i18n)", not bad_lang, f"이상 {len(bad_lang)}" + (f" {bad_lang[:3]}" if bad_lang else ""))
+    add("정적 17페이지 H1에 두 티커(한국은 종목명) · 비교 표 · 5대 축 바 · 한 줄평", not bad_h1 and not bad_table, f"H1 이상 {len(bad_h1)} · 표/축 이상 {len(bad_table)}")
+    add("정적 17페이지 FAQ(4문항+) · FAQPage/WebPage/Breadcrumb 구조화 데이터", not bad_faq and not bad_ld, f"FAQ 이상 {len(bad_faq)} · LD 이상 {len(bad_ld)}")
+    add("정적 17페이지 고유 title·description", not dup_titles and not dup_descs, f"title {len(titles)}종 · description {len(descs)}종 · 중복 {len(dup_titles)}/{len(dup_descs)}")
+    # 한국 6쌍 — 페이지 H1·언어팩·인기 링크에 종목명(종목코드 아님)이 실제로 들어갔는지
+    kr_name_missing = []
+    for r in pair_rows:
+        if r["va"]["mk"] != "KR" or r["vb"]["mk"] != "KR":
+            continue
+        txt = open(r["path"], encoding="utf-8").read()
+        ko_label = pair_label(r["va"], r["vb"], "ko")
+        if r["va"]["nm"]["en"] not in txt:
+            kr_name_missing.append(r["slug"] + ":en")
+        mp = re.search(r'<meta name="st-i18n" content="([^"]+)"', txt)
+        pack_txt = ""
+        if mp and os.path.exists(os.path.join(SITE, mp.group(1).lstrip("/"))):
+            pack_txt = open(os.path.join(SITE, mp.group(1).lstrip("/")), encoding="utf-8").read()
+        if ko_label not in pack_txt:
+            kr_name_missing.append(r["slug"] + ":ko")
+    kr_rows6 = [r for r in pair_rows if r["va"]["mk"] == "KR" and r["vb"]["mk"] == "KR"]
+    add("한국 인기 비교 6쌍 — 종목코드가 아닌 종목명(한/영)으로 제목·본문 표시", not kr_name_missing and len(kr_rows6) == 6,
+        f"KR {len(kr_rows6)}쌍 · 누락 {len(kr_name_missing)}" + (f" {kr_name_missing[:4]}" if kr_name_missing else " · " + ", ".join(pair_label(r["va"], r["vb"], "ko") for r in kr_rows6)))
 
     # 3) 허브 /compare/
     hp = os.path.join(CMP_DIR, "index.html")
@@ -1292,7 +1366,13 @@ def validate(pair_rows, items_by_key):
                                           "compare.js", "compare.css", 'id="cmp-boot"', 'data-theme-toggle'))
               and 'data-i18n="' in htxt and all(lg in _pack_langs(hub_pack) for lg in ("ko", "ja", "zh", "id")))
     add("허브 /compare/ (검색 2+1슬롯·프리셋·링크 복사·canonical·GA4·AdSense·5개 언어·테마)", hub_ok,
-        f"{os.path.getsize(hp) / 1024:.1f} KB · pack keys {len(hub_pack)} · presets {htxt.count('class=\"cmp-preset\"')} · popular {htxt.count('class=\"cmp-pop-item\"')}")
+        f"{os.path.getsize(hp) / 1024:.1f} KB · pack keys {len(hub_pack)} · presets {htxt.count('cmp-preset')} · popular {htxt.count('class=\"cmp-pop-item\"')}")
+    preset_n = len(re.findall(r'<button[^>]*class="cmp-preset', htxt))
+    pack_txt = json.dumps(hub_pack, ensure_ascii=False)
+    kr_preset_ok = (preset_n == len(PRESETS) and "삼성전자 vs SK하이닉스" in pack_txt and "현대차 vs 기아" in pack_txt
+                    and "NAVER vs 카카오" in pack_txt and 'cmp-preset-kr' in htxt)
+    add("허브 프리셋 — 한국 3쌍은 종목명(ko 언어팩) · 미국 4쌍 · 합계 7", kr_preset_ok,
+        f"프리셋 {preset_n}개 · 한국어 이름 3쌍 {'OK' if kr_preset_ok else '누락'} · " + ", ".join(f"{a}-{b}" for a, b in PRESETS))
     hub_dir = os.path.dirname(hp)
     for tag, href in hc.links:
         if tag == "link" and (href.startswith("https://") or href.startswith("data:")):
@@ -1303,8 +1383,14 @@ def validate(pair_rows, items_by_key):
         checked_links += 1
         if not os.path.exists(tgt):
             broken.append(("compare", href))
-    add("Compare 내부 링크 무결성(허브 + 정적 24 + 상세 페이지 + 언어팩)", not broken,
+    add("Compare 내부 링크 무결성(허브 + 정적 17 + 상세 페이지 + 언어팩)", not broken,
         f"{checked_links}개 링크 확인 · 깨진 링크 {len(broken)}" + (f" {broken[:4]}" if broken else ""))
+    # 삭제된 구버전 정적 쌍 디렉터리·언어팩 잔존 0
+    want_slugs = {r["slug"] for r in pair_rows}
+    stale_dirs = [d for d in os.listdir(CMP_DIR) if os.path.isdir(os.path.join(CMP_DIR, d)) and d != "assets" and d not in want_slugs]
+    stale_packs = [f for f in os.listdir(I18N_DIR) if f.startswith("compare-") and f.endswith(".json") and f[len("compare-"):-len(".json")] not in want_slugs]
+    add("구버전 인기 VS 정적 페이지·언어팩 정리(잔존 0)", not stale_dirs and not stale_packs,
+        f"디렉터리 {len(stale_dirs)} · 언어팩 {len(stale_packs)}" + (f" {stale_dirs[:3]}" if stale_dirs else ""))
 
     # 4) 내비·모달 연결
     st_html = os.path.join(SITE, "index.html")
@@ -1333,7 +1419,7 @@ def validate(pair_rows, items_by_key):
     sm_txt = open(sm_path, encoding="utf-8").read() if os.path.exists(sm_path) else ""
     want = [DOMAIN + "/compare/"] + [r["canonical"] for r in pair_rows]
     missing_sm = [u for u in want if f"<loc>{u}</loc>" not in sm_txt]
-    add("sitemap.xml 에 /compare/ + 정적 24 URL 자동 포함", not missing_sm, f"{len(want) - len(missing_sm)}/{len(want)} URL 포함" + (f" 누락 {missing_sm[:3]}" if missing_sm else ""))
+    add("sitemap.xml 에 /compare/ + 정적 17 URL 자동 포함", not missing_sm, f"{len(want) - len(missing_sm)}/{len(want)} URL 포함" + (f" 누락 {missing_sm[:3]}" if missing_sm else ""))
 
     # 6) 금지어
     banned = re.compile(r"entry\s+signal|entry\s+zone|\bBUY\b")
@@ -1393,6 +1479,32 @@ def build(data=None, skip_validate=False):
     os.makedirs(DATA_DIR, exist_ok=True)
     with open(COMPARE_DATA_JSON, "w", encoding="utf-8") as f:
         f.write(json.dumps(dataset, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/"))
+
+    # 구버전 정적 VS 페이지·언어팩 정리 — 이전 매니페스트·잔존 디렉터리와 현재 PAIRS 비교 (멱등)
+    new_slugs = {_slug_of(a_k, b_k) for a_k, b_k in PAIRS}
+    old_slugs = set()
+    if os.path.exists(COMPARE_MANIFEST_JSON):
+        try:
+            old_man = json.load(open(COMPARE_MANIFEST_JSON, encoding="utf-8"))
+            for u in (old_man.get("urls") or []):
+                m = re.match(rf"{re.escape(DOMAIN)}/compare/([^/]+)/?$", str(u))
+                if m:
+                    old_slugs.add(m.group(1))
+        except Exception:  # noqa: BLE001
+            old_slugs = set()
+    if os.path.isdir(CMP_DIR):
+        for d in os.listdir(CMP_DIR):
+            if os.path.isdir(os.path.join(CMP_DIR, d)) and d != "assets" and re.match(r"^[a-z0-9-]+-vs-[a-z0-9-]+$", d):
+                old_slugs.add(d)
+    removed = []
+    for slug in sorted(old_slugs - new_slugs):
+        dp = os.path.join(CMP_DIR, slug)
+        if os.path.isdir(dp):
+            shutil.rmtree(dp)
+            removed.append(slug)
+        pk = os.path.join(I18N_DIR, f"compare-{slug}.json")
+        if os.path.exists(pk):
+            os.remove(pk)
 
     # 쌍 해석
     pair_rows = []
@@ -1464,7 +1576,7 @@ def build(data=None, skip_validate=False):
     # 기존 수동 정적 페이지 Compare 링크 보강
     patched = patch_legacy_pages()
 
-    print(f"  Compare: 허브 /compare/ · 정적 VS {len(pair_rows)}쌍 · compare_data.json {len(items)}종목 · legacy nav patched {len(patched)}")
+    print(f"  Compare: 허브 /compare/ · 정적 VS {len(pair_rows)}쌍 · compare_data.json {len(items)}종목 · legacy nav patched {len(patched)} · 정리 {len(removed)}")
     res = {"urls": written, "pairs": len(pair_rows), "items": len(items),
            "pair_rows": pair_rows, "items_by_key": items_by_key}
     if not skip_validate:

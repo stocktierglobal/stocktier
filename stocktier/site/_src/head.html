@@ -118,6 +118,10 @@
   .main-nav a { flex: 0 0 auto; color: var(--quiet); font-size: 12px; font-weight: 800; padding: 5px 8px; border-radius: 999px; white-space: nowrap; text-decoration: none; transition: color .12s, background .12s; }
   .main-nav a:hover { color: var(--text); background: var(--panel-2); }
   .main-nav a[aria-current="page"] { color: var(--brand); background: rgba(250, 204, 21, .09); }
+  /* 상단 메뉴 v2 — 이모지 아이콘 · 외부 화살표 */
+  .main-nav .ni { font-size: .95em; line-height: 1; margin-right: 2px; }
+  .main-nav .nm-ar { color: var(--brand); font-size: 10.5px; font-weight: 900; margin-left: 1px; }
+  .main-nav a.tr-live .ni { margin-right: 0; }
   .main-nav a.tr-live { display: inline-flex; align-items: center; gap: 5px; color: #FDE68A; border: 1px solid rgba(250, 204, 21, .42); background: rgba(250, 204, 21, .07); padding: 4px 8px; }
   .main-nav a.tr-live:hover { color: #FFF3C4; background: rgba(250, 204, 21, .13); border-color: rgba(250, 204, 21, .62); }
   .main-nav a.tr-live[aria-current="page"] { color: #FDE047; background: rgba(250, 204, 21, .15); border-color: rgba(250, 204, 21, .7); }
@@ -127,9 +131,9 @@
   @media (prefers-reduced-motion: reduce) { .main-nav .tr-live-badge i { animation: none; } }
   @media (max-width: 420px) { .main-nav a.tr-live { padding: 4px 6px; gap: 4px; } }
   @media (min-width: 760px) { .main-nav { margin-top: 3px; } .main-nav a { font-size: 12.5px; padding: 6px 10px; } }
-  @media (max-width: 420px) { .main-nav { gap: 0; } .main-nav a { font-size: 11.5px; padding: 5px 6px; letter-spacing: -0.01em; } }
+  @media (max-width: 420px) { .main-nav { gap: 0; } .main-nav a { font-size: 10px; padding: 4px 3px; letter-spacing: -0.02em; } }
   @media (max-width: 420px) { .main-nav .tr-live-badge { display: none; } }
-  @media (max-width: 360px) { .main-nav a { font-size: 11px; padding: 5px 4px; } }
+  @media (max-width: 360px) { .main-nav a { font-size: 9.5px; padding: 4px 2px; } }
   /* 상단 메뉴 다이어트 — More ▾ 드롭다운 (핵심 4개 옆, 나머지 5개는 여기와 푸터에 일반 <a href> 로 존재) */
   .main-nav { position: relative; }
   .main-nav:has(.nav-more[open]) { overflow: visible; }
@@ -144,8 +148,9 @@
   .main-nav .nav-more-menu a[aria-current="page"] { color: var(--brand); background: rgba(250, 204, 21, .09); }
   @media (min-width: 760px) { .nav-more-btn { font-size: 12.5px; padding: 6px 10px; } }
   @media (max-width: 640px) { .nav-more-menu { left: auto; right: 0; } }
-  @media (max-width: 420px) { .nav-more-btn { font-size: 11.5px; padding: 5px 6px; } .nav-more-menu { min-width: 170px; } .main-nav .nav-more-menu a { font-size: 12px; padding: 7px 9px; } }
-  @media (max-width: 360px) { .nav-more-btn { font-size: 11px; padding: 5px 4px; } }
+  @media (max-width: 420px) { .nav-more-btn { font-size: 10px; padding: 4px 3px; } .nav-more-menu { min-width: 170px; } .main-nav .nav-more-menu a { font-size: 12px; padding: 7px 9px; } }
+  @media (max-width: 360px) { .nav-more-btn { font-size: 9.5px; padding: 4px 2px; } }
+  @media (max-width: 340px) { .main-nav a { font-size: 9px; padding: 4px 1px; letter-spacing: -0.03em; } .nav-more-btn { font-size: 9px; padding: 4px 1px; } .main-nav .ni { margin-right: 0; } }
   html[data-theme="light"] .nav-more-menu { box-shadow: 0 16px 38px -16px rgba(72, 58, 32, .35); }
   html[data-theme="light"] .main-nav .nav-more-menu a[aria-current="page"] { color: #8A5A06; background: rgba(250, 204, 21, .16); }
   .brand { display: flex; align-items: center; gap: 6px; min-width: 0; flex: 0 1 auto; }
@@ -1096,10 +1101,10 @@
       <button class="theme-toggle" id="themeToggle" type="button" data-theme-toggle aria-label="Switch theme" title="Switch theme"><span class="tt-ico" aria-hidden="true">☀️</span></button>
     </div>
     <nav class="main-nav" id="mainNav" aria-label="Site menu">
-      <a href="index.html" aria-current="page">Tier Board</a>
-      <a href="etf/">ETF Tiers</a>
-      <a href="track-record/" class="tr-live" data-foot="track-record">Track Record<span class="tr-live-badge" aria-hidden="true"><i></i>TRACKING</span></a>
-      <a href="charttier/" data-foot="charttier">🎮 ChartTier</a>
+      <a href="index.html" aria-current="page"><span class="ni" aria-hidden="true">📊</span>Tier Board</a>
+      <a href="etf/"><span class="ni" aria-hidden="true">🔁</span>ETF Tiers<span class="nm-ar" aria-hidden="true">↗</span></a>
+      <a href="track-record/" class="tr-live" data-foot="track-record"><span class="ni" aria-hidden="true">🏆</span>Track Record<span class="tr-live-badge" aria-hidden="true"><i></i>TRACKING</span></a>
+      <a href="compare/" data-foot="compare"><span class="ni" aria-hidden="true">⚔️</span>Stock vs Stock</a>
       <details class="nav-more">
         <summary class="nav-more-btn" aria-haspopup="true">More <span class="nm-caret" aria-hidden="true">▾</span></summary>
         <div class="nav-more-menu">
@@ -1108,7 +1113,7 @@
           <a href="glossary/" data-foot="glossary">Glossary</a>
           <a href="about/" data-foot="about">About</a>
           <a href="contact/" data-foot="contact">Contact</a>
-          <a href="compare/" data-foot="compare">Compare ⇄</a>
+          <a href="charttier/" data-foot="charttier">🎮 ChartTier</a>
         </div>
       </details>
     </nav>

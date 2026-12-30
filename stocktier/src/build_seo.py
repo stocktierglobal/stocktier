@@ -549,23 +549,28 @@ def contact_link(prefix):
 ETF_NAV_LABELS = {"ko": "ETF 티어", "en": "ETF Tiers", "ja": "ETFティア", "zh": "ETF分级", "id": "Tier ETF"}
 NAV_MORE_LABELS = {"ko": "더보기", "en": "More", "ja": "その他", "zh": "更多", "id": "Lainnya"}
 NAV_MORE_SLUGS = ("guides", "methodology", "glossary", "about", "contact")
-# 동종업종·ETF 비교(/compare/) — More ▾ 드롭다운과 푸터에 노출
+# 동종업종·ETF 비교(/compare/) — 핵심 4번째 메뉴(⚔️ Stock vs Stock)로 승격, 푸터에도 노출
 COMPARE_PATH = "/compare/"
 COMPARE_URL = DOMAIN + COMPARE_PATH
 COMPARE_NAV_LABELS = {"ko": "비교", "en": "Compare", "ja": "比較", "zh": "对比", "id": "Bandingkan"}
+# 핵심 4번째 메뉴 라벨 (아이콘 ⚔️ 와 함께 상단 메뉴에 노출)
+VS_NAV_LABELS = {"ko": "주식 vs 주식", "en": "Stock vs Stock", "ja": "株式 vs 株式", "zh": "股票 vs 股票", "id": "Saham vs Saham"}
 
 
 def header_html(prefix, active=None):
-    """상단 메뉴 다이어트 — 핵심 4개(Tier Board · ETF Tiers · Track Record · ChartTier)만 노출,
-    Guides · Methodology · Glossary · About · Contact 는 작은 `More ▾` 드롭다운 + 푸터 일반 <a href> 링크.
+    """상단 메뉴 v2 — 핵심 4개(📊 Tier Board · 🔁 ETF Tiers ↗ · 🏆 Track Record · ⚔️ Stock vs Stock)만 노출,
+    🎮 ChartTier · Guides · Methodology · Glossary · About · Contact 는 작은 `More ▾` 드롭다운 + 푸터 일반 <a href> 링크.
     (드롭다운은 <details> — HTML 안에 일반 <a href> 로 그대로 존재해 크롤러·JS 없는 방문자도 링크를 본다)"""
     def nav(slug, href, cur=None):
         cur = ' aria-current="page"' if active == slug else ""
         spans = "".join(f'<span data-lang="{lg}">{e(ui("KR", lg)["nav_" + slug])}</span>' for lg in LANGS4)
         return f'<a href="{href}"{cur}>{spans}</a>'
+    board_spans = "".join(f'<span data-lang="{lg}">{e(ui("KR", lg)["nav_board"])}</span>' for lg in LANGS4)
+    board_cur = ' aria-current="page"' if active == "board" else ""
     tr_cur = ' aria-current="page"' if active == "track-record" else ""
     tr_badge = "".join(f'<span data-lang="{lg}">{e(TRACK_RECORD_BADGE[lg])}</span>' for lg in ("ko", "en", "ja", "zh", "id"))
-    tr_link = (f'<a href="{prefix}track-record/" class="has-id tr-live"{tr_cur}>{_track_record_spans()}'
+    tr_link = (f'<a href="{prefix}track-record/" class="has-id tr-live"{tr_cur}'
+               f'><span class="ni" aria-hidden="true">🏆</span>{_track_record_spans()}'
                f'<span class="tr-live-badge" aria-hidden="true"><i></i>{tr_badge}</span></a>')
     etf_spans = "".join(f'<span data-lang="{lg}">{e(ETF_NAV_LABELS[lg])}</span>' for lg in ("ko", "en", "ja", "zh", "id"))
     more_spans = "".join(f'<span data-lang="{lg}">{e(NAV_MORE_LABELS[lg])}</span>' for lg in ("ko", "en", "ja", "zh", "id"))
@@ -573,9 +578,9 @@ def header_html(prefix, active=None):
         (contact_link(prefix) if slug == "contact" else nav(slug, prefix + slug + "/"))
         for slug in NAV_MORE_SLUGS
     )
-    cmp_spans = "".join(f'<span data-lang="{lg}">{e(COMPARE_NAV_LABELS[lg])}</span>' for lg in ("ko", "en", "ja", "zh", "id"))
+    more_links += f'\n          <a href="{prefix}charttier/">🎮 ChartTier</a>'
+    vs_spans = "".join(f'<span data-lang="{lg}">{e(VS_NAV_LABELS[lg])}</span>' for lg in ("ko", "en", "ja", "zh", "id"))
     cmp_cur = ' aria-current="page"' if active == "compare" else ""
-    more_links += f'\n          <a href="{prefix}compare/"{cmp_cur}>{cmp_spans} ⇄</a>'
     return f'''<header class="site-head">
   <div class="wrap head-row">
     <a class="brand" href="{prefix}index.html" aria-label="StockTier Global 홈" data-aria-ko="StockTier Global 홈" data-aria-en="StockTier Global home">
@@ -584,10 +589,10 @@ def header_html(prefix, active=None):
     </a>
     <a class="brand-switch has-id" href="{prefix}etf/" aria-label="StockTier ETF — ETF tier board"><span data-lang="ko">ETF 티어</span><span data-lang="en">ETF tiers</span><span data-lang="ja">ETFティア</span><span data-lang="zh">ETF分级</span><span data-lang="id">Tier ETF</span><span class="ar" aria-hidden="true">↗</span></a>
     <nav class="site-nav" aria-label="Site menu" data-aria-ko="사이트 메뉴" data-aria-en="Site menu">
-      {nav("board", prefix + "index.html")}
-      <a href="{prefix}etf/">{etf_spans}</a>
+      <a href="{prefix}index.html"{board_cur}><span class="ni" aria-hidden="true">📊</span>{board_spans}</a>
+      <a href="{prefix}etf/"><span class="ni" aria-hidden="true">🔁</span>{etf_spans}<span class="nm-ar" aria-hidden="true">↗</span></a>
       {tr_link}
-      <a href="{prefix}charttier/">🎮 ChartTier</a>
+      <a href="{prefix}compare/"{cmp_cur}><span class="ni" aria-hidden="true">⚔️</span>{vs_spans}</a>
       <details class="nav-more">
         <summary class="nav-more-btn" aria-haspopup="true">{more_spans} <span class="nm-caret" aria-hidden="true">▾</span></summary>
         <div class="nav-more-menu">
