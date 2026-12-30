@@ -5,7 +5,7 @@
   ① 초기 HTML·언어팩에 구버전 고정 날짜 플레이스홀더(`12-24 종가` · `12-24 close` · `2026-12-24 close`) 잔존
   ② 금지 매매신호 문구(`entry signal` · `Entry Zone`) 잔존
   ③ 깨진 문자(U+FFFD) 검출
-  ④(주 사이트) 홈·성적표 프리렌더 블록 존재/최신, (ETF) 홈·성적표 프리렌더 + 전 페이지 AdSense 태그
+  ④(주 사이트) 홈·검증 기록 프리렌더 블록 존재/최신, (ETF) 홈·검증 기록 프리렌더 + 전 페이지 AdSense 태그
 """
 from __future__ import annotations
 
@@ -110,7 +110,7 @@ def run_main_guard():
         label = tr.get("generated_label") or tr.get("generated_at") or ""
         tr_ok = ('id="trPrerender"' in t and label and label in t and "preview" not in t[:200])
         det = f"generated_label {label!r} {'포함' if label in t else '미반영'}"
-    checks.append(("④-2 성적표 프리렌더 최신(track_record.json generated_label)", tr_ok, det))
+    checks.append(("④-2 검증 기록 프리렌더 최신(track_record.json generated_label)", tr_ok, det))
     _report("main", checks)
 
 
@@ -128,7 +128,7 @@ def run_etf_guard():
     htmls = [p for p in _iter_files(etf_dir, (".html",))]
     no_ads = [os.path.relpath(p, etf_dir) for p in htmls if ADSENSE_CLIENT not in open(p, encoding="utf-8").read()]
     checks.append(("④-1 /etf/ 전 페이지 AdSense 태그(ca-pub-5013525445530690)", not no_ads, f"{len(htmls) - len(no_ads)}/{len(htmls)}" + (f" 누락 {no_ads[:3]}" if no_ads else "")))
-    # ⑤ 홈·성적표 프리렌더
+    # ⑤ 홈·검증 기록 프리렌더
     hp = os.path.join(etf_dir, "index.html")
     ht = open(hp, encoding="utf-8").read() if os.path.exists(hp) else ""
     us_json = os.path.join(etf_dir, "data", "us_latest.json")
@@ -142,7 +142,7 @@ def run_etf_guard():
     tp = os.path.join(etf_dir, "track-record", "index.html")
     tt = open(tp, encoding="utf-8").read() if os.path.exists(tp) else ""
     tr_ok = 'id="trHeroTitle">' in tt and tt.count('class="tr-kpi"') >= 3 and 'class="tr-row"' in tt
-    checks.append(("④-3 ETF 성적표 프리렌더 (제목·KPI·최근 기록)", tr_ok, f"kpi {tt.count('class=\"tr-kpi\"')}개 · rows {tt.count('class=\"tr-row\"')}개"))
+    checks.append(("④-3 ETF 검증 기록 프리렌더 (제목·KPI·최근 기록)", tr_ok, f"kpi {tt.count('class=\"tr-kpi\"')}개 · rows {tt.count('class=\"tr-row\"')}개"))
     _report("etf", checks)
 
 

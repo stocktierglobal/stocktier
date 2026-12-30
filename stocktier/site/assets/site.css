@@ -618,19 +618,25 @@ html[data-theme="light"] .foot-copy, html[data-theme="light"] .foot-disc { color
 /* ---------- Mobile 1-line header (360~600px): 로고 · 📡 시황 · EN KO JA ZH ID · ☀️/🌙 한 줄 (상단 내비는 그 아래 줄) ---------- */
 @media (max-width: 600px) {
   /* grid 로 brand·pill·lang·theme 를 한 줄(행)에 고정 — 내비는 그 아래 전체 폭 행 */
-  .head-row { display: grid; grid-template-columns: auto auto minmax(0, 1fr) auto; grid-template-areas: "brand pill lang theme" "nav nav nav nav"; align-items: center; gap: 3px 4px; padding-top: 6px; padding-bottom: 6px; min-height: 0; }
-  .head-row .brand { grid-area: brand; order: 1; gap: 3px; min-width: 0; }
-  .head-row .brand-mark { width: 20px; height: 20px; }
-  .head-row .brand-mark svg { width: 12px; height: 12px; }
+  .head-row { display: grid; grid-template-columns: auto auto minmax(0, 1fr) auto; grid-template-areas: "brand pill lang theme" "nav nav nav nav"; align-items: center; gap: 3px 3px; padding-top: 6px; padding-bottom: 6px; min-height: 0; }
+  .head-row .brand { grid-area: brand; order: 1; gap: 2px; min-width: 0; }
+  .head-row .brand-mark { width: 19px; height: 19px; }
+  .head-row .brand-mark svg { width: 11px; height: 11px; }
   .head-row .brand .site-url, .head-row .brand .site { display: none; }
   .head-row .wordmark { gap: 2px; }
-  .head-row .wordmark .wm-main { font-size: 12.5px; letter-spacing: -.05em; }
+  .head-row .wordmark .wm-main { font-size: 12px; letter-spacing: -.05em; }
   .head-row .wordmark .wm-global { font-size: 7px; letter-spacing: .06em; padding: 1px 3px 1px 3px; }
-  .head-row .brand-switch { grid-area: pill; order: 2; margin-left: 0; height: 22px; padding: 0 5px 0 5px; font-size: 9.5px; gap: 1px; letter-spacing: -.02em; }
+  .head-row .brand-switch { grid-area: pill; order: 2; margin-left: 0; height: 22px; padding: 0 4px 0 4px; font-size: 9.5px; gap: 1px; letter-spacing: -.02em; }
   .head-row .brand-switch .ar { font-size: 8.5px; }
-  .head-row .lang-switch { grid-area: lang; order: 3; justify-self: end; margin-left: 0; padding: 1px; gap: 0; }
-  .head-row .lang-switch button { height: 22px; min-width: 17px; padding: 0 2px; font-size: 9.5px; }
-  .head-row .theme-toggle { grid-area: theme; order: 4; width: 24px; height: 24px; font-size: 12px; }
-  .head-row .theme-toggle .tt-ico { font-size: 12px; }
+  /* 손가락 선택이 쉽도록 언어 버튼을 11px · 26px 높이 · 20px 폭으로 확대(360px 1줄 유지) */
+  .head-row .lang-switch { grid-area: lang; order: 3; justify-self: end; margin-left: 0; padding: 1px; gap: 1px; }
+  .head-row .lang-switch button { height: 26px; min-width: 20px; padding: 0 2px; font-size: 11px; letter-spacing: -.01em; }
+  .head-row .lang-switch .hant-btn { height: 26px; min-width: 16px; padding: 0 1px; font-size: 11px; }
+  .head-row .theme-toggle { grid-area: theme; order: 4; width: 24px; height: 24px; font-size: 13px; }
+  .head-row .theme-toggle .tt-ico { font-size: 13px; }
   .head-row .site-nav { grid-area: nav; order: 5; flex: none; width: 100%; margin-left: 0; }
+}
+@media (max-width: 359px) {
+  .head-row .lang-switch button { height: 24px; min-width: 17px; padding: 0 1px; font-size: 10px; }
+  .head-row .lang-switch .hant-btn { height: 24px; min-width: 14px; padding: 0 1px; font-size: 10px; }
 }

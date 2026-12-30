@@ -96,7 +96,7 @@ TRACK_RECORD_PATH = "/track-record/"
 TRACK_RECORD_URL = DOMAIN + TRACK_RECORD_PATH
 PULSE_URL = DOMAIN + "/pulse/"   # StockTier Market Pulse (마켓보드) — 항상 sitemap 에 포함
 TRACK_RECORD_LABELS = {
-    "ko": "성적표",
+    "ko": "검증 기록",
     "en": "Track Record",
     "ja": "実績",
     "zh": "战绩",
@@ -2318,7 +2318,7 @@ def validate_site(data, pages, sitemap_urls, guide_res=None, etf_urls=None, comp
 
     tr_src = open(tr_path, encoding="utf-8").read() if os.path.exists(tr_path) else ""
     tr_small = bool("SMALL_SAMPLE = 20" in tr_src and "kpiWinRateAccum" in tr_src and "100.0%" not in tr_src.replace("%.1f", ""))
-    add("성적표 소표본(청산 20건 미만) 승률 강조 금지 · 표본 축적 중 문구", tr_small,
+    add("검증 기록 소표본(청산 20건 미만) 승률 강조 금지 · 표본 축적 중 문구", tr_small,
         "SMALL_SAMPLE=20 · kpiWinRateAccum · 하드코딩 100.0% 없음" if tr_small else "점검 필요")
 
     def _guide_txt(slug):

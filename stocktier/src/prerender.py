@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """StockTier — 초기 HTML 프리렌더 (P0-1).
 
-JS 실행 전 크롤러/첫 화면에도 내용이 보이도록 홈·성적표의 요약 본문을 정적 HTML로 심는다.
+JS 실행 전 크롤러/첫 화면에도 내용이 보이도록 홈·검증 기록의 요약 본문을 정적 HTML로 심는다.
   - 홈: build_site.py 가 __ST_PRERENDER__ 자리표시자에 home_prerender(data) 를 채운다.
   - /track-record/: refresh_track_record() 가 site/track-record/index.html 의
     <!-- TR-PRERENDER:START --> … <!-- TR-PRERENDER:END --> 블록을 site/data/track_record.json 으로 다시 쓴다.

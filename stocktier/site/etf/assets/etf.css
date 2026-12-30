@@ -143,6 +143,26 @@ html[data-theme="dark"] .asof-delay{color:#F59E0B;background:rgba(245,158,11,.14
 /* ---------- Home one-line title (compact first screen, replaces the old hero block) ---------- */
 .home-title{margin:4px 2px 0;font-size:12.5px;font-weight:800;letter-spacing:-.01em;line-height:1.45;color:var(--text-2)}
 
+/* ---------- Board top grade note (compact 1-line summary + collapsible S/A/B/C criteria) ---------- */
+.grade-note{margin:6px 0 0;font-size:11.5px;line-height:1.45;color:var(--quiet);font-weight:700}
+.grade-note summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:5px;padding:5px 10px;border:1px solid var(--line);border-radius:999px;background:var(--panel);color:var(--text-2);font-size:11px;font-weight:800;line-height:1.35}
+.grade-note summary::-webkit-details-marker{display:none}
+.grade-note summary::after{content:"▾";margin-left:auto;flex:0 0 auto;color:var(--brand-text);font-size:10px;line-height:1}
+.grade-note[open] summary::after{content:"▴"}
+.grade-note[open] summary{border-color:var(--g-S-line);background:rgba(250,204,21,.10)}
+.gn-body{margin-top:5px;padding:8px 11px;border:1px solid var(--line);border-radius:11px;background:var(--panel)}
+.gn-lead{margin:0;font-size:11px;line-height:1.5;color:var(--text-2);font-weight:700}
+.gn-list{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:3px}
+.gn-list li{display:flex;align-items:baseline;gap:6px;font-size:11px;line-height:1.45}
+.gn-b{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:17px;height:17px;border-radius:5px;font-size:10px;font-weight:900;border:1px solid transparent}
+.gn-b.S{color:var(--g-S);background:var(--g-S-tint);border-color:var(--g-S-line)}
+.gn-b.A{color:var(--g-A);background:var(--g-A-tint);border-color:var(--g-A-line)}
+.gn-b.B{color:var(--g-B);background:var(--g-B-tint);border-color:var(--g-B-line)}
+.gn-b.C{color:var(--g-C);background:var(--g-C-tint);border-color:var(--g-C-line)}
+.gn-more{margin:6px 0 0;font-size:11px;font-weight:800}
+.gn-more a{color:var(--brand-text);text-decoration:none}
+.gn-more a:hover,.gn-more a:focus-visible{text-decoration:underline}
+
 /* ---------- Hero (subpages · calculator · track record intro) ---------- */
 .hero{padding:18px 2px 2px}
 .hero .kicker{font-family:var(--mono);font-size:10.5px;font-weight:800;color:var(--brand-text);letter-spacing:.16em}
@@ -912,17 +932,22 @@ html[data-theme="dark"] .ext-pill:hover,html[data-theme="dark"] .ext-pill:focus-
 
 /* ---------- Mobile 1-line header (360~600px): 로고 · 📡 시황 · EN KO JA ZH ID · ☀️/🌙 한 줄 ---------- */
 @media (max-width:600px){
-  .top-row{flex-wrap:nowrap;gap:3px;min-height:22px}
-  .top-row .brand{gap:3px;min-width:0}
-  .top-row .brand-mark{width:20px;height:20px}
+  .top-row{flex-wrap:nowrap;gap:2px;min-height:22px}
+  .top-row .brand{gap:2px;min-width:0}
+  .top-row .brand-mark{width:19px;height:19px}
+  .top-row .brand-mark svg{width:11px;height:11px}
   .top-row .brand .site{display:none}
   .top-row .wordmark{gap:2px}
-  .top-row .wordmark .wm-main{font-size:12.5px;letter-spacing:-.05em}
+  .top-row .wordmark .wm-main{font-size:12px;letter-spacing:-.05em}
   .top-row .wordmark .wm-global{font-size:7px;letter-spacing:.06em;padding:1px 3px 1px 3px}
-  .top-row .brand-switch{margin-left:0;height:22px;padding:0 5px 0 5px;font-size:9.5px;gap:1px;letter-spacing:-.02em}
+  .top-row .brand-switch{margin-left:0;height:22px;padding:0 4px 0 4px;font-size:9.5px;gap:1px;letter-spacing:-.02em}
   .top-row .brand-switch .ar{font-size:8.5px}
-  .top-row .lang-switch{margin-left:auto;padding:1px;gap:0}
-  .top-row .lang-switch button{height:22px;min-width:17px;padding:0 2px;font-size:9.5px}
-  .top-row .theme-toggle{width:24px;height:24px;font-size:12px}
-  .top-row .theme-toggle .tt-ico{font-size:12px}
+  /* 손가락 선택이 쉽도록 언어 버튼을 11px · 26px 높이 · 20px 폭으로 확대(360px 1줄 유지) */
+  .top-row .lang-switch{margin-left:auto;padding:1px;gap:1px}
+  .top-row .lang-switch button{height:26px;min-width:20px;padding:0 2px;font-size:11px;letter-spacing:-.01em}
+  .top-row .theme-toggle{width:24px;height:24px;font-size:13px}
+  .top-row .theme-toggle .tt-ico{font-size:13px}
+}
+@media (max-width:359px){
+  .top-row .lang-switch button{height:24px;min-width:17px;padding:0 1px;font-size:10px}
 }

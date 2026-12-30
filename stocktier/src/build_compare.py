@@ -1500,7 +1500,7 @@ def validate_etf_hub():
 
 
 # ---------------------------------------------------------------------------
-# 레거시 정적 페이지(정책 7 + 성적표) 내비·푸터에 Compare ⇄ 추가 (멱등)
+# 레거시 정적 페이지(정책 7 + 검증 기록) 내비·푸터에 Compare ⇄ 추가 (멱등)
 # ---------------------------------------------------------------------------
 
 LEGACY_NAV_PAGES = ["about", "methodology", "glossary", "contact", "privacy", "terms", "disclaimer", "track-record"]
@@ -1510,7 +1510,7 @@ ETF_NAV_PACK = {"ko": "ETF 티어", "ja": "ETFティア", "zh": "ETF分级", "id
 
 
 def patch_legacy_pages():
-    """수동 관리 정적 페이지(정책 7 + 성적표)의 More ▾ 메뉴·푸터에 Compare ⇄ 링크와 언어팩 키를 멱등 추가."""
+    """수동 관리 정적 페이지(정책 7 + 검증 기록)의 More ▾ 메뉴·푸터에 Compare ⇄ 링크와 언어팩 키를 멱등 추가."""
     changed = []
     for slug in LEGACY_NAV_PAGES:
         p = os.path.join(SITE, slug, "index.html")
@@ -1844,7 +1844,7 @@ def validate(pair_rows, items_by_key):
     legacy_ok, legacy_bad = all(
         os.path.exists(os.path.join(SITE, s, "index.html")) and 'href="../compare/"' in open(os.path.join(SITE, s, "index.html"), encoding="utf-8").read()
         for s in LEGACY_NAV_PAGES), []
-    add("정책 7페이지·성적표 내비·푸터 Compare ⇄ 링크", legacy_ok, f"{len(LEGACY_NAV_PAGES)}페이지")
+    add("정책 7페이지·검증 기록 내비·푸터 Compare ⇄ 링크", legacy_ok, f"{len(LEGACY_NAV_PAGES)}페이지")
 
     # 5) sitemap 반영
     sm_path = os.path.join(SITE, "sitemap.xml")

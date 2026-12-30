@@ -122,7 +122,7 @@ GUIDES_A = [
 
 <div class="callout warn"><b>참고치이며 투자 자문이 아닙니다.</b> 점수·등급·가격선은 공개 시세로 계산한 정량 참고치이며, 매매 추천이나 투자 자문이 아닙니다.</div>
 
-<p>다음으로 <a href="../200-day-moving-average-and-volume/">추세 위치와 거래량이 TrendFlow 95%를 책임지는 이유</a>, 또는 <a href="../atr-support-band-explained/">ATR 연동 지지 밴드</a>를 읽어 보세요. 전체 규칙은 <a href="../../methodology/">산출 방법론</a>, 사후에 손대지 않은 라이브 결과는 <a href="../../track-record/">성적표</a>에 있습니다.</p>
+<p>다음으로 <a href="../200-day-moving-average-and-volume/">추세 위치와 거래량이 TrendFlow 95%를 책임지는 이유</a>, 또는 <a href="../atr-support-band-explained/">ATR 연동 지지 밴드</a>를 읽어 보세요. 전체 규칙은 <a href="../../methodology/">산출 방법론</a>, 사후에 손대지 않은 라이브 결과는 <a href="../../track-record/">검증 기록</a>에 있습니다.</p>
 """,
     },
     {
@@ -336,12 +336,12 @@ GUIDES_A = [
 <div class="callout brand"><b>예시.</b> 마이크로소프트, 2026년 12월 스냅샷: 지지 평균 $457.98, 연구 기준 상단 $513.29, 하단 $419.97. 종가 기준 손익비 1.00, 지지 평균 기준 (513.29−457.98)÷(457.98−419.97) = 1.45. 진입가가 종가보다 1.85% 낮아 연구 기준 상단까지 12.1%, 하단까지 8.3%가 됐기 때문입니다. 같은 날 엔비디아는 지지 평균 $138.81로 지지 기준 손익비 1.26이었습니다.</div>
 
 <h2>연구에서 지지 참고대를 쓰는 방식</h2>
-<p>상장 120거래일 이상인 일반 주식의 종가가 지지 참고대(support_min~support_max) 안에 들어오면 공개 지지 참고대 연구(Support-Zone Study)가 관찰을 기록합니다. 기준가는 그날 종가이며 거기서부터 +10%/−10%/60일 규칙을 적용합니다. 매매 신호가 아닌 공개 검증용 관찰입니다. 120거래일 미만 신규 상장, 레버리지·인버스, ETF는 연구 대상에서 빠집니다. 결과는 <a href="../../track-record/">성적표</a>에 매일 모든 등급(S·A·B·C)·10개국 기준으로 공개됩니다.</p>
+<p>상장 120거래일 이상인 일반 주식의 종가가 지지 참고대(support_min~support_max) 안에 들어오면 공개 지지 참고대 연구(Support-Zone Study)가 관찰을 기록합니다. 기준가는 그날 종가이며 거기서부터 +10%/−10%/60일 규칙을 적용합니다. 매매 신호가 아닌 공개 검증용 관찰입니다. 120거래일 미만 신규 상장, 레버리지·인버스, ETF는 연구 대상에서 빠집니다. 결과는 <a href="../../track-record/">검증 기록</a>에 매일 모든 등급(S·A·B·C)·10개국 기준으로 공개됩니다.</p>
 <p>지지대는 이동평균과 ATR에서 나온 값이므로 실적 발표일이나 오래된 가격 구조의 지지·저항은 알지 못합니다. 또 지지대 안에 종가가 들어온 것은 기계적으로 정의된 구역으로의 되돌림이지 반등 예측이 아닙니다.</p>
 
 <div class="callout warn"><b>참고 가격선이며 투자 자문이 아닙니다.</b> 지지·저항·이탈 선은 계산된 참고치입니다.</div>
 
-<p>다음으로 <a href="../why-60-day-expiry-matters/">60거래일 만료가 중요한 이유</a>, 또는 <a href="../reading-forward-track-record/">성적표를 사후 편향 없이 읽는 법</a>을 읽어 보세요.</p>
+<p>다음으로 <a href="../why-60-day-expiry-matters/">60거래일 만료가 중요한 이유</a>, 또는 <a href="../reading-forward-track-record/">검증 기록을 사후 편향 없이 읽는 법</a>을 읽어 보세요.</p>
 """,
     },
     {
@@ -479,9 +479,9 @@ GUIDES_A = [
 <li>모델링하지 않은 것(수수료·세금·슬리피지)을 기억하세요. 거래당 몇 %의 우위는 실제 체결에서 크게 줄어들 수 있습니다.</li>
 </ul>
 
-<div class="callout warn"><b>과거 성과.</b> 수치는 모두 과거 백테스트이며 예측이 아닙니다. 사후에 손대지 않은 라이브 추적 결과가 <a href="../../track-record/">성적표</a>에 매일 공개되므로 둘을 비교해 볼 수 있습니다.</div>
+<div class="callout warn"><b>과거 성과.</b> 수치는 모두 과거 백테스트이며 예측이 아닙니다. 사후에 손대지 않은 라이브 추적 결과가 <a href="../../track-record/">검증 기록</a>에 매일 공개되므로 둘을 비교해 볼 수 있습니다.</div>
 
-<p>다음으로 <a href="../avoiding-overfitting-in-stock-scoring/">아웃오브샘플 검증 해설</a>, 또는 <a href="../reading-forward-track-record/">성적표를 사후 편향 없이 읽는 법</a>을 읽어 보세요.</p>
+<p>다음으로 <a href="../avoiding-overfitting-in-stock-scoring/">아웃오브샘플 검증 해설</a>, 또는 <a href="../reading-forward-track-record/">검증 기록을 사후 편향 없이 읽는 법</a>을 읽어 보세요.</p>
 """,
     },
     {

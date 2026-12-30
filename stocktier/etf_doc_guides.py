@@ -3,14 +3,14 @@
 
 GUIDES = {
     "title": {
-        "ko": "ETF 가이드 — 티어 읽기·비용·레버리지·성적표·절세 계좌 완전 정리",
+        "ko": "ETF 가이드 — 티어 읽기·비용·레버리지·검증 기록·절세 계좌 완전 정리",
         "en": "ETF Guides — Reading Tiers, Costs, Leverage, Track Record and Tax-Sheltered Accounts",
         "ja": "ETFガイド — ティアの読み方・コスト・レバレッジ・実績・節税口座",
         "zh": "ETF 指南 — 读懂分级、成本、杠杆、战绩与节税账户",
         "id": "Panduan ETF — Membaca Tier, Biaya, Leverage, Rekam Jejak, dan Akun Hemat Pajak",
     },
     "desc": {
-        "ko": "StockTier ETF 티어를 제대로 읽는 7편의 심층 가이드: 자산군 내 상대 등급과 C가 기준선인 이유, v8 TrendFlow 95:5 점수 계산 실례, 보수율·배당률·괴리율·추적오차, 레버리지 변동성 감쇠와 60일 정산, 성적표 읽는 법, ISA·연금저축·IRP·Roth IRA 절세 계좌 기초, 자산군별 ETF 선택 체크리스트.",
+        "ko": "StockTier ETF 티어를 제대로 읽는 7편의 심층 가이드: 자산군 내 상대 등급과 C가 기준선인 이유, v8 TrendFlow 95:5 점수 계산 실례, 보수율·배당률·괴리율·추적오차, 레버리지 변동성 감쇠와 60일 정산, 검증 기록 읽는 법, ISA·연금저축·IRP·Roth IRA 절세 계좌 기초, 자산군별 ETF 선택 체크리스트.",
         "en": "Seven in-depth guides to reading StockTier ETF tiers properly: asset-class relative grades and why C is the baseline, a worked v8 TrendFlow 95:5 score example, expense ratios, dividend yields, premium/discount and tracking difference, leveraged ETF volatility decay and 60-day settlement, how to read the track record, ISA/pension/IRP/Roth IRA basics, and a selection checklist by asset class.",
         "ja": "StockTier ETF のティアを正しく読むための7つの詳細ガイド：資産クラス内の相対評価と C が基準線である理由、v8 TrendFlow 95:5 の計算実例、信託報酬・配当利回り・乖離率・追跡誤差、レバレッジの変動性減価と60日精算、実績の読み方、ISA・年金貯蓄・IRP・Roth IRA の節税口座、資産クラス別の選定チェックリスト。",
         "zh": "七篇深度指南，教你正确解读 StockTier ETF 分级：资产类别内相对评级与 C 为何是基准线、v8 TrendFlow 95:5 评分算例、费率·股息率·折溢价·跟踪误差、杠杆 ETF 波动损耗与 60 日结算、如何解读战绩、ISA·养老金·IRP·Roth IRA 节税账户基础，以及按资产类别的 ETF 筛选清单。",
@@ -20,7 +20,7 @@ GUIDES = {
         "@context": "https://schema.org",
         "@type": "CollectionPage",
         "name": "StockTier ETF 가이드",
-        "description": "StockTier ETF 티어·비용·레버리지·성적표·절세 계좌를 해설하는 심층 가이드 모음.",
+        "description": "StockTier ETF 티어·비용·레버리지·검증 기록·절세 계좌를 해설하는 심층 가이드 모음.",
         "inLanguage": "ko",
         "url": "https://stocktierglobal.com/etf/guides/",
         "publisher": {"@type": "Organization", "name": "StockTier Global", "url": "https://stocktierglobal.com/"},
@@ -35,7 +35,7 @@ GUIDES["body"]["ko"] = '<a class="doc-crumb" href="/etf/">‹ ETF 티어보드</
 <div class="doc-hero">
   <div class="doc-eyebrow">ETF GUIDES · ETF 가이드</div>
   <h1>ETF 티어 읽기 — 심층 가이드</h1>
-  <p class="doc-lead">등급 배지와 점수 뒤에 무엇이 있는지, 보수율·배당률·레버리지·성적표를 어떻게 읽어야 하는지, 그리고 절세 계좌에서 ETF를 어떻게 활용하는지까지 — StockTier ETF를 제대로 쓰기 위한 일곱 편의 가이드입니다. 각 편은 실제 데이터와 계산 예시로 바로 이어집니다.</p>
+  <p class="doc-lead">등급 배지와 점수 뒤에 무엇이 있는지, 보수율·배당률·레버리지·검증 기록을 어떻게 읽어야 하는지, 그리고 절세 계좌에서 ETF를 어떻게 활용하는지까지 — StockTier ETF를 제대로 쓰기 위한 일곱 편의 가이드입니다. 각 편은 실제 데이터와 계산 예시로 바로 이어집니다.</p>
   <div class="doc-meta">
     <span class="pill gold"><b>7편 심층 가이드</b></span>
     <span class="pill">실제 2026-12-28 데이터 예시</span>
@@ -48,7 +48,7 @@ GUIDES["body"]["ko"] = '<a class="doc-crumb" href="/etf/">‹ ETF 티어보드</
   <a class="gcard" href="#g-engine"><span class="g-eyebrow">02 · SCORE ENGINE</span><span class="g-title">v8 TrendFlow 95:5 점수는 이렇게 계산된다</span><span class="g-ex">VIG 90.7점·SPY 48.4점의 실제 계산을 따라가 보기</span><span class="g-meta">6분</span></a>
   <a class="gcard" href="#g-costs"><span class="g-eyebrow">03 · COSTS</span><span class="g-title">보수율·배당률·괴리율·추적오차 — ETF 고유 비용 읽기</span><span class="g-ex">0.03%와 0.75%의 차이, 20년 뒤 얼마가 남는가</span><span class="g-meta">5분</span></a>
   <a class="gcard" href="#g-leverage"><span class="g-eyebrow">04 · LEVERAGE</span><span class="g-title">레버리지·인버스 ETF — 변동성 감쇠와 60일 정산</span><span class="g-ex">3배 ETF는 왜 지수가 제자리여도 −5.5%인가</span><span class="g-meta">5분</span></a>
-  <a class="gcard" href="#g-track"><span class="g-eyebrow">05 · TRACK RECORD</span><span class="g-title">성적표를 사후 편향 없이 읽는 법</span><span class="g-ex">관측·만기·승률·하위 10%, 그리고 오늘의 기록을 읽는 태도</span><span class="g-meta">5분</span></a>
+  <a class="gcard" href="#g-track"><span class="g-eyebrow">05 · TRACK RECORD</span><span class="g-title">검증 기록을 사후 편향 없이 읽는 법</span><span class="g-ex">관측·만기·승률·하위 10%, 그리고 오늘의 기록을 읽는 태도</span><span class="g-meta">5분</span></a>
   <a class="gcard" href="#g-tax"><span class="g-eyebrow">06 · TAX</span><span class="g-title">ETF 절세 계좌 기초 — ISA·연금저축·IRP·Roth IRA</span><span class="g-ex">일반계좌 15.4% vs 절세 계좌, 한도와 과세 시점</span><span class="g-meta">6분</span></a>
   <a class="gcard" href="#g-pick"><span class="g-eyebrow">07 · CHECKLIST</span><span class="g-title">자산군별 ETF 고르는 체크리스트</span><span class="g-ex">미국주식·해외주식·채권·원자재·레버리지 5종</span><span class="g-meta">4분</span></a>
   <a class="gcard" href="/etf/methodology/"><span class="g-eyebrow">REFERENCE</span><span class="g-title">전체 산출 방법론 보기</span><span class="g-ex">수식·등급 경계·백테스트·유니버스 기준 전문</span><span class="g-meta">방법론 →</span></a>
@@ -77,7 +77,7 @@ GUIDES["body"]["ko"] = '<a class="doc-crumb" href="/etf/">‹ ETF 티어보드</
     <li>하향은 반대로, 추세가 꺾이거나 거래량이 식으면서 경계 아래로 내려간 경우입니다.</li>
     <li>등급 변동은 “지금 무슨 일이 일어나고 있나”를 보는 단서이고, 등급 자체는 “이 ETF가 자기 자산군에서 어디에 있나”를 보는 지도입니다. 둘을 함께 봐야 합니다.</li>
   </ul>
-  <div class="callout brand"><b>읽는 순서 추천</b> — ① 자산군 칩으로 관심 있는 동네를 좁히고 → ② 순자산·점수·등락률로 정렬해 상위 후보를 보고 → ③ 카드 상세에서 5대 통합 점수와 참고 구간으로 근거를 확인 → ④ 성적표에서 같은 등급이 실제로 어떻게 정산됐는지 확인합니다.</div>
+  <div class="callout brand"><b>읽는 순서 추천</b> — ① 자산군 칩으로 관심 있는 동네를 좁히고 → ② 순자산·점수·등락률로 정렬해 상위 후보를 보고 → ③ 카드 상세에서 5대 통합 점수와 참고 구간으로 근거를 확인 → ④ 검증 기록에서 같은 등급이 실제로 어떻게 정산됐는지 확인합니다.</div>
 </div>
 
 <div class="guide-block" id="g-engine">
@@ -163,7 +163,7 @@ aux = (RS 50.0 + RSI 56.58 + 가치 46.03) / 3 = 50.87
   <h3>StockTier ETF의 두 가지 안전장치</h3>
   <ul>
     <li><b>최대 B등급 상한</b> — 원점수가 S·A여도 표시 등급은 B를 넘지 않습니다. 2026-12-28 기준 미국 14개·한국 8개 레버리지·인버스 ETF 모두 “고위험 레버리지·감쇠 주의”와 “최대 B등급 상한” 배지를 달고 있습니다(현재 점수상 상한이 발동된 종목은 한국 418660 1개).</li>
-    <li><b>60거래일 정산</b> — 성적표에서 레버리지·인버스는 일반 ETF(120거래일)의 절반인 60거래일 뒤에 만기 정산됩니다.</li>
+    <li><b>60거래일 정산</b> — 검증 기록에서 레버리지·인버스는 일반 ETF(120거래일)의 절반인 60거래일 뒤에 만기 정산됩니다.</li>
   </ul>
   <h3>레버리지 ETF를 볼 때의 체크리스트</h3>
   <ul class="checklist">
@@ -177,8 +177,8 @@ aux = (RS 50.0 + RSI 56.58 + 가치 46.03) / 3 = 50.87
 
 <div class="guide-block" id="g-track">
   <div class="g-kick">05 · TRACK RECORD</div>
-  <h2>성적표를 사후 편향 없이 읽는 법</h2>
-  <p>성적표(Track Record)는 StockTier ETF가 <b>미래를 미리 맞힌 척하지 않기 위해</b> 만든 장치입니다. 매 거래일 종가에 전 종목 등급을 기록해 두고, 일반 ETF는 120거래일 뒤, 레버리지·인버스는 60거래일 뒤 조정 종가로 정산합니다. 기록은 사후에 고치지 않습니다.</p>
+  <h2>검증 기록을 사후 편향 없이 읽는 법</h2>
+  <p>검증 기록(Track Record)는 StockTier ETF가 <b>미래를 미리 맞힌 척하지 않기 위해</b> 만든 장치입니다. 매 거래일 종가에 전 종목 등급을 기록해 두고, 일반 ETF는 120거래일 뒤, 레버리지·인버스는 60거래일 뒤 조정 종가로 정산합니다. 기록은 사후에 고치지 않습니다.</p>
   <h3>표의 네 숫자</h3>
   <div class="tbl-wrap"><table>
     <thead><tr><th>지표</th><th>뜻</th><th>읽을 때 주의점</th></tr></thead>
@@ -189,7 +189,7 @@ aux = (RS 50.0 + RSI 56.58 + 가치 46.03) / 3 = 50.87
       <tr><td><b>하위 10% 평균</b></td><td>가장 나빴던 10% 관측의 평균.</td><td>레버리지·원자재에서 특히 커집니다.</td></tr>
     </tbody>
   </table></div>
-  <h3>오늘의 성적표를 정직하게 읽기</h3>
+  <h3>오늘의 검증 기록을 정직하게 읽기</h3>
   <p>2026-06-26 시드 이후 2026-12-28까지 누적 관측 22,500건 중 만기 정산은 2,220건, 진행 중은 20,280건입니다. 만기 정산 기준 평균 수익률은 <b>−11.24%</b>, 승률 29.8%였습니다. 등급별로는 S −4.44%(승률 48.0%) · A −12.70% · B −17.13% · C +0.39%였습니다. 시드 이후 기간이 전반적인 조정 국면이었고, 6개월 남짓의 기록으로 등급의 우열을 결론 내리기에는 아직 이릅니다. 기록을 숨기거나 좋은 구간만 골라 보여 주지 않는 것이 StockTier ETF의 원칙입니다.</p>
   <div class="callout warn"><b>중첩 관측을 기억하세요.</b> 매일의 스냅샷은 120일 만기가 서로 겹칩니다. 그래서 22,500건이 서로 독립된 22,500번의 시험이 아니라, 사실상 6개월간의 시장 흐름을 여러 번 겹쳐 본 것에 가깝습니다. 통계적 유의성은 기간이 길어질수록 올라갑니다.</div>
   <ul>
@@ -250,10 +250,10 @@ aux = (RS 50.0 + RSI 56.58 + 가치 46.03) / 3 = 50.87
 
 <div class="faq">
   <h2>자주 묻는 질문</h2>
-  <details><summary>등급이 높은 ETF를 사면 무조건 이득인가요?</summary><div class="faq-a">아니요. 등급은 같은 자산군 안의 상대 위치이고 미래 수익을 보장하지 않습니다. 백테스트에서도 일부 자산군은 등급 간 차이가 통계적으로 뚜렷하지 않았고, 현재 성적표는 시드 이후 조정 국면을 그대로 보여 줍니다. 등급은 후보를 좁히는 출발점으로 쓰세요.</div></details>
+  <details><summary>등급이 높은 ETF를 사면 무조건 이득인가요?</summary><div class="faq-a">아니요. 등급은 같은 자산군 안의 상대 위치이고 미래 수익을 보장하지 않습니다. 백테스트에서도 일부 자산군은 등급 간 차이가 통계적으로 뚜렷하지 않았고, 현재 검증 기록은 시드 이후 조정 국면을 그대로 보여 줍니다. 등급은 후보를 좁히는 출발점으로 쓰세요.</div></details>
   <details><summary>같은 S&amp;P 500 ETF 중 무엇을 고르나요?</summary><div class="faq-a">VOO(보수율 0.03%)와 SPY(0.0945%)는 같은 지수를 따르지만 비용 차이가 있습니다. 장기 적립이라면 비용이 낮은 쪽이 유리하고, 옵션·유동성·거래 시간대를 중시한다면 SPY를 봅니다. StockTier ETF 점수에서도 VOO가 59.1점 B, SPY가 48.4점 B로 가치 점수 차이 22점 가까이가 나타났습니다.</div></details>
   <details><summary>배당률이 높은 ETF가 무조건 좋은가요?</summary><div class="faq-a">아니요. 커버드콜 ETF는 배당률이 12%를 넘는 경우가 있지만 그 대가로 상승 여력 일부를 포기합니다. 배당률은 가치 축의 절반(전체의 약 0.83%)일 뿐이고, 총수익(가격+분배)과 비용·추세를 함께 봐야 합니다.</div></details>
-  <details><summary>성적표에서 C가 S보다 수익률이 높았던 이유는?</summary><div class="faq-a">2026-06-26 시드 이후의 짧은 기간에는 시장이 조정을 겪으면서, 이미 많이 떨어진 C등급 ETF가 일부 반등한 경우가 많았습니다. 이는 “C가 좋다”는 뜻이 아니라 표본 기간이 짧고 국면이 한쪽으로 치우쳤다는 신호입니다. 기간이 길어지면 이런 편차가 줄어드는지 지켜보는 것이 성적표를 읽는 방법입니다.</div></details>
+  <details><summary>검증 기록에서 C가 S보다 수익률이 높았던 이유는?</summary><div class="faq-a">2026-06-26 시드 이후의 짧은 기간에는 시장이 조정을 겪으면서, 이미 많이 떨어진 C등급 ETF가 일부 반등한 경우가 많았습니다. 이는 “C가 좋다”는 뜻이 아니라 표본 기간이 짧고 국면이 한쪽으로 치우쳤다는 신호입니다. 기간이 길어지면 이런 편차가 줄어드는지 지켜보는 것이 검증 기록을 읽는 방법입니다.</div></details>
 </div>
 
 <div class="doc-cta">

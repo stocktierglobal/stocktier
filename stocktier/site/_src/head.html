@@ -112,7 +112,7 @@
   .top { padding: 11px 0 2px; }
   .top-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: nowrap; min-height: 30px; }
   .top-row2 { display: flex; align-items: center; gap: 6px; margin-top: 8px; min-width: 0; }
-  /* 상단 사이트 메뉴 (티어보드 · 성적표 · 방법론 · 용어사전 · 소개) — 1줄 고정, 넘치면 가로 스크롤 */
+  /* 상단 사이트 메뉴 (티어보드 · 검증 기록 · 방법론 · 용어사전 · 소개) — 1줄 고정, 넘치면 가로 스크롤 */
   .main-nav { display: flex; align-items: center; gap: 5px; margin-top: 5px; min-width: 0; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
   .main-nav::-webkit-scrollbar { display: none; }
   .main-nav a { flex: 0 0 auto; color: var(--quiet); font-size: 12px; font-weight: 800; padding: 5px 10px; border-radius: 999px; white-space: nowrap; text-decoration: none; border: 1px solid var(--line); background: var(--panel); transition: color .12s, background .12s, border-color .12s; }
@@ -889,21 +889,26 @@
   @media (max-width:420px){.theme-toggle{width:26px;height:24px;font-size:12px}.theme-toggle .tt-ico{font-size:12px}}
   /* ---------- Mobile 1-line header (360~600px): 로고 · 📡 시황 · EN KO JA ZH ID · ☀️/🌙 한 줄 ---------- */
   @media (max-width: 600px) {
-    .top-row { flex-wrap: nowrap; gap: 3px; min-height: 22px; }
-    .top-row .brand { gap: 3px; min-width: 0; }
-    .top-row .brand-mark { width: 20px; height: 20px; }
-    .top-row .brand-mark svg { width: 12px; height: 12px; }
+    .top-row { flex-wrap: nowrap; gap: 2px; min-height: 22px; }
+    .top-row .brand { gap: 2px; min-width: 0; }
+    .top-row .brand-mark { width: 19px; height: 19px; }
+    .top-row .brand-mark svg { width: 11px; height: 11px; }
     .top-row .brand .site { display: none; }
     .top-row .wordmark { gap: 2px; }
-    .top-row .wordmark .wm-main { font-size: 12.5px; letter-spacing: -.05em; }
+    .top-row .wordmark .wm-main { font-size: 12px; letter-spacing: -.05em; }
     .top-row .wordmark .wm-global { font-size: 7px; letter-spacing: .06em; padding: 1px 3px 1px 3px; }
-    .top-row .brand-switch { margin-left: 0; height: 22px; padding: 0 5px 0 5px; font-size: 9.5px; gap: 1px; letter-spacing: -.02em; }
+    .top-row .brand-switch { margin-left: 0; height: 22px; padding: 0 4px 0 4px; font-size: 9.5px; gap: 1px; letter-spacing: -.02em; }
     .top-row .brand-switch .ar { font-size: 8.5px; }
-    .top-row .lang-switch { margin-left: auto; padding: 1px; gap: 0; }
-    .top-row .lang-switch button { height: 22px; min-width: 17px; padding: 0 2px; font-size: 9.5px; }
-    .top-row .lang-switch .hant-btn { height: 22px !important; min-width: 17px !important; padding: 0 2px !important; font-size: 9.5px !important; }
-    .top-row .theme-toggle { width: 24px; height: 24px; font-size: 12px; }
-    .top-row .theme-toggle .tt-ico { font-size: 12px; }
+    /* 손가락 선택이 쉽도록 언어 버튼을 11px · 26px 높이 · 20px 폭으로 확대(360px 1줄 유지) */
+    .top-row .lang-switch { margin-left: auto; padding: 1px; gap: 1px; }
+    .top-row .lang-switch button { height: 26px; min-width: 20px; padding: 0 2px; font-size: 11px; letter-spacing: -.01em; }
+    .top-row .lang-switch .hant-btn { height: 26px !important; min-width: 16px !important; padding: 0 1px !important; font-size: 11px !important; }
+    .top-row .theme-toggle { width: 24px; height: 24px; font-size: 13px; }
+    .top-row .theme-toggle .tt-ico { font-size: 13px; }
+  }
+  @media (max-width: 359px) {
+    .top-row .lang-switch button { height: 24px; min-width: 17px; padding: 0 1px; font-size: 10px; }
+    .top-row .lang-switch .hant-btn { height: 24px !important; min-width: 14px !important; padding: 0 1px !important; font-size: 10px !important; }
   }
   html[data-theme="light"]{
     color-scheme:light;

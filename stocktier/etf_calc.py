@@ -159,11 +159,11 @@ I18N_JS = {
     "unit_usd": _t5("$", "$", "$", "$", "$"),
     "res_sub": _t5("{years}년 후 · {acc} · 세후", "After {years} years · {acc} · after tax", "{years}年後・{acc}・税引後", "{years}年后 · {acc} · 税后", "Setelah {years} tahun · {acc} · setelah pajak"),
     "warn_isa_annual": _t5(
-        "연 납입액이 ISA 연 한도(2,000만원)를 초과합니다. 한도 초과분은 세제 혜택을 받지 못할 수 있습니다.",
-        "Your annual contribution exceeds the ISA limit (₩20M/yr). The excess may not qualify for the tax benefit.",
-        "年間拠出額がISAの年間限度（2,000万ウォン）を超えています。超過分は税制優遇の対象外となる場合があります。",
-        "年缴存额超过ISA年度限额（2,000万韩元），超出部分可能无法享受税收优惠。",
-        "Setoran tahunan melebihi batas ISA (₩20jt/thn). Kelebihannya mungkin tidak mendapat fasilitas pajak.",
+        "첫 해 납입액(초기 투자금 + 12개월 적립)이 ISA 연 한도(2,000만원)를 초과합니다. 한도 초과분은 세제 혜택을 받지 못할 수 있습니다.",
+        "Your first-year contribution (initial amount + 12 months of deposits) exceeds the ISA annual limit (₩20M). The excess may not qualify for the tax benefit.",
+        "初年度の拠出額（初期投資額＋12か月の積立）がISAの年間限度（2,000万ウォン）を超えています。超過分は税制優遇の対象外となる場合があります。",
+        "首年缴存额（初始投资额 + 12个月定投）超过ISA年度限额（2,000万韩元），超出部分可能无法享受税收优惠。",
+        "Setoran tahun pertama (modal awal + 12 bulan setoran) melebihi batas tahunan ISA (₩20jt/thn). Kelebihannya mungkin tidak mendapat fasilitas pajak.",
     ),
     "warn_isa_total": _t5(
         "총 납입액이 ISA 총한도(1억원)를 초과합니다.",
@@ -173,32 +173,32 @@ I18N_JS = {
         "Total setoran melebihi batas seumur hidup ISA (₩100jt).",
     ),
     "warn_pension": _t5(
-        "연 납입액이 세액공제 한도(연금저축 600만원·IRP 합산 900만원)를 초과합니다. 초과분은 세액공제 대상이 아닙니다.",
-        "Your annual contribution exceeds the tax-credit cap (₩6M pension savings; ₩9M including IRP). The excess gets no credit.",
-        "年間拠出額が税額控除の限度（年金貯蓄600万・IRP合算900万ウォン）を超えています。超過分は控除対象外です。",
-        "年缴存额超过税额抵免限额（养老金储蓄600万韩元、含IRP合计900万韩元），超出部分不抵税。",
-        "Setoran tahunan melebihi batas kredit pajak (₩6jt tabungan pensiun; ₩9jt termasuk IRP). Kelebihannya tanpa kredit.",
+        "첫 해 납입액(초기 투자금 + 12개월 적립)이 세액공제 한도(연금저축 600만원·IRP 합산 900만원)를 초과합니다. 초과분은 세액공제 대상이 아닙니다.",
+        "Your first-year contribution (initial amount + 12 months of deposits) exceeds the tax-credit cap (₩6M pension savings; ₩9M including IRP). The excess gets no credit.",
+        "初年度の拠出額（初期投資額＋12か月の積立）が税額控除の限度（年金貯蓄600万・IRP合算900万ウォン）を超えています。超過分は控除対象外です。",
+        "首年缴存额（初始投资额 + 12个月定投）超过税额抵免限额（养老金储蓄600万韩元、含IRP合计900万韩元），超出部分不抵税。",
+        "Setoran tahun pertama (modal awal + 12 bulan setoran) melebihi batas kredit pajak (₩6jt tabungan pensiun; ₩9jt termasuk IRP). Kelebihannya tanpa kredit.",
     ),
     "warn_roth": _t5(
-        "연 납입액이 2026년 IRA 한도($7,500, 50세 이상 $8,600)를 초과합니다. 소득에 따라 납입 자격이 제한될 수 있습니다.",
-        "Your annual contribution exceeds the 2026 IRA limit ($7,500; $8,600 age 50+). Eligibility may also be limited by income.",
-        "年間拠出額が2026年のIRA限度（$7,500、50歳以上$8,600）を超えています。所得により拠出資格が制限される場合があります。",
-        "年缴存额超过2026年IRA限额（$7,500，50岁以上$8,600）。收入较高时缴存资格可能受限。",
-        "Setoran tahunan melebihi batas IRA 2026 ($7,500; $8,600 usia 50+). Kelayakan juga bisa dibatasi penghasilan.",
+        "첫 해 납입액(초기 투자금 + 12개월 적립)이 2026년 IRA 한도($7,500, 50세 이상 $8,600)를 초과합니다. 소득에 따라 납입 자격이 제한될 수 있습니다.",
+        "Your first-year contribution (initial amount + 12 months of deposits) exceeds the 2026 IRA limit ($7,500; $8,600 age 50+). Eligibility may also be limited by income.",
+        "初年度の拠出額（初期投資額＋12か月の積立）が2026年のIRA限度（$7,500、50歳以上$8,600）を超えています。所得により拠出資格が制限される場合があります。",
+        "首年缴存额（初始投资额 + 12个月定投）超过2026年IRA限额（$7,500，50岁以上$8,600）。收入较高时缴存资格可能受限。",
+        "Setoran tahun pertama (modal awal + 12 bulan setoran) melebihi batas IRA 2026 ($7,500; $8,600 usia 50+). Kelayakan juga bisa dibatasi penghasilan.",
     ),
     "warn_trad_ira": _t5(
-        "연 납입액이 2026년 IRA 한도($7,500)를 초과합니다.",
-        "Your annual contribution exceeds the 2026 IRA limit ($7,500).",
-        "年間拠出額が2026年のIRA限度（$7,500）を超えています。",
-        "年缴存额超过2026年IRA限额（$7,500）。",
-        "Setoran tahunan melebihi batas IRA 2026 ($7,500).",
+        "첫 해 납입액(초기 투자금 + 12개월 적립)이 2026년 IRA 한도($7,500)를 초과합니다.",
+        "Your first-year contribution (initial amount + 12 months of deposits) exceeds the 2026 IRA limit ($7,500).",
+        "初年度の拠出額（初期投資額＋12か月の積立）が2026年のIRA限度（$7,500）を超えています。",
+        "首年缴存额（初始投资额 + 12个月定投）超过2026年IRA限额（$7,500）。",
+        "Setoran tahun pertama (modal awal + 12 bulan setoran) melebihi batas IRA 2026 ($7,500).",
     ),
     "warn_401k": _t5(
-        "연 납입액이 2026년 401(k) 한도($24,500, 50세 이상 +$8,000)를 초과합니다.",
-        "Your annual contribution exceeds the 2026 401(k) limit ($24,500; +$8,000 age 50+).",
-        "年間拠出額が2026年の401(k)限度（$24,500、50歳以上+$8,000）を超えています。",
-        "年缴存额超过2026年401(k)限额（$24,500，50岁以上+$8,000）。",
-        "Setoran tahunan melebihi batas 401(k) 2026 ($24,500; +$8,000 usia 50+).",
+        "첫 해 납입액(초기 투자금 + 12개월 적립)이 2026년 401(k) 한도($24,500, 50세 이상 +$8,000)를 초과합니다.",
+        "Your first-year contribution (initial amount + 12 months of deposits) exceeds the 2026 401(k) limit ($24,500; +$8,000 age 50+).",
+        "初年度の拠出額（初期投資額＋12か月の積立）が2026年の401(k)限度（$24,500、50歳以上+$8,000）を超えています。",
+        "首年缴存额（初始投资额 + 12个月定投）超过2026年401(k)限额（$24,500，50岁以上+$8,000）。",
+        "Setoran tahun pertama (modal awal + 12 bulan setoran) melebihi batas 401(k) 2026 ($24,500; +$8,000 usia 50+).",
     ),
     "warn_fee": _t5(
         "보수율이 수익률과 같거나 높으면 자산이 늘지 않습니다.",
@@ -208,6 +208,13 @@ I18N_JS = {
         "Jika rasio biaya sama atau lebih tinggi dari return, saldo tidak bertambah.",
     ),
     "warn_bad": _t5("숫자를 확인해 주세요.", "Please check the numbers.", "数値をご確認ください。", "请检查输入数值。", "Periksa kembali angka."),
+    "formula_saved": _t5(
+        "절세 효과 = 선택 계좌 세후 자산 − 일반계좌(과세) 세후 자산",
+        "Tax saved = selected account after-tax balance − taxable account after-tax balance",
+        "節税効果 = 選択口座の税引後資産 − 課税口座の税引後資産",
+        "节税效果 = 所选账户税后资产 − 应税账户税后资产",
+        "Hemat pajak = saldo setelah pajak akun dipilih − saldo setelah pajak akun kena pajak",
+    ),
     "preset_applied": _t5(
         "{ticker} 프리셋 적용 — 연 수익률 {r}% · 배당률 {d}% · 보수율 {f}%",
         "{ticker} preset applied — return {r}% · dividend {d}% · fee {f}%",
@@ -450,11 +457,11 @@ def _guide_kr():
           "ISA到期（3年）后60天内转入养老金账户，可按转入额的10%增加税额抵免额度，最多300万韩元。",
           "Memindahkan dana ISA ke akun pensiun dalam 60 hari setelah jatuh tempo 3 tahun menambah 10% dari jumlah (hingga ₩3jt) ke ruang kredit pajak."),
     ]
-    src = L("출처: 금융감독원 금융상품한눈에 · 조세특례제한법 · 2026년 기준",
-            "Sources: FSS financial product disclosure · Special Taxation Act · as of 2026",
-            "出典：韓国金融監督院 金融商品比較公示・租税特例制限法・2026年基準",
-            "来源：韩国金融监督院金融商品比较公示·租税特例限制法·2026年标准",
-            "Sumber: FSS finlife · UU Insentif Pajak Khusus · per 2026")
+    src = L("출처: 국세청(NTS) · 금융감독원 · 조세특례제한법 · 2026년 기준",
+            "Sources: National Tax Service (NTS) · FSS · Special Taxation Act · as of 2026",
+            "出典：韓国国税庁(NTS)・金融監督院・租税特例制限法・2026年基準",
+            "来源：韩国国税厅(NTS)·金融监督院·租税特例限制法·2026年标准",
+            "Sumber: NTS (National Tax Service) · FSS · UU Insentif Pajak Khusus · per 2026")
     return _table(cols, rows) + _notes(notes) + f'<div class="g-src">{src}</div>'
 
 
@@ -782,6 +789,7 @@ def build_calculator(boot):
           <div class="kpi"><div class="k">{L("세금 합계", "Total tax", "税負担合計", "税费合计", "Total pajak")}</div><div class="v" id="kpiTax">—</div></div>
           <div class="kpi"><div class="k">{L("절세 효과 (vs 일반계좌)", "Tax saved (vs taxable)", "節税効果（一般口座比）", "节税效果（对比普通账户）", "Hemat pajak (vs kena pajak)")}</div><div class="v" id="kpiSaved">—</div></div>
         </div>
+        <div class="kpi-formula" id="kpiFormula">—</div>
         <div class="res-extra">
           <span>{L("연간 예상 분배금 (마지막 해)", "Est. annual distribution (final year)", "年間予想分配金（最終年）", "预计年分配额（末年）", "Estimasi distribusi tahunan (tahun terakhir)")} <b id="resDist">—</b></span>
           <span>{L("보수율 차감액 (보수 0% 대비)", "Fee drag (vs 0% fee)", "信託報酬の差（0%比）", "费率拖累（对比0%）", "Dampak biaya (vs 0%)")} <b id="resFeeDrag">—</b></span>
@@ -791,14 +799,14 @@ def build_calculator(boot):
         <ul class="calc-warn" id="calcWarn" hidden></ul>
 
         <div class="legend" id="calcLegend">
-          <span><i></i>{L("선택 계좌", "Selected account", "選択口座", "所选账户", "Akun dipilih")} <b id="lgSel">—</b></span>
-          <span><i class="base"></i>{L("일반계좌 기준", "Taxable baseline", "一般口座ベース", "普通账户基准", "Dasar kena pajak")} <b id="lgBase">—</b></span>
-          <span><i class="princ"></i>{L("원금", "Principal", "元本", "本金", "Pokok")} <b id="lgPrinc">—</b></span>
+          <span><i></i>{L("선택 계좌 (세후)", "Selected account (after tax)", "選択口座（税引後）", "所选账户（税后）", "Akun dipilih (setelah pajak)")} <b id="lgSel">—</b></span>
+          <span><i class="base"></i>{L("일반계좌 기준 (세후)", "Taxable baseline (after tax)", "一般口座ベース（税引後）", "普通账户基准（税后）", "Dasar kena pajak (setelah pajak)")} <b id="lgBase">—</b></span>
+          <span><i class="princ"></i>{L("원금 (납입액)", "Principal (paid in)", "元本（積立額）", "本金（投入额）", "Pokok (setoran)")} <b id="lgPrinc">—</b></span>
         </div>
         <div class="chart-box">
           <svg id="calcChart" viewBox="0 0 720 300" role="img" aria-label="Cumulative balance curve"></svg>
         </div>
-        <p class="chart-note">{L("세전 평가액 기준 누적 자산 곡선 · 최종 세후 자산은 위 숫자를 참고하세요", "Cumulative balance before exit tax · see the after-tax totals above", "税引前評価額ベースの累積資産曲線・税引後資産は上部の数値を参照", "税前估值累计资产曲线 · 税后资产见上方数字", "Kurva saldo kumulatif sebelum pajak akhir · lihat angka setelah pajak di atas")}</p>
+        <p class="chart-note">{L("세후 기준 누적 자산 곡선 — 각 연도 시점의 인출세를 반영해 위 최종 세후 자산과 같은 기준입니다", "After-tax balance curve — exit tax applied at each year point, same basis as the after-tax total above", "税引後ベースの累積資産曲線 — 各年時点の引出税を反映し、上部の税引後資産と同じ基準です", "税后口径累计资产曲线 — 反映各年度时点的取出税，与上方税后资产同一口径", "Kurva saldo setelah pajak — pajak penarikan diterapkan di tiap tahun, sama dengan angka setelah pajak di atas")}</p>
       </div>
     </div>
 
@@ -840,11 +848,11 @@ def build_calculator(boot):
         "税法、税率与扣除限额可能因个人收入、居住地和时间而异。本计算器仅为参考性简化模拟，不保证投资收益，也不构成投资或税务建议。实际节税方案请咨询税务师、券商或官方机构。",
         "Aturan pajak, tarif, dan batas dapat berbeda menurut penghasilan, domisili, dan tahun pajak. Kalkulator ini hanya simulasi sederhana untuk referensi, tidak menjamin hasil, dan bukan nasihat investasi atau pajak. Konfirmasikan strategi Anda dengan konsultan pajak, broker, atau sumber resmi.")}</p>
       <p style="opacity:.85">{L(
-        "보수율·배당률 프리셋: StockTier ETF 데이터(Yahoo Finance·Naver, 2026-12-29) · 한도 출처: IRS 2026 · CRA 2026 · 일본 국세청 2026",
-        "Fee and dividend presets: StockTier ETF data (Yahoo Finance · Naver, 2026-12-29) · Limits: IRS 2026 · CRA 2026 · Japan NTA 2026",
-        "信託報酬・配当利回りプリセット: StockTier ETFデータ（Yahoo Finance・Naver、2026-12-29）・限度出典: IRS 2026・CRA 2026・国税庁 2026",
-        "费率·股息率预设：StockTier ETF 数据（Yahoo Finance·Naver，2026-12-29）· 限额来源：IRS 2026 · CRA 2026 · 日本国税厅 2026",
-        "Preset biaya & dividen: data StockTier ETF (Yahoo Finance · Naver, 2026-12-29) · Batas: IRS 2026 · CRA 2026 · NTA Jepang 2026")}</p></div>'''
+        "보수율·배당률 프리셋: StockTier ETF 데이터(Yahoo Finance·Naver, 2026-12-29) · 한도 출처: IRS 2026 · CRA 2026 · 일본 국세청 2026 · 한국 국세청(NTS) 2026",
+        "Fee and dividend presets: StockTier ETF data (Yahoo Finance · Naver, 2026-12-29) · Limits: IRS 2026 · CRA 2026 · Japan NTA 2026 · Korea NTS 2026",
+        "信託報酬・配当利回りプリセット: StockTier ETFデータ（Yahoo Finance・Naver、2026-12-29）・限度出典: IRS 2026・CRA 2026・国税庁 2026・韓国国税庁(NTS) 2026",
+        "费率·股息率预设：StockTier ETF 数据（Yahoo Finance·Naver，2026-12-29）· 限额来源：IRS 2026 · CRA 2026 · 日本国税厅 2026 · 韩国国税厅(NTS) 2026",
+        "Preset biaya & dividen: data StockTier ETF (Yahoo Finance · Naver, 2026-12-29) · Batas: IRS 2026 · CRA 2026 · NTA Jepang 2026 · NTS Korea 2026")}</p></div>'''
 
     body = f'''{B.header_html(active="calc")}
 <main class="calc-wrap">

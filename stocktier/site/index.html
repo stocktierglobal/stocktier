@@ -112,7 +112,7 @@
   .top { padding: 11px 0 2px; }
   .top-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: nowrap; min-height: 30px; }
   .top-row2 { display: flex; align-items: center; gap: 6px; margin-top: 8px; min-width: 0; }
-  /* 상단 사이트 메뉴 (티어보드 · 성적표 · 방법론 · 용어사전 · 소개) — 1줄 고정, 넘치면 가로 스크롤 */
+  /* 상단 사이트 메뉴 (티어보드 · 검증 기록 · 방법론 · 용어사전 · 소개) — 1줄 고정, 넘치면 가로 스크롤 */
   .main-nav { display: flex; align-items: center; gap: 5px; margin-top: 5px; min-width: 0; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
   .main-nav::-webkit-scrollbar { display: none; }
   .main-nav a { flex: 0 0 auto; color: var(--quiet); font-size: 12px; font-weight: 800; padding: 5px 10px; border-radius: 999px; white-space: nowrap; text-decoration: none; border: 1px solid var(--line); background: var(--panel); transition: color .12s, background .12s, border-color .12s; }
@@ -889,21 +889,26 @@
   @media (max-width:420px){.theme-toggle{width:26px;height:24px;font-size:12px}.theme-toggle .tt-ico{font-size:12px}}
   /* ---------- Mobile 1-line header (360~600px): 로고 · 📡 시황 · EN KO JA ZH ID · ☀️/🌙 한 줄 ---------- */
   @media (max-width: 600px) {
-    .top-row { flex-wrap: nowrap; gap: 3px; min-height: 22px; }
-    .top-row .brand { gap: 3px; min-width: 0; }
-    .top-row .brand-mark { width: 20px; height: 20px; }
-    .top-row .brand-mark svg { width: 12px; height: 12px; }
+    .top-row { flex-wrap: nowrap; gap: 2px; min-height: 22px; }
+    .top-row .brand { gap: 2px; min-width: 0; }
+    .top-row .brand-mark { width: 19px; height: 19px; }
+    .top-row .brand-mark svg { width: 11px; height: 11px; }
     .top-row .brand .site { display: none; }
     .top-row .wordmark { gap: 2px; }
-    .top-row .wordmark .wm-main { font-size: 12.5px; letter-spacing: -.05em; }
+    .top-row .wordmark .wm-main { font-size: 12px; letter-spacing: -.05em; }
     .top-row .wordmark .wm-global { font-size: 7px; letter-spacing: .06em; padding: 1px 3px 1px 3px; }
-    .top-row .brand-switch { margin-left: 0; height: 22px; padding: 0 5px 0 5px; font-size: 9.5px; gap: 1px; letter-spacing: -.02em; }
+    .top-row .brand-switch { margin-left: 0; height: 22px; padding: 0 4px 0 4px; font-size: 9.5px; gap: 1px; letter-spacing: -.02em; }
     .top-row .brand-switch .ar { font-size: 8.5px; }
-    .top-row .lang-switch { margin-left: auto; padding: 1px; gap: 0; }
-    .top-row .lang-switch button { height: 22px; min-width: 17px; padding: 0 2px; font-size: 9.5px; }
-    .top-row .lang-switch .hant-btn { height: 22px !important; min-width: 17px !important; padding: 0 2px !important; font-size: 9.5px !important; }
-    .top-row .theme-toggle { width: 24px; height: 24px; font-size: 12px; }
-    .top-row .theme-toggle .tt-ico { font-size: 12px; }
+    /* 손가락 선택이 쉽도록 언어 버튼을 11px · 26px 높이 · 20px 폭으로 확대(360px 1줄 유지) */
+    .top-row .lang-switch { margin-left: auto; padding: 1px; gap: 1px; }
+    .top-row .lang-switch button { height: 26px; min-width: 20px; padding: 0 2px; font-size: 11px; letter-spacing: -.01em; }
+    .top-row .lang-switch .hant-btn { height: 26px !important; min-width: 16px !important; padding: 0 1px !important; font-size: 11px !important; }
+    .top-row .theme-toggle { width: 24px; height: 24px; font-size: 13px; }
+    .top-row .theme-toggle .tt-ico { font-size: 13px; }
+  }
+  @media (max-width: 359px) {
+    .top-row .lang-switch button { height: 24px; min-width: 17px; padding: 0 1px; font-size: 10px; }
+    .top-row .lang-switch .hant-btn { height: 24px !important; min-width: 14px !important; padding: 0 1px !important; font-size: 10px !important; }
   }
   html[data-theme="light"]{
     color-scheme:light;
@@ -1428,7 +1433,7 @@
       tagline: '글로벌 정량 티어보드',
       tagline_note: '이 등급은 기업 가치가 아니라 오늘의 추세·수급 상태를 나타내는 정량 참고치입니다.',
       dist_label: '오늘의 등급 분포',
-      tr_short: '오늘 전 시장 지지 참고대 관찰 {n}종목', tr_short_go: '성적표 보기', tr_new_badge: '오늘 성적표 신규 관찰', tr_badge: '추적중', delay_badge: '휴장·지연 {n}일', delay_tip: '최근 거래일({d})보다 {n}일 이전 기준일입니다 — 시장 휴장·데이터 지연', detail_fullpage: '전체 페이지 열기',
+      tr_short: '오늘 전 시장 지지 참고대 관찰 {n}종목', tr_short_go: '검증 기록 보기', tr_new_badge: '오늘 검증 기록 신규 관찰', tr_badge: '추적중', delay_badge: '휴장·지연 {n}일', delay_tip: '최근 거래일({d})보다 {n}일 이전 기준일입니다 — 시장 휴장·데이터 지연', detail_fullpage: '전체 페이지 열기',
       all: '전체',
       search_ph: '종목명 또는 티커 검색',
       search_clear: '검색어 지우기',
@@ -1512,7 +1517,7 @@
       card_disclaimer: '본 카드는 공개 시세 기반 정량 계산 참고치이며 매매 추천·투자 자문이 아닙니다. 최종 판단과 책임은 투자자 본인에게 있습니다.',
       foot_extra: '등급 변동(Tier Movers)은 최신 종가일(T)과 직전 거래일(T-1)을 같은 엔진으로 계산한 결과입니다.',
       foot_nav_title: 'STOCKTIER 안내',
-      nav_board: '티어보드', nav_etf: 'ETF 티어', nav_track_record: '성적표', nav_guides: '가이드', nav_methodology: '산출 방법론', nav_glossary: '지표 용어사전', nav_about: '소개', nav_contact: '문의', nav_privacy: '개인정보처리방침', nav_terms: '이용약관', nav_disclaimer: '투자 유의·면책',
+      nav_board: '티어보드', nav_etf: 'ETF 티어', nav_track_record: '검증 기록', nav_guides: '가이드', nav_methodology: '산출 방법론', nav_glossary: '지표 용어사전', nav_about: '소개', nav_contact: '문의', nav_privacy: '개인정보처리방침', nav_terms: '이용약관', nav_disclaimer: '투자 유의·면책',
       nav_more: '더보기', nav_charttier: '🎮 ChartTier', nav_compare: '비교', nav_vs: '주식 vs 주식', nav_pulse: '📡 시황', movers_show_all: '전체 {n}개 변동 보기 ▾', movers_show_less: '변동 접기 ▴', seo_index_title: '전체 종목 색인 보기',
       info_lead: '{name} 페이지는 StockTier Global 웹사이트(stocktierglobal.com)에서 확인하실 수 있어요. 티어보드 앱에서는 요약만 제공합니다.',
       info_open: '{name} 웹사이트에서 열기',
@@ -2252,6 +2257,17 @@
       return (u.getUTCHours() < 10 ? '0' : '') + u.getUTCHours() + ':' + (u.getUTCMinutes() < 10 ? '0' : '') + u.getUTCMinutes();
     }
   }
+  /* EN 화면 — 미국식 12시간제 시각 (예: 5:30 PM) */
+  function fmtTime12InTZ(d, tz) {
+    try {
+      var s = new Intl.DateTimeFormat('en-US', { timeZone: tz, hour: 'numeric', minute: '2-digit', hour12: true }).format(d);
+      return s.replace(/[\u00a0\u202f]/g, ' ').toUpperCase();
+    } catch (e) {
+      var u = new Date(d.getTime() - 5 * 3600 * 1000);
+      var h = u.getUTCHours(), ap = h >= 12 ? 'PM' : 'AM', h12 = h % 12; if (h12 === 0) h12 = 12;
+      return h12 + ':' + (u.getUTCMinutes() < 10 ? '0' : '') + u.getUTCMinutes() + ' ' + ap;
+    }
+  }
   function latestMarketDate() {
     var mx = '';
     ORDER.forEach(function (k) { var d = (META.markets[k] || {}).base_date; if (d && d > mx) mx = d; });
@@ -2737,7 +2753,7 @@
     var d = nextRunUTC(mk, Date.now()); if (!d) return '';
     function p(x) { return (x < 10 ? '0' : '') + x; }
     /* EN 화면: 기기 시간대(KST 등) 대신 미국 동부시간(ET)으로 표시 */
-    if (state.lang === 'en') return t('next_update') + ' ' + fmtTimeInTZ(d, 'America/New_York') + ' ET';
+    if (state.lang === 'en') return t('next_update') + ' ' + fmtTime12InTZ(d, 'America/New_York') + ' ET';
     var tz = localTzShort(d);
     return t('next_update') + ' ' + p(d.getHours()) + ':' + p(d.getMinutes()) + (tz ? ' ' + tz : '');
   }

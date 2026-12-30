@@ -50,7 +50,8 @@
     var d = Math.max(0, p.div) / 100;
     var init = Math.max(0, p.initial), mon = Math.max(0, p.monthly);
     var bal = init, basis = init, principal = init;
-    var rows = [{ y: 0, bal: bal, principal: principal }];
+    /* after = 그 시점에 인출세를 반영한 세후 자산 (최종 resMain·범례·그래프가 모두 같은 세후 기준) */
+    var rows = [{ y: 0, bal: bal, principal: principal, after: bal - a.exit(bal, basis) }];
     var cumTax = 0, lastDist = 0;
     for (var y = 1; y <= p.years; y++) {
       for (var mo = 0; mo < 12; mo++) { bal = bal * (1 + gm) + mon; principal += mon; basis += mon; }
@@ -60,7 +61,7 @@
       bal -= dTax;
       cumTax += dTax;
       basis += (dist - dTax);
-      rows.push({ y: y, bal: bal, principal: principal });
+      rows.push({ y: y, bal: bal, principal: principal, after: bal - a.exit(bal, basis) });
     }
     var exitTax = a.exit(bal, basis);
     var after = bal - exitTax;
@@ -145,9 +146,9 @@
     var W = 720, H = 300, m = { l: 58, r: 14, t: 14, b: 26 };
     var maxV = 1;
     for (var i = 0; i < sel.rows.length; i++) {
-      if (sel.rows[i].bal > maxV) maxV = sel.rows[i].bal;
+      if (sel.rows[i].after > maxV) maxV = sel.rows[i].after;
       if (sel.rows[i].principal > maxV) maxV = sel.rows[i].principal;
-      if (base.rows[i].bal > maxV) maxV = base.rows[i].bal;
+      if (base.rows[i].after > maxV) maxV = base.rows[i].after;
     }
     var step = niceStep(maxV / 4);
     var ymax = Math.ceil(maxV / step) * step;
@@ -179,26 +180,26 @@
       parts.push('<line x1="' + tx.toFixed(1) + '" y1="' + (H - m.b) + '" x2="' + tx.toFixed(1) + '" y2="' + (H - m.b + 4) + '" stroke="' + cTick + '" stroke-width="1"/>');
       parts.push('<text x="' + tx.toFixed(1) + '" y="' + (H - 8) + '" text-anchor="' + anchor + '" font-size="10.5" font-weight="700" fill="' + cAxis + '">' + yr + (lang() === 'ko' ? '년' : 'y') + '</text>');
     }
-    // selected area
-    var area = linePath(sel.rows, 'bal') + ' L ' + X(years).toFixed(1) + ' ' + Y(0).toFixed(1) + ' L ' + X(0).toFixed(1) + ' ' + Y(0).toFixed(1) + ' Z';
+    // selected area (after-tax curve)
+    var area = linePath(sel.rows, 'after') + ' L ' + X(years).toFixed(1) + ' ' + Y(0).toFixed(1) + ' L ' + X(0).toFixed(1) + ' ' + Y(0).toFixed(1) + ' Z';
     parts.push('<path d="' + area + '" fill="' + cArea + '"/>');
     // principal
     parts.push('<path d="' + linePath(sel.rows, 'principal') + '" fill="none" stroke="' + cPrinc + '" stroke-width="1.6" stroke-dasharray="1.5 4" stroke-linecap="round"/>');
     // baseline (skip if identical curve)
-    var same = Math.abs(base.bal - sel.bal) < Math.max(1, Math.abs(sel.bal) * 1e-9);
+    var same = Math.abs(base.after - sel.after) < Math.max(1, Math.abs(sel.after) * 1e-9);
     if (!same) {
-      parts.push('<path d="' + linePath(base.rows, 'bal') + '" fill="none" stroke="' + cBase + '" stroke-width="2" stroke-dasharray="6 5" stroke-linecap="round"/>');
+      parts.push('<path d="' + linePath(base.rows, 'after') + '" fill="none" stroke="' + cBase + '" stroke-width="2" stroke-dasharray="6 5" stroke-linecap="round"/>');
     }
-    // selected line
-    parts.push('<path d="' + linePath(sel.rows, 'bal') + '" fill="none" stroke="' + cLine + '" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"/>');
+    // selected line (after-tax curve)
+    parts.push('<path d="' + linePath(sel.rows, 'after') + '" fill="none" stroke="' + cLine + '" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"/>');
     // end points
-    var ex = X(years), ey = Y(sel.bal), by = Y(base.bal);
+    var ex = X(years), ey = Y(sel.after), by = Y(base.after);
     parts.push('<circle cx="' + ex.toFixed(1) + '" cy="' + ey.toFixed(1) + '" r="4.2" fill="' + cLine + '" stroke="' + cDot + '" stroke-width="1.6"/>');
     if (!same) parts.push('<circle cx="' + ex.toFixed(1) + '" cy="' + by.toFixed(1) + '" r="3.4" fill="' + cBase + '" stroke="' + cDot + '" stroke-width="1.4"/>');
-    // end labels
-    parts.push('<text x="' + (ex - 5).toFixed(1) + '" y="' + (ey - 9).toFixed(1) + '" text-anchor="end" font-size="11.5" font-weight="900" fill="' + cLine + '">' + esc(fmtCompact(sel.bal, cur)) + '</text>');
+    // end labels (after-tax final value — same basis as resMain)
+    parts.push('<text x="' + (ex - 5).toFixed(1) + '" y="' + (ey - 9).toFixed(1) + '" text-anchor="end" font-size="11.5" font-weight="900" fill="' + cLine + '">' + esc(fmtCompact(sel.after, cur)) + '</text>');
     if (!same && Math.abs(ey - by) > 18) {
-      parts.push('<text x="' + (ex - 5).toFixed(1) + '" y="' + (by + 16).toFixed(1) + '" text-anchor="end" font-size="11" font-weight="800" fill="' + cBase + '">' + esc(fmtCompact(base.bal, cur)) + '</text>');
+      parts.push('<text x="' + (ex - 5).toFixed(1) + '" y="' + (by + 16).toFixed(1) + '" text-anchor="end" font-size="11" font-weight="800" fill="' + cBase + '">' + esc(fmtCompact(base.after, cur)) + '</text>');
     }
     svg.innerHTML = parts.join('');
   }
@@ -212,7 +213,8 @@
     var sel = simulate(p, p.acc);
     var base = simulate(p, baseKey);
     var zero = simulate(Object.assign({}, p, { fee: 0 }), p.acc);
-    var saved = sel.after - base.after;
+    /* 절세 효과 = 선택 계좌 세후 − 과세계좌 세후. resMain(세후, 정수 반올림 표시)끼리 뺀 값과 1달러도 어긋나지 않게 같은 반올림 기준 */
+    var saved = Math.round(sel.after) - Math.round(base.after);
     var feeDrag = zero.after - sel.after;
     var L = lang();
 
@@ -226,8 +228,10 @@
     gainEl.className = 'v' + (sel.gainAfter > 0 ? ' pos' : (sel.gainAfter < 0 ? ' neg' : ''));
     $('kpiTax').textContent = fmtCompact(sel.totalTax, cur);
     var savedEl = $('kpiSaved');
-    savedEl.textContent = fmtCompact(saved, cur);
+    savedEl.textContent = fmtFull(saved, cur);
     savedEl.className = 'v' + (saved > 0.5 ? ' pos' : (saved < -0.5 ? ' neg' : ''));
+    savedEl.title = t('formula_saved');
+    var kf = $('kpiFormula'); if (kf) kf.textContent = t('formula_saved');
 
     $('resDist').textContent = fmtCompact(sel.lastDist, cur);
     $('resFeeDrag').textContent = fmtCompact(feeDrag, cur);
@@ -252,18 +256,20 @@
     // warnings
     var w = [];
     var annualContrib = Math.max(0, p.monthly) * 12;
+    /* 첫 해 납입액 = 초기 투자금 + 12개월 적립액 (초기금만으로 한도를 넘어도 경고) */
+    var firstYearContrib = Math.max(0, p.initial) + annualContrib;
     var totalContrib = Math.max(0, p.initial) + annualContrib * p.years;
     if (p.acc === 'kr_isa') {
-      if (annualContrib > 20000000) w.push('warn_isa_annual');
+      if (firstYearContrib > 20000000) w.push('warn_isa_annual');
       if (totalContrib > 100000000) w.push('warn_isa_total');
     } else if (p.acc === 'kr_pension') {
-      if (annualContrib > 6000000) w.push('warn_pension');
+      if (firstYearContrib > 6000000) w.push('warn_pension');
     } else if (p.acc === 'us_roth') {
-      if (annualContrib > 7500) w.push('warn_roth');
+      if (firstYearContrib > 7500) w.push('warn_roth');
     } else if (p.acc === 'us_trad_ira') {
-      if (annualContrib > 7500) w.push('warn_trad_ira');
+      if (firstYearContrib > 7500) w.push('warn_trad_ira');
     } else if (p.acc === 'us_401k') {
-      if (annualContrib > 24500) w.push('warn_401k');
+      if (firstYearContrib > 24500) w.push('warn_401k');
     }
     if (p.ret - p.fee <= 0) w.push('warn_fee');
     var warnEl = $('calcWarn');
@@ -272,10 +278,10 @@
       warnEl.hidden = false;
     } else { warnEl.hidden = true; warnEl.innerHTML = ''; }
 
-    // legend (chart end values, pre-exit-tax)
-    $('lgSel').textContent = fmtCompact(sel.bal, cur);
-    $('lgBase').textContent = fmtCompact(base.bal, cur);
-    $('lgPrinc').textContent = fmtCompact(sel.principal, cur);
+    // legend (after-tax end values — same basis as the after-tax total above)
+    $('lgSel').textContent = fmtFull(sel.after, cur);
+    $('lgBase').textContent = fmtFull(base.after, cur);
+    $('lgPrinc').textContent = fmtFull(sel.principal, cur);
 
     renderChart(sel, base, p.years, cur);
     renderFees(p, cur);

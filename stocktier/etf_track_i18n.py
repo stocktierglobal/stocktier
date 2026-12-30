@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-"""StockTier ETF 성적표(/etf/track-record/) 5개국어 문구 — 본 사이트 /track-record/ 와 같은 구성의
-지지 참고대 진입 정량 성적표(Support-Zone Study) 용어를 ETF 유니버스(9 markets · 535)에 맞춘 것."""
+"""StockTier ETF 검증 기록(/etf/track-record/) 5개국어 문구 — 본 사이트 /track-record/ 와 같은 구성의
+지지 참고대 진입 정량 검증 기록(Support-Zone Study) 용어를 ETF 유니버스(9 markets · 535)에 맞춘 것."""
 
 _SMALL_KO = "표본 축적 중"
 
 TR_I18N = {
     "ko": {
-        "eyebrow": "TRACK RECORD · 지지 참고대 진입 정량 성적표",
-        "heroTitle": "ETF 지지 참고대 진입 정량 성적표",
+        "eyebrow": "TRACK RECORD · 지지 참고대 진입 정량 검증 기록",
+        "heroTitle": "ETF 지지 참고대 진입 정량 검증 기록",
         "heroLead": "StockTier ETF는 9개국 535개 ETF(미국 120 · 한국 60 · 호주 50 · 캐나다 50 · 홍콩 30 · 유럽 60 · 인도 45 · 일본 60 · 대만 60) 중 매 거래일 종가가 지지 참고대(support_min ~ support_max) 안에 들어온 ETF를 미리 정한 규칙대로 기록하고 종가에서 정산하는 공개 검증(Support-Zone Study)입니다. 매매 신호가 아니며, 처음 정한 규칙과 모든 결과를 사후에 고치지 않고 그대로 공개합니다.",
         "metaUpdated": "최종 갱신 {when}",
         "metaBasis": "시장 데이터 {range}",
@@ -210,7 +210,7 @@ TR_I18N = {
         "rules5": "<b>Reach rate · average</b> — closed upper-bound reach rate = WIN ÷ (WIN + LOSS) × 100 (EXPIRED excluded). When fewer than 20 cases are closed, the ratio is not shown as a headline number; the card shows “Accumulating” with the win/loss counts as a small note. Closed average return averages realized WIN·LOSS·EXPIRED returns; open average return averages the current return of OPEN cases. The closed average return is also shown as “Accumulating” when fewer than 20 cases are closed (WIN+LOSS), with a small note of the figure and “shown from 20 closed”.",
         "rules6": "<b>Return color</b> — in Korean mode gain (+) red · loss (−) blue; in English mode gain (+) green · loss (−) red.",
         "rules7": "<b>Net-asset sort</b> — the list is ordered by approximate USD net assets (KR net assets converted at a fixed reference 1,400 KRW/USD), highest first, and the same order applies inside every market and tier filter.",
-        "rules8": "<b>Update</b> — refreshed after the US close (Tue–Fri 17:30 ET) and the Korean close (weekdays 04:10 ET); new support-zone entries and settlements follow right after. Figures and ranks on this page are as of the last-updated time shown above.",
+        "rules8": "<b>Update</b> — refreshed after the US close (Tue–Fri 5:30 PM ET) and the Korean close (weekdays 4:10 AM ET); new support-zone entries and settlements follow right after. Figures and ranks on this page are as of the last-updated time shown above.",
         "discTitle": "Important notice & disclaimer",
         "discBody": "This tracking record is not a recommendation to buy or sell, nor investment advice. It objectively records and maintains reference data for verifying the accuracy of the StockTier ETF quantitative model and for its ongoing improvement. All investment decisions and responsibility rest with the investor.",
         "mktUs": "US",

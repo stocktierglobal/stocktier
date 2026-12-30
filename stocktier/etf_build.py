@@ -124,7 +124,7 @@ PY = {
     "nav_tier_board": {"ko": "티어보드", "en": "Tier Board", "ja": "ティアボード", "zh": "分级看板", "id": "Papan Tier"},
     "nav_more": {"ko": "더보기", "en": "More", "ja": "その他", "zh": "更多", "id": "Lainnya"},
     "nav_charttier": {"ko": "🎮 ChartTier", "en": "🎮 ChartTier", "ja": "🎮 ChartTier", "zh": "🎮 ChartTier", "id": "🎮 ChartTier"},
-    "nav_track": {"ko": "성적표", "en": "Track Record", "ja": "実績", "zh": "战绩", "id": "Rekam Jejak"},
+    "nav_track": {"ko": "검증 기록", "en": "Track Record", "ja": "実績", "zh": "战绩", "id": "Rekam Jejak"},
     "nav_vs": {"ko": "ETF vs ETF", "en": "ETF vs ETF", "ja": "ETF vs ETF", "zh": "ETF vs ETF", "id": "ETF vs ETF"},
     "nav_calc": {"ko": "계산기·절세", "en": "Calculator · Tax", "ja": "計算機・節税", "zh": "计算器·节税", "id": "Kalkulator · Pajak"},
     "nav_method": {"ko": "산출 방법론", "en": "Methodology", "ja": "算出方法", "zh": "计算方法", "id": "Metodologi"},
@@ -200,7 +200,7 @@ PY = {
     "rb_res": {"ko": "상단 저항", "en": "Resistance", "ja": "上値抵抗", "zh": "上方阻力", "id": "Resistance"},
     "rb_base": {"ko": "기준", "en": "Base", "ja": "基準", "zh": "基准", "id": "Dasar"},
     "rb_avg": {"ko": "평균 {v}", "en": "Avg {v}", "ja": "平均 {v}", "zh": "均值 {v}", "id": "Rata-rata {v}"},
-    "rb_info": {"ko": "하방 이탈·상단 저항은 종가에서 각각 ATR(14)의 2배 폭(최소 2%, 최대 12%로 제한)을 빼거나 더해 계산합니다 — 폭의 상한은 같지만 지지 참고대 하단이 하방 이탈선보다 아래면 하방 이탈 = 지지 참고대 하단 × (1 − 같은 폭)이 되어 하방·상단 폭이 비대칭으로 나타납니다 · 지지 참고대 = 20일 최저 ~ 볼린저 하단. 레인지 바는 표시용 참고선이며 성적표 정산에는 쓰지 않습니다.",
+    "rb_info": {"ko": "하방 이탈·상단 저항은 종가에서 각각 ATR(14)의 2배 폭(최소 2%, 최대 12%로 제한)을 빼거나 더해 계산합니다 — 폭의 상한은 같지만 지지 참고대 하단이 하방 이탈선보다 아래면 하방 이탈 = 지지 참고대 하단 × (1 − 같은 폭)이 되어 하방·상단 폭이 비대칭으로 나타납니다 · 지지 참고대 = 20일 최저 ~ 볼린저 하단. 레인지 바는 표시용 참고선이며 검증 기록 정산에는 쓰지 않습니다.",
                 "en": "Downside ref and resistance are the close minus / plus a 2×ATR(14)% width (clipped to 2–12%). The cap is the same on both sides, but when the support zone's lower bound sits below the downside line the downside ref becomes support-zone low × (1 − same width), so the downside and upside widths shown on the bar are asymmetric · support zone = 20-day low to lower Bollinger band. The range bar is a visual reference only and is not used to settle the track record.",
                 "ja": "下値参考・上値抵抗は終値から ATR(14) の2倍幅（最小2%・最大12%にクリップ）を引く／足して計算します。上限は同じですが、サポート参考帯の下限が下値参考線より下にある場合、下値参考はサポート参考帯の下限 × (1 − 同じ幅) となり、下値と上値の幅が非対称になります · サポート参考帯 = 20日安値〜ボリンジャー下限。レンジバーは表示用の参考線で、実績の精算には使いません。",
                 "zh": "下行参考与上方阻力分别以收盘价减去／加上 2×ATR(14)% 的幅度（限制在 2–12%）计算。上下限相同，但若支撑参考区下沿位于下行参考线下方，下行参考 = 支撑参考区下沿 × (1 − 相同幅度)，因此区间条上显示的下行与上行幅度并不对称 · 支撑参考区 = 20日最低价至布林带下轨。区间条仅为展示参考，不用于战绩结算。",
@@ -273,16 +273,16 @@ PY = {
                     "ja": "コモディティ：変動性とテールリスクが大きく（過去の下位10%損失 −30〜−50%）、配分管理が重要です。",
                     "zh": "商品型：波动性与尾部损失较大（历史后10%损失 −30~−50%），仓位管理尤为重要。",
                     "id": "Komoditas: volatilitas dan ekor risiko besar (kerugian 10% terbawah historis −30% hingga −50%) sehingga ukuran posisi penting."},
-    "p_leverage": {"ko": "레버리지·인버스: 변동성 감쇠로 장기 보유 시 손실이 커질 수 있어 등급은 최대 B이며 60거래일 성적표로만 검증합니다.",
+    "p_leverage": {"ko": "레버리지·인버스: 변동성 감쇠로 장기 보유 시 손실이 커질 수 있어 등급은 최대 B이며 60거래일 검증 기록으로만 검증합니다.",
                    "en": "Leveraged · inverse: volatility decay can deepen losses over time, so the tier is capped at B and the track record only uses the 60-day horizon.",
                    "ja": "レバレッジ・インバース：変動性減価で長期保有の損失が拡大し得るため、ティアは上限Bで60取引日の実績のみで検証します。",
                    "zh": "杠杆·反向：波动损耗可能在长期持有时放大损失，因此分级最高B级并仅以60交易日战绩检验。",
                    "id": "Leverage · inverse: peluruhan volatilitas dapat memperbesar kerugian, sehingga tier dibatasi B dan rekam jejak hanya memakai horizon 60 hari."},
-    # 성적표
+    # 검증 기록
     "captured": {"ko": "B상한 적용", "en": "B cap applied", "ja": "B上限適用", "zh": "应用B上限", "id": "Batas B diterapkan"},
     "badge_lev": {"ko": "레버리지 · 최대 B", "en": "Leveraged · B cap", "ja": "レバレッジ · 上限B", "zh": "杠杆 · 最高B", "id": "Leverage · maks B"},
     "tr_kicker": {"ko": "TRACK RECORD", "en": "TRACK RECORD", "ja": "TRACK RECORD", "zh": "TRACK RECORD", "id": "TRACK RECORD"},
-    "tr_title": {"ko": "ETF 성적표", "en": "ETF Track Record", "ja": "ETF実績", "zh": "ETF战绩", "id": "Rekam Jejak ETF"},
+    "tr_title": {"ko": "ETF 검증 기록", "en": "ETF Track Record", "ja": "ETF実績", "zh": "ETF战绩", "id": "Rekam Jejak ETF"},
     "tr_lead": {"ko": "등급 스냅샷을 매 거래일 기록하고, 일반 ETF는 120거래일·레버리지·인버스는 60거래일 단순 보유(만료 정산)로 검증합니다. 수익률은 배당 재투자 조정 종가 기준입니다.",
                 "en": "Tier snapshots are recorded every trading day and settled as a simple hold: 120 trading days for standard ETFs and 60 trading days for leveraged/inverse ETFs. Returns use dividend-reinvested adjusted closes.",
                 "ja": "毎取引日にティアのスナップショットを記録し、一般ETFは120取引日・レバレッジ/インバースは60取引日の単純保有（満了精算）で検証します。リターンは配当再投資の調整終値基準です。",
@@ -351,8 +351,16 @@ PY = {
     "tr_disc_title": {"ko": "해석 시 유의사항", "en": "How to read this record", "ja": "解釈上の注意", "zh": "解读须知", "id": "Cara membaca rekam jejak ini"},
     "loading_etf": {"ko": "ETF 데이터를 불러오는 중…", "en": "Loading ETF data…", "ja": "ETFデータを読み込み中…", "zh": "正在加载ETF数据…", "id": "Memuat data ETF…"},
     "tr_short": {"ko": "오늘 전 시장 지지 참고대 진입 {n}종목", "en": "Today's Support Zone entries · all markets: {n}", "ja": "本日 全市場サポートゾーン新規 {n}銘柄", "zh": "今日全市场支撑区新进 {n}只", "id": "Entri Support Zone hari ini · semua pasar: {n}"},
-    "tr_short_go": {"ko": "성적표 보기", "en": "View Track Record", "ja": "実績を見る", "zh": "查看战绩", "id": "Lihat Rekam Jejak"},
-    "tr_new_badge": {"ko": "오늘 성적표 신규 진입", "en": "New in today's track record", "ja": "本日の実績に新規登場", "zh": "今日战绩新进", "id": "Baru di track record hari ini"},
+    "tr_short_go": {"ko": "검증 기록 보기", "en": "View Track Record", "ja": "実績を見る", "zh": "查看战绩", "id": "Lihat Rekam Jejak"},
+    "tr_new_badge": {"ko": "오늘 검증 기록 신규 진입", "en": "New in today's track record", "ja": "本日の実績に新規登場", "zh": "今日战绩新进", "id": "Baru di track record hari ini"},
+    # /etf/ 상단 간결한 등급 안내 (접이식 <details>)
+    "grade_note_sum": {"ko": "등급 기준: 자산군 내 상대 등급 S·A·B·C", "en": "How grading works: relative inside each asset class (S·A·B·C)", "ja": "評級の基準：資産クラス内の相対評価（S・A・B・C）", "zh": "评级标准：资产类别内相对评级（S·A·B·C）", "id": "Dasar peringkat: relatif di dalam kelas aset (S·A·B·C)"},
+    "grade_note_lead": {"ko": "모든 ETF는 같은 v8 TrendFlow 점수(0~100)로 채점하고, 자기 자산군 안의 고정 경계로 S·A·B·C를 매깁니다. 자산군이 다르면 등급을 직접 비교할 수 없습니다.", "en": "Every ETF gets the same 0–100 v8 TrendFlow score and is graded S·A·B·C against fixed cut-offs inside its own asset class. Grades from different asset classes are not directly comparable.", "ja": "すべてのETFを同じ v8 TrendFlow スコア（0〜100）で採点し、同じ資産クラス内の固定カットオフで S・A・B・C を付けます。資産クラスが違うと評級を直接比べられません。", "zh": "所有 ETF 采用相同的 v8 TrendFlow 分数（0~100）评分，并在各自资产类别内按固定阈值评为 S·A·B·C。不同资产类别的评级不能直接比较。", "id": "Setiap ETF dinilai dengan skor v8 TrendFlow 0–100 yang sama dan diberi peringkat S·A·B·C memakai ambang tetap di kelas asetnya sendiri. Peringkat antar kelas aset tidak bisa dibandingkan langsung."},
+    "grade_note_s": {"ko": "S — 자산군 내 상위 15% 경계 이상 · 추세·수급 최상위", "en": "S — above the top-15% cut-off · strongest trend & flow in its class", "ja": "S — 上位15%カットオフ以上・資産クラス内で最強のトレンド・需給", "zh": "S — 高于前15%阈值 · 资产类别内趋势与资金流最强", "id": "S — di atas ambang 15% teratas · tren & arus terkuat di kelasnya"},
+    "grade_note_a": {"ko": "A — 자산군 내 상위 35% 경계 이상", "en": "A — above the top-35% cut-off", "ja": "A — 上位35%カットオフ以上", "zh": "A — 高于前35%阈值", "id": "A — di atas ambang 35% teratas"},
+    "grade_note_b": {"ko": "B — 자산군 내 상위 65% 경계 이상 (레버리지·인버스 최대 등급)", "en": "B — above the top-65% cut-off (leveraged/inverse capped at B)", "ja": "B — 上位65%カットオフ以上（レバレッジ・インバースは最大B）", "zh": "B — 高于前65%阈值（杠杆·反向最高B）", "id": "B — di atas ambang 65% teratas (leverage/inverse maksimal B)"},
+    "grade_note_c": {"ko": "C — 그 미만 · 추세 약화 구간", "en": "C — below that · weakening trend", "ja": "C — それ未満・トレンド弱体化", "zh": "C — 低于该阈值 · 趋势走弱", "id": "C — di bawahnya · tren melemah"},
+    "grade_note_more": {"ko": "방법론·등급 경계 자세히 보기 →", "en": "Full methodology & thresholds →", "ja": "方法論・しきい値の詳細 →", "zh": "查看方法论与阈值 →", "id": "Metodologi & ambang lengkap →"},
 }
 
 
@@ -813,6 +821,19 @@ def build_home(boot, counts=None, prerender=None):
   <div class="top-row2"><div class="country-switch" id="mkTabs" role="group" aria-label="Market"></div></div>
   <div class="index-bar" id="idxGrid" aria-label="Market indices"></div>
   <div class="asof-line"><span class="dot-live" aria-hidden="true"></span><span id="asOf"></span><span class="asof-delay" id="asOfDelay" hidden></span></div>
+  <details class="grade-note" id="gradeNote">
+    <summary>{sp('grade_note_sum')}</summary>
+    <div class="gn-body">
+      <p class="gn-lead">{sp('grade_note_lead')}</p>
+      <ul class="gn-list">
+        <li><b class="gn-b S" aria-hidden="true">S</b><span>{sp('grade_note_s')}</span></li>
+        <li><b class="gn-b A" aria-hidden="true">A</b><span>{sp('grade_note_a')}</span></li>
+        <li><b class="gn-b B" aria-hidden="true">B</b><span>{sp('grade_note_b')}</span></li>
+        <li><b class="gn-b C" aria-hidden="true">C</b><span>{sp('grade_note_c')}</span></li>
+      </ul>
+      <p class="gn-more"><a href="/etf/methodology/#grades">{sp('grade_note_more')}</a></p>
+    </div>
+  </details>
   <h1 class="home-title">{sp('home_h1')}</h1>
   <div class="grp-chips" id="grpChips" role="group" aria-label="Asset class"></div>
   <div class="toolbar">
@@ -982,7 +1003,7 @@ def detail_page(item, market_data, boot):
         cell("m_fee", fee_s),
         cell("m_div", dy_s),
         cell("m_aum", fmt_aum(item.get("aum"), item.get("aum_currency") or item.get("currency") or mk)),
-        cell("m_pos250", pos_txt, abv_lbl + " 200D"),
+        cell("m_pos250", pos_txt, abv_lbl),
         cell("m_rsi", rsi_s),
         cell("m_atr", "—" if ind.get("atr_pct") is None else f"{float(ind['atr_pct']):.1f}%"),
         cell("m_volratio", "—" if ind.get("vol_ratio") is None else f"{float(ind['vol_ratio']):.2f}x", sp("m_of20")),
@@ -1122,7 +1143,7 @@ def detail_page(item, market_data, boot):
 
 
 # ---------------------------------------------------------------------------
-# 성적표 /etf/track-record/ — 지지 참고대 진입 정량 성적표 (본 사이트 /track-record/ 와 동일 구조)
+# 검증 기록 /etf/track-record/ — 지지 참고대 진입 정량 검증 기록 (본 사이트 /track-record/ 와 동일 구조)
 # ---------------------------------------------------------------------------
 def track_page(tr, boot):
     from etf_track_i18n import TR_I18N
@@ -1522,17 +1543,17 @@ def validate(boot, markets, tr, urls):
     htxt = open(hp, encoding="utf-8").read() if os.path.exists(hp) else ""
     h_ok = all(x in htxt for x in ('id="home-app"', 'id="etf-boot"', 'id="mkTabs"', 'id="idxGrid"', 'class="asof-line"', 'class="home-title"', 'id="grpChips"', 'id="gradeSeg"', 'id="etfQ"', 'id="etfSort"', 'id="distBox"', 'id="moversBox"', 'id="grid"',
                                    'etf.js', 'etf.css', "googletagmanager.com/gtag/js?id=G-6FMZCMGSNY"))
-    # 압축 첫 화면: 거대한 hero 블록 제거 · 순서(국가 → 지수 → 기준일 → 타이틀 → 자산군 → 분포 → 성적표 배너 → 등급 변동 → 결과줄 → 티어 섹션)
+    # 압축 첫 화면: 거대한 hero 블록 제거 · 순서(국가 → 지수 → 기준일 → 타이틀 → 자산군 → 분포 → 검증 기록 배너 → 등급 변동 → 결과줄 → 티어 섹션)
     order_ok = (htxt.find('id="mkTabs"') < htxt.find('id="idxGrid"') < htxt.find('class="asof-line"') < htxt.find('class="home-title"') < htxt.find('id="grpChips"') < htxt.find('id="etfQ"') < htxt.find('id="distBox"') < htxt.find('id="trShortcut"') < htxt.find('id="moversBox"') < htxt.find('id="resultLine"') < htxt.find('id="etfSort"') < htxt.find('id="grid"')) if h_ok else False
     hero_removed = ('<section class="hero"' not in htxt) and ('id="hKicker"' not in htxt) and ('id="hLead"' not in htxt) and ('id="hMeta"' not in htxt)
     add("홈 /etf/ (아이보리 · 국가 탭 · 지수 1줄 · 한 줄 타이틀 · 검색·필터 · 정렬 알약 · 분포·변동 · GA4)", h_ok, f"{len(htxt) / 1024:.0f} KB")
     add("홈 첫 화면 압축 (hero 제거 · 국가→지수→기준일→타이틀→자산군 순서)", order_ok and hero_removed, f"순서 {'OK' if order_ok else 'FAIL'} · hero 제거 {'OK' if hero_removed else 'FAIL'}")
     movers_first = (htxt.find('id="moversBox"') < htxt.find('id="resultLine"') < htxt.find('id="grid"')) and htxt.find('id="moversBox"') >= 0
     add("홈 순서 본 사이트와 통일 (등급 변동 박스 위 → 종목 리스트 아래 · 분포 → 숏컷 → 변동 → 결과줄 → 보드)", movers_first, f"moversBox {htxt.find('id=\"moversBox\"')} < resultLine {htxt.find('id=\"resultLine\"')} < grid {htxt.find('id=\"grid\"')}")
-    # 상단 전환 버튼 · LIVE 성적표 · 서브페이지 5종 + 개인정보처리방침 내비
+    # 상단 전환 버튼 · LIVE 검증 기록 · 서브페이지 5종 + 개인정보처리방침 내비
     home_pack = _load_pack("home")
     nav_ok = all(x in htxt for x in ('class="brand-switch pulse-link"', 'class="tr-live"', 'tr-live-badge', '/etf/track-record/', '/etf/calculator/', '/etf/methodology/', '/etf/guides/', '/etf/glossary/', '/etf/about/', '/etf/contact/', '/etf/compare/', 'ETF vs ETF')) and ('📡 시황' in json.dumps(home_pack, ensure_ascii=False) or '📡 Market' in json.dumps(home_pack, ensure_ascii=False))
-    add("ETF 헤더 (브랜드 옆 [📡 시황 ↗] · ⚔️ ETF vs ETF → /etf/compare/ · 추적중 성적표 · 서브페이지 내비)", nav_ok, "pulse-link · tr-live · ETF vs ETF · method/guides/glossary/about/contact")
+    add("ETF 헤더 (브랜드 옆 [📡 시황 ↗] · ⚔️ ETF vs ETF → /etf/compare/ · 추적중 검증 기록 · 서브페이지 내비)", nav_ok, "pulse-link · tr-live · ETF vs ETF · method/guides/glossary/about/contact")
     try:
         bm = re.search(r'<script id="etf-boot" type="application/json">(.*?)</script>', htxt, re.S)
         bj = json.loads(bm.group(1).replace("<\\/", "</"))
@@ -1541,7 +1562,7 @@ def validate(boot, markets, tr, urls):
         boot_ok = False
     add("부트 데이터(10개국 탭 = 본 사이트 COUNTRY_ORDER 순서 · 9개국 활성 · ID만 준비 중 · 5개국어 라벨)", boot_ok, "tabs US·AU·CA·HK·EU·ID·IN·JP·KR·TW · active US,AU,CA,HK,EU,IN,JP,KR,TW")
 
-    # 성적표
+    # 검증 기록
     tp = os.path.join(ETF, "track-record", "index.html")
     ttxt = open(tp, encoding="utf-8").read() if os.path.exists(tp) else ""
     tr_ok = all(x in ttxt for x in ('id="etf-tr"', 'id="trKpis"', 'id="trCharts"', 'id="trChartMarket"', 'id="trChartGrade"', 'id="trModeToggle"', 'id="trDetails"', 'id="trSearch"', 'id="trSort"', 'id="trFilterChips"', 'id="trMore"', 'id="trReset"', 'id="trRules"', 'class="tr-banner"', 'class="tr-live-dot"', 'class="tr-kpis"')) and _pack_has_langs(_load_pack("track"), ("ko", "ja", "zh", "id"))
@@ -1559,10 +1580,10 @@ def validate(boot, markets, tr, urls):
     except Exception:  # noqa: BLE001
         tr_json_ok = False
     so = ((tr.get("summary") or {}).get("overall") or {})
-    add("ETF 성적표 /etf/track-record/ (지지 참고대 진입 정량 성적표 · 본 사이트와 동일 구조 · 5개국어 i18n)", tr_ok and tr_json_ok,
+    add("ETF 검증 기록 /etf/track-record/ (지지 참고대 진입 정량 검증 기록 · 본 사이트와 동일 구조 · 5개국어 i18n)", tr_ok and tr_json_ok,
         f"기준일 {tr.get('market_dates')} · 관측 {so.get('total', 0)} (진행 {so.get('open', 0)} · 청산 {so.get('closed', 0)}) · 신호 {len(tr.get('signals', []))}건")
     tr_new_keys = all(x in ttxt for x in ('"stNew"', '"stOpen"', '"stWin"', '"stLoss"', '"stExpired"', '"kpiWinRateAccum"', 'mark-to-market', '"kpiWinRateSub"'))
-    add("ETF 성적표 필터 · 소표본 가드 (전체→신규→진행 중→WIN→LOSS→만료 · 청산 20건 미만 표본 축적 중 · 5개국어 부제)", tr_new_keys, "stNew/stOpen/stWin/stLoss/stExpired · accum guard · i18n subs")
+    add("ETF 검증 기록 필터 · 소표본 가드 (전체→신규→진행 중→WIN→LOSS→만료 · 청산 20건 미만 표본 축적 중 · 5개국어 부제)", tr_new_keys, "stNew/stOpen/stWin/stLoss/stExpired · accum guard · i18n subs")
 
     # 계산기 · 절세 가이드 /etf/calculator/
     cp = os.path.join(ETF, "calculator", "index.html")
@@ -1585,7 +1606,7 @@ def validate(boot, markets, tr, urls):
         os.path.exists(cp) and not calc_missing and calc_langs and calc_h1 and calc_title and calc_nav,
         f"{len(ctxt) / 1024:.0f} KB · 누락 {len(calc_missing)}" + (f" ({calc_missing[:3]})" if calc_missing else "") + f" · 5개국어 {'OK' if calc_langs else 'FAIL'} · 내비 링크 {'OK' if calc_nav else 'FAIL'}")
 
-    # 내부 링크 무결성 (상세 535 + 홈 + 성적표 + 계산기)
+    # 내부 링크 무결성 (상세 535 + 홈 + 검증 기록 + 계산기)
     broken = []
     checked = 0
     import etf_pages
@@ -1608,7 +1629,7 @@ def validate(boot, markets, tr, urls):
             checked += 1
             if not os.path.exists(tgt):
                 broken.append((os.path.relpath(pf, SITE), val))
-    add("내부 링크 무결성(상세·홈·성적표·계산기·서브페이지)", not broken, f"{checked}개 확인 · 깨진 링크 {len(broken)}" + (f" (예: {broken[:3]})" if broken else ""))
+    add("내부 링크 무결성(상세·홈·검증 기록·계산기·서브페이지)", not broken, f"{checked}개 확인 · 깨진 링크 {len(broken)}" + (f" (예: {broken[:3]})" if broken else ""))
 
     # sitemap 매니페스트
     mp = os.path.join(DATA, "etf_pages.json")
@@ -1619,7 +1640,7 @@ def validate(boot, markets, tr, urls):
     except Exception:  # noqa: BLE001
         man_ok = False
         man_sub = False
-    add(f"sitemap 매니페스트 etf_pages.json ({10 + total} URL · 파일 존재)", man_ok and man_sub, f"홈 1 + 성적표 1 + 계산기 1 + ETF 비교 1 + 서브페이지 6 + 상세 {total} · {len(mj.get('urls', [])) if 'mj' in dir() else 0} URL")
+    add(f"sitemap 매니페스트 etf_pages.json ({10 + total} URL · 파일 존재)", man_ok and man_sub, f"홈 1 + 검증 기록 1 + 계산기 1 + ETF 비교 1 + 서브페이지 6 + 상세 {total} · {len(mj.get('urls', [])) if 'mj' in dir() else 0} URL")
 
     # 서브페이지 (methodology·guides·glossary·about·contact·privacy)
     checks.extend(etf_pages.validate())
@@ -1638,7 +1659,7 @@ def validate(boot, markets, tr, urls):
     tier_ok = all(x in js_t for x in ("tier-head", "tier-body", "tier-title", "tier-count", "class=\"tiles\"", "tier_S_title", "tier_S_desc", "is-zero")) and ('.tier{' in css_t.replace(" ", "") and '.tier-head{' in css_t.replace(" ", "") and '.tiles{' in css_t.replace(" ", ""))
     add("홈 S·A·B·C 티어 섹션 (등급 헤더 설명 1줄 · 종목 수 · 접기/펼치기 · 섹션 내 정렬)", tier_ok, f"js {'OK' if tier_ok else 'FAIL'} · css .tier/.tier-head/.tiles {'OK' if tier_ok else 'FAIL'}")
     small_tr_ok = ("SMALL_SAMPLE = 20" in js_t) and ("kpiWinRateAccum" in js_t) and ("accumShort" in js_t)
-    add("ETF 성적표 소표본(청산 20건 미만) 승률 강조 금지 · 표본 축적 중 문구", small_tr_ok, "SMALL_SAMPLE = 20 · kpiWinRateAccum · accumShort")
+    add("ETF 검증 기록 소표본(청산 20건 미만) 승률 강조 금지 · 표본 축적 중 문구", small_tr_ok, "SMALL_SAMPLE = 20 · kpiWinRateAccum · accumShort")
     idx_ok = ("flex-wrap:nowrap" in css_t.split(".index-bar{")[1][:220]) and ("overflow-x:auto" in css_t.split(".index-bar{")[1][:220]) and ("grid-template-columns:repeat(5,minmax(0,1fr))" in css_t)
     add("미국 지수 5개 가로 1줄 스와이프(모바일) · 데스크톱 5열", idx_ok, "flex-nowrap overflow-x-auto · ≥880px 5 columns")
     card_ok = ("border:2.5px solid color-mix(in srgb, var(--g) 62%, #FFFFFF)" in css_t) and ("CARD = { x: 14, y: 14" in js_t) and ("ctx.lineWidth = 7; ctx.strokeStyle = gc.c" in js_t)

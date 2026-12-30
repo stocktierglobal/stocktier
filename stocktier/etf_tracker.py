@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""StockTier ETF 성적표 트래커 — 지지 참고대 진입 정량 성적표 (본 사이트 signal_tracker/tracker.py 와 동일 로직).
+"""StockTier ETF 검증 기록 트래커 — 지지 참고대 진입 정량 검증 기록 (본 사이트 signal_tracker/tracker.py 와 동일 로직).
 
   python3 etf_tracker.py --update            # 정산 · 신규 진입 포착 → state + site/etf/data/track_record.json
   python3 etf_tracker.py --update --dry-run  # 저장 없이 결과만 출력
@@ -549,7 +549,7 @@ def write_track_record(payload: dict, out_path: str = OUT) -> bool:
 
 
 def build_tr_new(track_payload: dict) -> dict:
-    """오늘 성적표 '신규' 진입 인덱스 (홈 숏컷 배너 · 🎯 배지용) — 본 사이트 build_site.py 와 동일 규칙."""
+    """오늘 검증 기록 '신규' 진입 인덱스 (홈 숏컷 배너 · 🎯 배지용) — 본 사이트 build_site.py 와 동일 규칙."""
     md = track_payload.get("market_dates") or {}
     new_keys = []
     for s in track_payload.get("signals") or []:
@@ -621,7 +621,7 @@ def run(data_dir: str = DATA_DIR, state_path: str = STATE, out_path: str = OUT,
 
     if not quiet:
         o = summary["overall"]
-        print(f"📊 ETF 지지 참고대 성적표 트래커 — {stamp.strftime('%Y-%m-%d %H:%M')} KST")
+        print(f"📊 ETF 지지 참고대 검증 기록 트래커 — {stamp.strftime('%Y-%m-%d %H:%M')} KST")
         print("데이터 기준일: " + " · ".join(f"{mk} {data['market_dates'].get(mk) or '–'}" for mk, _ in MARKETS))
         print(f"[정산] WIN {len(events['wins'])} · LOSS {len(events['losses'])} · EXPIRED {len(events['expired'])}")
         for s in events["wins"] + events["losses"] + events["expired"]:
@@ -644,7 +644,7 @@ def run(data_dir: str = DATA_DIR, state_path: str = STATE, out_path: str = OUT,
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(description="StockTier ETF 지지 참고대 진입 성적표 트래커")
+    ap = argparse.ArgumentParser(description="StockTier ETF 지지 참고대 진입 검증 기록 트래커")
     ap.add_argument("--update", action="store_true")
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--reset", action="store_true", help="누적 상태를 비우고 최신 데이터로 새로 시작")

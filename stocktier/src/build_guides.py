@@ -37,7 +37,7 @@ FALLBACK_NOTE = {
 GUIDE_UI = {
     "ko": {"hub": "가이드", "crumb_hub": "가이드", "read": "읽는 시간", "min": "분", "updated": "최신 업데이트",
            "related": "함께 보면 좋은 가이드", "all": "전체 가이드 보기", "hub_title": "StockTier Global 심층 가이드",
-           "method": "산출 방법론", "track": "공개 성적표", "disclaimer": "이 가이드는 공개 시세 기반 정량 계산과 검증 방법을 설명하는 교육·정보 목적의 자료이며 매매 추천·투자 자문이 아닙니다.",
+           "method": "산출 방법론", "track": "공개 검증 기록", "disclaimer": "이 가이드는 공개 시세 기반 정량 계산과 검증 방법을 설명하는 교육·정보 목적의 자료이며 매매 추천·투자 자문이 아닙니다.",
            "other_guides": "다른 가이드", "start": "스코어 읽기의 시작"},
     "en": {"hub": "Guides", "crumb_hub": "Guides", "read": "Read time", "min": "min", "updated": "Last updated",
            "related": "Related guides", "all": "All guides", "hub_title": "StockTier Global In-Depth Guides",
@@ -280,7 +280,7 @@ def hub_page():
     }
     desc_attrs = {
         "en": "Editorial guides to StockTier Global's v8 TrendFlow 95:5 score: how to read S/A/B/C quant tiers, 200-day trend and volume features, ATR support bands, sector-relative valuation, out-of-sample testing and the public track record.",
-        "ko": "스톡티어 글로벌 v8 TrendFlow 95:5 점수를 이해하기 위한 심층 가이드 모음 — S·A·B·C 등급 읽는 법, 200일선·거래량 피처, ATR 지지 밴드, 업종 상대 밸류에이션, 아웃오브샘플 검증, 공개 성적표 읽는 법.",
+        "ko": "스톡티어 글로벌 v8 TrendFlow 95:5 점수를 이해하기 위한 심층 가이드 모음 — S·A·B·C 등급 읽는 법, 200일선·거래량 피처, ATR 지지 밴드, 업종 상대 밸류에이션, 아웃오브샘플 검증, 공개 검증 기록 읽는 법.",
         "ja": "StockTier Global の v8 TrendFlow 95:5 スコアを理解するための詳細ガイド：S/A/B/C ティアの読み方、200日線と出来高、ATR サポート帯、業種相対バリュエーション、アウトオブサンプル検証、公開実績。",
         "zh": "解读 StockTier Global v8 TrendFlow 95:5 评分的深度指南：S/A/B/C 分级、200日均线与成交量、ATR 支撑区、行业相对估值、样本外检验与公开成绩单。",
     }
@@ -402,9 +402,9 @@ HUB_KO = """
 <h3>읽는 순서</h3>
 <p>한 편만 읽는다면 <a href="./how-to-read-quant-tiers/">S·A·B·C 등급 읽는 법</a>부터 보세요. C가 모욕이 아니라 기준선인 이유를 설명합니다. 등급 컷은 학습 구간의 15·35·65백분위에서 뽑아 한 번 고정한 절대 점수 하한(한국 S ≥ 77.33·A ≥ 50.57·B ≥ 31.73, 그 외 9개 시장 S ≥ 72.42·A ≥ 64.42·B ≥ 33.87)이며, 오늘의 상위 15%를 매일 다시 뽑는 방식이 아닙니다. 또한 시장마다 컷오프가 달라 시장 간 등급은 직접 비교할 수 없습니다. 그다음으로 6개 TrendFlow 피처가 점수의 95%를 책임지는 방식, 변동성에 따라 폭이 달라지는 ATR 연동 지지 밴드, 5% 보조 레이어(상대강도·모멘텀·가치), 그리고 P/E·P/B를 업종 동종 기업과만 비교하는 이유를 하나씩 다룹니다.</p>
 
-<p>후반부는 검증과 규율에 관한 글입니다. <a href="./ten-year-backtest-lessons/">미국 10년·한국 5년 백테스트에서 배운 것</a>은 아웃오브샘플 검증이 실제로 무엇을 보여 줬는지, 어떤 추가 아이디어가 왜 기각됐는지, 단순한 모델이 복잡한 모델을 이긴 이유를 정리합니다. <a href="./avoiding-overfitting-in-stock-scoring/">아웃오브샘플 검증과 과최적화</a>는 곡선 맞추기(curve-fitting)를 다루고, <a href="./reading-forward-track-record/">성적표를 사후 편향 없이 읽는 법</a>은 백테스트를 믿거나 말거나에 맡기지 않도록 매일 공개되는 지지 참고대 연구(Support-Zone Study)를 설명합니다. 마지막으로 <a href="./us-vs-global-market-structure/">10개 시장 구조 비교</a>와 <a href="./why-60-day-expiry-matters/">60거래일 만료가 중요한 이유</a>가 점수를 시장 구조와 시간의 맥락에 놓습니다.</p>
+<p>후반부는 검증과 규율에 관한 글입니다. <a href="./ten-year-backtest-lessons/">미국 10년·한국 5년 백테스트에서 배운 것</a>은 아웃오브샘플 검증이 실제로 무엇을 보여 줬는지, 어떤 추가 아이디어가 왜 기각됐는지, 단순한 모델이 복잡한 모델을 이긴 이유를 정리합니다. <a href="./avoiding-overfitting-in-stock-scoring/">아웃오브샘플 검증과 과최적화</a>는 곡선 맞추기(curve-fitting)를 다루고, <a href="./reading-forward-track-record/">검증 기록을 사후 편향 없이 읽는 법</a>은 백테스트를 믿거나 말거나에 맡기지 않도록 매일 공개되는 지지 참고대 연구(Support-Zone Study)를 설명합니다. 마지막으로 <a href="./us-vs-global-market-structure/">10개 시장 구조 비교</a>와 <a href="./why-60-day-expiry-matters/">60거래일 만료가 중요한 이유</a>가 점수를 시장 구조와 시간의 맥락에 놓습니다.</p>
 
-<div class="callout info"><b>데이터 투명성.</b> 이 가이드에 인용된 모든 수치 — 피처 평균과 표준편차, 백분위 컷, 승률, 평균 수익률, 손익비 — 는 실제 운영과 동일한 고정 학습 구간(한국 2022~2024년, 나머지 9개 시장 2017~2023년)에서 나왔고, 한국은 2025~2026년, 나머지 시장은 2024~2026년을 아웃오브샘플로 검증했습니다. 사후에 손대지 않은 라이브 추적 결과는 <a href="../track-record/">성적표</a> 페이지에서 직접 확인할 수 있습니다.</div>
+<div class="callout info"><b>데이터 투명성.</b> 이 가이드에 인용된 모든 수치 — 피처 평균과 표준편차, 백분위 컷, 승률, 평균 수익률, 손익비 — 는 실제 운영과 동일한 고정 학습 구간(한국 2022~2024년, 나머지 9개 시장 2017~2023년)에서 나왔고, 한국은 2025~2026년, 나머지 시장은 2024~2026년을 아웃오브샘플로 검증했습니다. 사후에 손대지 않은 라이브 추적 결과는 <a href="../track-record/">검증 기록</a> 페이지에서 직접 확인할 수 있습니다.</div>
 
 <h3>작성 주체</h3>
 <p>이 가이드는 스톡티어 글로벌이 제품의 일부로 발행합니다. 기계적 시스템에 대한 편집 해설이며 종목 추천이 아니고, 투자 자문도 아닙니다. 엔비디아의 변동성 밴드, 삼성전자의 KOSPI 분포처럼 실제 티커를 예로 들 때 그 종목의 현재 수치는 글에 인용된 시점과 이미 다를 수 있습니다. 오늘의 값은 종목 페이지나 티어보드에서 확인하세요.</p>

@@ -125,7 +125,7 @@ def build(global_json_path=None):
     with open(sidx_path, "w", encoding="utf-8") as f:
         f.write(json.dumps(sidx, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/"))
 
-    # --- 오늘 성적표 '신규' 진입 인덱스 (홈 숏컷 배너·🎯 배지용 경량 JSON) ---
+    # --- 오늘 검증 기록 '신규' 진입 인덱스 (홈 숏컷 배너·🎯 배지용 경량 JSON) ---
     trp = os.path.join(site_data, "track_record.json")
     if os.path.exists(trp):
         try:

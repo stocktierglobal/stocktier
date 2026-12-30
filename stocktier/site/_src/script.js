@@ -120,7 +120,7 @@
       tagline: '글로벌 정량 티어보드',
       tagline_note: '이 등급은 기업 가치가 아니라 오늘의 추세·수급 상태를 나타내는 정량 참고치입니다.',
       dist_label: '오늘의 등급 분포',
-      tr_short: '오늘 전 시장 지지 참고대 관찰 {n}종목', tr_short_go: '성적표 보기', tr_new_badge: '오늘 성적표 신규 관찰', tr_badge: '추적중', delay_badge: '휴장·지연 {n}일', delay_tip: '최근 거래일({d})보다 {n}일 이전 기준일입니다 — 시장 휴장·데이터 지연', detail_fullpage: '전체 페이지 열기',
+      tr_short: '오늘 전 시장 지지 참고대 관찰 {n}종목', tr_short_go: '검증 기록 보기', tr_new_badge: '오늘 검증 기록 신규 관찰', tr_badge: '추적중', delay_badge: '휴장·지연 {n}일', delay_tip: '최근 거래일({d})보다 {n}일 이전 기준일입니다 — 시장 휴장·데이터 지연', detail_fullpage: '전체 페이지 열기',
       all: '전체',
       search_ph: '종목명 또는 티커 검색',
       search_clear: '검색어 지우기',
@@ -204,7 +204,7 @@
       card_disclaimer: '본 카드는 공개 시세 기반 정량 계산 참고치이며 매매 추천·투자 자문이 아닙니다. 최종 판단과 책임은 투자자 본인에게 있습니다.',
       foot_extra: '등급 변동(Tier Movers)은 최신 종가일(T)과 직전 거래일(T-1)을 같은 엔진으로 계산한 결과입니다.',
       foot_nav_title: 'STOCKTIER 안내',
-      nav_board: '티어보드', nav_etf: 'ETF 티어', nav_track_record: '성적표', nav_guides: '가이드', nav_methodology: '산출 방법론', nav_glossary: '지표 용어사전', nav_about: '소개', nav_contact: '문의', nav_privacy: '개인정보처리방침', nav_terms: '이용약관', nav_disclaimer: '투자 유의·면책',
+      nav_board: '티어보드', nav_etf: 'ETF 티어', nav_track_record: '검증 기록', nav_guides: '가이드', nav_methodology: '산출 방법론', nav_glossary: '지표 용어사전', nav_about: '소개', nav_contact: '문의', nav_privacy: '개인정보처리방침', nav_terms: '이용약관', nav_disclaimer: '투자 유의·면책',
       nav_more: '더보기', nav_charttier: '🎮 ChartTier', nav_compare: '비교', nav_vs: '주식 vs 주식', nav_pulse: '📡 시황', movers_show_all: '전체 {n}개 변동 보기 ▾', movers_show_less: '변동 접기 ▴', seo_index_title: '전체 종목 색인 보기',
       info_lead: '{name} 페이지는 StockTier Global 웹사이트(stocktierglobal.com)에서 확인하실 수 있어요. 티어보드 앱에서는 요약만 제공합니다.',
       info_open: '{name} 웹사이트에서 열기',
@@ -944,6 +944,17 @@
       return (u.getUTCHours() < 10 ? '0' : '') + u.getUTCHours() + ':' + (u.getUTCMinutes() < 10 ? '0' : '') + u.getUTCMinutes();
     }
   }
+  /* EN 화면 — 미국식 12시간제 시각 (예: 5:30 PM) */
+  function fmtTime12InTZ(d, tz) {
+    try {
+      var s = new Intl.DateTimeFormat('en-US', { timeZone: tz, hour: 'numeric', minute: '2-digit', hour12: true }).format(d);
+      return s.replace(/[\u00a0\u202f]/g, ' ').toUpperCase();
+    } catch (e) {
+      var u = new Date(d.getTime() - 5 * 3600 * 1000);
+      var h = u.getUTCHours(), ap = h >= 12 ? 'PM' : 'AM', h12 = h % 12; if (h12 === 0) h12 = 12;
+      return h12 + ':' + (u.getUTCMinutes() < 10 ? '0' : '') + u.getUTCMinutes() + ' ' + ap;
+    }
+  }
   function latestMarketDate() {
     var mx = '';
     ORDER.forEach(function (k) { var d = (META.markets[k] || {}).base_date; if (d && d > mx) mx = d; });
@@ -1429,7 +1440,7 @@
     var d = nextRunUTC(mk, Date.now()); if (!d) return '';
     function p(x) { return (x < 10 ? '0' : '') + x; }
     /* EN 화면: 기기 시간대(KST 등) 대신 미국 동부시간(ET)으로 표시 */
-    if (state.lang === 'en') return t('next_update') + ' ' + fmtTimeInTZ(d, 'America/New_York') + ' ET';
+    if (state.lang === 'en') return t('next_update') + ' ' + fmtTime12InTZ(d, 'America/New_York') + ' ET';
     var tz = localTzShort(d);
     return t('next_update') + ' ' + p(d.getHours()) + ':' + p(d.getMinutes()) + (tz ? ' ' + tz : '');
   }

@@ -10,7 +10,7 @@
 
 ## StockTier ETF (`/etf/`)
 
-`https://stocktierglobal.com/etf/` — 9개국 535개 ETF(US 120 · KR 60 · AU 50 · CA 50 · HK 30 · EU 60 · IN 45 · JP 60 · TW 60)를 **자산군 내 상대평가**(v8 TrendFlow 변형 A 95:5)로 매일 S·A·B·C 등급화하는 라이트 화이트 톤 ETF 보드(ID는 유동성 부족으로 준비 중). 본 사이트(주식 643종목)와 ETF 보드(535개)를 합치면 총 1,178종목이다. `/etf/calculator/`에는 적립식 복리·배당 재투자·절세 계좌 시뮬레이터와 한국·미국·일본·캐나다 절세 계좌 가이드를 제공한다(`etf_calc.py` · `site/etf/assets/calculator.{css,js}`). 파일: `stocktier/etf_universe.py` · `etf_run.py` · `etf_tracker.py` · `etf_build.py` · `etf_calc.py` · `config/etf_meta_global.json` · `site/etf/`(홈 · 상세 535 · 성적표 · 계산기 · assets).
+`https://stocktierglobal.com/etf/` — 9개국 535개 ETF(US 120 · KR 60 · AU 50 · CA 50 · HK 30 · EU 60 · IN 45 · JP 60 · TW 60)를 **자산군 내 상대평가**(v8 TrendFlow 변형 A 95:5)로 매일 S·A·B·C 등급화하는 라이트 화이트 톤 ETF 보드(ID는 유동성 부족으로 준비 중). 본 사이트(주식 643종목)와 ETF 보드(535개)를 합치면 총 1,178종목이다. `/etf/calculator/`에는 적립식 복리·배당 재투자·절세 계좌 시뮬레이터와 한국·미국·일본·캐나다 절세 계좌 가이드를 제공한다(`etf_calc.py` · `site/etf/assets/calculator.{css,js}`). 파일: `stocktier/etf_universe.py` · `etf_run.py` · `etf_tracker.py` · `etf_build.py` · `etf_calc.py` · `config/etf_meta_global.json` · `site/etf/`(홈 · 상세 535 · 검증 기록 · 계산기 · assets).
 
 ## 리포지토리 구조
 

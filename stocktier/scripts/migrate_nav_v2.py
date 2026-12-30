@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""상단 메뉴 v2 마이그레이션 — 손 관리 정적 페이지(정책 7 + 성적표)의 <nav class="site-nav"> 교체.
+"""상단 메뉴 v2 마이그레이션 — 손 관리 정적 페이지(정책 7 + 검증 기록)의 <nav class="site-nav"> 교체.
 
   · 핵심 4개: 📊 Tier Board · 🔁 ETF Tiers ↗ · 🏆 Track Record · ⚔️ Stock vs Stock(→ /compare/)
   · 🎮 ChartTier 는 More ▾ 메뉴 안으로 이동 (Guides · Methodology · Glossary · About · Contact 와 함께)

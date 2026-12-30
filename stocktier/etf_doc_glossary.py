@@ -29,9 +29,9 @@ T_KO = [
  ("lev", "레버리지·인버스 ETF", "Leveraged / Inverse ETF", ["레버리지"], "<p>지수의 일간 변동을 2~3배(레버리지) 또는 반대로(인버스) 따라가도록 설계된 ETF입니다. 단기 트레이딩 도구이며 장기 보유 시 변동성 감쇠로 손실이 커질 수 있습니다. StockTier ETF는 22종목을 별도 자산군으로 채점하고 최대 B등급 제한과 60일 정산을 적용합니다.</p>"),
  ("coveredcall", "커버드콜 ETF", "Covered-Call ETF", ["배당", "구조"], "<p>기초자산을 보유하면서 콜옵션을 매도해 옵션 프리미엄을 분배금으로 지급하는 ETF입니다. 배당률이 10%를 넘는 경우가 많지만 그만큼 상승 폭이 제한됩니다. 예: JEPQ(배당률 12.73%, 2026-12-28).</p>"),
  ("tr", "TR ETF (총수익형)", "Total Return ETF", ["배당", "구조"], "<p>배당·분배를 현금으로 지급하지 않고 내부에서 재투자하는 ETF입니다. 국내 상장 해외 지수 ETF에서 흔하며, 과세 이연 측면에서 유리할 수 있습니다. 배당률이 0%대로 보일 수 있습니다.</p>"),
- ("adjclose", "조정 종가", "Adjusted Close", ["가격", "데이터"], "<p>배당·분할을 반영해 과거 가격을 조정한 종가입니다. StockTier ETF는 추세·수익률·RSI·성적표 정산에 모두 조정 종가(배당 재투자 기준)를 씁니다.</p>"),
- ("rangebar", "참고 구간 (레인지 바)", "Reference Range Bar", ["가격", "표시"], "<p>현재가를 중심으로 변동성을 시각화한 보조 지표입니다. 하방 이탈·상단 저항 = 종가 ± clip(2×ATR(14)%, 2%, 12%) (지지 참고대 하단이 그보다 아래면 하방 이탈은 지지 참고대 하단 × (1 − 같은 폭)), 지지 참고대 = 20일 최저 ~ 볼린저 하단. 성적표 정산에는 쓰지 않는 표시용 참고선입니다.</p>"),
- ("trackrecord", "성적표 · 만기 정산", "Track Record / Settlement", ["검증"], "<p>매 거래일 종가에 전 종목 등급을 기록한 스냅샷을, 일반 ETF는 120거래일 뒤, 레버리지·인버스는 60거래일 뒤 조정 종가로 정산하는 공개 기록입니다. 승률 = 수익률 &gt; 0 비중, 하위 10% = 가장 나쁜 10% 관측의 평균입니다. 매일 스냅샷은 서로 겹쳐(중첩) 통계적으로 독립이 아닙니다.</p>"),
+ ("adjclose", "조정 종가", "Adjusted Close", ["가격", "데이터"], "<p>배당·분할을 반영해 과거 가격을 조정한 종가입니다. StockTier ETF는 추세·수익률·RSI·검증 기록 정산에 모두 조정 종가(배당 재투자 기준)를 씁니다.</p>"),
+ ("rangebar", "참고 구간 (레인지 바)", "Reference Range Bar", ["가격", "표시"], "<p>현재가를 중심으로 변동성을 시각화한 보조 지표입니다. 하방 이탈·상단 저항 = 종가 ± clip(2×ATR(14)%, 2%, 12%) (지지 참고대 하단이 그보다 아래면 하방 이탈은 지지 참고대 하단 × (1 − 같은 폭)), 지지 참고대 = 20일 최저 ~ 볼린저 하단. 검증 기록 정산에는 쓰지 않는 표시용 참고선입니다.</p>"),
+ ("trackrecord", "검증 기록 · 만기 정산", "Track Record / Settlement", ["검증"], "<p>매 거래일 종가에 전 종목 등급을 기록한 스냅샷을, 일반 ETF는 120거래일 뒤, 레버리지·인버스는 60거래일 뒤 조정 종가로 정산하는 공개 기록입니다. 승률 = 수익률 &gt; 0 비중, 하위 10% = 가장 나쁜 10% 관측의 평균입니다. 매일 스냅샷은 서로 겹쳐(중첩) 통계적으로 독립이 아닙니다.</p>"),
  ("spread", "스프레드 · 슬리피지", "Bid-Ask Spread / Slippage", ["거래"], "<p>스프레드는 매수·매도 호가 차이, 슬리피지는 주문 가격과 실제 체결 가격의 차이입니다. 거래량이 적거나 장 시작·마감 무렵에 커집니다. 순자산과 평균 거래대금이 큰 ETF가 유리합니다.</p>"),
  ("assetclass", "자산군 분류 (미국주식·해외주식·채권·원자재·레버리지)", "Asset Class", ["분류"], "<p>StockTier ETF는 미국시장을 미국주식·해외주식·채권형·원자재형·레버리지·인버스 5개, 한국시장을 한국주식형·채권·파킹·원자재·레버리지·인버스 4개로 나눠 각각 안에서 채점합니다. 등급은 이 자산군 내 상대 위치입니다.</p>"),
  ("universe", "유니버스 (커버리지)", "Universe", ["분류"], "<p>티어보드가 채점 대상으로 삼는 ETF 목록입니다. 9개국 535개(미국 120 · 한국 60 · 호주 50 · 캐나다 50 · 홍콩 30 · 유럽 60 · 인도 45 · 일본 60 · 대만 60) 정예 535개로, 순자산(AUM)·평균 거래대금·카테고리 균형·대표성을 기준으로 선별하며 0.5 × z(log AUM) + 0.5 × z(log 20일 거래대금) 점수로 후보를 추립니다.</p>"),
@@ -183,21 +183,21 @@ T_ID = [
 ]
 
 _TITLE = {
-    "ko": "ETF 용어사전 — 티어·TrendFlow·보수율·레버리지·성적표 핵심 용어 33선",
+    "ko": "ETF 용어사전 — 티어·TrendFlow·보수율·레버리지·검증 기록 핵심 용어 33선",
     "en": "ETF Glossary — Tiers, TrendFlow, Fees, Leverage and Track Record Terms",
     "ja": "ETF用語集 — ティア・TrendFlow・信託報酬・レバレッジ・実績の重要用語",
     "zh": "ETF 词典 — 分级·TrendFlow·费率·杠杆·战绩核心术语",
     "id": "Glosarium ETF — Tier, TrendFlow, Biaya, Leverage, dan Rekam Jejak",
 }
 _DESC = {
-    "ko": "StockTier ETF 티어보드를 읽는 데 필요한 33개 핵심 용어를 5개국어로 정리했습니다: ETF·순자산(AUM)·NAV·괴리율·추적오차·보수율·배당률·상대강도·RSI·ATR·200일선·z점수·시그모이드·v8 TrendFlow 95:5·티어·최대 B등급 상한·변동성 감쇠·레버리지·커버드콜·TR·조정 종가·참고 구간·성적표 정산·스프레드.",
+    "ko": "StockTier ETF 티어보드를 읽는 데 필요한 33개 핵심 용어를 5개국어로 정리했습니다: ETF·순자산(AUM)·NAV·괴리율·추적오차·보수율·배당률·상대강도·RSI·ATR·200일선·z점수·시그모이드·v8 TrendFlow 95:5·티어·최대 B등급 상한·변동성 감쇠·레버리지·커버드콜·TR·조정 종가·참고 구간·검증 기록 정산·스프레드.",
     "en": "33 core terms for reading the StockTier ETF tier board, in five languages: ETF, AUM, NAV, premium/discount, tracking difference, expense ratio, dividend yield, relative strength, RSI, ATR, 200-day MA, z-score, sigmoid, v8 TrendFlow 95:5, tiers, tier-B cap, volatility decay, leverage, covered-call, TR, adjusted close, reference range, track-record settlement and spread.",
     "ja": "StockTier ETF のティアボードを読むための33の重要用語を5言語で整理：ETF・純資産・NAV・乖離率・追跡誤差・信託報酬・配当利回り・相対強度・RSI・ATR・200日線・zスコア・シグモイド・v8 TrendFlow 95:5・ティア・上限B・変動性減価・レバレッジ・カバードコール・TR・調整終値・参考レンジ・実績精算・スプレッド。",
     "zh": "读懂 StockTier ETF 分级看板所需的 33 个核心术语（五种语言）：ETF·净资产·NAV·折溢价·跟踪误差·费率·股息率·相对强度·RSI·ATR·200日均线·z分·sigmoid·v8 TrendFlow 95:5·分级·最高B级上限·波动损耗·杠杆·备兑看涨·TR·调整收盘价·参考区间·战绩结算·价差。",
     "id": "33 istilah inti untuk membaca papan tier StockTier ETF dalam lima bahasa: ETF, AUM, NAV, premium/diskon, tracking difference, rasio biaya, imbal hasil dividen, kekuatan relatif, RSI, ATR, MA 200 hari, z-score, sigmoid, v8 TrendFlow 95:5, tier, batas tier B, peluruhan volatilitas, leverage, covered-call, TR, penutupan disesuaikan, rentang referensi, penyelesaian rekam jejak, dan spread.",
 }
 _CRUMB = {
-    "ko": ('<a class="doc-crumb" href="/etf/">‹ ETF 티어보드</a>', "GLOSSARY · 용어사전", "ETF 용어사전", "ETF 티어보드의 등급·점수·참고 구간·성적표를 읽을 때 나오는 핵심 용어 33개를 한곳에 정리했습니다. 각 용어는 계산식·기준값과 함께 카드와 티어보드의 어느 위치에서 보이는지 설명합니다."),
+    "ko": ('<a class="doc-crumb" href="/etf/">‹ ETF 티어보드</a>', "GLOSSARY · 용어사전", "ETF 용어사전", "ETF 티어보드의 등급·점수·참고 구간·검증 기록을 읽을 때 나오는 핵심 용어 33개를 한곳에 정리했습니다. 각 용어는 계산식·기준값과 함께 카드와 티어보드의 어느 위치에서 보이는지 설명합니다."),
     "en": ('<a class="doc-crumb" href="/etf/">‹ ETF tier board</a>', "GLOSSARY", "ETF Glossary", "33 core terms you meet when reading tiers, scores, the reference range and the track record on the StockTier ETF board, with formulas, fixed values and where each appears on a card."),
     "ja": ('<a class="doc-crumb" href="/etf/">‹ ETFティアボード</a>', "GLOSSARY", "ETF用語集", "StockTier ETF のティア・スコア・参考レンジ・実績を読むときに現れる核心用語33語を一か所に整理しました。各語は計算式・基準値と、カードのどこで見えるかを説明します。"),
     "zh": ('<a class="doc-crumb" href="/etf/">‹ ETF 分级看板</a>', "GLOSSARY", "ETF 词典", "读懂 StockTier ETF 看板的分级、评分、参考区间与战绩时的 33 个核心术语集中整理，并注明公式、基准值与在卡片上的位置。"),

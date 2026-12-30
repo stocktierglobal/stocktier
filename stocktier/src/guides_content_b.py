@@ -7,17 +7,17 @@ GUIDES_B = [
         "category_en": "Evidence",
         "topic_en": "Reading the Support-Zone Study track record",
         "title_en": "How to Read a Forward-Tested Track Record Without Hindsight Bias",
-        "title_ko": "성적표를 사후 편향 없이 읽는 법 — 포워드 테스트 기록 해석하기",
+        "title_ko": "검증 기록을 사후 편향 없이 읽는 법 — 포워드 테스트 기록 해석하기",
         "title_ja": "先読みバイアスなしでフォワードテスト実績を読む方法",
         "title_zh": "如何不带后见之明偏见地解读前瞻测试成绩单",
         "short_en": "How to Read a Forward-Tested Track Record",
-        "short_ko": "성적표를 사후 편향 없이 읽는 법",
+        "short_ko": "검증 기록을 사후 편향 없이 읽는 법",
         "desc_en": "The Support-Zone Study records every close inside the support zone across 10 markets and settles it under fixed rules. How to read the live Track Record: what counts as a case, WIN/LOSS/EXPIRED, and why the first weeks mean little.",
-        "desc_ko": "지지 참고대 연구는 10개국에서 지지대 안에 들어온 모든 종가를 고정 규칙으로 기록·정산합니다. 공개 성적표 읽는 법 — 관찰 건, WIN/LOSS/EXPIRED, 그리고 초기 몇 주가 왜 의미가 작은지.",
+        "desc_ko": "지지 참고대 연구는 10개국에서 지지대 안에 들어온 모든 종가를 고정 규칙으로 기록·정산합니다. 공개 검증 기록 읽는 법 — 관찰 건, WIN/LOSS/EXPIRED, 그리고 초기 몇 주가 왜 의미가 작은지.",
         "desc_ja": "サポート帯研究は10市場でサポート帯に入ったすべての終値を固定ルールで記録・決済します。公開実績ページの読み方：案件の数え方、WIN/LOSS/EXPIRED、初期数週間の限界。",
         "desc_zh": "支撑区研究以固定规则记录并结算 10 个市场中所有收于支撑区内的案例。如何解读公开成绩单：案例定义、WIN/LOSS/EXPIRED，以及为何最初几周意义有限。",
         "card_en": "What the live Support-Zone Study counts, how WIN/LOSS/EXPIRED settle at the close, and the traps of reading a young record.",
-        "card_ko": "지지 참고대 연구가 무엇을 세는지, WIN/LOSS/EXPIRED 종가 정산, 초기 성적표를 읽을 때의 함정.",
+        "card_ko": "지지 참고대 연구가 무엇을 세는지, WIN/LOSS/EXPIRED 종가 정산, 초기 검증 기록을 읽을 때의 함정.",
         "read_min": 8,
         "date": "2026-12-28",
         "related": ["ten-year-backtest-lessons", "avoiding-overfitting-in-stock-scoring", "atr-support-band-explained"],
@@ -67,7 +67,7 @@ GUIDES_B = [
 <p>Read next: <a href="../ten-year-backtest-lessons/">what 10 years of US and 5 years of Korean backtesting taught us</a>, or <a href="../atr-support-band-explained/">how the ATR-linked support band defines each entry</a>.</p>
 """,
         "body_ko": """
-<p>백테스트는 과거를 들여다보며 쓴 과거 이야기입니다. 포워드 테스트 성적표는 다릅니다. 규칙을 먼저 적어 두고, 관찰은 일어나는 대로 기록하고, 결과는 좋든 나쁘든 공개합니다. 스톡티어 글로벌의 공개 <a href="../../track-record/">성적표</a>가 후자입니다. 10개국에서 지지 참고대 안에 종가가 들어온 모든 종목을 매일 정산해 공개하는 라이브 기록입니다. 이 글은 무엇을 세는지, 각 관찰이 어떻게 정산되는지, 그리고 젊은 성적표를 정직하게 읽는 법을 설명합니다.</p>
+<p>백테스트는 과거를 들여다보며 쓴 과거 이야기입니다. 포워드 테스트 검증 기록은 다릅니다. 규칙을 먼저 적어 두고, 관찰은 일어나는 대로 기록하고, 결과는 좋든 나쁘든 공개합니다. 스톡티어 글로벌의 공개 <a href="../../track-record/">검증 기록</a>가 후자입니다. 10개국에서 지지 참고대 안에 종가가 들어온 모든 종목을 매일 정산해 공개하는 라이브 기록입니다. 이 글은 무엇을 세는지, 각 관찰이 어떻게 정산되는지, 그리고 젊은 검증 기록을 정직하게 읽는 법을 설명합니다.</p>
 
 <h2>지지 참고대 연구(Support-Zone Study)란</h2>
 <ul>
@@ -81,7 +81,7 @@ GUIDES_B = [
 <h2>왜 신호 목록이 아니라 연구인가</h2>
 <p>페이지는 각 행을 "관찰 건" 또는 "연구 관찰"이라 부릅니다. 매매 신호가 아닙니다. 과거 검증이 실시간으로도 유지되는지 누구나 확인할 수 있도록 공개하는 참고 기록입니다. 무엇을 사라고 말하지 않으며, 관찰 건의 등급 문자는 설명용입니다. 지지대 안에 종가가 들어온 C등급 종목도 S등급과 똑같이 기록됩니다. 나중에 등급으로 거르면 사후 편집이 되기 때문입니다.</p>
 
-<h2>현재 성적표 읽기</h2>
+<h2>현재 검증 기록 읽기</h2>
 <p>연구는 지지대가 지금의 ATR 연동 방식으로 바뀐 2026-12-28에 다시 시작됐습니다. 그날 128건(S 4·A 13·B 33·C 78)이 열렸고 모두 OPEN입니다. 페이지에는 청산 건수(WIN/LOSS/EXPIRED), 청산 상단 도달률, 청산 평균 수익률, 진행 중 관찰의 최근 종가 기준 평가 수익률이 표시됩니다.</p>
 <div class="table-wrap"><table>
 <thead><tr><th>지표</th><th>공식</th><th>읽는 법</th></tr></thead>
@@ -92,11 +92,11 @@ GUIDES_B = [
 <tr><td><b>손익비(PF)</b></td><td>총이익 ÷ 총손실</td><td>1.0 초과면 총이익이 총손실보다 큼.</td></tr>
 </tbody></table></div>
 
-<h2>젊은 성적표를 읽을 때의 다섯 함정</h2>
+<h2>젊은 검증 기록을 읽을 때의 다섯 함정</h2>
 <ol>
 <li><b>작은 표본은 극적으로 보입니다.</b> 청산이 수십 건이면 상단 도달률은 크게 출렁입니다. 과거 연구도 수천 건(미국 12,791·한국 4,186)을 쌓고 나서야 평균이 안정됐습니다. 첫 몇 주는 진행 보고서이지 증거가 아닙니다.</li>
 <li><b>평가 수익률은 결과가 아닙니다.</b> OPEN 건의 +3% 평균은 평가손익일 뿐입니다. WIN·LOSS·EXPIRED만 정산된 결과입니다.</li>
-<li><b>선택 편향은 쉽게 생깁니다.</b> 손실 종목을 빼거나 좋은 달 이후에 기록을 시작하면 성적표가 좋아 보입니다. 시작일 고정과 모든 조건 충족 종가( C등급 포함) 기록이 안전장치입니다.</li>
+<li><b>선택 편향은 쉽게 생깁니다.</b> 손실 종목을 빼거나 좋은 달 이후에 기록을 시작하면 검증 기록이 좋아 보입니다. 시작일 고정과 모든 조건 충족 종가( C등급 포함) 기록이 안전장치입니다.</li>
 <li><b>생존 편향·유니버스 변경.</b> 유니버스가 바뀌면 기록에 명시해야 합니다. 여기서는 공개된 643종목 보드이며 시장별 기준일이 표시됩니다.</li>
 <li><b>상단 도달률과 우위를 혼동.</b> 손익비 1.00에서 상단 도달률 55~60%는 손실이 −10%로 제한될 때만 이익입니다. 연구 기준 하단 아래 갭이 나면 실현 손실은 −10%보다 커질 수 있습니다. 연구는 종가 정산이므로 하단을 갭으로 뚫으면 갭 가격으로 기록됩니다. 현실적이며, 라이브 결과가 매끈한 백테스트 가정보다 나빠질 수 있다는 뜻입니다.</li>
 </ol>
@@ -425,7 +425,7 @@ reward / risk = (study upper − entry) ÷ (entry − study lower) = 1.00</div>
 <p>대칭 ±10% 구간은 손익비를 구조적으로 1.00으로 만들어, 비용 전 기준으로 상단 도달률이 50%를 넘으면 기대값이 양수가 됩니다. 60일 기한은 미결 관찰이 남을 수 있는 기간을 제한합니다. 백테스트 연구는 거래일로 세고, 라이브 지지 참고대 연구 트래커는 진입일로부터 60일(달력 기준)을 각 시장 거래일 기준일로 셉니다. 대략 40거래일과 60거래일 차이이며, 둘 다 한 분기 정도로 기간을 묶습니다.</p>
 
 <h2>EXPIRED는 어떻게 세는가</h2>
-<p>만료 관찰은 버리지도, 손실로 취급하지도 않습니다. 공개 성적표의 정의는 다음과 같습니다.</p>
+<p>만료 관찰은 버리지도, 손실로 취급하지도 않습니다. 공개 검증 기록의 정의는 다음과 같습니다.</p>
 <div class="table-wrap"><table>
 <thead><tr><th>지표</th><th>EXPIRED 처리</th></tr></thead>
 <tbody>
@@ -438,7 +438,7 @@ reward / risk = (study upper − entry) ÷ (entry − study lower) = 1.00</div>
 <h2>왜 60일이고, 왜 더 넓은 기준 상단이 아닌가</h2>
 <p>검증 연구는 여러 청산 구간을 비교했습니다. 더 넓은 상단 기준(+15%, +20% 등)은 도달했을 때 평균 수익이 크지만 상단 도달률이 40%대로 떨어지고 S·A·B·C 등급 간 차이가 압축됩니다. 최상위 등급이 나머지와 분명히 갈라지지 않는 것입니다. 더 좁은 기준이나 짧은 기한은 상단 도달률이 높아지지만 평균 수익이 작아 거래 비용에 지워질 수 있습니다. ±10%·60일 구간이 두 시장 학습·검증에서 가장 높은 상단 도달률(54~57%)과 일관된 S&gt;A&gt;B&gt;C 순서를 지켰기에 공개 연구의 규칙으로 고정했습니다.</p>
 
-<h2>성적표를 읽을 때 기한이 갖는 의미</h2>
+<h2>검증 기록을 읽을 때 기한이 갖는 의미</h2>
 <ul>
 <li><b>진행 중 평가손익은 잡음입니다.</b> 두 주 뒤 +7%인 OPEN 관찰은 아직 WIN이 아니며 LOSS나 EXPIRED가 될 수 있습니다.</li>
 <li><b>시간은 비용입니다.</b> 수익률 0 근처의 만료 건이 이어지면 상단 도달률은 괜찮아 보여도 자본이 보상 없이 묶였다는 뜻입니다.</li>
@@ -451,7 +451,7 @@ reward / risk = (study upper − entry) ÷ (entry − study lower) = 1.00</div>
 
 <div class="callout warn"><b>연구 규칙이며 예측이 아닙니다.</b> ±10%·60일 구간은 정량 검증 연구의 고정 규칙입니다. 투자 자문이나 어떤 가격이 기한 안에 그 선에 닿을 것이라는 예측이 아닙니다.</div>
 
-<p>다음으로 <a href="../reading-forward-track-record/">성적표를 사후 편향 없이 읽는 법</a>, 또는 <a href="../ten-year-backtest-lessons/">10년·5년 백테스트 결과</a>를 읽어 보세요.</p>
+<p>다음으로 <a href="../reading-forward-track-record/">검증 기록을 사후 편향 없이 읽는 법</a>, 또는 <a href="../ten-year-backtest-lessons/">10년·5년 백테스트 결과</a>를 읽어 보세요.</p>
 """,
     },
     {
@@ -569,7 +569,7 @@ reward / risk = (study upper − entry) ÷ (entry − study lower) = 1.00</div>
 
 <div class="callout warn"><b>백테스트는 보장이 아닙니다.</b> 잘 검증된 모델도 라이브에서 실패할 수 있습니다. 점수·등급은 공개 데이터 기반 정량 참고치이며 투자 자문이 아닙니다.</div>
 
-<p>다음으로 <a href="../ten-year-backtest-lessons/">미국 10년·한국 5년 백테스트의 교훈</a>, 또는 <a href="../../track-record/">성적표</a>의 라이브 근거를 확인하세요.</p>
+<p>다음으로 <a href="../ten-year-backtest-lessons/">미국 10년·한국 5년 백테스트의 교훈</a>, 또는 <a href="../../track-record/">검증 기록</a>의 라이브 근거를 확인하세요.</p>
 """,
     },
 ]
