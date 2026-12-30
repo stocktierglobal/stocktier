@@ -1096,6 +1096,14 @@ KR_FIXED_HOLIDAYS = {"2026-01-01": "신정", "2026-03-01": "삼일절", "2026-05
                        "2026-06-06": "현충일", "2026-08-15": "광복절", "2026-10-03": "개천절",
                        "2026-10-09": "한글날", "2026-12-31": "연말 휴장", "2027-01-01": "신정"}
 
+# 미국 증시 정규 휴장일 (NYSE/Nasdaq) — 미국 세션 롤오버 판정용 (pulse_build.US_HOLIDAYS 와 동일)
+US_MARKET_HOLIDAYS = {
+    "2026-01-01", "2026-01-19", "2026-02-16", "2026-04-03", "2026-05-25", "2026-06-19",
+    "2026-07-03", "2026-09-07", "2026-11-26", "2026-12-25",
+    "2027-01-01", "2027-01-18", "2027-02-15", "2027-03-26", "2027-05-31", "2027-06-18",
+    "2027-07-05", "2027-09-06", "2027-11-25", "2027-12-24",
+}
+
 
 def event_regime(d: dt.date, now: dt.datetime | None = None) -> dict:
     """이벤트/수급 공백 구간 판별. 오늘이 해당 구간이면 low_confidence=True · 배너 문구 반환."""
@@ -2298,18 +2306,31 @@ def fetch_us_intraday() -> dict:
     except Exception as e:  # noqa: BLE001
         out["errors"].append(f"us_intraday: {type(e).__name__}: {str(e)[:80]}")
 
-    # 세션 장전 기준선: 세션일 09:00 ET 직전 ES/NQ 선물 (15분봉 5일)
+    # 세션 장전 기준선: 세션일 08:30 ET ES/NQ 선물 (15분봉 5일)
     try:
         f = yf.download(["ES=F", "NQ=F"], period="5d", interval="15m", progress=False,
                         auto_adjust=False, group_by="ticker", threads=True)
         sdate = out.get("date")
-        pre = {"date": sdate, "time": "08:30 ET"}
+        pre_date = sdate
+        # 세션 롤오버 — 미국 거래일 08:30 ET(>= 22:30 KST) 이후 장전 실행이면 오늘(ET) 세션의 8:30 ET 봉이 기준선이다.
+        # (직전 세션의 8:30 봉을 오늘 기준선으로 쓰지 않도록 pre_date를 오늘 ET로 올린다)
+        try:
+            from zoneinfo import ZoneInfo
+            et_now = dt.datetime.now(ZoneInfo("America/New_York"))
+            etd = et_now.date()
+            if (sdate and etd.isoformat() > sdate and etd.weekday() < 5
+                    and etd.isoformat() not in US_MARKET_HOLIDAYS
+                    and et_now.hour * 60 + et_now.minute >= 8 * 60 + 30):
+                pre_date = etd.isoformat()
+        except Exception:  # noqa: BLE001
+            pass
+        pre = {"date": pre_date, "time": "08:30 ET"}
         for tk, key in (("ES=F", "es"), ("NQ=F", "nq")):
             try:
                 sub = _clean(f, tk)
-                if not sdate or len(sub) == 0:
+                if not pre_date or len(sub) == 0:
                     continue
-                sd = dt.date.fromisoformat(sdate)
+                sd = dt.date.fromisoformat(pre_date)
                 cur = sub[sub.index.date == sd]
                 # 08:30 ET 장전 기준선 (08:30 봉까지). 없으면 09:30 개장 전 마지막 봉으로 대체.
                 cur = cur[(cur.index.hour * 60 + cur.index.minute) <= 8 * 60 + 30]

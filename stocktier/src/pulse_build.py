@@ -1224,6 +1224,37 @@ def et_to_kst(session_date: str, hhmm_: str) -> str:
         return hhmm_
 
 
+# 미국 증시 정규 휴장일 (NYSE/Nasdaq) — 세션 롤오버 판정용
+US_HOLIDAYS = {
+    "2026-01-01", "2026-01-19", "2026-02-16", "2026-04-03", "2026-05-25", "2026-06-19",
+    "2026-07-03", "2026-09-07", "2026-11-26", "2026-12-25",
+    "2027-01-01", "2027-01-18", "2027-02-15", "2027-03-26", "2027-05-31", "2027-06-18",
+    "2027-07-05", "2027-09-06", "2027-11-25", "2027-12-24",
+}
+
+
+def us_session_date(last_session: str, fetched_at: str) -> tuple:
+    """미국 세션 롤오버 판정 → (session_date, rolled).
+    마지막 완료 세션(last_session, ET) 다음의 미국 거래일(평일·휴장일 제외)에서 08:30 ET 이후 실행이면
+    오늘(ET) 세션으로 전환한다. 08:30 ET 전(밤사이)에는 직전 완료 세션 보드를 그대로 보여준다."""
+    try:
+        from zoneinfo import ZoneInfo
+        t = kst_dt(fetched_at)
+        if t is None:
+            return last_session, False
+        et = t.astimezone(ZoneInfo("America/New_York"))
+    except Exception:  # noqa: BLE001
+        return last_session, False
+    today_et = et.date().isoformat()
+    if (not last_session) or today_et <= last_session:
+        return last_session or today_et, False
+    if et.date().weekday() >= 5 or today_et in US_HOLIDAYS:
+        return last_session, False
+    if et.hour * 60 + et.minute < 8 * 60 + 30:
+        return last_session, False
+    return today_et, True
+
+
 def build_us(snaps, intraday_us, today):
     latest = snaps[-1]
     g = latest.get("global") or {}
@@ -1234,7 +1265,9 @@ def build_us(snaps, intraday_us, today):
     sc = build_scenario_obj("us", latest)
 
     spx, ixic, sox = gi.get("^GSPC") or {}, gi.get("^IXIC") or {}, gi.get("^SOX") or {}
-    session_date = spx.get("date") or intraday_us.get("date") or today
+    close_date = spx.get("date") or intraday_us.get("date") or today   # 마지막 완료 미국 세션(ET)
+    # 세션 롤오버 — 미국 거래일 08:30 ET(>= 22:30 KST) 이후 장전 실행이면 오늘(ET) 세션으로 전환
+    session_date, rolled = us_session_date(close_date, latest.get("fetched_at"))
 
     # ATR20% (S&P·나스닥·SOX) — 밴드 폭·동적 캡
     ATR_US = {"spx": num(spx.get("atr20"), 1.3) or 1.3, "ndx": num(ixic.get("atr20"), 1.6) or 1.6,
@@ -1254,7 +1287,7 @@ def build_us(snaps, intraday_us, today):
         return {
             "key": key, "name": name,
             "prev_close": num(cur.get("close")),
-            "prev_label": L(f"{date_label_en(session_date)} close", f"{ymd_short(session_date)} 종가"),
+            "prev_label": L(f"{date_label_en(close_date)} close", f"{ymd_short(close_date)} 종가"),
             "band": nb,
             "state": nb["tone"], "tier": nb["tier"], "state_label": nb["state_label"],
             "now": None,
@@ -1262,8 +1295,10 @@ def build_us(snaps, intraday_us, today):
             "extra": extra,
         }
 
-    es_p = num((gf.get("ES=F") or {}).get("chg_pct"))
-    nq_p = num((gf.get("NQ=F") or {}).get("chg_pct"))
+    es_f = gf.get("ES=F") or {}
+    nq_f = gf.get("NQ=F") or {}
+    es_p = num(es_f.get("chg_pct"))
+    nq_p = num(nq_f.get("chg_pct"))
     fut_txt = {"en": f"ES {pct_txt(es_p)} · NQ {pct_txt(nq_p)}", "ko": f"ES {pct_txt(es_p)} · NQ {pct_txt(nq_p)}"}
     indices = [
         idx_card("SPX", "S&P 500", spx, "spx", extra={"label": L("Next session futures", "다음 세션 선물"), "value": fut_txt}),
@@ -1278,6 +1313,16 @@ def build_us(snaps, intraday_us, today):
     vix_s = intraday_us.get("vix") or []
     intr_date = intraday_us.get("date")
     have_intr = bool(spx_s) and intr_date == session_date
+    # 세션 상태 — 장전 롤오버(오늘 세션, 확정 0건) · 장중(확정 행 누적) · 마감
+    intr_last = spx_s[-1][0] if (have_intr and spx_s) else None
+    if have_intr and intr_last and intr_last >= "15:55":
+        status, status_label = "closed", L("Session closed · hourly confirmed", "마감 · 시간대별 확정")
+    elif have_intr:
+        status, status_label = "open", L("Session open · hourly updates", "장중 · 시간대별 갱신")
+    elif rolled:
+        status, status_label = "pre", L("Pre-open · today's session scenario", "장전 · 오늘 세션 시나리오")
+    else:
+        status, status_label = "closed", L("Session closed · next session scenario below", "마감 · 아래는 다음 세션 시나리오")
 
     prev_close_spx = num(spx.get("prev_close"))
     prev_close_ixic = num(ixic.get("prev_close"))
@@ -1298,11 +1343,18 @@ def build_us(snaps, intraday_us, today):
         return et_to_kst(session_date, et_hhmm)
 
     # 08:30 ET 장전 기준선 (기준 행) — ES/NQ 선물 + SOXX 시간외
+    # ES/NQ는 이 실행의 스냅샷 선물(global.futures ES=F·NQ=F) 하나만 사용 — 기준 행 비고·상세,
+    # 시나리오 팩터, 시장 분석 코멘트, 판정이 모두 같은 선물 스냅샷으로 일치한다.
+    # (스냅샷 선물이 없을 때만 같은 세션의 intraday_us.pre 8:30 ET 봉으로 대체)
     pre = intraday_us.get("pre") or {}
-    pre_es = pre.get("es") or {}
-    pre_nq = pre.get("nq") or {}
-    es_val, nq_val = num(pre_es.get("value")), num(pre_nq.get("value"))
-    es_pct, nq_pct = num(pre_es.get("chg_pct")), num(pre_nq.get("chg_pct"))
+    pre_es, pre_nq = pre.get("es") or {}, pre.get("nq") or {}
+    es_val, nq_val = num(es_f.get("close")), num(nq_f.get("close"))
+    es_pct, nq_pct = num(es_f.get("chg_pct")), num(nq_f.get("chg_pct"))
+    if pre.get("date") == session_date:
+        if es_val is None or es_pct is None:
+            es_val, es_pct = num(pre_es.get("value")), num(pre_es.get("chg_pct"))
+        if nq_val is None or nq_pct is None:
+            nq_val, nq_pct = num(pre_nq.get("value")), num(pre_nq.get("chg_pct"))
     soxx_ext = num(((((latest.get("us_watch") or {}).get("quotes") or {}).get("SOXX") or {}).get("ext") or {}).get("chg_pct"))
     sox_prev_chg = num(sox.get("chg_pct"))
     base_cells = []
@@ -1623,15 +1675,16 @@ def build_us(snaps, intraday_us, today):
             semis_en = " Semiconductors (SOX) led the index."
     sec_ko = (f" {sec_label(top[0], 'ko')}·{sec_label(top[1], 'ko')}가 버텼고 {sec_label(bot[0], 'ko')}·{sec_label(bot[1], 'ko')}가 약했습니다." if top and bot else " 섹터 흐름은 엇갈렸습니다.")
     sec_en = (f" {sec_label(top[0], 'en')} and {sec_label(top[1], 'en')} held up, while {sec_label(bot[0], 'en')} and {sec_label(bot[1], 'en')} lagged." if top and bot else "")
+    ns_ko, ns_en = ("오늘", "Today's") if rolled else ("다음 세션", "The next-session")
     com_ko = (
-        f"{date_label_kr(session_date)} 미국장은 S&P 500 {pct_txt(spx_cp)}({px_txt(spx_c)}), 나스닥 {pct_txt(ixic_cp)}({px_txt(ixic_c)}), "
+        f"{date_label_kr(close_date)} 미국장은 S&P 500 {pct_txt(spx_cp)}({px_txt(spx_c)}), 나스닥 {pct_txt(ixic_cp)}({px_txt(ixic_c)}), "
         f"SOX {pct_txt(sox_cp)}로 {move_ko}," + sec_ko + ("" if (top and bot) else semis_ko)
-        + f" 다음 세션 08:30 ET 장전 시나리오는 '{lbl_ko}'(예상 밴드 {band['txt']})이며, 선물은 ES {pct_txt(es_p)}·NQ {pct_txt(nq_p)}, VIX {px_txt(vix_close)}입니다."
+        + f" {ns_ko} 08:30 ET 장전 시나리오는 '{lbl_ko}'(예상 밴드 {band['txt']})이며, 선물은 ES {pct_txt(es_p)}·NQ {pct_txt(nq_p)}, VIX {px_txt(vix_close)}입니다."
     )
     com_en = (
-        f"On {date_label_en(session_date)} the S&P 500 closed at {px_txt(spx_c)} ({pct_txt(spx_cp)}), the Nasdaq at {px_txt(ixic_c)} ({pct_txt(ixic_cp)}) "
+        f"On {date_label_en(close_date)} the S&P 500 closed at {px_txt(spx_c)} ({pct_txt(spx_cp)}), the Nasdaq at {px_txt(ixic_c)} ({pct_txt(ixic_cp)}) "
         f"and SOX at {pct_txt(sox_cp)}." + (sec_en if (top and bot) else semis_en + " Sector moves were mixed.")
-        + f" The next-session 08:30 ET pre-open scenario is '{lbl_en}' (band {band['txt']}); futures ES {pct_txt(es_p)}·NQ {pct_txt(nq_p)}, VIX {px_txt(vix_close)}."
+        + f" {ns_en} 08:30 ET pre-open scenario is '{lbl_en}' (band {band['txt']}); futures ES {pct_txt(es_p)}·NQ {pct_txt(nq_p)}, VIX {px_txt(vix_close)}."
     )
     # 다음 세션 관전 포인트 (US scenario checks)
     uchecks = {}
@@ -1655,8 +1708,8 @@ def build_us(snaps, intraday_us, today):
     if mv:
         w_ko.append(f"VIX {mv.group(1)}선"); w_en.append(f"VIX {mv.group(1)}")
     if w_ko:
-        com_ko += f" 다음 세션 관전 포인트는 {', '.join(w_ko)}입니다."
-        com_en += f" For the next session, watch {', '.join(w_en)}."
+        com_ko += f" {ns_ko + ' 세션' if rolled else '다음 세션'} 관전 포인트는 {', '.join(w_ko)}입니다."
+        com_en += f" For {'today' if rolled else 'the next session'}, watch {', '.join(w_en)}."
     disc = L("All figures are reference scenarios based on public market data, not investment advice.",
              "모든 수치는 공개 시세 기반 참고 시나리오이며 투자 권유가 아닙니다.")
 
@@ -1668,9 +1721,9 @@ def build_us(snaps, intraday_us, today):
         "session_label": L(f"{date_label_en(session_date)} · US session", f"{date_label_kr(session_date)} 미국장"),
         "date_line": L(f"{date_short_en(session_date)} · {en_time12('08:30')} – {en_time12('16:00')} ET",
                         f"{date_label_kr(session_date)} · {slots[0].get('time_kst') or '22:30'} – {slots[-1].get('time_kst') or '06:00'} KST"),
-        "prev_label_date": ymd_short(session_date),
-        "status": "closed",
-        "status_label": L("Session closed · next session scenario below", "마감 · 아래는 다음 세션 시나리오"),
+        "prev_label_date": ymd_short(close_date),
+        "status": status,
+        "status_label": status_label,
         "cycle": "ET",
         "scenario": sc,
         "indices": indices,
