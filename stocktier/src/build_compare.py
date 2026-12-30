@@ -64,8 +64,8 @@ FAVICON = ('<link rel="icon" href="/favicon.ico?v=2" sizes="any">\n'
            '<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2">\n'
            '<link rel="manifest" href="/manifest.webmanifest?v=2">')
 
-# 인기 검색 VS 정적 SEO 페이지 17종 — 전부 실제 유니버스(주식 643 · ETF 535)에 존재하는 티커만 사용
-#   한국(KR) 6쌍(종목명 표시) + 미국(US) 11쌍(기존 22쌍에서 절반으로 축소)
+# 인기 검색 VS 정적 SEO 페이지 18종 — 전부 실제 유니버스(주식 643 · ETF 535)에 존재하는 티커만 사용
+#   한국(KR) 7쌍(종목명 표시) + 미국(US) 11쌍(2열 인기 카드가 꽉 차도록 짝수 18쌍)
 PAIRS = [
     # --- 미국 주식 5쌍 (US 먼저) ---
     ("US:NVDA", "US:MU"),        # 1
@@ -88,6 +88,8 @@ PAIRS = [
     ("KR:012450", "KR:079550"),  # 16 한화에어로스페이스 vs LIG디펜스앤에어로스페이스
     # --- 한국 ETF 1쌍 ---
     ("KR:069500", "KR:360750"),  # 17 KODEX 200 vs TIGER 미국S&P500 (ETF)
+    # --- 한국 주식 1쌍 (인기 카드 짝수 18쌍) ---
+    ("KR:105560", "KR:055550"),  # 18 KB금융 vs 신한지주
 ]
 
 # 빠른 프리셋 버튼 — 미국 대표 4개 먼저 + 한국 대표 3개(종목명)
@@ -1064,11 +1066,6 @@ def hub_page(data, items, pair_rows):
 <body>
 {{HEADER}}
 <main class="wrap cmp-page cmp-hub">
-  <nav class="crumb" aria-label="Breadcrumb">
-    <a href="../index.html">StockTier Global</a><span aria-hidden="true">/</span>
-    <span>{sp_text(PAIR_TEXTS["crumb_cmp"])}</span>
-  </nav>
-
   <section class="cmp-hero cmp-hero-hub">
     <div class="eyebrow">COMPARE · STOCKTIER GLOBAL</div>
     <h1>{sp_text(HUB_TEXTS["h1"])}</h1>
@@ -1151,6 +1148,7 @@ ETF_PAIRS = [
     ("US:TLT", "US:IEF"), ("US:JEPI", "US:JEPQ"), ("US:VUG", "US:SCHG"), ("US:DIA", "US:IWM"),
     ("KR:069500", "KR:102110"), ("KR:360750", "KR:133690"),
     ("KR:458730", "KR:446720"), ("KR:379800", "KR:360200"), ("KR:379810", "KR:367380"),
+    ("KR:278530", "KR:102110"),  # KODEX 200TR vs TIGER 200 (인기 카드 짝수 14쌍)
 ]
 ETF_PRESETS = [
     ("US:SPY", "US:QQQ"), ("US:VOO", "US:VTI"), ("US:SCHD", "US:VYM"),
@@ -1322,11 +1320,6 @@ def build_etf_hub():
     body_html = f"""<div class="app etf-cmp-app">
 {EB.header_html(active="compare")}
 <main class="cmp-page cmp-hub">
-  <nav class="crumb" aria-label="Breadcrumb">
-    <a href="/etf/index.html">StockTier ETF</a><span aria-hidden="true">/</span>
-    <span>{sp_text(ETF_HUB_TEXTS["crumb_cmp"])}</span>
-  </nav>
-
   <section class="cmp-hero cmp-hero-hub">
     <div class="eyebrow">ETF COMPARE · STOCKTIER ETF</div>
     <h1>{sp_text(ETF_HUB_TEXTS["h1"])}</h1>
@@ -1512,7 +1505,7 @@ def validate_etf_hub():
 
 LEGACY_NAV_PAGES = ["about", "methodology", "glossary", "contact", "privacy", "terms", "disclaimer", "track-record"]
 NAV_COMPARE_PACK = {"ko": "비교", "ja": "比較", "zh": "对比", "id": "Bandingkan"}
-PULSE_NAV_PACK = {"ko": "📡 마켓 펄스", "ja": "📡 マーケットパルス", "zh": "📡 市场脉搏", "id": "📡 Denyut Pasar"}
+PULSE_NAV_PACK = {"ko": "📡 시황", "ja": "📡 市況", "zh": "📡 大盤", "id": "📡 Pasar"}
 ETF_NAV_PACK = {"ko": "ETF 티어", "ja": "ETFティア", "zh": "ETF分级", "id": "Tier ETF"}
 
 
@@ -1542,9 +1535,11 @@ def patch_legacy_pages():
         mm = re.search(r'<a class="brand-switch has-id(?: pulse-link)?" href="(?:\.\./etf/|\.\./pulse/)"[^>]*>.*?</a>', txt, re.S)
         if mm and ('href="../etf/"' in mm.group(0) or 'data-i18n="0"' in mm.group(0) or "pulse-link" not in mm.group(0)):
             new_anchor = ('<a class="brand-switch has-id pulse-link" href="../pulse/" aria-label="StockTier Market Pulse">'
-                          '<span data-i18n="nav_pulse">📡 Market Pulse</span><span class="ar" aria-hidden="true">↗</span></a>')
+                          '<span data-i18n="nav_pulse">📡 Market</span><span class="ar" aria-hidden="true">↗</span></a>')
             txt = txt[:mm.start()] + new_anchor + txt[mm.end():]
             changed.append(slug + ":pill")
+        # 알약 EN 기본 문구 정규화 — 짧은 라벨(📡 Market)로 통일 (언어팩은 nav_pulse 키가 담당)
+        txt = re.sub(r'(<span data-i18n="nav_pulse">).*?(</span>)', lambda m: m.group(1) + "📡 Market" + m.group(2), txt, flags=re.S)
         pack_path = os.path.join(I18N_DIR, slug + ".json")
         if os.path.exists(pack_path):
             try:
@@ -1669,10 +1664,10 @@ def validate(pair_rows, items_by_key):
     add("데이터셋 compare_data.json (주식 643 + ETF 전체 = 전 종목)", n_stock == 643 and n_etf == src_etf,
         f"주식 {n_stock} · ETF {n_etf}(원본 {src_etf}) · 합계 {n_stock + n_etf} · {os.path.getsize(COMPARE_DATA_JSON) / 1024:.0f} KB")
 
-    # 2) 정적 페이지 17 (한국 6쌍 + 미국 11쌍)
+    # 2) 정적 페이지 18 (한국 7쌍 + 미국 11쌍)
     n_kr = sum(1 for r in pair_rows if r["va"]["mk"] == "KR" and r["vb"]["mk"] == "KR")
     n_us = sum(1 for r in pair_rows if r["va"]["mk"] == "US" and r["vb"]["mk"] == "US")
-    add("인기 VS 정적 페이지 17종 생성 (한국 6쌍 + 미국 11쌍)", len(pair_rows) == len(PAIRS) and n_kr == 6 and n_us == 11,
+    add("인기 VS 정적 페이지 18종 생성 (한국 7쌍 + 미국 11쌍)", len(pair_rows) == len(PAIRS) and n_kr == 7 and n_us == 11,
         f"{len(pair_rows)}쌍 (KR {n_kr} · US {n_us}) · " + ", ".join(r["slug"] for r in pair_rows))
 
     bad_canon, bad_meta, bad_tag, bad_lang, bad_h1, bad_table, bad_faq, bad_ld = [], [], [], [], [], [], [], []
@@ -1727,12 +1722,12 @@ def validate(pair_rows, items_by_key):
             checked_links += 1
             if not os.path.exists(tgt):
                 broken.append((r["slug"], href))
-    add("정적 17페이지 canonical · OG/meta", not bad_canon and not bad_meta, f"canonical 이상 {len(bad_canon)} · meta 이상 {len(bad_meta)}")
-    add("정적 17페이지 GA4·AdSense 정확히 1개 · 5개 언어 스위치 · 테마 토글", not bad_tag, f"이상 {len(bad_tag)}" + (f" {bad_tag[:3]}" if bad_tag else ""))
-    add("정적 17페이지 EN 기본 HTML + ko·ja·zh·id 언어팩(data-i18n)", not bad_lang, f"이상 {len(bad_lang)}" + (f" {bad_lang[:3]}" if bad_lang else ""))
-    add("정적 17페이지 H1에 두 티커(한국은 종목명) · 중복 표 제거 · 5대 축 차트 1개 · 한 줄평", not bad_h1 and not bad_table, f"H1 이상 {len(bad_h1)} · 표/축 이상 {len(bad_table)}")
-    add("정적 17페이지 FAQ(4문항+) · FAQPage/WebPage/Breadcrumb 구조화 데이터", not bad_faq and not bad_ld, f"FAQ 이상 {len(bad_faq)} · LD 이상 {len(bad_ld)}")
-    add("정적 17페이지 고유 title·description", not dup_titles and not dup_descs, f"title {len(titles)}종 · description {len(descs)}종 · 중복 {len(dup_titles)}/{len(dup_descs)}")
+    add("정적 18페이지 canonical · OG/meta", not bad_canon and not bad_meta, f"canonical 이상 {len(bad_canon)} · meta 이상 {len(bad_meta)}")
+    add("정적 18페이지 GA4·AdSense 정확히 1개 · 5개 언어 스위치 · 테마 토글", not bad_tag, f"이상 {len(bad_tag)}" + (f" {bad_tag[:3]}" if bad_tag else ""))
+    add("정적 18페이지 EN 기본 HTML + ko·ja·zh·id 언어팩(data-i18n)", not bad_lang, f"이상 {len(bad_lang)}" + (f" {bad_lang[:3]}" if bad_lang else ""))
+    add("정적 18페이지 H1에 두 티커(한국은 종목명) · 중복 표 제거 · 5대 축 차트 1개 · 한 줄평", not bad_h1 and not bad_table, f"H1 이상 {len(bad_h1)} · 표/축 이상 {len(bad_table)}")
+    add("정적 18페이지 FAQ(4문항+) · FAQPage/WebPage/Breadcrumb 구조화 데이터", not bad_faq and not bad_ld, f"FAQ 이상 {len(bad_faq)} · LD 이상 {len(bad_ld)}")
+    add("정적 18페이지 고유 title·description", not dup_titles and not dup_descs, f"title {len(titles)}종 · description {len(descs)}종 · 중복 {len(dup_titles)}/{len(dup_descs)}")
     # 한국 6쌍 — 페이지 H1·언어팩·인기 링크에 종목명(종목코드 아님)이 실제로 들어갔는지
     kr_name_missing = []
     for r in pair_rows:
@@ -1749,7 +1744,7 @@ def validate(pair_rows, items_by_key):
         if ko_label not in pack_txt:
             kr_name_missing.append(r["slug"] + ":ko")
     kr_rows6 = [r for r in pair_rows if r["va"]["mk"] == "KR" and r["vb"]["mk"] == "KR"]
-    add("한국 인기 비교 6쌍 — 종목코드가 아닌 종목명(한/영)으로 제목·본문 표시", not kr_name_missing and len(kr_rows6) == 6,
+    add("한국 인기 비교 7쌍 — 종목코드가 아닌 종목명(한/영)으로 제목·본문 표시", not kr_name_missing and len(kr_rows6) == 7,
         f"KR {len(kr_rows6)}쌍 · 누락 {len(kr_name_missing)}" + (f" {kr_name_missing[:4]}" if kr_name_missing else " · " + ", ".join(pair_label(r["va"], r["vb"], "ko") for r in kr_rows6)))
 
     # 3) 허브 /compare/
@@ -1785,7 +1780,7 @@ def validate(pair_rows, items_by_key):
         checked_links += 1
         if not os.path.exists(tgt):
             broken.append(("compare", href))
-    add("Compare 내부 링크 무결성(허브 + 정적 17 + 상세 페이지 + 언어팩)", not broken,
+    add("Compare 내부 링크 무결성(허브 + 정적 18 + 상세 페이지 + 언어팩)", not broken,
         f"{checked_links}개 링크 확인 · 깨진 링크 {len(broken)}" + (f" {broken[:4]}" if broken else ""))
     # 삭제된 구버전 정적 쌍 디렉터리·언어팩 잔존 0
     want_slugs = {r["slug"] for r in pair_rows}
@@ -1856,7 +1851,7 @@ def validate(pair_rows, items_by_key):
     sm_txt = open(sm_path, encoding="utf-8").read() if os.path.exists(sm_path) else ""
     want = [DOMAIN + "/compare/"] + [r["canonical"] for r in pair_rows]
     missing_sm = [u for u in want if f"<loc>{u}</loc>" not in sm_txt]
-    add("sitemap.xml 에 /compare/ + 정적 17 URL 자동 포함", not missing_sm, f"{len(want) - len(missing_sm)}/{len(want)} URL 포함" + (f" 누락 {missing_sm[:3]}" if missing_sm else ""))
+    add("sitemap.xml 에 /compare/ + 정적 18 URL 자동 포함", not missing_sm, f"{len(want) - len(missing_sm)}/{len(want)} URL 포함" + (f" 누락 {missing_sm[:3]}" if missing_sm else ""))
 
     # 6) 금지어
     banned = re.compile(r"entry\s+signal|entry\s+zone|\bBUY\b")

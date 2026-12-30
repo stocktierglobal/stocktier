@@ -557,7 +557,7 @@ COMPARE_NAV_LABELS = {"ko": "비교", "en": "Compare", "ja": "比較", "zh": "�
 # 핵심 4번째 메뉴 라벨 (아이콘 ⚔️ 와 함께 상단 메뉴에 노출)
 VS_NAV_LABELS = {"ko": "주식 vs 주식", "en": "Stock vs Stock", "ja": "株式 vs 株式", "zh": "股票 vs 股票", "id": "Saham vs Saham"}
 # 브랜드 옆 알약 버튼 — 📡 Market Pulse(/pulse/) (EN 기본 · 5개국어)
-PULSE_NAV_LABELS = {"ko": "📡 마켓 펄스", "en": "📡 Market Pulse", "ja": "📡 マーケットパルス", "zh": "📡 市场脉搏", "id": "📡 Denyut Pasar"}
+PULSE_NAV_LABELS = {"ko": "📡 시황", "en": "📡 Market", "ja": "📡 市況", "zh": "📡 大盤", "id": "📡 Pasar"}
 
 
 def header_html(prefix, active=None):

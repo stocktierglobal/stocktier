@@ -180,7 +180,7 @@ html[lang="ko"] .cmp-preset-kr.on { color: var(--brand); }
 .cmp-pop-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); gap: 7px; }
 .cmp-pop-item { display: flex; flex-direction: column; gap: 1px; background: var(--panel); border: 1px solid var(--line); border-radius: 11px; padding: 8px 10px; text-decoration: none; color: var(--text); transition: border-color .12s, background .12s; }
 .cmp-pop-item:hover { border-color: rgba(250,204,21,.55); background: var(--panel-2); text-decoration: none; }
-.cmp-pop-item b { font-size: 12.5px; font-weight: 800; }
+.cmp-pop-item b { font-size: 12.5px; font-weight: 600; }
 .cmp-pop-sub { font-size: 10.5px; color: var(--faint); font-weight: 700; }
 .cmp-pop-code { margin-left: 3px; opacity: .8; }
 .cmp-disc { font-size: 11.5px; color: var(--faint); line-height: 1.55; margin-top: 22px; }
@@ -206,9 +206,9 @@ html[data-theme="light"] .cmp-th-tk { color: #8A6D3B; }
   .cmp-rel { grid-template-columns: 1fr; }
 }
 @media (max-width: 760px) {
-  .cmp-picker-row { grid-template-columns: 1fr; gap: 6px; }
-  .cmp-actions { flex-direction: row; }
-  .cmp-actions .cmp-btn { flex: 1 1 auto; }
+  .cmp-picker-row { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  .cmp-actions { flex-direction: row; flex-wrap: wrap; }
+  .cmp-actions .cmp-btn { flex: 1 1 auto; min-width: 0; white-space: normal; }
 }
 @media (max-width: 640px) {
   /* 허브 첫 화면 압축 — 제목·리드·프리셋 */

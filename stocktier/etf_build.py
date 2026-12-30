@@ -133,7 +133,7 @@ PY = {
     "nav_about": {"ko": "소개", "en": "About", "ja": "紹介", "zh": "关于", "id": "Tentang"},
     "nav_contact": {"ko": "문의", "en": "Contact", "ja": "お問い合わせ", "zh": "联系我们", "id": "Kontak"},
     "switch_stock": {"ko": "주식 티어", "en": "Stock tiers", "ja": "株式ティア", "zh": "股票分级", "id": "Tier saham"},
-    "switch_pulse": {"ko": "📡 마켓 펄스", "en": "📡 Market Pulse", "ja": "📡 マーケットパルス", "zh": "📡 市场脉搏", "id": "📡 Denyut Pasar"},
+    "switch_pulse": {"ko": "📡 시황", "en": "📡 Market", "ja": "📡 市況", "zh": "📡 大盤", "id": "📡 Pasar"},
     "nav_main": {"ko": "주식 티어 ↗", "en": "Stock tiers ↗", "ja": "株式ティア ↗", "zh": "股票分级 ↗", "id": "Tier saham ↗"},
     "home_h1": {"ko": "지금 추세·수급 셋업이 강한 ETF에 S를 줍니다.", "en": "S goes to ETFs with the strongest trend & flow setup right now.", "ja": "今のトレンド・需給セットアップが強いETFにSを付けます。", "zh": "把 S 给当下趋势与量能结构最强的 ETF。", "id": "S diberikan kepada ETF dengan setup tren & arus terkuat saat ini."},
     "nav_live": {"ko": "추적중", "en": "TRACKING", "ja": "追跡中", "zh": "追踪中", "id": "Melacak"},
@@ -1531,8 +1531,8 @@ def validate(boot, markets, tr, urls):
     add("홈 순서 본 사이트와 통일 (등급 변동 박스 위 → 종목 리스트 아래 · 분포 → 숏컷 → 변동 → 결과줄 → 보드)", movers_first, f"moversBox {htxt.find('id=\"moversBox\"')} < resultLine {htxt.find('id=\"resultLine\"')} < grid {htxt.find('id=\"grid\"')}")
     # 상단 전환 버튼 · LIVE 성적표 · 서브페이지 5종 + 개인정보처리방침 내비
     home_pack = _load_pack("home")
-    nav_ok = all(x in htxt for x in ('class="brand-switch pulse-link"', 'class="tr-live"', 'tr-live-badge', '/etf/track-record/', '/etf/calculator/', '/etf/methodology/', '/etf/guides/', '/etf/glossary/', '/etf/about/', '/etf/contact/', '/etf/compare/', 'ETF vs ETF')) and ('📡 마켓 펄스' in json.dumps(home_pack, ensure_ascii=False) or 'Market Pulse' in json.dumps(home_pack, ensure_ascii=False))
-    add("ETF 헤더 (브랜드 옆 [📡 마켓 펄스 ↗] · ⚔️ ETF vs ETF → /etf/compare/ · 추적중 성적표 · 서브페이지 내비)", nav_ok, "pulse-link · tr-live · ETF vs ETF · method/guides/glossary/about/contact")
+    nav_ok = all(x in htxt for x in ('class="brand-switch pulse-link"', 'class="tr-live"', 'tr-live-badge', '/etf/track-record/', '/etf/calculator/', '/etf/methodology/', '/etf/guides/', '/etf/glossary/', '/etf/about/', '/etf/contact/', '/etf/compare/', 'ETF vs ETF')) and ('📡 시황' in json.dumps(home_pack, ensure_ascii=False) or '📡 Market' in json.dumps(home_pack, ensure_ascii=False))
+    add("ETF 헤더 (브랜드 옆 [📡 시황 ↗] · ⚔️ ETF vs ETF → /etf/compare/ · 추적중 성적표 · 서브페이지 내비)", nav_ok, "pulse-link · tr-live · ETF vs ETF · method/guides/glossary/about/contact")
     try:
         bm = re.search(r'<script id="etf-boot" type="application/json">(.*?)</script>', htxt, re.S)
         bj = json.loads(bm.group(1).replace("<\\/", "</"))

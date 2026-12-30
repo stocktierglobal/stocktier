@@ -353,16 +353,6 @@ td.num, th.num { text-align: right; font-family: "JetBrains Mono", ui-monospace,
   .site-nav a, .site-nav .nav-more-btn { padding: 4px 1px; font-size: 8.5px; letter-spacing: -0.03em; }
   .site-nav .ni { margin-right: 0; }
 }
-/* 모바일 2줄 헤더 — 1줄: 로고 + 📡 Market Pulse, 2줄: 언어 + 🌙 (EN에서 🌙이 혼자 다음 줄로 떨어지거나 우측이 잘리지 않게) */
-@media (max-width: 600px) {
-  .head-row { row-gap: 6px; }
-  .head-row::after { content: ""; order: 3; flex: 0 0 100%; height: 0; margin: -3px 0; }
-  .head-row .brand { order: 1; min-width: 0; }
-  .head-row .brand-switch { order: 2; margin-left: auto; }
-  .head-row .lang-switch { order: 4; margin-left: auto; }
-  .head-row .theme-toggle { order: 5; flex: 0 0 auto; }
-  .head-row .site-nav { order: 6; flex: 1 0 100%; margin-left: 0; }
-}
 @media (max-width: 480px) {
   .wordmark .wm-main { font-size: 16px; }
   .brand-mark { width: 26px; height: 26px; }
@@ -624,3 +614,23 @@ html[data-theme="light"] .toc, html[data-theme="light"] .profile-row, html[data-
 html[data-theme="light"] .tile { background: var(--panel); }
 html[data-theme="light"] .grid .tile .t-k { color: var(--faint); }
 html[data-theme="light"] .foot-copy, html[data-theme="light"] .foot-disc { color: var(--faint); }
+
+/* ---------- Mobile 1-line header (360~600px): 로고 · 📡 시황 · EN KO JA ZH ID · ☀️/🌙 한 줄 (상단 내비는 그 아래 줄) ---------- */
+@media (max-width: 600px) {
+  /* grid 로 brand·pill·lang·theme 를 한 줄(행)에 고정 — 내비는 그 아래 전체 폭 행 */
+  .head-row { display: grid; grid-template-columns: auto auto minmax(0, 1fr) auto; grid-template-areas: "brand pill lang theme" "nav nav nav nav"; align-items: center; gap: 3px 4px; padding-top: 6px; padding-bottom: 6px; min-height: 0; }
+  .head-row .brand { grid-area: brand; order: 1; gap: 3px; min-width: 0; }
+  .head-row .brand-mark { width: 20px; height: 20px; }
+  .head-row .brand-mark svg { width: 12px; height: 12px; }
+  .head-row .brand .site-url, .head-row .brand .site { display: none; }
+  .head-row .wordmark { gap: 2px; }
+  .head-row .wordmark .wm-main { font-size: 12.5px; letter-spacing: -.05em; }
+  .head-row .wordmark .wm-global { font-size: 7px; letter-spacing: .06em; padding: 1px 3px 1px 3px; }
+  .head-row .brand-switch { grid-area: pill; order: 2; margin-left: 0; height: 22px; padding: 0 5px 0 5px; font-size: 9.5px; gap: 1px; letter-spacing: -.02em; }
+  .head-row .brand-switch .ar { font-size: 8.5px; }
+  .head-row .lang-switch { grid-area: lang; order: 3; justify-self: end; margin-left: 0; padding: 1px; gap: 0; }
+  .head-row .lang-switch button { height: 22px; min-width: 17px; padding: 0 2px; font-size: 9.5px; }
+  .head-row .theme-toggle { grid-area: theme; order: 4; width: 24px; height: 24px; font-size: 12px; }
+  .head-row .theme-toggle .tt-ico { font-size: 12px; }
+  .head-row .site-nav { grid-area: nav; order: 5; flex: none; width: 100%; margin-left: 0; }
+}

@@ -91,7 +91,6 @@ html[data-theme="dark"] .nav-more-menu{box-shadow:0 16px 38px -12px rgba(0,0,0,.
 @media (max-width:640px){.nav-more-menu{left:auto;right:0}}
 @media (min-width:760px){.main-nav a{font-size:12.5px;padding:6px 12px}.nav-more-btn{font-size:12.5px;padding:6px 12px}}
 @media (max-width:420px){.nav-more-btn{font-size:9.5px;padding:4px 2px}.nav-more-menu{min-width:176px}}
-@media (max-width:600px){.top-row{flex-wrap:wrap;row-gap:6px}.top-row::after{content:"";order:3;flex:0 0 100%;height:0;margin:-3px 0}.top-row .brand{order:1;min-width:0}.top-row .brand-switch{order:2;margin-left:auto}.top-row .lang-switch{order:4;margin-left:auto}.top-row .theme-toggle{order:5;flex:0 0 auto}}
 @media (max-width:360px){.nav-more-btn{font-size:9px;padding:4px 1px}}
 @media (max-width:340px){.main-nav{gap:1px}.main-nav a{font-size:8.5px;padding:4px 1px;letter-spacing:-.03em}.nav-more-btn{font-size:8.5px;padding:4px 1px}.main-nav .ni{margin-right:0}}
 .main-nav a.tr-live{display:inline-flex;align-items:center;gap:4px;color:var(--brand-text);border:1px solid rgba(202,158,62,.42);background:rgba(250,204,21,.10);padding:5px 7px}
@@ -720,19 +719,6 @@ select.dlang{appearance:none;-webkit-appearance:none;padding-right:22px;backgrou
 /* ETF long name under the big ticker */
 .card-subname{margin:2px 0 0;font-size:12px;color:var(--quiet);font-weight:600;line-height:1.35;overflow-wrap:anywhere}
 
-/* ---------- Mobile header fit: brand + [주식 티어 ↗] pill + language switch in one row (≤420px) ---------- */
-@media (max-width:420px){
-  .top-row{gap:5px}
-  .brand{gap:5px}
-  .brand-mark{width:23px;height:23px}
-  .wordmark{gap:3px}
-  .wordmark .wm-main{font-size:14.5px}
-  .wordmark .wm-global{font-size:8px;padding:2px 3px 1px 4px}
-  .brand-switch{height:23px;padding:0 6px 0 7px;font-size:10px;gap:1px}
-  .brand-switch .ar{font-size:9.5px}
-  .lang-switch{padding:1px;gap:1px}
-  .lang-switch button{height:24px;min-width:24px;padding:0 3px;font-size:10px}
-}
 
 /* ---------- Theme toggle (☀️ / 🌙 · shared localStorage stg_theme with the main site) ---------- */
 .theme-toggle{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:999px;border:1px solid var(--line);background:var(--panel);font-size:14.5px;line-height:1;cursor:pointer;padding:0;transition:border-color .12s,background .12s,transform .08s}
@@ -923,3 +909,20 @@ html[data-theme="dark"] .ext-pill:hover,html[data-theme="dark"] .ext-pill:focus-
 .prerender .pr-table td:last-child{white-space:normal}
 .prerender .tr-row{font-size:12.5px;padding:5px 0;border-bottom:1px solid var(--line)}
 .prerender .pr-more{margin-top:12px;font-size:12.5px}
+
+/* ---------- Mobile 1-line header (360~600px): 로고 · 📡 시황 · EN KO JA ZH ID · ☀️/🌙 한 줄 ---------- */
+@media (max-width:600px){
+  .top-row{flex-wrap:nowrap;gap:3px;min-height:22px}
+  .top-row .brand{gap:3px;min-width:0}
+  .top-row .brand-mark{width:20px;height:20px}
+  .top-row .brand .site{display:none}
+  .top-row .wordmark{gap:2px}
+  .top-row .wordmark .wm-main{font-size:12.5px;letter-spacing:-.05em}
+  .top-row .wordmark .wm-global{font-size:7px;letter-spacing:.06em;padding:1px 3px 1px 3px}
+  .top-row .brand-switch{margin-left:0;height:22px;padding:0 5px 0 5px;font-size:9.5px;gap:1px;letter-spacing:-.02em}
+  .top-row .brand-switch .ar{font-size:8.5px}
+  .top-row .lang-switch{margin-left:auto;padding:1px;gap:0}
+  .top-row .lang-switch button{height:22px;min-width:17px;padding:0 2px;font-size:9.5px}
+  .top-row .theme-toggle{width:24px;height:24px;font-size:12px}
+  .top-row .theme-toggle .tt-ico{font-size:12px}
+}
