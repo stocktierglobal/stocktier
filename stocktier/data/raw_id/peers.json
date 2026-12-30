@@ -1,8 +1,8 @@
 {
  "source": "Yahoo Finance quoteSummary (trailingPE, priceToBook, marketCap)",
  "method": "시총 가중 조화평균 Σcap / Σ(cap/지표), 양수 값만",
- "universe_per_avg": 9.2949,
- "universe_pbr_avg": 1.7222,
+ "universe_per_avg": 9.3473,
+ "universe_pbr_avg": 1.7327,
  "sectors": {
   "Basic Materials": {
    "name": "Basic Materials",
@@ -18,8 +18,8 @@
     "SMGR.JK",
     "INTP.JK"
    ],
-   "per_avg": 12.0739,
-   "pbr_avg": 3.1856,
+   "per_avg": 12.1942,
+   "pbr_avg": 3.2173,
    "basis": "섹터 구성 종목 시총 가중 조화평균"
   },
   "Communication Services": {
@@ -32,8 +32,8 @@
     "EMTK.JK",
     "FILM.JK"
    ],
-   "per_avg": 11.8235,
-   "pbr_avg": 1.3496,
+   "per_avg": 11.8017,
+   "pbr_avg": 1.3473,
    "basis": "섹터 구성 종목 시총 가중 조화평균"
   },
   "Consumer Cyclical": {
@@ -42,8 +42,8 @@
    "members": [
     "MAPI.JK"
    ],
-   "per_avg": 9.2949,
-   "pbr_avg": 1.7222,
+   "per_avg": 9.3473,
+   "pbr_avg": 1.7327,
    "basis": "구성 종목 2개 미만 → 인도네시아 전체 종목 평균으로 대체"
   },
   "Consumer Defensive": {
@@ -57,8 +57,8 @@
     "CPIN.JK",
     "AMRT.JK"
    ],
-   "per_avg": 8.4759,
-   "pbr_avg": 1.4636,
+   "per_avg": 8.4276,
+   "pbr_avg": 1.4576,
    "basis": "섹터 구성 종목 시총 가중 조화평균"
   },
   "Energy": {
@@ -70,8 +70,8 @@
     "DSSA.JK",
     "BYAN.JK"
    ],
-   "per_avg": 15.3127,
-   "pbr_avg": 15.3791,
+   "per_avg": 15.4547,
+   "pbr_avg": 15.5216,
    "basis": "섹터 구성 종목 시총 가중 조화평균"
   },
   "Financial Services": {
@@ -85,8 +85,8 @@
     "BBTN.JK",
     "BRIS.JK"
    ],
-   "per_avg": 7.9217,
-   "pbr_avg": 1.484,
+   "per_avg": 7.9724,
+   "pbr_avg": 1.4946,
    "basis": "섹터 구성 종목 시총 가중 조화평균"
   },
   "Healthcare": {
@@ -97,8 +97,8 @@
     "MIKA.JK",
     "HEAL.JK"
    ],
-   "per_avg": 11.0805,
-   "pbr_avg": 1.6048,
+   "per_avg": 11.2679,
+   "pbr_avg": 1.6319,
    "basis": "섹터 구성 종목 시총 가중 조화평균"
   },
   "Industrials": {
@@ -108,8 +108,8 @@
     "JSMR.JK",
     "ASII.JK"
    ],
-   "per_avg": 7.2074,
-   "pbr_avg": 0.8671,
+   "per_avg": 7.2482,
+   "pbr_avg": 0.872,
    "basis": "섹터 구성 종목 시총 가중 조화평균"
   },
   "Technology": {
@@ -118,8 +118,8 @@
    "members": [
     "GOTO.JK"
    ],
-   "per_avg": 9.2949,
-   "pbr_avg": 1.7222,
+   "per_avg": 9.3473,
+   "pbr_avg": 1.7327,
    "basis": "구성 종목 2개 미만 → 인도네시아 전체 종목 평균으로 대체"
   },
   "Utilities": {
@@ -128,8 +128,8 @@
    "members": [
     "PGEO.JK"
    ],
-   "per_avg": 9.2949,
-   "pbr_avg": 1.7222,
+   "per_avg": 9.3473,
+   "pbr_avg": 1.7327,
    "basis": "구성 종목 2개 미만 → 인도네시아 전체 종목 평균으로 대체"
   }
  }

@@ -47,9 +47,9 @@
    "instrumentType": "EQUITY",
    "longName": "PT Bank Central Asia Tbk",
    "bars": 240,
-   "first": "20251229",
-   "last": "20261229",
-   "price": 5975.0
+   "first": "20251230",
+   "last": "20261230",
+   "price": 6000.0
   },
   "BBRI.JK": {
    "exchange": "Jakarta",
@@ -57,9 +57,9 @@
    "instrumentType": "EQUITY",
    "longName": "PT Bank Rakyat Indonesia (Persero) Tbk",
    "bars": 240,
-   "first": "20251229",
-   "last": "20261229",
-   "price": 3030.0
+   "first": "20251230",
+   "last": "20261230",
+   "price": 3050.0
   },
   "BMRI.JK": {
    "exchange": "Jakarta",
@@ -67,9 +67,9 @@
    "instrumentType": "EQUITY",
    "longName": "PT Bank Mandiri (Persero) Tbk",
    "bars": 240,
-   "first": "20251229",
-   "last": "20261229",
-   "price": 3990.0
+   "first": "20251230",
+   "last": "20261230",
+   "price": 4030.0
   },
   "BBNI.JK": {
    "exchange": "Jakarta",
@@ -77,8 +77,8 @@
    "instrumentType": "EQUITY",
    "longName": "PT Bank Negara Indonesia (Persero) Tbk",
    "bars": 240,
-   "first": "20251229",
-   "last": "20261229",
+   "first": "20251230",
+   "last": "20261230",
    "price": 3300.0
   },
   "BBTN.JK": {
@@ -87,9 +87,9 @@
    "instrumentType": "EQUITY",
    "longName": "PT Bank Tabungan Negara (Persero) Tbk",
    "bars": 240,
-   "first": "20251229",
-   "last": "20261229",
-   "price": 895.0
+   "first": "20251230",
+   "last": "20261230",
+   "price": 905.0
   },
   "BRIS.JK": {
    "exchange": "Jakarta",
@@ -97,9 +97,9 @@
    "instrumentType": "EQUITY",
    "longName": "PT Bank Syariah Indonesia Tbk",
    "bars": 240,
-   "first": "20251229",
-   "last": "20261229",
-   "price": 1055.0
+   "first": "20251230",
+   "last": "20261230",
+   "price": 1060.0
   },
   "TLKM.JK": {
    "exchange": "Jakarta",
@@ -107,9 +107,9 @@
    "instrumentType": "EQUITY",
    "longName": "Perusahaan Perseroan (Persero) PT Telekomunikasi Indonesia Tbk",
    "bars": 240,
-   "first": "20251229",
-   "last": "20261229",
-   "price": 2180.0
+   "first": "20251230",
+   "last": "20261230",
+   "price": 2160.0
   },
   "ISAT.JK": {
    "exchange": "Jakarta",
@@ -117,9 +117,9 @@
    "instrumentType": "EQUITY",
    "longName": "PT Indosat Tbk",
    "bars": 240,
-   "first": "20251229",
-   "last": "20261229",
-   "price": 1380.0
+   "first": "20251230",
+   "last": "20261230",
+   "price": 1390.0
   },
   "EXCL.JK": {
    "exchange": "Jakarta",
@@ -127,9 +127,9 @@
    "instrumentType": "EQUITY",
    "longName": "PT XLSMART Telecom Sejahtera Tbk",
    "bars": 240,
-   "first": "20251229",
-   "last": "20261229",
-   "price": 1860.0
+   "first": "20251230",
+   "last": "20261230",
+   "price": 1875.0
   },
   "GOTO.JK": {
    "exchange": "Jakarta",
@@ -137,9 +137,9 @@
    "instrumentType": "EQUITY",
    "longName": "PT GoTo Gojek Tokopedia Tbk",
    "bars": 240,
-   "first": "20251229",
-   "last": "20261229",
-   "price": 25.0
+   "first": "20251230",
+   "last": "20261230",
+   "price": 24.0
   },
   "EMTK.JK": {
    "exchange": "Jakarta",
@@ -147,9 +147,9 @@
    "instrumentType": "EQUITY",
    "longName": "PT Elang Mahkota Teknologi Tbk",
    "bars": 240,
-   "first": "20251229",
-   "last": "20261229",
-   "price": 228.0
+   "first": "20251230",
+   "last": "20261230",
+   "price": 226.0
   },
   "TPIA.JK": {
    "exchange": "Jakarta",
@@ -157,9 +157,9 @@
    "instrumentType": "EQUITY",
    "longName": "PT Chandra Asri Pacific Tbk",
    "bars": 240,
-   "first": "20251229",
-   "last": "20261229",
-   "price": 1225.0
+   "first": "20251230",
+   "last": "20261230",
+   "price": 1375.0
   },
   "BRPT.JK": {
    "exchange": "Jakarta",
@@ -167,9 +167,9 @@
    "instrumentType": "EQUITY",
    "longName": "PT Barito Pacific Tbk",
    "bars": 240,
-   "first": "20251229",
-   "last": "20261229",
-   "price": 650.0
+   "first": "20251230",
+   "last": "20261230",
+   "price": 665.0
   },
   "ADMR.JK": {
    "exchange": "Jakarta",
@@ -177,9 +177,9 @@
    "instrumentType": "EQUITY",
    "longName": "PT Alamtri Minerals Indonesia Tbk",
    "bars": 240,
-   "first": "20251229",
-   "last": "20261229",
-   "price": 955.0
+   "first": "20251230",
+   "last": "20261230",
+   "price": 965.0
   },
   "PTBA.JK": {
    "exchange": "Jakarta",
@@ -187,9 +187,9 @@
    "instrumentType": "EQUITY",
    "longName": "PT Bukit Asam (Persero) Tbk",
    "bars": 240,
-   "first": "20251229",
-   "last": "20261229",
-   "price": 2740.0
+   "first": "20251230",
+   "last": "20261230",
+   "price": 2780.0
   },
   "ITMG.JK": {
    "exchange": "Jakarta",
@@ -197,9 +197,9 @@
    "instrumentType": "EQUITY",
    "longName": "PT Indo Tambangraya Megah Tbk",
    "bars": 240,
-   "first": "20251229",
-   "last": "20261229",
-   "price": 24100.0
+   "first": "20251230",
+   "last": "20261230",
+   "price": 24775.0
   },
   "UNTR.JK": {
    "exchange": "Jakarta",
@@ -207,9 +207,9 @@
    "instrumentType": "EQUITY",
    "longName": "PT United Tractors Tbk",
    "bars": 240,
-   "first": "20251229",
-   "last": "20261229",
-   "price": 23975.0
+   "first": "20251230",
+   "last": "20261230",
+   "price": 23750.0
   },
   "AMMN.JK": {
    "exchange": "Jakarta",
@@ -217,9 +217,9 @@
    "instrumentType": "EQUITY",
    "longName": "PT Amman Mineral Internasional Tbk",
    "bars": 240,
-   "first": "20251229",
-   "last": "20261229",
-   "price": 3330.0
+   "first": "20251230",
+   "last": "20261230",
+   "price": 3210.0
   },
   "INCO.JK": {
    "exchange": "Jakarta",
@@ -227,9 +227,9 @@
    "instrumentType": "EQUITY",
    "longName": "PT Vale Indonesia Tbk",
    "bars": 240,
-   "first": "20251229",
-   "last": "20261229",
-   "price": 3450.0
+   "first": "20251230",
+   "last": "20261230",
+   "price": 3580.0
   },
   "ANTM.JK": {
    "exchange": "Jakarta",
@@ -237,9 +237,9 @@
    "instrumentType": "EQUITY",
    "longName": "PT Antam (Persero) Tbk",
    "bars": 240,
-   "first": "20251229",
-   "last": "20261229",
-   "price": 2470.0
+   "first": "20251230",
+   "last": "20261230",
+   "price": 2480.0
   },
   "PGEO.JK": {
    "exchange": "Jakarta",
@@ -247,9 +247,9 @@
    "instrumentType": "EQUITY",
    "longName": "PT Pertamina Geothermal Energy Tbk",
    "bars": 240,
-   "first": "20251229",
-   "last": "20261229",
-   "price": 795.0
+   "first": "20251230",
+   "last": "20261230",
+   "price": 785.0
   },
   "UNVR.JK": {
    "exchange": "Jakarta",
@@ -257,9 +257,9 @@
    "instrumentType": "EQUITY",
    "longName": "PT Unilever Indonesia Tbk",
    "bars": 240,
-   "first": "20251229",
-   "last": "20261229",
-   "price": 1430.0
+   "first": "20251230",
+   "last": "20261230",
+   "price": 1410.0
   },
   "ICBP.JK": {
    "exchange": "Jakarta",
@@ -267,9 +267,9 @@
    "instrumentType": "EQUITY",
    "longName": "PT Indofood CBP Sukses Makmur Tbk",
    "bars": 240,
-   "first": "20251229",
-   "last": "20261229",
-   "price": 7000.0
+   "first": "20251230",
+   "last": "20261230",
+   "price": 7025.0
   },
   "INDF.JK": {
    "exchange": "Jakarta",
@@ -277,9 +277,9 @@
    "instrumentType": "EQUITY",
    "longName": "PT Indofood Sukses Makmur Tbk",
    "bars": 240,
-   "first": "20251229",
-   "last": "20261229",
-   "price": 7275.0
+   "first": "20251230",
+   "last": "20261230",
+   "price": 7225.0
   },
   "MYOR.JK": {
    "exchange": "Jakarta",
@@ -287,9 +287,9 @@
    "instrumentType": "EQUITY",
    "longName": "PT Mayora Indah Tbk",
    "bars": 240,
-   "first": "20251229",
-   "last": "20261229",
-   "price": 1495.0
+   "first": "20251230",
+   "last": "20261230",
+   "price": 1500.0
   },
   "KLBF.JK": {
    "exchange": "Jakarta",
@@ -297,9 +297,9 @@
    "instrumentType": "EQUITY",
    "longName": "PT Kalbe Farma Tbk.",
    "bars": 240,
-   "first": "20251229",
-   "last": "20261229",
-   "price": 780.0
+   "first": "20251230",
+   "last": "20261230",
+   "price": 785.0
   },
   "CPIN.JK": {
    "exchange": "Jakarta",
@@ -307,9 +307,9 @@
    "instrumentType": "EQUITY",
    "longName": "PT Charoen Pokphand Indonesia Tbk",
    "bars": 240,
-   "first": "20251229",
-   "last": "20261229",
-   "price": 2140.0
+   "first": "20251230",
+   "last": "20261230",
+   "price": 2130.0
   },
   "AMRT.JK": {
    "exchange": "Jakarta",
@@ -317,9 +317,9 @@
    "instrumentType": "EQUITY",
    "longName": "PT Sumber Alfaria Trijaya Tbk",
    "bars": 240,
-   "first": "20251229",
-   "last": "20261229",
-   "price": 1055.0
+   "first": "20251230",
+   "last": "20261230",
+   "price": 1045.0
   },
   "MAPI.JK": {
    "exchange": "Jakarta",
@@ -327,9 +327,9 @@
    "instrumentType": "EQUITY",
    "longName": "PT. Mitra Adiperkasa Tbk",
    "bars": 240,
-   "first": "20251229",
-   "last": "20261229",
-   "price": 900.0
+   "first": "20251230",
+   "last": "20261230",
+   "price": 905.0
   },
   "MIKA.JK": {
    "exchange": "Jakarta",
@@ -337,9 +337,9 @@
    "instrumentType": "EQUITY",
    "longName": "PT Mitra Keluarga Karyasehat Tbk",
    "bars": 240,
-   "first": "20251229",
-   "last": "20261229",
-   "price": 1410.0
+   "first": "20251230",
+   "last": "20261230",
+   "price": 1465.0
   },
   "HEAL.JK": {
    "exchange": "Jakarta",
@@ -347,9 +347,9 @@
    "instrumentType": "EQUITY",
    "longName": "PT Medikaloka Hermina Tbk",
    "bars": 240,
-   "first": "20251229",
-   "last": "20261229",
-   "price": 446.0
+   "first": "20251230",
+   "last": "20261230",
+   "price": 454.0
   },
   "SMGR.JK": {
    "exchange": "Jakarta",
@@ -357,8 +357,8 @@
    "instrumentType": "EQUITY",
    "longName": "PT Semen Indonesia (Persero) Tbk",
    "bars": 240,
-   "first": "20251229",
-   "last": "20261229",
+   "first": "20251230",
+   "last": "20261230",
    "price": 1365.0
   },
   "INTP.JK": {
@@ -367,9 +367,9 @@
    "instrumentType": "EQUITY",
    "longName": "PT Indocement Tunggal Prakarsa Tbk",
    "bars": 240,
-   "first": "20251229",
-   "last": "20261229",
-   "price": 5875.0
+   "first": "20251230",
+   "last": "20261230",
+   "price": 5900.0
   },
   "JSMR.JK": {
    "exchange": "Jakarta",
@@ -377,9 +377,9 @@
    "instrumentType": "EQUITY",
    "longName": "PT Jasa Marga (Persero) Tbk",
    "bars": 240,
-   "first": "20251229",
-   "last": "20261229",
-   "price": 2750.0
+   "first": "20251230",
+   "last": "20261230",
+   "price": 2800.0
   },
   "ASII.JK": {
    "exchange": "Jakarta",
@@ -387,9 +387,9 @@
    "instrumentType": "EQUITY",
    "longName": "PT Astra International Tbk",
    "bars": 240,
-   "first": "20251229",
-   "last": "20261229",
-   "price": 5525.0
+   "first": "20251230",
+   "last": "20261230",
+   "price": 5550.0
   },
   "DSSA.JK": {
    "exchange": "Jakarta",
@@ -397,9 +397,9 @@
    "instrumentType": "EQUITY",
    "longName": "PT Dian Swastatika Sentosa Tbk",
    "bars": 240,
-   "first": "20251229",
-   "last": "20261229",
-   "price": 480.0
+   "first": "20251230",
+   "last": "20261230",
+   "price": 486.0
   },
   "BYAN.JK": {
    "exchange": "Jakarta",
@@ -407,9 +407,9 @@
    "instrumentType": "EQUITY",
    "longName": "PT Bayan Resources Tbk.",
    "bars": 240,
-   "first": "20251229",
-   "last": "20261229",
-   "price": 8075.0
+   "first": "20251230",
+   "last": "20261230",
+   "price": 8100.0
   },
   "FILM.JK": {
    "exchange": "Jakarta",
@@ -417,9 +417,9 @@
    "instrumentType": "EQUITY",
    "longName": "PT.MD Entertainment Tbk",
    "bars": 240,
-   "first": "20251229",
-   "last": "20261229",
-   "price": 296.0
+   "first": "20251230",
+   "last": "20261230",
+   "price": 282.0
   },
   "^JKSE": {
    "exchange": "Jakarta",
@@ -427,9 +427,9 @@
    "instrumentType": "INDEX",
    "longName": "IDX COMPOSITE",
    "bars": 303,
-   "first": "20250929",
-   "last": "20261229",
-   "price": 5111.224
+   "first": "20250930",
+   "last": "20261230",
+   "price": 5142.949
   }
  },
  "tickers": {
@@ -439,8 +439,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 240,
-   "first_date": "2025-12-29",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-30",
+   "last_date": "2026-12-30",
    "benchmark": "^JKSE",
    "invert": false,
    "fundamentals": true
@@ -451,8 +451,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 240,
-   "first_date": "2025-12-29",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-30",
+   "last_date": "2026-12-30",
    "benchmark": "^JKSE",
    "invert": false,
    "fundamentals": true
@@ -463,8 +463,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 240,
-   "first_date": "2025-12-29",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-30",
+   "last_date": "2026-12-30",
    "benchmark": "^JKSE",
    "invert": false,
    "fundamentals": true
@@ -475,8 +475,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 240,
-   "first_date": "2025-12-29",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-30",
+   "last_date": "2026-12-30",
    "benchmark": "^JKSE",
    "invert": false,
    "fundamentals": true
@@ -487,8 +487,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 240,
-   "first_date": "2025-12-29",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-30",
+   "last_date": "2026-12-30",
    "benchmark": "^JKSE",
    "invert": false,
    "fundamentals": true
@@ -499,8 +499,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 240,
-   "first_date": "2025-12-29",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-30",
+   "last_date": "2026-12-30",
    "benchmark": "^JKSE",
    "invert": false,
    "fundamentals": true
@@ -511,8 +511,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 240,
-   "first_date": "2025-12-29",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-30",
+   "last_date": "2026-12-30",
    "benchmark": "^JKSE",
    "invert": false,
    "fundamentals": true
@@ -523,8 +523,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 240,
-   "first_date": "2025-12-29",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-30",
+   "last_date": "2026-12-30",
    "benchmark": "^JKSE",
    "invert": false,
    "fundamentals": true
@@ -535,8 +535,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 240,
-   "first_date": "2025-12-29",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-30",
+   "last_date": "2026-12-30",
    "benchmark": "^JKSE",
    "invert": false,
    "fundamentals": true
@@ -547,8 +547,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 240,
-   "first_date": "2025-12-29",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-30",
+   "last_date": "2026-12-30",
    "benchmark": "^JKSE",
    "invert": false,
    "fundamentals": true
@@ -559,8 +559,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 240,
-   "first_date": "2025-12-29",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-30",
+   "last_date": "2026-12-30",
    "benchmark": "^JKSE",
    "invert": false,
    "fundamentals": true
@@ -571,8 +571,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 240,
-   "first_date": "2025-12-29",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-30",
+   "last_date": "2026-12-30",
    "benchmark": "^JKSE",
    "invert": false,
    "fundamentals": true
@@ -583,8 +583,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 240,
-   "first_date": "2025-12-29",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-30",
+   "last_date": "2026-12-30",
    "benchmark": "^JKSE",
    "invert": false,
    "fundamentals": true
@@ -595,8 +595,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 240,
-   "first_date": "2025-12-29",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-30",
+   "last_date": "2026-12-30",
    "benchmark": "^JKSE",
    "invert": false,
    "fundamentals": true
@@ -607,8 +607,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 240,
-   "first_date": "2025-12-29",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-30",
+   "last_date": "2026-12-30",
    "benchmark": "^JKSE",
    "invert": false,
    "fundamentals": true
@@ -619,8 +619,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 240,
-   "first_date": "2025-12-29",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-30",
+   "last_date": "2026-12-30",
    "benchmark": "^JKSE",
    "invert": false,
    "fundamentals": true
@@ -631,8 +631,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 240,
-   "first_date": "2025-12-29",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-30",
+   "last_date": "2026-12-30",
    "benchmark": "^JKSE",
    "invert": false,
    "fundamentals": true
@@ -643,8 +643,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 240,
-   "first_date": "2025-12-29",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-30",
+   "last_date": "2026-12-30",
    "benchmark": "^JKSE",
    "invert": false,
    "fundamentals": true
@@ -655,8 +655,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 240,
-   "first_date": "2025-12-29",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-30",
+   "last_date": "2026-12-30",
    "benchmark": "^JKSE",
    "invert": false,
    "fundamentals": true
@@ -667,8 +667,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 240,
-   "first_date": "2025-12-29",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-30",
+   "last_date": "2026-12-30",
    "benchmark": "^JKSE",
    "invert": false,
    "fundamentals": true
@@ -679,8 +679,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 240,
-   "first_date": "2025-12-29",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-30",
+   "last_date": "2026-12-30",
    "benchmark": "^JKSE",
    "invert": false,
    "fundamentals": true
@@ -691,8 +691,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 240,
-   "first_date": "2025-12-29",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-30",
+   "last_date": "2026-12-30",
    "benchmark": "^JKSE",
    "invert": false,
    "fundamentals": true
@@ -703,8 +703,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 240,
-   "first_date": "2025-12-29",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-30",
+   "last_date": "2026-12-30",
    "benchmark": "^JKSE",
    "invert": false,
    "fundamentals": true
@@ -715,8 +715,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 240,
-   "first_date": "2025-12-29",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-30",
+   "last_date": "2026-12-30",
    "benchmark": "^JKSE",
    "invert": false,
    "fundamentals": true
@@ -727,8 +727,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 240,
-   "first_date": "2025-12-29",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-30",
+   "last_date": "2026-12-30",
    "benchmark": "^JKSE",
    "invert": false,
    "fundamentals": true
@@ -739,8 +739,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 240,
-   "first_date": "2025-12-29",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-30",
+   "last_date": "2026-12-30",
    "benchmark": "^JKSE",
    "invert": false,
    "fundamentals": true
@@ -751,8 +751,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 240,
-   "first_date": "2025-12-29",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-30",
+   "last_date": "2026-12-30",
    "benchmark": "^JKSE",
    "invert": false,
    "fundamentals": true
@@ -763,8 +763,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 240,
-   "first_date": "2025-12-29",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-30",
+   "last_date": "2026-12-30",
    "benchmark": "^JKSE",
    "invert": false,
    "fundamentals": true
@@ -775,8 +775,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 240,
-   "first_date": "2025-12-29",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-30",
+   "last_date": "2026-12-30",
    "benchmark": "^JKSE",
    "invert": false,
    "fundamentals": true
@@ -787,8 +787,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 240,
-   "first_date": "2025-12-29",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-30",
+   "last_date": "2026-12-30",
    "benchmark": "^JKSE",
    "invert": false,
    "fundamentals": true
@@ -799,8 +799,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 240,
-   "first_date": "2025-12-29",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-30",
+   "last_date": "2026-12-30",
    "benchmark": "^JKSE",
    "invert": false,
    "fundamentals": true
@@ -811,8 +811,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 240,
-   "first_date": "2025-12-29",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-30",
+   "last_date": "2026-12-30",
    "benchmark": "^JKSE",
    "invert": false,
    "fundamentals": true
@@ -823,8 +823,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 240,
-   "first_date": "2025-12-29",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-30",
+   "last_date": "2026-12-30",
    "benchmark": "^JKSE",
    "invert": false,
    "fundamentals": true
@@ -835,8 +835,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 240,
-   "first_date": "2025-12-29",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-30",
+   "last_date": "2026-12-30",
    "benchmark": "^JKSE",
    "invert": false,
    "fundamentals": true
@@ -847,8 +847,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 240,
-   "first_date": "2025-12-29",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-30",
+   "last_date": "2026-12-30",
    "benchmark": "^JKSE",
    "invert": false,
    "fundamentals": true
@@ -859,8 +859,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 240,
-   "first_date": "2025-12-29",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-30",
+   "last_date": "2026-12-30",
    "benchmark": "^JKSE",
    "invert": false,
    "fundamentals": true
@@ -871,8 +871,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 240,
-   "first_date": "2025-12-29",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-30",
+   "last_date": "2026-12-30",
    "benchmark": "^JKSE",
    "invert": false,
    "fundamentals": true
@@ -883,8 +883,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 240,
-   "first_date": "2025-12-29",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-30",
+   "last_date": "2026-12-30",
    "benchmark": "^JKSE",
    "invert": false,
    "fundamentals": true
