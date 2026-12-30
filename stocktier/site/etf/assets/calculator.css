@@ -164,3 +164,6 @@ html[data-theme="dark"] .inp-wrap input:focus{box-shadow:0 0 0 3px rgba(96,165,2
 
 /* PC: the swipe-the-table mobile hint is screen-reader/DOM only above phone widths */
 @media(min-width:641px){ .g-hint{display:none !important} }
+
+/* 헤더(.top)는 .calc-wrap 밖(body 직속) — 본문과 같은 좌우 여백·최대폭을 맞춰 🌙 버튼이 화면 끝에 붙지 않게 */
+body > .top{max-width:1180px;margin:0 auto;padding-left:16px;padding-right:16px}

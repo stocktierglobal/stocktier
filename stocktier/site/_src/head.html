@@ -125,27 +125,39 @@
   .main-nav a.tr-live { display: inline-flex; align-items: center; gap: 5px; color: #FDE68A; border: 1px solid rgba(250, 204, 21, .42); background: rgba(250, 204, 21, .07); padding: 4px 8px; }
   .main-nav a.tr-live:hover { color: #FFF3C4; background: rgba(250, 204, 21, .13); border-color: rgba(250, 204, 21, .62); }
   .main-nav a.tr-live[aria-current="page"] { color: #FDE047; background: rgba(250, 204, 21, .15); border-color: rgba(250, 204, 21, .7); }
+  /* 상단 내비 5개 항목 가로 균등 배치 — 데스크톱은 5칸 동일 폭(flex:1 1 0), ≤760px는 space-between 으로 남는 공간 없이 가로 전체에 고르게 */
+  .main-nav > a { flex: 1 1 0; min-width: 0; display: inline-flex; align-items: center; justify-content: center; gap: 3px; text-align: center; padding: 5px 4px; }
+  .main-nav > .nav-more { flex: 1 1 0; min-width: 0; }
+  .main-nav .nav-more-btn { width: 100%; justify-content: center; }
+  @media (max-width: 760px) {
+    .main-nav { justify-content: space-between; gap: 2px; width: 100%; }
+    .main-nav > a, .main-nav > .nav-more { flex: 0 1 auto; }
+    .main-nav .nav-more-btn { width: auto; }
+  }
   .main-nav .tr-live-badge { display: inline-flex; align-items: center; gap: 3px; font-size: 8.5px; font-weight: 900; letter-spacing: .06em; color: #FACC15; line-height: 1; padding: 2px 4px; border-radius: 999px; background: rgba(250, 204, 21, .13); }
   .main-nav .tr-live-badge i { width: 5px; height: 5px; border-radius: 50%; background: #22C55E; box-shadow: 0 0 6px rgba(34, 197, 94, .9); animation: tr-live-pulse 1.8s ease-in-out infinite; }
   @keyframes tr-live-pulse { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
   @media (prefers-reduced-motion: reduce) { .main-nav .tr-live-badge i { animation: none; } }
   @media (max-width: 420px) { .main-nav a.tr-live { padding: 4px 6px; gap: 4px; } }
   @media (min-width: 760px) { .main-nav { margin-top: 3px; } .main-nav a { font-size: 12.5px; padding: 6px 12px; } .nav-more-btn { font-size: 12.5px; padding: 6px 12px; } }
-  @media (max-width: 520px) {
+  @media (max-width: 600px) {
     .top-row { flex-wrap: wrap; row-gap: 6px; }
-    .top-row .brand { order: 1; }
-    .top-row .brand-switch { order: 2; }
-    .top-row .lang-switch { order: 3; margin-left: auto; }
-    .top-row .theme-toggle { order: 4; }
+    .top-row::after { content: ""; order: 3; flex: 0 0 100%; height: 0; margin: -3px 0; }
+    .top-row .brand { order: 1; min-width: 0; }
+    .top-row .brand-switch { order: 2; margin-left: auto; }
+    .top-row .lang-switch { order: 4; margin-left: auto; }
+    .top-row .theme-toggle { order: 5; flex: 0 0 auto; }
   }
-  @media (max-width: 420px) { .main-nav { gap: 2px; } .main-nav a { font-size: 9.5px; padding: 4px 3px; letter-spacing: -0.02em; } .nav-more { padding-left: 5px; } }
+  @media (max-width: 560px) { .main-nav { gap: 2px; } .main-nav a, .main-nav .nav-more-btn { font-size: 10.5px; padding: 4px 4px; } .main-nav > a.tr-live { padding: 4px 5px; gap: 3px; } .main-nav .tr-live-badge { display: none; } }
+  @media (max-width: 420px) { .main-nav { gap: 2px; } .main-nav a { font-size: 9.5px; padding: 4px 3px; letter-spacing: -0.02em; } }
   @media (max-width: 420px) { .main-nav .tr-live-badge { display: none; } }
-  @media (max-width: 360px) { .main-nav a { font-size: 9.5px; padding: 4px 2px; } .main-nav { gap: 2px; } }
+  @media (max-width: 420px) { .main-nav .ni { margin-right: 0; } .main-nav .nm-ar { font-size: 9px; margin-left: 0; } .main-nav > a.tr-live { padding: 4px 3px; gap: 2px; } .main-nav .nav-more-btn { padding: 4px 3px; font-size: 9.5px; } }
+  @media (max-width: 360px) { .main-nav a, .main-nav .nav-more-btn { font-size: 9px; padding: 4px 1px; letter-spacing: -0.03em; } .main-nav { gap: 1px; } }
   /* 상단 메뉴 다이어트 — More ▾ 드롭다운 (핵심 4개 옆, 나머지 5개는 여기와 푸터에 일반 <a href> 로 존재) */
   .main-nav { position: relative; }
   .main-nav:has(.nav-more[open]) { overflow: visible; }
-  .nav-more { position: relative; flex: 0 0 auto; margin-left: auto; padding-left: 12px; border-left: 1px solid var(--line); }
-  .nav-more-btn { list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 3px; color: var(--quiet); font-size: 12px; font-weight: 800; padding: 5px 10px; border-radius: 999px; white-space: nowrap; user-select: none; border: 1px solid var(--line); background: var(--panel); transition: color .12s, background .12s, border-color .12s; }
+  .nav-more { position: relative; flex: 1 1 0; min-width: 0; margin-left: 0; padding-left: 0; border-left: 0; display: flex; justify-content: center; }
+  .nav-more-btn { list-style: none; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; width: 100%; gap: 3px; color: var(--quiet); font-size: 12px; font-weight: 800; padding: 5px 10px; border-radius: 999px; white-space: nowrap; user-select: none; border: 1px solid var(--line); background: var(--panel); transition: color .12s, background .12s, border-color .12s; }
   .nav-more-btn::-webkit-details-marker { display: none; }
   .nav-more-btn:hover, .nav-more[open] .nav-more-btn { color: var(--text); background: var(--panel-2); border-color: var(--line-strong); }
   .nav-more-btn .nm-caret { font-size: 10px; color: var(--brand); line-height: 1; }
@@ -154,8 +166,8 @@
   .main-nav .nav-more-menu a:hover, .main-nav .nav-more-menu a:focus-visible { color: var(--text); background: var(--panel-2); }
   .main-nav .nav-more-menu a[aria-current="page"] { color: var(--brand); background: rgba(250, 204, 21, .09); }
   @media (max-width: 420px) { .nav-more-btn { font-size: 9.5px; padding: 4px 3px; } .nav-more-menu { min-width: 170px; } .main-nav .nav-more-menu a { font-size: 12px; padding: 7px 9px; } }
-  @media (max-width: 360px) { .nav-more-btn { font-size: 9.5px; padding: 4px 2px; } }
-  @media (max-width: 340px) { .main-nav { gap: 1px; } .main-nav a { font-size: 9px; padding: 4px 1px; letter-spacing: -0.03em; } .nav-more-btn { font-size: 9px; padding: 4px 1px; } .nav-more { padding-left: 4px; } .main-nav .ni { margin-right: 0; } }
+  @media (max-width: 360px) { .nav-more-btn { font-size: 9px; padding: 4px 1px; } }
+  @media (max-width: 340px) { .main-nav { gap: 1px; } .main-nav a, .nav-more-btn { font-size: 8.5px; padding: 4px 1px; letter-spacing: -0.03em; } .main-nav .ni { margin-right: 0; } }
   html[data-theme="light"] .nav-more-menu { box-shadow: 0 16px 38px -16px rgba(72, 58, 32, .35); }
   html[data-theme="light"] .main-nav .nav-more-menu a[aria-current="page"] { color: #8A5A06; background: rgba(250, 204, 21, .16); }
   .brand { display: flex; align-items: center; gap: 6px; min-width: 0; flex: 0 1 auto; }
