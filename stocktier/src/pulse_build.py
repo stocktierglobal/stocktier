@@ -834,7 +834,7 @@ def build_kr(snaps, intraday_kr, intraday_us, leaders, today):
     )
 
     # ---- 주도주 (연속 순매수) ----
-    leaders_block = build_kr_leaders(leaders)
+    leaders_block = build_kr_leaders(leaders, load_grades())
 
     return {
         "key": "kr",
@@ -857,7 +857,25 @@ def build_kr(snaps, intraday_kr, intraday_us, leaders, today):
     }
 
 
-def build_kr_leaders(leaders):
+def load_grades():
+    """스톡티어 현재 등급(S·A·B·C) — 주식(/kr/·/us/)은 global_latest.json, ETF(/etf/us/)는 etf/data/us_latest.json."""
+    out = {}
+    gl = load_json(os.path.join(SITE, "data", "global_latest.json"), {}) or {}
+    for mk in ("KR", "US"):
+        for s in ((gl.get("markets") or {}).get(mk) or {}).get("stocks") or []:
+            g = s.get("grade")
+            if g:
+                out[f"{mk}:{s.get('ticker')}"] = g
+    etf = load_json(os.path.join(SITE, "etf", "data", "us_latest.json"), {}) or {}
+    for s in etf.get("stocks") or []:
+        g = s.get("grade")
+        if g:
+            out[f"ETFUS:{s.get('ticker')}"] = g
+    return out
+
+
+def build_kr_leaders(leaders, grades=None):
+    grades = grades if grades is not None else load_grades()
     """KRX 연속 순매수 주도주 블록 (스톡티어 /kr/{code}/ 링크)."""
     items = (leaders or {}).get("items") or []
     asof = (leaders or {}).get("asof") or ""
@@ -873,6 +891,7 @@ def build_kr_leaders(leaders):
                                  "net_last_yuk": c.get("net_last_yuk")})
         out_items.append({
             "code": it.get("code"), "name": it.get("name"), "link": it.get("link") or f"/kr/{it.get('code')}/",
+            "grade": (grades or {}).get(f"KR:{it.get('code')}"),
             "classes": cls_list, "streak_max": it.get("streak_max"),
             "net_cum_yuk": it.get("net_cum_yuk"), "net_last_yuk": it.get("net_last_yuk"),
             "price": it.get("price"), "chg_pct": it.get("chg_pct"), "ret_period": it.get("ret_period"),
@@ -1154,6 +1173,7 @@ def build_us(snaps, intraday_us, today):
 
 
 def build_us_leaders(g):
+    grades = load_grades()
     secs = g.get("sectors") or []
     leaders = g.get("leaders") or []
     smap = {m["etf"]: m for m in (g.get("sector_leaders_map") or [])}
@@ -1173,6 +1193,7 @@ def build_us_leaders(g):
                 "ticker": s.get("ticker"),
                 "name": L(LEADER_EN.get(s.get("ticker"), s.get("ticker")), s.get("name") or s.get("ticker")),
                 "link": f"/us/{s.get('ticker')}/",
+                "grade": grades.get(f"US:{s.get('ticker')}"),
                 "chg_pct": s.get("chg_pct"), "rs5": s.get("rs5"), "rs20": s.get("rs20"),
                 "vol_ratio": s.get("vol_ratio"), "close": s.get("close"),
             })
@@ -1180,6 +1201,7 @@ def build_us_leaders(g):
             "etf": etf,
             "name": L(SECTOR_EN.get(etf, x.get("name") or etf), SECTOR_KO.get(etf, x.get("name") or etf)),
             "link": f"/etf/us/{etf}/",
+            "grade": grades.get(f"ETFUS:{etf}"),
             "chg_pct": x.get("chg_pct"), "rs5": x.get("rs5"), "rs20": x.get("rs20"),
             "vol_ratio": x.get("vol_ratio"), "ret5": x.get("ret5"), "ret20": x.get("ret20"),
             "leaders": le,
@@ -1598,6 +1620,8 @@ def static_panel_html(b, lang="en"):
         f'<span class="cap">Updated {esc(b.get("updated") or "")} {esc(b.get("cycle") or "")}</span></div>'
         f'<p class="comment-body">{esc(T(b["comment"]["body"], lang))}</p></section>'
         f'<section class="card leaders-card">{static_leaders_html(b, lang)}</section>'
+        f'<a class="cta-banner" href="https://stocktierglobal.com/" target="_blank" rel="noopener">'
+        f'🔍 Curious where your watchlist stocks rank today? → Open StockTier Global Tier Board ↗</a>'
         f'{static_evidence_html(b, lang)}'
         f'</section>'
     )

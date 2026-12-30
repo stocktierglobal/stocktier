@@ -37,6 +37,7 @@
       rule_main: 'All scenarios, ranges and figures on this page are quantitative references built from public market data and past statistics. They are not trading recommendations or investment advice, and past results do not guarantee future returns.',
       rule_warn: 'Investment caution', rule_warn2: "Markets can move against any scenario. Decisions and their consequences are the investor's own.",
       rule_src: 'Data: Naver Finance (indices · investor flows · program trading · FX · intraday series) · KRX Information Data System (KOSPI 200 night futures MDCSTAT12701 · investor net-buy rankings MDCSTAT02401) · Yahoo Finance (US indices · futures · macro · sector ETFs · stocks) · CNBC (US after-hours quotes). The 12-year (2015–2026) macro and flow backtest feeds the scenario score and expected band.',
+      cta_board: '🔍 Curious where your watchlist stocks rank today? → Open StockTier Global Tier Board ↗',
       nl_eyebrow: 'STOCKTIER DAILY', nl_title: 'Pre-market scenarios in your inbox every morning',
       nl_desc: 'Free daily digest of tier upgrades, downgrades and the pre-market board.',
       nl_btn: 'Subscribe free', nl_note: 'Delivered via Buttondown. Unsubscribe at any time.',
@@ -69,6 +70,7 @@
       rule_main: '이 페이지의 모든 시나리오·범위·수치는 공개 시세와 과거 통계로 계산한 정량적 참고 자료입니다. 매매 추천이나 투자 자문이 아니며, 과거 결과가 미래 수익을 보장하지 않습니다.',
       rule_warn: '투자주의', rule_warn2: '시장은 어떤 시나리오와도 반대로 움직일 수 있습니다. 투자 판단과 그 결과는 전적으로 투자자 본인의 책임입니다.',
       rule_src: '출처: 네이버 증권(지수·투자자 수급·프로그램 매매·환율·장중 시계열) · 한국거래소 정보데이터시스템(코스피200 야간선물 MDCSTAT12701 · 투자자별 순매수 상위종목 MDCSTAT02401) · Yahoo Finance(미국 지수·선물·매크로·섹터 ETF·종목) · CNBC(미국 시간외 시세). 12년(2015~2026) 매크로·수급 백테스트를 시나리오 점수와 예상 밴드에 반영했습니다.',
+      cta_board: '🔍 내 관심 종목의 현재 티어와 지지 참고대가 궁금하다면? → StockTier Global 티어보드 보기 ↗',
       nl_eyebrow: 'STOCKTIER DAILY', nl_title: '매일 아침 장전 시나리오를 메일로 받아보세요',
       nl_desc: '등급 변경과 장전 마켓보드를 무료로 요약해 보냅니다.',
       nl_btn: '무료 구독', nl_note: 'Buttondown 발송 · 언제든 구독 취소할 수 있습니다.',
@@ -101,6 +103,7 @@
       rule_main: 'このページのすべてのシナリオ・レンジ・数値は公開相場と過去統計から算出した定量的な参考資料です。売買推奨・目標価格・投資助言ではなく、過去の結果は将来の収益を保証しません。',
       rule_warn: '投資注意', rule_warn2: '市場はどのシナリオとも逆に動くことがあります。投資判断とその結果は投資家本人の責任です。',
       rule_src: '出典: Naver Finance（指数・投資者需給・プログラム売買・為替・時間帯系列） · KRX 情報データシステム（KOSPI200夜間先物 MDCSTAT12701 · 投資者別純買い上位 MDCSTAT02401） · Yahoo Finance（米国指数・先物・マクロ・セクターETF・個別株） · CNBC（米国時間外）。12年（2015–2026）バックテストをスコアと予想バンドに反映。',
+      cta_board: '🔍 ウォッチリスト銘柄の現在のティアとサポート参考帯を見る → StockTier Global ティアボードへ ↗',
       nl_eyebrow: 'STOCKTIER DAILY', nl_title: '毎朝、寄り前シナリオをメールで',
       nl_desc: '格付け変更と寄り前マーケットボードの無料ダイジェスト。',
       nl_btn: '無料購読', nl_note: 'Buttondown 配信 · いつでも解除できます。',
@@ -133,6 +136,7 @@
       rule_main: '本页所有情景、区间与数字均为基于公开行情与历史统计的量化参考资料，并非交易推荐、目标价或投资建议，过往结果不保证未来收益。',
       rule_warn: '投资注意', rule_warn2: '市场可能与任何情景相反运行。投资决策及其后果由投资者本人负责。',
       rule_src: '来源：Naver Finance（指数·投资者资金流·程序交易·汇率·分时序列） · KRX 信息数据系统（KOSPI200夜盘期货 MDCSTAT12701 · 投资者净买入排行 MDCSTAT02401） · Yahoo Finance（美国指数·期货·宏观·行业ETF·个股） · CNBC（美国盘后）。12年（2015–2026）回测已用于情景评分与预期区间。',
+      cta_board: '🔍 想看你关注的股票当前梯队与支撑参考区？→ 打开 StockTier Global 梯队看板 ↗',
       nl_eyebrow: 'STOCKTIER DAILY', nl_title: '每天早晨收到盘前情景邮件',
       nl_desc: '免费汇总评级变动与盘前市场看板。',
       nl_btn: '免费订阅', nl_note: 'Buttondown 推送 · 可随时退订。',
@@ -165,6 +169,7 @@
       rule_main: 'Semua skenario, rentang, dan angka di halaman ini adalah referensi kuantitatif dari data pasar publik dan statistik historis. Bukan rekomendasi transaksi, target harga, atau nasihat investasi, dan hasil masa lalu tidak menjamin imbal hasil mendatang.',
       rule_warn: 'Peringatan investasi', rule_warn2: 'Pasar dapat bergerak berlawanan dengan skenario apa pun. Keputusan dan konsekuensinya adalah tanggung jawab investor.',
       rule_src: 'Sumber: Naver Finance (indeks · arus investor · program trading · FX · seri intraday) · KRX Information Data System (futures malam KOSPI 200 MDCSTAT12701 · peringkat beli bersih investor MDCSTAT02401) · Yahoo Finance (indeks AS · futures · makro · ETF sektor · saham) · CNBC (kuotasi after-hours AS). Backtest 12 tahun (2015–2026) dipakai untuk skor skenario dan pita perkiraan.',
+      cta_board: '🔍 Ingin tahu peringkat tier dan level support saham pantauan Anda? → Buka Papan Tier StockTier Global ↗',
       nl_eyebrow: 'STOCKTIER DAILY', nl_title: 'Skenario pra-pembukaan di kotak masuk setiap pagi',
       nl_desc: 'Ringkasan harian gratis perubahan tier dan papan pra-pembukaan.',
       nl_btn: 'Berlangganan gratis', nl_note: 'Dikirim via Buttondown. Berhenti kapan saja.',
@@ -288,7 +293,8 @@
         var netTxt = lang === 'ko'
           ? (t(lang, 'net_buying') + ' ' + eokKo(it.net_cum_yuk) + ' (' + t(lang, 'last_day') + ' ' + eokKo(it.net_last_yuk) + ') · ' + t(lang, 'price') + ' ' + Math.round(it.price || 0).toLocaleString('ko-KR') + '원 (' + pct(it.chg_pct) + ')')
           : (t(lang, 'net_buying') + ' ' + eokEn(it.net_cum_yuk) + ' (' + t(lang, 'last_day') + ' ' + eokEn(it.net_last_yuk) + ') · ' + t(lang, 'price') + ' ' + Math.round(it.price || 0).toLocaleString('en-US') + ' (' + pct(it.chg_pct) + ')');
-        return '<div class="rec-row"><div class="rec-top"><div class="rec-name"><a href="' + esc(it.link) + '">' + esc(it.name) + '</a><span>' + esc(it.code) + '</span></div>' +
+        var gb = it.grade ? '<a class="gb g-' + esc(it.grade) + '" href="' + esc(it.link) + '" title="StockTier tier ' + esc(it.grade) + '">' + esc(it.grade) + '</a> ' : '';
+        return '<div class="rec-row"><div class="rec-top"><div class="rec-name">' + gb + '<a href="' + esc(it.link) + '">' + esc(it.name) + '</a><span>' + esc(it.code) + '</span></div>' +
           '<div class="rec-px"><span class="' + signCls(ret) + '">' + esc(pct(ret)) + '</span></div></div>' +
           '<div class="rec-meta">' + esc(t(lang, 'period_return')) + ' ' + esc(pct(ret)) + ' · ' + esc(netTxt) + '</div>' +
           '<div class="rec-badges">' + badges + '</div></div>';
@@ -299,9 +305,11 @@
     }
     var srows = (ld.sectors || []).map(function (s) {
       var le = (s.leaders || []).map(function (x) {
-        return '<a href="' + esc(x.link) + '">' + esc(x.ticker) + '</a> <span class="' + signCls(x.chg_pct) + '">' + esc(pct(x.chg_pct)) + '</span>';
+        var gb = x.grade ? '<a class="gb g-' + esc(x.grade) + '" href="' + esc(x.link) + '" title="StockTier tier ' + esc(x.grade) + '">' + esc(x.grade) + '</a> ' : '';
+        return gb + '<a href="' + esc(x.link) + '">' + esc(x.ticker) + '</a> <span class="' + signCls(x.chg_pct) + '">' + esc(pct(x.chg_pct)) + '</span>';
       }).join(' · ');
-      return '<div class="srow"><div class="srow-top"><a class="setf" href="' + esc(s.link) + '">' + esc(s.etf) + '</a>' +
+      var sg = s.grade ? '<a class="gb g-' + esc(s.grade) + '" href="' + esc(s.link) + '" title="StockTier ETF tier ' + esc(s.grade) + '">' + esc(s.grade) + '</a> ' : '';
+      return '<div class="srow"><div class="srow-top">' + sg + '<a class="setf" href="' + esc(s.link) + '">' + esc(s.etf) + '</a>' +
         '<span class="snm">' + esc(tr(s.name, lang)) + '</span>' +
         '<span class="schg ' + signCls(s.chg_pct) + '">' + esc(pct(s.chg_pct)) + '</span></div>' +
         '<div class="smeta">RS 5d <b class="' + signCls(s.rs5) + '">' + esc(pct(s.rs5)) + '</b> · RS 20d <b class="' + signCls(s.rs20) + '">' + esc(pct(s.rs20)) + '</b> · Vol ×' + (s.vol_ratio === null || s.vol_ratio === undefined ? '—' : Number(s.vol_ratio).toFixed(2)) + '</div>' +
@@ -335,6 +343,7 @@
       '<span class="cap">' + esc(t(lang, 'updated')) + ' ' + esc(b.updated || '') + ' ' + esc(b.cycle || '') + '</span></div>' +
       '<p class="comment-body">' + esc(tr(b.comment.body, lang)) + '</p></section>' +
       '<section class="card leaders-card">' + leadersHtml(b, lang) + '</section>' +
+      '<a class="cta-banner" href="https://stocktierglobal.com/" target="_blank" rel="noopener">' + esc(t(lang, 'cta_board')) + '</a>' +
       evidenceHtml(b, lang);
   }
 

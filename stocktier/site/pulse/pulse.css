@@ -17,6 +17,10 @@
   --soft-bg:rgba(148,163,184,.08); --soft-line:rgba(148,163,184,.38); --soft-fg:#A8B3C4;
   --base-bg:rgba(250,204,21,.07); --base-line:rgba(250,204,21,.42); --base-fg:#F3D45B;
   --chip-bg:rgba(255,255,255,.06);
+  --g-S:#FACC15; --g-S-tint:rgba(250,204,21,.12); --g-S-line:rgba(250,204,21,.42);
+  --g-A:#34D399; --g-A-tint:rgba(52,211,153,.12); --g-A-line:rgba(52,211,153,.40);
+  --g-B:#60A5FA; --g-B-tint:rgba(96,165,250,.12); --g-B-line:rgba(96,165,250,.40);
+  --g-C:#FB7185; --g-C-tint:rgba(251,113,133,.12); --g-C-line:rgba(251,113,133,.40);
   --radius:16px;
   --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
   --font:Pretendard,"Noto Sans KR","Noto Sans CJK KR","Noto Sans CJK JP","Noto Sans CJK SC","Apple SD Gothic Neo","Hiragino Sans","Microsoft YaHei",system-ui,-apple-system,sans-serif;
@@ -36,6 +40,10 @@ html[data-theme="light"]{
   --soft-bg:rgba(100,116,139,.07); --soft-line:rgba(100,116,139,.34); --soft-fg:#7C8798;
   --base-bg:rgba(250,204,21,.12); --base-line:rgba(202,158,62,.50); --base-fg:#8A5A06;
   --chip-bg:rgba(17,18,20,.05);
+  --g-S:#B78400; --g-S-tint:rgba(250,204,21,.16); --g-S-line:rgba(217,164,0,.48);
+  --g-A:#0C8A67; --g-A-tint:rgba(52,211,153,.14); --g-A-line:rgba(16,185,129,.45);
+  --g-B:#2356C9; --g-B-tint:rgba(96,165,250,.14); --g-B-line:rgba(59,130,246,.45);
+  --g-C:#BE3243; --g-C-tint:rgba(251,113,133,.14); --g-C-line:rgba(244,63,94,.45);
 }
 html[data-theme="light"][lang="en"]{ --up:#16A34A; --down:#DC2626; }
 
@@ -312,3 +320,17 @@ html[data-theme="light"] .chip.tone-up,html[data-theme="light"] .chip.tone-down,
 /* visitor counter — shown on /pulse/ only (footer) */
 .pv{margin:0;text-align:center;font-size:11.5px;color:var(--faint);font-weight:600;letter-spacing:.01em}
 .pv b{color:var(--quiet);font-weight:800;font-family:var(--mono)}
+
+/* StockTier grade badge (S·A·B·C) next to leaders */
+.gb{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 5px;border-radius:6px;font-family:var(--mono);font-size:11px;font-weight:900;line-height:1;border:1px solid transparent;vertical-align:1px;text-decoration:none}
+.gb.g-S{color:var(--g-S);background:var(--g-S-tint);border-color:var(--g-S-line)}
+.gb.g-A{color:var(--g-A);background:var(--g-A-tint);border-color:var(--g-A-line)}
+.gb.g-B{color:var(--g-B);background:var(--g-B-tint);border-color:var(--g-B-line)}
+.gb.g-C{color:var(--g-C);background:var(--g-C-tint);border-color:var(--g-C-line)}
+.gb:hover{filter:brightness(1.15);text-decoration:none}
+.rec-name .gb{margin-right:5px}
+.srow-top .gb{margin-right:2px}
+
+/* conversion banner under the leaders section */
+.cta-banner{display:block;text-align:center;text-decoration:none;padding:12px 14px;border-radius:16px;font-size:13px;font-weight:800;line-height:1.45;color:var(--text);background:linear-gradient(160deg,rgba(250,204,21,.16),var(--panel) 60%);border:1px solid var(--g-S-line);transition:filter .12s,border-color .12s}
+.cta-banner:hover{filter:brightness(1.08);border-color:var(--g-S);text-decoration:none}
