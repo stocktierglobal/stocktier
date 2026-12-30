@@ -476,7 +476,7 @@ def head_html(title, desc, canonical, boot, og_title=None, og_desc=None, page_ty
 <meta property="og:title" content="{ogt}">
 <meta property="og:description" content="{ogd}">
 <meta property="og:url" content="{esc(canonical)}">
-<meta property="og:image" content="{DOMAIN}/og-cover.png">
+<meta property="og:image" content="{DOMAIN}/og-cover.png?v=20261230">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="ko_KR">
 <meta property="og:locale:alternate" content="ja_JP">
@@ -486,7 +486,7 @@ def head_html(title, desc, canonical, boot, og_title=None, og_desc=None, page_ty
 <meta name="twitter:site" content="@Stocktierglobal">
 <meta name="twitter:title" content="{ogt}">
 <meta name="twitter:description" content="{ogd}">
-<meta name="twitter:image" content="{DOMAIN}/og-cover.png">
+<meta name="twitter:image" content="{DOMAIN}/og-cover.png?v=20261230">
 <link rel="icon" href="/favicon.ico?v=2" sizes="any">
 <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png?v=2">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=2">
@@ -779,7 +779,8 @@ def _us_date(iso):
 def etf_home_prerender(markets):
     order = ["US", "KR", "AU", "CA", "HK", "EU", "IN", "JP", "TW"]
     order = [k for k in order if k in markets]
-    total = sum(len(markets[k]["stocks"]) for k in order)
+    # 기준 수는 유니버스 전체(535) — 당일 일시 누락이 있어도 제목·요약 문구는 기준 수로 고정
+    total = U.total_expected() if hasattr(U, "total_expected") else sum(len(markets[k]["stocks"]) for k in order)
     dates = " · ".join(f"{k} {_us_date(markets[k]['meta'].get('base_date'))}" for k in order)
     out = ['<section class="prerender" id="etfPrerender" aria-label="StockTier ETF daily tier summary">',
            '<p class="pr-kicker">STOCKTIER ETF · DAILY TIER SUMMARY</p>',
@@ -808,7 +809,8 @@ def etf_home_prerender(markets):
 # ---------------------------------------------------------------------------
 def build_home(boot, counts=None, prerender=None):
     counts = counts or {}
-    total = sum(counts.values()) if counts else 535
+    # 메타·타이틀의 총계는 유니버스 기준 수(535)로 고정 (당일 누락 종목으로 534처럼 흔들리지 않게)
+    total = U.total_expected() if hasattr(U, "total_expected") else (sum(counts.values()) if counts else 535)
     mk_txt = "US 120 · KR 60 · AU 50 · CA 50 · HK 30 · EU 60 · IN 45 · JP 60 · TW 60"
     title = f"StockTier ETF — Global ETF Quantitative Tier Board (9 markets · {total} ETFs)"
     desc = (f"StockTier ETF — {total} ETFs across nine markets ({mk_txt}) scored every day with the v8 TrendFlow 95:5 engine inside each asset class. "

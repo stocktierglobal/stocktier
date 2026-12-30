@@ -2022,6 +2022,235 @@ def build_board():
 
 
 # ---------------------------------------------------------------------------
+# 적중 아카이브 — 장전 Base 예상 밴드 vs 실제 마감 등락률 (data/pulse/history_archive.json)
+# ---------------------------------------------------------------------------
+ARCHIVE_PATH = os.path.join(PULSE_DIR, "history_archive.json")
+ARCHIVE_MAX_SESSIONS = 120
+OG_IMG_QUERY = "?v=20261230"
+
+IDX_NAMES = {
+    "KOSPI": L("KOSPI", "코스피"),
+    "KOSDAQ": L("KOSDAQ", "코스닥"),
+    "FUT": L("KOSPI 200 fut.", "코스피200선물"),
+    "SPX": L("S&P 500", "S&P 500"),
+    "NDX": L("Nasdaq", "나스닥"),
+    "SOX": L("SOX", "SOX"),
+}
+MARKET_LABELS = {"kr": L("KOREA", "한국"), "us": L("US", "미국")}
+
+
+def _parse_pct_band(txt):
+    if not txt:
+        return None
+    m = re.findall(r"[-+]?\d+(?:\.\d+)?", str(txt))
+    if len(m) >= 2:
+        return float(m[0]), float(m[1])
+    if len(m) == 1:
+        v = float(m[0])
+        return v, v
+    return None
+
+
+def _us_preopen_snap(snaps, session_date):
+    """미국 세션(session_date, ET)의 08:30 ET 장전 기준선 스냅샷을 찾는다(ET 08:00~09:30)."""
+    if not snaps or not session_date:
+        return None
+    try:
+        from zoneinfo import ZoneInfo
+        zi = ZoneInfo("America/New_York")
+    except Exception:  # noqa: BLE001
+        zi = None
+    cands = []
+    for s in snaps:
+        t = kst_dt(s.get("fetched_at"))
+        if t is None:
+            continue
+        et = t.astimezone(zi) if zi else (t - dt.timedelta(hours=14))
+        if et.date().isoformat() != session_date:
+            continue
+        hm = et.strftime("%H:%M")
+        if "08:00" <= hm <= "09:30":
+            cands.append((s.get("fetched_at") or "", s))
+    if not cands:
+        return None
+    cands.sort(key=lambda x: x[0])
+    return cands[0][1]
+
+
+def _us_preopen_rows(snaps, session_date, ccells):
+    """08:30 ET 장전 스냅샷의 US verdict 밴드(정규화) → 아카이브 기준 밴드 3종."""
+    pre = _us_preopen_snap(snaps, session_date)
+    if not pre:
+        return None
+    vus = ((pre.get("verdicts") or {}).get("us")) or {}
+    gidx = {x.get("ticker"): x for x in ((pre.get("global") or {}).get("indices") or [])}
+    umeta = {"SPX": ("spx", "^GSPC", 1.3), "NDX": ("ndx", "^IXIC", 1.6), "SOX": ("sox", "^SOX", 2.5)}
+    act_by_key = {c.get("key"): c.get("chg_pct") for c in (ccells or [])}
+    rows = []
+    for key in ("SPX", "NDX", "SOX"):
+        actual = act_by_key.get(key)
+        vk, tkr, datr = umeta[key]
+        band_obj = (vus.get(vk) or {}).get("band")
+        if actual is None or not band_obj:
+            continue
+        cur = gidx.get(tkr) or {}
+        nb = norm_band(band_obj, num(cur.get("close")), num(cur.get("atr20"), datr) or datr)
+        lo, hi = num(nb.get("lo")), num(nb.get("hi"))
+        if lo is None or hi is None:
+            continue
+        actual = round(float(actual), 2)
+        direction = nb.get("tone") or "flat"
+        if direction == "up":
+            dir_match = actual > 0
+        elif direction == "down":
+            dir_match = actual < 0
+        else:
+            dir_match = None
+        rows.append({
+            "key": key,
+            "name": IDX_NAMES.get(key) or L(key, key),
+            "direction": direction,
+            "dir_label": nb.get("state_label") or L(direction, direction),
+            "band_lo": lo, "band_hi": hi,
+            "band_txt": f"{pct_txt(lo)} ~ {pct_txt(hi)}",
+            "actual_pct": actual,
+            "actual_txt": pct_txt(actual),
+            "hit": bool((lo - 1e-9) <= actual <= (hi + 1e-9)),
+            "dir_match": dir_match,
+        })
+    return rows or None
+
+
+def derive_archive_entry(board, mk, snaps=None):
+    """마감 확정된 보드에서 '장전 Base 예상 밴드 vs 실제 마감 등락률' 1세션 기록을 만든다."""
+    b = board.get(mk) or {}
+    slots = b.get("slots") or []
+    if not slots:
+        return None
+    base = next((s for s in slots if s.get("status") == "base"), None)
+    close = slots[-1]
+    if not base or not close or close.get("status") != "confirmed":
+        return None
+    bcells = base.get("cells") or []
+    ccells = close.get("cells") or []
+    if len(bcells) < 3 or len(ccells) < 3:
+        return None
+    if any(c.get("status") != "confirmed" or c.get("chg_pct") is None for c in ccells):
+        return None
+    rows = None
+    if mk == "us":
+        # 미국은 장후에 다시 계산된 밴드가 아니라 그날 08:30 ET 장전 스냅샷의 기준 밴드를 쓴다
+        rows = _us_preopen_rows(snaps, b.get("session_date"), ccells)
+    if rows is None:
+        rows = []
+        for bc, cc in zip(bcells, ccells):
+            band = _parse_pct_band(bc.get("box_range"))
+            actual = cc.get("chg_pct")
+            if band is None or actual is None:
+                continue
+            lo, hi = band
+            actual = round(float(actual), 2)
+            hit = (lo - 1e-9) <= actual <= (hi + 1e-9)
+            direction = bc.get("state") or "flat"
+            if direction == "up":
+                dir_match = actual > 0
+            elif direction == "down":
+                dir_match = actual < 0
+            else:
+                dir_match = None
+            key = bc.get("key") or cc.get("key") or ""
+            rows.append({
+                "key": key,
+                "name": IDX_NAMES.get(key) or L(key, key),
+                "direction": direction,
+                "dir_label": bc.get("state_label") or L(direction, direction),
+                "band_lo": lo, "band_hi": hi,
+                "band_txt": f"{pct_txt(lo)} ~ {pct_txt(hi)}",
+                "actual_pct": actual,
+                "actual_txt": pct_txt(actual),
+                "hit": bool(hit),
+                "dir_match": dir_match,
+            })
+    if not rows:
+        return None
+    sd = b.get("session_date") or ""
+    sc = b.get("scenario") or {}
+    try:
+        date_lbl = L(date_short_en(sd), date_label_kr(sd))
+    except Exception:  # noqa: BLE001
+        date_lbl = L(sd, sd)
+    return {
+        "id": f"{mk.upper()}-{sd}",
+        "market": mk,
+        "market_label": MARKET_LABELS.get(mk) or L(mk.upper(), mk.upper()),
+        "session_date": sd,
+        "date_label": date_lbl,
+        "base_time": base.get("time") or "",
+        "close_time": close.get("time") or "",
+        "recorded_at": board.get("generated_at") or "",
+        "scenario_label": sc.get("label") or L("", ""),
+        "scenario_tone": sc.get("tone") or "flat",
+        "indices": rows,
+        "hit_count": sum(1 for r in rows if r["hit"]),
+        "hit_total": len(rows),
+        "dir_count": sum(1 for r in rows if r["dir_match"] is True),
+        "dir_total": sum(1 for r in rows if r["dir_match"] is not None),
+    }
+
+
+def update_history_archive(board, snaps=None):
+    """마감 확정 세션을 data/pulse/history_archive.json 에 누적(멱등)한다."""
+    hist = load_json(ARCHIVE_PATH, None) or {"version": 1, "sessions": []}
+    sessions = [s for s in (hist.get("sessions") or []) if isinstance(s, dict)]
+    changed = False
+    for mk in ("kr", "us"):
+        e = derive_archive_entry(board, mk, snaps)
+        if not e:
+            continue
+        idx = next((i for i, s in enumerate(sessions) if s.get("id") == e["id"]), None)
+        if idx is None:
+            sessions.append(e)
+            changed = True
+        else:
+            old = sessions[idx]
+            if (old.get("indices") != e["indices"] or old.get("hit_count") != e["hit_count"]
+                    or old.get("dir_count") != e["dir_count"] or old.get("scenario_label") != e["scenario_label"]):
+                e["recorded_at"] = old.get("recorded_at") or e["recorded_at"]
+                sessions[idx] = e
+                changed = True
+    sessions.sort(key=lambda s: (s.get("session_date") or "", s.get("market") or ""))
+    if len(sessions) > ARCHIVE_MAX_SESSIONS:
+        sessions = sessions[-ARCHIVE_MAX_SESSIONS:]
+        changed = True
+    new_hist = {"version": 1, "updated_at": hist.get("updated_at") or "", "sessions": sessions}
+    if changed or not hist.get("updated_at"):
+        new_hist["updated_at"] = board.get("generated_at") or hist.get("updated_at") or ""
+        if sessions or os.path.exists(ARCHIVE_PATH):
+            with open(ARCHIVE_PATH, "w", encoding="utf-8") as f:
+                json.dump(new_hist, f, ensure_ascii=False, separators=(",", ":"))
+    return new_hist
+
+
+def archive_block(hist):
+    ss = sorted(hist.get("sessions") or [],
+                key=lambda s: (s.get("session_date") or "", s.get("recorded_at") or ""), reverse=True)
+    n = len(ss)
+    if n == 1:
+        cap = L("1 session recorded · adds automatically after each close", "1회 기록 중 · 매일 마감 후 자동 누적")
+    else:
+        cap = L(f"{n} sessions recorded · adds automatically after each close", f"{n}회 기록 · 매일 마감 후 자동 누적")
+    return {
+        "title": L("Recent close review", "최근 마감 복기"),
+        "tag": "ARCHIVE",
+        "cap": cap,
+        "count": n,
+        "note": L("Base = pre-open expected band. HIT if the close change lands inside the band; direction match compares the band direction with the sign of the close change. Past records do not guarantee future results.",
+                  "기준 = 장전 예상 밴드. 마감 등락률이 밴드 안에 들면 HIT, 방향 일치는 밴드 방향과 마감 등락 부호를 비교합니다. 과거 기록이 미래 결과를 보장하지 않습니다."),
+        "sessions": ss[:12],
+    }
+
+
+# ---------------------------------------------------------------------------
 # 정적 HTML 프리렌더 (영어 기본 — SEO/애드센스 심사용. JS가 5개국어·탭 전환을 담당)
 # ---------------------------------------------------------------------------
 
@@ -2238,13 +2467,53 @@ def static_macro_html(board, lang="en", key="us"):
     return "".join(out)
 
 
+def static_archive_html(board, lang="en"):
+    arc = board.get("archive") or {}
+    sessions = arc.get("sessions") or []
+    if not sessions:
+        return ""
+    head = (f'<div class="card-head"><h2>🗂️ {esc(T(arc.get("title"), lang))}'
+            f'<span class="arc-tag">ARCHIVE</span></h2>'
+            f'<span class="cap">{esc(T(arc.get("cap"), lang))}</span></div>')
+    parts = []
+    for s in sessions:
+        rows = []
+        for r in s.get("indices") or []:
+            hit_cls = "hit" if r.get("hit") else "miss"
+            hit_txt = "HIT" if r.get("hit") else "MISS"
+            dm = r.get("dir_match")
+            if dm is True:
+                dcls, dtxt = "ok", "✓"
+            elif dm is False:
+                dcls, dtxt = "no", "✗"
+            else:
+                dcls, dtxt = "na", "—"
+            rows.append(
+                f'<div class="arc-row"><span class="arc-name">{esc(T(r.get("name"), lang))}</span>'
+                f'<span class="arc-band">{esc(r.get("band_txt") or "—")}</span>'
+                f'<span class="arc-act {cls_sign(r.get("actual_pct"))}">{esc(r.get("actual_txt") or "—")}</span>'
+                f'<span class="arc-badge {hit_cls}">{hit_txt}</span>'
+                f'<span class="arc-dir {dcls}"> {dtxt}</span></div>')
+        dir_txt = f" · Dir {s.get('dir_count')}/{s.get('dir_total')}" if s.get("dir_total") else ""
+        parts.append(
+            f'<div class="arc-sess"><div class="arc-top">'
+            f'<span class="arc-mk">{esc(T(s.get("market_label"), lang))}</span>'
+            f'<span class="arc-date">{esc(T(s.get("date_label"), lang))} · Base {esc(s.get("base_time") or "")}</span>'
+            f'<span class="arc-sum"><b>HIT {s.get("hit_count", 0)}/{s.get("hit_total", 0)}</b>{esc(dir_txt)}</span>'
+            f'</div>{"".join(rows)}</div>')
+    note = f'<p class="hint arc-note">{esc(T(arc.get("note"), lang))}</p>' if T(arc.get("note"), lang) else ""
+    return (f'<section class="card archive-card" id="archiveSection" aria-label="{esc(T(arc.get("title"), lang))}">'
+            f'{head}<div class="arc-list">{"".join(parts)}</div>{note}</section>')
+
+
 def render_html(board):
     us = board["us"]
-    title = "Market Pulse — US Pre-Market Scenario Board (Hourly Tracking) | StockTier Global"
-    desc = ("StockTier Market Pulse: a US pre-market scenario board for S&P 500 · Nasdaq · SOX. "
-            "Macro strip (WTI · VIX · US 10Y), an hourly tracking board from 8:30 AM ET pre-open futures to the 4:00 PM ET close, "
-            "a market analysis note, US sector ETF leaders and representative stocks with intuitive badges, "
-            "and the 12-year backtest behind the model. Reference scenario based on past statistics — not investment advice.")
+    title = "Market Pulse — Korea · US Pre-Market Scenario Board (Hourly Tracking) | StockTier Global"
+    desc = ("StockTier Market Pulse: Korea and US pre-market scenario boards for KOSPI · KOSDAQ · KOSPI 200 futures and "
+            "S&P 500 · Nasdaq · SOX. Macro strip, an hourly tracking board from pre-open to the close, a market analysis note, "
+            "flow and sector leaders, a close-vs-expected archive, and the 12-year backtest behind the model — alongside the "
+            "StockTier Global tier board covering 643 stocks across 10 markets and 535 ETFs across nine markets. "
+            "Reference scenario based on past statistics — not investment advice.")
     html_doc = f"""<!DOCTYPE html>
 <html lang="en" data-lang="en" data-theme="dark" data-theme-default="dark">
 <head>
@@ -2271,10 +2540,13 @@ def render_html(board):
 <link rel="alternate" hreflang="x-default" href="{PULSE_URL}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="StockTier Global">
-<meta property="og:title" content="Market Pulse — US Pre-Market Scenario Board">
+<meta property="og:title" content="Market Pulse — Korea · US Pre-Market Scenario Board">
 <meta property="og:description" content="{esc(desc)}">
 <meta property="og:url" content="{PULSE_URL}">
-<meta property="og:image" content="https://stocktierglobal.com/og-cover.png">
+<meta property="og:image" content="https://stocktierglobal.com/og-cover.png{OG_IMG_QUERY}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="StockTier Market Pulse — Korea · US pre-market scenario board">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="ko_KR">
 <meta property="og:locale:alternate" content="ja_JP">
@@ -2282,17 +2554,18 @@ def render_html(board):
 <meta property="og:locale:alternate" content="id_ID">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@Stocktierglobal">
-<meta name="twitter:title" content="Market Pulse — US Pre-Market Scenario Board">
+<meta name="twitter:title" content="Market Pulse — Korea · US Pre-Market Scenario Board">
 <meta name="twitter:description" content="{esc(desc)}">
-<meta name="twitter:image" content="https://stocktierglobal.com/og-cover.png">
+<meta name="twitter:image" content="https://stocktierglobal.com/og-cover.png{OG_IMG_QUERY}">
+<meta name="twitter:image:alt" content="StockTier Market Pulse — Korea · US pre-market scenario board">
 <link rel="icon" href="/favicon.ico?v=2" sizes="any">
 <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png?v=2">
 <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png?v=2">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=2">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2">
 <link rel="manifest" href="/manifest.webmanifest?v=2">
-<link rel="stylesheet" href="/pulse/pulse.css?v=3">
-<script defer src="/pulse/pulse.js?v=3"></script>
+<link rel="stylesheet" href="/pulse/pulse.css?v=4">
+<script defer src="/pulse/pulse.js?v=4"></script>
 <script type="application/ld+json">{{\"@context\":\"https://schema.org\",\"@type\":\"WebPage\",\"name\":\"StockTier Market Pulse\",\"url\":\"{PULSE_URL}\",\"description\":{json.dumps(desc)},\"isPartOf\":{{\"@type\":\"WebSite\",\"name\":\"StockTier Global\",\"url\":\"https://stocktierglobal.com/\"}}}}</script>
 </head>
 <body>
@@ -2326,8 +2599,11 @@ def render_html(board):
 </header>
 
 <div class="pulse-top">
-  <div class="pulse-tabs" role="tablist" aria-label="Market board" hidden>
-    <button class="seg-btn" type="button" role="tab" id="tabbtn-us" data-tab="us" aria-selected="true"><span data-i18n="tab_us">US Market Board</span></button>
+  <div class="pulse-top-row">
+    <div class="pulse-tabs" role="tablist" aria-label="Market board" hidden>
+      <button class="seg-btn" type="button" role="tab" id="tabbtn-us" data-tab="us" aria-selected="true"><span data-i18n="tab_us">US Market Board</span></button>
+    </div>
+    <button class="png-save-btn" id="pulsePngBtn" type="button" aria-label="Save PNG"><span class="png-ico" aria-hidden="true">📷</span><span data-i18n="png_save">Save PNG</span></button>
   </div>
   <div class="pulse-meta"><span class="dot-live" aria-hidden="true"></span><span data-i18n="updated">Updated</span> <strong id="updAt">{esc(board.get("generated_et"))}</strong> · <span data-i18n="asof">Session</span> <strong id="metaSession">{esc(us["session_label"]["en"])}</strong></div>
 </div>
@@ -2337,6 +2613,8 @@ def render_html(board):
 <main id="boardRoot">
 {static_panel_html(us, "en")}
 </main>
+
+{static_archive_html(board, "en")}
 
 <section class="card nl-card" aria-label="StockTier Daily newsletter">
   <div class="nl-eyebrow"><span data-i18n="nl_eyebrow">STOCKTIER DAILY</span></div>
@@ -2403,6 +2681,10 @@ def main() -> int:
         if isinstance(prev_board, dict) and (prev_board.get("kr") or {}).get("session_date") != board["generated_date"]:
             board["kr"] = prev_board["kr"]
             print(f"[pulse_build] 한국 휴장일({board['generated_date']}) — KR 보드는 직전 거래일({board['kr'].get('session_date')}) 보드를 유지합니다")
+    # 마감 확정 세션은 적중 아카이브에 누적(멱등) — 보드 데이터에 archive 블록으로 첨부
+    snaps_list = (load_json(os.path.join(PULSE_DIR, "snapshots.json"), {}) or {}).get("snapshots") or []
+    hist = update_history_archive(board, snaps_list)
+    board["archive"] = archive_block(hist)
     os.makedirs(os.path.dirname(OUT_JSON), exist_ok=True)
     os.makedirs(os.path.dirname(OUT_HTML), exist_ok=True)
     with open(OUT_JSON, "w", encoding="utf-8") as f:
@@ -2418,6 +2700,8 @@ def main() -> int:
           f"flow {len((lk.get('flow') or {}).get('items') or [])} · burst {len((lk.get('burst') or {}).get('items') or [])}")
     print(f"  US: {us['scenario']['label']['ko']} ({us['scenario']['score']:+.2f}) · slots {len(us['slots'])} "
           f"(confirmed {sum(1 for s in us['slots'] if s['status'] == 'confirmed')}) · sectors {len(us['leaders']['sectors'])}")
+    arc = board.get("archive") or {}
+    print(f"  Archive: {arc.get('count', 0)} session(s) · {', '.join(s.get('id', '') for s in (arc.get('sessions') or [])[:4])}")
     return 0
 
 

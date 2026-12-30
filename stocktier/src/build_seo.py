@@ -1589,7 +1589,7 @@ def stock_page(s, mk, meta, stocks):
     og_desc = desc["en"]
     og_locale = "en_US"
     og_alts = ["ko_KR", "ja_JP", "zh_CN"]
-    og_image = DOMAIN + "/og-cover.png"
+    og_image = DOMAIN + "/og-cover.png?v=20261230"
     og_image_alt = f'{nm["en"]} ({ticker}) {grade} · {score} — {ui(mk, "en")["og_alt"]}'
     ld = {
         "@context": "https://schema.org",

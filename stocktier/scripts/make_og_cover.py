@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """StockTier Global OG 커버 이미지(1200×630) 생성 — og-cover.png.
 
-종목 수·구성 시장 수·지원 언어가 바뀌면 이 스크립트로 다시 그린다.
+원형 로고(site/logo.png) + 최신 유니버스 수치(`643 Stocks · 535 ETFs · 10 Markets`)를
+다크/골드 카드로 그린다. 종목 수·구성 시장 수·지원 언어가 바뀌면 이 스크립트로 다시 그린다.
 사용법: python3 stocktier/scripts/make_og_cover.py [--out stocktier/site/og-cover.png]
 """
 from __future__ import annotations
@@ -21,6 +22,16 @@ BLUE = "#60A5FA"
 PINK = "#FB7185"
 WHITE = "#F8FAFC"
 MUTED = "#94A3B8"
+SUB = "#CBD5E1"
+
+SITE_DIR = Path(__file__).resolve().parent.parent / "site"
+LOGO_PATH = SITE_DIR / "logo.png"
+
+# 최신 라이브 기준 (2026-12-30): 주식 643종목(10개 시장) + ETF 535종목(9개 시장)
+STOCKS = "643"
+ETFS = "535"
+MARKETS = "10"
+BREAKDOWN = "US 163 · KR 89 · JP 57 · HK 53 · +6 markets"
 
 BOLD_CANDIDATES = [
     "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf",
@@ -56,12 +67,34 @@ def fit_font(text, maker, size, max_w, min_size=12):
     return maker(min_size)
 
 
+def fit_font_width(fn, maker, size, max_w, min_size=12):
+    """fn(width) -> text 로 너비를 재면서 폰트 크기를 맞춘다(색 구간이 나뉜 혼합 텍스트용)."""
+    while size > min_size:
+        f = maker(size)
+        if fn(f) <= max_w:
+            return f
+        size -= 1
+    return maker(min_size)
+
+
 def rrect(d, box, r, fill=None, outline=None, width=1):
     d.rounded_rectangle(box, radius=r, fill=fill, outline=outline, width=width)
 
 
 def draw_centered(d, cx, cy, text, font, fill, anchor="mm"):
     d.text((cx, cy), text, font=font, fill=fill, anchor=anchor)
+
+
+def circular_logo(size: int) -> Image.Image | None:
+    if not LOGO_PATH.exists():
+        return None
+    lg = Image.open(LOGO_PATH).convert("RGBA").resize((size, size), Image.LANCZOS)
+    mask = Image.new("L", (size * 4, size * 4), 0)
+    ImageDraw.Draw(mask).ellipse((0, 0, size * 4 - 1, size * 4 - 1), fill=255)
+    mask = mask.resize((size, size), Image.LANCZOS)
+    out = Image.new("RGBA", (size, size), (0, 0, 0, 0))
+    out.paste(lg, (0, 0), mask)
+    return out
 
 
 def build(out_path: Path) -> None:
@@ -74,88 +107,92 @@ def build(out_path: Path) -> None:
     for y in range(0, H, 60):
         d.line([(0, y), (W, y)], fill=GRID, width=1)
 
-    # outer rounded frame
+    # outer rounded frame with faint inner grid
     rrect(d, (22, 22, W - 22, H - 22), 30, fill=BG, outline=BORDER, width=2)
-    # redraw grid inside frame lightly is skipped; frame fill covers grid — redraw grid clipped look
-    # (draw frame first, then faint grid inside)
     for x in range(60, W - 30, 60):
         d.line([(x, 24), (x, H - 24)], fill="#0D1015", width=1)
     for y in range(60, H - 30, 60):
         d.line([(24, y), (W - 24, y)], fill="#0D1015", width=1)
     rrect(d, (22, 22, W - 22, H - 22), 30, outline=BORDER, width=2)
 
-    # logo mark
-    lx, ly, ls = 78, 66, 56
-    rrect(d, (lx, ly, lx + ls, ly + ls), 14, fill=YELLOW)
-    bar_col = "#0B0D10"
-    d.rounded_rectangle((lx + 12, ly + 30, lx + 20, ly + 44), radius=3, fill=bar_col)
-    d.rounded_rectangle((lx + 24, ly + 20, lx + 32, ly + 44), radius=3, fill=bar_col)
-    d.rounded_rectangle((lx + 36, ly + 12, lx + 44, ly + 44), radius=3, fill=bar_col)
-
-    # wordmark
-    f_word = bold(30)
-    d.text((lx + ls + 18, ly + 27), "STOCKTIER", font=f_word, fill=WHITE, anchor="lm")
+    # circular logo + wordmark
+    lx, ly, ls = 70, 54, 82
+    logo = circular_logo(ls)
+    if logo is not None:
+        img.paste(logo, (lx, ly), logo)
+    else:
+        rrect(d, (lx, ly, lx + ls, ly + ls), ls // 2, fill=YELLOW)
+    f_word = bold(31)
+    d.text((lx + ls + 18, ly + 32), "STOCKTIER", font=f_word, fill=WHITE, anchor="lm")
     w1 = f_word.getlength("STOCKTIER")
-    d.text((lx + ls + 18 + w1 + 10, ly + 27), "GLOBAL", font=f_word, fill=YELLOW, anchor="lm")
+    d.text((lx + ls + 18 + w1 + 10, ly + 32), "GLOBAL", font=f_word, fill=YELLOW, anchor="lm")
+    d.text((lx + ls + 18, ly + 62), "Global stock & ETF quantitative tier board", font=reg(17), fill=MUTED, anchor="lm")
 
-    # url pill
+    # url pill (top-right)
     f_url = bold(20)
     url = "stocktierglobal.com"
     tw = f_url.getlength(url)
-    px1 = W - 82
+    px1 = W - 70
     px0 = px1 - tw - 44
-    rrect(d, (px0, ly + 8, px1, ly + 48), 22, fill="#12151B", outline="#2B313C", width=2)
-    draw_centered(d, (px0 + px1) / 2, ly + 28, url, f_url, "#CBD5E1")
+    rrect(d, (px0, ly + 20, px1, ly + 60), 22, fill="#12151B", outline="#2B313C", width=2)
+    draw_centered(d, (px0 + px1) / 2, ly + 40, url, f_url, SUB)
 
-    # title
-    title = "Daily Quant Stock Tiers"
-    f_title = fit_font(title, bold, 84, W - 160)
-    d.text((78, 180), title, font=f_title, fill=WHITE, anchor="la")
-    tbox = d.textbbox((78, 180), title, font=f_title, anchor="la")
-    # yellow underline
-    d.rounded_rectangle((78, tbox[3] + 22, 78 + 124, tbox[3] + 32), radius=5, fill=YELLOW)
+    # hero line — 643 Stocks · 535 ETFs · 10 Markets (mixed colors)
+    def hero_parts(f):
+        return [
+            (f"{STOCKS} Stocks", f, WHITE),
+            (" · ", f, "#64748B"),
+            (f"{ETFS} ETFs", f, YELLOW),
+            (" · ", f, "#64748B"),
+            (f"{MARKETS} Markets", f, WHITE),
+        ]
+
+    hero_font = fit_font_width(lambda f: sum(f.getlength(t) for t, _f, _c in hero_parts(f)), bold, 72, W - 140)
+    hx, hy = 70, 168
+    for txt, fnt, col in hero_parts(hero_font):
+        d.text((hx, hy), txt, font=fnt, fill=col, anchor="la")
+        hx += fnt.getlength(txt)
+    hero_w = hx - 70
+    # gold underline
+    d.rounded_rectangle((70, hy + 92, 70 + min(hero_w, 420) * 0.34, hy + 102), radius=5, fill=YELLOW)
 
     # subtitle
-    sub = "S · A · B · C tier board for 10 markets — US · KR · JP · HK · TW · IN · CA · AU · EU · ID stocks & ETFs"
-    f_sub = fit_font(sub, reg, 27, W - 156)
-    d.text((78, tbox[3] + 48), sub, font=f_sub, fill="#CBD5E1", anchor="la")
+    sub = "Daily S·A·B·C quantitative tiers — 10 stock markets & 9 ETF markets, scored every day with the same rules"
+    f_sub = fit_font(sub, reg, 25, W - 144)
+    d.text((70, hy + 122), sub, font=f_sub, fill=SUB, anchor="la")
 
-    # tier tiles
+    # tier tiles (bottom-left)
     tiles = [
         ("S", "TOP", YELLOW, "#0B0D10"),
         ("A", "STRONG", GREEN, "#06251C"),
         ("B", "NEUTRAL", BLUE, "#0B1E3A"),
         ("C", "WEAK", PINK, "#3A0D16"),
     ]
-    ty0, ty1 = 372, 492
-    tx, tw_, gap = 78, 148, 20
+    ty0, ty1 = 388, 506
+    tx, tw_, gap = 70, 140, 18
     for letter, label, color, ink in tiles:
         rrect(d, (tx, ty0, tx + tw_, ty1), 22, fill=color)
-        d.text((tx + 26, ty0 + 14), letter, font=bold(66), fill=ink, anchor="la")
-        d.text((tx + tw_ - 16, ty1 - 18), label, font=bold(15), fill=ink, anchor="rs")
+        d.text((tx + 24, ty0 + 12), letter, font=bold(62), fill=ink, anchor="la")
+        d.text((tx + tw_ - 14, ty1 - 16), label, font=bold(14), fill=ink, anchor="rs")
         tx += tw_ + gap
 
-    # count + breakdown on the right
+    # right side breakdown
     rx = tx + 20
-    num = "643"
-    f_num = bold(70)
-    d.text((rx, ty0 + 4), num, font=f_num, fill=YELLOW, anchor="la")
-    nw = f_num.getlength(num)
-    f_cap = bold(25)
-    d.text((rx + nw + 14, ty0 + 38), "stocks scored daily", font=f_cap, fill=WHITE, anchor="ls")
-
-    f_brk = fit_font("US 163 · KR 89 · JP 57 · HK 53 · +6 markets", reg, 20, W - 78 - rx - 4)
-    d.text((rx, ty0 + 88), "US 163 · KR 89 · JP 57 · HK 53 · +6 markets", font=f_brk, fill=MUTED, anchor="la")
-    d.text((rx, ty0 + 116), "Share on X  @Stocktierglobal", font=bold(22), fill=WHITE, anchor="la")
+    f_brk = fit_font(BREAKDOWN, bold, 23, W - 70 - rx)
+    d.text((rx, ty0 + 6), BREAKDOWN, font=f_brk, fill=WHITE, anchor="la")
+    brk2 = "643 stocks · 535 ETFs · 5 languages EN KO JA ZH ID"
+    f_brk2 = fit_font(brk2, reg, 19, W - 70 - rx)
+    d.text((rx, ty0 + 48), brk2, font=f_brk2, fill=MUTED, anchor="la")
+    d.text((rx, ty0 + 84), "Share on X  @Stocktierglobal", font=bold(21), fill=WHITE, anchor="la")
 
     # footer
-    fy = 558
+    fy = 570
     f_foot_b = bold(20)
     f_foot = reg(20)
-    d.text((78, fy), "STOCKTIER GLOBAL", font=f_foot_b, fill=WHITE, anchor="ls")
+    d.text((70, fy), "STOCKTIER GLOBAL", font=f_foot_b, fill=WHITE, anchor="ls")
     fw = f_foot_b.getlength("STOCKTIER GLOBAL")
-    d.text((78 + fw, fy), "  ·  stocktierglobal.com", font=f_foot, fill=MUTED, anchor="ls")
-    d.text((W - 78, fy), "5 languages · EN KO JA ZH ID", font=f_foot, fill=MUTED, anchor="rs")
+    d.text((70 + fw, fy), "  ·  stocktierglobal.com", font=f_foot, fill=MUTED, anchor="ls")
+    d.text((W - 70, fy), "stocks 643 · ETFs 535 · 10 markets", font=f_foot, fill=MUTED, anchor="rs")
 
     out_path.parent.mkdir(parents=True, exist_ok=True)
     img.save(out_path, "PNG", optimize=True)
@@ -164,6 +201,6 @@ def build(out_path: Path) -> None:
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("--out", default=str(Path(__file__).resolve().parent.parent / "site" / "og-cover.png"))
+    ap.add_argument("--out", default=str(SITE_DIR / "og-cover.png"))
     args = ap.parse_args()
     build(Path(args.out))

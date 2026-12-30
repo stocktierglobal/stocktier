@@ -870,7 +870,7 @@ def pair_page(va, vb, slug, related, copy, qa):
 <meta property="og:title" content="{e(copy["title"]["en"])}">
 <meta property="og:description" content="{e(copy["desc"]["en"])}">
 <meta property="og:url" content="{e(canonical)}">
-<meta property="og:image" content="{DOMAIN}/og-cover.png">
+<meta property="og:image" content="{DOMAIN}/og-cover.png?v=20261230">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="en_US">
@@ -882,7 +882,7 @@ def pair_page(va, vb, slug, related, copy, qa):
 <meta name="twitter:site" content="@Stocktierglobal">
 <meta name="twitter:title" content="{e(copy["title"]["en"])}">
 <meta name="twitter:description" content="{e(copy["desc"]["en"])}">
-<meta name="twitter:image" content="{DOMAIN}/og-cover.png">
+<meta name="twitter:image" content="{DOMAIN}/og-cover.png?v=20261230">
 {FAVICON}
 <link rel="stylesheet" href="../../assets/site.css">
 <link rel="stylesheet" href="../../compare/assets/compare.css">
@@ -957,6 +957,13 @@ def pair_page(va, vb, slug, related, copy, qa):
 def hub_page(data, items, pair_rows):
     total_stocks = sum(1 for it in items if it["ty"] == "stock")
     total_etfs = sum(1 for it in items if it["ty"] == "etf")
+    # 표기 기준 수는 유니버스 전체(주식 643 · ETF 535) — 당일 일시 누락 종목이 있어도 메타 문구는 기준 수로 고정
+    try:
+        import etf_universe as _EU
+        canon_etfs = _EU.total_expected()
+    except Exception:  # noqa: BLE001
+        canon_etfs = 535
+    total_etfs = max(total_etfs, canon_etfs)
     mkts = len({it["mk"] for it in items})
     params = {"stocks": total_stocks, "etfs": total_etfs, "mkts": mkts}
     title = {lg: HUB_TEXTS["title"][lg] for lg in LANGS}
@@ -1040,7 +1047,7 @@ def hub_page(data, items, pair_rows):
 <meta property="og:title" content="{e(title["en"])}">
 <meta property="og:description" content="{e(desc["en"])}">
 <meta property="og:url" content="{e(canonical)}">
-<meta property="og:image" content="{DOMAIN}/og-cover.png">
+<meta property="og:image" content="{DOMAIN}/og-cover.png?v=20261230">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="en_US">
@@ -1052,7 +1059,7 @@ def hub_page(data, items, pair_rows):
 <meta name="twitter:site" content="@Stocktierglobal">
 <meta name="twitter:title" content="{e(title["en"])}">
 <meta name="twitter:description" content="{e(desc["en"])}">
-<meta name="twitter:image" content="{DOMAIN}/og-cover.png">
+<meta name="twitter:image" content="{DOMAIN}/og-cover.png?v=20261230">
 {FAVICON}
 <link rel="stylesheet" href="/assets/site.css">
 <link rel="stylesheet" href="/compare/assets/compare.css">

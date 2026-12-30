@@ -133,14 +133,14 @@ def _head(prefix, title_attrs, desc_attrs, canonical, og_type, og_title, og_desc
 <meta property="og:title" content="{esc(og_title)}">
 <meta property="og:description" content="{esc(og_desc)}">
 <meta property="og:url" content="{esc(canonical)}">
-{extra_meta}{alts}<meta property="og:image" content="https://stocktierglobal.com/og-cover.png">
+{extra_meta}{alts}<meta property="og:image" content="https://stocktierglobal.com/og-cover.png?v=20261230">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@Stocktierglobal">
 <meta name="twitter:title" content="{esc(og_title)}">
 <meta name="twitter:description" content="{esc(og_desc)}">
-<meta name="twitter:image" content="https://stocktierglobal.com/og-cover.png">
+<meta name="twitter:image" content="https://stocktierglobal.com/og-cover.png?v=20261230">
 <link rel="icon" href="/favicon.ico?v=2" sizes="any">
 <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png?v=2">
 <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png?v=2">

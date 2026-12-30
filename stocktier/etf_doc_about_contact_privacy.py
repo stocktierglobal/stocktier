@@ -14,7 +14,7 @@ ABOUT = {
     },
     "desc": {
         "ko": "StockTier ETF 소개: 9개국 535개 ETF(미국 120 · 한국 60 · 호주 50 · 캐나다 50 · 홍콩 30 · 유럽 60 · 인도 45 · 일본 60 · 대만 60)를 9개 자산군 내 상대 평가로 매일 S·A·B·C 채점하는 무료 글로벌 ETF 티어보드입니다. 제공 기능, 주식 티어보드(StockTier Global)와의 차이, 커버리지, 데이터 출처, 운영 원칙을 안내합니다.",
-        "en": "About StockTier ETF: a free daily tier board that grades 535 ETFs (535 ETFs across nine markets (120 US, 60 Korean, 50 Australian, 50 Canadian, 30 Hong Kong, 60 European, 45 Indian, 60 Japanese, 60 Taiwanese)) as S·A·B·C inside nine asset classes. Covers what it offers, how it differs from the StockTier Global stock board, coverage, data sources and principles.",
+        "en": "About StockTier ETF: a free daily tier board that grades 535 ETFs across nine markets (120 US, 60 Korean, 50 Australian, 50 Canadian, 30 Hong Kong, 60 European, 45 Indian, 60 Japanese, 60 Taiwanese) as S·A·B·C inside nine asset classes. Covers what it offers, how it differs from the StockTier Global stock board, coverage, data sources and principles.",
         "ja": "StockTier ETF の紹介：9か国535本のETF（9か国535本（米国120・韓国60・豪州50・カナダ50・香港30・欧州60・インド45・日本60・台湾60）・豪州50・カナダ50・香港30・欧州60・インド45・日本60・台湾60）を9つの資産クラス内の相対評価で毎日 S・A・B・C 採点する無料のグローバルETFティアボード。機能、株式ティアボード（StockTier Global）との違い、カバレッジ、データ出典、運営方針を案内します。",
         "zh": "关于 StockTier ETF：在 9 个资产类别内为 535 只 ETF（九国 535 只（美国 120、韩国 60、澳大利亚 50、加拿大 50、香港 30、欧洲 60、印度 45、日本 60、台湾 60））每日评定 S·A·B·C 的免费全球 ETF 分级看板。介绍提供的功能、与股票分级看板（StockTier Global）的区别、覆盖率、数据来源与运营原则。",
         "id": "Tentang StockTier ETF: papan tier global gratis yang menilai 535 ETF (535 ETF di sembilan pasar (120 AS, 60 Korea, 50 Australia, 50 Kanada, 30 Hong Kong, 60 Eropa, 45 India, 60 Jepang, 60 Taiwan)) sebagai S·A·B·C di dalam sembilan kelas aset setiap hari. Mencakup fitur, perbedaan dengan papan saham StockTier Global, cakupan, sumber data, dan prinsip.",
@@ -248,7 +248,7 @@ ABOUT["body"]["en"] = '<a class="doc-crumb" href="/etf/">‹ ETF tier board</a>'
 
 <h2>History</h2>
 <ul>
-  <li><b>2026-12-29</b> — <b>StockTier ETF opened.</b> v8 TrendFlow variant A (95:5), 535 ETFs (535 ETFs across nine markets (120 US, 60 Korean, 50 Australian, 50 Canadian, 30 Hong Kong, 60 European, 45 Indian, 60 Japanese, 60 Taiwanese)) graded inside nine asset classes, with Track Record TRACKING, compound &amp; tax calculator, methodology, guides, glossary, about, contact and privacy in five languages.</li>
+  <li><b>2026-12-29</b> — <b>StockTier ETF opened.</b> v8 TrendFlow variant A (95:5), 535 ETFs across nine markets (120 US, 60 Korean, 50 Australian, 50 Canadian, 30 Hong Kong, 60 European, 45 Indian, 60 Japanese, 60 Taiwanese) graded inside nine asset classes, with Track Record TRACKING, compound &amp; tax calculator, methodology, guides, glossary, about, contact and privacy in five languages.</li>
   <li><b>Preparation</b> — about ten indicator variants backtested out of sample on ten years of ETF data, asset-class relative grading and 120-day (leverage 60-day) settlement fixed, and the universe compressed from 350 names to an elite 535.</li>
 </ul>
 

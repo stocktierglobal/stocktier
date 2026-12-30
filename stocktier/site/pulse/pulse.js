@@ -10,6 +10,10 @@
   var visitStats = null;
   var activeTab = 'us';
   var userPickedTab = false;
+  var PL_LOGO = new Image();
+  var PL_LOGO_OK = false;
+  PL_LOGO.onload = function () { PL_LOGO_OK = true; };
+  PL_LOGO.src = '/logo.png';
 
   /* ---------- UI labels (5 languages) ---------- */
   var I18N = {
@@ -39,7 +43,10 @@
       foot_pulse: 'Market Pulse', foot_board: 'Tier Board', foot_etf: 'ETF Tiers', foot_tr: 'Track Record',
       foot_compare: 'Compare', foot_method: 'Methodology', foot_about: 'About', foot_contact: 'Contact',
       foot_privacy: 'Privacy', foot_terms: 'Terms', foot_disclaimer: 'Disclaimer', visitors: 'Visitors · Today {t} · Total {n}',
-      page_title: 'Market Pulse — US Pre-Market Scenario Board (Hourly Tracking) | StockTier Global'
+      png_save: 'Save PNG', png_preparing: 'Preparing PNG…', png_saved: 'PNG saved · check your downloads', png_err: 'Could not create the PNG',
+      arc_dir_short: 'Dir', card_scenario: 'Scenario', card_updated: 'Updated',
+      card_disc: 'Reference scenario based on public market data — not investment advice. Past results do not guarantee future returns.',
+      page_title: 'Market Pulse — Korea · US Pre-Market Scenario Board (Hourly Tracking) | StockTier Global'
     },
     ko: {
       nav_pulse: '마켓 펄스', nav_board: '주식 티어보드', nav_etf: 'ETF 티어',
@@ -67,6 +74,9 @@
       foot_pulse: '마켓 펄스', foot_board: '주식 티어보드', foot_etf: 'ETF 티어', foot_tr: '성적표',
       foot_compare: '종목 비교', foot_method: '방법론', foot_about: '소개', foot_contact: '문의',
       foot_privacy: '개인정보', foot_terms: '이용약관', foot_disclaimer: '면책', visitors: '방문자 · 오늘 {t} · 누적 {n}',
+      png_save: 'PNG 저장', png_preparing: 'PNG 준비 중…', png_saved: 'PNG 저장됨 · 다운로드 폴더를 확인하세요', png_err: 'PNG를 만들지 못했습니다',
+      arc_dir_short: '방향', card_scenario: '장전 시나리오', card_updated: '최종 갱신',
+      card_disc: '공개 시세 기반 참고 시나리오이며 투자 권유가 아닙니다. 과거 결과가 미래 수익을 보장하지 않습니다.',
       page_title: '마켓 펄스 — 한국·미국 마켓보드 (시간대별 트래킹) | StockTier Global'
     },
     ja: {
@@ -94,6 +104,9 @@
       foot_pulse: 'マーケットパルス', foot_board: '株式ティア', foot_etf: 'ETFティア', foot_tr: '成績表',
       foot_compare: '銘柄比較', foot_method: '方法論', foot_about: '紹介', foot_contact: 'お問い合わせ',
       foot_privacy: 'プライバシー', foot_terms: '利用規約', foot_disclaimer: '免責', visitors: '訪問者 · 今日 {t} · 累計 {n}',
+      png_save: 'PNG保存', png_preparing: 'PNG準備中…', png_saved: 'PNGを保存しました', png_err: 'PNGを作成できませんでした',
+      arc_dir_short: '方向', card_scenario: 'シナリオ', card_updated: '最終更新',
+      card_disc: '公開相場に基づく参考シナリオであり、投資助言ではありません。過去の結果は将来の収益を保証しません。',
       page_title: 'マーケットパルス — 米国マーケットボード | StockTier Global'
     },
     zh: {
@@ -121,6 +134,9 @@
       foot_pulse: '市场脉搏', foot_board: '股票梯队', foot_etf: 'ETF梯队', foot_tr: '成绩单',
       foot_compare: '个股对比', foot_method: '方法论', foot_about: '关于', foot_contact: '联系',
       foot_privacy: '隐私', foot_terms: '条款', foot_disclaimer: '免责声明', visitors: '访客 · 今日 {t} · 累计 {n}',
+      png_save: '保存PNG', png_preparing: '正在生成 PNG…', png_saved: 'PNG 已保存', png_err: '无法生成 PNG',
+      arc_dir_short: '方向', card_scenario: '盘前情景', card_updated: '最后更新',
+      card_disc: '基于公开行情的参考情景，并非投资建议。过往结果不保证未来收益。',
       page_title: '市场脉搏 — 美国市场看板 | StockTier Global'
     },
     id: {
@@ -148,6 +164,9 @@
       foot_pulse: 'Market Pulse', foot_board: 'Papan Tier', foot_etf: 'Tier ETF', foot_tr: 'Rekam Jejak',
       foot_compare: 'Bandingkan', foot_method: 'Metodologi', foot_about: 'Tentang', foot_contact: 'Kontak',
       foot_privacy: 'Privasi', foot_terms: 'Ketentuan', foot_disclaimer: 'Penafian', visitors: 'Pengunjung · Hari ini {t} · Total {n}',
+      png_save: 'Simpan PNG', png_preparing: 'Menyiapkan PNG…', png_saved: 'PNG tersimpan', png_err: 'Tidak dapat membuat PNG',
+      arc_dir_short: 'Arah', card_scenario: 'Skenario', card_updated: 'Diperbarui',
+      card_disc: 'Skenario referensi dari data pasar publik — bukan nasihat investasi. Hasil masa lalu tidak menjamin imbal hasil mendatang.',
       page_title: 'Market Pulse — Papan Skenario Pra-Pembukaan AS | StockTier Global'
     }
   };
@@ -352,6 +371,297 @@
     }).join('');
   }
 
+  /* ---------- Archive — expected vs actual (recent closed sessions) ---------- */
+  function archiveHtml(lang) {
+    var arc = (board && board.archive) || null;
+    if (!arc || !(arc.sessions || []).length) return '';
+    var parts = (arc.sessions || []).map(function (s) {
+      var rows = (s.indices || []).map(function (r) {
+        var hit = !!r.hit;
+        var dm = r.dir_match;
+        var dcls = dm === true ? 'ok' : (dm === false ? 'no' : 'na');
+        var dtxt = dm === true ? '✓' : (dm === false ? '✗' : '—');
+        return '<div class="arc-row"><span class="arc-name">' + esc(tr(r.name, lang)) + '</span>' +
+          '<span class="arc-band">' + esc(r.band_txt || '—') + '</span>' +
+          '<span class="arc-act ' + signCls(r.actual_pct) + '">' + esc(r.actual_txt || '—') + '</span>' +
+          '<span class="arc-badge ' + (hit ? 'hit' : 'miss') + '">' + (hit ? 'HIT' : 'MISS') + '</span>' +
+          '<span class="arc-dir ' + dcls + '" title="' + esc(t(lang, 'arc_dir_short')) + '">' + dtxt + '</span></div>';
+      }).join('');
+      var dirTxt = s.dir_total ? (' · ' + esc(t(lang, 'arc_dir_short')) + ' ' + s.dir_count + '/' + s.dir_total) : '';
+      return '<div class="arc-sess"><div class="arc-top">' +
+        '<span class="arc-mk">' + esc(tr(s.market_label, lang)) + '</span>' +
+        '<span class="arc-date">' + esc(tr(s.date_label, lang)) + ' · Base ' + esc(s.base_time || '') + '</span>' +
+        '<span class="arc-sum"><b>HIT ' + (s.hit_count || 0) + '/' + (s.hit_total || 0) + '</b>' + dirTxt + '</span>' +
+        '</div>' + rows + '</div>';
+    }).join('');
+    var note = tr(arc.note, lang);
+    return '<div class="card-head"><h2>🗂️ ' + esc(tr(arc.title, lang)) + '<span class="arc-tag">ARCHIVE</span></h2>' +
+      '<span class="cap">' + esc(tr(arc.cap, lang)) + '</span></div>' +
+      '<div class="arc-list">' + parts + '</div>' +
+      (note ? '<p class="hint arc-note">' + esc(note) + '</p>' : '');
+  }
+
+  function renderArchive(lang) {
+    var el = document.getElementById('archiveSection');
+    if (!el) return;
+    var h = archiveHtml(lang);
+    if (!h) { el.hidden = true; el.innerHTML = ''; return; }
+    el.hidden = false;
+    el.innerHTML = h;
+  }
+
+  /* ---------- One-click PNG share card (1080×1350, pure Canvas API, no external CDN) ---------- */
+  function plLogoReady() { return PL_LOGO_OK && PL_LOGO.naturalWidth > 0; }
+  function ensurePlLogo(cb) {
+    if (plLogoReady() || (PL_LOGO.complete && PL_LOGO.naturalWidth > 0)) { cb(); return; }
+    var done = false;
+    function fin() { if (done) return; done = true; cb(); }
+    try { PL_LOGO.addEventListener('load', fin); PL_LOGO.addEventListener('error', fin); } catch (e) {}
+    setTimeout(fin, 1200);
+  }
+  function cPath(ctx, x, y, w, h, r) {
+    var rr = Math.min(r, w / 2, h / 2);
+    ctx.beginPath();
+    ctx.moveTo(x + rr, y);
+    ctx.lineTo(x + w - rr, y);
+    ctx.quadraticCurveTo(x + w, y, x + w, y + rr);
+    ctx.lineTo(x + w, y + h - rr);
+    ctx.quadraticCurveTo(x + w, y + h, x + w - rr, y + h);
+    ctx.lineTo(x + rr, y + h);
+    ctx.quadraticCurveTo(x, y + h, x, y + h - rr);
+    ctx.lineTo(x, y + rr);
+    ctx.quadraticCurveTo(x, y, x + rr, y);
+    ctx.closePath();
+  }
+  function cBox(ctx, x, y, w, h, r, fill, stroke, lw) {
+    cPath(ctx, x, y, w, h, r);
+    if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+    if (stroke) { ctx.lineWidth = lw || 1; ctx.strokeStyle = stroke; ctx.stroke(); }
+  }
+  function cFit(ctx, text, weight, size, maxW, fam) {
+    var s = size;
+    while (s > 10) {
+      ctx.font = weight + ' ' + s + 'px ' + fam;
+      if (ctx.measureText(text).width <= maxW) break;
+      s -= 1;
+    }
+    ctx.font = weight + ' ' + s + 'px ' + fam;
+    return s;
+  }
+  function pulseColors(mk) {
+    if (mk === 'kr') {
+      return { up: '#E0586C', down: '#4C98E6', flat: '#5A6472',
+        upSoft: 'rgba(224,88,108,.16)', upLine: 'rgba(224,88,108,.55)', upFg: '#F3A3AF',
+        downSoft: 'rgba(76,152,230,.17)', downLine: 'rgba(76,152,230,.55)', downFg: '#9DC8F6',
+        flatSoft: 'rgba(148,163,184,.08)', flatLine: 'rgba(148,163,184,.42)', flatFg: '#A8B3C4' };
+    }
+    return { up: '#1B9E73', down: '#DE5A5A', flat: '#5A6472',
+      upSoft: 'rgba(27,158,115,.17)', upLine: 'rgba(27,158,115,.55)', upFg: '#79D6B4',
+      downSoft: 'rgba(222,90,90,.16)', downLine: 'rgba(222,90,90,.55)', downFg: '#F4AAAA',
+      flatSoft: 'rgba(148,163,184,.08)', flatLine: 'rgba(148,163,184,.42)', flatFg: '#A8B3C4' };
+  }
+  function drawPulseCard(mk, lang) {
+    var W = 1080, H = 1350;
+    var cv = document.createElement('canvas');
+    cv.width = W; cv.height = H;
+    var ctx = cv.getContext('2d');
+    var b = board[mk];
+    var sc = b.scenario || {};
+    var cols = pulseColors(mk);
+    var FONT = '"Pretendard","Noto Sans KR","Noto Sans CJK KR","Apple SD Gothic Neo",system-ui,sans-serif';
+    var MONO = 'ui-monospace,"JetBrains Mono",Menlo,Consolas,monospace';
+
+    /* background + frame */
+    ctx.fillStyle = '#0B0E14'; ctx.fillRect(0, 0, W, H);
+    var grd = ctx.createRadialGradient(W / 2, -140, 60, W / 2, -140, 820);
+    grd.addColorStop(0, 'rgba(250,204,21,0.13)'); grd.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = grd; ctx.fillRect(0, 0, W, H);
+    cBox(ctx, 22, 22, W - 44, H - 44, 34, null, '#2A2F3A', 2.5);
+
+    /* header — circular logo + STOCKTIER PULSE + url */
+    var lx = 56, ly = 50, ls = 84;
+    if (plLogoReady()) {
+      ctx.save(); ctx.beginPath(); ctx.arc(lx + ls / 2, ly + ls / 2, ls / 2, 0, Math.PI * 2); ctx.closePath(); ctx.clip();
+      ctx.drawImage(PL_LOGO, lx, ly, ls, ls); ctx.restore();
+    } else {
+      ctx.beginPath(); ctx.arc(lx + ls / 2, ly + ls / 2, ls / 2, 0, Math.PI * 2); ctx.fillStyle = '#FACC15'; ctx.fill();
+      ctx.fillStyle = '#0B0C10'; ctx.fillRect(lx + 24, ly + 44, 9, 18); ctx.fillRect(lx + 37, ly + 32, 9, 30); ctx.fillRect(lx + 50, ly + 20, 9, 42);
+    }
+    ctx.textBaseline = 'middle'; ctx.textAlign = 'left';
+    ctx.fillStyle = '#F8FAFC'; ctx.font = '900 42px ' + FONT; ctx.fillText('STOCKTIER', lx + ls + 18, ly + 30);
+    var ww = ctx.measureText('STOCKTIER').width;
+    var px = lx + ls + 18 + ww + 10;
+    ctx.font = '900 20px ' + FONT;
+    var pw = ctx.measureText('PULSE').width + 22;
+    cBox(ctx, px, ly + 11, pw, 36, 8, '#FACC15');
+    ctx.fillStyle = '#0B0C10'; ctx.fillText('PULSE', px + 11, ly + 30);
+    ctx.fillStyle = '#94A3B8'; ctx.font = '600 21px ' + FONT; ctx.fillText('stocktierglobal.com/pulse', lx + ls + 18, ly + 68);
+    var tab = tr(b.tab_label, lang);
+    ctx.font = '800 20px ' + FONT;
+    var tw = ctx.measureText(tab).width + 30;
+    cBox(ctx, W - 56 - tw, ly + 16, tw, 44, 22, 'rgba(250,204,21,.12)', 'rgba(250,204,21,.5)', 1.5);
+    ctx.fillStyle = '#FDE68A'; ctx.textAlign = 'center'; ctx.fillText(tab, W - 56 - tw / 2, ly + 39); ctx.textAlign = 'left';
+
+    /* session date/time line */
+    ctx.textBaseline = 'alphabetic';
+    var dline = tr(b.date_line, lang) || '';
+    var dfs = cFit(ctx, dline, '900', 34, W - 112, FONT);
+    ctx.fillStyle = '#F8FAFC'; ctx.fillText(dline, 56, 170);
+
+    /* scenario chip */
+    var stxt = t(lang, 'card_scenario') + ' · ' + tr(sc.label, lang) + '  ' + (Number(sc.score || 0) > 0 ? '+' : '') + Number(sc.score || 0).toFixed(2);
+    ctx.font = '800 23px ' + FONT;
+    var sw = Math.min(W - 112, ctx.measureText(stxt).width + 34);
+    cBox(ctx, 56, 190, sw, 44, 12, 'rgba(255,255,255,.05)', 'rgba(148,163,184,.35)', 1.5);
+    ctx.fillStyle = sc.tone === 'up' ? cols.upFg : (sc.tone === 'down' ? cols.downFg : '#CBD5E1');
+    ctx.fillText(stxt, 73, 218);
+
+    /* macro 3-item strip */
+    var macros = ((board.macro && board.macro[mk]) || []).slice(0, 3);
+    var mgap = 14, mw = (968 - mgap * 2) / 3;
+    macros.forEach(function (m, i) {
+      var x = 56 + i * (mw + mgap);
+      cBox(ctx, x, 250, mw, 96, 16, '#12141A', '#232734', 1.5);
+      var lab = tr(m.label, lang);
+      cFit(ctx, lab, '700', 20, mw - 36, FONT);
+      ctx.fillStyle = '#94A3B8'; ctx.fillText(lab, x + 18, 284);
+      var val = m.value || '—';
+      var cp = (m.chg_pct === null || m.chg_pct === undefined) ? null : m.chg_pct;
+      var cpt = cp === null ? '' : pct(cp);
+      ctx.font = '900 22px ' + FONT;
+      var cpw = cpt ? ctx.measureText(cpt).width : 0;
+      cFit(ctx, val, '900', 30, mw - 36 - (cpw ? cpw + 8 : 0), MONO);
+      ctx.fillStyle = '#F8FAFC'; ctx.fillText(val, x + 18, 328);
+      if (cpt) {
+        ctx.font = '800 21px ' + MONO;
+        ctx.textAlign = 'right';
+        ctx.fillStyle = cp > 0 ? cols.up : (cp < 0 ? cols.down : '#94A3B8');
+        ctx.fillText(cpt, x + mw - 16, 327);
+        ctx.textAlign = 'left';
+      }
+    });
+
+    /* table header */
+    var cellX0 = 190, cgap = 8, cw = (1024 - cellX0 - cgap * 2) / 3;
+    ctx.textBaseline = 'middle';
+    ctx.fillStyle = '#94A3B8'; ctx.font = '800 20px ' + FONT;
+    ctx.fillText(t(lang, 'col_time'), 56, 384);
+    var cols3 = t(lang, mk === 'kr' ? 'col_kr' : 'col_us');
+    cols3.forEach(function (nm, i) {
+      ctx.textAlign = 'center'; ctx.fillStyle = '#CBD5E1'; ctx.font = '800 21px ' + FONT;
+      ctx.fillText(nm, cellX0 + i * (cw + cgap) + cw / 2, 384);
+    });
+    ctx.textAlign = 'left';
+    ctx.strokeStyle = '#232734'; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(56, 402); ctx.lineTo(1024, 402); ctx.stroke();
+
+    /* slot rows */
+    var Y0 = 410, RH = 88;
+    (b.slots || []).slice(0, 9).forEach(function (s, ri) {
+      var rowY = Y0 + ri * RH;
+      var st = s.status || 'confirmed';
+      var tm = (lang === 'ko') ? (mk === 'us' ? (s.time_kst || s.time) : s.time) : time12(s.time);
+      ctx.textBaseline = 'alphabetic';
+      ctx.fillStyle = '#F8FAFC'; ctx.font = '900 26px ' + MONO;
+      ctx.fillText(tm, 56, rowY + 33);
+      /* status tag */
+      var stl = statusLbl(lang, st);
+      ctx.font = '900 15px ' + FONT; ctx.textBaseline = 'middle';
+      var sgw = ctx.measureText(stl).width + 20;
+      var sgFill = st === 'base' ? '#FACC15' : (st === 'confirmed' ? '#22C55E' : 'rgba(148,163,184,.06)');
+      var sgStroke = st === 'base' ? '#F59E0B' : (st === 'confirmed' ? null : 'rgba(148,163,184,.45)');
+      var sgColor = st === 'base' ? '#0B0C10' : (st === 'confirmed' ? '#FFFFFF' : '#94A3B8');
+      if (st === 'forecast') ctx.setLineDash([4, 3]);
+      cBox(ctx, 56, rowY + 44, sgw, 28, 6, sgFill, sgStroke, 1.5);
+      ctx.setLineDash([]);
+      ctx.fillStyle = sgColor; ctx.textAlign = 'center'; ctx.fillText(stl, 56 + sgw / 2, rowY + 58); ctx.textAlign = 'left';
+
+      (s.cells || []).slice(0, 3).forEach(function (c, ci) {
+        var cx = cellX0 + ci * (cw + cgap);
+        var by = rowY + 4, bh = 80;
+        var state = c.state || 'flat';
+        var fg1, fg2, fg3;
+        if (st === 'base') {
+          cBox(ctx, cx, by, cw, bh, 12, 'rgba(250,204,21,.11)');
+          ctx.setLineDash([6, 4]);
+          cPath(ctx, cx + 1, by + 1, cw - 2, bh - 2, 12); ctx.lineWidth = 2; ctx.strokeStyle = 'rgba(250,204,21,.8)'; ctx.stroke();
+          ctx.setLineDash([]);
+          fg1 = '#FDE047'; fg2 = '#FEF08A'; fg3 = '#CBD5E1';
+        } else if (st === 'confirmed') {
+          cBox(ctx, cx, by, cw, bh, 12, state === 'up' ? cols.up : (state === 'down' ? cols.down : cols.flat));
+          fg1 = '#FFFFFF'; fg2 = '#FFFFFF'; fg3 = 'rgba(255,255,255,.84)';
+        } else {
+          var bg = state === 'up' ? cols.upSoft : (state === 'down' ? cols.downSoft : cols.flatSoft);
+          var ln = state === 'up' ? cols.upLine : (state === 'down' ? cols.downLine : cols.flatLine);
+          cBox(ctx, cx, by, cw, bh, 12, bg);
+          if (state === 'flat') ctx.setLineDash([4, 3]);
+          cPath(ctx, cx + 1, by + 1, cw - 2, bh - 2, 12); ctx.lineWidth = 1.5; ctx.strokeStyle = ln; ctx.stroke();
+          ctx.setLineDash([]);
+          fg1 = state === 'up' ? cols.upFg : (state === 'down' ? cols.downFg : cols.flatFg);
+          fg2 = fg1; fg3 = fg1;
+        }
+        var rangeTxt = (lang === 'ko') ? (c.box_range || '—') : rangeEn(c.box_range || '—');
+        var valTxt = (lang === 'ko') ? (c.line2 || '—') : rangeEn(c.line2 || '—');
+        var tlbl = tierLbl(lang, c.tier, state);
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        cFit(ctx, tlbl, '800', 19, cw - 14, FONT); ctx.fillStyle = fg1; ctx.fillText(tlbl, cx + cw / 2, by + 20);
+        cFit(ctx, rangeTxt, '900', 25, cw - 14, MONO); ctx.fillStyle = fg2; ctx.fillText(rangeTxt, cx + cw / 2, by + 43);
+        cFit(ctx, valTxt, '700', 17, cw - 16, MONO); ctx.fillStyle = fg3; ctx.fillText(valTxt, cx + cw / 2, by + 64);
+        ctx.textAlign = 'left';
+      });
+    });
+
+    /* footer — watermark + updated + 1-line disclaimer */
+    ctx.textBaseline = 'alphabetic';
+    ctx.strokeStyle = '#232734'; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(56, 1226); ctx.lineTo(1024, 1226); ctx.stroke();
+    ctx.fillStyle = '#FACC15'; ctx.font = '900 25px ' + FONT; ctx.fillText('stocktierglobal.com/pulse', 56, 1266);
+    ctx.textAlign = 'right'; ctx.fillStyle = '#94A3B8'; ctx.font = '600 19px ' + FONT;
+    var updTxt = t(lang, 'card_updated') + ' ' + ((lang === 'ko') ? (board.generated_kst || '') : (board.generated_et || ''));
+    ctx.fillText(updTxt, 1024, 1264);
+    ctx.textAlign = 'left';
+    var disc = t(lang, 'card_disc');
+    cFit(ctx, disc, '500', 18, 968, FONT); ctx.fillStyle = '#64748B'; ctx.fillText(disc, 56, 1300);
+    return cv;
+  }
+
+  function savePulsePng() {
+    if (!board || !board[activeTab]) return;
+    var lang = document.documentElement.lang || 'en';
+    if (LANGS.indexOf(lang) < 0) lang = 'en';
+    var btn = document.getElementById('pulsePngBtn');
+    var lab = btn ? btn.querySelector('[data-i18n]') : null;
+    var old = lab ? lab.textContent : '';
+    if (lab) lab.textContent = t(lang, 'png_preparing');
+    if (btn) btn.disabled = true;
+    function finish() { if (btn) btn.disabled = false; if (lab) lab.textContent = old || t(lang, 'png_save'); }
+    ensurePlLogo(function () {
+      try {
+        var cv = drawPulseCard(activeTab, lang);
+        var name = 'StockTierPulse_' + activeTab.toUpperCase() + '_' + (board[activeTab].session_date || board.generated_date || '') + '_' + (lang === 'ko' ? 'KO' : 'EN') + '.png';
+        function deliver(href, revoke) {
+          var a = document.createElement('a');
+          a.href = href; a.download = name; a.style.display = 'none';
+          document.body.appendChild(a); a.click();
+          setTimeout(function () { try { document.body.removeChild(a); } catch (e) {} if (revoke) { try { URL.revokeObjectURL(href); } catch (e2) {} } }, 1500);
+          try { if (typeof window.gtag === 'function') window.gtag('event', 'download_pulse_png', { market: activeTab, lang: lang }); } catch (eG) {}
+          finish();
+        }
+        if (cv.toBlob) {
+          cv.toBlob(function (blob) {
+            if (!blob) { finish(); return; }
+            deliver(URL.createObjectURL(blob), true);
+          }, 'image/png');
+        } else {
+          deliver(cv.toDataURL('image/png'), false);
+        }
+      } catch (e) {
+        try { console.warn('[pulse] png failed', e); } catch (_) {}
+        finish();
+      }
+    });
+  }
+
   function applyI18n(lang) {
     document.querySelectorAll('[data-i18n]').forEach(function (el) {
       var k = el.getAttribute('data-i18n');
@@ -452,6 +762,7 @@
     var upd = $('#updAt');
     if (upd) upd.textContent = (lang === 'ko') ? (board.generated_kst || '') : (board.generated_et || '');
     showTab(activeTab);
+    renderArchive(lang);
     renderVisitors(lang);
   }
 
@@ -533,6 +844,8 @@
       applyTheme(cur);
       try { localStorage.setItem('stg_theme', cur); } catch (e) {}
     });
+    var pngBtn = document.getElementById('pulsePngBtn');
+    if (pngBtn) pngBtn.addEventListener('click', savePulsePng);
     ['us', 'kr'].forEach(function (x) {
       var btn = document.getElementById('tabbtn-' + x);
       if (btn) btn.addEventListener('click', function () {
