@@ -1257,17 +1257,31 @@ def us_session_date(last_session: str, fetched_at: str) -> tuple:
 
 def build_us(snaps, intraday_us, today):
     latest = snaps[-1]
-    g = latest.get("global") or {}
+    g_latest = latest.get("global") or {}
+    gi_latest = {x.get("ticker"): x for x in (g_latest.get("indices") or [])}
+    gf_latest = {x.get("ticker"): x for x in (g_latest.get("futures") or [])}
+    gm_latest = {x.get("ticker"): x for x in (g_latest.get("macro") or [])}
+    spx_l = gi_latest.get("^GSPC") or {}
+    # 마지막 완료 미국 세션(ET) — 장중 스냅샷은 지수 .date 가 오늘(ET)이고 close 가 장중 현재가가 된다
+    last_done = spx_l.get("date") or intraday_us.get("date") or today
+    # 세션 롤오버 — 미국 거래일 08:30 ET(>= 22:30 KST) 이후 장전 실행이면 오늘(ET) 세션으로 전환
+    session_date, rolled = us_session_date(last_done, latest.get("fetched_at"))
+
+    # 08:30 ET 장전 기준 스냅샷(그 세션의 08:30~09:29 ET) — 장중·장후에도 8:30 AM Base 행의 방향·밴드·
+    # 포인트·비고와 전일 종가·시나리오는 이 스냅샷으로 고정한다(장중 시세로 재계산 금지 — 아카이브와 같은 원천).
+    pre_snap = _us_preopen_snap(snaps, session_date)
+    live_day = bool(pre_snap is not None and spx_l.get("date") == session_date)
+    ref = pre_snap if live_day else latest
+
+    g = ref.get("global") or {}
     gi = {x.get("ticker"): x for x in (g.get("indices") or [])}
     gf = {x.get("ticker"): x for x in (g.get("futures") or [])}
     gm = {x.get("ticker"): x for x in (g.get("macro") or [])}
-    v = (latest.get("verdicts") or {}).get("us") or {}
-    sc = build_scenario_obj("us", latest)
+    v = (ref.get("verdicts") or {}).get("us") or {}
+    sc = build_scenario_obj("us", ref)
 
     spx, ixic, sox = gi.get("^GSPC") or {}, gi.get("^IXIC") or {}, gi.get("^SOX") or {}
-    close_date = spx.get("date") or intraday_us.get("date") or today   # 마지막 완료 미국 세션(ET)
-    # 세션 롤오버 — 미국 거래일 08:30 ET(>= 22:30 KST) 이후 장전 실행이면 오늘(ET) 세션으로 전환
-    session_date, rolled = us_session_date(close_date, latest.get("fetched_at"))
+    close_date = spx.get("date") or intraday_us.get("date") or today   # 기준 스냅샷의 마지막 완료 미국 세션(ET) = 전일
 
     # ATR20% (S&P·나스닥·SOX) — 밴드 폭·동적 캡
     ATR_US = {"spx": num(spx.get("atr20"), 1.3) or 1.3, "ndx": num(ixic.get("atr20"), 1.6) or 1.6,
@@ -1318,15 +1332,21 @@ def build_us(snaps, intraday_us, today):
     if have_intr and intr_last and intr_last >= "15:55":
         status, status_label = "closed", L("Session closed · hourly confirmed", "마감 · 시간대별 확정")
     elif have_intr:
-        status, status_label = "open", L("Session open · hourly updates", "장중 · 시간대별 갱신")
+        status, status_label = "open", L("Live · US session in progress", "장중 · 미국장 진행 중")
     elif rolled:
         status, status_label = "pre", L("Pre-open · today's session scenario", "장전 · 오늘 세션 시나리오")
     else:
         status, status_label = "closed", L("Session closed · next session scenario below", "마감 · 아래는 다음 세션 시나리오")
 
-    prev_close_spx = num(spx.get("prev_close"))
-    prev_close_ixic = num(ixic.get("prev_close"))
-    prev_close_sox = num(sox.get("prev_close"))
+    if live_day:
+        # 장중·장후 스냅샷의 close는 (장후엔 당일 종가일 수도 있지만) 세션 등락률의 기준은 전일 종가 = 기준 스냅샷의 close
+        prev_close_spx = num(spx.get("close"))
+        prev_close_ixic = num(ixic.get("close"))
+        prev_close_sox = num(sox.get("close"))
+    else:
+        prev_close_spx = num(spx.get("prev_close"))
+        prev_close_ixic = num(ixic.get("prev_close"))
+        prev_close_sox = num(sox.get("prev_close"))
     vix_close = num((gm.get("^VIX") or {}).get("close"))
     vix_prev = None
     vc = num((gm.get("^VIX") or {}).get("chg"))
@@ -1355,7 +1375,7 @@ def build_us(snaps, intraday_us, today):
             es_val, es_pct = num(pre_es.get("value")), num(pre_es.get("chg_pct"))
         if nq_val is None or nq_pct is None:
             nq_val, nq_pct = num(pre_nq.get("value")), num(pre_nq.get("chg_pct"))
-    soxx_ext = num(((((latest.get("us_watch") or {}).get("quotes") or {}).get("SOXX") or {}).get("ext") or {}).get("chg_pct"))
+    soxx_ext = num(((((ref.get("us_watch") or {}).get("quotes") or {}).get("SOXX") or {}).get("ext") or {}).get("chg_pct"))
     sox_prev_chg = num(sox.get("chg_pct"))
     base_cells = []
     for key, kk, prev in (("SPX", "spx", PREV_US["spx"]), ("NDX", "ndx", PREV_US["ndx"]), ("SOX", "sox", PREV_US["sox"])):
@@ -1639,11 +1659,41 @@ def build_us(snaps, intraday_us, today):
         prev_chg = {"spx": c_spx, "ndx": c_ixic, "sox": c_sox}
         prev_chg_t = t
 
-    # ---- 섹터 ETF · 대표 주도주 ----
-    sectors = build_us_leaders(g)
+    # ---- 섹터 ETF · 대표 주도주 ---- (주도주 목록은 최신 스냅샷의 실시간 섹터·종목 사용)
+    sectors = build_us_leaders(g_latest)
 
     # ---- 코멘트 (마지막 미국장 해석 + 다음 세션 관전 포인트) ----
-    gsec = g.get("sectors") or []
+    # 장후(마감 확정)에는 방금 마감한 세션(최신 스냅샷) 종가를 해석하고, 장전·장중에는 기준 스냅샷(ref)의
+    # 전일 종가를 해석한다 — 장중 시세를 "종가"로 쓰지 않고, 장중에는 "closed" 표현을 쓰지 않는다.
+    closed_review = bool(status == "closed" and have_intr)
+    if closed_review:
+        c_g, c_idx, c_macro = g_latest, gi_latest, gm_latest
+        c_sc = build_scenario_obj("us", latest)
+        l_idx = gi_latest.get("^GSPC") or {}
+        l_v = (latest.get("verdicts") or {}).get("us") or {}
+        l_prev = num(l_idx.get("close"))
+        l_atr = num(l_idx.get("atr20"), 1.3) or 1.3
+        lx = norm_band((l_v.get("spx") or {}).get("band"), l_prev, l_atr)
+        if not lx.get("txt") or lx.get("txt") == "—":
+            lx = make_band(num((l_v.get("spx") or {}).get("score"), 0.0) * 1.2, l_prev, l_atr)
+        c_sc["tier"], c_sc["tone"], c_sc["label"], c_sc["band"] = lx["tier"], lx["tone"], tier_label(lx["tier"]), lx
+        c_es_p = num((gf_latest.get("ES=F") or {}).get("chg_pct"))
+        c_nq_p = num((gf_latest.get("NQ=F") or {}).get("chg_pct"))
+        c_close_date = session_date
+        ns_today = False
+    else:
+        c_g, c_idx, c_macro = g, gi, gm
+        c_sc = sc
+        c_es_p, c_nq_p = es_p, nq_p
+        c_close_date = close_date
+        ns_today = True
+    c_spx = c_idx.get("^GSPC") or {}
+    c_ixic = c_idx.get("^IXIC") or {}
+    c_sox = c_idx.get("^SOX") or {}
+    c_vix_close = num((c_macro.get("^VIX") or {}).get("close"))
+    c_tnx_close = num((c_macro.get("^TNX") or {}).get("close"))
+
+    gsec = c_g.get("sectors") or []
     by_chg = sorted([x for x in gsec if x.get("chg_pct") is not None], key=lambda x: -x["chg_pct"])
     top = by_chg[:2]
     bot = by_chg[-2:][::-1] if by_chg else []
@@ -1653,11 +1703,11 @@ def build_us(snaps, intraday_us, today):
         sp = "" if lang == "ko" else " "
         return f"{nm}{sp}({x.get('ticker')} {pct_txt(x.get('chg_pct'))})"
 
-    spx_c, spx_cp = num(spx.get("close")), num(spx.get("chg_pct"))
-    ixic_c, ixic_cp = num(ixic.get("close")), num(ixic.get("chg_pct"))
-    sox_cp = num(sox.get("chg_pct"))
-    lbl_ko, lbl_en = sc["label"]["ko"], sc["label"]["en"]
-    band = sc["band"]
+    spx_c, spx_cp = num(c_spx.get("close")), num(c_spx.get("chg_pct"))
+    ixic_c, ixic_cp = num(c_ixic.get("close")), num(c_ixic.get("chg_pct"))
+    sox_cp = num(c_sox.get("chg_pct"))
+    lbl_ko, lbl_en = c_sc["label"]["ko"], c_sc["label"]["en"]
+    band = c_sc["band"]
     if spx_cp is not None and spx_cp < 0:
         move_ko, move_en = "하락 마감하며", "closed lower"
     elif spx_cp is not None and spx_cp > 0:
@@ -1675,20 +1725,28 @@ def build_us(snaps, intraday_us, today):
             semis_en = " Semiconductors (SOX) led the index."
     sec_ko = (f" {sec_label(top[0], 'ko')}·{sec_label(top[1], 'ko')}가 버텼고 {sec_label(bot[0], 'ko')}·{sec_label(bot[1], 'ko')}가 약했습니다." if top and bot else " 섹터 흐름은 엇갈렸습니다.")
     sec_en = (f" {sec_label(top[0], 'en')} and {sec_label(top[1], 'en')} held up, while {sec_label(bot[0], 'en')} and {sec_label(bot[1], 'en')} lagged." if top and bot else "")
-    ns_ko, ns_en = ("오늘", "Today's") if rolled else ("다음 세션", "The next-session")
+    ns_ko, ns_en = ("오늘", "Today's") if ns_today else ("다음 세션", "The next-session")
     com_ko = (
-        f"{date_label_kr(close_date)} 미국장은 S&P 500 {pct_txt(spx_cp)}({px_txt(spx_c)}), 나스닥 {pct_txt(ixic_cp)}({px_txt(ixic_c)}), "
+        f"{date_label_kr(c_close_date)} 미국장은 S&P 500 {pct_txt(spx_cp)}({px_txt(spx_c)}), 나스닥 {pct_txt(ixic_cp)}({px_txt(ixic_c)}), "
         f"SOX {pct_txt(sox_cp)}로 {move_ko}," + sec_ko + ("" if (top and bot) else semis_ko)
-        + f" {ns_ko} 08:30 ET 장전 시나리오는 '{lbl_ko}'(예상 밴드 {band['txt']})이며, 선물은 ES {pct_txt(es_p)}·NQ {pct_txt(nq_p)}, VIX {px_txt(vix_close)}입니다."
+        + f" {ns_ko} 08:30 ET 장전 시나리오는 '{lbl_ko}'(예상 밴드 {band['txt']})이며, 선물은 ES {pct_txt(c_es_p)}·NQ {pct_txt(c_nq_p)}, VIX {px_txt(c_vix_close)}입니다."
     )
-    com_en = (
-        f"On {date_label_en(close_date)} the S&P 500 closed at {px_txt(spx_c)} ({pct_txt(spx_cp)}), the Nasdaq at {px_txt(ixic_c)} ({pct_txt(ixic_cp)}) "
-        f"and SOX at {pct_txt(sox_cp)}." + (sec_en if (top and bot) else semis_en + " Sector moves were mixed.")
-        + f" {ns_en} 08:30 ET pre-open scenario is '{lbl_en}' (band {band['txt']}); futures ES {pct_txt(es_p)}·NQ {pct_txt(nq_p)}, VIX {px_txt(vix_close)}."
-    )
+    if closed_review:
+        com_en = (
+            f"On {date_label_en(c_close_date)} the S&P 500 closed at {px_txt(spx_c)} ({pct_txt(spx_cp)}), the Nasdaq at {px_txt(ixic_c)} ({pct_txt(ixic_cp)}) "
+            f"and SOX {pct_txt(sox_cp)}." + (sec_en if (top and bot) else semis_en + " Sector moves were mixed.")
+            + f" {ns_en} 08:30 ET pre-open scenario is '{lbl_en}' (band {band['txt']}); futures ES {pct_txt(c_es_p)}·NQ {pct_txt(c_nq_p)}, VIX {px_txt(c_vix_close)}."
+        )
+    else:
+        # 장전·장중 — 전일(마지막 완료 세션) 리뷰 + 오늘 08:30 ET 장전 시나리오(장중엔 "closed" 표현 금지)
+        com_en = (
+            f"On {date_label_en(c_close_date)} the S&P 500 finished at {px_txt(spx_c)} ({pct_txt(spx_cp)}), the Nasdaq at {px_txt(ixic_c)} ({pct_txt(ixic_cp)}) "
+            f"and SOX {pct_txt(sox_cp)}." + (sec_en if (top and bot) else semis_en + " Sector moves were mixed.")
+            + f" {ns_en} 08:30 ET pre-open scenario is '{lbl_en}' (band {band['txt']}); futures ES {pct_txt(c_es_p)}·NQ {pct_txt(c_nq_p)}, VIX {px_txt(c_vix_close)}."
+        )
     # 다음 세션 관전 포인트 (US scenario checks)
     uchecks = {}
-    for c in (sc.get("checks") or []):
+    for c in (c_sc.get("checks") or []):
         nm = c.get("name")
         key = nm.get("ko") if isinstance(nm, dict) else str(nm or "")
         tx = c.get("text")
@@ -1701,15 +1759,15 @@ def build_us(snaps, intraday_us, today):
     m10 = re.search(r"([\d.]+)%\s*상회.*?([\d.]+)%\s*하회", y10.get("text") or "")
     if m10:
         w_ko.append(f"미 10년물 {m10.group(1)}% 상회·{m10.group(2)}% 하회"); w_en.append(f"US 10Y {m10.group(1)}% / {m10.group(2)}%")
-    elif tnx_close is not None:
-        w_ko.append(f"미 10년물 {tnx_close:.3f}%"); w_en.append(f"US 10Y {tnx_close:.3f}%")
+    elif c_tnx_close is not None:
+        w_ko.append(f"미 10년물 {c_tnx_close:.3f}%"); w_en.append(f"US 10Y {c_tnx_close:.3f}%")
     vchk = uchecks.get("VIX") or {}
     mv = re.search(r"(\d+(?:\.\d+)?)\s*상회", vchk.get("text") or "")
     if mv:
         w_ko.append(f"VIX {mv.group(1)}선"); w_en.append(f"VIX {mv.group(1)}")
     if w_ko:
-        com_ko += f" {ns_ko + ' 세션' if rolled else '다음 세션'} 관전 포인트는 {', '.join(w_ko)}입니다."
-        com_en += f" For {'today' if rolled else 'the next session'}, watch {', '.join(w_en)}."
+        com_ko += f" {'오늘 세션' if ns_today else '다음 세션'} 관전 포인트는 {', '.join(w_ko)}입니다."
+        com_en += f" For {'today' if ns_today else 'the next session'}, watch {', '.join(w_en)}."
     disc = L("All figures are reference scenarios based on public market data, not investment advice.",
              "모든 수치는 공개 시세 기반 참고 시나리오이며 투자 권유가 아닙니다.")
 
@@ -2052,7 +2110,8 @@ def _parse_pct_band(txt):
 
 
 def _us_preopen_snap(snaps, session_date):
-    """미국 세션(session_date, ET)의 08:30 ET 장전 기준선 스냅샷을 찾는다(ET 08:00~09:30)."""
+    """미국 세션(session_date, ET)의 08:30 ET 장전 기준선 스냅샷을 찾는다(ET 08:30~09:29 중 마지막).
+    장중·장후에도 8:30 AM Base 행·밴드·전일 종가를 이 스냅샷으로 고정한다(장중 시세 재계산 금지 · 아카이브와 동일 원천)."""
     if not snaps or not session_date:
         return None
     try:
@@ -2069,12 +2128,12 @@ def _us_preopen_snap(snaps, session_date):
         if et.date().isoformat() != session_date:
             continue
         hm = et.strftime("%H:%M")
-        if "08:00" <= hm <= "09:30":
+        if "08:30" <= hm < "09:30":
             cands.append((s.get("fetched_at") or "", s))
     if not cands:
         return None
     cands.sort(key=lambda x: x[0])
-    return cands[0][1]
+    return cands[-1][1]
 
 
 def _us_preopen_rows(snaps, session_date, ccells):
