@@ -43,7 +43,7 @@ GA4 = """<!-- Google tag (gtag.js) -->
   gtag('config', 'G-6FMZCMGSNY');
 </script>"""
 LANGS = ("ko", "en", "ja", "zh", "id")
-COMPARE_NAV_LABELS = {"ko": "비교", "en": "Compare", "ja": "比較", "zh": "对比", "id": "Bandingkan"}
+COMPARE_NAV_LABELS = {"ko": "ETF 비교", "en": "ETF Compare", "ja": "ETF 比較", "zh": "ETF 对比", "id": "Bandingkan ETF"}
 
 # Shared light/dark theme (localStorage 'stg_theme' is shared with the main site).
 # Default is applied in HTML (ETF = light, main site = dark); this early script only overrides when the user picked one.
@@ -125,7 +125,7 @@ PY = {
     "nav_more": {"ko": "더보기", "en": "More", "ja": "その他", "zh": "更多", "id": "Lainnya"},
     "nav_charttier": {"ko": "🎮 ChartTier", "en": "🎮 ChartTier", "ja": "🎮 ChartTier", "zh": "🎮 ChartTier", "id": "🎮 ChartTier"},
     "nav_track": {"ko": "성적표", "en": "Track Record", "ja": "実績", "zh": "战绩", "id": "Rekam Jejak"},
-    "nav_vs": {"ko": "주식 vs 주식", "en": "Stock vs Stock", "ja": "株式 vs 株式", "zh": "股票 vs 股票", "id": "Saham vs Saham"},
+    "nav_vs": {"ko": "ETF vs ETF", "en": "ETF vs ETF", "ja": "ETF vs ETF", "zh": "ETF vs ETF", "id": "ETF vs ETF"},
     "nav_calc": {"ko": "계산기·절세", "en": "Calculator · Tax", "ja": "計算機・節税", "zh": "计算器·节税", "id": "Kalkulator · Pajak"},
     "nav_method": {"ko": "산출 방법론", "en": "Methodology", "ja": "算出方法", "zh": "计算方法", "id": "Metodologi"},
     "nav_guides": {"ko": "ETF 가이드", "en": "ETF Guides", "ja": "ETFガイド", "zh": "ETF指南", "id": "Panduan ETF"},
@@ -133,6 +133,7 @@ PY = {
     "nav_about": {"ko": "소개", "en": "About", "ja": "紹介", "zh": "关于", "id": "Tentang"},
     "nav_contact": {"ko": "문의", "en": "Contact", "ja": "お問い合わせ", "zh": "联系我们", "id": "Kontak"},
     "switch_stock": {"ko": "주식 티어", "en": "Stock tiers", "ja": "株式ティア", "zh": "股票分级", "id": "Tier saham"},
+    "switch_pulse": {"ko": "📡 마켓 펄스", "en": "📡 Market Pulse", "ja": "📡 マーケットパルス", "zh": "📡 市场脉搏", "id": "📡 Denyut Pasar"},
     "nav_main": {"ko": "주식 티어 ↗", "en": "Stock tiers ↗", "ja": "株式ティア ↗", "zh": "股票分级 ↗", "id": "Tier saham ↗"},
     "home_h1": {"ko": "지금 추세·수급 셋업이 강한 ETF에 S를 줍니다.", "en": "S goes to ETFs with the strongest trend & flow setup right now.", "ja": "今のトレンド・需給セットアップが強いETFにSを付けます。", "zh": "把 S 给当下趋势与量能结构最强的 ETF。", "id": "S diberikan kepada ETF dengan setup tren & arus terkuat saat ini."},
     "nav_live": {"ko": "추적중", "en": "TRACKING", "ja": "追跡中", "zh": "追踪中", "id": "Melacak"},
@@ -567,14 +568,14 @@ def header_html(active=None, spans=True):
       <span class="brand-mark has-logo" aria-hidden="true"><img src="/logo.png" alt="" width="34" height="34" decoding="async"></span>
       <span class="brand-text"><span class="wordmark"><span class="wm-main">STOCKTIER</span><span class="wm-global">ETF</span></span><span class="site">stocktierglobal.com/etf</span></span>
     </a>
-    <a class="brand-switch" href="/" aria-label="StockTier Global — stock tier board"><span>{sp('switch_stock')}</span><span class="ar" aria-hidden="true">↗</span></a>
+    <a class="brand-switch pulse-link" href="/pulse/" aria-label="StockTier Market Pulse"><span>{sp('switch_pulse')}</span><span class="ar" aria-hidden="true">↗</span></a>
     <div class="lang-switch" role="group" aria-label="Language">{lang_btns}</div>{THEME_BTN}
   </div>
   <nav class="main-nav" aria-label="Site menu">
     <a href="/"><span class="ni" aria-hidden="true">📊</span>{sp('nav_tier_board')}</a>
     {nav_a('/etf/', 'nav_board', 'board', ico='🔁')}
     {tr_live}
-    <a href="/compare/"{vs_cur}><span class="ni" aria-hidden="true">⚔️</span>{sp('nav_vs')}</a>
+    <a href="/etf/compare/"{vs_cur}><span class="ni" aria-hidden="true">⚔️</span>{sp('nav_vs')}</a>
     <details class="nav-more">
       <summary class="nav-more-btn{more_active}" aria-haspopup="true">{sp('nav_more')} <span class="nm-caret" aria-hidden="true">▾</span></summary>
       <div class="nav-more-menu">
@@ -615,7 +616,7 @@ def footer_html():
     parts.append('<a href="/disclaimer/"><span data-lang="ko">면책·주의</span><span data-lang="en">Disclaimer</span><span data-lang="ja">免責事項</span><span data-lang="zh">免责声明</span><span data-lang="id">Penafian</span></a>')
     parts.append('<a href="/"><span data-lang="ko">주식 티어 ↗</span><span data-lang="en">Stock tiers ↗</span><span data-lang="ja">株式ティア ↗</span><span data-lang="zh">股票分级 ↗</span><span data-lang="id">Tier saham ↗</span></a>')
     cmp_foot = "".join(f'<span data-lang="{lg}">{esc(COMPARE_NAV_LABELS[lg])}</span>' for lg in LANGS)
-    parts.append(f'<a href="/compare/">{cmp_foot} ⇄</a>')
+    parts.append(f'<a href="/etf/compare/">{cmp_foot} ⇄</a>')
     nav = '<span class="fn-dot" aria-hidden="true">·</span>'.join(parts)
     nav += '<span class="fn-dot" aria-hidden="true">·</span><a href="https://x.com/Stocktierglobal" target="_blank" rel="noopener noreferrer">𝕏 @Stocktierglobal</a>'
     return f"""<footer class="foot">
@@ -1370,7 +1371,9 @@ def build():
     etf_calc.build_calculator(boot)
     import etf_pages
     doc_res = etf_pages.build_all(boot)
-    urls = urls[:3] + doc_res["urls"] + urls[3:]
+    import build_compare
+    build_compare.build_etf_hub()
+    urls = [DOMAIN + "/etf/", DOMAIN + "/etf/track-record/", DOMAIN + "/etf/calculator/", DOMAIN + "/etf/compare/"] + doc_res["urls"] + urls[3:]
     manifest = {"generated_at": dt.datetime.now(dt.timezone(dt.timedelta(hours=9))).strftime("%Y-%m-%dT%H:%M:%S+09:00"), "urls": urls}
     with open(os.path.join(DATA, "etf_pages.json"), "w", encoding="utf-8") as f:
         json.dump(manifest, f, ensure_ascii=False, separators=(",", ":"))
@@ -1382,6 +1385,8 @@ def build():
     print(f"  결과: {'ALL PASS' if ok else 'FAIL'}")
     if not ok:
         raise SystemExit(1)
+    import build_compare
+    build_compare.validate_etf_hub()
     import guard
     guard.run_etf_guard()
     return {"pages": len(pages), "urls": len(urls), "ok": ok}
@@ -1411,9 +1416,18 @@ def validate(boot, markets, tr, urls):
         checks.append((name, bool(ok), detail))
 
     total = sum(len(markets[mk]["stocks"]) for mk in U.ACTIVE_MARKETS)
-    counts_ok = all(len(markets[mk]["stocks"]) == U.MARKET_INFO[mk]["target"] for mk in U.ACTIVE_MARKETS)
-    add("유니버스 데이터 (9개국 535: US 120 · KR 60 · AU 50 · CA 50 · HK 30 · EU 60 · IN 45 · JP 60 · TW 60)", counts_ok,
-        " · ".join(f"{mk} {len(markets[mk]['stocks'])}" for mk in U.ACTIVE_MARKETS) + f" · total {total}")
+    # 거래소 휴장·일시 데이터 누락으로 그날 1종목이 빠질 수 있다 — 메타(universe_count·count)가 정합하면 target-1 까지 허용
+    def _count_ok(mk):
+        ss = markets[mk]["stocks"]
+        meta = markets[mk].get("meta") or {}
+        tgt = U.MARKET_INFO[mk]["target"]
+        declared = (meta.get("count") == len(ss) and (meta.get("universe_count") in (None, tgt)))
+        return (len(ss) == tgt or (declared and len(ss) == tgt - 1)), tgt - len(ss)
+    cks = {mk: _count_ok(mk) for mk in U.ACTIVE_MARKETS}
+    counts_ok = all(v[0] for v in cks.values())
+    deficit = {mk: v[1] for mk, v in cks.items() if v[1]}
+    add("유니버스 데이터 (9개국 535 목표: US 120 · KR 60 · AU 50 · CA 50 · HK 30 · EU 60 · IN 45 · JP 60 · TW 60 · 당일 누락 1 허용)",
+        counts_ok, " · ".join(f"{mk} {len(markets[mk]['stocks'])}" for mk in U.ACTIVE_MARKETS) + f" · total {total}" + (f" · 당일 누락 {deficit}" if deficit else ""))
 
     missing, bad_canon, bad_ga, bad_title, bad_lang, bad_h1, bad_ubar, bad_rb, bad_cta, bad_nl, bad_item, bad_grade = [], [], [], [], [], [], [], [], [], [], [], []
     titles = {}
@@ -1517,8 +1531,8 @@ def validate(boot, markets, tr, urls):
     add("홈 순서 본 사이트와 통일 (등급 변동 박스 위 → 종목 리스트 아래 · 분포 → 숏컷 → 변동 → 결과줄 → 보드)", movers_first, f"moversBox {htxt.find('id=\"moversBox\"')} < resultLine {htxt.find('id=\"resultLine\"')} < grid {htxt.find('id=\"grid\"')}")
     # 상단 전환 버튼 · LIVE 성적표 · 서브페이지 5종 + 개인정보처리방침 내비
     home_pack = _load_pack("home")
-    nav_ok = all(x in htxt for x in ('class="brand-switch"', 'class="tr-live"', 'tr-live-badge', '/etf/track-record/', '/etf/calculator/', '/etf/methodology/', '/etf/guides/', '/etf/glossary/', '/etf/about/', '/etf/contact/')) and ('주식 티어' in json.dumps(home_pack, ensure_ascii=False))
-    add("ETF 헤더 (브랜드 옆 [주식 티어 ↗] · 추적중 성적표 · 서브페이지 내비 5종)", nav_ok, "brand-switch · tr-live · method/guides/glossary/about/contact")
+    nav_ok = all(x in htxt for x in ('class="brand-switch pulse-link"', 'class="tr-live"', 'tr-live-badge', '/etf/track-record/', '/etf/calculator/', '/etf/methodology/', '/etf/guides/', '/etf/glossary/', '/etf/about/', '/etf/contact/', '/etf/compare/', 'ETF vs ETF')) and ('📡 마켓 펄스' in json.dumps(home_pack, ensure_ascii=False) or 'Market Pulse' in json.dumps(home_pack, ensure_ascii=False))
+    add("ETF 헤더 (브랜드 옆 [📡 마켓 펄스 ↗] · ⚔️ ETF vs ETF → /etf/compare/ · 추적중 성적표 · 서브페이지 내비)", nav_ok, "pulse-link · tr-live · ETF vs ETF · method/guides/glossary/about/contact")
     try:
         bm = re.search(r'<script id="etf-boot" type="application/json">(.*?)</script>', htxt, re.S)
         bj = json.loads(bm.group(1).replace("<\\/", "</"))
@@ -1600,12 +1614,12 @@ def validate(boot, markets, tr, urls):
     mp = os.path.join(DATA, "etf_pages.json")
     try:
         mj = json.load(open(mp, encoding="utf-8"))
-        man_ok = len(mj.get("urls", [])) == 9 + total and all(_url_to_file(u) and os.path.exists(_url_to_file(u)) for u in mj["urls"]) and (DOMAIN + "/etf/calculator/") in mj["urls"]
+        man_ok = len(mj.get("urls", [])) == 10 + total and all(_url_to_file(u) and os.path.exists(_url_to_file(u)) for u in mj["urls"]) and (DOMAIN + "/etf/calculator/") in mj["urls"] and (DOMAIN + "/etf/compare/") in mj["urls"]
         man_sub = all(u in mj["urls"] for u in (DOMAIN + "/etf/methodology/", DOMAIN + "/etf/guides/", DOMAIN + "/etf/glossary/", DOMAIN + "/etf/about/", DOMAIN + "/etf/contact/", DOMAIN + "/etf/privacy/"))
     except Exception:  # noqa: BLE001
         man_ok = False
         man_sub = False
-    add(f"sitemap 매니페스트 etf_pages.json ({9 + total} URL · 파일 존재)", man_ok and man_sub, f"홈 1 + 성적표 1 + 계산기 1 + 서브페이지 6 + 상세 {total} · {len(mj.get('urls', [])) if 'mj' in dir() else 0} URL")
+    add(f"sitemap 매니페스트 etf_pages.json ({10 + total} URL · 파일 존재)", man_ok and man_sub, f"홈 1 + 성적표 1 + 계산기 1 + ETF 비교 1 + 서브페이지 6 + 상세 {total} · {len(mj.get('urls', [])) if 'mj' in dir() else 0} URL")
 
     # 서브페이지 (methodology·guides·glossary·about·contact·privacy)
     checks.extend(etf_pages.validate())

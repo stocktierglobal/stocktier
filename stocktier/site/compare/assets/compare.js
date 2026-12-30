@@ -7,7 +7,7 @@
   var LANGS = ['en', 'ko', 'ja', 'zh', 'id'];
   var DICT = {
     en: {
-      tier: 'Tier', score: 'Score', five: 'Five-axis scores', levels: 'Reference price levels & key figures',
+      tier: 'Tier', score: 'Score', five: 'Five-axis score comparison', levels: 'Reference price levels & key figures', scroll_hint: 'Swipe sideways to see every card →',
       axes: ['Trend', 'RS vs index', 'Volume & flow', 'Momentum', 'Valuation'],
       price: 'Price', support: 'Support zone', exit: 'Downside ref', resistance: 'Resistance',
       size_stock: 'Market cap', size_etf: 'Net assets (AUM)', size_mixed: 'Market cap / AUM',
@@ -25,7 +25,7 @@
       rm: 'Remove'
     },
     ko: {
-      tier: '종합 등급', score: '종합 점수', five: '5대 축 점수', levels: '참고 가격대 · 핵심 지표',
+      tier: '종합 등급', score: '종합 점수', five: '5대 축 점수 비교', levels: '참고 가격대 · 핵심 지표', scroll_hint: '옆으로 밀어 모든 카드 보기 →',
       axes: ['추세', '상대강도', '수급·거래량', '모멘텀', '가치'],
       price: '현재가', support: '지지 참고대', exit: '하방 이탈', resistance: '상단 저항',
       size_stock: '시가총액', size_etf: '순자산 (AUM)', size_mixed: '시가총액 / 순자산',
@@ -43,7 +43,7 @@
       rm: '빼기'
     },
     ja: {
-      tier: '総合格付', score: '総合スコア', five: '5軸スコア', levels: '参考価格帯・主要指標',
+      tier: '総合格付', score: '総合スコア', five: '5軸スコア比較', levels: '参考価格帯・主要指標', scroll_hint: '横にスワイプしてすべてのカードを表示 →',
       axes: ['トレンド', '相対強度', '需給・出来高', 'モメンタム', 'バリュエーション'],
       price: '現在値', support: 'サポート参考帯', exit: '下値参考', resistance: '上値抵抗',
       size_stock: '時価総額', size_etf: '純資産 (AUM)', size_mixed: '時価総額 / 純資産',
@@ -61,7 +61,7 @@
       rm: '外す'
     },
     zh: {
-      tier: '综合等级', score: '综合评分', five: '五大轴评分', levels: '参考价位 · 关键指标',
+      tier: '综合等级', score: '综合评分', five: '五大轴评分对比', levels: '参考价位 · 关键指标', scroll_hint: '左右滑动查看全部卡片 →',
       axes: ['趋势', '相对强度', '资金·成交量', '动量', '估值'],
       price: '现价', support: '支撑参考区', exit: '下行参考', resistance: '上方阻力',
       size_stock: '市值', size_etf: '净资产 (AUM)', size_mixed: '市值 / 净资产',
@@ -79,7 +79,7 @@
       rm: '移除'
     },
     id: {
-      tier: 'Tier', score: 'Skor', five: 'Skor lima sumbu', levels: 'Level harga referensi & metrik utama',
+      tier: 'Tier', score: 'Skor', five: 'Perbandingan skor lima sumbu', levels: 'Level harga referensi & metrik utama', scroll_hint: 'Geser ke samping untuk melihat semua kartu →',
       axes: ['Tren', 'Kekuatan relatif', 'Volume & aliran', 'Momentum', 'Valuasi'],
       price: 'Harga', support: 'Zona support', exit: 'Referensi bawah', resistance: 'Resistance',
       size_stock: 'Kapitalisasi pasar', size_etf: 'Aset bersih (AUM)', size_mixed: 'Kapitalisasi / AUM',
@@ -109,7 +109,9 @@
     });
   }
   function curLang() {
-    var l = String(document.documentElement.getAttribute('lang') || 'en').toLowerCase();
+    var de = document.documentElement;
+    var l = String(de.getAttribute('data-lang') || de.getAttribute('lang') || 'en').toLowerCase();
+    if (l === 'zh-cn' || l === 'zh-tw' || l.indexOf('zh') === 0) return 'zh';
     return LANGS.indexOf(l) >= 0 ? l : 'en';
   }
   function T(lang) { return DICT[lang] || DICT.en; }
@@ -173,6 +175,25 @@
     if (!it || !it.nm) return it ? it.tk : '';
     return it.nm[lang] || it.nm.en || it.tk;
   }
+  /* 표시명 — 한국(KR) 종목·ETF 는 종목코드 대신 종목명(한/영), 그 외는 티커 */
+  function disp(it, lang) {
+    if (!it) return '';
+    return it.mk === 'KR' ? nm(it, lang) : it.tk;
+  }
+  function subDisp(it) {
+    if (!it) return '';
+    if (it.mk === 'KR') return it.ty === 'etf' ? 'KRX' : (it.ex || 'KRX');
+    return it.tk;
+  }
+  function metaLine(it, lang, t) {
+    var parts = [];
+    var szLab = it.ty === 'etf' ? t.size_etf : t.size_stock;
+    var sz = fmtSize(it.sz, it.szc, lang);
+    if (sz !== '—') parts.push(szLab + ' ' + sz);
+    if (it.ty === 'etf' && it.er != null && !isNaN(Number(it.er))) parts.push(t.fee + ' ' + Number(it.er).toFixed(2) + '%');
+    if (it.bd) parts.push(t.as_of + ' ' + String(it.bd).replace(/-/g, '\u2011'));
+    return parts.join(' · ');
+  }
   function olText(it, lang) {
     var texts = (state.boot && state.boot.olTexts) || {};
     var row = texts[it.ol] || texts.b_mixed || texts.c_weak;
@@ -233,7 +254,7 @@
         '<div class="cmp-card-id">' +
           '<div class="cmp-tags"><span class="badge brand">' + esc(typeLabel(it, t)) + '</span><span class="badge">' + esc(mkName) + '</span><span class="badge mono cmp-ex">' + esc(it.ex || it.mk) + '</span></div>' +
           '<h3 class="cmp-name">' + esc(nm(it, lang)) + '</h3>' +
-          '<div class="cmp-ticker mono">' + esc(it.tk) + '</div>' +
+          '<div class="cmp-ticker mono">' + esc(subDisp(it)) + '</div>' +
         '</div>' +
         '<div class="cmp-grade"><span class="grade lg ' + esc(g) + '">' + esc(g) + '</span>' +
           '<span class="cmp-score mono">' + fmtScore(it.s) + '<small>/100</small></span></div>' +
@@ -249,6 +270,7 @@
       '</div>' +
       '</div>' +
       '<div class="onetake"><span class="ot-lab">' + esc(olLabel(lang)) + '</span><p class="ot-text">' + esc(olText(it, lang)) + '</p></div>' +
+      '<div class="cmp-card-meta">' + esc(metaLine(it, lang, t)) + '</div>' +
       '<a class="btn ghost cmp-detail" href="' + esc(href) + '">' + esc(t.view_detail) + '</a>' +
     '</article>';
   }
@@ -298,25 +320,24 @@
 
   function axesHtml(list, lang, t) {
     var n = list.length;
-    var out = '<div class="cmp-axes cmp-axes-hub">';
+    var legend = list.map(function (it, j) {
+      return '<span class="cmp-axleg s' + j + '"><i aria-hidden="true"></i>' + esc(disp(it, lang)) + '</span>';
+    }).join('');
+    var rows = '';
     for (var i = 0; i < 5; i++) {
-      var max = -Infinity, j;
-      for (j = 0; j < n; j++) { var v0 = Number(list[j].ax[i]); if (v0 > max) max = v0; }
-      var min = Infinity;
-      for (j = 0; j < n; j++) { var v1 = Number(list[j].ax[i]); if (v1 < min) min = v1; }
-      var cols = '';
+      var max = -Infinity, min = Infinity, j;
+      for (j = 0; j < n; j++) { var v0 = Number(list[j].ax[i]); if (v0 > max) max = v0; if (v0 < min) min = v0; }
+      var bars = '';
       for (j = 0; j < n; j++) {
         var v = Number(list[j].ax[i]);
         var w = Math.max(2, Math.min(100, isNaN(v) ? 0 : v));
         var won = (!isNaN(v) && v === max && max !== min);
-        cols += '<div class="cmp-ax-col">' +
-          '<div class="cmp-ax-top"><span class="cmp-ax-tk mono">' + esc(list[j].tk) + '</span><span class="cmp-ax-val mono">' + fmtScore(v) + '</span></div>' +
-          '<div class="cmp-ax-track"><span class="cmp-ax-fill' + (won ? ' win' : '') + '" style="width:' + w + '%"></span></div>' +
-        '</div>';
+        bars += '<div class="cmp-axbar"><div class="cmp-axtrack"><span class="cmp-axfill s' + j + (won ? ' win' : '') + '" style="width:' + w + '%"></span></div>' +
+          '<b class="cmp-axnum' + (won ? ' win' : '') + '">' + fmtScore(v) + '</b></div>';
       }
-      out += '<div class="cmp-axis"><div class="cmp-ax-name">' + esc(t.axes[i]) + '</div><div class="cmp-ax-cols n' + n + '">' + cols + '</div></div>';
+      rows += '<div class="cmp-axrow"><div class="cmp-axlab">' + esc(t.axes[i]) + '</div><div class="cmp-axbars">' + bars + '</div></div>';
     }
-    return out + '</div>';
+    return '<div class="cmp-axchart"><div class="cmp-axlegend">' + legend + '</div>' + rows + '</div>';
   }
 
   function summaryHtml(list, lang, t) {
@@ -325,7 +346,7 @@
       var sorted = list.slice().sort(function (x, y) { return (Number(y.s) || 0) - (Number(x.s) || 0); });
       var top = sorted[0], sec = sorted[1];
       if ((Number(top.s) || 0) > (Number(sec.s) || 0)) {
-        s = t.sum_lead.replace('{w}', top.tk).replace('{s}', fmtScore(top.s)).replace('{s2}', fmtScore(sec.s));
+        s = t.sum_lead.replace('{w}', disp(top, lang)).replace('{s}', fmtScore(top.s)).replace('{s2}', fmtScore(sec.s));
       } else {
         s = t.sum_tie.replace('{s}', fmtScore(top.s));
       }
@@ -337,9 +358,9 @@
         if (Number(top.ax[i]) === mx) lead++;
       }
       var sum = '<div class="cmp-res-bar"><span class="cmp-res-sum">' + esc(s) + '</span>' +
-        '<span class="cmp-res-chip">' + esc(t.sum_axes.replace('{w}', top.tk).replace('{n}', String(lead))) + '</span>' +
+        '<span class="cmp-res-chip">' + esc(t.sum_axes.replace('{w}', disp(top, lang)).replace('{n}', String(lead))) + '</span>' +
         '<span class="cmp-res-chips">' + list.map(function (it) {
-          return '<span class="cmp-res-chip"><b class="mono">' + esc(it.tk) + '</b> · ' + esc(it.g) + ' · ' + fmtScore(it.s) + '</span>';
+          return '<span class="cmp-res-chip"><b class="' + (it.mk === 'KR' ? 'cmp-chip-nm' : 'mono') + '">' + esc(disp(it, lang)) + '</b> · ' + esc(it.g) + ' · ' + fmtScore(it.s) + '</span>';
         }).join('') + '</span></div>';
       return sum;
     }
@@ -355,8 +376,8 @@
     }
     var cards = list.map(function (it) { return cardHtml(it, lang, t); }).join('');
     var html = summaryHtml(list, lang, t) +
-      '<div class="cmp-cards-grid" style="--n:' + list.length + '">' + cards + '</div>' +
-      '<div class="cmp-block-h">' + esc(t.levels) + '</div>' + tableHtml(list, lang, t) +
+      '<div class="cmp-cards-grid" data-n="' + list.length + '" style="--n:' + list.length + '">' + cards + '</div>' +
+      (list.length >= 3 ? '<div class="cmp-scroll-hint">' + esc(t.scroll_hint) + '</div>' : '') +
       '<div class="cmp-block-h">' + esc(t.five) + '</div>' + axesHtml(list, lang, t);
     els.result.innerHTML = html;
   }
@@ -371,7 +392,10 @@
       var x = (slot === 'c')
         ? '<button type="button" class="cmp-chip-x" data-rm="c" aria-label="' + esc(T(lang).rm) + '">✕</button>'
         : '';
-      chip.innerHTML = '<div class="cmp-chip-in"><b>' + esc(it.tk) + '</b><span>' + esc(nm(it, lang)) + '</span>' +
+      var chipMain = it.mk === 'KR'
+        ? '<b class="cmp-chip-nm">' + esc(nm(it, lang)) + '</b><span class="cmp-chip-ex">' + esc(it.ty === 'etf' ? 'KRX' : (it.ex || 'KRX')) + '</span>'
+        : '<b class="mono">' + esc(it.tk) + '</b><span>' + esc(nm(it, lang)) + '</span>';
+      chip.innerHTML = '<div class="cmp-chip-in">' + chipMain +
         '<span class="grade sm ' + esc(it.g) + '">' + esc(it.g) + '</span>' + x + '</div>';
     });
     var slotC = document.getElementById('cmpSlotC');
@@ -422,10 +446,11 @@
       dd.innerHTML = '<div class="cmp-empty" style="border:0;padding:10px">' + esc(t.not_found) + '</div>';
     } else {
       dd.innerHTML = list.map(function (it) {
+        var kr = it.mk === 'KR';
         return '<button type="button" class="cmp-opt" data-k="' + esc(it.k) + '" role="option">' +
-          '<span class="cmp-opt-tk">' + esc(it.tk) + '</span>' +
+          '<span class="' + (kr ? 'cmp-opt-nmk' : 'cmp-opt-tk') + '">' + esc(kr ? nm(it, lang) : it.tk) + '</span>' +
           '<span class="cmp-opt-ty">' + esc(typeLabel(it, t)) + '</span>' +
-          '<span class="cmp-opt-nm">' + esc(nm(it, lang)) + '</span>' +
+          '<span class="cmp-opt-nm">' + esc(kr ? (it.ty === 'etf' ? 'ETF' : (it.ex || it.mk)) : nm(it, lang)) + '</span>' +
           '<span class="cmp-opt-mk">' + esc(it.mk) + '</span>' +
           '<span class="grade sm ' + esc(it.g) + '">' + esc(it.g) + '</span>' +
         '</button>';
@@ -580,6 +605,11 @@
     var bootEl = document.getElementById('cmp-boot');
     if (!bootEl) return;
     try { state.boot = JSON.parse(bootEl.textContent); } catch (e) { state.boot = {}; }
+    if (state.boot && state.boot.texts) {
+      LANGS.forEach(function (lg) {
+        if (state.boot.texts[lg]) Object.keys(state.boot.texts[lg]).forEach(function (k) { DICT[lg][k] = state.boot.texts[lg][k]; });
+      });
+    }
     els.result = document.getElementById('cmpResult');
     ['A', 'B', 'C'].forEach(function (S) {
       els['input' + S] = document.getElementById('cmpSearch' + S);
@@ -590,7 +620,7 @@
     var obs = null;
     if (window.MutationObserver) {
       obs = new MutationObserver(onLangChange);
-      obs.observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+      obs.observe(document.documentElement, { attributes: true, attributeFilter: ['lang', 'data-lang'] });
     }
     fetch(state.boot.dataUrl || '/data/compare_data.json')
       .then(function (r) { return r.json(); })

@@ -113,11 +113,11 @@
   .top-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: nowrap; min-height: 30px; }
   .top-row2 { display: flex; align-items: center; gap: 6px; margin-top: 8px; min-width: 0; }
   /* 상단 사이트 메뉴 (티어보드 · 성적표 · 방법론 · 용어사전 · 소개) — 1줄 고정, 넘치면 가로 스크롤 */
-  .main-nav { display: flex; align-items: center; gap: 2px; margin-top: 5px; min-width: 0; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .main-nav { display: flex; align-items: center; gap: 5px; margin-top: 5px; min-width: 0; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
   .main-nav::-webkit-scrollbar { display: none; }
-  .main-nav a { flex: 0 0 auto; color: var(--quiet); font-size: 12px; font-weight: 800; padding: 5px 8px; border-radius: 999px; white-space: nowrap; text-decoration: none; transition: color .12s, background .12s; }
-  .main-nav a:hover { color: var(--text); background: var(--panel-2); }
-  .main-nav a[aria-current="page"] { color: var(--brand); background: rgba(250, 204, 21, .09); }
+  .main-nav a { flex: 0 0 auto; color: var(--quiet); font-size: 12px; font-weight: 800; padding: 5px 10px; border-radius: 999px; white-space: nowrap; text-decoration: none; border: 1px solid var(--line); background: var(--panel); transition: color .12s, background .12s, border-color .12s; }
+  .main-nav a:hover { color: var(--text); background: var(--panel-2); border-color: var(--line-strong); }
+  .main-nav a[aria-current="page"] { color: var(--brand); background: rgba(250, 204, 21, .09); border-color: rgba(250, 204, 21, .45); }
   /* 상단 메뉴 v2 — 이모지 아이콘 · 외부 화살표 */
   .main-nav .ni { font-size: .95em; line-height: 1; margin-right: 2px; }
   .main-nav .nm-ar { color: var(--brand); font-size: 10.5px; font-weight: 900; margin-left: 1px; }
@@ -130,27 +130,32 @@
   @keyframes tr-live-pulse { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
   @media (prefers-reduced-motion: reduce) { .main-nav .tr-live-badge i { animation: none; } }
   @media (max-width: 420px) { .main-nav a.tr-live { padding: 4px 6px; gap: 4px; } }
-  @media (min-width: 760px) { .main-nav { margin-top: 3px; } .main-nav a { font-size: 12.5px; padding: 6px 10px; } }
-  @media (max-width: 420px) { .main-nav { gap: 0; } .main-nav a { font-size: 10px; padding: 4px 3px; letter-spacing: -0.02em; } }
+  @media (min-width: 760px) { .main-nav { margin-top: 3px; } .main-nav a { font-size: 12.5px; padding: 6px 12px; } .nav-more-btn { font-size: 12.5px; padding: 6px 12px; } }
+  @media (max-width: 520px) {
+    .top-row { flex-wrap: wrap; row-gap: 6px; }
+    .top-row .brand { order: 1; }
+    .top-row .brand-switch { order: 2; }
+    .top-row .lang-switch { order: 3; margin-left: auto; }
+    .top-row .theme-toggle { order: 4; }
+  }
+  @media (max-width: 420px) { .main-nav { gap: 2px; } .main-nav a { font-size: 9.5px; padding: 4px 3px; letter-spacing: -0.02em; } .nav-more { padding-left: 5px; } }
   @media (max-width: 420px) { .main-nav .tr-live-badge { display: none; } }
-  @media (max-width: 360px) { .main-nav a { font-size: 9.5px; padding: 4px 2px; } }
+  @media (max-width: 360px) { .main-nav a { font-size: 9.5px; padding: 4px 2px; } .main-nav { gap: 2px; } }
   /* 상단 메뉴 다이어트 — More ▾ 드롭다운 (핵심 4개 옆, 나머지 5개는 여기와 푸터에 일반 <a href> 로 존재) */
   .main-nav { position: relative; }
   .main-nav:has(.nav-more[open]) { overflow: visible; }
-  .nav-more { position: relative; flex: 0 0 auto; }
-  .nav-more-btn { list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 3px; color: var(--quiet); font-size: 12px; font-weight: 800; padding: 5px 8px; border-radius: 999px; white-space: nowrap; user-select: none; transition: color .12s, background .12s; }
+  .nav-more { position: relative; flex: 0 0 auto; margin-left: auto; padding-left: 12px; border-left: 1px solid var(--line); }
+  .nav-more-btn { list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 3px; color: var(--quiet); font-size: 12px; font-weight: 800; padding: 5px 10px; border-radius: 999px; white-space: nowrap; user-select: none; border: 1px solid var(--line); background: var(--panel); transition: color .12s, background .12s, border-color .12s; }
   .nav-more-btn::-webkit-details-marker { display: none; }
-  .nav-more-btn:hover, .nav-more[open] .nav-more-btn { color: var(--text); background: var(--panel-2); }
+  .nav-more-btn:hover, .nav-more[open] .nav-more-btn { color: var(--text); background: var(--panel-2); border-color: var(--line-strong); }
   .nav-more-btn .nm-caret { font-size: 10px; color: var(--brand); line-height: 1; }
-  .nav-more-menu { position: absolute; top: calc(100% + 4px); left: 0; z-index: 60; min-width: 190px; display: flex; flex-direction: column; gap: 1px; padding: 6px; background: var(--panel); border: 1px solid var(--line-strong); border-radius: 13px; box-shadow: 0 16px 38px -12px rgba(0, 0, 0, .60); }
+  .nav-more-menu { position: absolute; top: calc(100% + 4px); left: auto; right: 0; z-index: 60; min-width: 190px; display: flex; flex-direction: column; gap: 1px; padding: 6px; background: var(--panel); border: 1px solid var(--line-strong); border-radius: 13px; box-shadow: 0 16px 38px -12px rgba(0, 0, 0, .60); }
   .main-nav .nav-more-menu a { display: block; padding: 7px 10px; border-radius: 9px; font-size: 12.5px; font-weight: 800; color: var(--quiet); white-space: nowrap; }
   .main-nav .nav-more-menu a:hover, .main-nav .nav-more-menu a:focus-visible { color: var(--text); background: var(--panel-2); }
   .main-nav .nav-more-menu a[aria-current="page"] { color: var(--brand); background: rgba(250, 204, 21, .09); }
-  @media (min-width: 760px) { .nav-more-btn { font-size: 12.5px; padding: 6px 10px; } }
-  @media (max-width: 640px) { .nav-more-menu { left: auto; right: 0; } }
-  @media (max-width: 420px) { .nav-more-btn { font-size: 10px; padding: 4px 3px; } .nav-more-menu { min-width: 170px; } .main-nav .nav-more-menu a { font-size: 12px; padding: 7px 9px; } }
+  @media (max-width: 420px) { .nav-more-btn { font-size: 9.5px; padding: 4px 3px; } .nav-more-menu { min-width: 170px; } .main-nav .nav-more-menu a { font-size: 12px; padding: 7px 9px; } }
   @media (max-width: 360px) { .nav-more-btn { font-size: 9.5px; padding: 4px 2px; } }
-  @media (max-width: 340px) { .main-nav a { font-size: 9px; padding: 4px 1px; letter-spacing: -0.03em; } .nav-more-btn { font-size: 9px; padding: 4px 1px; } .main-nav .ni { margin-right: 0; } }
+  @media (max-width: 340px) { .main-nav { gap: 1px; } .main-nav a { font-size: 9px; padding: 4px 1px; letter-spacing: -0.03em; } .nav-more-btn { font-size: 9px; padding: 4px 1px; } .nav-more { padding-left: 4px; } .main-nav .ni { margin-right: 0; } }
   html[data-theme="light"] .nav-more-menu { box-shadow: 0 16px 38px -16px rgba(72, 58, 32, .35); }
   html[data-theme="light"] .main-nav .nav-more-menu a[aria-current="page"] { color: #8A5A06; background: rgba(250, 204, 21, .16); }
   .brand { display: flex; align-items: center; gap: 6px; min-width: 0; flex: 0 1 auto; }
@@ -1096,7 +1101,7 @@
           <span class="site" id="brandSub">stocktierglobal.com · __ST_ASOF__</span>
         </div>
       </div>
-      <a class="brand-switch" id="brandEtf" href="etf/" aria-label="StockTier ETF — ETF Tiers"><span id="brandEtfTxt">ETF Tiers</span><span class="ar" aria-hidden="true">↗</span></a>
+      <a class="brand-switch pulse-link" id="brandPulse" href="pulse/" aria-label="StockTier Market Pulse"><span id="brandPulseTxt">📡 Market Pulse</span><span class="ar" aria-hidden="true">↗</span></a>
       <div class="lang-switch" id="langSwitch" role="group" aria-label="Language"></div>
       <button class="theme-toggle" id="themeToggle" type="button" data-theme-toggle aria-label="Switch theme" title="Switch theme"><span class="tt-ico" aria-hidden="true">☀️</span></button>
     </div>

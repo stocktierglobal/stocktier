@@ -1,0 +1,31 @@
+/* StockTier ETF — ETF 비교 허브(/etf/compare/) 전용 소량 보정.
+   compare.css(5축 차트 · 카드 칼정렬 · 가로 스와이프 · 선택기)를 아이보리 ETF 테마 위에 얹는다. */
+
+.etf-cmp-app .cmp-page { max-width: 1040px; margin: 0 auto; }
+.etf-cmp-app .cmp-hero-hub { padding-top: 8px; }
+.etf-cmp-app .cmp-hero .eyebrow { font-size: 10.5px; font-weight: 900; letter-spacing: .12em; color: var(--brand-text); margin-bottom: 3px; }
+.etf-cmp-app .cmp-hero h1 { margin: 2px 0 5px; font-size: clamp(22px, 4vw, 32px); font-weight: 900; letter-spacing: -.02em; line-height: 1.15; }
+.etf-cmp-app .cmp-hero .lead { margin: 0 0 4px; color: var(--text-2); }
+.etf-cmp-app .cmp-hero .meta-line { color: var(--faint); }
+
+/* compare.css 의 .btn (site.css 전용 정의) — ETF 페이지용 복제 */
+.etf-cmp-app .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 50px; padding: 0 18px; border-radius: 13px; font-size: 15px; font-weight: 900; text-align: center; text-decoration: none; transition: transform .08s, filter .12s; }
+.etf-cmp-app .btn:hover { text-decoration: none; filter: brightness(1.05); }
+.etf-cmp-app .btn:active { transform: scale(.99); }
+.etf-cmp-app .btn.primary { background: linear-gradient(180deg, #FDE047 0%, #FACC15 55%, #F59E0B 100%); color: var(--brand-ink); box-shadow: 0 8px 22px rgba(250, 204, 21, .18); }
+.etf-cmp-app .btn.ghost { background: var(--panel-2); border: 1px solid var(--line-strong); color: var(--text); }
+
+.etf-cmp-app .cmp-input:focus { border-color: var(--brand-2); box-shadow: 0 0 0 3px rgba(250, 204, 21, .22); }
+.etf-cmp-app .cmp-dd { box-shadow: 0 18px 40px -16px rgba(72, 58, 32, .35); }
+.etf-cmp-app .cmp-preset-kr { color: #5C4205; border-color: rgba(202, 158, 62, .55); }
+.etf-cmp-app .cmp-preset.on { color: #8A5A06; background: rgba(250, 204, 21, .16); border-color: rgba(202, 158, 62, .6); }
+.etf-cmp-app .cmp-pop-item:hover { border-color: rgba(202, 158, 62, .6); }
+.etf-cmp-app .cmp-toast { box-shadow: 0 12px 30px rgba(72, 58, 32, .25); }
+
+/* 3번째 카드 가로 스와이프 — 스크롤바를 살짝 보이게 해 옆으로 밀 수 있음을 알린다 */
+.etf-cmp-app .cmp-cards-grid[data-n="3"] { scrollbar-color: var(--line-strong) transparent; }
+
+@media (max-width: 640px) {
+  .etf-cmp-app .cmp-hero-hub .lead { display: none; }
+  .etf-cmp-app .cmp-hero-hub h1 { font-size: clamp(20px, 6vw, 25px); }
+}

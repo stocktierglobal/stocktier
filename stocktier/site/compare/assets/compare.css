@@ -21,6 +21,14 @@
 /* ---------- Matchup cards (정적 페이지·허브 공통) ---------- */
 .cmp-cards { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 12px; align-items: stretch; margin: 12px 0 4px; }
 .cmp-vs { align-self: center; display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 50%; background: linear-gradient(180deg, #FDE047 0%, #FACC15 55%, #F59E0B 100%); color: var(--brand-ink); font-size: 11px; font-weight: 900; letter-spacing: -.02em; box-shadow: 0 6px 18px rgba(245,158,11,.28); }
+/* 카드 내부 행 높이 칼정렬 — 헤더 · 현재가/참고대 · 한줄평 · 메타 · 버튼 5행을 카드 간 공유 (subgrid) */
+@supports (grid-template-rows: subgrid) {
+  .cmp-cards { grid-template-rows: auto auto auto auto auto; }
+  .cmp-cards .cmp-card { grid-row: 1 / span 5; display: grid; grid-template-rows: subgrid; row-gap: 9px; }
+  .cmp-cards .cmp-vs { grid-row: 1 / span 5; align-self: center; }
+  .cmp-cards-grid { grid-template-rows: auto auto auto auto auto; }
+  .cmp-cards-grid .cmp-card { grid-row: span 5; display: grid; grid-template-rows: subgrid; row-gap: 10px; }
+}
 .cmp-card { display: flex; flex-direction: column; gap: 9px; position: relative; background: var(--panel); border: 1px solid var(--line); border-top: 4px solid var(--gc, var(--line-strong)); border-radius: 16px; padding: 12px 12px 10px; box-shadow: 0 1px 2px rgba(0,0,0,.35), 0 14px 34px rgba(0,0,0,.18); min-width: 0; }
 .cmp-card.g-S { --gc: var(--g-S); } .cmp-card.g-A { --gc: var(--g-A); } .cmp-card.g-B { --gc: var(--g-B); } .cmp-card.g-C { --gc: var(--g-C); }
 .cmp-card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
@@ -36,9 +44,11 @@
 
 /* 참고 가격대 블록 — 카드에서 먼저 크게 */
 .cmp-pxblock { display: flex; flex-direction: column; gap: 6px; }
-.cmp-price-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; }
+.cmp-price-row { display: flex; flex-wrap: nowrap; align-items: baseline; gap: 2px 8px; min-width: 0; }
+.cmp-price-row .cmp-px-k { flex: 0 0 auto; }
+.cmp-price-row .cmp-chg { flex: 0 0 auto; white-space: nowrap; }
 .cmp-px-k { font-size: 10px; font-weight: 900; letter-spacing: .06em; text-transform: uppercase; color: var(--faint); }
-.cmp-price { font-size: clamp(19px, 2.6vw, 25px); font-weight: 900; letter-spacing: -.02em; }
+.cmp-price { font-size: clamp(19px, 2.6vw, 25px); font-weight: 900; letter-spacing: -.02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
 .cmp-chg { font-size: 12.5px; font-weight: 800; }
 .cmp-lv-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; }
 .cmp-lv { background: var(--panel-2); border: 1px solid var(--line); border-radius: 9px; padding: 5px 7px; display: flex; flex-direction: column; gap: 1px; min-width: 0; }
@@ -49,6 +59,8 @@
 .cmp-card .onetake .ot-text { font-size: 12.5px; line-height: 1.42; margin-top: 2px; }
 .cmp-card .onetake .ot-lab { font-size: 9px; }
 .cmp-detail { min-height: 36px; font-size: 12.5px; padding: 0 10px; margin-top: auto; }
+.cmp-card-meta { font-size: 10.5px; font-weight: 700; color: var(--faint); line-height: 1.35; letter-spacing: -.005em; }
+.cmp-scroll-hint { font-size: 11px; font-weight: 700; color: var(--faint); text-align: right; margin: 6px 2px 0; }
 
 /* ---------- Verdict / FAQ / 관련 비교 ---------- */
 .cmp-verdict { margin: 8px 0 6px; }
@@ -76,18 +88,28 @@
 .cmp-table td .grade.sm { width: 28px; height: 28px; font-size: 14px; border-radius: 8px; }
 .cmp-table td.win { color: var(--brand); font-weight: 900; }
 
-/* ---------- 5축 바 (컴팩트 — 참고 가격대 아래) ---------- */
-.cmp-axes { display: grid; gap: 5px; margin: 8px 0 4px; }
-.cmp-axis { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 7px 10px; }
-.cmp-ax-name { font-size: 11px; font-weight: 800; color: var(--quiet); margin-bottom: 4px; }
-.cmp-ax-cols { display: grid; gap: 5px; }
-.cmp-ax-col { display: grid; gap: 2px; }
-.cmp-ax-top { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; }
-.cmp-ax-tk { font-size: 10px; font-weight: 800; color: var(--faint); }
-.cmp-ax-val { font-size: 10.5px; font-weight: 800; color: var(--text-2); }
-.cmp-ax-track { position: relative; height: 6px; border-radius: 999px; background: var(--panel-3); overflow: hidden; }
-.cmp-ax-fill { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, #92400E, #F59E0B); opacity: .72; }
-.cmp-ax-fill.win { background: linear-gradient(90deg, #F59E0B, #FACC15); opacity: 1; }
+/* ---------- 5대 축 점수 — 컴팩트 그룹 가로 막대 차트 1개 ---------- */
+.cmp-axchart { --s0: #FACC15; --s1: #60A5FA; --s2: #34D399; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 10px 12px 11px; margin: 4px 0 4px; }
+html[data-theme="light"] .cmp-axchart { --s0: #D97706; --s1: #2563EB; --s2: #059669; }
+.cmp-axlegend { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-bottom: 6px; padding-bottom: 7px; border-bottom: 1px solid var(--line); }
+.cmp-axleg { display: inline-flex; align-items: center; gap: 5px; font-size: 11.5px; font-weight: 800; color: var(--text-2); min-width: 0; }
+.cmp-axleg i { width: 9px; height: 9px; border-radius: 3px; display: inline-block; flex: 0 0 auto; }
+.cmp-axleg.s0 i { background: var(--s0); }
+.cmp-axleg.s1 i { background: var(--s1); }
+.cmp-axleg.s2 i { background: var(--s2); }
+.cmp-axrow { display: grid; grid-template-columns: 104px minmax(0, 1fr); align-items: center; gap: 10px; padding: 5px 0; }
+.cmp-axrow + .cmp-axrow { border-top: 1px dashed var(--line); }
+.cmp-axlab { font-size: 11.5px; font-weight: 800; color: var(--quiet); line-height: 1.25; }
+.cmp-axbars { display: grid; gap: 3px; min-width: 0; }
+.cmp-axbar { display: grid; grid-template-columns: minmax(0, 1fr) 30px; align-items: center; gap: 6px; }
+.cmp-axtrack { height: 8px; border-radius: 999px; background: var(--panel-2); overflow: hidden; }
+.cmp-axfill { display: block; height: 100%; border-radius: 999px; opacity: .5; }
+.cmp-axfill.s0 { background: var(--s0); }
+.cmp-axfill.s1 { background: var(--s1); }
+.cmp-axfill.s2 { background: var(--s2); }
+.cmp-axfill.win { opacity: 1; }
+.cmp-axnum { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 11px; font-weight: 800; color: var(--quiet); text-align: right; font-variant-numeric: tabular-nums; }
+.cmp-axnum.win { color: var(--text); font-weight: 900; }
 
 /* ---------- 허브 /compare/ — 가로 콤팩트 선택기 ---------- */
 .cmp-picker { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 9px 11px; margin: 8px 0 2px; }
@@ -137,14 +159,18 @@ html[lang="ko"] .cmp-preset-kr.on { color: var(--brand); }
 .cmp-res-sum b { color: var(--text); }
 .cmp-res-chips { display: flex; flex-wrap: wrap; gap: 5px; margin-left: auto; }
 .cmp-res-chip { font-size: 11px; font-weight: 800; color: var(--quiet); background: var(--panel); border: 1px solid var(--line); border-radius: 999px; padding: 2px 8px; }
+.cmp-res-chip .cmp-chip-nm, .cmp-chip-in .cmp-chip-nm { font-family: inherit; font-weight: 900; color: var(--text); }
+.cmp-chip-in .cmp-chip-ex { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 9.5px; font-weight: 800; color: var(--faint); }
+.cmp-opt-nmk { flex: 0 0 auto; max-width: 45%; font-size: 12px; font-weight: 900; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .cmp-cards-grid { display: grid; grid-template-columns: repeat(var(--n, 2), minmax(0, 1fr)); gap: 10px; align-items: stretch; }
+/* 3번째 카드 — 1·2번째와 같은 폭(2열 폭)을 유지한 채 가로 스와이프 */
+.cmp-cards-grid[data-n="3"] { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: calc((100% - 10px) / 2); overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; padding-bottom: 6px; scrollbar-width: thin; scroll-snap-stop: always; }
+.cmp-cards-grid[data-n="3"] .cmp-card { scroll-snap-align: start; }
+.cmp-cards-grid[data-n="3"]::-webkit-scrollbar { height: 6px; }
+.cmp-cards-grid[data-n="3"]::-webkit-scrollbar-thumb { background: var(--line-strong); border-radius: 999px; }
+.cmp-cards-grid[data-n="3"]::-webkit-scrollbar-track { background: transparent; }
 .cmp-cards-grid .cmp-card { padding: 11px 11px 10px; gap: 8px; }
 .cmp-block-h { font-size: 13.5px; font-weight: 900; letter-spacing: -.01em; margin: 16px 0 6px; color: var(--text); }
-.cmp-axes-hub { display: grid; gap: 5px; }
-.cmp-axes-hub .cmp-axis { padding: 6px 9px; }
-.cmp-ax-cols.n2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.cmp-ax-cols.n3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.cmp-ax-cols.n2 .cmp-ax-col, .cmp-ax-cols.n3 .cmp-ax-col { background: var(--panel-2); border: 1px solid var(--line); border-radius: 8px; padding: 4px 6px; }
 .cmp-table-wrap .cmp-table { width: 100%; }
 .cmp-toast { position: fixed; left: 50%; bottom: calc(22px + env(safe-area-inset-bottom)); transform: translateX(-50%) translateY(8px); background: var(--panel-3); color: var(--text); border: 1px solid var(--line-strong); border-radius: 999px; padding: 9px 16px; font-size: 12.5px; font-weight: 800; box-shadow: 0 12px 30px rgba(0,0,0,.45); opacity: 0; pointer-events: none; transition: opacity .16s, transform .16s; z-index: 120; max-width: calc(100vw - 32px); text-align: center; }
 .cmp-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
@@ -161,8 +187,7 @@ html[lang="ko"] .cmp-preset-kr.on { color: var(--brand); }
 
 /* ---------- Light theme tweaks ---------- */
 html[data-theme="light"] .cmp-card { box-shadow: 0 1px 2px rgba(72,58,32,.06), 0 14px 34px -20px rgba(72,58,32,.25); }
-html[data-theme="light"] .cmp-ax-fill { background: linear-gradient(90deg, #B45309, #D97706); opacity: .85; }
-html[data-theme="light"] .cmp-ax-fill.win { background: linear-gradient(90deg, #D97706, #F59E0B); opacity: 1; }
+html[data-theme="light"] .cmp-axtrack { background: var(--panel-3); }
 html[data-theme="light"] .cmp-table td.win { color: #8A5A06; }
 html[data-theme="light"] .cmp-opt-ty { color: #8A5A06; border-color: rgba(202,158,62,.5); background: rgba(250,204,21,.14); }
 html[data-theme="light"] .cmp-preset.on { color: #8A5A06; background: rgba(250,204,21,.16); border-color: rgba(202,158,62,.6); }
@@ -207,7 +232,8 @@ html[data-theme="light"] .cmp-th-tk { color: #8A6D3B; }
   .cmp-cards { grid-template-columns: minmax(0, 1fr) 20px minmax(0, 1fr); gap: 5px; margin: 8px 0 2px; }
   .cmp-vs { width: 20px; height: 20px; font-size: 8.5px; box-shadow: 0 4px 10px rgba(245,158,11,.24); }
   .cmp-cards-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
-  .cmp-cards-grid[style*="--n:3"] .cmp-card:nth-child(3) { grid-column: 1 / -1; }
+  .cmp-cards-grid[data-n="3"] { grid-template-columns: none; grid-auto-columns: calc((100% - 6px) / 2); gap: 6px; }
+  .cmp-cards .cmp-card, .cmp-cards-grid .cmp-card { row-gap: 6px; }
   .cmp-card, .cmp-cards-grid .cmp-card { gap: 6px; padding: 8px 8px 7px; border-radius: 12px; border-top-width: 3px; }
   .cmp-card-top { gap: 4px; }
   .cmp-tags { gap: 3px; margin-bottom: 3px; }
@@ -220,7 +246,9 @@ html[data-theme="light"] .cmp-th-tk { color: #8A6D3B; }
   .cmp-score { font-size: 10px; }
   .cmp-score small { font-size: 8px; }
   .cmp-pxblock { gap: 4px; }
-  .cmp-price-row { gap: 1px 5px; }
+  /* 현재가 라벨 1줄 + 가격·등락률 1줄 — 모든 카드 줄 수 동일 */
+  .cmp-price-row { display: grid; grid-template-columns: minmax(0, auto) auto; justify-content: start; align-items: baseline; gap: 1px 5px; }
+  .cmp-price-row .cmp-px-k { grid-column: 1 / -1; }
   .cmp-px-k { font-size: 8.5px; letter-spacing: .04em; }
   .cmp-price { font-size: 15.5px; }
   .cmp-chg { font-size: 10px; }
@@ -232,13 +260,19 @@ html[data-theme="light"] .cmp-th-tk { color: #8A6D3B; }
   .cmp-card .onetake .ot-lab { font-size: 8px; }
   .cmp-card .onetake .ot-text { font-size: 10.5px; line-height: 1.34; margin-top: 1px; }
   .cmp-detail, .cmp-card .cmp-detail { min-height: 28px; font-size: 10.5px; padding: 0 6px; border-radius: 8px; }
+  .cmp-card-meta { font-size: 8.5px; line-height: 1.3; }
 
-  /* 5축 바·표도 모바일 컴팩트 */
-  .cmp-axis, .cmp-axes-hub .cmp-axis { padding: 6px 8px; border-radius: 9px; }
-  .cmp-ax-name { font-size: 10px; margin-bottom: 3px; }
-  .cmp-ax-tk { font-size: 9.5px; }
-  .cmp-ax-val { font-size: 10px; }
-  .cmp-ax-cols.n3 { grid-template-columns: 1fr; }
+  /* 5대 축 차트 — 모바일 컴팩트 (축 라벨 위 / 막대 아래) */
+  .cmp-axchart { padding: 8px 9px 9px; border-radius: 11px; }
+  .cmp-axlegend { gap: 3px 9px; margin-bottom: 4px; padding-bottom: 6px; }
+  .cmp-axleg { font-size: 10px; gap: 4px; }
+  .cmp-axleg i { width: 7px; height: 7px; border-radius: 2px; }
+  .cmp-axrow { grid-template-columns: 1fr; gap: 3px; padding: 5px 0; }
+  .cmp-axlab { font-size: 10px; }
+  .cmp-axbar { grid-template-columns: minmax(0, 1fr) 24px; gap: 4px; }
+  .cmp-axtrack { height: 6px; }
+  .cmp-axnum { font-size: 9.5px; }
+  .cmp-scroll-hint { font-size: 10px; }
   .cmp-table th, .cmp-table td { padding: 6px 7px; font-size: 11.5px; }
   .cmp-table th[scope="row"] { font-size: 11px; }
   .cmp-th-tk { display: block; margin-left: 0; }

@@ -32,6 +32,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, "src")
 if SRC not in sys.path:
     sys.path.insert(0, SRC)
+if ROOT not in sys.path:
+    sys.path.insert(0, ROOT)
 
 import langsplit  # noqa: E402
 import oneliner  # noqa: E402
@@ -65,37 +67,38 @@ FAVICON = ('<link rel="icon" href="/favicon.ico?v=2" sizes="any">\n'
 # 인기 검색 VS 정적 SEO 페이지 17종 — 전부 실제 유니버스(주식 643 · ETF 535)에 존재하는 티커만 사용
 #   한국(KR) 6쌍(종목명 표시) + 미국(US) 11쌍(기존 22쌍에서 절반으로 축소)
 PAIRS = [
-    # --- 한국 주식 5쌍 + 한국 ETF 1쌍 (종목코드가 아닌 종목명으로 노출) ---
-    ("KR:005930", "KR:000660"),  # 1 삼성전자 vs SK하이닉스
-    ("KR:005380", "KR:000270"),  # 2 현대차 vs 기아
-    ("KR:035420", "KR:035720"),  # 3 NAVER vs 카카오
-    ("KR:034020", "KR:267260"),  # 4 두산에너빌리티 vs HD현대일렉트릭
-    ("KR:012450", "KR:079550"),  # 5 한화에어로스페이스 vs LIG디펜스앤에어로스페이스 (현대로템은 KR 유니버스 밖 → 동종 방산으로 대체)
-    ("KR:069500", "KR:360750"),  # 6 KODEX 200 vs TIGER 미국S&P500 (ETF)
+    # --- 미국 주식 5쌍 (US 먼저) ---
+    ("US:NVDA", "US:MU"),        # 1
+    ("US:AAPL", "US:MSFT"),      # 2
+    ("US:AMZN", "US:GOOGL"),     # 3
+    ("US:TSLA", "US:RIVN"),      # 4
+    ("US:MA", "US:V"),           # 5
     # --- 미국 ETF 6쌍 ---
-    ("US:SPY", "US:QQQ"),        # 7
-    ("US:VOO", "US:VTI"),        # 8
-    ("US:SCHD", "US:JEPI"),      # 9
-    ("US:TQQQ", "US:SOXL"),      # 10
-    ("US:SMH", "US:SOXX"),       # 11
-    ("US:GLD", "US:SLV"),        # 12
-    # --- 미국 주식 5쌍 ---
-    ("US:NVDA", "US:MU"),        # 13
-    ("US:AAPL", "US:MSFT"),      # 14
-    ("US:AMZN", "US:GOOGL"),     # 15
-    ("US:TSLA", "US:RIVN"),      # 16
-    ("US:MA", "US:V"),           # 17
+    ("US:SPY", "US:QQQ"),        # 6
+    ("US:VOO", "US:VTI"),        # 7
+    ("US:SCHD", "US:JEPI"),      # 8
+    ("US:TQQQ", "US:SOXL"),      # 9
+    ("US:SMH", "US:SOXX"),       # 10
+    ("US:GLD", "US:SLV"),        # 11
+    # --- 한국 주식 5쌍 (종목코드가 아닌 종목명으로 노출) ---
+    ("KR:005930", "KR:000660"),  # 12 삼성전자 vs SK하이닉스
+    ("KR:005380", "KR:000270"),  # 13 현대차 vs 기아
+    ("KR:035420", "KR:035720"),  # 14 NAVER vs 카카오
+    ("KR:034020", "KR:267260"),  # 15 두산에너빌리티 vs HD현대일렉트릭
+    ("KR:012450", "KR:079550"),  # 16 한화에어로스페이스 vs LIG디펜스앤에어로스페이스
+    # --- 한국 ETF 1쌍 ---
+    ("KR:069500", "KR:360750"),  # 17 KODEX 200 vs TIGER 미국S&P500 (ETF)
 ]
 
-# 빠른 프리셋 버튼 — 한국 대표 3개(종목명) + 미국 대표 4개 균형
+# 빠른 프리셋 버튼 — 미국 대표 4개 먼저 + 한국 대표 3개(종목명)
 PRESETS = [
     ("US:SPY", "US:QQQ"),
-    ("KR:005930", "KR:000660"),
     ("US:NVDA", "US:MU"),
-    ("KR:005380", "KR:000270"),
     ("US:SCHD", "US:JEPI"),
-    ("KR:035420", "KR:035720"),
     ("US:AAPL", "US:MSFT"),
+    ("KR:005930", "KR:000660"),
+    ("KR:005380", "KR:000270"),
+    ("KR:035420", "KR:035720"),
 ]
 DEFAULT_PAIR = ("US:SPY", "US:QQQ")
 
@@ -159,11 +162,11 @@ HUB_TEXTS = {
                "在{mkts}个市场{stocks}只股票与{etfs}只ETF中任选2~3只并排对比：综合等级(S/A/B/C)、评分、一句话点评、TrendFlow五大轴、支撑参考区、下行参考、上方阻力与市值/净资产，一屏看全。",
                "Bandingkan dua atau tiga dari {stocks} saham dan {etfs} ETF di {mkts} pasar: tier (S/A/B/C), skor, ringkasan singkat, lima sumbu TrendFlow, zona support, referensi bawah, resistance, dan kapitalisasi/aset bersih dalam satu layar."),
     "h1": L("주식·ETF 나란히 비교", "Compare stocks & ETFs head-to-head", "株式・ETFを並べて比較", "股票·ETF 并排对比", "Bandingkan saham & ETF berdampingan"),
-    "lead": L("티커나 종목명(예: SPY, NVDA, 005930)을 검색해 2종목(최대 3종목)을 고르면 등급·점수·5대 축·참고 가격대·규모를 한 화면에서 비교할 수 있습니다.",
-              "Search by ticker or name (e.g. SPY, NVDA, 005930) and pick two instruments — three if you like — to compare tier, score, the five TrendFlow axes, reference price levels and size on one screen.",
-              "ティッカーや銘柄名（例：SPY、NVDA、005930）で検索し、2銘柄（最大3銘柄）を選ぶと、格付・スコア・5軸・参考価格帯・規模を一画面で比較できます。",
-              "按代码或名称搜索（如 SPY、NVDA、005930），选择2只（最多3只）即可在同一屏幕对比等级、评分、五大轴、参考价位和规模。",
-              "Cari dengan ticker atau nama (mis. SPY, NVDA, 005930), lalu pilih dua — atau tiga — instrumen untuk membandingkan tier, skor, lima sumbu TrendFlow, level harga referensi, dan ukuran dalam satu layar."),
+    "lead": L("티커나 종목명(예: SPY, NVDA, 삼성전자)을 검색해 2종목(최대 3종목)을 고르면 등급·점수·5대 축·참고 가격대·규모를 한 화면에서 비교할 수 있습니다.",
+              "Search by ticker or name (e.g. SPY, NVDA, Samsung Electronics) and pick two instruments — three if you like — to compare tier, score, the five TrendFlow axes, reference price levels and size on one screen.",
+              "ティッカーや銘柄名（例：SPY、NVDA、サムスン電子）で検索し、2銘柄（最大3銘柄）を選ぶと、格付・スコア・5軸・参考価格帯・規模を一画面で比較できます。",
+              "按代码或名称搜索（如 SPY、NVDA、三星电子），选择2只（最多3只）即可在同一屏幕对比等级、评分、五大轴、参考价位和规模。",
+              "Cari dengan ticker atau nama (mis. SPY, NVDA, Samsung Electronics), lalu pilih dua — atau tiga — instrumen untuk membandingkan tier, skor, lima sumbu TrendFlow, level harga referensi, dan ukuran dalam satu layar."),
     "label_a": L("종목 A", "Stock / ETF A", "銘柄 A", "标的 A", "Saham / ETF A"),
     "label_b": L("종목 B", "Stock / ETF B", "銘柄 B", "标的 B", "Saham / ETF B"),
     "label_c": L("종목 C (선택)", "Third (optional)", "銘柄 C（任意）", "标的 C（可选）", "Ketiga (opsional)"),
@@ -441,8 +444,8 @@ def _type_label(v):
 
 
 def _display_name(v):
-    """제목·문장용 표시명: 이미 티커가 포함되면 이름만, 아니면 '이름(티커)'."""
-    return {lg: (v["nm"][lg] if v["tk"] in v["nm"][lg] else f"{v['nm'][lg]} ({v['tk']})") for lg in LANGS}
+    """제목·문장용 표시명: 한국(KR)은 종목명만, 그 외는 이미 티커가 포함되면 이름만 아니면 '이름(티커)'."""
+    return {lg: (v["nm"][lg] if (v["mk"] == "KR" or v["tk"] in v["nm"][lg]) else f"{v['nm'][lg]} ({v['tk']})") for lg in LANGS}
 
 
 def _is_kr_pair(va, vb):
@@ -470,6 +473,34 @@ def pair_h1_html(va, vb):
         b_sp = "".join(f'<span data-lang="{lg}">{e(vb["nm"][lg])}</span>' for lg in LANGS)
         return f'{a_sp} <span class="cmp-vs-word">vs</span> {b_sp}'
     return f'{e(va["tk"])} <span class="cmp-vs-word">vs</span> {e(vb["tk"])}'
+
+
+def disp_name(v, lg):
+    """표시명 — 한국(KR) 종목·ETF 는 종목코드 대신 종목명, 그 외는 티커."""
+    return v["nm"][lg] if v["mk"] == "KR" else v["tk"]
+
+
+def disp_spans(v):
+    if v["mk"] == "KR":
+        return "".join(f'<span data-lang="{lg}">{e(v["nm"][lg])}</span>' for lg in LANGS)
+    return e(v["tk"])
+
+
+def _sub_disp(v):
+    if v["mk"] == "KR":
+        return "KRX" if v["ty"] == "etf" else (v.get("ex") or "KRX")
+    return v["tk"]
+
+
+def _card_meta_spans(v):
+    sz_lab = SIZE_LABEL_ETF if v["ty"] == "etf" else SIZE_LABEL_STOCK
+    sz = {lg: size_fmt(v["sz"], v["szc"], lg) for lg in LANGS}
+    out = sp_text(sz_lab) + " " + sp_text(sz)
+    if v["ty"] == "etf" and v.get("er") is not None:
+        out += " · " + sp_text(LBL_FEE) + " " + e(f"{float(v['er']):.2f}%")
+    bd_nb = (v.get("bd") or "—").replace("-", "\u2011")
+    out += " · " + sp_text(LBL_ASOF) + " " + sp_text({lg: bd_nb for lg in LANGS})
+    return out
 
 
 def _pair_copy(va, vb):
@@ -696,19 +727,26 @@ def fmt_yield(v, lang):
 # HTML — 정적 VS 페이지
 # ---------------------------------------------------------------------------
 
-def _axis_bars_html(va, vb):
-    out = []
+def _axis_chart_html(va, vb):
+    """5대 축 점수 — 두 종목을 한 패널의 그룹 가로 막대로 비교 (범례 + 축 5행)."""
+    legend = (f'<span class="cmp-axleg s0"><i aria-hidden="true"></i>{disp_spans(va)}</span>'
+              f'<span class="cmp-axleg s1"><i aria-hidden="true"></i>{disp_spans(vb)}</span>')
+    rows = []
     for i, k in enumerate(AXIS_KEYS):
         a_v, b_v = va["ax"][i], vb["ax"][i]
         wa, wb = max(2, min(100, a_v)), max(2, min(100, b_v))
-        out.append(f'''    <div class="cmp-axis">
-      <div class="cmp-ax-name">{sp_text(AXIS_LABELS[k])}</div>
-      <div class="cmp-ax-cols">
-        <div class="cmp-ax-col"><div class="cmp-ax-top"><span class="cmp-ax-tk mono">{e(va["tk"])}</span><span class="cmp-ax-val mono">{fmt_score(a_v)}</span></div><div class="cmp-ax-track"><span class="cmp-ax-fill{' win' if a_v > b_v else ''}" style="width:{wa}%"></span></div></div>
-        <div class="cmp-ax-col"><div class="cmp-ax-top"><span class="cmp-ax-tk mono">{e(vb["tk"])}</span><span class="cmp-ax-val mono">{fmt_score(b_v)}</span></div><div class="cmp-ax-track"><span class="cmp-ax-fill{' win' if b_v > a_v else ''}" style="width:{wb}%"></span></div></div>
-      </div>
-    </div>''')
-    return "\n".join(out)
+        aw = " win" if a_v > b_v else ""
+        bw = " win" if b_v > a_v else ""
+        rows.append(
+            f'    <div class="cmp-axrow">'
+            f'<div class="cmp-axlab">{sp_text(AXIS_LABELS[k])}</div>'
+            f'<div class="cmp-axbars">'
+            f'<div class="cmp-axbar"><div class="cmp-axtrack"><span class="cmp-axfill s0{aw}" style="width:{wa}%"></span></div><b class="cmp-axnum{aw}">{fmt_score(a_v)}</b></div>'
+            f'<div class="cmp-axbar"><div class="cmp-axtrack"><span class="cmp-axfill s1{bw}" style="width:{wb}%"></span></div><b class="cmp-axnum{bw}">{fmt_score(b_v)}</b></div>'
+            f'</div></div>')
+    return ('    <div class="cmp-axchart">\n'
+            f'      <div class="cmp-axlegend">{legend}</div>\n'
+            + "\n".join(rows) + '\n    </div>')
 
 
 def _card_html(v):
@@ -727,7 +765,7 @@ def _card_html(v):
         <div class="cmp-card-id">
           <div class="cmp-tags"><span class="badge brand">{sp_text(_type_label(v))}</span><span class="badge">{sp_text(MARKET_NAMES.get(v["mk"], MARKET_NAMES["US"]))}</span><span class="badge mono cmp-ex">{e(v["ex"])}</span></div>
           <h3 class="cmp-name">{sp_text(v["nm"])}</h3>
-          <div class="cmp-ticker mono">{e(v["tk"])}</div>
+          <div class="cmp-ticker mono">{e(_sub_disp(v))}</div>
         </div>
         <div class="cmp-grade">
           <span class="grade lg {e(g)}">{e(g)}</span>
@@ -747,6 +785,7 @@ def _card_html(v):
         </div>
       </div>
       <div class="onetake"><span class="ot-lab">{sp_text(LBL_ONE_LINER)}</span><p class="ot-text">{sp_text(olt5)}</p></div>
+      <div class="cmp-card-meta">{_card_meta_spans(v)}</div>
       <a class="btn ghost cmp-detail" href="../..{e(v["url"])}">{sp_text(LBL_VIEW_DETAIL)}</a>
     </article>'''
 
@@ -771,25 +810,6 @@ def pair_page(va, vb, slug, related, copy, qa):
     eyebrow = type_eyebrow or L("종목 비교", "COMPARISON", "比較", "对比", "PERBANDINGAN")
     szLab = copy["size_label"]
 
-    # 비교 표 행 — 참고 가격대(현재가·지지 참고대·하방 이탈·상단 저항)를 먼저, 그 아래 등급·점수·규모. 5대 축은 아래 컴팩트 바 전용
-    rows = []
-    rows.append(_row_axis(LBL_PRICE, va, vb, price_by_lang(va["px"], va["cur"]), price_by_lang(vb["px"], vb["cur"]), fmt=None, win=False))
-    sup_a = {lg: (f"{price_by_lang(va['lv']['sup'], va['cur'])[lg]} ({price_by_lang(va['lv']['smin'], va['cur'])[lg]} ~ {price_by_lang(va['lv']['smax'], va['cur'])[lg]})" if va["lv"]["smin"] is not None and va["lv"]["smax"] is not None else price_by_lang(va["lv"]["sup"], va["cur"])[lg]) for lg in LANGS}
-    sup_b = {lg: (f"{price_by_lang(vb['lv']['sup'], vb['cur'])[lg]} ({price_by_lang(vb['lv']['smin'], vb['cur'])[lg]} ~ {price_by_lang(vb['lv']['smax'], vb['cur'])[lg]})" if vb["lv"]["smin"] is not None and vb["lv"]["smax"] is not None else price_by_lang(vb["lv"]["sup"], vb["cur"])[lg]) for lg in LANGS}
-    rows.append(_row_axis(LBL_SUPPORT, va, vb, sup_a, sup_b, fmt=None, win=False))
-    rows.append(_row_axis(LBL_EXIT, va, vb, price_by_lang(va["lv"]["exit"], va["cur"]), price_by_lang(vb["lv"]["exit"], vb["cur"]), fmt=None, win=False))
-    rows.append(_row_axis(LBL_RES, va, vb, price_by_lang(va["lv"]["res"], va["cur"]), price_by_lang(vb["lv"]["res"], vb["cur"]), fmt=None, win=False))
-    rows.append(f'<tr><th scope="row">{sp_text(LBL_TIER)}</th><td><span class="grade sm {e(va["g"])}">{e(va["g"])}</span></td><td><span class="grade sm {e(vb["g"])}">{e(vb["g"])}</span></td></tr>')
-    rows.append(_row_axis(LBL_SCORE, va, vb, va["s"], vb["s"], fmt=fmt_score))
-    sz_a = {lg: size_fmt(va["sz"], va["szc"], lg) for lg in LANGS}
-    sz_b = {lg: size_fmt(vb["sz"], vb["szc"], lg) for lg in LANGS}
-    rows.append(_row_axis(szLab, va, vb, sz_a, sz_b, fmt=None,
-                          win=False))
-    if va["ty"] == "etf" and vb["ty"] == "etf":
-        rows.append(_row_axis(LBL_FEE, va, vb, fmt_fee(va["er"], "en"), fmt_fee(vb["er"], "en"), fmt=None, win=False))
-        rows.append(_row_axis(LBL_DIV, va, vb, fmt_yield(va["dy"], "en"), fmt_yield(vb["dy"], "en"), fmt=None, win=False))
-    rows.append(f'<tr><th scope="row">{sp_text(LBL_ASOF)}</th><td class="mono">{e(va["bd"])}</td><td class="mono">{e(vb["bd"])}</td></tr>')
-
     verdict_li = "".join(f"<li>{sp_text(copy['verdict'][k])}</li>" for k in ("score", "tier", "axes", "size"))
 
     faq_html = "\n".join(
@@ -798,17 +818,15 @@ def pair_page(va, vb, slug, related, copy, qa):
 
     rel_html = []
     for r in related[:6]:
+        krp = r.get("va", {}).get("mk") == "KR" and r.get("vb", {}).get("mk") == "KR"
+        if krp:
+            bhtml = pair_label_spans(r["va"], r["vb"])
+        else:
+            bhtml = f'<span class="mono">{e(r["a"])} vs {e(r["b"])}</span>'
         rel_html.append(
-            f'<a href="../{e(r["slug"])}/"><b class="mono">{e(r["a"])} vs {e(r["b"])}</b>'
+            f'<a href="../{e(r["slug"])}/"><b>{bhtml}</b>'
             f'<span>{sp_text({lg: r["nm"][lg] for lg in LANGS})}</span></a>')
     related_block = "\n      ".join(rel_html)
-
-    # 표 머리글 — KR 쌍은 종목명 + 종목코드
-    if _is_kr_pair(va, vb):
-        th_a = f'<span class="cmp-th-nm">{sp_text(va["nm"])}</span><span class="cmp-th-tk mono">{e(va["tk"])}</span>'
-        th_b = f'<span class="cmp-th-nm">{sp_text(vb["nm"])}</span><span class="cmp-th-tk mono">{e(vb["tk"])}</span>'
-    else:
-        th_a, th_b = f'<span class="mono">{e(A)}</span>', f'<span class="mono">{e(B)}</span>'
 
     # JSON-LD
     ld_page = {
@@ -896,21 +914,8 @@ def pair_page(va, vb, slug, related, copy, qa):
   <h2>{sp_text(PAIR_TEXTS["h2_verdict"])}</h2>
   <div class="callout brand cmp-verdict"><ul>{verdict_li}</ul></div>
 
-  <h2>{sp_text(PAIR_TEXTS["h2_table"])}</h2>
-  <div class="table-wrap">
-    <table class="cmp-table">
-      <thead><tr><th scope="col">{sp_text(PAIR_TEXTS["th_metric"])}</th><th scope="col">{th_a}</th><th scope="col">{th_b}</th></tr></thead>
-      <tbody>
-{chr(10).join(rows)}
-      </tbody>
-    </table>
-  </div>
-  <p class="table-note">{sp_text(PAIR_TEXTS["table_note"])}</p>
-
   <h2>{sp_text(PAIR_TEXTS["h2_axes"])}</h2>
-  <div class="cmp-axes">
-{_axis_bars_html(va, vb)}
-  </div>
+{_axis_chart_html(va, vb)}
 
   <h2>{sp_text(PAIR_TEXTS["h2_read"])}</h2>
   <p>{sp_text(PAIR_TEXTS["read"])}</p>
@@ -929,8 +934,8 @@ def pair_page(va, vb, slug, related, copy, qa):
   <div class="cta-box">
     <a class="btn primary" href="../?a={e(va["k"])}&amp;b={e(vb["k"])}">{sp_text(PAIR_TEXTS["cta_interactive"])}</a>
     <div class="btn-row">
-      <a class="btn ghost" href="../..{e(va["url"])}">{e(A)} {sp_text(LBL_VIEW_DETAIL)}</a>
-      <a class="btn ghost" href="../..{e(vb["url"])}">{e(B)} {sp_text(LBL_VIEW_DETAIL)}</a>
+      <a class="btn ghost" href="../..{e(va["url"])}">{disp_spans(va)} {sp_text(LBL_VIEW_DETAIL)}</a>
+      <a class="btn ghost" href="../..{e(vb["url"])}">{disp_spans(vb)} {sp_text(LBL_VIEW_DETAIL)}</a>
       <a class="btn ghost" href="../../methodology/">{sp_text(L("산출 방법론", "Methodology", "算定方法", "计算方法", "Metodologi"))}</a>
     </div>
   </div>
@@ -978,8 +983,6 @@ def hub_page(data, items, pair_rows):
         krp = (a["mk"] == "KR" and b["mk"] == "KR")
         bcls = "" if krp else ' class="mono"'
         sub = f'{sp_text(TYPE_NAMES[a["ty"]])} · {sp_text(MARKET_NAMES.get(a["mk"], MARKET_NAMES["US"]))}'
-        if krp:
-            sub += f' <span class="cmp-pop-code mono">{e(a["tk"])} · {e(b["tk"])}</span>'
         pop_links.append(
             f'<a class="cmp-pop-item" href="{e(r["slug"])}/"><b{bcls}>{pair_label_spans(a, b)}</b>'
             f'<span class="cmp-pop-sub">{sub}</span></a>')
@@ -1136,11 +1139,381 @@ def hub_page(data, items, pair_rows):
 
 
 # ---------------------------------------------------------------------------
+# HTML — ETF 전용 인터랙티브 허브 /etf/compare/ (100% ETF · 미국 ETF 우선)
+# ---------------------------------------------------------------------------
+
+ETF_HUB_CANON = DOMAIN + "/etf/compare/"
+ETF_COMPARE_DATA = os.path.join(ETF_DATA, "compare_etf_data.json")
+
+# 인기 ETF 비교 — 미국 ETF 먼저, 한국 ETF 다음 (전부 etf_latest 에 실존하는 ETF)
+ETF_PAIRS = [
+    ("US:SPY", "US:QQQ"), ("US:VOO", "US:VTI"), ("US:SCHD", "US:VYM"), ("US:SMH", "US:SOXX"),
+    ("US:TLT", "US:IEF"), ("US:JEPI", "US:JEPQ"), ("US:VUG", "US:SCHG"), ("US:DIA", "US:IWM"),
+    ("KR:069500", "KR:102110"), ("KR:360750", "KR:133690"),
+    ("KR:458730", "KR:446720"), ("KR:379800", "KR:360200"), ("KR:379810", "KR:367380"),
+]
+ETF_PRESETS = [
+    ("US:SPY", "US:QQQ"), ("US:VOO", "US:VTI"), ("US:SCHD", "US:VYM"),
+    ("KR:069500", "KR:102110"), ("KR:360750", "KR:133690"), ("KR:458730", "KR:446720"),
+]
+ETF_DEFAULT_PAIR = ("US:SPY", "US:QQQ")
+
+ETF_HUB_TEXTS = {
+    "title": L("ETF 비교 — ETF 나란히 비교 | StockTier ETF",
+               "Compare ETFs Side by Side — Tier, Score & 5 Axes | StockTier ETF",
+               "ETF 比較 — 格付・スコア・5軸を並べて比較 | StockTier ETF",
+               "ETF 对比 — 等级·评分·五大轴并排比较 | StockTier ETF",
+               "Bandingkan ETF — Tier, Skor & 5 Sumbu Berdampingan | StockTier ETF"),
+    "desc": L("미국·한국 등 9개국 ETF 중 2~3종을 골라 나란히 비교하세요. 종합 등급(S/A/B/C)·점수·한 줄평·TrendFlow 5대 축·지지 참고대·하방 이탈·상단 저항·순자산(AUM)을 한 화면에서 봅니다.",
+              "Compare any two or three ETFs across nine markets. Tier (S/A/B/C), score, one-liner, five TrendFlow axes, support zone, downside reference, resistance and net assets (AUM) on one screen.",
+              "9市場のETFから2〜3本を選んで並べて比較。総合格付(S/A/B/C)・スコア・ひとこと評価・TrendFlow 5軸・サポート参考帯・下値参考・上値抵抗・純資産(AUM)を一画面で。",
+              "在九大市场ETF中任选2~3只并排对比：综合等级(S/A/B/C)、评分、一句话点评、TrendFlow五大轴、支撑参考区、下行参考、上方阻力与净资产(AUM)，一屏看全。",
+              "Bandingkan dua atau tiga ETF dari sembilan pasar: tier (S/A/B/C), skor, ringkasan singkat, lima sumbu TrendFlow, zona support, referensi bawah, resistance, dan aset bersih (AUM) dalam satu layar."),
+    "h1": L("ETF 나란히 비교", "Compare ETFs head-to-head", "ETFを並べて比較", "ETF 并排对比", "Bandingkan ETF berdampingan"),
+    "lead": L("티커나 ETF명(예: SPY, QQQ, KODEX 200)을 검색해 2종목(최대 3종목)을 고르면 등급·점수·5대 축·참고 가격대·순자산을 한 화면에서 비교할 수 있습니다.",
+              "Search by ticker or ETF name (e.g. SPY, QQQ, KODEX 200) and pick two — three if you like — to compare tier, score, the five TrendFlow axes, reference price levels and net assets on one screen.",
+              "ティッカーやETF名（例：SPY、QQQ、KODEX 200）で検索し、2本（最大3本）を選ぶと、格付・スコア・5軸・参考価格帯・純資産を一画面で比較できます。",
+              "按代码或ETF名称搜索（如 SPY、QQQ、KODEX 200），选择2只（最多3只）即可在同一屏幕对比等级、评分、五大轴、参考价位和净资产。",
+              "Cari dengan ticker atau nama ETF (mis. SPY, QQQ, KODEX 200), lalu pilih dua — atau tiga — untuk membandingkan tier, skor, lima sumbu TrendFlow, level harga referensi, dan aset bersih dalam satu layar."),
+    "label_a": L("ETF A", "ETF A", "ETF A", "ETF A", "ETF A"),
+    "label_b": L("ETF B", "ETF B", "ETF B", "ETF B", "ETF B"),
+    "label_c": L("ETF C (선택)", "ETF C (optional)", "ETF C（任意）", "ETF C（可选）", "ETF C (opsional)"),
+    "presets": L("빠른 프리셋", "Quick presets", "クイックプリセット", "快速预设", "Preset cepat"),
+    "popular": L("인기 ETF 비교", "Popular ETF comparisons", "人気のETF比較", "热门ETF对比", "Perbandingan ETF populer"),
+    "crumb_cmp": L("ETF 비교", "ETF Compare", "ETF 比較", "ETF 对比", "Bandingkan ETF"),
+    "placeholder": L("티커·ETF명 (SPY, QQQ, KODEX 200)", "Ticker or ETF name (SPY, QQQ, KODEX 200)",
+                     "ティッカー・ETF名（SPY、QQQ、KODEX 200）", "代码·ETF名称（SPY、QQQ、KODEX 200）",
+                     "Ticker atau nama ETF (SPY, QQQ, KODEX 200)"),
+    "pick_hint": L("위에서 두 ETF를 선택하면 나란히 비교합니다.", "Pick two ETFs above to compare.",
+                   "上で2本のETFを選ぶと並べて比較します。", "选择上方两个ETF即可并排对比。",
+                   "Pilih dua ETF di atas untuk membandingkan."),
+    "aria_a": L("ETF A 검색", "Search ETF A", "ETF A を検索", "搜索ETF A", "Cari ETF A"),
+    "aria_b": L("ETF B 검색", "Search ETF B", "ETF B を検索", "搜索ETF B", "Cari ETF B"),
+    "aria_c": L("ETF C 검색", "Search ETF C", "ETF C を検索", "搜索ETF C", "Cari ETF C"),
+    "disclaimer": L("모든 등급·점수·참고 가격대는 공개 시세 기반 정량 계산 참고치이며 매매 추천·투자 자문이 아닙니다. ETF 등급은 자산군 내 상대 위치입니다. 최종 판단과 책임은 투자자 본인에게 있습니다.",
+                    "All tiers, scores and reference levels are quantitative calculations from public market data — not trading recommendations or investment advice. ETF tiers are relative positions within an asset class. Final decisions and responsibility rest with the investor.",
+                    "すべての格付・スコア・参考価格帯は公開相場に基づく定量的な計算の参考値であり、売買推奨・投資助言ではありません。ETFの格付は資産クラス内の相対位置です。最終判断と責任は投資家ご本人にあります。",
+                    "所有等级、评分与参考价位均为基于公开行情的量化计算参考值，不构成买卖推荐或投资建议。ETF等级为资产类别内的相对位置。最终判断与责任由投资者本人承担。",
+                    "Semua tier, skor, dan level referensi adalah perhitungan kuantitatif dari data pasar publik — bukan rekomendasi perdagangan atau nasihat investasi. Tier ETF adalah posisi relatif di dalam kelas aset. Keputusan akhir ada pada investor."),
+}
+
+
+def etf_compare_dataset():
+    """ETF 전용 비교 데이터셋 — collect_items({}) 는 글로벌 주식 없이 etf_latest 만 모은다."""
+    items = [it for it in collect_items({}) if it["ty"] == "etf"]
+    now = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).strftime("%Y-%m-%dT%H:%M:%S+09:00")
+    dataset = {
+        "generated_at": now,
+        "counts": {"etfs": len(items), "total": len(items)},
+        "order": ["US", "KR", "JP", "HK", "TW", "IN", "CA", "AU", "EU", "ID"],
+        "items": [
+            {"k": it["k"], "mk": it["mk"], "tk": it["tk"], "ty": it["ty"], "nm": it["nm"],
+             "g": it["g"], "s": it["s"], "bd": it["bd"], "px": it["px"], "ch": it["ch"],
+             "cur": it["cur"], "dec": it["dec"], "ol": it["ol"], "ax": it["ax"],
+             "lv": it["lv"], "sz": it["sz"], "szc": it["szc"], "ex": it["ex"],
+             "url": it["url"], "er": it["er"], "dy": it["dy"]}
+            for it in items
+        ],
+    }
+    return items, dataset
+
+
+def _etf_hub_parts(items):
+    """ETF 허브의 프리셋·인기 비교 버튼 HTML 과 부트 객체."""
+    by = {it["k"]: it for it in items}
+    preset_btns = []
+    for a_k, b_k in ETF_PRESETS:
+        ia, ib = by.get(a_k), by.get(b_k)
+        if not ia or not ib:
+            continue
+        if ia["mk"] == "KR" and ib["mk"] == "KR":
+            label = "".join(f'<span data-lang="{lg}">{e(pair_label(ia, ib, lg))}</span>' for lg in LANGS)
+            cls = "cmp-preset cmp-preset-kr"
+        else:
+            label = e(f"{ia['tk']} vs {ib['tk']}")
+            cls = "cmp-preset"
+        preset_btns.append(f'<button type="button" class="{cls}" data-a="{e(a_k)}" data-b="{e(b_k)}">{label}</button>')
+    pop_links, valid_pairs = [], []
+    for a_k, b_k in ETF_PAIRS:
+        a, b = by.get(a_k), by.get(b_k)
+        if not a or not b or a["ty"] != "etf" or b["ty"] != "etf":
+            continue
+        valid_pairs.append((a_k, b_k))
+        krp = a["mk"] == "KR" and b["mk"] == "KR"
+        bcls = "" if krp else ' class="mono"'
+        sub = f'{sp_text(TYPE_NAMES["etf"])} · {sp_text(MARKET_NAMES.get(a["mk"], MARKET_NAMES["US"]))}'
+        pop_links.append(
+            f'<a class="cmp-pop-item" href="?a={e(a_k)}&amp;b={e(b_k)}" data-a="{e(a_k)}" data-b="{e(b_k)}">'
+            f'<b{bcls}>{pair_label_spans(a, b)}</b><span class="cmp-pop-sub">{sub}</span></a>')
+    texts = {}
+    for lg in LANGS:
+        texts[lg] = {
+            "placeholder": ETF_HUB_TEXTS["placeholder"][lg],
+            "pick_hint": ETF_HUB_TEXTS["pick_hint"][lg],
+            "aria_a": ETF_HUB_TEXTS["aria_a"][lg],
+            "aria_b": ETF_HUB_TEXTS["aria_b"][lg],
+            "aria_c": ETF_HUB_TEXTS["aria_c"][lg],
+        }
+    boot = {
+        "olLabel": oneliner.LABEL, "olTexts": oneliner.TEXTS,
+        "market": MARKET_NAMES, "type": TYPE_NAMES,
+        "dataUrl": "/etf/data/compare_etf_data.json",
+        "default": {"a": ETF_DEFAULT_PAIR[0], "b": ETF_DEFAULT_PAIR[1]},
+        "kind": "etf", "texts": texts,
+    }
+    return preset_btns, pop_links, valid_pairs, boot
+
+
+def build_etf_hub():
+    """site/etf/compare/index.html + site/etf/data/compare_etf_data.json 생성 (멱등)."""
+    import etf_build as EB
+    items, dataset = etf_compare_dataset()
+    os.makedirs(ETF_DATA, exist_ok=True)
+    with open(ETF_COMPARE_DATA, "w", encoding="utf-8") as f:
+        f.write(json.dumps(dataset, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/"))
+
+    preset_btns, pop_links, valid_pairs, boot = _etf_hub_parts(items)
+    boot_json = json.dumps(boot, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    title = ETF_HUB_TEXTS["title"]
+    desc = ETF_HUB_TEXTS["desc"]
+    en_title = title["en"]
+    head = EB.head_html(en_title, desc["en"], ETF_HUB_CANON, EB.boot_obj(), og_title=en_title, og_desc=desc["en"],
+                        page_type="website", i18n="compare")
+    title_attr = " ".join(f'data-{lg}="{e(title[lg])}"' for lg in LANGS)
+    head = re.sub(r"<title>.*?</title>", lambda _m: f"<title {title_attr}>{e(en_title)}</title>", head, count=1, flags=re.S)
+    desc_attr = " ".join(f'data-{lg}="{e(desc[lg])}"' for lg in LANGS)
+    head = re.sub(r'<meta name="description" content="[^"]*">',
+                  lambda _m: f'<meta name="description" content="{e(desc["en"])}" {desc_attr}>', head, count=1)
+
+    ld_page = {
+        "@context": "https://schema.org", "@type": "WebPage",
+        "name": title["en"], "description": desc["en"], "url": ETF_HUB_CANON,
+        "inLanguage": ["en", "ko", "ja", "zh", "id"], "dateModified": (dataset.get("generated_at") or "")[:10],
+        "isPartOf": {"@type": "WebSite", "name": "StockTier ETF", "url": DOMAIN + "/etf/"},
+    }
+    bc = {
+        "@context": "https://schema.org", "@type": "BreadcrumbList",
+        "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "StockTier Global", "item": DOMAIN + "/"},
+            {"@type": "ListItem", "position": 2, "name": "StockTier ETF", "item": DOMAIN + "/etf/"},
+            {"@type": "ListItem", "position": 3, "name": "ETF Compare", "item": ETF_HUB_CANON},
+        ],
+    }
+    by = {it["k"]: it for it in items}
+    ld_list = {
+        "@context": "https://schema.org", "@type": "ItemList",
+        "name": "Popular StockTier ETF comparisons",
+        "itemListElement": [
+            {"@type": "ListItem", "position": i + 1,
+             "name": pair_label(by[a_k], by[b_k], "en"), "url": f"{ETF_HUB_CANON}?a={a_k}&b={b_k}"}
+            for i, (a_k, b_k) in enumerate(valid_pairs) if a_k in by and b_k in by
+        ],
+    }
+    ld_html = "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>\n'
+                      for x in (ld_page, bc, ld_list))
+    extra = ('<meta name="robots" content="index,follow,max-image-preview:large">\n'
+             '<link rel="stylesheet" href="/compare/assets/compare.css">\n'
+             '<link rel="stylesheet" href="/etf/assets/etf-compare.css">\n'
+             '<script src="/compare/assets/compare.js" defer></script>\n'
+             f'<script id="cmp-boot" type="application/json">{boot_json}</script>\n' + ld_html)
+    head = head.replace("</head>", extra + "</head>", 1)
+
+    ph_en = e(ETF_HUB_TEXTS["placeholder"]["en"])
+    body_html = f"""<div class="app etf-cmp-app">
+{EB.header_html(active="compare")}
+<main class="cmp-page cmp-hub">
+  <nav class="crumb" aria-label="Breadcrumb">
+    <a href="/etf/index.html">StockTier ETF</a><span aria-hidden="true">/</span>
+    <span>{sp_text(ETF_HUB_TEXTS["crumb_cmp"])}</span>
+  </nav>
+
+  <section class="cmp-hero cmp-hero-hub">
+    <div class="eyebrow">ETF COMPARE · STOCKTIER ETF</div>
+    <h1>{sp_text(ETF_HUB_TEXTS["h1"])}</h1>
+    <p class="lead">{sp_text(ETF_HUB_TEXTS["lead"])}</p>
+  </section>
+
+  <section class="cmp-picker" aria-label="ETF compare picker">
+    <div class="cmp-picker-row">
+    <div class="cmp-slots">
+      <div class="cmp-slot" data-slot="a">
+        <label class="cmp-lab" for="cmpSearchA">{sp_text(ETF_HUB_TEXTS["label_a"])}</label>
+        <div class="cmp-search">
+          <input id="cmpSearchA" class="cmp-input" type="search" inputmode="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="{ph_en}" aria-label="ETF A">
+          <div class="cmp-dd" id="cmpDdA" role="listbox" hidden></div>
+        </div>
+        <div class="cmp-chip" id="cmpChipA"></div>
+      </div>
+      <button class="cmp-swap" id="cmpSwap" type="button" aria-label="Swap A and B" title="Swap">⇄</button>
+      <div class="cmp-slot" data-slot="b">
+        <label class="cmp-lab" for="cmpSearchB">{sp_text(ETF_HUB_TEXTS["label_b"])}</label>
+        <div class="cmp-search">
+          <input id="cmpSearchB" class="cmp-input" type="search" inputmode="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="{ph_en}" aria-label="ETF B">
+          <div class="cmp-dd" id="cmpDdB" role="listbox" hidden></div>
+        </div>
+        <div class="cmp-chip" id="cmpChipB"></div>
+      </div>
+      <div class="cmp-slot cmp-slot-c" id="cmpSlotC" hidden>
+        <label class="cmp-lab" for="cmpSearchC">{sp_text(ETF_HUB_TEXTS["label_c"])}</label>
+        <div class="cmp-search">
+          <input id="cmpSearchC" class="cmp-input" type="search" inputmode="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="{ph_en}" aria-label="ETF C">
+          <div class="cmp-dd" id="cmpDdC" role="listbox" hidden></div>
+        </div>
+        <div class="cmp-chip" id="cmpChipC"></div>
+      </div>
+    </div>
+    <div class="cmp-actions">
+      <button class="btn ghost cmp-btn" id="cmpAddC" type="button">{sp_text(HUB_TEXTS["add_c"])}</button>
+      <button class="btn primary cmp-btn" id="cmpCopy" type="button">{sp_text(HUB_TEXTS["copy"])}</button>
+    </div>
+    </div>
+  </section>
+
+  <section class="cmp-presets-wrap" aria-label="Quick presets">
+    <div class="cmp-sec-k">{sp_text(ETF_HUB_TEXTS["presets"])}</div>
+    <div class="cmp-presets" id="cmpPresets">
+      {''.join(preset_btns)}
+    </div>
+  </section>
+
+  <section id="cmpResult" class="cmp-result" aria-live="polite">
+    <div class="cmp-loading">…</div>
+  </section>
+
+  <section class="cmp-popular" id="cmpPopular" aria-label="Popular ETF comparisons">
+    <div class="cmp-sec-k">{sp_text(ETF_HUB_TEXTS["popular"])}</div>
+    <div class="cmp-pop-grid" id="cmpPopGrid">
+      {chr(10).join(pop_links)}
+    </div>
+  </section>
+
+  <p class="cmp-disc">{sp_text(ETF_HUB_TEXTS["disclaimer"])}</p>
+</main>
+{EB.footer_html()}
+</div>
+</body>
+</html>"""
+    full, _st = EB.split_and_write(head + body_html, "compare")
+    out_dir = os.path.join(SITE, "etf", "compare")
+    os.makedirs(out_dir, exist_ok=True)
+    with open(os.path.join(out_dir, "index.html"), "w", encoding="utf-8") as f:
+        f.write(full)
+    print(f"  ETF Compare: /etf/compare/ · ETF {len(items)}종 · 인기 쌍 {len(valid_pairs)} · compare_etf_data.json {len(items)}종")
+    return {"items": len(items), "pairs": valid_pairs, "path": os.path.join(out_dir, "index.html")}
+
+
+def etf_hub_checks():
+    """ETF 비교 허브(/etf/compare/) 검증 항목."""
+    checks = []
+    hp = os.path.join(SITE, "etf", "compare", "index.html")
+    txt = open(hp, encoding="utf-8").read() if os.path.exists(hp) else ""
+    try:
+        ds = _load_json(ETF_COMPARE_DATA)
+    except Exception:  # noqa: BLE001
+        ds = {}
+    items = ds.get("items") or []
+    by = {it["k"]: it for it in items}
+    src_etf = 0
+    for fn in sorted(os.listdir(ETF_DATA)):
+        if fn.endswith("_latest.json"):
+            try:
+                src_etf += len((_load_json(os.path.join(ETF_DATA, fn)) or {}).get("stocks") or [])
+            except Exception:  # noqa: BLE001
+                pass
+    ga_ok = txt.count("googletagmanager.com/gtag/js?id=G-6FMZCMGSNY") == 1
+    ads_ok = txt.count("adsbygoogle.js?client=ca-pub-5013525445530690") == 1
+    checks.append(("ETF 비교 허브 /etf/compare/ 파일 · canonical · GA4·AdSense 1개 · compare.js/css · cmp-boot",
+                   bool(txt) and f'<link rel="canonical" href="{ETF_HUB_CANON}">' in txt and ga_ok and ads_ok
+                   and "/compare/assets/compare.js" in txt and "/compare/assets/compare.css" in txt and 'id="cmp-boot"' in txt
+                   and 'dataUrl":"/etf/data/compare_etf_data.json' in txt and 'class="cmp-table"' not in txt,
+                   f"{len(txt) / 1024:.1f} KB · canonical {'OK' if ETF_HUB_CANON in txt else 'FAIL'} · GA4 {'OK' if ga_ok else 'FAIL'} · AdSense {'OK' if ads_ok else 'FAIL'}"))
+    all_etf = bool(items) and all(it.get("ty") == "etf" and str(it.get("url", "")).startswith("/etf/") for it in items)
+    checks.append(("ETF 비교 데이터 100% ETF (주식 0 · compare_etf_data.json)",
+                   all_etf and len(items) == src_etf and (ds.get("counts") or {}).get("etfs") == len(items),
+                   f"ETF {len(items)} · 원본 {src_etf} · 주식 {sum(1 for it in items if it.get('ty') != 'etf')}"))
+    pair_ok, pair_bad, order_ok = True, [], True
+    seen_kr = False
+    for a_k, b_k in ETF_PAIRS:
+        a, b = by.get(a_k), by.get(b_k)
+        if not a or not b or a.get("ty") != "etf" or b.get("ty") != "etf":
+            pair_ok = False
+            pair_bad.append(f"{a_k}/{b_k}")
+            continue
+        is_kr = a.get("mk") == "KR" or b.get("mk") == "KR"
+        if is_kr:
+            seen_kr = True
+        elif seen_kr:
+            order_ok = False
+    pop_n = txt.count('class="cmp-pop-item"')
+    us_pairs = [p for p in ETF_PAIRS if p[0].startswith("US:")]
+    kr_pairs = [p for p in ETF_PAIRS if p[0].startswith("KR:")]
+    checks.append(("ETF 인기 비교 100% 실존 ETF 쌍 · 미국 ETF 우선 → 한국 ETF 다음",
+                   pair_ok and order_ok and pop_n == len(ETF_PAIRS) and len(us_pairs) >= 5 and len(kr_pairs) >= 3,
+                   f"쌍 {len(ETF_PAIRS)} (US {len(us_pairs)} → KR {len(kr_pairs)}) · 링크 {pop_n}" + (f" · 누락/비ETF {pair_bad[:4]}" if pair_bad else "")))
+    pack = {}
+    try:
+        with open(os.path.join(SITE, "etf", "data", "i18n", "compare.json"), encoding="utf-8") as f:
+            pack = json.load(f)
+    except Exception:  # noqa: BLE001
+        pack = {}
+    html_plain = H.unescape(txt)
+    pack_txt = H.unescape(json.dumps(pack, ensure_ascii=False))
+
+    def _vis(html_txt):
+        t = re.sub(r"<(script|style)[^>]*>.*?</\1>", " ", html_txt, flags=re.S)
+        t = re.sub(r"<[^>]+>", " ", t)
+        return H.unescape(t)
+    hub_vis = _vis(txt)
+    kr_pair_names_ok = True
+    for a_k, b_k in kr_pairs:
+        a, b = by.get(a_k), by.get(b_k)
+        if not a or not b:
+            kr_pair_names_ok = False
+            continue
+        for it in (a, b):
+            if it["nm"]["en"] not in html_plain:
+                kr_pair_names_ok = False
+            if it["nm"]["ko"] not in pack_txt and it["nm"]["ko"] != it["nm"]["en"]:
+                kr_pair_names_ok = False
+            if it["nm"]["ko"] not in html_plain and it["nm"]["ko"] not in pack_txt:
+                kr_pair_names_ok = False
+    code_vis = [a_k.split(":")[1] for a_k, b_k in kr_pairs if a_k.split(":")[1] in hub_vis or b_k.split(":")[1] in hub_vis]
+    kr_ok = (kr_pair_names_ok and "KODEX 200 vs TIGER 200" in html_plain
+             and "TIGER US S&amp;P 500 vs TIGER US NASDAQ 100" in txt
+             and "TIGER 미국S&amp;P500 vs TIGER 미국나스닥100" in json.dumps(pack, ensure_ascii=False)
+             and "TIGER 미국배당다우존스 vs SOL 미국배당다우존스" in json.dumps(pack, ensure_ascii=False)
+             and not code_vis)
+    checks.append(("ETF 인기 비교 한국 ETF — 코드가 아닌 한글 ETF명(5개국어 언어팩)",
+                   kr_ok and all(lg in _pack_langs(pack) for lg in ("ko", "ja", "zh", "id")),
+                   f"KR 쌍 {len(kr_pairs)} · 언어팩 {len(pack)}키 · 보이는 코드 {len(code_vis)}"))
+    nav_ok = ('href="/etf/compare/"' in txt and 'ETF vs ETF' in txt
+              and 'Stock vs Stock' not in pack_txt and '주식 vs 주식' not in pack_txt)
+    checks.append(("ETF 헤더 ⚔️ ETF vs ETF → /etf/compare/ (Stock vs Stock 라벨 제거)",
+                   nav_ok, f"href {'OK' if '/etf/compare/' in txt else 'FAIL'} · ETF vs ETF {'OK' if 'ETF vs ETF' in txt else 'FAIL'}"))
+    return checks
+
+
+def validate_etf_hub():
+    checks = etf_hub_checks()
+    print("\n=== ETF Compare 검증 ===")
+    ok = True
+    for name, passed, detail in checks:
+        print(f"  [{'PASS' if passed else 'FAIL'}] {name}: {detail}")
+        ok &= bool(passed)
+    print(f"  결과: {'ALL PASS' if ok else 'FAIL'}")
+    if not ok:
+        raise SystemExit(1)
+    return ok
+
+
+# ---------------------------------------------------------------------------
 # 레거시 정적 페이지(정책 7 + 성적표) 내비·푸터에 Compare ⇄ 추가 (멱등)
 # ---------------------------------------------------------------------------
 
 LEGACY_NAV_PAGES = ["about", "methodology", "glossary", "contact", "privacy", "terms", "disclaimer", "track-record"]
 NAV_COMPARE_PACK = {"ko": "비교", "ja": "比較", "zh": "对比", "id": "Bandingkan"}
+PULSE_NAV_PACK = {"ko": "📡 마켓 펄스", "ja": "📡 マーケットパルス", "zh": "📡 市场脉搏", "id": "📡 Denyut Pasar"}
+ETF_NAV_PACK = {"ko": "ETF 티어", "ja": "ETFティア", "zh": "ETF分级", "id": "Tier ETF"}
 
 
 def patch_legacy_pages():
@@ -1164,14 +1537,34 @@ def patch_legacy_pages():
                 if ci >= 0:
                     end = ci + len("🎮 ChartTier</a>")
                     txt = txt[:end] + '<span class="dot">·</span><a href="../compare/"><span data-i18n="nav_compare">Compare ⇄</span></a>' + txt[end:]
+        # 브랜드 옆 알약 버튼을 📡 Market Pulse(/pulse/) 링크로 교체 (기존 ETF 티어 알약 → 중복 제거)
+        #   nav 의 'ETF Tiers'(data-i18n="0")와 키를 공유하지 않도록 새 키 nav_pulse 를 쓴다.
+        mm = re.search(r'<a class="brand-switch has-id(?: pulse-link)?" href="(?:\.\./etf/|\.\./pulse/)"[^>]*>.*?</a>', txt, re.S)
+        if mm and ('href="../etf/"' in mm.group(0) or 'data-i18n="0"' in mm.group(0) or "pulse-link" not in mm.group(0)):
+            new_anchor = ('<a class="brand-switch has-id pulse-link" href="../pulse/" aria-label="StockTier Market Pulse">'
+                          '<span data-i18n="nav_pulse">📡 Market Pulse</span><span class="ar" aria-hidden="true">↗</span></a>')
+            txt = txt[:mm.start()] + new_anchor + txt[mm.end():]
+            changed.append(slug + ":pill")
         pack_path = os.path.join(I18N_DIR, slug + ".json")
         if os.path.exists(pack_path):
             try:
                 pack = json.load(open(pack_path, encoding="utf-8"))
             except Exception:  # noqa: BLE001
                 pack = None
+            pack_dirty = False
             if isinstance(pack, dict) and "nav_compare" not in pack:
                 pack["nav_compare"] = dict(NAV_COMPARE_PACK)
+                pack_dirty = True
+            if isinstance(pack, dict):
+                # 이전 패치로 key "0"(ETF Tiers)이 마켓 펄스 문구로 덮였으면 되돌린다
+                cur0 = pack.get("0") or {}
+                if "펄스" in str(cur0.get("ko", "")) or "Pulse" in str(cur0.get("en", "")):
+                    pack["0"] = dict(ETF_NAV_PACK)
+                    pack_dirty = True
+                if pack.get("nav_pulse") != PULSE_NAV_PACK:
+                    pack["nav_pulse"] = dict(PULSE_NAV_PACK)
+                    pack_dirty = True
+            if pack_dirty:
                 with open(pack_path, "w", encoding="utf-8") as f:
                     f.write(json.dumps(pack, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/"))
                 changed.append(slug + ":pack")
@@ -1310,7 +1703,8 @@ def validate(pair_rows, items_by_key):
             bad_lang.append(r["slug"])
         if pair_label(r["va"], r["vb"], "en") not in c.h1:
             bad_h1.append(r["slug"])
-        if txt.count('class="cmp-table"') != 1 or txt.count('class="cmp-axis"') != 5 or 'class="onetake"' not in txt:
+        if ('class="cmp-table"' in txt or txt.count('class="cmp-axchart"') != 1 or txt.count('class="cmp-axrow"') != 5
+                or 'class="onetake"' not in txt or 'class="cmp-card-meta"' not in txt):
             bad_table.append(r["slug"])
         if txt.count('class="cmp-faq-item"') < 4 or '"@type": "FAQPage"' not in txt:
             bad_faq.append(r["slug"])
@@ -1336,7 +1730,7 @@ def validate(pair_rows, items_by_key):
     add("정적 17페이지 canonical · OG/meta", not bad_canon and not bad_meta, f"canonical 이상 {len(bad_canon)} · meta 이상 {len(bad_meta)}")
     add("정적 17페이지 GA4·AdSense 정확히 1개 · 5개 언어 스위치 · 테마 토글", not bad_tag, f"이상 {len(bad_tag)}" + (f" {bad_tag[:3]}" if bad_tag else ""))
     add("정적 17페이지 EN 기본 HTML + ko·ja·zh·id 언어팩(data-i18n)", not bad_lang, f"이상 {len(bad_lang)}" + (f" {bad_lang[:3]}" if bad_lang else ""))
-    add("정적 17페이지 H1에 두 티커(한국은 종목명) · 비교 표 · 5대 축 바 · 한 줄평", not bad_h1 and not bad_table, f"H1 이상 {len(bad_h1)} · 표/축 이상 {len(bad_table)}")
+    add("정적 17페이지 H1에 두 티커(한국은 종목명) · 중복 표 제거 · 5대 축 차트 1개 · 한 줄평", not bad_h1 and not bad_table, f"H1 이상 {len(bad_h1)} · 표/축 이상 {len(bad_table)}")
     add("정적 17페이지 FAQ(4문항+) · FAQPage/WebPage/Breadcrumb 구조화 데이터", not bad_faq and not bad_ld, f"FAQ 이상 {len(bad_faq)} · LD 이상 {len(bad_ld)}")
     add("정적 17페이지 고유 title·description", not dup_titles and not dup_descs, f"title {len(titles)}종 · description {len(descs)}종 · 중복 {len(dup_titles)}/{len(dup_descs)}")
     # 한국 6쌍 — 페이지 H1·언어팩·인기 링크에 종목명(종목코드 아님)이 실제로 들어갔는지
@@ -1400,6 +1794,41 @@ def validate(pair_rows, items_by_key):
     add("구버전 인기 VS 정적 페이지·언어팩 정리(잔존 0)", not stale_dirs and not stale_packs,
         f"디렉터리 {len(stale_dirs)} · 언어팩 {len(stale_packs)}" + (f" {stale_dirs[:3]}" if stale_dirs else ""))
 
+    # 3b) 허브 인기 비교 순서 — 미국(US) 먼저 → 한국(KR) 다음 · 한국은 종목명(코드 미노출)
+    first_kr = next((i for i, r in enumerate(pair_rows) if r["va"]["mk"] == "KR" or r["vb"]["mk"] == "KR"), len(pair_rows))
+    us_first_ok = (first_kr > 0 and first_kr < len(pair_rows)
+                   and all(r["va"]["mk"] == "US" and r["vb"]["mk"] == "US" for r in pair_rows[:first_kr])
+                   and all(r["va"]["mk"] == "KR" and r["vb"]["mk"] == "KR" for r in pair_rows[first_kr:]))
+    add("허브 인기 비교 순서 — 미국(US) 먼저 → 한국(KR) 다음 · 한국은 종목명(코드 미노출)",
+        us_first_ok and "삼성전자 vs SK하이닉스" in pack_txt and not re.search(r"\b005930 vs", htxt) and "cmp-pop-code" not in htxt,
+        f"US {first_kr}쌍 → KR {len(pair_rows) - first_kr}쌍 · 첫 쌍 {pair_label(pair_rows[0]['va'], pair_rows[0]['vb'], 'ko') if pair_rows else ''}")
+
+    # 3c) 한국(KR) 쌍 정적 페이지 — 보이는 본문에 종목코드가 남지 않는다 (종목명만)
+    def _visible(html_txt):
+        t = re.sub(r"<(script|style)[^>]*>.*?</\1>", " ", html_txt, flags=re.S)
+        t = re.sub(r"<[^>]+>", " ", t)
+        return H.unescape(t)
+    kr_leak = []
+    for r in pair_rows:
+        if r["va"]["mk"] == "KR" or r["vb"]["mk"] == "KR":
+            vis = _visible(open(r["path"], encoding="utf-8").read())
+            for tk in (r["va"]["tk"], r["vb"]["tk"]):
+                if re.search(r"(?<![0-9A-Za-z])" + re.escape(tk) + r"(?![0-9A-Za-z])", vis):
+                    kr_leak.append(f"{r['slug']}:{tk}")
+    add("한국 종목·ETF 정적 VS 페이지 — 보이는 본문에 종목코드 대신 종목명만",
+        not kr_leak, f"KR 포함 {sum(1 for r in pair_rows if r['va']['mk'] == 'KR' or r['vb']['mk'] == 'KR')}쌍 · 코드 노출 {len(kr_leak)}" + (f" {kr_leak[:4]}" if kr_leak else ""))
+
+    # 3d) ETF VS 정적 페이지 '함께 보면 좋은 비교' 는 ETF 쌍만
+    etf_rel_bad = []
+    for r in pair_rows:
+        if r["va"]["ty"] == "etf" and r["vb"]["ty"] == "etf":
+            for x in r["related"]:
+                if x["va"]["ty"] != "etf" or x["vb"]["ty"] != "etf":
+                    etf_rel_bad.append(r["slug"])
+                    break
+    add("ETF VS 정적 페이지 '함께 보면 좋은 비교' — ETF 쌍만(주식 혼입 0)", not etf_rel_bad,
+        f"ETF 쌍 {sum(1 for r in pair_rows if r['va']['ty'] == 'etf' and r['vb']['ty'] == 'etf')} · 이상 {len(etf_rel_bad)}" + (f" {etf_rel_bad[:4]}" if etf_rel_bad else ""))
+
     # 4) 내비·모달 연결
     st_html = os.path.join(SITE, "index.html")
     st_txt = open(st_html, encoding="utf-8").read() if os.path.exists(st_html) else ""
@@ -1411,8 +1840,8 @@ def validate(pair_rows, items_by_key):
     ep = os.path.join(SITE, "etf", "data", "i18n", "home.json")
     if os.path.exists(ep):
         etf_pack = json.load(open(ep, encoding="utf-8"))
-    etf_ok = ('href="/compare/"' in etxt and "Bandingkan" in json.dumps(etf_pack, ensure_ascii=False))
-    add("ETF 사이트 More ▾·푸터 Compare ⇄ 링크 (5개국어)", etf_ok, "href=/compare/ · pack 비교 라벨 포함")
+    etf_ok = ('href="/etf/compare/"' in etxt and "ETF vs ETF" in etxt and "Bandingkan" in json.dumps(etf_pack, ensure_ascii=False))
+    add("ETF 사이트 ⚔️ ETF vs ETF · 푸터 ETF Compare ⇄ → /etf/compare/ (5개국어)", etf_ok, "href=/etf/compare/ · ETF vs ETF · pack ETF 비교 라벨 포함")
     detail = os.path.join(SITE, "us", "NVDA", "index.html")
     dtxt = open(detail, encoding="utf-8").read() if os.path.exists(detail) else ""
     d_ok = ('href="../../compare/"' in dtxt and 'data-i18n' in dtxt)
@@ -1439,6 +1868,7 @@ def validate(pair_rows, items_by_key):
     if banned.search(htxt):
         hit.append("compare")
     add("금지어 미사용 (entry signal · Entry Zone · BUY)", not hit, f"검출 {len(hit)}")
+    checks.extend(etf_hub_checks())
 
     ok = all(x[1] for x in checks)
     print("\n=== Compare 페이지 검증 ===")
@@ -1527,21 +1957,30 @@ def build(data=None, skip_validate=False):
         pair_rows.append({"a_key": a_k, "b_key": b_k, "slug": slug, "va": va, "vb": vb, "copy": copy, "qa": qa,
                           "canonical": f"{DOMAIN}/compare/{slug}/"})
 
-    # related — 같은 A 또는 B 를 공유하는 다른 쌍
+    # related — 같은 A/B 공유 → 같은 자산군(ETF↔ETF · 주식↔주식) → 나머지 순으로 채운다
+    def _rel_entry(r2):
+        return {"slug": r2["slug"], "a": r2["va"]["tk"], "b": r2["vb"]["tk"], "va": r2["va"], "vb": r2["vb"],
+                "nm": {lg: f"{r2['va']['nm'][lg]} · {r2['vb']['nm'][lg]}" for lg in LANGS}}
     for r in pair_rows:
         rel = []
         for r2 in pair_rows:
             if r2 is r:
                 continue
             if r["a_key"] in (r2["a_key"], r2["b_key"]) or r["b_key"] in (r2["a_key"], r2["b_key"]):
-                rel.append({"slug": r2["slug"], "a": r2["va"]["tk"], "b": r2["vb"]["tk"],
-                            "nm": {lg: f"{r2['va']['nm'][lg]} · {r2['vb']['nm'][lg]}" for lg in LANGS}})
+                rel.append(_rel_entry(r2))
         if len(rel) < 4:
             for r2 in pair_rows:
                 if r2 is r or any(x["slug"] == r2["slug"] for x in rel):
                     continue
-                rel.append({"slug": r2["slug"], "a": r2["va"]["tk"], "b": r2["vb"]["tk"],
-                            "nm": {lg: f"{r2['va']['nm'][lg]} · {r2['vb']['nm'][lg]}" for lg in LANGS}})
+                if r2["va"]["ty"] == r["va"]["ty"] and r2["vb"]["ty"] == r["vb"]["ty"]:
+                    rel.append(_rel_entry(r2))
+                if len(rel) >= 4:
+                    break
+        if len(rel) < 4:
+            for r2 in pair_rows:
+                if r2 is r or any(x["slug"] == r2["slug"] for x in rel):
+                    continue
+                rel.append(_rel_entry(r2))
                 if len(rel) >= 4:
                     break
         r["related"] = rel
@@ -1583,6 +2022,8 @@ def build(data=None, skip_validate=False):
 
     # 기존 수동 정적 페이지 Compare 링크 보강
     patched = patch_legacy_pages()
+    # ETF 전용 비교 허브 /etf/compare/ + /etf/data/compare_etf_data.json (100% ETF · 미국 우선)
+    build_etf_hub()
 
     print(f"  Compare: 허브 /compare/ · 정적 VS {len(pair_rows)}쌍 · compare_data.json {len(items)}종목 · legacy nav patched {len(patched)} · 정리 {len(removed)}")
     res = {"urls": written, "pairs": len(pair_rows), "items": len(items),

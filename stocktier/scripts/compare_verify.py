@@ -1,17 +1,18 @@
 #!/usr/bin/env python3
-"""StockTier Compare(/compare/ + /compare/{slug}/) Playwright 검증 — PC 1280×800 · 모바일 390×844.
+"""StockTier Compare v3 — /compare/ · /etf/compare/ · 정적 VS 페이지 Playwright 검증.
 
-  python3 stocktier/scripts/compare_verify.py            # 로컬 정적 서버(site/) 검증 (+ /workspace/tmp 스크린샷)
+  python3 stocktier/scripts/compare_verify.py            # 로컬 정적 서버(site/) 검증 + /workspace/downloads/stocktier-2026-12-30/ 스크린샷
   python3 stocktier/scripts/compare_verify.py --live     # 라이브 stocktierglobal.com 검증
-        → /workspace/downloads/stocktier-2026-12-30/v2_compare_pc.png · v2_compare_mobile.png · v2_nav_mobile.png
 
-확인 항목 (양쪽 뷰포트)
-  · 상단 메뉴 v2: 📊 Tier Board · 🔁 ETF Tiers ↗ · 🏆 Track Record · ⚔️ Stock vs Stock + More ▾(안에 🎮 ChartTier)
-  · /compare/, /compare/005930-vs-000660/, /compare/spy-vs-qqq/ 콘솔 에러 0 · pageerror 0 · 문서 가로 넘침 0
-  · 허브: 기본 SPY vs QQQ 렌더 · 테마 토글 · 언어 전환(EN→KO→EN) · 검색 교체(TSLA) · 3번째 슬롯(GLD) · 프리셋(한국 종목명) · Copy Compare Link · deep link
-  · 비교 카드 모바일 2열 나란히(같은 y, 다른 x) · 카드 안 참고 가격대가 한 줄평보다 위
-  · 비교 표 첫 행이 참고 가격대(현재가) · 5대 축 바는 표 아래로
-  · 한국 6쌍은 종목코드가 아닌 종목명(H1·인기 링크)
+확인 항목 (PC 1280×800 · 모바일 390×844)
+  · 상단 내비: 📊 Tier Board · 🔁 ETF Tiers · 🏆 Track Record · ⚔️ (Stock vs Stock | ETF vs ETF) · More ▾(오른쪽 끝)
+    브랜드 옆 알약 = 📡 Market Pulse ↗ (/pulse/) · 버튼 구분 테두리 · 가로 넘침 0
+  · /compare/: 3종목(삼성전자 + SK하이닉스 + 마이크론) — 카드 5행(헤더·현재가/참고대·한줄평·메타·버튼) y·h 칼정렬,
+    3번째 카드 동일 폭 + 가로 스크롤(scroll-snap x mandatory), 중복 표 0, 5대 축 차트 1개(축 5행),
+    한국 종목명(코드 미노출), 인기 비교 미국(US) 먼저 → 한국(KR) 다음, 프리셋·검색·복사·딥링크·테마
+  · /etf/compare/: 100% ETF 데이터, 인기 비교 전부 ETF 쌍(미국 ETF 먼저 → 한국 ETF 다음 · 한글 ETF명),
+    인기 링크 클릭 → 실제 ETF 비교 로드, 3번째 ETF 추가 시 가로 스와이프, KO 전환, ETF 헤더 ⚔️ ETF vs ETF
+  · 정적 VS 페이지: 종목명 H1 · 중복 표 0 · 5대 축 차트 1개 · 카드 정렬 · ETF 페이지 '함께 보면 좋은 비교' ETF만
 """
 import functools
 import http.server
@@ -26,12 +27,12 @@ from playwright.sync_api import sync_playwright
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 SITE = os.path.join(ROOT, "site")
 OUT_LOCAL = "/workspace/tmp"
-OUT_LIVE = "/workspace/downloads/stocktier-2026-12-30"
+OUT_SHOTS = "/workspace/downloads/stocktier-2026-12-30"
 PORT = 8796
 IGNORE_ERR = ("favicon", "googletagmanager", "googlesyndication", "adsbygoogle", "doubleclick",
               "ERR_ABORTED", "ERR_BLOCKED", "ERR_FAILED", "ERR_NAME", "ERR_INTERNET", "ERR_CONNECTION")
 
-NAV_EXPECT = ["📊", "🔁", "🏆", "⚔️"]
+ROW_SELECTORS = (".cmp-card-top", ".cmp-pxblock", ".onetake", ".cmp-card-meta", ".cmp-detail")
 
 
 class H(http.server.SimpleHTTPRequestHandler):
@@ -49,34 +50,73 @@ class H(http.server.SimpleHTTPRequestHandler):
 
 
 def _filter_errs(errs):
-    out = []
-    for e in errs:
-        t = str(e)
-        if any(x in t for x in IGNORE_ERR):
-            continue
-        out.append(t)
-    return out
+    return [str(e)[:180] for e in errs if not any(x in str(e) for x in IGNORE_ERR)]
 
 
 def _boxes(page, sel):
     return page.evaluate("""(s) => Array.from(document.querySelectorAll(s)).map(e => {
         const r = e.getBoundingClientRect();
-        return {x: Math.round(r.x), y: Math.round(r.y + window.scrollY), w: Math.round(r.width), h: Math.round(r.height)};
+        return {x: Math.round(r.x), y: Math.round(r.y + window.scrollY), w: Math.round(r.width),
+                h: Math.round(r.height), right: Math.round(r.right)};
       })""", sel)
 
 
-def _nav_items(page, sel):
-    return page.evaluate("""(s) => {
-        const n = document.querySelector(s);
-        if (!n) return null;
-        return Array.from(n.children).map(c => c.tagName === 'DETAILS'
-          ? {top: 'MORE', text: c.querySelector('summary').innerText.trim(), menu: Array.from(c.querySelectorAll('.nav-more-menu a')).map(a => a.textContent.trim() + '->' + a.getAttribute('href'))}
-          : {top: 'A', text: c.innerText.replace(/\\s+/g, ' ').trim(), href: c.getAttribute('href'), cur: c.getAttribute('aria-current')});
-      }""", sel)
+def _aligned(page, scope):
+    """카드 5행이 모든 카드에서 같은 y·h (±1px) 인지."""
+    out = {}
+    for sel in ROW_SELECTORS:
+        bs = _boxes(page, scope + " .cmp-card " + sel)
+        ys = [b["y"] for b in bs]
+        hs = [b["h"] for b in bs]
+        out[sel] = bool(bs and len(bs) >= 2 and max(ys) - min(ys) <= 1 and max(hs) - min(hs) <= 1)
+    return out
 
 
-def run(base, out_dir, shot_prefix, do_api=False):
+def _nav_check(page, is_etf):
+    return page.evaluate("""() => {
+      const nav = document.querySelector('.main-nav, .site-nav');
+      if (!nav) return null;
+      const links = Array.from(nav.querySelectorAll(':scope > a'));
+      const more = nav.querySelector('.nav-more');
+      const pill = document.querySelector('.brand-switch');
+      const nr = nav.getBoundingClientRect();
+      const mr = more ? more.getBoundingClientRect() : null;
+      const ls = nav.querySelectorAll(':scope > a, :scope > details > summary');
+      const bordered = Array.from(ls).filter(e => parseFloat(getComputedStyle(e).borderTopWidth) >= 1).length;
+      return {
+        items: links.map(a => a.innerText.replace(/\\s+/g, ' ').trim()),
+        hrefs: links.map(a => a.getAttribute('href')),
+        moreRightGap: mr ? Math.round(nr.right - mr.right) : null,
+        moreLeftGap: mr ? Math.round(mr.left - (links.length ? links[links.length - 1].getBoundingClientRect().right : mr.left)) : null,
+        bordered: bordered, total: ls.length,
+        overflow: nav.scrollWidth - nav.clientWidth,
+        pill: pill ? pill.innerText.replace(/\\s+/g, ' ').trim() : '',
+        pillHref: pill ? pill.getAttribute('href') : ''
+      };
+    }""")
+
+
+def _style_snap(page):
+    return page.evaluate("""() => {
+      const g = document.querySelector('#cmpResult .cmp-cards-grid');
+      if (!g) return null;
+      const cs = getComputedStyle(g);
+      const cards = Array.from(g.querySelectorAll('.cmp-card'));
+      const gr = g.getBoundingClientRect();
+      return {
+        n: cards.length, sw: g.scrollWidth, cw: g.clientWidth,
+        snap: cs.scrollSnapType, ox: cs.overflowX,
+        widths: cards.map(c => Math.round(c.getBoundingClientRect().width)),
+        thirdOffscreen: cards[2] ? Math.round(cards[2].getBoundingClientRect().left - gr.left) >= g.clientWidth - 2 : null,
+        scrollLeft: g.scrollLeft
+      };
+    }""")
+
+
+def run(base, out_dir, shot_prefix, save_shots=False):
     os.makedirs(out_dir, exist_ok=True)
+    if save_shots:
+        os.makedirs(OUT_SHOTS, exist_ok=True)
     res = {"base": base, "viewports": {}}
     with sync_playwright() as p:
         b = p.chromium.launch()
@@ -89,258 +129,391 @@ def run(base, out_dir, shot_prefix, do_api=False):
                 pass
             page = ctx.new_page()
             errs = []
-            page.on("pageerror", lambda e: errs.append("pageerror:" + str(e)[:200]))
-            page.on("console", lambda m: errs.append("console:" + m.text[:200]) if m.type == "error" else None)
+            page.on("pageerror", lambda e: errs.append("pageerror:" + str(e)[:180]))
+            page.on("console", lambda m: errs.append("console:" + m.text[:180]) if m.type == "error" else None)
             info = {}
 
-            # ---------------- 상단 메뉴 v2 (홈) ----------------
-            errs.clear()
-            page.goto(base + "/", wait_until="domcontentloaded", timeout=60000)
-            page.wait_for_timeout(900)
-            nav = _nav_items(page, "#mainNav")
-            info["home_nav"] = nav
-            info["home_nav_overflow"] = page.evaluate("() => { const n=document.getElementById('mainNav'); return n ? n.scrollWidth - n.clientWidth : null; }")
-            info["home_nav_emoji_ok"] = bool(nav and all(nav[i]["text"].startswith(e) for i, e in enumerate(NAV_EXPECT)))
-            info["home_nav_more_has_charttier"] = bool(nav and any("charttier" in m for m in nav[-1].get("menu", [])))
-            info["home_nav_4_plus_more"] = bool(nav and len(nav) == 5)
-            info["home_errors"] = _filter_errs(errs)[:5]
-            if tag == "mobile":
-                page.screenshot(path=os.path.join(out_dir, f"{shot_prefix}_home_mobile.png"))
-                page.screenshot(path=os.path.join(out_dir, "v2_nav_mobile.png")) if "live" in shot_prefix else None
+            def shot(name):
+                path = os.path.join(OUT_SHOTS if save_shots else out_dir, f"{shot_prefix}_{name}.png")
+                page.screenshot(path=path)
+                return path
 
-            # ---------------- 허브 /compare/ ----------------
+            # ================= /compare/ 3종목 (삼성전자 + SK하이닉스 + 마이크론) =================
             errs.clear()
-            page.goto(base + "/compare/", wait_until="domcontentloaded", timeout=60000)
+            page.goto(base + "/compare/?a=KR:005930&b=KR:000660&c=US:MU", wait_until="domcontentloaded", timeout=60000)
             page.wait_for_selector('html[data-cmp-ready="1"]', timeout=30000)
             page.wait_for_timeout(700)
             info["hub_errors"] = _filter_errs(errs)[:5]
-            info["hub_url"] = page.url
-            info["hub_cards_default"] = page.locator("#cmpResult .cmp-card").count()
-            info["hub_axes"] = page.locator("#cmpResult .cmp-axis").count()
-            info["hub_table"] = page.locator("#cmpResult .cmp-table").count()
-            info["hub_summary"] = page.locator("#cmpResult .cmp-res-sum").inner_text()[:90] if page.locator("#cmpResult .cmp-res-sum").count() else ""
+            info["hub3_cards"] = page.locator("#cmpResult .cmp-card").count()
+            info["hub3_names_en"] = page.locator("#cmpResult .cmp-card .cmp-name").all_inner_texts()
+            info["hub3_sub_en"] = page.locator("#cmpResult .cmp-card .cmp-ticker").all_inner_texts()
+            info["hub3_summary_en"] = page.locator("#cmpResult .cmp-res-sum").inner_text()[:120]
+            info["hub3_table"] = page.locator("#cmpResult .cmp-table").count()
+            info["hub3_chart"] = page.locator("#cmpResult .cmp-axchart").count()
+            info["hub3_axrows"] = page.locator("#cmpResult .cmp-axrow").count()
+            info["hub3_aligned"] = _aligned(page, "#cmpResult")
+            g3 = _style_snap(page)
+            info["hub3_grid"] = g3
+            page.evaluate("() => { const g = document.querySelector('#cmpResult .cmp-cards-grid'); g.scrollLeft = 9999; }")
+            page.wait_for_timeout(350)
+            info["hub3_scroll_moved"] = page.evaluate("() => document.querySelector('#cmpResult .cmp-cards-grid').scrollLeft")
+            page.evaluate("() => { const g = document.querySelector('#cmpResult .cmp-cards-grid'); g.scrollLeft = 0; }")
+            page.wait_for_timeout(200)
             info["hub_overflow"] = page.evaluate("() => document.documentElement.scrollWidth - window.innerWidth")
-            # v2: 카드 2열 나란히 (모바일 포함)
-            cards = _boxes(page, "#cmpResult .cmp-card")
-            info["hub_card_boxes"] = cards
-            info["hub_cards_side_by_side"] = bool(len(cards) == 2 and abs(cards[0]["y"] - cards[1]["y"]) <= 4 and cards[1]["x"] > cards[0]["x"])
-            # v2: 카드 안 참고 가격대가 한 줄평보다 위
-            px = _boxes(page, "#cmpResult .cmp-card .cmp-pxblock")
-            ot = _boxes(page, "#cmpResult .cmp-card .onetake")
-            info["hub_card_price_before_oneliner"] = bool(px and ot and px[0]["y"] < ot[0]["y"])
-            # v2: 표 첫 행 = 현재가 · 5대 축은 표 아래
-            info["hub_table_rows"] = page.evaluate("() => [...document.querySelectorAll('#cmpResult .cmp-table tbody tr th')].map(x=>x.innerText)")
-            tb = _boxes(page, "#cmpResult .cmp-table")
-            ax = _boxes(page, "#cmpResult .cmp-axes")
-            info["hub_price_first"] = bool(info["hub_table_rows"] and info["hub_table_rows"][0] in ("Price", "현재가", "現在値", "现价", "Harga"))
-            info["hub_axes_below_table"] = bool(tb and ax and ax[0]["y"] > tb[0]["y"])
-            # 선택기 높이(가로 콤팩트)
-            pick = _boxes(page, ".cmp-picker")
-            info["hub_picker_h"] = pick[0]["h"] if pick else None
+            info["hub_pop_count"] = page.locator(".cmp-pop-item").count()
+            info["hub_pop_first3"] = page.locator(".cmp-pop-item").evaluate_all("els => els.slice(0,3).map(e => e.innerText.replace(/\\n/g, ' | '))")
+            info["hub_pop_last2"] = page.locator(".cmp-pop-item").evaluate_all("els => els.slice(-2).map(e => e.innerText.replace(/\\n/g, ' | '))")
+            nav = _nav_check(page, False)
+            info["hub_nav"] = nav
+            info["hub_pill"] = nav and nav.get("pill")
+            info["hub_pill_href"] = nav and nav.get("pillHref")
 
-            info["hub_theme_before"] = page.evaluate("() => document.documentElement.getAttribute('data-theme')")
-            page.locator("[data-theme-toggle]").first.click()
-            page.wait_for_timeout(250)
-            info["hub_theme_after"] = page.evaluate("() => document.documentElement.getAttribute('data-theme')")
-            page.locator("[data-theme-toggle]").first.click()
-            page.wait_for_timeout(250)
-
-            # 프리셋 — 한국 종목명 (EN: 로마자 / KO: 한글)
-            info["presets_en"] = page.evaluate("() => [...document.querySelectorAll('.cmp-preset')].map(x=>x.innerText)")
-            # 언어 전환 EN → KO
+            # KO 전환 — 한국 종목명(코드 미노출)
             page.locator('[data-set-lang="ko"]').first.click()
-            page.wait_for_timeout(800)
-            body_ko = page.inner_text("body")
-            info["hub_ko_ok"] = ("종합 등급" in body_ko and "5대 축 점수" in body_ko and "추세" in body_ko)
-            info["hub_ko_h1"] = page.locator(".cmp-hero h1").inner_text()[:40]
-            info["presets_ko"] = page.evaluate("() => [...document.querySelectorAll('.cmp-preset')].map(x=>x.innerText)")
-            info["hub_ko_preset_names"] = all(x in " ".join(info["presets_ko"]) for x in ("삼성전자", "SK하이닉스", "현대차", "기아", "NAVER", "카카오"))
-            info["pop_ko_first"] = page.evaluate("() => [...document.querySelectorAll('.cmp-pop-item')].slice(0,3).map(x=>x.innerText.replace(/\\n/g,' | '))")
-            info["hub_ko_pop_names"] = any("삼성전자 vs SK하이닉스" in x for x in info["pop_ko_first"])
+            page.wait_for_timeout(900)
+            info["hub3_names_ko"] = page.locator("#cmpResult .cmp-card .cmp-name").all_inner_texts()
+            info["hub3_summary_ko"] = page.locator("#cmpResult .cmp-res-sum").inner_text()[:120]
+            info["hub3_chips_ko"] = page.locator("#cmpResult .cmp-res-chips").inner_text().replace("\n", " ")[:140]
+            info["hub3_legend_ko"] = page.locator("#cmpResult .cmp-axleg").all_inner_texts()
+            info["hub3_visible_codes_ko"] = page.evaluate("() => { const t = document.getElementById('cmpResult').innerText; return ['005930','000660'].filter(c => t.includes(c)); }")
+            info["hub_pop_ko_samsung"] = page.locator(".cmp-pop-item").evaluate_all("els => els.some(e => e.innerText.includes('삼성전자 vs SK하이닉스'))")
+            info["hub_ko_ok"] = all(x in page.inner_text("body") for x in ("5대 축 점수 비교", "추세", "인기 비교"))
+            # 스크롤·스크린샷용: 결과 영역으로
+            page.evaluate("() => window.scrollTo(0, 0)")
+            page.wait_for_timeout(250)
+            if save_shots:
+                info["shot_hub_top"] = shot(f"v3_compare_{tag}_top")
+            y = page.evaluate("() => { const h = document.querySelector('.site-head, .top, header'); const hh = h ? h.getBoundingClientRect().height : 0; const r = document.querySelector('#cmpResult .cmp-cards-grid'); return Math.max(0, r.getBoundingClientRect().top + window.scrollY - hh - 10); }")
+            page.evaluate("(y) => window.scrollTo(0, y)", y)
+            page.wait_for_timeout(300)
+            info["shot_hub3"] = shot(f"v3_compare_{tag}")
+            page.evaluate("() => { const g = document.querySelector('#cmpResult .cmp-cards-grid'); g.scrollLeft = 9999; }")
+            page.wait_for_timeout(350)
+            info["shot_hub3_right"] = shot(f"v3_compare_{tag}_scroll3")
+            page.evaluate("() => { const g = document.querySelector('#cmpResult .cmp-cards-grid'); g.scrollLeft = 0; }")
+            page.wait_for_timeout(200)
             if tag == "mobile":
-                page.evaluate("() => window.scrollTo(0, 0)")
-                page.wait_for_timeout(300)
-            page.screenshot(path=os.path.join(out_dir, "v2_compare_mobile.png") if (tag == "mobile" and "live" in shot_prefix) else os.path.join(out_dir, f"{shot_prefix}_ko_{tag}.png"))
+                page.screenshot(path=os.path.join(OUT_SHOTS if save_shots else out_dir, f"{shot_prefix}_v3_compare_{tag}_full.png"), full_page=True)
             page.locator('[data-set-lang="en"]').first.click()
-            page.wait_for_timeout(600)
-            info["hub_en_back"] = "Five-axis scores" in page.inner_text("body")
+            page.wait_for_timeout(700)
+            info["hub_en_back"] = "Five-axis score comparison" in page.inner_text("body")
 
-            # 검색 교체 — 슬롯 A 에 TSLA
+            # 검색·3번째 추가·삭제·프리셋·복사·딥링크 (기존 기능 회귀)
+            page.goto(base + "/compare/", wait_until="domcontentloaded", timeout=60000)
+            page.wait_for_selector('html[data-cmp-ready="1"]', timeout=30000)
+            page.wait_for_timeout(500)
+            info["hub_default_cards"] = page.locator("#cmpResult .cmp-card").count()
+            info["hub_default_aligned"] = _aligned(page, "#cmpResult")
             page.locator("#cmpSearchA").click()
             page.locator("#cmpSearchA").fill("TSLA")
             page.wait_for_selector("#cmpDdA .cmp-opt", timeout=8000)
-            info["hub_dd_count"] = page.locator("#cmpDdA .cmp-opt").count()
             page.locator("#cmpDdA .cmp-opt").first.click()
-            page.wait_for_timeout(500)
-            info["hub_after_search_tickers"] = page.locator("#cmpResult .cmp-card .cmp-ticker").all_inner_texts()
-            info["hub_after_search_url"] = page.url
-
-            # 3번째 슬롯 — GLD
+            page.wait_for_timeout(450)
+            info["hub_after_search_sub"] = page.locator("#cmpResult .cmp-card .cmp-ticker").all_inner_texts()
             page.locator("#cmpAddC").click()
             page.wait_for_timeout(200)
-            info["slotC_visible"] = page.locator("#cmpSlotC").is_visible()
             page.locator("#cmpSearchC").click()
             page.locator("#cmpSearchC").fill("GLD")
             page.wait_for_selector("#cmpDdC .cmp-opt", timeout=8000)
             page.locator("#cmpDdC .cmp-opt").first.click()
             page.wait_for_timeout(500)
-            info["hub_three_cards"] = page.locator("#cmpResult .cmp-card").count()
-            info["hub_three_tickers"] = page.locator("#cmpResult .cmp-card .cmp-ticker").all_inner_texts()
-            three = _boxes(page, "#cmpResult .cmp-card")
-            info["hub_three_boxes"] = three
-            info["hub_three_layout_ok"] = bool(len(three) == 3 and (abs(three[0]["y"] - three[1]["y"]) <= 4 or three[0]["w"] > 200) and three[2]["y"] >= three[0]["y"])
+            info["hub_add_c_cards"] = page.locator("#cmpResult .cmp-card").count()
             page.locator("#cmpChipC [data-rm]").click()
-            page.wait_for_timeout(400)
-            info["hub_after_remove_c"] = page.locator("#cmpResult .cmp-card").count()
-
-            # 프리셋 — 한국 6쌍(삼성전자 vs SK하이닉스)
+            page.wait_for_timeout(350)
+            info["hub_remove_c_cards"] = page.locator("#cmpResult .cmp-card").count()
             page.locator('.cmp-preset[data-a="KR:005930"]').click()
-            page.wait_for_timeout(600)
-            info["preset_tickers"] = page.locator("#cmpResult .cmp-card .cmp-ticker").all_inner_texts()
-            info["preset_url"] = page.url
-
-            # Copy Compare Link
-            page.locator("#cmpCopy").click()
             page.wait_for_timeout(500)
-            info["copy_toast"] = page.locator("#cmpToast").inner_text() if page.locator("#cmpToast").count() else ""
-            try:
-                info["clipboard"] = page.evaluate("() => navigator.clipboard.readText()")
-            except Exception:  # noqa: BLE001
-                info["clipboard"] = "(unavailable)"
-
-            # deep link NVDA vs MU
+            info["hub_preset_url"] = page.url
+            info["hub_preset_names"] = page.locator("#cmpResult .cmp-card .cmp-name").all_inner_texts()
+            page.locator("#cmpCopy").click()
+            page.wait_for_timeout(400)
+            info["hub_copy_toast"] = page.locator("#cmpToast").inner_text() if page.locator("#cmpToast").count() else ""
+            th0 = page.evaluate("() => document.documentElement.getAttribute('data-theme')")
+            page.locator("[data-theme-toggle]").first.click()
+            page.wait_for_timeout(250)
+            th1 = page.evaluate("() => document.documentElement.getAttribute('data-theme')")
+            page.locator("[data-theme-toggle]").first.click()
+            page.wait_for_timeout(200)
+            info["hub_theme_toggled"] = th0 != th1
             page.goto(base + "/compare/?a=US:NVDA&b=US:MU", wait_until="domcontentloaded", timeout=60000)
             page.wait_for_selector('html[data-cmp-ready="1"]', timeout=30000)
+            page.wait_for_timeout(450)
+            info["hub_deep_sub"] = page.locator("#cmpResult .cmp-card .cmp-ticker").all_inner_texts()
+
+            # ================= 정적 VS 페이지 =================
+            errs.clear()
+            page.goto(base + "/compare/005930-vs-000660/", wait_until="domcontentloaded", timeout=60000)
+            page.wait_for_timeout(700)
+            info["kr_errors"] = _filter_errs(errs)[:5]
+            info["kr_table"] = page.locator(".cmp-table").count()
+            info["kr_chart"] = page.locator(".cmp-axchart").count()
+            info["kr_axrows"] = page.locator(".cmp-axrow").count()
+            info["kr_aligned"] = _aligned(page, ".cmp-cards")
+            page.locator('[data-set-lang="ko"]').first.click()
+            page.wait_for_timeout(800)
+            info["kr_ko_h1"] = page.locator("h1").inner_text()
+            info["kr_ko_legend"] = page.locator(".cmp-axleg").all_inner_texts()
+            info["kr_ko_visible_codes"] = page.evaluate("() => { const t = document.body.innerText; return ['005930','000660'].filter(c => t.includes(c)); }")
+            info["kr_ko_ok"] = all(x in page.inner_text("body") for x in ("5대 축 점수 비교", "자주 묻는 질문"))
+            page.locator('[data-set-lang="en"]').first.click()
             page.wait_for_timeout(500)
-            info["deep_tickers"] = page.locator("#cmpResult .cmp-card .cmp-ticker").all_inner_texts()
-            info["deep_errors"] = _filter_errs(errs)[:5]
+            info["kr_en_back"] = "Five-axis score comparison" in page.inner_text("body")
 
-            # 스크린샷용: 기본 SPY vs QQQ · EN · 다크
-            page.goto(base + "/compare/?a=US:SPY&b=US:QQQ", wait_until="domcontentloaded", timeout=60000)
+            errs.clear()
+            page.goto(base + "/compare/spy-vs-qqq/", wait_until="domcontentloaded", timeout=60000)
+            page.wait_for_timeout(700)
+            info["spy_errors"] = _filter_errs(errs)[:5]
+            info["spy_table"] = page.locator(".cmp-table").count()
+            info["spy_chart"] = page.locator(".cmp-axchart").count()
+            info["spy_aligned"] = _aligned(page, ".cmp-cards")
+            info["spy_rel_hrefs"] = page.locator(".cmp-rel a").evaluate_all("els => els.map(e => e.getAttribute('href'))")
+            info["spy_rel_texts"] = page.locator(".cmp-rel a").all_inner_texts()
+            info["spy_overflow"] = page.evaluate("() => document.documentElement.scrollWidth - window.innerWidth")
+
+            # ================= /etf/compare/ =================
+            # 공유 테마 토글(localStorage stg_theme) 비우기 → 메인=다크 기본, ETF=아이보리 기본
+            page.evaluate("() => { try { localStorage.removeItem('stg_theme'); } catch (e) {} }")
+            errs.clear()
+            page.goto(base + "/etf/compare/", wait_until="domcontentloaded", timeout=60000)
             page.wait_for_selector('html[data-cmp-ready="1"]', timeout=30000)
-            page.wait_for_timeout(900)
+            page.wait_for_timeout(800)
+            info["etf_errors"] = _filter_errs(errs)[:5]
+            info["etf_default_cards"] = page.locator("#cmpResult .cmp-card").count()
+            info["etf_default_names"] = page.locator("#cmpResult .cmp-card .cmp-name").all_inner_texts()
+            info["etf_default_aligned"] = _aligned(page, "#cmpResult")
+            info["etf_has_table"] = page.locator("#cmpResult .cmp-table").count()
+            info["etf_has_chart"] = page.locator("#cmpResult .cmp-axchart").count()
+            info["etf_pop_count"] = page.locator(".cmp-pop-item").count()
+            info["etf_pop_all"] = page.locator(".cmp-pop-item").evaluate_all("els => els.map(e => e.innerText.replace(/\\n/g, ' | '))")
+            info["etf_pop_hrefs"] = page.locator(".cmp-pop-item").evaluate_all("els => els.map(e => e.getAttribute('href'))")
+            info["etf_presets"] = page.locator(".cmp-preset").all_inner_texts()
+            enav = _nav_check(page, True)
+            info["etf_nav"] = enav
+            info["etf_pill"] = enav and enav.get("pill")
+            info["etf_pill_href"] = enav and enav.get("pillHref")
+            info["etf_overflow"] = page.evaluate("() => document.documentElement.scrollWidth - window.innerWidth")
+            # KO 전환 — 한글 ETF명
+            page.locator('[data-set-lang="ko"]').first.click()
+            page.wait_for_timeout(1000)
+            info["etf_ko_h1"] = page.locator(".cmp-hero h1").inner_text()
+            info["etf_ko_pop_first3"] = page.locator(".cmp-pop-item").evaluate_all("els => els.slice(0,3).map(e => e.innerText.replace(/\\n/g, ' | '))")
+            info["etf_ko_pop_kr"] = page.locator(".cmp-pop-item").evaluate_all("els => els.slice(-5).map(e => e.innerText.replace(/\\n/g, ' | '))")
+            info["etf_ko_visible_codes"] = page.evaluate("() => { const t = document.body.innerText; return ['069500','102110','360750','133690','458730','446720','379800','360200','379810','367380'].filter(c => t.includes(c)); }")
+            # 한국 ETF 인기 링크 클릭 → 실제 ETF 데이터 로드
+            page.locator('.cmp-pop-item[data-a="KR:069500"]').click()
+            page.wait_for_selector('html[data-cmp-ready="1"]', timeout=30000)
+            page.wait_for_timeout(800)
+            info["etf_kr_click_url"] = page.url
+            info["etf_kr_click_names"] = page.locator("#cmpResult .cmp-card .cmp-name").all_inner_texts()
+            info["etf_kr_click_sub"] = page.locator("#cmpResult .cmp-card .cmp-ticker").all_inner_texts()
+            info["etf_kr_click_summary"] = page.locator("#cmpResult .cmp-res-sum").inner_text()[:100]
+            info["etf_kr_click_chart"] = page.locator("#cmpResult .cmp-axchart").count()
+            # 3번째 ETF 추가 (TIGER 미국나스닥100 = 133690) → 같은 폭 · 가로 스와이프
+            page.locator("#cmpAddC").click()
+            page.wait_for_timeout(200)
+            page.locator("#cmpSearchC").click()
+            page.locator("#cmpSearchC").fill("133690")
+            page.wait_for_timeout(600)
+            info["etf_dd_c"] = page.locator("#cmpDdC .cmp-opt").all_inner_texts()
+            page.locator("#cmpDdC .cmp-opt").first.click()
+            page.wait_for_timeout(600)
+            info["etf_three_cards"] = page.locator("#cmpResult .cmp-card").count()
+            info["etf_three_names"] = page.locator("#cmpResult .cmp-card .cmp-name").all_inner_texts()
+            info["etf_three_aligned"] = _aligned(page, "#cmpResult")
+            eg3 = _style_snap(page)
+            info["etf_three_grid"] = eg3
+            page.evaluate("() => { const g = document.querySelector('#cmpResult .cmp-cards-grid'); g.scrollLeft = 9999; }")
+            page.wait_for_timeout(350)
+            info["etf_three_scroll_moved"] = page.evaluate("() => document.querySelector('#cmpResult .cmp-cards-grid').scrollLeft")
+            page.evaluate("() => { const g = document.querySelector('#cmpResult .cmp-cards-grid'); g.scrollLeft = 0; }")
+            page.wait_for_timeout(250)
+            info["etf_three_visible_codes"] = page.evaluate("() => { const t = document.getElementById('cmpResult').innerText; return ['069500','102110','133690'].filter(c => t.includes(c)); }")
+            # 스크린샷 (KO 3종목)
+            page.evaluate("() => window.scrollTo(0, 0)")
+            page.wait_for_timeout(250)
+            if save_shots:
+                info["shot_etf_top"] = shot(f"v3_etf_compare_{tag}_top")
+            y = page.evaluate("() => { const h = document.querySelector('.site-head, .top, header'); const hh = h ? h.getBoundingClientRect().height : 0; const r = document.querySelector('#cmpResult .cmp-cards-grid'); return Math.max(0, r.getBoundingClientRect().top + window.scrollY - hh - 10); }")
+            page.evaluate("(y) => window.scrollTo(0, y)", y)
+            page.wait_for_timeout(300)
+            info["shot_etf3"] = shot(f"v3_etf_compare_{tag}")
+            page.evaluate("() => { const g = document.querySelector('#cmpResult .cmp-cards-grid'); g.scrollLeft = 9999; }")
+            page.wait_for_timeout(350)
+            info["shot_etf3_right"] = shot(f"v3_etf_compare_{tag}_scroll3")
+            page.evaluate("() => { const g = document.querySelector('#cmpResult .cmp-cards-grid'); g.scrollLeft = 0; }")
+            page.wait_for_timeout(200)
             if tag == "mobile":
-                y = page.evaluate("() => { var h = document.querySelector('.site-head'); var r = document.querySelector('.cmp-res-bar'); if (!r) return 0; return r.getBoundingClientRect().top + window.scrollY - (h ? h.getBoundingClientRect().height : 0) - 14; }")
-                page.evaluate("(y) => window.scrollTo({top: y, left: 0, behavior: 'instant'})", y)
-                page.wait_for_timeout(600)
-            shot_name = "v2_compare_mobile.png" if (tag == "mobile" and "live" in shot_prefix) else ("v2_compare_pc.png" if ("live" in shot_prefix) else f"{shot_prefix}_{tag}.png")
-            shot = os.path.join(out_dir, shot_name)
-            page.screenshot(path=shot)
-            info["screenshot"] = shot
+                page.screenshot(path=os.path.join(OUT_SHOTS if save_shots else out_dir, f"{shot_prefix}_v3_etf_compare_{tag}_full.png"), full_page=True)
+            # EN 전환 후 미국 ETF 인기 링크 클릭
+            page.locator('[data-set-lang="en"]').first.click()
+            page.wait_for_timeout(900)
+            page.goto(base + "/etf/compare/", wait_until="domcontentloaded", timeout=60000)
+            page.wait_for_selector('html[data-cmp-ready="1"]', timeout=30000)
+            page.wait_for_timeout(700)
+            page.locator('.cmp-pop-item[data-a="US:VOO"]').click()
+            page.wait_for_selector('html[data-cmp-ready="1"]', timeout=30000)
+            page.wait_for_timeout(600)
+            info["etf_us_click_url"] = page.url
+            info["etf_us_click_names"] = page.locator("#cmpResult .cmp-card .cmp-name").all_inner_texts()
+            info["etf_us_click_summary"] = page.locator("#cmpResult .cmp-res-sum").inner_text()[:100]
 
-            # ---------------- 정적 VS 페이지 ----------------
-            for path in ("/compare/spy-vs-qqq/", "/compare/nvda-vs-mu/", "/compare/005930-vs-000660/"):
-                errs.clear()
-                page.goto(base + path, wait_until="domcontentloaded", timeout=60000)
-                page.wait_for_timeout(800)
-                key = "spy" if "spy" in path else ("nvda" if "nvda" in path else "kr")
-                info[key + "_errors"] = _filter_errs(errs)[:5]
-                info[key + "_h1"] = page.locator("h1").inner_text()
-                cards = _boxes(page, ".cmp-card")
-                info[key + "_cards"] = len(cards)
-                info[key + "_cards_side_by_side"] = bool(len(cards) == 2 and abs(cards[0]["y"] - cards[1]["y"]) <= 4 and cards[1]["x"] > cards[0]["x"])
-                info[key + "_axes"] = page.locator(".cmp-axis").count()
-                info[key + "_faq"] = page.locator(".cmp-faq-item").count()
-                info[key + "_rows"] = page.locator(".cmp-table tbody tr").count()
-                info[key + "_table_rows"] = page.evaluate("() => [...document.querySelectorAll('.cmp-table tbody tr th')].map(x=>x.innerText)")
-                info[key + "_price_first"] = bool(info[key + "_table_rows"] and info[key + "_table_rows"][0] in ("Price", "현재가", "現在値", "现价", "Harga"))
-                px = _boxes(page, ".cmp-card .cmp-pxblock")
-                ot = _boxes(page, ".cmp-card .onetake")
-                info[key + "_price_before_oneliner"] = bool(px and ot and px[0]["y"] < ot[0]["y"])
-                tb = _boxes(page, ".cmp-table")
-                ax = _boxes(page, ".cmp-axes")
-                info[key + "_axes_below_table"] = bool(tb and ax and ax[0]["y"] > tb[0]["y"])
-                info[key + "_overflow"] = page.evaluate("() => document.documentElement.scrollWidth - window.innerWidth")
-                info[key + "_theme_before"] = page.evaluate("() => document.documentElement.getAttribute('data-theme')")
-                page.locator("[data-theme-toggle]").first.click()
-                page.wait_for_timeout(250)
-                info[key + "_theme_after"] = page.evaluate("() => document.documentElement.getAttribute('data-theme')")
-                page.locator("[data-theme-toggle]").first.click()
-                page.wait_for_timeout(200)
-                page.locator('[data-set-lang="ko"]').first.click()
-                page.wait_for_timeout(800)
-                body = page.inner_text("body")
-                info[key + "_ko_ok"] = ("종합 등급" in body and "5대 축 점수 비교" in body and "자주 묻는 질문" in body)
-                info[key + "_ko_title"] = page.title()[:70]
-                if path.endswith("005930-vs-000660/"):
-                    info["kr_ko_h1"] = page.locator("h1").inner_text()
-                    info["kr_ko_h1_names"] = ("삼성전자" in info["kr_ko_h1"] and "SK하이닉스" in info["kr_ko_h1"])
-                page.locator('[data-set-lang="en"]').first.click()
-                page.wait_for_timeout(400)
-                info[key + "_en_back"] = "Head-to-head comparison" in page.inner_text("body")
+            # ================= 헤더 (홈 / ETF 홈) =================
+            page.goto(base + "/", wait_until="domcontentloaded", timeout=60000)
+            page.wait_for_timeout(900)
+            info["home_nav"] = _nav_check(page, False)
+            info["home_overflow"] = page.evaluate("() => document.documentElement.scrollWidth - window.innerWidth")
+            page.goto(base + "/etf/", wait_until="domcontentloaded", timeout=60000)
+            page.wait_for_timeout(900)
+            info["etf_home_nav"] = _nav_check(page, True)
+            info["etf_home_overflow"] = page.evaluate("() => document.documentElement.scrollWidth - window.innerWidth")
+
             res["viewports"][tag] = info
             ctx.close()
         b.close()
     return res
 
 
+def _fails(info):
+    f = []
+    for k in ("hub_errors", "kr_errors", "spy_errors", "etf_errors"):
+        if info.get(k):
+            f.append(k)
+    # 상단 내비 · 알약
+    for prefix in ("hub_nav", "etf_nav", "home_nav", "etf_home_nav"):
+        nv = info.get(prefix) or {}
+        if not nv.get("pill", "").startswith("📡"):
+            f.append(prefix + "_pill")
+        if "pulse" not in (nv.get("pillHref") or ""):
+            f.append(prefix + "_pill_href")
+        if (nv.get("overflow") or 0) > 1:
+            f.append(prefix + "_overflow")
+        if nv.get("moreRightGap") is None or nv.get("moreRightGap") > 3:
+            f.append(prefix + "_more_right")
+        if nv.get("bordered") != nv.get("total"):
+            f.append(prefix + "_borders")
+    if info.get("home_overflow", 0) > 1:
+        f.append("home_overflow")
+    if info.get("etf_home_overflow", 0) > 1:
+        f.append("etf_home_overflow")
+    hnav = info.get("hub_nav") or {}
+    if "Stock vs Stock" not in " ".join(hnav.get("items") or []):
+        f.append("hub_nav_label")
+    enav = info.get("etf_nav") or {}
+    if "ETF vs ETF" not in " ".join(enav.get("items") or []):
+        f.append("etf_nav_label")
+    if not any("compare/" in (h or "") for h in (hnav.get("hrefs") or [])):
+        f.append("hub_nav_href")
+    if not any(h == "/etf/compare/" for h in (enav.get("hrefs") or [])):
+        f.append("etf_nav_href")
+    # /compare/ 3종목
+    if info.get("hub3_cards") != 3: f.append("hub3_cards")
+    if info.get("hub3_table") != 0: f.append("hub3_table")
+    if info.get("hub3_chart") != 1 or info.get("hub3_axrows") != 5: f.append("hub3_chart")
+    if not all((info.get("hub3_aligned") or {}).values()): f.append("hub3_aligned")
+    g = info.get("hub3_grid") or {}
+    if not (g.get("n") == 3 and g.get("snap") == "x mandatory" and g.get("sw", 0) > g.get("cw", 0)
+            and len(set(g.get("widths") or [])) == 1): f.append("hub3_scroll")
+    if info.get("hub3_scroll_moved", 0) <= 0: f.append("hub3_scroll_moved")
+    if info.get("hub3_names_ko") != ["삼성전자", "SK하이닉스", "마이크론"]: f.append("hub3_ko_names")
+    if "005930" in (info.get("hub3_summary_ko") or "") or "삼성전자" not in (info.get("hub3_summary_ko") or ""): f.append("hub3_ko_summary")
+    if info.get("hub3_visible_codes_ko"): f.append("hub3_visible_codes")
+    if "Samsung Electronics" not in " ".join(info.get("hub3_names_en") or []): f.append("hub3_en_names")
+    if "005930" in (info.get("hub3_summary_en") or ""): f.append("hub3_en_summary_code")
+    if not info.get("hub3_legend_ko") or "삼성전자" not in " ".join(info.get("hub3_legend_ko") or []): f.append("hub3_legend")
+    if info.get("hub_ko_ok") is not True: f.append("hub_ko_ok")
+    if info.get("hub_pop_ko_samsung") is not True: f.append("hub_pop_ko_name")
+    if info.get("hub_en_back") is not True: f.append("hub_en_back")
+    # 인기 비교 US 먼저 → KR 다음
+    p3 = info.get("hub_pop_first3") or []
+    if not p3 or any("Korea" in x for x in p3) or not all("United States" in x for x in p3):
+        f.append("hub_pop_us_first")
+    pl2 = info.get("hub_pop_last2") or []
+    if not pl2 or not all("Korea" in x for x in pl2):
+        f.append("hub_pop_kr_last")
+    if info.get("hub_pop_count") != 17: f.append("hub_pop_count")
+    # 회귀 기능
+    if info.get("hub_default_cards") != 2 or not all((info.get("hub_default_aligned") or {}).values()): f.append("hub_default")
+    if "TSLA" not in (info.get("hub_after_search_sub") or []): f.append("hub_search")
+    if info.get("hub_add_c_cards") != 3: f.append("hub_add_c")
+    if info.get("hub_remove_c_cards") != 2: f.append("hub_remove_c")
+    if ("KR:005930" not in (info.get("hub_preset_url") or "")
+            or info.get("hub_preset_names") != ["Samsung Electronics", "SK hynix"]):
+        f.append("hub_preset")
+    if not info.get("hub_copy_toast"): f.append("hub_copy")
+    if not info.get("hub_theme_toggled"): f.append("hub_theme")
+    if info.get("hub_deep_sub") != ["NVDA", "MU"]: f.append("hub_deep")
+    # 정적 VS
+    if info.get("kr_table") != 0 or info.get("kr_chart") != 1 or info.get("kr_axrows") != 5: f.append("kr_static")
+    if not all((info.get("kr_aligned") or {}).values()): f.append("kr_aligned")
+    if info.get("kr_ko_visible_codes"): f.append("kr_codes")
+    if not ("삼성전자" in (info.get("kr_ko_h1") or "") and "SK하이닉스" in (info.get("kr_ko_h1") or "")): f.append("kr_h1")
+    if "삼성전자" not in " ".join(info.get("kr_ko_legend") or []): f.append("kr_legend")
+    if not info.get("kr_ko_ok") or not info.get("kr_en_back"): f.append("kr_lang")
+    if info.get("spy_table") != 0 or info.get("spy_chart") != 1: f.append("spy_static")
+    if not all((info.get("spy_aligned") or {}).values()): f.append("spy_aligned")
+    rels = " ".join(info.get("spy_rel_hrefs") or [])
+    for bad in ("nvda-vs-mu", "aapl-vs-msft", "005930-vs-000660", "amzn-vs-googl"):
+        if bad in rels:
+            f.append("spy_rel_stock")
+            break
+    if info.get("spy_overflow", 0) > 1: f.append("spy_overflow")
+    # /etf/compare/
+    if info.get("etf_default_cards") != 2: f.append("etf_default_cards")
+    if not all((info.get("etf_default_aligned") or {}).values()): f.append("etf_default_aligned")
+    if info.get("etf_has_table") != 0 or info.get("etf_has_chart") != 1: f.append("etf_chart")
+    if info.get("etf_pop_count") != 13: f.append("etf_pop_count")
+    pops = info.get("etf_pop_all") or []
+    if not all("ETF" in x for x in pops): f.append("etf_pop_not_etf")
+    if not (all("United States" in x for x in pops[:8]) and all("Korea" in x for x in pops[8:])):
+        f.append("etf_pop_order")
+    ph = info.get("etf_pop_hrefs") or []
+    if not all("?a=US:" in h or "?a=KR:" in h for h in ph): f.append("etf_pop_href")
+    if info.get("etf_ko_h1") != "ETF 나란히 비교": f.append("etf_ko_h1")
+    kp = " ".join((info.get("etf_ko_pop_kr") or []))
+    for nm in ("KODEX 200 vs TIGER 200", "TIGER 미국S&P500 vs TIGER 미국나스닥100", "TIGER 미국배당다우존스 vs SOL 미국배당다우존스"):
+        if nm not in kp:
+            f.append("etf_ko_pop_names")
+            break
+    if info.get("etf_ko_visible_codes"): f.append("etf_visible_codes")
+    if "KR:069500" not in (info.get("etf_kr_click_url") or ""): f.append("etf_kr_click_url")
+    if info.get("etf_kr_click_names") != ["KODEX 200", "TIGER 200"]: f.append("etf_kr_click_data")
+    if "KODEX 200" not in (info.get("etf_kr_click_summary") or ""): f.append("etf_kr_click_summary")
+    if info.get("etf_kr_click_chart") != 1: f.append("etf_kr_click_chart")
+    if info.get("etf_three_cards") != 3: f.append("etf_three_cards")
+    if not all((info.get("etf_three_aligned") or {}).values()): f.append("etf_three_aligned")
+    eg = info.get("etf_three_grid") or {}
+    if not (eg.get("n") == 3 and eg.get("snap") == "x mandatory" and eg.get("sw", 0) > eg.get("cw", 0)
+            and len(set(eg.get("widths") or [])) == 1): f.append("etf_three_scroll")
+    if info.get("etf_three_scroll_moved", 0) <= 0: f.append("etf_three_scroll_moved")
+    if info.get("etf_three_visible_codes"): f.append("etf_three_codes")
+    if "US:VOO" not in (info.get("etf_us_click_url") or ""): f.append("etf_us_click_url")
+    if len(info.get("etf_us_click_names") or []) != 2: f.append("etf_us_click_data")
+    return f
+
+
 def main():
     live = "--live" in sys.argv
     if live:
-        res = run("https://stocktierglobal.com", OUT_LIVE, "live_compare", do_api=False)
-        out_json = os.path.join(OUT_LIVE, "compare_verify.json")
+        res = run("https://stocktierglobal.com", OUT_LOCAL, "live_compare", save_shots=True)
+        out_json = os.path.join(OUT_LOCAL, "compare_verify_live.json")
     else:
         handler = functools.partial(H, directory=SITE)
         socketserver.TCPServer.allow_reuse_address = True
         srv = socketserver.ThreadingTCPServer(("127.0.0.1", PORT), handler)
         threading.Thread(target=srv.serve_forever, daemon=True).start()
-        res = run(f"http://127.0.0.1:{PORT}", OUT_LOCAL, "local_compare", do_api=True)
+        res = run(f"http://127.0.0.1:{PORT}", OUT_LOCAL, "local_compare", save_shots=True)
         out_json = os.path.join(OUT_LOCAL, "compare_verify_local.json")
     with open(out_json, "w", encoding="utf-8") as f:
         json.dump(res, f, ensure_ascii=False, indent=1)
 
     ok_all = True
     for tag, info in res["viewports"].items():
-        print(f"\n=== [{tag}] ===")
+        fails = _fails(info)
+        print(f"\n=== [{tag}] {'ALL PASS' if not fails else 'FAIL: ' + ', '.join(fails)} ===")
         for k, v in info.items():
+            if k.endswith("_nav"):
+                v = {kk: v.get(kk) for kk in ("items", "hrefs", "moreRightGap", "overflow", "bordered", "total", "pill", "pillHref")} if v else v
             print(f"  {k}: {v}")
-        fails = []
-        for k in ("hub_errors", "deep_errors", "spy_errors", "nvda_errors", "kr_errors", "home_errors"):
-            if info.get(k):
-                fails.append(k)
-        if not info.get("home_nav_emoji_ok"):
-            fails.append("nav_emoji")
-        if not info.get("home_nav_4_plus_more"):
-            fails.append("nav_count")
-        if not info.get("home_nav_more_has_charttier"):
-            fails.append("nav_more_charttier")
-        if (info.get("home_nav_overflow") or 0) > 1:
-            fails.append("nav_overflow")
-        if info.get("hub_cards_default") != 2: fails.append("hub_cards_default")
-        if info.get("hub_axes") != 5: fails.append("hub_axes")
-        if info.get("hub_table") != 1: fails.append("hub_table")
-        if not info.get("hub_cards_side_by_side"): fails.append("cards_side_by_side")
-        if not info.get("hub_card_price_before_oneliner"): fails.append("card_price_first")
-        if not info.get("hub_price_first"): fails.append("table_price_first")
-        if not info.get("hub_axes_below_table"): fails.append("axes_below_table")
-        if not info.get("hub_ko_ok"): fails.append("hub_ko_ok")
-        if not info.get("hub_ko_preset_names"): fails.append("ko_preset_names")
-        if not info.get("hub_ko_pop_names"): fails.append("ko_pop_names")
-        if not info.get("hub_en_back"): fails.append("hub_en_back")
-        if "TSLA" not in (info.get("hub_after_search_tickers") or []): fails.append("search_replace")
-        if info.get("hub_three_cards") != 3: fails.append("three_cards")
-        if info.get("hub_after_remove_c") != 2: fails.append("remove_c")
-        if info.get("preset_tickers") != ["005930", "000660"]: fails.append("preset")
-        if "KR:005930" not in info.get("preset_url", "") or "KR:000660" not in info.get("preset_url", ""): fails.append("preset_url")
-        if info.get("deep_tickers") != ["NVDA", "MU"]: fails.append("deep_link")
-        if info.get("hub_theme_before") == info.get("hub_theme_after"): fails.append("theme_toggle_hub")
-        if info.get("spy_theme_before") == info.get("spy_theme_after"): fails.append("theme_toggle_spy")
-        if info.get("nvda_theme_before") == info.get("nvda_theme_after"): fails.append("theme_toggle_nvda")
-        for k in ("spy", "nvda", "kr"):
-            if not info.get(k + "_ko_ok"): fails.append(k + "_ko")
-            if not info.get(k + "_en_back"): fails.append(k + "_en_back")
-            if info.get(k + "_cards") != 2: fails.append(k + "_cards")
-            if not info.get(k + "_cards_side_by_side"): fails.append(k + "_side_by_side")
-            if info.get(k + "_axes") != 5: fails.append(k + "_axes")
-            if info.get(k + "_faq", 0) < 4: fails.append(k + "_faq")
-            if not info.get(k + "_price_first"): fails.append(k + "_price_first")
-            if not info.get(k + "_price_before_oneliner"): fails.append(k + "_card_price")
-            if not info.get(k + "_axes_below_table"): fails.append(k + "_axes_below")
-        if not info.get("kr_ko_h1_names"): fails.append("kr_ko_h1_names")
-        for k in ("hub_overflow", "spy_overflow", "nvda_overflow", "kr_overflow"):
-            if info.get(k, 0) and info.get(k, 0) > 1:
-                fails.append(k)
-        print(f"  → {'ALL PASS' if not fails else 'FAIL: ' + ', '.join(fails)}")
         ok_all &= not fails
     print("\nRESULT:", "ALL PASS" if ok_all else "FAIL")
     print("json:", out_json)

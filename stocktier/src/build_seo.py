@@ -556,6 +556,8 @@ COMPARE_URL = DOMAIN + COMPARE_PATH
 COMPARE_NAV_LABELS = {"ko": "비교", "en": "Compare", "ja": "比較", "zh": "对比", "id": "Bandingkan"}
 # 핵심 4번째 메뉴 라벨 (아이콘 ⚔️ 와 함께 상단 메뉴에 노출)
 VS_NAV_LABELS = {"ko": "주식 vs 주식", "en": "Stock vs Stock", "ja": "株式 vs 株式", "zh": "股票 vs 股票", "id": "Saham vs Saham"}
+# 브랜드 옆 알약 버튼 — 📡 Market Pulse(/pulse/) (EN 기본 · 5개국어)
+PULSE_NAV_LABELS = {"ko": "📡 마켓 펄스", "en": "📡 Market Pulse", "ja": "📡 マーケットパルス", "zh": "📡 市场脉搏", "id": "📡 Denyut Pasar"}
 
 
 def header_html(prefix, active=None):
@@ -581,6 +583,7 @@ def header_html(prefix, active=None):
     )
     more_links += f'\n          <a href="{prefix}charttier/">🎮 ChartTier</a>'
     vs_spans = "".join(f'<span data-lang="{lg}">{e(VS_NAV_LABELS[lg])}</span>' for lg in ("ko", "en", "ja", "zh", "id"))
+    pulse_spans = "".join(f'<span data-lang="{lg}">{e(PULSE_NAV_LABELS[lg])}</span>' for lg in ("ko", "en", "ja", "zh", "id"))
     cmp_cur = ' aria-current="page"' if active == "compare" else ""
     return f'''<header class="site-head">
   <div class="wrap head-row">
@@ -588,7 +591,7 @@ def header_html(prefix, active=None):
       {BRAND_MARK}
       <span class="brand-text"><span class="wordmark"><span class="wm-main">STOCKTIER</span><span class="wm-global">GLOBAL</span></span><span class="site-url">stocktierglobal.com</span></span>
     </a>
-    <a class="brand-switch has-id" href="{prefix}etf/" aria-label="StockTier ETF — ETF tier board"><span data-lang="ko">ETF 티어</span><span data-lang="en">ETF tiers</span><span data-lang="ja">ETFティア</span><span data-lang="zh">ETF分级</span><span data-lang="id">Tier ETF</span><span class="ar" aria-hidden="true">↗</span></a>
+    <a class="brand-switch has-id pulse-link" href="{prefix}pulse/" aria-label="StockTier Market Pulse">{pulse_spans}<span class="ar" aria-hidden="true">↗</span></a>
     <nav class="site-nav" aria-label="Site menu" data-aria-ko="사이트 메뉴" data-aria-en="Site menu">
       <a href="{prefix}index.html"{board_cur}><span class="ni" aria-hidden="true">📊</span>{board_spans}</a>
       <a href="{prefix}etf/"><span class="ni" aria-hidden="true">🔁</span>{etf_spans}<span class="nm-ar" aria-hidden="true">↗</span></a>
@@ -1773,12 +1776,16 @@ def ensure_track_record_i18n():
 
 
 def _etf_urls():
-    """StockTier ETF(/etf/) 페이지 URL 목록 — etf_build.py 가 남긴 site/etf/data/etf_pages.json."""
+    """StockTier ETF(/etf/) 페이지 URL 목록 — etf_build.py 가 남긴 site/etf/data/etf_pages.json (+ /etf/compare/)."""
     try:
         with open(ETF_PAGES_JSON, encoding="utf-8") as f:
-            return list((json.load(f) or {}).get("urls") or [])
+            urls = list((json.load(f) or {}).get("urls") or [])
     except Exception:  # noqa: BLE001
-        return []
+        urls = []
+    ec = DOMAIN + "/etf/compare/"
+    if os.path.exists(os.path.join(SITE, "etf", "compare", "index.html")) and ec not in urls:
+        urls.append(ec)
+    return urls
 
 
 def build_sitemap(pages, guide_urls=None, etf_urls=None, compare_urls=None):
@@ -1809,6 +1816,7 @@ def build_sitemap(pages, guide_urls=None, etf_urls=None, compare_urls=None):
     for gu in (guide_urls or []):
         entries.append((gu, home_lastmod, "monthly", "0.8" if gu.endswith("/guides/") else "0.75"))
     etf_doc_freq = {
+        DOMAIN + "/etf/compare/": ("daily", "0.75"),
         DOMAIN + "/etf/methodology/": ("monthly", "0.7"),
         DOMAIN + "/etf/guides/": ("monthly", "0.7"),
         DOMAIN + "/etf/glossary/": ("monthly", "0.6"),
