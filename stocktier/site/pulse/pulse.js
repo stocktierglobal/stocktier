@@ -25,6 +25,7 @@
       cap_kr: '06:30 pre-open base (after KRX night futures close) → hourly → 15:30 close · KST',
       track_title: '⏱ Hourly tracking — verdict & notes',
       track_cap: 'Status: Base (pre-open scenario) · Confirmed (actual) · Scheduled (pending)',
+      band_note: 'Band widths scale with 20-day realized volatility',
       col_time: 'Time / status', col_note: 'Note / result',
       col_kr: ['KOSPI', 'KOSDAQ', 'Futures'], col_us: ['S&P 500', 'Nasdaq', 'VIX · ES'],
       track_foot: 'Scenario states: Upside tilt · Neutral · mixed · Downside caution. Each box shows the state together with the expected range (reference) or actual change. Reference scenario based on past statistics — not investment advice.',
@@ -58,6 +59,7 @@
       cap_kr: '06:30 장전 기준선(KRX 야간선물 마감 직후) → 매시 정각 → 15:30 마감 · KST',
       track_title: '⏱ 시간대별 트래킹 — 결론 & 비고',
       track_cap: '상태: 기준(장전 시나리오) · 확정(실제) · 예정(대기)',
+      band_note: '예상 밴드 폭은 최근 20거래일 실제 변동폭 비례 조정',
       col_time: '시각 / 상태', col_note: '비고 / 결과',
       col_kr: ['코스피', '코스닥', '선물'], col_us: ['S&P 500', '나스닥', '선물 / VIX'],
       track_foot: '시나리오 상태: 상방 우위 · 중립·혼조 · 하방 경계. 각 박스는 방향과 함께 예상 범위(참고) 또는 실제 등락률을 보여줍니다. 과거 통계 기반 참고 시나리오이며 투자 권유가 아닙니다.',
@@ -91,6 +93,7 @@
       cap_kr: '06:30 寄り前基準（KRX 夜間先物終了直後）→ 毎正時 → 15:30 引け · KST',
       track_title: '⏱ 時間帯トラッキング — 判定 & 備考',
       track_cap: '状態: 基準（寄り前シナリオ） · 確定（実績） · 予定（待機）',
+      band_note: '予想バンド幅は直近20営業日の実現変動幅に比例して調整',
       col_time: '時刻 / 状態', col_note: '備考 / 結果',
       col_kr: ['KOSPI', 'KOSDAQ', '先物'], col_us: ['S&P 500', 'Nasdaq', '先物 / VIX'],
       track_foot: 'シナリオ状態：上振れ優勢・中立・混在・下振れ警戒。各ボックスは方向と予想レンジ（参考）または実際の騰落率を示します。過去統計に基づく参考シナリオであり、投資勧誘ではありません。',
@@ -124,6 +127,7 @@
       cap_kr: '06:30 盘前基准（KRX夜盘期货收盘后）→ 每小时 → 15:30 收盘 · KST',
       track_title: '⏱ 时段追踪 — 结论与备注',
       track_cap: '状态：基准（盘前情景） · 确认（实际） · 预计（待定）',
+      band_note: '预期区间宽度按近20日实际波动幅度比例调整',
       col_time: '时间 / 状态', col_note: '备注 / 结果',
       col_kr: ['KOSPI', 'KOSDAQ', '期货'], col_us: ['S&P 500', '纳斯达克', '期货 / VIX'],
       track_foot: '情景状态：上行占优 · 中性·震荡 · 下行警惕。每个方框同时显示方向与预期区间（参考）或实际涨跌幅。基于历史统计的参考情景，不构成投资建议。',
@@ -157,6 +161,7 @@
       cap_kr: '06:30 basis pra-pembukaan (setelah futures malam KRX) → tiap jam → 15:30 penutupan · KST',
       track_title: '⏱ Pelacakan per jam — kesimpulan & catatan',
       track_cap: 'Status: Basis (skenario pra-pembukaan) · Terkonfirmasi (aktual) · Terjadwal (menunggu)',
+      band_note: 'Lebar rentang skala dengan volatilitas terealisasi 20 hari',
       col_time: 'Waktu / status', col_note: 'Catatan / hasil',
       col_kr: ['KOSPI', 'KOSDAQ', 'Futures'], col_us: ['S&P 500', 'Nasdaq', 'Futures / VIX'],
       track_foot: 'Status skenario: Kecenderungan naik · Netral · campuran · Waspada turun. Kotak menampilkan arah bersama rentang perkiraan (referensi) atau perubahan aktual. Skenario referensi berbasis statistik historis, bukan saran investasi.',
@@ -179,13 +184,15 @@
     }
   };
 
-  var STATE_LBL = {
-    en: { up: 'Upside tilt', flat: 'Neutral · mixed', down: 'Downside caution' },
-    ko: { up: '상방 우위', flat: '중립·혼조', down: '하방 경계' },
-    ja: { up: '上振れ優勢', flat: '中立・混在', down: '下振れ警戒' },
-    zh: { up: '上行占优', flat: '中性·震荡', down: '下行警惕' },
-    id: { up: 'Kecenderungan naik', flat: 'Netral · campuran', down: 'Waspada turun' }
+  var TIER_LBL = {
+    en: { strong_long: 'Strong Long', long: 'Long', mild_long: 'Mild Long', neutral: 'Neutral', mild_short: 'Mild Short', short: 'Short', strong_short: 'Strong Short' },
+    ko: { strong_long: '강롱', long: '롱', mild_long: '약롱', neutral: '중립', mild_short: '약숏', short: '숏', strong_short: '강숏' },
+    ja: { strong_long: '強ロング', long: 'ロング', mild_long: '弱ロング', neutral: '中立', mild_short: '弱ショート', short: 'ショート', strong_short: '強ショート' },
+    zh: { strong_long: '强多', long: '多', mild_long: '弱多', neutral: '中性', mild_short: '弱空', short: '空', strong_short: '强空' },
+    id: { strong_long: 'Long Kuat', long: 'Long', mild_long: 'Long Ringan', neutral: 'Netral', mild_short: 'Short Ringan', short: 'Short', strong_short: 'Short Kuat' }
   };
+  var TONE_TIER = { up: 'mild_long', flat: 'neutral', down: 'mild_short' };
+
   var STATUS_LBL = {
     en: { base: 'Base', confirmed: 'Confirmed', forecast: 'Scheduled' },
     ko: { base: '기준', confirmed: '확정', forecast: '예정' },
@@ -203,7 +210,10 @@
   function pct(v) { return (v === null || v === undefined || isNaN(v)) ? '—' : ((v > 0 ? '+' : '') + Number(v).toFixed(2) + '%'); }
   function eokEn(v) { if (v === null || v === undefined) return '—'; var s = v > 0 ? '+' : (v < 0 ? '-' : ''); return s + 'KRW ' + (Math.abs(v) / 10).toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + 'bn'; }
   function eokKo(v) { if (v === null || v === undefined) return '—'; return (v > 0 ? '+' : '') + Math.round(v).toLocaleString('ko-KR') + '억'; }
-  function stateLbl(lang, st) { return (STATE_LBL[lang] && STATE_LBL[lang][st]) || STATE_LBL.en[st] || st; }
+  function tierLbl(lang, tier, tone) {
+    var key = tier || TONE_TIER[tone || 'flat'] || 'neutral';
+    return (TIER_LBL[lang] && TIER_LBL[lang][key]) || TIER_LBL.en[key] || key;
+  }
   function statusLbl(lang, st) { return (STATUS_LBL[lang] && STATUS_LBL[lang][st]) || STATUS_LBL.en[st] || st; }
 
   /* ---------- renderers (mirror of the Python static pre-render) ---------- */
@@ -212,7 +222,7 @@
     var state = c.state || 'flat';
     var line3 = c.line3 ? '<div class="vsub">' + esc(tr(c.line3, lang)) + '</div>' : '';
     return '<div class="vcell st-' + st + ' tone-' + state + '">' +
-      '<div class="vbadge vb-' + state + '">' + esc(stateLbl(lang, state)) +
+      '<div class="vbadge vb-' + state + '">' + esc(tierLbl(lang, c.tier, state)) +
       '<span class="vb-r">' + esc(c.box_range || '—') + '</span></div>' +
       '<div class="vnow">' + esc(c.line2 || '—') + '</div>' + line3 + '</div>';
   }
@@ -249,7 +259,7 @@
       }
       var prev = (ix.prev_close === null || ix.prev_close === undefined) ? '—' : Number(ix.prev_close).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
       return '<div class="idx-card"><div class="ic-top"><span class="ic-name">' + esc(tr(ix.name, lang)) + '</span>' +
-        '<span class="chip tone-' + ix.state + '">' + esc(stateLbl(lang, ix.state)) + '</span></div>' +
+        '<span class="chip tone-' + ix.state + '">' + esc(tierLbl(lang, ix.tier, ix.state)) + '</span></div>' +
         '<div class="ic-row"><span class="ic-k">' + esc(t(lang, 'prev_close')) + '</span><span class="ic-v">' + esc(prev) + '</span></div>' +
         '<div class="ic-row"><span class="ic-k">' + esc(t(lang, 'exp_range')) + '</span><span class="ic-v band">' + esc(band.txt || '—') + '</span></div>' +
         (band.pt_txt ? '<div class="ic-row"><span class="ic-k"></span><span class="ic-v pt">' + esc(band.pt_txt) + '</span></div>' : '') +
@@ -263,7 +273,7 @@
         (tr(f.note, lang) ? '<div class="fnote">' + esc(tr(f.note, lang)) + '</div>' : '') + '</div>';
     }).join('');
     return '<div class="hero-top"><div><div class="cap">' + esc(tr(b.session_label, lang)) + '</div>' +
-      '<div class="hero-label ' + tone + '">' + esc(stateLbl(lang, tone)) + '</div></div>' +
+      '<div class="hero-label ' + tone + '">' + esc(tierLbl(lang, sc.tier, tone)) + '</div></div>' +
       '<div class="score"><span class="score-num ' + tone + '">' + (sc.score >= 0 ? '+' : '') + Number(sc.score).toFixed(2) + '</span>' +
       '<span class="score-cap">' + esc(t(lang, 'hero_score_cap')) + '</span></div></div>' +
       '<p class="summary">' + esc(tr(sc.summary, lang)) + '</p>' +
@@ -337,7 +347,9 @@
       '<div class="card-head"><h2>' + esc(t(lang, b.key === 'kr' ? 'hero_kr' : 'hero_us')) + '</h2><span class="cap">' + esc(t(lang, b.key === 'kr' ? 'cap_kr' : 'cap_us')) + '</span></div>' +
       heroHtml(b, lang) + regimeHtml(b.regime, lang) + '</section>' +
       '<section class="card verdict-card track-card"><div class="card-head"><h2>' + esc(t(lang, 'track_title')) + '</h2>' +
-      '<span class="cap">' + esc(t(lang, 'track_cap')) + '</span></div><div class="vtbl">' + slotsHtml(b, lang) + '</div>' +
+      '<span class="cap">' + esc(t(lang, 'track_cap')) + '</span></div>' +
+      '<p class="band-note">' + esc(t(lang, 'band_note')) + '</p>' +
+      '<div class="vtbl">' + slotsHtml(b, lang) + '</div>' +
       '<p class="hint" style="margin-top:8px">' + esc(t(lang, 'track_foot')) + '</p></section>' +
       '<section class="card comment-card"><div class="card-head"><h2>' + esc(t(lang, 'comment_title')) + '</h2>' +
       '<span class="cap">' + esc(t(lang, 'updated')) + ' ' + esc(b.updated || '') + ' ' + esc(b.cycle || '') + '</span></div>' +

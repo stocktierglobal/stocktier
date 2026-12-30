@@ -397,35 +397,111 @@ def build_scenario_obj(side: str, snap: dict) -> dict:
     }
 
 
-def norm_band(band) -> dict:
+# ---- 7단계 라벨: 예상 밴드 중심값(=(lo+hi)/2, %)과 1:1 대응 ----
+#   |c| ≤ 0.4 → 중립 · ±(0.4~1.0] → 약롱/약숏 · ±(1.0~2.0] → 롱/숏 · ±(2.0 초과) → 강롱/강숏
+TIER_KO = {"strong_long": "강롱", "long": "롱", "mild_long": "약롱", "neutral": "중립",
+           "mild_short": "약숏", "short": "숏", "strong_short": "강숏"}
+TIER_EN = {"strong_long": "Strong Long", "long": "Long", "mild_long": "Mild Long", "neutral": "Neutral",
+           "mild_short": "Mild Short", "short": "Short", "strong_short": "Strong Short"}
+TIER_TONE = {"strong_long": "up", "long": "up", "mild_long": "up", "neutral": "flat",
+             "mild_short": "down", "short": "down", "strong_short": "down"}
+BAND_HALF = 0.5          # (기본) 밴드 반폭 — ATR 비례이면 band_half(atr) 사용
+CAP_DEFAULT = 3.5        # 캡 = max(3.5, 1.8 × ATR20%) — 고변동성 장세에선 ±4~5%대 시나리오 허용
+
+
+def band_half(atr=None) -> float:
+    """한 칸 예측 밴드 반폭 — 총 폭 = max(1.2, min(2.4, 0.55 × ATR20%)) → 반폭 = clamp(0.275×ATR, 0.6, 1.2)."""
+    a = num(atr, None)
+    if a is None or a <= 0:
+        return BAND_HALF
+    return round(max(0.6, min(1.2, 0.275 * a)), 1)
+
+
+def band_cap(atr=None) -> float:
+    """중심값 동적 상하한: max(3.5, 1.8 × ATR20%)."""
+    a = num(atr, None)
+    return max(CAP_DEFAULT, 1.8 * a) if a and a > 0 else CAP_DEFAULT
+
+
+def _fmt_pct(v: float, half: float) -> str:
+    dp = 1 if abs(half * 10 - round(half * 10)) < 1e-6 else 2
+    return f"{v:+.{dp}f}%"
+
+
+def tier_of(v: float) -> str:
+    a = abs(v or 0.0)
+    if a <= 0.4:
+        return "neutral"
+    if a <= 1.0:
+        return "mild_long" if v > 0 else "mild_short"
+    if a <= 2.0:
+        return "long" if v > 0 else "short"
+    return "strong_long" if v > 0 else "strong_short"
+
+
+def tier_label(tier: str) -> dict:
+    return L(TIER_EN.get(tier, "Neutral"), TIER_KO.get(tier, "중립"))
+
+
+def r1(x: float) -> float:
+    """소수 첫째 자리 반올림(0에서 먼 쪽, 대칭)."""
+    from decimal import Decimal, ROUND_HALF_UP
+    return float(Decimal(str(round(x, 6))).quantize(Decimal("0.1"), rounding=ROUND_HALF_UP))
+
+
+def make_band(center_pct, prev_close=None, atr=None, unlock=False):
+    """중심값(%) → 밴드. 캡 = max(3.5, 1.8×ATR20%) (unlock 이면 해제), 반폭 = band_half(atr) (총 폭 0.8~1.5%p).
+    표시 lo·hi 는 중심값 표시 반올림값 기준 대칭 → 표시된 중점 = 표시된 중심값 = tier 판정값(1:1)."""
+    if center_pct is None:
+        return None
+    c = float(center_pct)
+    cap = band_cap(atr)
+    if not unlock:
+        c = max(-cap, min(cap, c))
+    c1 = r1(c)
+    half = band_half(atr)
+    lo = round(c1 - half, 2)
+    hi = round(c1 + half, 2)
+    pts = (prev_close * (1 + lo / 100.0), prev_close * (1 + hi / 100.0)) if prev_close else None
+    tier = tier_of(c1)
+    return {"lo": lo, "hi": hi, "mid": c1, "half": half, "atr": num(atr, None), "cap": round(cap, 2),
+            "tier": tier, "tone": TIER_TONE[tier],
+            "state_label": tier_label(tier), "txt": _fmt_pct(lo, half) + "~" + _fmt_pct(hi, half),
+            "pt_txt": f"{pts[0]:,.0f}~{pts[1]:,.0f}" if pts else ""}
+
+
+def norm_band(band, prev_close=None, atr=None, unlock=False) -> dict:
+    """기존 밴드(lo·hi) → 중심값 기준 7단계 라벨·정규화 밴드로 통일."""
     band = band or {}
-    return {"lo": band.get("lo"), "hi": band.get("hi"), "txt": band.get("txt") or "—",
-            "pt_txt": band.get("pt_txt") or ""}
+    lo, hi = num(band.get("lo")), num(band.get("hi"))
+    if lo is None or hi is None:
+        return {"lo": None, "hi": None, "mid": None, "tier": "neutral", "tone": "flat",
+                "state_label": tier_label("neutral"), "txt": band.get("txt") or "—", "pt_txt": band.get("pt_txt") or ""}
+    return make_band((lo + hi) / 2.0, prev_close, atr, unlock) or {}
 
 
-def path_band(center_obj, key, prev_close, t):
-    """장전 예측 경로: 시가(base) → 종가 중심(center) 보간, 반폭은 시간에 따라 축소."""
+def path_band(center_obj, key, prev_close, t, atr=None, unlock=False):
+    """장전 예측 경로: 시가(base) → 종가 중심(center) 보간, 밴드 폭은 ATR 비례(0.8~1.5%p)."""
     cen = center_obj or {}
     c0 = num(cen.get(key))
-    hw0 = num((cen.get("half") or {}).get(key))
     b0 = num((cen.get("base") or {}).get(key))
-    if c0 is None or hw0 is None or b0 is None:
+    if c0 is None or b0 is None:
         return None
     mins = (int(t[:2]) * 60 + int(t[3:])) - 9 * 60
     p = max(0.0, min(1.0, mins / 390.0))
     c = b0 + (c0 - b0) * p
-    hw = hw0 * (1 - 0.45 * p)
-    lo, hi = c - hw, c + hw
-    pts = (prev_close * (1 + lo / 100.0), prev_close * (1 + hi / 100.0)) if prev_close else None
-    return {"lo": round(lo, 2), "hi": round(hi, 2), "txt": f"{lo:+.1f}~{hi:+.1f}%",
-            "pt_txt": f"{pts[0]:,.0f}~{pts[1]:,.0f}" if pts else ""}
+    return make_band(c, prev_close, atr, unlock)
 
 
-def cell(key, state, box_range, line2, status, value=None, chg_pct=None, line3=None):
+def cell(key, state, box_range, line2, status, value=None, chg_pct=None, line3=None, tier=None):
+    """state = tone(up/flat/down, 색상용) · tier = 7단계 라벨 키(예상 밴드 중심값 또는 실제 등락률과 1:1)."""
+    if tier is None:
+        tier = {"up": "long", "down": "short"}.get(state, "neutral")
     return {
         "key": key,
         "state": state,
-        "state_label": STATE_LABEL[state],
+        "tier": tier,
+        "state_label": tier_label(tier),
         "box_range": box_range,
         "line2": line2,
         "line3": line3,
@@ -543,18 +619,43 @@ def build_kr(snaps, intraday_kr, intraday_us, leaders, today):
     if now_dt.strftime("%H:%M") < "09:00":
         status = "pre"
 
+    # 변동성(ATR20%) — 밴드 폭·중심값 동적 캡에 사용
+    atr_obj = bv.get("atr") or {}
+    atr_k = num(atr_obj.get("kospi"), 2.5) or 2.5
+    atr_q = num(atr_obj.get("kosdaq"), 2.5) or 2.5
+    ATR = {"kospi": atr_k, "kosdaq": atr_q, "fut": atr_k}
+    PREV = {"kospi": prev_k, "kosdaq": prev_q, "fut": prev_f}
+
+    nf = k0.get("night_futures") or {}
+    night_pct = num(nf.get("chg_pct")) if nf.get("ok") else None
+    fx0 = k0.get("fx") or {}
+    fx_rate = num(fx0.get("rate"))
+    fx_pct = num(fx0.get("chg_pct"))
+    gidx0 = (baseline.get("global") or {}).get("indices") or []
+    spx_g = next((num(x.get("chg_pct")) for x in gidx0 if x.get("ticker") == "^GSPC"), None)
+    sox_g = next((num(x.get("chg_pct")) for x in gidx0 if x.get("ticker") == "^SOX"), None)
+    gap_est = num((baseline.get("scenario") or {}).get("kr", {}).get("gap_est"))
+
+    # 06:30 장전 기준 밴드 — 중심값 기준 7단계 라벨로 정규화 (동적 캡 max(3.5, 1.8×ATR))
+    NB = {kk: norm_band((bv.get(kk) or {}).get("band"), PREV[kk], ATR[kk]) for kk in ("kospi", "kosdaq", "fut")}
+    for kk in ("kospi", "kosdaq", "fut"):
+        if not NB[kk].get("txt") or NB[kk].get("txt") == "—":
+            NB[kk] = make_band(num((bv.get(kk) or {}).get("score"), 0.0) * 1.5, PREV[kk], ATR[kk])
+
     sc = build_scenario_obj("kr", baseline if pre_mode else latest)
+    sc["tier"] = NB["kospi"]["tier"]
+    sc["tone"] = NB["kospi"]["tone"]
+    sc["label"] = tier_label(NB["kospi"]["tier"])
+    sc["band"] = NB["kospi"]
 
     # ---- 지수 카드 (전일 종가 → 장전 예상 범위 → 현재) ----
     def idx_card(key, name, prev_close, verdict_key, cur_close, cur_pct, extra=None):
-        v = bv.get(verdict_key) or {}
-        sc_val = num(v.get("score"), 0.0) or 0.0
-        st = tone_from_score(sc_val) if v else "flat"
+        nb = NB[verdict_key]
         card = {
             "key": key, "name": name,
             "prev_close": prev_close, "prev_label": L(f"{prev_label_date} close", f"{prev_label_date} 종가"),
-            "band": norm_band(v.get("band")),
-            "state": st, "state_label": STATE_LABEL[st],
+            "band": nb,
+            "state": nb["tone"], "tier": nb["tier"], "state_label": nb["state_label"],
             "now": None, "extra": extra,
         }
         if cur_close is not None:
@@ -590,33 +691,14 @@ def build_kr(snaps, intraday_kr, intraday_us, leaders, today):
         return tone_from_score(score)
 
     # 장전(기준) 행
-    nf = k0.get("night_futures") or {}
-    night_pct = num(nf.get("chg_pct")) if nf.get("ok") else None
-    fx0 = k0.get("fx") or {}
-    fx_rate = num(fx0.get("rate"))
-    fx_pct = num(fx0.get("chg_pct"))
-    spx_g = None
-    for x in ((baseline.get("global") or {}).get("indices") or []):
-        if x.get("ticker") == "^GSPC":
-            spx_g = num(x.get("chg_pct"))
-    sox_g = None
-    for x in ((baseline.get("global") or {}).get("indices") or []):
-        if x.get("ticker") == "^SOX":
-            sox_g = num(x.get("chg_pct"))
-    gap_est = num((baseline.get("scenario") or {}).get("kr", {}).get("gap_est"))
-
     def fc_state(key_verdict):
-        v = bv.get(key_verdict) or {}
-        return state_of(num(v.get("score"), 0.0) or 0.0)
+        return NB[key_verdict]["tone"]
 
-    pre_cells = [
-        cell("KOSPI", fc_state("kospi"), norm_band((bv.get("kospi") or {}).get("band"))["txt"],
-             norm_band((bv.get("kospi") or {}).get("band"))["pt_txt"], "base", value=prev_k, line3=L(f"prev close {px_txt(prev_k)}", f"전일 종가 {px_txt(prev_k)}")),
-        cell("KOSDAQ", fc_state("kosdaq"), norm_band((bv.get("kosdaq") or {}).get("band"))["txt"],
-             norm_band((bv.get("kosdaq") or {}).get("band"))["pt_txt"], "base", value=prev_q, line3=L(f"prev close {px_txt(prev_q)}", f"전일 종가 {px_txt(prev_q)}")),
-        cell("FUT", fc_state("fut"), norm_band((bv.get("fut") or {}).get("band"))["txt"],
-             norm_band((bv.get("fut") or {}).get("band"))["pt_txt"], "base", value=prev_f, line3=L(f"prev close {px_txt(prev_f)}", f"전일 종가 {px_txt(prev_f)}")),
-    ]
+    pre_cells = []
+    for _key, _kk, _prev in (("KOSPI", "kospi", prev_k), ("KOSDAQ", "kosdaq", prev_q), ("FUT", "fut", prev_f)):
+        _nb = NB[_kk]
+        pre_cells.append(cell(_key, _nb["tone"], _nb["txt"], _nb["pt_txt"], "base", value=_prev, tier=_nb["tier"],
+                              line3=L(f"prev close {px_txt(_prev)}", f"전일 종가 {px_txt(_prev)}")))
     pre_note_ko = []
     pre_note_en = []
     if night_pct is not None:
@@ -631,7 +713,7 @@ def build_kr(snaps, intraday_kr, intraday_us, leaders, today):
     slots = [{
         "time": "06:30", "kind": "pre", "status": "base",
         "status_label": STATUS_LABEL["base"],
-        "state": fc_state("kospi"), "state_label": STATE_LABEL[fc_state("kospi")],
+        "state": NB["kospi"]["tone"], "tier": NB["kospi"]["tier"], "state_label": NB["kospi"]["state_label"],
         "cells": pre_cells,
         "flows": None,
         "note": L(" · ".join(pre_note_en) or "pre-open baseline", " · ".join(pre_note_ko) or "장전 기준선"),
@@ -645,7 +727,7 @@ def build_kr(snaps, intraday_kr, intraday_us, leaders, today):
     prev_vals = {"kospi": prev_k, "kosdaq": prev_q, "fut": prev_f}
     prev_flow = None
     prev_prog = None
-    prev_state = {"kospi": fc_state("kospi"), "kosdaq": fc_state("kosdaq"), "fut": fc_state("fut")}
+    prev_tier = {"kospi": NB["kospi"]["tier"], "kosdaq": NB["kosdaq"]["tier"], "fut": NB["fut"]["tier"]}
     prev_fx = None
 
     for t, kind in KR_SLOTS[1:]:
@@ -655,11 +737,12 @@ def build_kr(snaps, intraday_kr, intraday_us, leaders, today):
             # 예정 행 — 장전 시나리오 경로(보간) 기준
             cells = []
             for key, kk, prev in (("KOSPI", "kospi", prev_k), ("KOSDAQ", "kosdaq", prev_q), ("FUT", "fut", prev_f)):
-                bd = path_band(center, kk, prev, t) or norm_band((bv.get(kk) or {}).get("band"))
-                cells.append(cell(key, fc_state(kk), bd["txt"], bd.get("pt_txt", ""), "forecast"))
+                bd = path_band(center, kk, prev, t, ATR[kk]) or NB[kk]
+                cells.append(cell(key, bd["tone"], bd["txt"], bd.get("pt_txt", ""), "forecast", tier=bd["tier"]))
+            _sl = cells[0]
             slots.append({
                 "time": t, "kind": kind, "status": "forecast", "status_label": STATUS_LABEL["forecast"],
-                "state": fc_state("kospi"), "state_label": STATE_LABEL[fc_state("kospi")],
+                "state": _sl["state"], "tier": _sl["tier"], "state_label": _sl["state_label"],
                 "cells": cells, "flows": None,
                 "note": L("Scheduled — pre-open scenario path", "예정 — 장전 시나리오 경로 기준"),
                 "detail": L("Confirmed values replace this row when the slot data arrives.",
@@ -682,16 +765,14 @@ def build_kr(snaps, intraday_kr, intraday_us, leaders, today):
         ck = chg(vk, prev_k)
         cq = chg(vq, prev_q)
         cf = chg(vf, prev_f)
-        sk = state_of(kr_slot_score(ck, fl, pg, basis))
-        sq = state_of(kr_slot_score(cq, flq, pgq, basis))
-        sf = state_of(fut_slot_score(cf, basis))
-        pv = prev_vals
-        dk = round(ck - chg(pv["kospi_t"] if "kospi_t" in pv else prev_k, prev_k), 2) if False else None
+        # 확정 셀 라벨 = 실제 등락률과 같은 7단계 기준 (1:1)
+        tk, tq, tf = tier_of(ck or 0.0), tier_of(cq or 0.0), tier_of(cf or 0.0)
+        sk, sq, sf = TIER_TONE[tk], TIER_TONE[tq], TIER_TONE[tf]
 
         cells = [
-            cell("KOSPI", sk, pct_txt(ck), px_txt(vk), "confirmed", value=vk, chg_pct=ck),
-            cell("KOSDAQ", sq, pct_txt(cq), px_txt(vq), "confirmed", value=vq, chg_pct=cq),
-            cell("FUT", sf, pct_txt(cf), px_txt(vf), "confirmed", value=vf, chg_pct=cf,
+            cell("KOSPI", sk, pct_txt(ck), px_txt(vk), "confirmed", value=vk, chg_pct=ck, tier=tk),
+            cell("KOSDAQ", sq, pct_txt(cq), px_txt(vq), "confirmed", value=vq, chg_pct=cq, tier=tq),
+            cell("FUT", sf, pct_txt(cf), px_txt(vf), "confirmed", value=vf, chg_pct=cf, tier=tf,
                  line3=(L(f"basis {basis:+.2f}p", f"베이시스 {basis:+.2f}p") if basis is not None else None)),
         ]
 
@@ -743,10 +824,10 @@ def build_kr(snaps, intraday_kr, intraday_us, leaders, today):
         if fx_now is not None:
             detail_ko.append(f"원/달러 {fx_now:,.1f}원")
             detail_en.append(f"USD/KRW {fx_now:,.1f}")
-        # 상태 전환
-        if sk != prev_state["kospi"]:
-            ko_parts.append(f"코스피 {STATE_LABEL[prev_state['kospi']]['ko']}→{STATE_LABEL[sk]['ko']}")
-            en_parts.append(f"KOSPI {STATE_LABEL[prev_state['kospi']]['en']}→{STATE_LABEL[sk]['en']}")
+        # 단계 전환 (7단계 라벨)
+        if tk != prev_tier["kospi"]:
+            ko_parts.append(f"코스피 {TIER_KO[prev_tier['kospi']]}→{TIER_KO[tk]}")
+            en_parts.append(f"KOSPI {TIER_EN[prev_tier['kospi']]}→{TIER_EN[tk]}")
         # 첫 행(09:00): 시가 갭
         if t == "09:00" and vk is not None and prev_k:
             op = num(ki1.get("open")) or vk
@@ -773,14 +854,14 @@ def build_kr(snaps, intraday_kr, intraday_us, leaders, today):
 
         slots.append({
             "time": t, "kind": kind, "status": "confirmed", "status_label": STATUS_LABEL["confirmed"],
-            "state": sk, "state_label": STATE_LABEL[sk],
+            "state": sk, "tier": tk, "state_label": tier_label(tk),
             "cells": cells, "flows": ({"foreign": fl.get("foreign"), "inst": fl.get("inst"),
                                        "pension": fl.get("pension"), "program": pg} if fl else None),
             "note": L(" · ".join(en_parts[:2]), " · ".join(ko_parts[:2])),
             "detail": L(" · ".join(detail_en) or "—", " · ".join(detail_ko) or "—"),
             "updated": t,
         })
-        prev_state = {"kospi": sk, "kosdaq": sq, "fut": sf}
+        prev_tier = {"kospi": tk, "kosdaq": tq, "fut": tf}
         if fl:
             prev_flow = fl
         if fx_now is not None:
@@ -814,9 +895,9 @@ def build_kr(snaps, intraday_kr, intraday_us, leaders, today):
     sc_lbl_en = sc["label"]["en"]
     com_ko = (
         f"코스피는 {px_txt(cur_k)}({pct_txt(cur_kp)}), 코스닥은 {px_txt(cur_q)}({pct_txt(cur_qp)})입니다. "
-        f"06:30 장전 시나리오는 '{sc_lbl_ko}'(예상 {norm_band((bv.get('kospi') or {}).get('band'))['txt']})였고, "
+        f"06:30 장전 시나리오는 '{sc_lbl_ko}'(예상 {sc['band']['txt']})였고, "
         + (f"장중 누적 수급은 {fl_txt_ko}이고 " if fl_txt_ko else "")
-        + f"현재 시나리오 상태는 '{STATE_LABEL[sk]['ko']}'입니다. "
+        + f"현재 등락률 기준 단계는 '{TIER_KO[tk]}'(코스피 {pct_txt(ck)}, 예상 중심값 {sc['band']['mid']:+.1f}%)입니다. "
         + (f"선물은 {px_txt(vf)}({pct_txt(cf)}), 베이시스 {basis:+.2f}p, " if (vf is not None and basis is not None) else "")
         + (f"원/달러는 {fx_rate:,.1f}원, " if fx_rate else "")
         + (f"야간선물은 {night_pct:+.2f}%였습니다. " if night_pct is not None else "")
@@ -824,9 +905,9 @@ def build_kr(snaps, intraday_kr, intraday_us, leaders, today):
     )
     com_en = (
         f"KOSPI trades at {px_txt(cur_k)} ({pct_txt(cur_kp)}) and KOSDAQ at {px_txt(cur_q)} ({pct_txt(cur_qp)}). "
-        f"The 06:30 pre-open scenario was '{sc_lbl_en}' (expected {norm_band((bv.get('kospi') or {}).get('band'))['txt']}); "
+        f"The 06:30 pre-open scenario was '{sc_lbl_en}' (expected {sc['band']['txt']}); "
         + (f"intraday flows show {fl_txt_en}, and " if fl_txt_en else "")
-        + f"the current scenario state is '{STATE_LABEL[sk]['en']}'. "
+        + f"the current step (by actual change) is '{TIER_EN[tk]}' (KOSPI {pct_txt(ck)}, expected midpoint {sc['band']['mid']:+.1f}%). "
         + (f"Futures trade at {px_txt(vf)} ({pct_txt(cf)}) with basis {basis:+.2f}p, " if (vf is not None and basis is not None) else "")
         + (f"USD/KRW is {fx_rate:,.1f}, " if fx_rate else "")
         + (f"and night futures closed {night_pct:+.2f}%. " if night_pct is not None else "")
@@ -947,15 +1028,27 @@ def build_us(snaps, intraday_us, today):
     except Exception:  # noqa: BLE001
         pass
 
+    # ATR20% (S&P·나스닥·SOX) — 밴드 폭·동적 캡
+    ATR_US = {"spx": num(spx.get("atr20"), 1.3) or 1.3, "ndx": num(ixic.get("atr20"), 1.6) or 1.6,
+              "sox": num(sox.get("atr20"), 2.5) or 2.5}
+    PREV_US = {"spx": num(spx.get("close")), "ndx": num(ixic.get("close")), "sox": num(sox.get("close"))}
+    NB_US = {kk: norm_band((v.get(kk) or {}).get("band"), PREV_US[kk], ATR_US[kk]) for kk in ("spx", "ndx", "sox")}
+    for kk in ("spx", "ndx", "sox"):
+        if not NB_US[kk].get("txt") or NB_US[kk].get("txt") == "—":
+            NB_US[kk] = make_band(num((v.get(kk) or {}).get("score"), 0.0) * 1.2, PREV_US[kk], ATR_US[kk])
+    sc["tier"] = NB_US["spx"]["tier"]
+    sc["tone"] = NB_US["spx"]["tone"]
+    sc["label"] = tier_label(NB_US["spx"]["tier"])
+    sc["band"] = NB_US["spx"]
+
     def idx_card(key, name, cur, verdict_key, extra=None):
-        x = v.get(verdict_key) or {}
-        st = tone_from_score(num(x.get("score"), 0.0) or 0.0)
+        nb = NB_US[verdict_key]
         return {
             "key": key, "name": name,
             "prev_close": num(cur.get("close")),
             "prev_label": L(f"{date_label_en(session_date)} close", f"{ymd_short(session_date)} 종가"),
-            "band": norm_band(x.get("band")),
-            "state": st, "state_label": STATE_LABEL[st],
+            "band": nb,
+            "state": nb["tone"], "tier": nb["tier"], "state_label": nb["state_label"],
             "now": None,
             "chg_pct": num(cur.get("chg_pct")),
             "extra": extra,
@@ -1000,21 +1093,23 @@ def build_us(snaps, intraday_us, today):
     # 09:00 ET 장전 기준선 — ES/NQ 선물
     es_val, nq_val = num(pre_es.get("value")), num(pre_nq.get("value"))
     es_pct, nq_pct = num(pre_es.get("chg_pct")), num(pre_nq.get("chg_pct"))
-    pre_sc = wavg([(clip((es_pct or 0.0) * 1.3), 1.3), (clip((nq_pct or 0.0) * 1.3), 1.3)])
-    pre_st = tone_from_score(pre_sc)
+    pre_tk = tier_of(es_pct or 0.0)
+    pre_tq = tier_of(nq_pct or 0.0)
+    pre_st = TIER_TONE[pre_tk]
     pre_vix = series_at(vix_s, "09:00")
+    pre_cvix = chg(pre_vix, vix_prev)
+    pre_tv = tier_of(-(pre_cvix or 0.0))
     slots.append({
         "time": "09:00", "kind": "pre", "status": "base", "status_label": STATUS_LABEL["base"],
-        "state": pre_st, "state_label": STATE_LABEL[pre_st],
+        "state": pre_st, "tier": pre_tk, "state_label": tier_label(pre_tk),
         "cells": [
-            cell("SPX", pre_st, pct_txt(es_pct), px_txt(es_val), "base", value=es_val, chg_pct=es_pct,
+            cell("SPX", pre_st, pct_txt(es_pct), px_txt(es_val), "base", value=es_val, chg_pct=es_pct, tier=pre_tk,
                  line3=L("ES futures", "ES 선물")),
-            cell("NDX", pre_st, pct_txt(nq_pct), px_txt(nq_val), "base", value=nq_val, chg_pct=nq_pct,
+            cell("NDX", TIER_TONE[pre_tq], pct_txt(nq_pct), px_txt(nq_val), "base", value=nq_val, chg_pct=nq_pct, tier=pre_tq,
                  line3=L("NQ futures", "NQ 선물")),
-            cell("VIX", tone_from_score(wavg([(clip(-(chg(pre_vix, vix_prev) or 0.0) / 4.0), 1.0)])),
-                 pct_txt(chg(pre_vix, vix_prev)) if pre_vix is not None else "—",
+            cell("VIX", TIER_TONE[pre_tv], pct_txt(pre_cvix) if pre_vix is not None else "—",
                  px_txt(pre_vix) if pre_vix is not None else "—", "base",
-                 value=pre_vix, chg_pct=chg(pre_vix, vix_prev),
+                 value=pre_vix, chg_pct=pre_cvix, tier=pre_tv,
                  line3=L("VIX · ES " + px_txt(es_val), "VIX · ES " + px_txt(es_val))),
         ],
         "flows": None,
@@ -1032,13 +1127,12 @@ def build_us(snaps, intraday_us, today):
         if not have_intr or not (spx_s and spx_s[-1][0] >= need_min):
             # 데이터 없음 → 예정 표시(다음 세션에 데이터가 쌓이면 확정으로 바뀜)
             cells = []
-            for key, kk, cur in (("SPX", "spx", spx), ("NDX", "ndx", ixic), ("VIX", "vix", sox)):
-                bd = norm_band((v.get(kk) or {}).get("band"))
-                cells.append(cell(key, tone_from_score(num((v.get(kk) or {}).get("score"), 0.0) or 0.0),
-                                  bd["txt"], bd.get("pt_txt", ""), "forecast"))
+            for key, kk in (("SPX", "spx"), ("NDX", "ndx"), ("VIX", "sox")):
+                bd = NB_US[kk]
+                cells.append(cell(key, bd["tone"], bd["txt"], bd.get("pt_txt", ""), "forecast", tier=bd["tier"]))
             slots.append({
                 "time": t, "kind": kind, "status": "forecast", "status_label": STATUS_LABEL["forecast"],
-                "state": sc["tone"], "state_label": STATE_LABEL[sc["tone"]],
+                "state": NB_US["spx"]["tone"], "tier": NB_US["spx"]["tier"], "state_label": NB_US["spx"]["state_label"],
                 "cells": cells, "flows": None,
                 "note": L("Scheduled — next US session", "예정 — 다음 미국 세션"),
                 "detail": L("Filled with confirmed values when the US session data arrives.",
@@ -1054,8 +1148,12 @@ def build_us(snaps, intraday_us, today):
         v_es = series_at(esf_s, t)
         c_spx, c_ixic, c_sox = chg(v_spx, prev_close_spx), chg(v_ixic, prev_close_ixic), chg(v_sox, prev_close_sox)
         c_vix = chg(v_vix, vix_prev)
-        st = tone_from_score(us_slot_score(c_spx, c_ixic, c_sox))
-        vix_state = tone_from_score(wavg([(clip(-(c_vix or 0.0) / 4.0), 1.0)]))
+        # 확정 셀 라벨 = 실제 등락률 기준 7단계 (VIX 는 역방향)
+        tk = tier_of(c_spx or 0.0)
+        tq = tier_of(c_ixic or 0.0)
+        tv = tier_of(-(c_vix or 0.0))
+        st = TIER_TONE[tk]
+        vix_state = TIER_TONE[tv]
 
         prev_spx = prev["spx"]
         d_spx = round((v_spx / prev_spx - 1) * 100, 2) if prev_spx else None
@@ -1103,19 +1201,20 @@ def build_us(snaps, intraday_us, today):
             en_parts.append(f"S&P 500 {pct_txt(c_spx)} · Nasdaq {pct_txt(c_ixic)}")
 
         cells = [
-            cell("SPX", st, pct_txt(c_spx), px_txt(v_spx), "confirmed", value=v_spx, chg_pct=c_spx),
-            cell("NDX", st, pct_txt(c_ixic), px_txt(v_ixic), "confirmed", value=v_ixic, chg_pct=c_ixic),
+            cell("SPX", st, pct_txt(c_spx), px_txt(v_spx), "confirmed", value=v_spx, chg_pct=c_spx, tier=tk),
+            cell("NDX", TIER_TONE[tq], pct_txt(c_ixic), px_txt(v_ixic), "confirmed", value=v_ixic, chg_pct=c_ixic, tier=tq),
         ]
         if v_vix is not None:
-            cells.append(cell("VIX", vix_state, pct_txt(c_vix), px_txt(v_vix), "confirmed", value=v_vix, chg_pct=c_vix,
+            cells.append(cell("VIX", vix_state, pct_txt(c_vix), px_txt(v_vix), "confirmed", value=v_vix, chg_pct=c_vix, tier=tv,
                               line3=L(f"VIX · ES {px_txt(v_es)}" if v_es is not None else "VIX",
                                       f"VIX · ES {px_txt(v_es)}" if v_es is not None else "VIX")))
         else:
-            cells.append(cell("VIX", st, pct_txt(c_sox), px_txt(v_sox), "confirmed", value=v_sox, chg_pct=c_sox,
-                              line3=L("SOX")))
+            ts = tier_of(c_sox or 0.0)
+            cells.append(cell("VIX", TIER_TONE[ts], pct_txt(c_sox), px_txt(v_sox), "confirmed", value=v_sox, chg_pct=c_sox,
+                              tier=ts, line3=L("SOX")))
         slots.append({
             "time": t, "kind": kind, "status": "confirmed", "status_label": STATUS_LABEL["confirmed"],
-            "state": st, "state_label": STATE_LABEL[st],
+            "state": st, "tier": tk, "state_label": tier_label(tk),
             "cells": cells, "flows": None,
             "note": L(" · ".join(en_parts[:2]), " · ".join(ko_parts[:2])),
             "detail": L(" · ".join(detail_en), " · ".join(detail_ko)),
@@ -1138,7 +1237,7 @@ def build_us(snaps, intraday_us, today):
         f"On {date_label_en(session_date)}, the S&P 500 closed at {px_txt(num(spx.get('close')))} ({pct_txt(num(spx.get('chg_pct')))}) "
         f"and the Nasdaq Composite at {px_txt(num(ixic.get('close')))} ({pct_txt(num(ixic.get('chg_pct')))}) with SOX at {pct_txt(num(sox.get('chg_pct')))}. "
         f"Sector ETFs: leaders {top_txt}; laggards {bot_txt}. "
-        f"For the next session the pre-open scenario is '{sc['label']['en']}' (weighted score {sc['score']:+.2f}); "
+        f"For the next session the pre-open scenario is '{sc['label']['en']}' (expected band {sc['band']['txt']}, midpoint {sc['band']['mid']:+.1f}%); "
         f"futures ES {pct_txt(es_p)} · NQ {pct_txt(nq_p)}, VIX {px_txt(vix_close)}. "
         "Reference scenario based on public data — not investment advice."
     )
@@ -1146,7 +1245,7 @@ def build_us(snaps, intraday_us, today):
         f"{date_label_kr(session_date)} 미국장은 S&P 500 {px_txt(num(spx.get('close')))}({pct_txt(num(spx.get('chg_pct')))}), "
         f"나스닥 {px_txt(num(ixic.get('close')))}({pct_txt(num(ixic.get('chg_pct')))}), SOX {pct_txt(num(sox.get('chg_pct')))}로 마감했습니다. "
         f"섹터 ETF는 {top_txt}가 강했고 {bot_txt}가 약했습니다. "
-        f"다음 세션(12/30) 장전 시나리오는 '{sc['label']['ko']}'(가중 점수 {sc['score']:+.2f})이며, "
+        f"다음 세션 장전 시나리오는 '{sc['label']['ko']}'(예상 {sc['band']['txt']}, 중심값 {sc['band']['mid']:+.1f}%)이며, "
         f"선물 ES {pct_txt(es_p)}·NQ {pct_txt(nq_p)}, VIX {px_txt(vix_close)}입니다. "
         "공개 시세 기반 참고 시나리오이며 투자 권유가 아닙니다."
     )
@@ -1611,6 +1710,7 @@ def static_panel_html(b, lang="en"):
         f'<section class="card verdict-card track-card">'
         f'<div class="card-head"><h2>⏱ Hourly tracking — verdict &amp; notes</h2>'
         f'<span class="cap">Status: Base (pre-open scenario) · Confirmed (actual) · Scheduled (pending)</span></div>'
+        f'<p class="band-note">Band widths scale with 20-day realized volatility</p>'
         f'<div class="vtbl">{static_slots_html(b, lang)}</div>'
         f'<p class="hint" style="margin-top:8px">Scenario states: Upside tilt · Neutral · mixed · Downside caution. '
         f'Each box shows the state together with the expected range (reference) or actual change. '
@@ -1668,6 +1768,9 @@ def render_html(board):
 <meta name="description" content="{esc(desc)}">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="{PULSE_URL}">
+<link rel="alternate" hreflang="en" href="{PULSE_URL}">
+<link rel="alternate" hreflang="ko" href="{PULSE_URL}?lang=ko">
+<link rel="alternate" hreflang="x-default" href="{PULSE_URL}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="StockTier Global">
 <meta property="og:title" content="Market Pulse — US &amp; Korea Pre-Market Scenario Board">
