@@ -64,9 +64,9 @@
    "instrumentType": "EQUITY",
    "longName": "Taiwan Semiconductor Manufacturing Company Limited",
    "bars": 243,
-   "first": "20251229",
-   "last": "20261229",
-   "price": 2140.0
+   "first": "20251230",
+   "last": "20261230",
+   "price": 2175.0
   },
   "2317.TW": {
    "exchange": "Taiwan",
@@ -74,9 +74,9 @@
    "instrumentType": "EQUITY",
    "longName": "Hon Hai Precision Industry Co., Ltd.",
    "bars": 243,
-   "first": "20251229",
-   "last": "20261229",
-   "price": 229.0
+   "first": "20251230",
+   "last": "20261230",
+   "price": 227.0
   },
   "2454.TW": {
    "exchange": "Taiwan",
@@ -84,9 +84,9 @@
    "instrumentType": "EQUITY",
    "longName": "MediaTek Inc.",
    "bars": 243,
-   "first": "20251229",
-   "last": "20261229",
-   "price": 3675.0
+   "first": "20251230",
+   "last": "20261230",
+   "price": 3715.0
   },
   "2308.TW": {
    "exchange": "Taiwan",
@@ -94,8 +94,8 @@
    "instrumentType": "EQUITY",
    "longName": "Delta Electronics, Inc.",
    "bars": 243,
-   "first": "20251229",
-   "last": "20261229",
+   "first": "20251230",
+   "last": "20261230",
    "price": 1100.0
   },
   "2382.TW": {
@@ -104,9 +104,9 @@
    "instrumentType": "EQUITY",
    "longName": "Quanta Computer Inc.",
    "bars": 243,
-   "first": "20251229",
-   "last": "20261229",
-   "price": 292.0
+   "first": "20251230",
+   "last": "20261230",
+   "price": 285.0
   },
   "2303.TW": {
    "exchange": "Taiwan",
@@ -114,9 +114,9 @@
    "instrumentType": "EQUITY",
    "longName": "United Microelectronics Corporation",
    "bars": 243,
-   "first": "20251229",
-   "last": "20261229",
-   "price": 84.8
+   "first": "20251230",
+   "last": "20261230",
+   "price": 84.3
   },
   "3711.TW": {
    "exchange": "Taiwan",
@@ -124,9 +124,9 @@
    "instrumentType": "EQUITY",
    "longName": "ASE Technology Holding Co., Ltd.",
    "bars": 243,
-   "first": "20251229",
-   "last": "20261229",
-   "price": 520.0
+   "first": "20251230",
+   "last": "20261230",
+   "price": 515.0
   },
   "2357.TW": {
    "exchange": "Taiwan",
@@ -134,9 +134,9 @@
    "instrumentType": "EQUITY",
    "longName": "ASUSTeK Computer Inc.",
    "bars": 243,
-   "first": "20251229",
-   "last": "20261229",
-   "price": 808.0
+   "first": "20251230",
+   "last": "20261230",
+   "price": 802.0
   },
   "2354.TW": {
    "exchange": "Taiwan",
@@ -144,9 +144,9 @@
    "instrumentType": "EQUITY",
    "longName": "Foxconn Technology Co., Ltd.",
    "bars": 243,
-   "first": "20251229",
-   "last": "20261229",
-   "price": 48.05
+   "first": "20251230",
+   "last": "20261230",
+   "price": 47.85
   },
   "2395.TW": {
    "exchange": "Taiwan",
@@ -154,9 +154,9 @@
    "instrumentType": "EQUITY",
    "longName": "Advantech Co., Ltd.",
    "bars": 243,
-   "first": "20251229",
-   "last": "20261229",
-   "price": 838.0
+   "first": "20251230",
+   "last": "20261230",
+   "price": 804.0
   },
   "3008.TW": {
    "exchange": "Taiwan",
@@ -164,9 +164,9 @@
    "instrumentType": "EQUITY",
    "longName": "Largan Precision Co., Ltd.",
    "bars": 243,
-   "first": "20251229",
-   "last": "20261229",
-   "price": 4255.0
+   "first": "20251230",
+   "last": "20261230",
+   "price": 4235.0
   },
   "3034.TW": {
    "exchange": "Taiwan",
@@ -174,9 +174,9 @@
    "instrumentType": "EQUITY",
    "longName": "Novatek Microelectronics Corp.",
    "bars": 243,
-   "first": "20251229",
-   "last": "20261229",
-   "price": 448.0
+   "first": "20251230",
+   "last": "20261230",
+   "price": 439.5
   },
   "3231.TW": {
    "exchange": "Taiwan",
@@ -184,9 +184,9 @@
    "instrumentType": "EQUITY",
    "longName": "Wistron Corporation",
    "bars": 243,
-   "first": "20251229",
-   "last": "20261229",
-   "price": 151.0
+   "first": "20251230",
+   "last": "20261230",
+   "price": 149.0
   },
   "2379.TW": {
    "exchange": "Taiwan",
@@ -194,8 +194,8 @@
    "instrumentType": "EQUITY",
    "longName": "Realtek Semiconductor Corp.",
    "bars": 243,
-   "first": "20251229",
-   "last": "20261229",
+   "first": "20251230",
+   "last": "20261230",
    "price": 910.0
   },
   "2377.TW": {
@@ -204,9 +204,9 @@
    "instrumentType": "EQUITY",
    "longName": "Micro-Star International Co., Ltd.",
    "bars": 243,
-   "first": "20251229",
-   "last": "20261229",
-   "price": 127.5
+   "first": "20251230",
+   "last": "20261230",
+   "price": 125.5
   },
   "6669.TW": {
    "exchange": "Taiwan",
@@ -214,8 +214,8 @@
    "instrumentType": "EQUITY",
    "longName": "Wiwynn Corporation",
    "bars": 243,
-   "first": "20251229",
-   "last": "20261229",
+   "first": "20251230",
+   "last": "20261230",
    "price": 1640.0
   },
   "2345.TW": {
@@ -224,9 +224,9 @@
    "instrumentType": "EQUITY",
    "longName": "Accton Technology Corporation",
    "bars": 243,
-   "first": "20251229",
-   "last": "20261229",
-   "price": 1710.0
+   "first": "20251230",
+   "last": "20261230",
+   "price": 1700.0
   },
   "2383.TW": {
    "exchange": "Taiwan",
@@ -234,9 +234,9 @@
    "instrumentType": "EQUITY",
    "longName": "Elite Material Co., Ltd.",
    "bars": 243,
-   "first": "20251229",
-   "last": "20261229",
-   "price": 3465.0
+   "first": "20251230",
+   "last": "20261230",
+   "price": 3415.0
   },
   "3661.TW": {
    "exchange": "Taiwan",
@@ -244,9 +244,9 @@
    "instrumentType": "EQUITY",
    "longName": "Alchip Technologies, Limited",
    "bars": 243,
-   "first": "20251229",
-   "last": "20261229",
-   "price": 3855.0
+   "first": "20251230",
+   "last": "20261230",
+   "price": 3915.0
   },
   "3443.TW": {
    "exchange": "Taiwan",
@@ -254,9 +254,9 @@
    "instrumentType": "EQUITY",
    "longName": "Global Unichip Corp.",
    "bars": 243,
-   "first": "20251229",
-   "last": "20261229",
-   "price": 6625.0
+   "first": "20251230",
+   "last": "20261230",
+   "price": 6855.0
   },
   "2881.TW": {
    "exchange": "Taiwan",
@@ -264,9 +264,9 @@
    "instrumentType": "EQUITY",
    "longName": "Fubon Financial Holding Co., Ltd.",
    "bars": 243,
-   "first": "20251229",
-   "last": "20261229",
-   "price": 126.5
+   "first": "20251230",
+   "last": "20261230",
+   "price": 127.5
   },
   "2882.TW": {
    "exchange": "Taiwan",
@@ -274,9 +274,9 @@
    "instrumentType": "EQUITY",
    "longName": "Cathay Financial Holding Co., Ltd.",
    "bars": 243,
-   "first": "20251229",
-   "last": "20261229",
-   "price": 94.3
+   "first": "20251230",
+   "last": "20261230",
+   "price": 95.0
   },
   "2891.TW": {
    "exchange": "Taiwan",
@@ -284,9 +284,9 @@
    "instrumentType": "EQUITY",
    "longName": "CTBC Financial Holding Co., Ltd.",
    "bars": 243,
-   "first": "20251229",
-   "last": "20261229",
-   "price": 57.4
+   "first": "20251230",
+   "last": "20261230",
+   "price": 58.9
   },
   "2886.TW": {
    "exchange": "Taiwan",
@@ -294,9 +294,9 @@
    "instrumentType": "EQUITY",
    "longName": "Mega Financial Holding Co., Ltd.",
    "bars": 243,
-   "first": "20251229",
-   "last": "20261229",
-   "price": 42.6
+   "first": "20251230",
+   "last": "20261230",
+   "price": 43.05
   },
   "2884.TW": {
    "exchange": "Taiwan",
@@ -304,9 +304,9 @@
    "instrumentType": "EQUITY",
    "longName": "E.SUN Financial Holding Company, Ltd.",
    "bars": 243,
-   "first": "20251229",
-   "last": "20261229",
-   "price": 36.2
+   "first": "20251230",
+   "last": "20261230",
+   "price": 36.8
   },
   "2885.TW": {
    "exchange": "Taiwan",
@@ -314,9 +314,9 @@
    "instrumentType": "EQUITY",
    "longName": "Yuanta Financial Holding Co., Ltd.",
    "bars": 243,
-   "first": "20251229",
-   "last": "20261229",
-   "price": 58.8
+   "first": "20251230",
+   "last": "20261230",
+   "price": 59.3
   },
   "2880.TW": {
    "exchange": "Taiwan",
@@ -324,9 +324,9 @@
    "instrumentType": "EQUITY",
    "longName": "Hua Nan Financial Holdings Co., Ltd.",
    "bars": 243,
-   "first": "20251229",
-   "last": "20261229",
-   "price": 36.2
+   "first": "20251230",
+   "last": "20261230",
+   "price": 36.1
   },
   "2883.TW": {
    "exchange": "Taiwan",
@@ -334,9 +334,9 @@
    "instrumentType": "EQUITY",
    "longName": "KGI Financial Holding Co., Ltd.",
    "bars": 243,
-   "first": "20251229",
-   "last": "20261229",
-   "price": 28.95
+   "first": "20251230",
+   "last": "20261230",
+   "price": 29.25
   },
   "2892.TW": {
    "exchange": "Taiwan",
@@ -344,9 +344,9 @@
    "instrumentType": "EQUITY",
    "longName": "First Financial Holding Co., Ltd.",
    "bars": 243,
-   "first": "20251229",
-   "last": "20261229",
-   "price": 32.2
+   "first": "20251230",
+   "last": "20261230",
+   "price": 32.65
   },
   "5871.TW": {
    "exchange": "Taiwan",
@@ -354,9 +354,9 @@
    "instrumentType": "EQUITY",
    "longName": "Chailease Holding Company Limited",
    "bars": 243,
-   "first": "20251229",
-   "last": "20261229",
-   "price": 95.2
+   "first": "20251230",
+   "last": "20261230",
+   "price": 95.5
   },
   "2887.TW": {
    "exchange": "Taiwan",
@@ -364,9 +364,9 @@
    "instrumentType": "EQUITY",
    "longName": "TS Financial Holding Co., Ltd.",
    "bars": 243,
-   "first": "20251229",
-   "last": "20261229",
-   "price": 31.65
+   "first": "20251230",
+   "last": "20261230",
+   "price": 31.4
   },
   "2890.TW": {
    "exchange": "Taiwan",
@@ -374,9 +374,9 @@
    "instrumentType": "EQUITY",
    "longName": "SinoPac Financial Holdings Company Limited",
    "bars": 243,
-   "first": "20251229",
-   "last": "20261229",
-   "price": 32.3
+   "first": "20251230",
+   "last": "20261230",
+   "price": 32.55
   },
   "2801.TW": {
    "exchange": "Taiwan",
@@ -384,9 +384,9 @@
    "instrumentType": "EQUITY",
    "longName": "Chang Hwa Commercial Bank, Ltd.",
    "bars": 243,
-   "first": "20251229",
-   "last": "20261229",
-   "price": 22.75
+   "first": "20251230",
+   "last": "20261230",
+   "price": 23.0
   },
   "5880.TW": {
    "exchange": "Taiwan",
@@ -394,9 +394,9 @@
    "instrumentType": "EQUITY",
    "longName": "Taiwan Cooperative Financial Holding Co., Ltd.",
    "bars": 243,
-   "first": "20251229",
-   "last": "20261229",
-   "price": 24.3
+   "first": "20251230",
+   "last": "20261230",
+   "price": 24.4
   },
   "2412.TW": {
    "exchange": "Taiwan",
@@ -404,9 +404,9 @@
    "instrumentType": "EQUITY",
    "longName": "Chunghwa Telecom Co., Ltd.",
    "bars": 243,
-   "first": "20251229",
-   "last": "20261229",
-   "price": 172.0
+   "first": "20251230",
+   "last": "20261230",
+   "price": 174.0
   },
   "3045.TW": {
    "exchange": "Taiwan",
@@ -414,9 +414,9 @@
    "instrumentType": "EQUITY",
    "longName": "Taiwan Mobile Co., Ltd.",
    "bars": 243,
-   "first": "20251229",
-   "last": "20261229",
-   "price": 126.0
+   "first": "20251230",
+   "last": "20261230",
+   "price": 129.5
   },
   "4904.TW": {
    "exchange": "Taiwan",
@@ -424,9 +424,9 @@
    "instrumentType": "EQUITY",
    "longName": "Far EasTone Telecommunications Co., Ltd.",
    "bars": 243,
-   "first": "20251229",
-   "last": "20261229",
-   "price": 101.5
+   "first": "20251230",
+   "last": "20261230",
+   "price": 103.0
   },
   "1301.TW": {
    "exchange": "Taiwan",
@@ -434,9 +434,9 @@
    "instrumentType": "EQUITY",
    "longName": "Formosa Plastics Corporation",
    "bars": 243,
-   "first": "20251229",
-   "last": "20261229",
-   "price": 59.8
+   "first": "20251230",
+   "last": "20261230",
+   "price": 60.4
   },
   "1303.TW": {
    "exchange": "Taiwan",
@@ -444,9 +444,9 @@
    "instrumentType": "EQUITY",
    "longName": "Nan Ya Plastics Corporation",
    "bars": 243,
-   "first": "20251229",
-   "last": "20261229",
-   "price": 190.0
+   "first": "20251230",
+   "last": "20261230",
+   "price": 194.0
   },
   "1326.TW": {
    "exchange": "Taiwan",
@@ -454,9 +454,9 @@
    "instrumentType": "EQUITY",
    "longName": "Formosa Chemicals & Fibre Corporation",
    "bars": 243,
-   "first": "20251229",
-   "last": "20261229",
-   "price": 63.3
+   "first": "20251230",
+   "last": "20261230",
+   "price": 63.9
   },
   "6505.TW": {
    "exchange": "Taiwan",
@@ -464,9 +464,9 @@
    "instrumentType": "EQUITY",
    "longName": "Formosa Petrochemical Corporation",
    "bars": 243,
-   "first": "20251229",
-   "last": "20261229",
-   "price": 78.0
+   "first": "20251230",
+   "last": "20261230",
+   "price": 82.0
   },
   "2002.TW": {
    "exchange": "Taiwan",
@@ -474,9 +474,9 @@
    "instrumentType": "EQUITY",
    "longName": "China Steel Corporation",
    "bars": 243,
-   "first": "20251229",
-   "last": "20261229",
-   "price": 17.3
+   "first": "20251230",
+   "last": "20261230",
+   "price": 17.4
   },
   "1101.TW": {
    "exchange": "Taiwan",
@@ -484,9 +484,9 @@
    "instrumentType": "EQUITY",
    "longName": "TCC Group Holdings Co., Ltd.",
    "bars": 243,
-   "first": "20251229",
-   "last": "20261229",
-   "price": 24.2
+   "first": "20251230",
+   "last": "20261230",
+   "price": 24.25
   },
   "2603.TW": {
    "exchange": "Taiwan",
@@ -494,9 +494,9 @@
    "instrumentType": "EQUITY",
    "longName": "Evergreen Marine Corporation (Taiwan) Ltd.",
    "bars": 243,
-   "first": "20251229",
-   "last": "20261229",
-   "price": 261.0
+   "first": "20251230",
+   "last": "20261230",
+   "price": 269.5
   },
   "2609.TW": {
    "exchange": "Taiwan",
@@ -504,9 +504,9 @@
    "instrumentType": "EQUITY",
    "longName": "Yang Ming Marine Transport Corporation",
    "bars": 243,
-   "first": "20251229",
-   "last": "20261229",
-   "price": 61.0
+   "first": "20251230",
+   "last": "20261230",
+   "price": 62.4
   },
   "2615.TW": {
    "exchange": "Taiwan",
@@ -514,9 +514,9 @@
    "instrumentType": "EQUITY",
    "longName": "Wan Hai Lines Ltd.",
    "bars": 243,
-   "first": "20251229",
-   "last": "20261229",
-   "price": 105.5
+   "first": "20251230",
+   "last": "20261230",
+   "price": 108.5
   },
   "2618.TW": {
    "exchange": "Taiwan",
@@ -524,9 +524,9 @@
    "instrumentType": "EQUITY",
    "longName": "EVA Airways Corp.",
    "bars": 243,
-   "first": "20251229",
-   "last": "20261229",
-   "price": 46.0
+   "first": "20251230",
+   "last": "20261230",
+   "price": 47.65
   },
   "1216.TW": {
    "exchange": "Taiwan",
@@ -534,9 +534,9 @@
    "instrumentType": "EQUITY",
    "longName": "Uni-President Enterprises Corp.",
    "bars": 243,
-   "first": "20251229",
-   "last": "20261229",
-   "price": 76.9
+   "first": "20251230",
+   "last": "20261230",
+   "price": 78.5
   },
   "2912.TW": {
    "exchange": "Taiwan",
@@ -544,9 +544,9 @@
    "instrumentType": "EQUITY",
    "longName": "President Chain Store Corporation",
    "bars": 243,
-   "first": "20251229",
-   "last": "20261229",
-   "price": 202.0
+   "first": "20251230",
+   "last": "20261230",
+   "price": 204.0
   },
   "2207.TW": {
    "exchange": "Taiwan",
@@ -554,9 +554,9 @@
    "instrumentType": "EQUITY",
    "longName": "Hotai Motor Co.,Ltd.",
    "bars": 243,
-   "first": "20251229",
-   "last": "20261229",
-   "price": 571.0
+   "first": "20251230",
+   "last": "20261230",
+   "price": 574.0
   },
   "2356.TW": {
    "exchange": "Taiwan",
@@ -564,9 +564,9 @@
    "instrumentType": "EQUITY",
    "longName": "Inventec Corporation",
    "bars": 243,
-   "first": "20251229",
-   "last": "20261229",
-   "price": 41.5
+   "first": "20251230",
+   "last": "20261230",
+   "price": 41.25
   },
   "2324.TW": {
    "exchange": "Taiwan",
@@ -574,9 +574,9 @@
    "instrumentType": "EQUITY",
    "longName": "Compal Electronics, Inc.",
    "bars": 243,
-   "first": "20251229",
-   "last": "20261229",
-   "price": 26.75
+   "first": "20251230",
+   "last": "20261230",
+   "price": 26.35
   },
   "3017.TW": {
    "exchange": "Taiwan",
@@ -584,9 +584,9 @@
    "instrumentType": "EQUITY",
    "longName": "Asia Vital Components Co., Ltd.",
    "bars": 243,
-   "first": "20251229",
-   "last": "20261229",
-   "price": 2510.0
+   "first": "20251230",
+   "last": "20261230",
+   "price": 2430.0
   },
   "6239.TW": {
    "exchange": "Taiwan",
@@ -594,9 +594,9 @@
    "instrumentType": "EQUITY",
    "longName": "Powertech Technology Inc.",
    "bars": 243,
-   "first": "20251229",
-   "last": "20261229",
-   "price": 197.0
+   "first": "20251230",
+   "last": "20261230",
+   "price": 196.0
   },
   "2408.TW": {
    "exchange": "Taiwan",
@@ -604,19 +604,19 @@
    "instrumentType": "EQUITY",
    "longName": "Nanya Technology Corporation",
    "bars": 243,
-   "first": "20251229",
-   "last": "20261229",
-   "price": 287.5
+   "first": "20251230",
+   "last": "20261230",
+   "price": 284.0
   },
   "^TWII": {
    "exchange": "Taiwan",
    "currency": "TWD",
    "instrumentType": "INDEX",
    "longName": "TSEC CAPITALIZATION WEIGHTED ST",
-   "bars": 302,
+   "bars": 303,
    "first": "20250930",
-   "last": "20261229",
-   "price": 38774.44
+   "last": "20261230",
+   "price": 39082.23
   }
  },
  "tickers": {
@@ -626,8 +626,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 243,
-   "first_date": "2025-12-29",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-30",
+   "last_date": "2026-12-30",
    "benchmark": "^TWII",
    "invert": false,
    "fundamentals": true
@@ -638,8 +638,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 243,
-   "first_date": "2025-12-29",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-30",
+   "last_date": "2026-12-30",
    "benchmark": "^TWII",
    "invert": false,
    "fundamentals": true
@@ -650,8 +650,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 243,
-   "first_date": "2025-12-29",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-30",
+   "last_date": "2026-12-30",
    "benchmark": "^TWII",
    "invert": false,
    "fundamentals": true
@@ -662,8 +662,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 243,
-   "first_date": "2025-12-29",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-30",
+   "last_date": "2026-12-30",
    "benchmark": "^TWII",
    "invert": false,
    "fundamentals": true
@@ -674,8 +674,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 243,
-   "first_date": "2025-12-29",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-30",
+   "last_date": "2026-12-30",
    "benchmark": "^TWII",
    "invert": false,
    "fundamentals": true
@@ -686,8 +686,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 243,
-   "first_date": "2025-12-29",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-30",
+   "last_date": "2026-12-30",
    "benchmark": "^TWII",
    "invert": false,
    "fundamentals": true
@@ -698,8 +698,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 243,
-   "first_date": "2025-12-29",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-30",
+   "last_date": "2026-12-30",
    "benchmark": "^TWII",
    "invert": false,
    "fundamentals": true
@@ -710,8 +710,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 243,
-   "first_date": "2025-12-29",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-30",
+   "last_date": "2026-12-30",
    "benchmark": "^TWII",
    "invert": false,
    "fundamentals": true
@@ -722,8 +722,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 243,
-   "first_date": "2025-12-29",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-30",
+   "last_date": "2026-12-30",
    "benchmark": "^TWII",
    "invert": false,
    "fundamentals": true
@@ -734,8 +734,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 243,
-   "first_date": "2025-12-29",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-30",
+   "last_date": "2026-12-30",
    "benchmark": "^TWII",
    "invert": false,
    "fundamentals": true
@@ -746,8 +746,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 243,
-   "first_date": "2025-12-29",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-30",
+   "last_date": "2026-12-30",
    "benchmark": "^TWII",
    "invert": false,
    "fundamentals": true
@@ -758,8 +758,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 243,
-   "first_date": "2025-12-29",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-30",
+   "last_date": "2026-12-30",
    "benchmark": "^TWII",
    "invert": false,
    "fundamentals": true
@@ -770,8 +770,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 243,
-   "first_date": "2025-12-29",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-30",
+   "last_date": "2026-12-30",
    "benchmark": "^TWII",
    "invert": false,
    "fundamentals": true
@@ -782,8 +782,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 243,
-   "first_date": "2025-12-29",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-30",
+   "last_date": "2026-12-30",
    "benchmark": "^TWII",
    "invert": false,
    "fundamentals": true
@@ -794,8 +794,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 243,
-   "first_date": "2025-12-29",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-30",
+   "last_date": "2026-12-30",
    "benchmark": "^TWII",
    "invert": false,
    "fundamentals": true
@@ -806,8 +806,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 243,
-   "first_date": "2025-12-29",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-30",
+   "last_date": "2026-12-30",
    "benchmark": "^TWII",
    "invert": false,
    "fundamentals": true
@@ -818,8 +818,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 243,
-   "first_date": "2025-12-29",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-30",
+   "last_date": "2026-12-30",
    "benchmark": "^TWII",
    "invert": false,
    "fundamentals": true
@@ -830,8 +830,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 243,
-   "first_date": "2025-12-29",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-30",
+   "last_date": "2026-12-30",
    "benchmark": "^TWII",
    "invert": false,
    "fundamentals": true
@@ -842,8 +842,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 243,
-   "first_date": "2025-12-29",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-30",
+   "last_date": "2026-12-30",
    "benchmark": "^TWII",
    "invert": false,
    "fundamentals": true
@@ -854,8 +854,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 243,
-   "first_date": "2025-12-29",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-30",
+   "last_date": "2026-12-30",
    "benchmark": "^TWII",
    "invert": false,
    "fundamentals": true
@@ -866,8 +866,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 243,
-   "first_date": "2025-12-29",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-30",
+   "last_date": "2026-12-30",
    "benchmark": "^TWII",
    "invert": false,
    "fundamentals": true
@@ -878,8 +878,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 243,
-   "first_date": "2025-12-29",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-30",
+   "last_date": "2026-12-30",
    "benchmark": "^TWII",
    "invert": false,
    "fundamentals": true
@@ -890,8 +890,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 243,
-   "first_date": "2025-12-29",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-30",
+   "last_date": "2026-12-30",
    "benchmark": "^TWII",
    "invert": false,
    "fundamentals": true
@@ -902,8 +902,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 243,
-   "first_date": "2025-12-29",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-30",
+   "last_date": "2026-12-30",
    "benchmark": "^TWII",
    "invert": false,
    "fundamentals": true
@@ -914,8 +914,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 243,
-   "first_date": "2025-12-29",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-30",
+   "last_date": "2026-12-30",
    "benchmark": "^TWII",
    "invert": false,
    "fundamentals": true
@@ -926,8 +926,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 243,
-   "first_date": "2025-12-29",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-30",
+   "last_date": "2026-12-30",
    "benchmark": "^TWII",
    "invert": false,
    "fundamentals": true
@@ -938,8 +938,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 243,
-   "first_date": "2025-12-29",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-30",
+   "last_date": "2026-12-30",
    "benchmark": "^TWII",
    "invert": false,
    "fundamentals": true
@@ -950,8 +950,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 243,
-   "first_date": "2025-12-29",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-30",
+   "last_date": "2026-12-30",
    "benchmark": "^TWII",
    "invert": false,
    "fundamentals": true
@@ -962,8 +962,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 243,
-   "first_date": "2025-12-29",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-30",
+   "last_date": "2026-12-30",
    "benchmark": "^TWII",
    "invert": false,
    "fundamentals": true
@@ -974,8 +974,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 243,
-   "first_date": "2025-12-29",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-30",
+   "last_date": "2026-12-30",
    "benchmark": "^TWII",
    "invert": false,
    "fundamentals": true
@@ -986,8 +986,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 243,
-   "first_date": "2025-12-29",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-30",
+   "last_date": "2026-12-30",
    "benchmark": "^TWII",
    "invert": false,
    "fundamentals": true
@@ -998,8 +998,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 243,
-   "first_date": "2025-12-29",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-30",
+   "last_date": "2026-12-30",
    "benchmark": "^TWII",
    "invert": false,
    "fundamentals": true
@@ -1010,8 +1010,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 243,
-   "first_date": "2025-12-29",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-30",
+   "last_date": "2026-12-30",
    "benchmark": "^TWII",
    "invert": false,
    "fundamentals": true
@@ -1022,8 +1022,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 243,
-   "first_date": "2025-12-29",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-30",
+   "last_date": "2026-12-30",
    "benchmark": "^TWII",
    "invert": false,
    "fundamentals": true
@@ -1034,8 +1034,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 243,
-   "first_date": "2025-12-29",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-30",
+   "last_date": "2026-12-30",
    "benchmark": "^TWII",
    "invert": false,
    "fundamentals": true
@@ -1046,8 +1046,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 243,
-   "first_date": "2025-12-29",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-30",
+   "last_date": "2026-12-30",
    "benchmark": "^TWII",
    "invert": false,
    "fundamentals": true
@@ -1058,8 +1058,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 243,
-   "first_date": "2025-12-29",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-30",
+   "last_date": "2026-12-30",
    "benchmark": "^TWII",
    "invert": false,
    "fundamentals": true
@@ -1070,8 +1070,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 243,
-   "first_date": "2025-12-29",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-30",
+   "last_date": "2026-12-30",
    "benchmark": "^TWII",
    "invert": false,
    "fundamentals": true
@@ -1082,8 +1082,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 243,
-   "first_date": "2025-12-29",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-30",
+   "last_date": "2026-12-30",
    "benchmark": "^TWII",
    "invert": false,
    "fundamentals": true
@@ -1094,8 +1094,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 243,
-   "first_date": "2025-12-29",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-30",
+   "last_date": "2026-12-30",
    "benchmark": "^TWII",
    "invert": false,
    "fundamentals": true
@@ -1106,8 +1106,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 243,
-   "first_date": "2025-12-29",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-30",
+   "last_date": "2026-12-30",
    "benchmark": "^TWII",
    "invert": false,
    "fundamentals": true
@@ -1118,8 +1118,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 243,
-   "first_date": "2025-12-29",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-30",
+   "last_date": "2026-12-30",
    "benchmark": "^TWII",
    "invert": false,
    "fundamentals": true
@@ -1130,8 +1130,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 243,
-   "first_date": "2025-12-29",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-30",
+   "last_date": "2026-12-30",
    "benchmark": "^TWII",
    "invert": false,
    "fundamentals": true
@@ -1142,8 +1142,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 243,
-   "first_date": "2025-12-29",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-30",
+   "last_date": "2026-12-30",
    "benchmark": "^TWII",
    "invert": false,
    "fundamentals": true
@@ -1154,8 +1154,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 243,
-   "first_date": "2025-12-29",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-30",
+   "last_date": "2026-12-30",
    "benchmark": "^TWII",
    "invert": false,
    "fundamentals": true
@@ -1166,8 +1166,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 243,
-   "first_date": "2025-12-29",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-30",
+   "last_date": "2026-12-30",
    "benchmark": "^TWII",
    "invert": false,
    "fundamentals": true
@@ -1178,8 +1178,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 243,
-   "first_date": "2025-12-29",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-30",
+   "last_date": "2026-12-30",
    "benchmark": "^TWII",
    "invert": false,
    "fundamentals": true
@@ -1190,8 +1190,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 243,
-   "first_date": "2025-12-29",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-30",
+   "last_date": "2026-12-30",
    "benchmark": "^TWII",
    "invert": false,
    "fundamentals": true
@@ -1202,8 +1202,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 243,
-   "first_date": "2025-12-29",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-30",
+   "last_date": "2026-12-30",
    "benchmark": "^TWII",
    "invert": false,
    "fundamentals": true
@@ -1214,8 +1214,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 243,
-   "first_date": "2025-12-29",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-30",
+   "last_date": "2026-12-30",
    "benchmark": "^TWII",
    "invert": false,
    "fundamentals": true
@@ -1226,8 +1226,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 243,
-   "first_date": "2025-12-29",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-30",
+   "last_date": "2026-12-30",
    "benchmark": "^TWII",
    "invert": false,
    "fundamentals": true
@@ -1238,8 +1238,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 243,
-   "first_date": "2025-12-29",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-30",
+   "last_date": "2026-12-30",
    "benchmark": "^TWII",
    "invert": false,
    "fundamentals": true
@@ -1250,8 +1250,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 243,
-   "first_date": "2025-12-29",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-30",
+   "last_date": "2026-12-30",
    "benchmark": "^TWII",
    "invert": false,
    "fundamentals": true
@@ -1262,8 +1262,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 243,
-   "first_date": "2025-12-29",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-30",
+   "last_date": "2026-12-30",
    "benchmark": "^TWII",
    "invert": false,
    "fundamentals": true
@@ -1274,8 +1274,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 243,
-   "first_date": "2025-12-29",
-   "last_date": "2026-12-29",
+   "first_date": "2025-12-30",
+   "last_date": "2026-12-30",
    "benchmark": "^TWII",
    "invert": false,
    "fundamentals": true

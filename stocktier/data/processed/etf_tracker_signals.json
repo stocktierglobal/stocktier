@@ -1,7 +1,7 @@
 {
  "version": 1,
  "created_at": "2026-12-29T16:56:41+09:00",
- "updated_at": "2026-12-30T07:00:52+09:00",
+ "updated_at": "2026-12-30T14:46:57+09:00",
  "rules": {
   "entry": "v8 TrendFlow 등급 ETF(상장 120거래일 이상) · support_min <= close <= support_max (종가 기준, 관찰 시작가 = 해당 종가)",
   "win": "close >= upper reference (관찰 시작 종가 × 1.10, +10%)",
@@ -25,7 +25,7 @@
   "in": "2026-12-29",
   "jp": "2026-12-29",
   "kr": "2026-12-29",
-  "tw": "2026-12-29"
+  "tw": "2026-12-30"
  },
  "signals": [
   {
@@ -123,7 +123,7 @@
    "decimals": 2,
    "market_cap": null,
    "market_cap_usd": null,
-   "rank": 44,
+   "rank": 43,
    "entry_date": "2026-12-29",
    "entry_price": 4.36,
    "support_min": 4.36,
@@ -445,12 +445,12 @@
    "exit_price": 24.31,
    "horizon_days": 120,
    "status": "OPEN",
-   "last_price": 27.01,
-   "last_date": "2026-12-29",
-   "return_pct": 0.0,
-   "best_price": 27.01,
+   "last_price": 27.03,
+   "last_date": "2026-12-30",
+   "return_pct": 0.07,
+   "best_price": 27.03,
    "worst_price": 27.01,
-   "days_held": 0,
+   "days_held": 1,
    "exit_date": null,
    "exit_close": null,
    "exit_reason": null,
@@ -630,7 +630,7 @@
    "decimals": 2,
    "market_cap": null,
    "market_cap_usd": null,
-   "rank": 40,
+   "rank": 37,
    "entry_date": "2026-12-29",
    "entry_price": 68.97,
    "support_min": 68.57,
@@ -693,10 +693,10 @@
   }
  ],
  "last_run": {
-  "at": "2026-12-30T07:00:52+09:00",
-  "new": 1,
+  "at": "2026-12-30T14:46:57+09:00",
+  "new": 0,
   "new_by_grade": {
-   "S": 1,
+   "S": 0,
    "A": 0,
    "B": 0,
    "C": 0
