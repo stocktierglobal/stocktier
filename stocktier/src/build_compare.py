@@ -1265,8 +1265,16 @@ def validate(pair_rows, items_by_key):
     # 1) 데이터셋
     n_stock = sum(1 for it in items_by_key.values() if it["ty"] == "stock")
     n_etf = sum(1 for it in items_by_key.values() if it["ty"] == "etf")
-    add("데이터셋 compare_data.json (주식 643 + ETF 535 = 1,178종목)", n_stock == 643 and n_etf == 535,
-        f"주식 {n_stock} · ETF {n_etf} · 합계 {n_stock + n_etf} · {os.path.getsize(COMPARE_DATA_JSON) / 1024:.0f} KB")
+    # ETF 수는 일일 갱신 데이터의 실제 종목 수(상장폐지·데이터 누락으로 1~2개 변동 가능)
+    src_etf = 0
+    for fn in sorted(os.listdir(ETF_DATA)):
+        if fn.endswith("_latest.json"):
+            try:
+                src_etf += len((_load_json(os.path.join(ETF_DATA, fn)) or {}).get("stocks") or [])
+            except Exception:  # noqa: BLE001
+                pass
+    add("데이터셋 compare_data.json (주식 643 + ETF 전체 = 전 종목)", n_stock == 643 and n_etf == src_etf,
+        f"주식 {n_stock} · ETF {n_etf}(원본 {src_etf}) · 합계 {n_stock + n_etf} · {os.path.getsize(COMPARE_DATA_JSON) / 1024:.0f} KB")
 
     # 2) 정적 페이지 17 (한국 6쌍 + 미국 11쌍)
     n_kr = sum(1 for r in pair_rows if r["va"]["mk"] == "KR" and r["vb"]["mk"] == "KR")
