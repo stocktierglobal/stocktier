@@ -31,10 +31,10 @@ OUT = os.path.join(SITE, "_redirects")
 
 HEADER = """# StockTier Global — retired URL 301 map (Cloudflare Workers static assets `_redirects`)
 # Created 2026-12-31 for Search Console 404 remediation (GSC: /etf/us/GOVT/ · /etf/us/SCZ/).
-# Cause: 2026-12-29 reorganization retired 211 formerly live pages —
-#   · ETF universe pruned (US 250→120 · KR 100→60 · EU IWFQ.L)            → 171 ETF detail pages
-#   · US board ETF 29 moved to the ETF board (/etf/us/<T>/ or the US tab)  → 29 stock-board pages
-#   · static /compare/ VS pairs rotated                                    → 11 compare pages
+# Pages retired by the 2026-12-29 reorganization (and later universe changes):
+#   · retired ETF detail pages (universe pruned)          → /etf/?market=<mkt>
+#   · US board ETFs moved to the ETF board /us/<T>/       → /etf/us/<T>/ or /etf/?market=us
+#   · retired static /compare/ VS pairs                   → /compare/
 # Exact static rules only (no wildcards: _redirects applies before asset matching).
 # Regenerate after a universe change:  python3 stocktier/scripts/gen_redirects.py
 # Format: <source> <destination> [301]
@@ -103,6 +103,7 @@ def build_text():
         assert p not in live
         groups[key].append((p, dest))
     lines = [HEADER.rstrip("\n")]
+    lines.append(f"# retired paths: {len(gone)} (etf {len(groups['etf'])} · us {len(groups['us'])} · compare {len(groups['compare'])} · other {len(groups['other'])})")
     titles = {
         "etf": "# --- retired ETF detail pages → /etf/?market=<mkt> ---",
         "us": "# --- retired stock-board /us/<ETF>/ ---",
