@@ -47,12 +47,12 @@ html[lang="id"] main div[data-lang="en"] { display: none !important; }
 /* /about/ 2-minute intro video card */
 .about-video { width: 100%; max-width: 800px; margin: 14px auto 20px; padding: 12px 12px 9px; background: var(--panel); border: 1px solid var(--line); border-radius: 18px; box-shadow: 0 1px 2px rgba(0, 0, 0, .35), 0 14px 34px rgba(0, 0, 0, .18); }
 .about-video .av-head { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin: 1px 4px 9px; }
-.about-video .av-badge { display: inline-flex; align-items: center; gap: 5px; padding: 2px 9px; border-radius: 999px; border: 1px solid rgba(250, 204, 21, .38); background: rgba(250, 204, 21, .10); color: var(--brand); font-size: 10.5px; font-weight: 900; letter-spacing: .10em; line-height: 1.6; text-transform: uppercase; white-space: nowrap; }
-.about-video .av-title { margin: 0; color: var(--text-2); font-size: 13px; font-weight: 700; line-height: 1.5; }
+.about-video .av-badge { display: inline-flex; align-items: center; gap: 5px; padding: 2px 9px; border-radius: 999px; border: 1px solid rgba(250, 204, 21, .38); background: rgba(250, 204, 21, .10); color: var(--brand); font-size: 11px; font-weight: 900; letter-spacing: .10em; line-height: 1.6; text-transform: uppercase; white-space: nowrap; }
+.about-video .av-title { margin: 0; color: var(--text-2); font-size: 14px; font-weight: 700; line-height: 1.5; }
 .about-video .av-frame { position: relative; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 12px; border: 1px solid var(--line); background: #000; }
 .about-video .av-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; }
 .about-video .av-foot { display: flex; justify-content: flex-end; margin-top: 8px; }
-.about-video .av-foot a { display: inline-flex; align-items: center; gap: 4px; padding: 4px 11px; border-radius: 999px; border: 1px solid var(--line-strong); background: var(--panel-2); font-size: 12px; font-weight: 800; line-height: 1.5; text-decoration: none; }
+.about-video .av-foot a { display: inline-flex; align-items: center; gap: 4px; padding: 4px 11px; border-radius: 999px; border: 1px solid var(--line-strong); background: var(--panel-2); font-size: 13px; font-weight: 800; line-height: 1.5; text-decoration: none; }
 .about-video .av-foot a:hover { border-color: rgba(250, 204, 21, .55); background: var(--panel-3); text-decoration: none; }
 html[data-theme="light"] .about-video { box-shadow: 0 1px 2px rgba(72, 58, 32, .06), 0 14px 34px -20px rgba(72, 58, 32, .25); }
 html[data-theme="light"] .about-video .av-badge { color: #8A5A06; border-color: rgba(202, 158, 62, .42); background: rgba(250, 204, 21, .16); }
@@ -60,11 +60,11 @@ html[data-theme="light"] .about-video .av-foot a:hover { border-color: rgba(202,
 @media (max-width: 600px) {
   .about-video { margin: 10px auto 18px; padding: 9px 9px 7px; border-radius: 16px; }
   .about-video .av-head { margin: 1px 2px 8px; gap: 3px 7px; }
-  .about-video .av-badge { font-size: 9.5px; padding: 1px 8px; }
-  .about-video .av-title { font-size: 12px; }
+  .about-video .av-badge { font-size: 11px; padding: 1px 8px; }
+  .about-video .av-title { font-size: 13px; }
   .about-video .av-frame { border-radius: 10px; }
   .about-video .av-foot { margin-top: 6px; }
-  .about-video .av-foot a { font-size: 11.5px; padding: 3px 10px; }
+  .about-video .av-foot a { font-size: 12.5px; padding: 3px 10px; }
 }
 </style>
 <script src="../assets/site.js" defer></script>
@@ -97,12 +97,17 @@ html[data-theme="light"] .about-video .av-foot a:hover { border-color: rgba(202,
       </details>
     </nav>
     <div class="lang-switch" role="group" aria-label="Language">
-      <button type="button" data-set-lang="en" aria-pressed="true">EN</button>
-      <button type="button" data-set-lang="ko" aria-pressed="false">KO</button>
-      <button type="button" data-set-lang="ja" aria-pressed="false">JA</button>
-      <button type="button" data-set-lang="zh" aria-pressed="false">ZH</button>
-      <button type="button" class="hant-btn" data-set-hant="1" aria-pressed="false" title="繁體中文">繁</button>
-      <button type="button" data-set-lang="id" aria-pressed="false">ID</button>
+      <button type="button" data-set-lang="en" aria-pressed="true" aria-label="English">EN</button>
+      <button type="button" data-set-lang="ko" aria-pressed="false" aria-label="한국어">KO</button>
+      <details class="lang-more">
+        <summary class="lang-more-btn" aria-haspopup="true" aria-label="More languages" title="More languages"><span class="lm-code" aria-hidden="true">JA</span><span class="lm-caret" aria-hidden="true">▾</span></summary>
+        <div class="lang-more-menu" role="group" aria-label="More languages">
+          <button type="button" data-set-lang="ja" aria-pressed="false" aria-label="日本語"><span class="lm-abbr">JA</span><span class="lm-name">日本語</span></button>
+          <button type="button" data-set-lang="zh" aria-pressed="false" aria-label="简体中文"><span class="lm-abbr">ZH</span><span class="lm-name">简体中文</span></button>
+          <button type="button" class="hant-btn" data-set-hant="1" aria-pressed="false" aria-label="繁體中文" title="繁體中文"><span class="lm-abbr">繁</span><span class="lm-name">繁體中文</span></button>
+          <button type="button" data-set-lang="id" aria-pressed="false" aria-label="Bahasa Indonesia"><span class="lm-abbr">ID</span><span class="lm-name">Bahasa Indonesia</span></button>
+        </div>
+      </details>
     </div>
     <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch theme" title="Switch theme"><span class="tt-ico" aria-hidden="true">☀️</span></button>
   </div>

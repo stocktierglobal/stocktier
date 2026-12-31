@@ -3,7 +3,7 @@
 
 .etf-cmp-app .cmp-page { max-width: 1040px; margin: 0 auto; }
 .etf-cmp-app .cmp-hero-hub { padding-top: 8px; }
-.etf-cmp-app .cmp-hero .eyebrow { font-size: 10.5px; font-weight: 900; letter-spacing: .12em; color: var(--brand-text); margin-bottom: 3px; }
+.etf-cmp-app .cmp-hero .eyebrow { font-size: 11px; font-weight: 900; letter-spacing: .12em; color: var(--brand-text); margin-bottom: 3px; }
 .etf-cmp-app .cmp-hero h1 { margin: 2px 0 5px; font-size: clamp(22px, 4vw, 32px); font-weight: 900; letter-spacing: -.02em; line-height: 1.15; }
 .etf-cmp-app .cmp-hero .lead { margin: 0 0 4px; color: var(--text-2); }
 .etf-cmp-app .cmp-hero .meta-line { color: var(--faint); }

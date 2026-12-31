@@ -556,9 +556,16 @@ def header_html(active=None, spans=True):
     tr_live = (f'<a href="/etf/track-record/" class="tr-live"{tr_cur}><span class="ni" aria-hidden="true">🏆</span>{sp("nav_track")}'
                f'<span class="tr-live-badge" aria-hidden="true"><i></i>{tr_badge}</span></a>')
     vs_cur = ' aria-current="page"' if active == "compare" else ""
+    lang_names = {"en": "English", "ko": "한국어", "ja": "日本語", "zh": "简体中文", "id": "Bahasa Indonesia"}
     lang_btns = "".join(
-        f'<button type="button" data-set-lang="{lg}" aria-pressed="{"true" if lg == "en" else "false"}">{lg.upper()}</button>'
-        for lg in ("en", "ko", "ja", "zh", "id"))
+        f'<button type="button" data-set-lang="{lg}" aria-pressed="{"true" if lg == "en" else "false"}" aria-label="{lang_names[lg]}">{lg.upper()}</button>'
+        for lg in ("en", "ko"))
+    lang_more = "".join(
+        f'<button type="button" data-set-lang="{lg}" aria-pressed="false" aria-label="{lang_names[lg]}"><span class="lm-abbr">{lg.upper()}</span><span class="lm-name">{lang_names[lg]}</span></button>'
+        for lg in ("ja", "zh", "id"))
+    lang_btns += ('<details class="lang-more"><summary class="lang-more-btn" aria-haspopup="true" aria-label="More languages" title="More languages">'
+                  '<span class="lm-code" aria-hidden="true">JA</span><span class="lm-caret" aria-hidden="true">▾</span></summary>'
+                  f'<div class="lang-more-menu" role="group" aria-label="More languages">{lang_more}</div></details>')
     more_items = [
         ("/etf/calculator/", "nav_calc", "calc"),
         ("/etf/methodology/", "nav_method", "method"),

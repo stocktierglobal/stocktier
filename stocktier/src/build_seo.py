@@ -605,12 +605,17 @@ def header_html(prefix, active=None):
       </details>
     </nav>
     <div class="lang-switch" role="group" aria-label="Language">
-      <button type="button" data-set-lang="en" aria-pressed="true">EN</button>
-      <button type="button" data-set-lang="ko" aria-pressed="false">KO</button>
-      <button type="button" data-set-lang="ja" aria-pressed="false">JA</button>
-      <button type="button" data-set-lang="zh" aria-pressed="false">ZH</button>
-      <button type="button" class="hant-btn" data-set-hant="1" aria-pressed="false" title="繁體中文">繁</button>
-      <button type="button" data-set-lang="id" aria-pressed="false">ID</button>
+      <button type="button" data-set-lang="en" aria-pressed="true" aria-label="English">EN</button>
+      <button type="button" data-set-lang="ko" aria-pressed="false" aria-label="한국어">KO</button>
+      <details class="lang-more">
+        <summary class="lang-more-btn" aria-haspopup="true" aria-label="More languages" title="More languages"><span class="lm-code" aria-hidden="true">JA</span><span class="lm-caret" aria-hidden="true">▾</span></summary>
+        <div class="lang-more-menu" role="group" aria-label="More languages">
+          <button type="button" data-set-lang="ja" aria-pressed="false" aria-label="日本語"><span class="lm-abbr">JA</span><span class="lm-name">日本語</span></button>
+          <button type="button" data-set-lang="zh" aria-pressed="false" aria-label="简体中文"><span class="lm-abbr">ZH</span><span class="lm-name">简体中文</span></button>
+          <button type="button" class="hant-btn" data-set-hant="1" aria-pressed="false" aria-label="繁體中文" title="繁體中文"><span class="lm-abbr">繁</span><span class="lm-name">繁體中文</span></button>
+          <button type="button" data-set-lang="id" aria-pressed="false" aria-label="Bahasa Indonesia"><span class="lm-abbr">ID</span><span class="lm-name">Bahasa Indonesia</span></button>
+        </div>
+      </details>
     </div>
     <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch theme" title="Switch theme"><span class="tt-ico" aria-hidden="true">☀️</span></button>
   </div>

@@ -1349,23 +1349,46 @@
       cs.appendChild(b);
     });
     var ls = $('langSwitch'); ls.innerHTML = '';
-    LANGS.forEach(function (lg) {
+    /* EN · KO 직접 노출 + 나머지 언어(JA · ZH · 繁 · ID)는 ▾ 드롭다운 안으로 접는다 */
+    ['en', 'ko'].forEach(function (lg) {
       var b = document.createElement('button'); b.type = 'button'; b.textContent = lg.toUpperCase();
+      b.setAttribute('data-set-lang', lg);
       b.setAttribute('aria-pressed', state.lang === lg ? 'true' : 'false');
       b.setAttribute('aria-label', LANG_NAME[lg] || lg);
       b.title = LANG_NAME[lg] || lg;
       b.addEventListener('click', function () { setLang(lg); });
       ls.appendChild(b);
     });
+    var more = document.createElement('details'); more.className = 'lang-more';
+    var moreActive = state.lang !== 'en' && state.lang !== 'ko';
+    if (moreActive) more.classList.add('active');
+    var sm = document.createElement('summary'); sm.className = 'lang-more-btn'; sm.setAttribute('aria-haspopup', 'true');
+    sm.setAttribute('aria-label', 'More languages'); sm.title = 'More languages';
+    sm.innerHTML = '<span class="lm-code" aria-hidden="true">' + (moreActive ? state.lang.toUpperCase() : 'JA') + '</span><span class="lm-caret" aria-hidden="true">▾</span>';
+    more.appendChild(sm);
+    var lmenu = document.createElement('div'); lmenu.className = 'lang-more-menu'; lmenu.setAttribute('role', 'group'); lmenu.setAttribute('aria-label', 'More languages');
+    ['ja', 'zh', 'id'].forEach(function (lg) {
+      var b = document.createElement('button'); b.type = 'button';
+      b.innerHTML = '<span class="lm-abbr">' + lg.toUpperCase() + '</span><span class="lm-name">' + esc(LANG_NAME[lg] || lg) + '</span>';
+      b.setAttribute('data-set-lang', lg);
+      b.setAttribute('aria-pressed', state.lang === lg ? 'true' : 'false');
+      b.setAttribute('aria-label', LANG_NAME[lg] || lg);
+      b.title = LANG_NAME[lg] || lg;
+      b.addEventListener('click', function () { more.removeAttribute('open'); setLang(lg); });
+      lmenu.appendChild(b);
+    });
     if (state.lang === 'zh') {
       var hb = document.createElement('button');
-      hb.type = 'button'; hb.className = 'hant-btn'; hb.textContent = '繁';
+      hb.type = 'button'; hb.className = 'hant-btn';
+      hb.innerHTML = '<span class="lm-abbr">繁</span><span class="lm-name">繁體中文</span>';
+      hb.setAttribute('data-set-hant', '1');
       hb.setAttribute('aria-pressed', useHant() ? 'true' : 'false');
       hb.setAttribute('aria-label', '繁體中文'); hb.title = '繁體中文';
-      hb.style.cssText = 'min-width:30px;padding:0 5px;font-size:11px;font-weight:800;color:' + (useHant() ? 'var(--brand-ink)' : 'var(--quiet)') + ';background:' + (useHant() ? 'var(--brand)' : 'transparent') + ';border-radius:999px;height:26px;';
-      hb.addEventListener('click', function () { toggleHant(); });
-      ls.appendChild(hb);
+      hb.addEventListener('click', function () { more.removeAttribute('open'); toggleHant(); });
+      lmenu.appendChild(hb);
     }
+    more.appendChild(lmenu);
+    ls.appendChild(more);
     var m = curMeta(); var ix = (MKTS[state.country] || {}).indices || [];
     var sub = $('brandSub');
     if (sub && m.base_date) sub.textContent = 'stocktierglobal.com · ' + (state.lang === 'en' ? (US_MONTHS[Number(String(m.base_date).slice(5, 7)) - 1] + ' ' + Number(String(m.base_date).slice(8, 10))) : String(m.base_date).slice(5)) + ' ' + t('close_word');
@@ -5023,9 +5046,9 @@
       $('basisModal').querySelector('.sheet').scrollTop = 0;
     });
     document.addEventListener('click', function (e) {
-      /* More ▾ 드롭다운 — 바깥 클릭 시 닫기 */
-      var nmOpen = document.querySelectorAll('.nav-more[open]');
-      if (nmOpen.length && !(e.target.closest && e.target.closest('.nav-more'))) {
+      /* More ▾ · 언어 ▾ 드롭다운 — 바깥 클릭 시 닫기 */
+      var nmOpen = document.querySelectorAll('.nav-more[open], .lang-more[open]');
+      if (nmOpen.length && !(e.target.closest && e.target.closest('.nav-more, .lang-more'))) {
         for (var nm = 0; nm < nmOpen.length; nm++) nmOpen[nm].removeAttribute('open');
       }
       var btn = e.target.closest ? e.target.closest('[data-close]') : null;
@@ -5089,6 +5112,15 @@
         if (card && !(e.target.closest && e.target.closest('.tile-star, .srow-star'))) { e.preventDefault(); openDetail(card.getAttribute('data-mk'), card.getAttribute('data-ticker'), false); return; }
       }
       if (e.key !== 'Escape') return;
+      var lmOpen = document.querySelectorAll('.lang-more[open]');
+      if (lmOpen.length) {
+        for (var lmi = 0; lmi < lmOpen.length; lmi++) {
+          lmOpen[lmi].removeAttribute('open');
+          var lms = lmOpen[lmi].querySelector('summary');
+          if (lms) { try { lms.focus(); } catch (eF) {} }
+        }
+        return;
+      }
       if (!$('infoModal').hidden) { hideModal('infoModal'); return; }
       if (!$('loginModal').hidden) { hideModal('loginModal'); comm.pending = null; return; }
       if (!$('basisModal').hidden) { hideModal('basisModal'); return; }

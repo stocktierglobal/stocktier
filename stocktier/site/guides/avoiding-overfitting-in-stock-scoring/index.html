@@ -59,30 +59,30 @@ html[lang="id"] .guide-en[data-lang="en"] { display: block !important; }
 html[lang="ja"] .g-note[data-lang="ja"],
 html[lang="zh"] .g-note[data-lang="zh"],
 html[lang="id"] .g-note[data-lang="id"] { display: block; }
-.g-note { display: none; margin: 0 0 14px; padding: 9px 12px; border-radius: 11px; border: 1px solid rgba(120,180,255,.28); background: rgba(96,165,250,.09); color: #C7DEFF; font-size: 12.5px; line-height: 1.5; }
+.g-note { display: none; margin: 0 0 14px; padding: 9px 12px; border-radius: 11px; border: 1px solid rgba(120,180,255,.28); background: rgba(96,165,250,.09); color: #C7DEFF; font-size: 13.5px; line-height: 1.5; }
 .guide-body h2 { font-size: clamp(19px, 3vw, 24px); }
 .guide-body h3 { color: var(--brand); }
 .guide-body p, .guide-body li { font-size: 15.5px; line-height: 1.78; }
 .guide-body ul, .guide-body ol { margin-bottom: 14px; }
-.guide-body .callout { font-size: 14px; }
-.guide-body blockquote { margin: 14px 0; padding: 10px 14px; border-left: 3px solid var(--brand); background: var(--panel); border-radius: 0 12px 12px 0; color: var(--text-2); font-size: 14.5px; }
+.guide-body .callout { font-size: 15px; }
+.guide-body blockquote { margin: 14px 0; padding: 10px 14px; border-left: 3px solid var(--brand); background: var(--panel); border-radius: 0 12px 12px 0; color: var(--text-2); font-size: 15.5px; }
 .guide-body hr { margin: 26px 0; }
 .guide-hub { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 16px; }
 @media (max-width: 640px) { .guide-hub { grid-template-columns: 1fr; } }
 .gcard { display: flex; flex-direction: column; gap: 6px; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 15px 16px 14px; text-decoration: none; color: inherit; transition: border-color .12s, transform .08s; }
 .gcard:hover { border-color: rgba(250, 204, 21, .55); text-decoration: none; transform: translateY(-1px); }
-.gcard .g-eyebrow { font-size: 10.5px; font-weight: 800; letter-spacing: .12em; color: var(--brand); text-transform: uppercase; }
+.gcard .g-eyebrow { font-size: 11px; font-weight: 800; letter-spacing: .12em; color: var(--brand); text-transform: uppercase; }
 .gcard .g-title { font-size: 16.5px; font-weight: 900; line-height: 1.35; color: var(--text); }
-.gcard .g-ex { font-size: 13px; color: var(--quiet); line-height: 1.6; }
-.gcard .g-meta { margin-top: auto; font-size: 11.5px; color: var(--faint); }
+.gcard .g-ex { font-size: 14px; color: var(--quiet); line-height: 1.6; }
+.gcard .g-meta { margin-top: auto; font-size: 12.5px; color: var(--faint); }
 .rel-guides { display: grid; gap: 8px; margin-top: 10px; }
-.rel-guides a { display: block; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 11px 13px; text-decoration: none; color: var(--text); font-weight: 800; font-size: 14px; line-height: 1.45; }
+.rel-guides a { display: block; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 11px 13px; text-decoration: none; color: var(--text); font-weight: 800; font-size: 15px; line-height: 1.45; }
 .rel-guides a:hover { border-color: rgba(250, 204, 21, .55); }
-.rel-guides a small { display: block; margin-top: 2px; font-size: 11.5px; font-weight: 600; color: var(--faint); }
+.rel-guides a small { display: block; margin-top: 2px; font-size: 12.5px; font-weight: 600; color: var(--faint); }
 .profile-box { display: grid; gap: 8px; margin-top: 4px; }
 .profile-row { background: var(--panel); border: 1px solid var(--line); border-radius: 13px; padding: 12px 14px; }
-.profile-row .pr-k { display: block; font-size: 11px; font-weight: 800; letter-spacing: .08em; color: var(--brand); text-transform: uppercase; margin-bottom: 4px; }
-.profile-row .pr-t { font-size: 14px; line-height: 1.68; color: var(--text-2); margin: 0; }
+.profile-row .pr-k { display: block; font-size: 12px; font-weight: 800; letter-spacing: .08em; color: var(--brand); text-transform: uppercase; margin-bottom: 4px; }
+.profile-row .pr-t { font-size: 15px; line-height: 1.68; color: var(--text-2); margin: 0; }
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Out-of-Sample Testing Explained: Guarding Against Curve-Fitting in Stock Models", "description": "What curve-fitting is, how StockTier Global freezes training statistics and percentile cut-offs, why look-ahead bias and data snooping creep in, and a checklist for judging any quant score.", "inLanguage": ["en", "ko"], "datePublished": "2026-12-28", "dateModified": "2026-12-29", "author": {"@type": "Organization", "name": "StockTier Global", "url": "https://stocktierglobal.com/about/"}, "publisher": {"@type": "Organization", "name": "StockTier Global", "url": "https://stocktierglobal.com/", "logo": {"@type": "ImageObject", "url": "https://stocktierglobal.com/favicon-512x512.png"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://stocktierglobal.com/guides/avoiding-overfitting-in-stock-scoring/"}, "about": {"@type": "Thing", "name": "Out-of-sample testing and curve-fitting"}, "isPartOf": {"@type": "CollectionPage", "name": "StockTier Global Guides", "url": "https://stocktierglobal.com/guides/"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "StockTier Global", "item": "https://stocktierglobal.com/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://stocktierglobal.com/guides/"}, {"@type": "ListItem", "position": 3, "name": "Out-of-Sample Testing Explained: Guarding Against Curve-Fitting in Stock Models", "item": "https://stocktierglobal.com/guides/avoiding-overfitting-in-stock-scoring/"}]}</script>
 <meta name="st-i18n" content="/data/i18n/guides-avoiding-overfitting-in-stock-scoring.json">
@@ -113,12 +113,17 @@ html[lang="id"] .g-note[data-lang="id"] { display: block; }
       </details>
     </nav>
     <div class="lang-switch" role="group" aria-label="Language">
-      <button type="button" data-set-lang="en" aria-pressed="true">EN</button>
-      <button type="button" data-set-lang="ko" aria-pressed="false">KO</button>
-      <button type="button" data-set-lang="ja" aria-pressed="false">JA</button>
-      <button type="button" data-set-lang="zh" aria-pressed="false">ZH</button>
-      <button type="button" class="hant-btn" data-set-hant="1" aria-pressed="false" title="繁體中文">繁</button>
-      <button type="button" data-set-lang="id" aria-pressed="false">ID</button>
+      <button type="button" data-set-lang="en" aria-pressed="true" aria-label="English">EN</button>
+      <button type="button" data-set-lang="ko" aria-pressed="false" aria-label="한국어">KO</button>
+      <details class="lang-more">
+        <summary class="lang-more-btn" aria-haspopup="true" aria-label="More languages" title="More languages"><span class="lm-code" aria-hidden="true">JA</span><span class="lm-caret" aria-hidden="true">▾</span></summary>
+        <div class="lang-more-menu" role="group" aria-label="More languages">
+          <button type="button" data-set-lang="ja" aria-pressed="false" aria-label="日本語"><span class="lm-abbr">JA</span><span class="lm-name">日本語</span></button>
+          <button type="button" data-set-lang="zh" aria-pressed="false" aria-label="简体中文"><span class="lm-abbr">ZH</span><span class="lm-name">简体中文</span></button>
+          <button type="button" class="hant-btn" data-set-hant="1" aria-pressed="false" aria-label="繁體中文" title="繁體中文"><span class="lm-abbr">繁</span><span class="lm-name">繁體中文</span></button>
+          <button type="button" data-set-lang="id" aria-pressed="false" aria-label="Bahasa Indonesia"><span class="lm-abbr">ID</span><span class="lm-name">Bahasa Indonesia</span></button>
+        </div>
+      </details>
     </div>
     <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch theme" title="Switch theme"><span class="tt-ico" aria-hidden="true">☀️</span></button>
   </div>
@@ -207,7 +212,7 @@ html[lang="id"] .g-note[data-lang="id"] { display: block; }
       <a class="btn ghost" href="../../track-record/"><span data-i18n="28">Public Track Record</span></a>
     </div>
   </div>
-  <p class="quiet" style="font-size:12.5px;margin-top:18px">
+  <p class="quiet" style="font-size:13.5px;margin-top:18px">
     <a href="../why-60-day-expiry-matters/">← Time Stops in Quantitative Studies: Why a 60-Trading-Day Horizon Matters</a> · <a href="../how-to-read-quant-tiers/">How to Read S, A, B, and C Quant Tiers (Why C Grades Are the Baseline) →</a>
   </p>
 </main>

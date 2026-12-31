@@ -746,6 +746,7 @@
     document.querySelectorAll('.lang-switch button').forEach(function (b) {
       b.setAttribute('aria-pressed', b.getAttribute('data-set-lang') === lang ? 'true' : 'false');
     });
+    syncLangMore(lang);
     applyI18n(lang);
     if (!board) return;
     if (lang !== 'ko') activeTab = 'us';
@@ -765,6 +766,37 @@
     renderArchive(lang);
     renderVisitors(lang);
   }
+
+  /* 언어 ▾ 드롭다운(JA·ZH·ID) — 현재 언어가 안에 있으면 ▾ 버튼에 코드(JA 등)를 표시하고 닫는다 */
+  function syncLangMore(lang) {
+    var mores = document.querySelectorAll('.lang-switch .lang-more');
+    for (var i = 0; i < mores.length; i++) {
+      var hit = null, bs = mores[i].querySelectorAll('[data-set-lang]');
+      for (var j = 0; j < bs.length; j++) { if (bs[j].getAttribute('data-set-lang') === lang) hit = lang; }
+      if (hit) {
+        mores[i].classList.add('active');
+        var c = mores[i].querySelector('.lm-code');
+        if (c) c.textContent = hit.toUpperCase();
+      } else { mores[i].classList.remove('active'); }
+      mores[i].removeAttribute('open');
+    }
+  }
+  /* 언어 ▾ 드롭다운 — 바깥 클릭·ESC 닫기 */
+  document.addEventListener('click', function (e) {
+    var open = document.querySelectorAll('.lang-more[open]');
+    if (!open.length) return;
+    if (e.target.closest && e.target.closest('.lang-more')) return;
+    for (var i = 0; i < open.length; i++) open[i].removeAttribute('open');
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape' && e.key !== 'Esc') return;
+    var open = document.querySelectorAll('.lang-more[open]');
+    for (var i = 0; i < open.length; i++) {
+      open[i].removeAttribute('open');
+      var s = open[i].querySelector('summary');
+      if (s) { try { s.focus(); } catch (err) {} }
+    }
+  });
 
   function setLang(lang, persist) {
     if (!LANGS.includes(lang)) lang = 'en';

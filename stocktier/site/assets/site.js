@@ -327,6 +327,20 @@
     }
     i18nLoading.then(function () { if (i18nPack && Object.keys(i18nPack).length) applyI18nPack(); });
   }
+  /* 언어 ▾ 드롭다운(JA·ZH·繁·ID) — 현재 언어가 안에 있으면 ▾ 버튼에 코드(JA 등)를 표시하고 닫는다 */
+  function syncLangMore(l) {
+    var mores = document.querySelectorAll('.lang-switch .lang-more');
+    for (var i = 0; i < mores.length; i++) {
+      var hit = null, bs = mores[i].querySelectorAll('[data-set-lang]');
+      for (var j = 0; j < bs.length; j++) { if (bs[j].getAttribute('data-set-lang') === l) hit = l; }
+      if (hit) {
+        mores[i].classList.add('active');
+        var c = mores[i].querySelector('.lm-code');
+        if (c) c.textContent = hit.toUpperCase();
+      } else { mores[i].classList.remove('active'); }
+      mores[i].removeAttribute('open');
+    }
+  }
   function setLang(lang, hantParam, persist) {
     var l = norm(String(lang || '').toLowerCase());
     document.documentElement.lang = l;
@@ -346,6 +360,7 @@
     for (var i = 0; i < btns.length; i++) {
       btns[i].setAttribute('aria-pressed', btns[i].getAttribute('data-set-lang') === l ? 'true' : 'false');
     }
+    syncLangMore(l);
     syncAppLinks(l, hantOn);
     syncLocalLinks(l, hantOn);
     syncAriaLabels();
@@ -411,12 +426,22 @@
     var b = e.target.closest ? e.target.closest('[data-theme-toggle]') : null;
     if (b) { applyTheme(curTheme() === 'dark' ? 'light' : 'dark', true); return; }
   });
-  /* More ▾ 드롭다운 — 바깥 클릭 시 닫기 (열기/닫기는 <details> 기본 동작) */
+  /* More ▾ · 언어 ▾ 드롭다운 — 바깥 클릭 시 닫기 (열기/닫기는 <details> 기본 동작) */
   document.addEventListener('click', function (e) {
-    var open = document.querySelectorAll('.nav-more[open]');
+    var open = document.querySelectorAll('.nav-more[open], .lang-more[open]');
     if (!open.length) return;
-    if (e.target.closest && e.target.closest('.nav-more')) return;
+    if (e.target.closest && e.target.closest('.nav-more, .lang-more')) return;
     for (var i = 0; i < open.length; i++) open[i].removeAttribute('open');
+  });
+  /* 언어 ▾ 드롭다운 — ESC 닫기 */
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape' && e.key !== 'Esc') return;
+    var open = document.querySelectorAll('.lang-more[open]');
+    for (var i = 0; i < open.length; i++) {
+      open[i].removeAttribute('open');
+      var s = open[i].querySelector('summary');
+      if (s) { try { s.focus(); } catch (err) {} }
+    }
   });
   syncThemeUi();
 })();

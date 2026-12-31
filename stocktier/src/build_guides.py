@@ -80,30 +80,30 @@ html[lang="id"] .guide-en[data-lang="en"] { display: block !important; }
 html[lang="ja"] .g-note[data-lang="ja"],
 html[lang="zh"] .g-note[data-lang="zh"],
 html[lang="id"] .g-note[data-lang="id"] { display: block; }
-.g-note { display: none; margin: 0 0 14px; padding: 9px 12px; border-radius: 11px; border: 1px solid rgba(120,180,255,.28); background: rgba(96,165,250,.09); color: #C7DEFF; font-size: 12.5px; line-height: 1.5; }
+.g-note { display: none; margin: 0 0 14px; padding: 9px 12px; border-radius: 11px; border: 1px solid rgba(120,180,255,.28); background: rgba(96,165,250,.09); color: #C7DEFF; font-size: 13.5px; line-height: 1.5; }
 .guide-body h2 { font-size: clamp(19px, 3vw, 24px); }
 .guide-body h3 { color: var(--brand); }
 .guide-body p, .guide-body li { font-size: 15.5px; line-height: 1.78; }
 .guide-body ul, .guide-body ol { margin-bottom: 14px; }
-.guide-body .callout { font-size: 14px; }
-.guide-body blockquote { margin: 14px 0; padding: 10px 14px; border-left: 3px solid var(--brand); background: var(--panel); border-radius: 0 12px 12px 0; color: var(--text-2); font-size: 14.5px; }
+.guide-body .callout { font-size: 15px; }
+.guide-body blockquote { margin: 14px 0; padding: 10px 14px; border-left: 3px solid var(--brand); background: var(--panel); border-radius: 0 12px 12px 0; color: var(--text-2); font-size: 15.5px; }
 .guide-body hr { margin: 26px 0; }
 .guide-hub { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 16px; }
 @media (max-width: 640px) { .guide-hub { grid-template-columns: 1fr; } }
 .gcard { display: flex; flex-direction: column; gap: 6px; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 15px 16px 14px; text-decoration: none; color: inherit; transition: border-color .12s, transform .08s; }
 .gcard:hover { border-color: rgba(250, 204, 21, .55); text-decoration: none; transform: translateY(-1px); }
-.gcard .g-eyebrow { font-size: 10.5px; font-weight: 800; letter-spacing: .12em; color: var(--brand); text-transform: uppercase; }
+.gcard .g-eyebrow { font-size: 11px; font-weight: 800; letter-spacing: .12em; color: var(--brand); text-transform: uppercase; }
 .gcard .g-title { font-size: 16.5px; font-weight: 900; line-height: 1.35; color: var(--text); }
-.gcard .g-ex { font-size: 13px; color: var(--quiet); line-height: 1.6; }
-.gcard .g-meta { margin-top: auto; font-size: 11.5px; color: var(--faint); }
+.gcard .g-ex { font-size: 14px; color: var(--quiet); line-height: 1.6; }
+.gcard .g-meta { margin-top: auto; font-size: 12.5px; color: var(--faint); }
 .rel-guides { display: grid; gap: 8px; margin-top: 10px; }
-.rel-guides a { display: block; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 11px 13px; text-decoration: none; color: var(--text); font-weight: 800; font-size: 14px; line-height: 1.45; }
+.rel-guides a { display: block; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 11px 13px; text-decoration: none; color: var(--text); font-weight: 800; font-size: 15px; line-height: 1.45; }
 .rel-guides a:hover { border-color: rgba(250, 204, 21, .55); }
-.rel-guides a small { display: block; margin-top: 2px; font-size: 11.5px; font-weight: 600; color: var(--faint); }
+.rel-guides a small { display: block; margin-top: 2px; font-size: 12.5px; font-weight: 600; color: var(--faint); }
 .profile-box { display: grid; gap: 8px; margin-top: 4px; }
 .profile-row { background: var(--panel); border: 1px solid var(--line); border-radius: 13px; padding: 12px 14px; }
-.profile-row .pr-k { display: block; font-size: 11px; font-weight: 800; letter-spacing: .08em; color: var(--brand); text-transform: uppercase; margin-bottom: 4px; }
-.profile-row .pr-t { font-size: 14px; line-height: 1.68; color: var(--text-2); margin: 0; }
+.profile-row .pr-k { display: block; font-size: 12px; font-weight: 800; letter-spacing: .08em; color: var(--brand); text-transform: uppercase; margin-bottom: 4px; }
+.profile-row .pr-t { font-size: 15px; line-height: 1.68; color: var(--text-2); margin: 0; }
 </style>"""
 
 
@@ -256,7 +256,7 @@ def article_page(g, index):
       <a class="btn ghost" href="../../track-record/">{''.join(f'<span data-lang="{lg}">{esc(ui[lg]["track"])}</span>' for lg in LANGS4)}</a>
     </div>
   </div>
-  <p class="quiet" style="font-size:12.5px;margin-top:18px">
+  <p class="quiet" style="font-size:13.5px;margin-top:18px">
     <a href="../{esc(prev_g["slug"])}/">← {esc(prev_g["title_en"])}</a> · <a href="../{esc(next_g["slug"])}/">{esc(next_g["title_en"])} →</a>
   </p>
 </main>
