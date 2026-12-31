@@ -65,19 +65,19 @@
    "currency": "EUR",
    "instrumentType": "EQUITY",
    "longName": "ASML Holding N.V.",
-   "bars": 256,
-   "first": "20251230",
-   "last": "20261229",
-   "price": 1294.6
+   "bars": 257,
+   "first": "20251231",
+   "last": "20261231",
+   "price": 1290.2
   },
   "SAP.DE": {
    "exchange": "XETRA",
    "currency": "EUR",
    "instrumentType": "EQUITY",
    "longName": "SAP SE",
-   "bars": 254,
+   "bars": 255,
    "first": "20251230",
-   "last": "20261229",
+   "last": "20261230",
    "price": 195.5
   },
   "SIE.DE": {
@@ -85,9 +85,9 @@
    "currency": "EUR",
    "instrumentType": "EQUITY",
    "longName": "Siemens Aktiengesellschaft",
-   "bars": 254,
+   "bars": 255,
    "first": "20251230",
-   "last": "20261229",
+   "last": "20261230",
    "price": 266.65
   },
   "SU.PA": {
@@ -95,39 +95,39 @@
    "currency": "EUR",
    "instrumentType": "EQUITY",
    "longName": "Schneider Electric S.E.",
-   "bars": 256,
-   "first": "20251230",
-   "last": "20261229",
-   "price": 237.55
+   "bars": 257,
+   "first": "20251231",
+   "last": "20261231",
+   "price": 237.75
   },
   "AIR.PA": {
    "exchange": "Paris",
    "currency": "EUR",
    "instrumentType": "EQUITY",
    "longName": "Airbus SE",
-   "bars": 256,
-   "first": "20251230",
-   "last": "20261229",
-   "price": 209.55
+   "bars": 257,
+   "first": "20251231",
+   "last": "20261231",
+   "price": 209.45
   },
   "SAF.PA": {
    "exchange": "Paris",
    "currency": "EUR",
    "instrumentType": "EQUITY",
    "longName": "Safran SA",
-   "bars": 256,
-   "first": "20251230",
-   "last": "20261229",
-   "price": 330.7
+   "bars": 257,
+   "first": "20251231",
+   "last": "20261231",
+   "price": 328.7
   },
   "RHM.DE": {
    "exchange": "XETRA",
    "currency": "EUR",
    "instrumentType": "EQUITY",
    "longName": "Rheinmetall AG",
-   "bars": 254,
+   "bars": 255,
    "first": "20251230",
-   "last": "20261229",
+   "last": "20261230",
    "price": 863.0
   },
   "IFX.DE": {
@@ -135,9 +135,9 @@
    "currency": "EUR",
    "instrumentType": "EQUITY",
    "longName": "Infineon Technologies AG",
-   "bars": 254,
+   "bars": 255,
    "first": "20251230",
-   "last": "20261229",
+   "last": "20261230",
    "price": 49.435
   },
   "ABBN.SW": {
@@ -145,9 +145,9 @@
    "currency": "CHF",
    "instrumentType": "EQUITY",
    "longName": "ABB Ltd",
-   "bars": 251,
+   "bars": 252,
    "first": "20251230",
-   "last": "20261229",
+   "last": "20261230",
    "price": 70.52
   },
   "ENR.DE": {
@@ -155,9 +155,9 @@
    "currency": "EUR",
    "instrumentType": "EQUITY",
    "longName": "Siemens Energy AG",
-   "bars": 254,
+   "bars": 255,
    "first": "20251230",
-   "last": "20261229",
+   "last": "20261230",
    "price": 139.96
   },
   "RR.L": {
@@ -166,118 +166,118 @@
    "instrumentType": "EQUITY",
    "longName": "Rolls-Royce Holdings plc",
    "bars": 254,
-   "first": "20251230",
-   "last": "20261230",
-   "price": 1496.6
+   "first": "20251231",
+   "last": "20261231",
+   "price": 1478.0
   },
   "MC.PA": {
    "exchange": "Paris",
    "currency": "EUR",
    "instrumentType": "EQUITY",
    "longName": "LVMH Moët Hennessy - Louis Vuitton, Société Européenne",
-   "bars": 256,
-   "first": "20251230",
-   "last": "20261229",
-   "price": 370.75
+   "bars": 257,
+   "first": "20251231",
+   "last": "20261231",
+   "price": 367.45
   },
   "OR.PA": {
    "exchange": "Paris",
    "currency": "EUR",
    "instrumentType": "EQUITY",
    "longName": "L'Oréal S.A.",
-   "bars": 256,
-   "first": "20251230",
-   "last": "20261229",
-   "price": 453.5
+   "bars": 257,
+   "first": "20251231",
+   "last": "20261231",
+   "price": 452.5
   },
   "RMS.PA": {
    "exchange": "Paris",
    "currency": "EUR",
    "instrumentType": "EQUITY",
    "longName": "Hermès International Société en commandite par actions",
-   "bars": 256,
-   "first": "20251230",
-   "last": "20261229",
-   "price": 1200.5
+   "bars": 257,
+   "first": "20251231",
+   "last": "20261231",
+   "price": 1193.5
   },
   "EL.PA": {
    "exchange": "Paris",
    "currency": "EUR",
    "instrumentType": "EQUITY",
    "longName": "EssilorLuxottica Société anonyme",
-   "bars": 256,
-   "first": "20251230",
-   "last": "20261229",
-   "price": 157.65
+   "bars": 257,
+   "first": "20251231",
+   "last": "20261231",
+   "price": 156.85
   },
   "BN.PA": {
    "exchange": "Paris",
    "currency": "EUR",
    "instrumentType": "EQUITY",
    "longName": "Danone S.A.",
-   "bars": 256,
-   "first": "20251230",
-   "last": "20261229",
-   "price": 66.44
+   "bars": 257,
+   "first": "20251231",
+   "last": "20261231",
+   "price": 66.26
   },
   "HEIA.AS": {
    "exchange": "Amsterdam",
    "currency": "EUR",
    "instrumentType": "EQUITY",
    "longName": "Heineken N.V.",
-   "bars": 256,
-   "first": "20251230",
-   "last": "20261229",
-   "price": 81.74
+   "bars": 257,
+   "first": "20251231",
+   "last": "20261231",
+   "price": 81.78
   },
   "AD.AS": {
    "exchange": "Amsterdam",
    "currency": "EUR",
    "instrumentType": "EQUITY",
    "longName": "Koninklijke Ahold Delhaize N.V.",
-   "bars": 256,
-   "first": "20251230",
-   "last": "20261229",
-   "price": 36.51
+   "bars": 257,
+   "first": "20251231",
+   "last": "20261231",
+   "price": 36.41
   },
   "DG.PA": {
    "exchange": "Paris",
    "currency": "EUR",
    "instrumentType": "EQUITY",
    "longName": "Vinci SA",
-   "bars": 256,
-   "first": "20251230",
-   "last": "20261229",
-   "price": 116.55
+   "bars": 257,
+   "first": "20251231",
+   "last": "20261231",
+   "price": 115.3
   },
   "RNO.PA": {
    "exchange": "Paris",
    "currency": "EUR",
    "instrumentType": "EQUITY",
    "longName": "Renault SA",
-   "bars": 256,
-   "first": "20251230",
-   "last": "20261229",
-   "price": 29.0
+   "bars": 257,
+   "first": "20251231",
+   "last": "20261231",
+   "price": 28.73
   },
   "STLAP.PA": {
    "exchange": "Paris",
    "currency": "EUR",
    "instrumentType": "EQUITY",
    "longName": "Stellantis N.V.",
-   "bars": 256,
-   "first": "20251230",
-   "last": "20261229",
-   "price": 2.891
+   "bars": 257,
+   "first": "20251231",
+   "last": "20261231",
+   "price": 2.886
   },
   "ALV.DE": {
    "exchange": "XETRA",
    "currency": "EUR",
    "instrumentType": "EQUITY",
    "longName": "Allianz SE",
-   "bars": 254,
+   "bars": 255,
    "first": "20251230",
-   "last": "20261229",
+   "last": "20261230",
    "price": 486.4
   },
   "MUV2.DE": {
@@ -285,9 +285,9 @@
    "currency": "EUR",
    "instrumentType": "EQUITY",
    "longName": "Münchener Rückversicherungs-Gesellschaft Aktiengesellschaft in München",
-   "bars": 254,
+   "bars": 255,
    "first": "20251230",
-   "last": "20261229",
+   "last": "20261230",
    "price": 600.0
   },
   "CS.PA": {
@@ -295,29 +295,29 @@
    "currency": "EUR",
    "instrumentType": "EQUITY",
    "longName": "AXA SA",
-   "bars": 256,
-   "first": "20251230",
-   "last": "20261229",
-   "price": 49.08
+   "bars": 257,
+   "first": "20251231",
+   "last": "20261231",
+   "price": 49.02
   },
   "BNP.PA": {
    "exchange": "Paris",
    "currency": "EUR",
    "instrumentType": "EQUITY",
    "longName": "BNP Paribas SA",
-   "bars": 256,
-   "first": "20251230",
-   "last": "20261229",
-   "price": 97.03
+   "bars": 257,
+   "first": "20251231",
+   "last": "20261231",
+   "price": 96.64
   },
   "DBK.DE": {
    "exchange": "XETRA",
    "currency": "EUR",
    "instrumentType": "EQUITY",
    "longName": "Deutsche Bank Aktiengesellschaft",
-   "bars": 254,
+   "bars": 255,
    "first": "20251230",
-   "last": "20261229",
+   "last": "20261230",
    "price": 31.25
   },
   "DB1.DE": {
@@ -325,9 +325,9 @@
    "currency": "EUR",
    "instrumentType": "EQUITY",
    "longName": "Deutsche Börse AG",
-   "bars": 254,
+   "bars": 255,
    "first": "20251230",
-   "last": "20261229",
+   "last": "20261230",
    "price": 326.3
   },
   "INGA.AS": {
@@ -335,19 +335,19 @@
    "currency": "EUR",
    "instrumentType": "EQUITY",
    "longName": "ING Groep N.V.",
-   "bars": 256,
-   "first": "20251230",
-   "last": "20261229",
-   "price": 27.8
+   "bars": 257,
+   "first": "20251231",
+   "last": "20261231",
+   "price": 27.715
   },
   "UBSG.SW": {
    "exchange": "Swiss",
    "currency": "CHF",
    "instrumentType": "EQUITY",
    "longName": "UBS Group AG",
-   "bars": 251,
+   "bars": 252,
    "first": "20251230",
-   "last": "20261229",
+   "last": "20261230",
    "price": 38.28
   },
   "ZURN.SW": {
@@ -355,9 +355,9 @@
    "currency": "CHF",
    "instrumentType": "EQUITY",
    "longName": "Zurich Insurance Group AG",
-   "bars": 251,
+   "bars": 252,
    "first": "20251230",
-   "last": "20261229",
+   "last": "20261230",
    "price": 699.2
   },
   "HSBA.L": {
@@ -366,18 +366,18 @@
    "instrumentType": "EQUITY",
    "longName": "HSBC Holdings plc",
    "bars": 253,
-   "first": "20251230",
-   "last": "20261230",
-   "price": 1217.0
+   "first": "20251231",
+   "last": "20261231",
+   "price": 1215.6
   },
   "NOVO-B.CO": {
    "exchange": "Copenhagen",
    "currency": "DKK",
    "instrumentType": "EQUITY",
    "longName": "Novo Nordisk A/S",
-   "bars": 249,
+   "bars": 250,
    "first": "20251230",
-   "last": "20261229",
+   "last": "20261230",
    "price": 283.2
   },
   "SAN.PA": {
@@ -385,19 +385,19 @@
    "currency": "EUR",
    "instrumentType": "EQUITY",
    "longName": "Sanofi",
-   "bars": 256,
-   "first": "20251230",
-   "last": "20261229",
-   "price": 100.56
+   "bars": 257,
+   "first": "20251231",
+   "last": "20261231",
+   "price": 100.78
   },
   "NOVN.SW": {
    "exchange": "Swiss",
    "currency": "CHF",
    "instrumentType": "EQUITY",
    "longName": "Novartis AG",
-   "bars": 251,
+   "bars": 252,
    "first": "20251230",
-   "last": "20261229",
+   "last": "20261230",
    "price": 130.92
   },
   "BAYN.DE": {
@@ -405,9 +405,9 @@
    "currency": "EUR",
    "instrumentType": "EQUITY",
    "longName": "Bayer Aktiengesellschaft",
-   "bars": 254,
+   "bars": 255,
    "first": "20251230",
-   "last": "20261229",
+   "last": "20261230",
    "price": 55.74
   },
   "LONN.SW": {
@@ -415,9 +415,9 @@
    "currency": "CHF",
    "instrumentType": "EQUITY",
    "longName": "Lonza Group AG",
-   "bars": 251,
+   "bars": 252,
    "first": "20251230",
-   "last": "20261229",
+   "last": "20261230",
    "price": 720.8
   },
   "AZN.L": {
@@ -426,9 +426,9 @@
    "instrumentType": "EQUITY",
    "longName": "AstraZeneca PLC",
    "bars": 254,
-   "first": "20251230",
-   "last": "20261230",
-   "price": 13854.0
+   "first": "20251231",
+   "last": "20261231",
+   "price": 13874.0
   },
   "GSK.L": {
    "exchange": "LSE",
@@ -436,38 +436,38 @@
    "instrumentType": "EQUITY",
    "longName": "GSK plc",
    "bars": 254,
-   "first": "20251230",
-   "last": "20261230",
-   "price": 1922.5
+   "first": "20251231",
+   "last": "20261231",
+   "price": 1917.5
   },
   "TTE.PA": {
    "exchange": "Paris",
    "currency": "EUR",
    "instrumentType": "EQUITY",
    "longName": "TotalEnergies SE",
-   "bars": 256,
-   "first": "20251230",
-   "last": "20261229",
-   "price": 80.69
+   "bars": 257,
+   "first": "20251231",
+   "last": "20261231",
+   "price": 80.45
   },
   "AI.PA": {
    "exchange": "Paris",
    "currency": "EUR",
    "instrumentType": "EQUITY",
    "longName": "L'Air Liquide S.A.",
-   "bars": 256,
-   "first": "20251230",
-   "last": "20261229",
-   "price": 186.44
+   "bars": 257,
+   "first": "20251231",
+   "last": "20261231",
+   "price": 185.84
   },
   "BAS.DE": {
    "exchange": "XETRA",
    "currency": "EUR",
    "instrumentType": "EQUITY",
    "longName": "BASF SE",
-   "bars": 254,
+   "bars": 255,
    "first": "20251230",
-   "last": "20261229",
+   "last": "20261230",
    "price": 50.84
   },
   "SGO.PA": {
@@ -475,19 +475,19 @@
    "currency": "EUR",
    "instrumentType": "EQUITY",
    "longName": "Compagnie de Saint-Gobain S.A.",
-   "bars": 256,
-   "first": "20251230",
-   "last": "20261229",
-   "price": 73.2
+   "bars": 257,
+   "first": "20251231",
+   "last": "20261231",
+   "price": 72.36
   },
   "HEI.DE": {
    "exchange": "XETRA",
    "currency": "EUR",
    "instrumentType": "EQUITY",
    "longName": "Heidelberg Materials AG",
-   "bars": 254,
+   "bars": 255,
    "first": "20251230",
-   "last": "20261229",
+   "last": "20261230",
    "price": 171.4
   },
   "RWE.DE": {
@@ -495,9 +495,9 @@
    "currency": "EUR",
    "instrumentType": "EQUITY",
    "longName": "RWE Aktiengesellschaft",
-   "bars": 254,
+   "bars": 255,
    "first": "20251230",
-   "last": "20261229",
+   "last": "20261230",
    "price": 60.6
   },
   "ENGI.PA": {
@@ -505,10 +505,10 @@
    "currency": "EUR",
    "instrumentType": "EQUITY",
    "longName": "Engie SA",
-   "bars": 256,
-   "first": "20251230",
-   "last": "20261229",
-   "price": 26.58
+   "bars": 257,
+   "first": "20251231",
+   "last": "20261231",
+   "price": 26.4
   },
   "SHEL.L": {
    "exchange": "LSE",
@@ -516,18 +516,18 @@
    "instrumentType": "EQUITY",
    "longName": "Shell plc",
    "bars": 254,
-   "first": "20251230",
-   "last": "20261230",
-   "price": 3886.5
+   "first": "20251231",
+   "last": "20261231",
+   "price": 3924.0
   },
   "DTE.DE": {
    "exchange": "XETRA",
    "currency": "EUR",
    "instrumentType": "EQUITY",
    "longName": "Deutsche Telekom AG",
-   "bars": 254,
+   "bars": 255,
    "first": "20251230",
-   "last": "20261229",
+   "last": "20261230",
    "price": 29.37
   },
   "ORA.PA": {
@@ -535,19 +535,19 @@
    "currency": "EUR",
    "instrumentType": "EQUITY",
    "longName": "Orange S.A.",
-   "bars": 256,
-   "first": "20251230",
-   "last": "20261229",
-   "price": 17.275
+   "bars": 257,
+   "first": "20251231",
+   "last": "20261231",
+   "price": 17.29
   },
   "SCMN.SW": {
    "exchange": "Swiss",
    "currency": "CHF",
    "instrumentType": "EQUITY",
    "longName": "Swisscom AG",
-   "bars": 251,
+   "bars": 252,
    "first": "20251230",
-   "last": "20261229",
+   "last": "20261230",
    "price": 728.5
   },
   "ULVR.L": {
@@ -556,18 +556,18 @@
    "instrumentType": "EQUITY",
    "longName": "Unilever PLC",
    "bars": 254,
-   "first": "20251230",
-   "last": "20261230",
-   "price": 5110.0
+   "first": "20251231",
+   "last": "20261231",
+   "price": 5074.0
   },
   "RACE.MI": {
    "exchange": "Milan",
    "currency": "EUR",
    "instrumentType": "EQUITY",
    "longName": "Ferrari N.V.",
-   "bars": 254,
+   "bars": 255,
    "first": "20251230",
-   "last": "20261229",
+   "last": "20261230",
    "price": 388.75
   },
   "DSY.PA": {
@@ -575,19 +575,19 @@
    "currency": "EUR",
    "instrumentType": "EQUITY",
    "longName": "Dassault Systèmes SE",
-   "bars": 256,
-   "first": "20251230",
-   "last": "20261229",
-   "price": 23.97
+   "bars": 257,
+   "first": "20251231",
+   "last": "20261231",
+   "price": 23.91
   },
   "CFR.SW": {
    "exchange": "Swiss",
    "currency": "CHF",
    "instrumentType": "EQUITY",
    "longName": "Compagnie Financière Richemont SA",
-   "bars": 251,
+   "bars": 252,
    "first": "20251230",
-   "last": "20261229",
+   "last": "20261230",
    "price": 165.85
   },
   "MTX.DE": {
@@ -595,9 +595,9 @@
    "currency": "EUR",
    "instrumentType": "EQUITY",
    "longName": "MTU Aero Engines AG",
-   "bars": 254,
+   "bars": 255,
    "first": "20251230",
-   "last": "20261229",
+   "last": "20261230",
    "price": 327.6
   },
   "IBE.MC": {
@@ -605,40 +605,40 @@
    "currency": "EUR",
    "instrumentType": "EQUITY",
    "longName": "Iberdrola, S.A.",
-   "bars": 256,
-   "first": "20251230",
-   "last": "20261229",
-   "price": 23.82
+   "bars": 257,
+   "first": "20251231",
+   "last": "20261231",
+   "price": 23.75
   },
   "^FTSE": {
    "exchange": "FTSE Index",
    "currency": "GBP",
    "instrumentType": "INDEX",
    "longName": "FTSE 100",
-   "bars": 317,
+   "bars": 318,
    "first": "20250930",
-   "last": "20261230",
-   "price": 10948.63
+   "last": "20261231",
+   "price": 10960.29
   },
   "^STOXX": {
    "exchange": "Zurich",
    "currency": "EUR",
    "instrumentType": "INDEX",
    "longName": "STXE 600 I",
-   "bars": 313,
+   "bars": 315,
    "first": "20250930",
-   "last": "20261229",
-   "price": 663.04
+   "last": "20261231",
+   "price": 662.68
   },
   "^STOXX50E": {
    "exchange": "Zurich",
    "currency": null,
    "instrumentType": "INDEX",
    "longName": "EURO STOXX 50 I",
-   "bars": 313,
+   "bars": 315,
    "first": "20250930",
-   "last": "20261229",
-   "price": 6311.32
+   "last": "20261231",
+   "price": 6300.81
   }
  },
  "tickers": {
@@ -647,9 +647,9 @@
    "group": "tech",
    "kind": "stock",
    "status": "ok",
-   "history_days": 256,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "history_days": 257,
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-31",
    "benchmark": "^STOXX",
    "invert": false,
    "fundamentals": true
@@ -659,9 +659,9 @@
    "group": "tech",
    "kind": "stock",
    "status": "ok",
-   "history_days": 254,
+   "history_days": 255,
    "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "last_date": "2026-12-30",
    "benchmark": "^STOXX",
    "invert": false,
    "fundamentals": true
@@ -671,9 +671,9 @@
    "group": "tech",
    "kind": "stock",
    "status": "ok",
-   "history_days": 254,
+   "history_days": 255,
    "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "last_date": "2026-12-30",
    "benchmark": "^STOXX",
    "invert": false,
    "fundamentals": true
@@ -683,9 +683,9 @@
    "group": "tech",
    "kind": "stock",
    "status": "ok",
-   "history_days": 256,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "history_days": 257,
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-31",
    "benchmark": "^STOXX",
    "invert": false,
    "fundamentals": true
@@ -695,9 +695,9 @@
    "group": "tech",
    "kind": "stock",
    "status": "ok",
-   "history_days": 256,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "history_days": 257,
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-31",
    "benchmark": "^STOXX",
    "invert": false,
    "fundamentals": true
@@ -707,9 +707,9 @@
    "group": "tech",
    "kind": "stock",
    "status": "ok",
-   "history_days": 256,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "history_days": 257,
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-31",
    "benchmark": "^STOXX",
    "invert": false,
    "fundamentals": true
@@ -719,9 +719,9 @@
    "group": "tech",
    "kind": "stock",
    "status": "ok",
-   "history_days": 254,
+   "history_days": 255,
    "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "last_date": "2026-12-30",
    "benchmark": "^STOXX",
    "invert": false,
    "fundamentals": true
@@ -731,9 +731,9 @@
    "group": "tech",
    "kind": "stock",
    "status": "ok",
-   "history_days": 254,
+   "history_days": 255,
    "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "last_date": "2026-12-30",
    "benchmark": "^STOXX",
    "invert": false,
    "fundamentals": true
@@ -743,9 +743,9 @@
    "group": "tech",
    "kind": "stock",
    "status": "ok",
-   "history_days": 251,
+   "history_days": 252,
    "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "last_date": "2026-12-30",
    "benchmark": "^STOXX",
    "invert": false,
    "fundamentals": true
@@ -755,9 +755,9 @@
    "group": "tech",
    "kind": "stock",
    "status": "ok",
-   "history_days": 254,
+   "history_days": 255,
    "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "last_date": "2026-12-30",
    "benchmark": "^STOXX",
    "invert": false,
    "fundamentals": true
@@ -768,8 +768,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 254,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-30",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-31",
    "benchmark": "^STOXX",
    "invert": false,
    "fundamentals": true
@@ -779,9 +779,9 @@
    "group": "luxury",
    "kind": "stock",
    "status": "ok",
-   "history_days": 256,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "history_days": 257,
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-31",
    "benchmark": "^STOXX",
    "invert": false,
    "fundamentals": true
@@ -791,9 +791,9 @@
    "group": "luxury",
    "kind": "stock",
    "status": "ok",
-   "history_days": 256,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "history_days": 257,
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-31",
    "benchmark": "^STOXX",
    "invert": false,
    "fundamentals": true
@@ -803,9 +803,9 @@
    "group": "luxury",
    "kind": "stock",
    "status": "ok",
-   "history_days": 256,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "history_days": 257,
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-31",
    "benchmark": "^STOXX",
    "invert": false,
    "fundamentals": true
@@ -815,9 +815,9 @@
    "group": "luxury",
    "kind": "stock",
    "status": "ok",
-   "history_days": 256,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "history_days": 257,
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-31",
    "benchmark": "^STOXX",
    "invert": false,
    "fundamentals": true
@@ -827,9 +827,9 @@
    "group": "luxury",
    "kind": "stock",
    "status": "ok",
-   "history_days": 256,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "history_days": 257,
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-31",
    "benchmark": "^STOXX",
    "invert": false,
    "fundamentals": true
@@ -839,9 +839,9 @@
    "group": "luxury",
    "kind": "stock",
    "status": "ok",
-   "history_days": 256,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "history_days": 257,
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-31",
    "benchmark": "^STOXX",
    "invert": false,
    "fundamentals": true
@@ -851,9 +851,9 @@
    "group": "luxury",
    "kind": "stock",
    "status": "ok",
-   "history_days": 256,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "history_days": 257,
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-31",
    "benchmark": "^STOXX",
    "invert": false,
    "fundamentals": true
@@ -863,9 +863,9 @@
    "group": "luxury",
    "kind": "stock",
    "status": "ok",
-   "history_days": 256,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "history_days": 257,
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-31",
    "benchmark": "^STOXX",
    "invert": false,
    "fundamentals": true
@@ -875,9 +875,9 @@
    "group": "luxury",
    "kind": "stock",
    "status": "ok",
-   "history_days": 256,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "history_days": 257,
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-31",
    "benchmark": "^STOXX",
    "invert": false,
    "fundamentals": true
@@ -887,9 +887,9 @@
    "group": "luxury",
    "kind": "stock",
    "status": "ok",
-   "history_days": 256,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "history_days": 257,
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-31",
    "benchmark": "^STOXX",
    "invert": false,
    "fundamentals": true
@@ -899,9 +899,9 @@
    "group": "finance",
    "kind": "stock",
    "status": "ok",
-   "history_days": 254,
+   "history_days": 255,
    "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "last_date": "2026-12-30",
    "benchmark": "^STOXX",
    "invert": false,
    "fundamentals": true
@@ -911,9 +911,9 @@
    "group": "finance",
    "kind": "stock",
    "status": "ok",
-   "history_days": 254,
+   "history_days": 255,
    "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "last_date": "2026-12-30",
    "benchmark": "^STOXX",
    "invert": false,
    "fundamentals": true
@@ -923,9 +923,9 @@
    "group": "finance",
    "kind": "stock",
    "status": "ok",
-   "history_days": 256,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "history_days": 257,
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-31",
    "benchmark": "^STOXX",
    "invert": false,
    "fundamentals": true
@@ -935,9 +935,9 @@
    "group": "finance",
    "kind": "stock",
    "status": "ok",
-   "history_days": 256,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "history_days": 257,
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-31",
    "benchmark": "^STOXX",
    "invert": false,
    "fundamentals": true
@@ -947,9 +947,9 @@
    "group": "finance",
    "kind": "stock",
    "status": "ok",
-   "history_days": 254,
+   "history_days": 255,
    "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "last_date": "2026-12-30",
    "benchmark": "^STOXX",
    "invert": false,
    "fundamentals": true
@@ -959,9 +959,9 @@
    "group": "finance",
    "kind": "stock",
    "status": "ok",
-   "history_days": 254,
+   "history_days": 255,
    "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "last_date": "2026-12-30",
    "benchmark": "^STOXX",
    "invert": false,
    "fundamentals": true
@@ -971,9 +971,9 @@
    "group": "finance",
    "kind": "stock",
    "status": "ok",
-   "history_days": 256,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "history_days": 257,
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-31",
    "benchmark": "^STOXX",
    "invert": false,
    "fundamentals": true
@@ -983,9 +983,9 @@
    "group": "finance",
    "kind": "stock",
    "status": "ok",
-   "history_days": 251,
+   "history_days": 252,
    "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "last_date": "2026-12-30",
    "benchmark": "^STOXX",
    "invert": false,
    "fundamentals": true
@@ -995,9 +995,9 @@
    "group": "finance",
    "kind": "stock",
    "status": "ok",
-   "history_days": 251,
+   "history_days": 252,
    "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "last_date": "2026-12-30",
    "benchmark": "^STOXX",
    "invert": false,
    "fundamentals": true
@@ -1008,8 +1008,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 253,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-30",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-31",
    "benchmark": "^STOXX",
    "invert": false,
    "fundamentals": true
@@ -1019,9 +1019,9 @@
    "group": "health",
    "kind": "stock",
    "status": "ok",
-   "history_days": 249,
+   "history_days": 250,
    "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "last_date": "2026-12-30",
    "benchmark": "^STOXX",
    "invert": false,
    "fundamentals": true
@@ -1031,9 +1031,9 @@
    "group": "health",
    "kind": "stock",
    "status": "ok",
-   "history_days": 256,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "history_days": 257,
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-31",
    "benchmark": "^STOXX",
    "invert": false,
    "fundamentals": true
@@ -1043,9 +1043,9 @@
    "group": "health",
    "kind": "stock",
    "status": "ok",
-   "history_days": 251,
+   "history_days": 252,
    "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "last_date": "2026-12-30",
    "benchmark": "^STOXX",
    "invert": false,
    "fundamentals": true
@@ -1055,9 +1055,9 @@
    "group": "health",
    "kind": "stock",
    "status": "ok",
-   "history_days": 254,
+   "history_days": 255,
    "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "last_date": "2026-12-30",
    "benchmark": "^STOXX",
    "invert": false,
    "fundamentals": true
@@ -1067,9 +1067,9 @@
    "group": "health",
    "kind": "stock",
    "status": "ok",
-   "history_days": 251,
+   "history_days": 252,
    "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "last_date": "2026-12-30",
    "benchmark": "^STOXX",
    "invert": false,
    "fundamentals": true
@@ -1080,8 +1080,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 254,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-30",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-31",
    "benchmark": "^STOXX",
    "invert": false,
    "fundamentals": true
@@ -1092,8 +1092,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 254,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-30",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-31",
    "benchmark": "^STOXX",
    "invert": false,
    "fundamentals": true
@@ -1103,9 +1103,9 @@
    "group": "energy",
    "kind": "stock",
    "status": "ok",
-   "history_days": 256,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "history_days": 257,
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-31",
    "benchmark": "^STOXX",
    "invert": false,
    "fundamentals": true
@@ -1115,9 +1115,9 @@
    "group": "energy",
    "kind": "stock",
    "status": "ok",
-   "history_days": 256,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "history_days": 257,
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-31",
    "benchmark": "^STOXX",
    "invert": false,
    "fundamentals": true
@@ -1127,9 +1127,9 @@
    "group": "energy",
    "kind": "stock",
    "status": "ok",
-   "history_days": 254,
+   "history_days": 255,
    "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "last_date": "2026-12-30",
    "benchmark": "^STOXX",
    "invert": false,
    "fundamentals": true
@@ -1139,9 +1139,9 @@
    "group": "energy",
    "kind": "stock",
    "status": "ok",
-   "history_days": 256,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "history_days": 257,
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-31",
    "benchmark": "^STOXX",
    "invert": false,
    "fundamentals": true
@@ -1151,9 +1151,9 @@
    "group": "energy",
    "kind": "stock",
    "status": "ok",
-   "history_days": 254,
+   "history_days": 255,
    "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "last_date": "2026-12-30",
    "benchmark": "^STOXX",
    "invert": false,
    "fundamentals": true
@@ -1163,9 +1163,9 @@
    "group": "energy",
    "kind": "stock",
    "status": "ok",
-   "history_days": 254,
+   "history_days": 255,
    "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "last_date": "2026-12-30",
    "benchmark": "^STOXX",
    "invert": false,
    "fundamentals": true
@@ -1175,9 +1175,9 @@
    "group": "energy",
    "kind": "stock",
    "status": "ok",
-   "history_days": 256,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "history_days": 257,
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-31",
    "benchmark": "^STOXX",
    "invert": false,
    "fundamentals": true
@@ -1188,8 +1188,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 254,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-30",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-31",
    "benchmark": "^STOXX",
    "invert": false,
    "fundamentals": true
@@ -1199,9 +1199,9 @@
    "group": "telecom",
    "kind": "stock",
    "status": "ok",
-   "history_days": 254,
+   "history_days": 255,
    "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "last_date": "2026-12-30",
    "benchmark": "^STOXX",
    "invert": false,
    "fundamentals": true
@@ -1211,9 +1211,9 @@
    "group": "telecom",
    "kind": "stock",
    "status": "ok",
-   "history_days": 256,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "history_days": 257,
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-31",
    "benchmark": "^STOXX",
    "invert": false,
    "fundamentals": true
@@ -1223,9 +1223,9 @@
    "group": "telecom",
    "kind": "stock",
    "status": "ok",
-   "history_days": 251,
+   "history_days": 252,
    "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "last_date": "2026-12-30",
    "benchmark": "^STOXX",
    "invert": false,
    "fundamentals": true
@@ -1236,8 +1236,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 254,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-30",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-31",
    "benchmark": "^STOXX",
    "invert": false,
    "fundamentals": true
@@ -1247,9 +1247,9 @@
    "group": "luxury",
    "kind": "stock",
    "status": "ok",
-   "history_days": 254,
+   "history_days": 255,
    "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "last_date": "2026-12-30",
    "benchmark": "^STOXX",
    "invert": false,
    "fundamentals": true
@@ -1259,9 +1259,9 @@
    "group": "tech",
    "kind": "stock",
    "status": "ok",
-   "history_days": 256,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "history_days": 257,
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-31",
    "benchmark": "^STOXX",
    "invert": false,
    "fundamentals": true
@@ -1271,9 +1271,9 @@
    "group": "luxury",
    "kind": "stock",
    "status": "ok",
-   "history_days": 251,
+   "history_days": 252,
    "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "last_date": "2026-12-30",
    "benchmark": "^STOXX",
    "invert": false,
    "fundamentals": true
@@ -1283,9 +1283,9 @@
    "group": "tech",
    "kind": "stock",
    "status": "ok",
-   "history_days": 254,
+   "history_days": 255,
    "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "last_date": "2026-12-30",
    "benchmark": "^STOXX",
    "invert": false,
    "fundamentals": true
@@ -1295,9 +1295,9 @@
    "group": "energy",
    "kind": "stock",
    "status": "ok",
-   "history_days": 256,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-29",
+   "history_days": 257,
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-31",
    "benchmark": "^STOXX",
    "invert": false,
    "fundamentals": true
