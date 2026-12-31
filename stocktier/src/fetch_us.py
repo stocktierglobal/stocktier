@@ -190,6 +190,28 @@ def raw(v):
     return v
 
 
+# 펀더멘털 폴백 대상 필드 — 새 응답에서 비어 있을 때만 직전 캐시 값으로 보완한다.
+FUND_FALLBACK_FIELDS = (
+    "marketCap", "priceToBook", "trailingEps", "trailingPE", "forwardPE",
+    "dividendYield", "averageVolume", "sector", "industry", "longName",
+    "quoteType", "exchangeName", "currency", "currency_original",
+)
+
+
+def carry_forward_missing(out, prev):
+    """Yahoo quoteSummary가 간헐적으로 일부 종목의 필드를 비워 보낼 때(예: 인도 IOC.NS·TCS.NS
+    시총·PBR·EPS 누락) 새 응답에서 None인 펀더멘털 필드만 직전 성공 캐시 값으로 보완한다.
+    새 값이 들어온 필드는 항상 새 값이 우선한다. 보완한 필드 이름 목록을 돌려준다."""
+    if not isinstance(prev, dict):
+        return []
+    filled = []
+    for k in FUND_FALLBACK_FIELDS:
+        if out.get(k) is None and prev.get(k) is not None:
+            out[k] = prev[k]
+            filled.append(k)
+    return filled
+
+
 def ymd(ts, offset):
     return dt.datetime.fromtimestamp(ts, dt.timezone(dt.timedelta(seconds=offset or 0))).strftime("%Y%m%d")
 
@@ -422,6 +444,15 @@ def main():
             "marketCap": raw(pr.get("marketCap")),
             "averageVolume": raw(sd.get("averageVolume")),
         }
+        prev = None
+        if os.path.exists(fpath):
+            try:
+                prev = json.load(open(fpath, encoding="utf-8"))
+            except Exception:
+                prev = None
+        filled = carry_forward_missing(out, prev)
+        if filled:
+            print(f"  [FALLBACK] fundamentals {t} — 직전 캐시 값 유지: {', '.join(filled)}", flush=True)
         json.dump(out, open(fpath, "w", encoding="utf-8"), ensure_ascii=False)
 
     if args.stage == "fundamentals":
