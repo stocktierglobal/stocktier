@@ -148,6 +148,9 @@ def build(global_json_path=None):
     if "__ST_PRERENDER__" in mini_html:
         mini_html = mini_html.replace("__ST_PRERENDER__", prerender.home_prerender(data, initial))
     mini_html = mini_html.replace('<meta name="st-runtime" content="site">', '<meta name="st-runtime" content="mini">')
+    # 미니앱은 외부 자산(nav-drawer.css/js)을 불러오지 못하므로 드로어 블록을 통째로 뺀다(자체 모달 내비 유지)
+    import re as _re
+    mini_html = _re.sub(r"<!-- NAVDRAWER:START -->.*?<!-- NAVDRAWER:END -->\n?", "", mini_html, flags=_re.S)
     mini_html = strip_adsense(strip_ga4(mini_html))
     # 미니앱은 /logo.png 같은 사이트 루트 정적 경로에 접근하지 못할 수 있으므로
     # 원형 로고(96px)를 data URI 로 심어 오프라인·어느 호스트에서도 표시되게 한다.

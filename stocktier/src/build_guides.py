@@ -148,7 +148,9 @@ def _head(prefix, title_attrs, desc_attrs, canonical, og_type, og_title, og_desc
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2">
 <link rel="manifest" href="/manifest.webmanifest?v=2">
 <link rel="stylesheet" href="{prefix}assets/site.css">
+<link rel="stylesheet" href="{prefix}assets/nav-drawer.css">
 <script src="{prefix}assets/site.js" defer></script>
+<script src="{prefix}assets/nav-drawer.js" data-root="{prefix}" data-surface="main" defer></script>
 {GUIDE_CSS}
 {''.join(_jsonld(o) for o in ld_objs)}
 </head>'''

@@ -1524,6 +1524,11 @@
     } catch (e) {}
     var $ = function (id) { return document.getElementById(id); };
     var qEl = $('etfQ'), sortEl = $('etfSort'), clearBtn = $('searchClear');
+    /* 드로어 검색 → /etf/?q=… 진입 시 검색어를 그대로 받아 목록을 필터한다 */
+    try {
+      var qq = new URLSearchParams(location.search).get('q');
+      if (qq) { HOME.state.q = qq; if (qEl) qEl.value = qq; if (clearBtn) clearBtn.classList.add('show'); }
+    } catch (e) {}
     if (qEl) qEl.addEventListener('input', function () {
       HOME.state.q = this.value || '';
       if (clearBtn) clearBtn.classList.toggle('show', !!HOME.state.q);

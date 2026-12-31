@@ -885,8 +885,10 @@ def pair_page(va, vb, slug, related, copy, qa):
 <meta name="twitter:image" content="{DOMAIN}/og-cover.png?v=20261230">
 {FAVICON}
 <link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/nav-drawer.css">
 <link rel="stylesheet" href="../../compare/assets/compare.css">
 <script src="../../assets/site.js" defer></script>
+<script src="../../assets/nav-drawer.js" data-root="../../" data-surface="main" defer></script>
 <script type="application/ld+json">{json.dumps(ld_page, ensure_ascii=False)}</script>
 <script type="application/ld+json">{json.dumps(bc, ensure_ascii=False)}</script>
 <script type="application/ld+json">{json.dumps(ld_faq, ensure_ascii=False)}</script>
@@ -1062,8 +1064,10 @@ def hub_page(data, items, pair_rows):
 <meta name="twitter:image" content="{DOMAIN}/og-cover.png?v=20261230">
 {FAVICON}
 <link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/nav-drawer.css">
 <link rel="stylesheet" href="/compare/assets/compare.css">
 <script src="/assets/site.js" defer></script>
+<script src="/assets/nav-drawer.js" data-root="/" data-surface="main" defer></script>
 <script src="/compare/assets/compare.js" defer></script>
 <script id="cmp-boot" type="application/json">{boot_json}</script>
 <script type="application/ld+json">{json.dumps(ld_page, ensure_ascii=False)}</script>

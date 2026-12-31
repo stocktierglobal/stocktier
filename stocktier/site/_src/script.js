@@ -629,7 +629,7 @@
   /* 가치 제안 · C등급 안내 · 다음 갱신 · 정렬 · 관심종목 · 통합검색 문구 (5개 언어). 기존 키는 덮어쓴다. */
   var I18N_EXT = {
     ko: {
-      vp: '지금 추세·수급 셋업이 강한 종목에 S를 줍니다.',
+      vp: '추세·수급으로 매일 매긴 등급 — S 강함 · A 양호 · B 보통 · C 약함',
       asof_close: '{d} 종가 기준',
       nl_eyebrow: 'StockTier Daily',
       nl_home_title: '매일 등급이 바뀐 종목을 메일로 받아보세요.',
@@ -652,7 +652,7 @@
       m_hist: '분석에 사용한 거래일'
     },
     en: {
-      vp: 'S goes to stocks with the strongest trend & flow setup right now.',
+      vp: 'Daily trend & flow tier — S Strong · A Solid · B Neutral · C Weak',
       asof_close: '{d} close',
       nl_eyebrow: 'StockTier Daily',
       nl_home_title: 'Daily tier movers, in your inbox.',
@@ -675,7 +675,7 @@
       m_hist: 'Trading days analyzed'
     },
     ja: {
-      vp: '今のトレンド・需給セットアップが強い銘柄にSを付けます。',
+      vp: 'トレンド・需給で毎日つける格付 — S 強い · A 良好 · B 普通 · C 弱い',
       asof_close: '{d} 大引け基準',
       nl_eyebrow: 'StockTier Daily',
       nl_home_title: '毎日、ティアが変わった銘柄をメールで。',
@@ -698,7 +698,7 @@
       m_hist: '分析に使用した営業日'
     },
     zh: {
-      vp: '把 S 给当下趋势与量能结构最强的标的。',
+      vp: '按趋势与资金流每天评级 — S 强 · A 良好 · B 中性 · C 弱',
       asof_close: '截至 {d} 收盘',
       nl_eyebrow: 'StockTier Daily',
       nl_home_title: '每天把等级变动的标的发到你的邮箱。',
@@ -721,7 +721,7 @@
       m_hist: '分析所用交易日'
     },
     id: {
-      vp: 'S diberikan kepada saham dengan setup tren & arus terkuat saat ini.',
+      vp: 'Tier tren & arus harian — S Kuat · A Baik · B Netral · C Lemah',
       asof_close: 'Penutupan {d}',
       nl_eyebrow: 'StockTier Daily',
       nl_home_title: 'Penggerak tier harian, di inbox Anda.',
@@ -1336,6 +1336,7 @@
   }
   function renderHeader() {
     document.documentElement.lang = state.lang;
+    try { document.documentElement.setAttribute('data-st-market', state.country); } catch (e) {}
     try { syncThemeUi(); } catch (e) {}
     var cs = $('countrySwitch'); cs.innerHTML = '';
     var order = COUNTRY_ORDER.filter(function (k) { return ORDER.indexOf(k) >= 0; });
@@ -3128,7 +3129,11 @@
       var ht = sp.get('hant');
       if (ht === '1' || ht === '0') res.hant = ht;
       if (res.mk && tkRaw) { var tk = resolveTicker(res.mk, tkRaw); if (tk) res.ticker = tk; else res.tickerRaw = tkRaw; }
-      if (!res.mk && !res.lang && !res.hant && !res.ticker && !res.tickerRaw) res = null;
+      var qText = String(sp.get('q') || '').trim();
+      if (qText) res.q = qText.slice(0, 60);
+      var wt = sp.get('watch');
+      if (wt === '1') res.watch = true;
+      if (!res.mk && !res.lang && !res.hant && !res.ticker && !res.tickerRaw && !res.q && !res.watch) res = null;
     } catch (e) { res = null; }
     return res;
   }
@@ -5198,6 +5203,8 @@
         renderAll();
         initStats();
         if (q.mk && (q.ticker || q.tickerRaw)) openDetail(q.mk, q.ticker || q.tickerRaw, true);
+        else if (q.watch) { if (!state.watchOnly) toggleWatchMode(); }
+        else if (q.q) { state.q = q.q; $('search').value = q.q; $('searchClear').classList.add('show'); enterSearch(); }
       });
       return;
     }

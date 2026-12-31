@@ -2701,7 +2701,9 @@ def render_html(board):
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2">
 <link rel="manifest" href="/manifest.webmanifest?v=2">
 <link rel="stylesheet" href="/pulse/pulse.css?v=5">
+<link rel="stylesheet" href="/assets/nav-drawer.css">
 <script defer src="/pulse/pulse.js?v=5"></script>
+<script src="/assets/nav-drawer.js" data-root="/" data-surface="pulse" defer></script>
 <script type="application/ld+json">{{\"@context\":\"https://schema.org\",\"@type\":\"WebPage\",\"name\":\"StockTier Market Pulse\",\"url\":\"{PULSE_URL}\",\"description\":{json.dumps(desc)},\"isPartOf\":{{\"@type\":\"WebSite\",\"name\":\"StockTier Global\",\"url\":\"https://stocktierglobal.com/\"}}}}</script>
 </head>
 <body>
