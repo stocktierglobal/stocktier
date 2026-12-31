@@ -1,8 +1,8 @@
 {
  "source": "Yahoo Finance quoteSummary (trailingPE, priceToBook, marketCap)",
  "method": "시총 가중 조화평균 Σcap / Σ(cap/지표), 양수 값만",
- "universe_per_avg": 20.2685,
- "universe_pbr_avg": 2.7858,
+ "universe_per_avg": 20.1235,
+ "universe_pbr_avg": 2.7654,
  "sectors": {
   "Basic Materials": {
    "name": "Basic Materials",
@@ -16,8 +16,8 @@
     "JHX.AX",
     "S32.AX"
    ],
-   "per_avg": 15.9653,
-   "pbr_avg": 2.826,
+   "per_avg": 16.0944,
+   "pbr_avg": 2.8465,
    "basis": "섹터 구성 종목 시총 가중 조화평균"
   },
   "Communication Services": {
@@ -28,8 +28,8 @@
     "REA.AX",
     "CAR.AX"
    ],
-   "per_avg": 28.6511,
-   "pbr_avg": 5.3351,
+   "per_avg": 28.1857,
+   "pbr_avg": 5.2484,
    "basis": "섹터 구성 종목 시총 가중 조화평균"
   },
   "Consumer Cyclical": {
@@ -39,8 +39,8 @@
     "ALL.AX",
     "WES.AX"
    ],
-   "per_avg": 30.7426,
-   "pbr_avg": 9.4479,
+   "per_avg": 30.3583,
+   "pbr_avg": 9.3298,
    "basis": "섹터 구성 종목 시총 가중 조화평균"
   },
   "Consumer Defensive": {
@@ -50,8 +50,8 @@
     "WOW.AX",
     "COL.AX"
    ],
-   "per_avg": 35.7477,
-   "pbr_avg": 9.0219,
+   "per_avg": 35.0269,
+   "pbr_avg": 8.8888,
    "basis": "섹터 구성 종목 시총 가중 조화평균"
   },
   "Energy": {
@@ -61,8 +61,8 @@
     "WDS.AX",
     "STO.AX"
    ],
-   "per_avg": 17.2774,
-   "pbr_avg": 1.3077,
+   "per_avg": 17.1145,
+   "pbr_avg": 1.2954,
    "basis": "섹터 구성 종목 시총 가중 조화평균"
   },
   "Financial Services": {
@@ -80,8 +80,8 @@
     "CPU.AX",
     "IAG.AX"
    ],
-   "per_avg": 20.3143,
-   "pbr_avg": 2.3321,
+   "per_avg": 20.0268,
+   "pbr_avg": 2.2985,
    "basis": "섹터 구성 종목 시총 가중 조화평균"
   },
   "Healthcare": {
@@ -95,8 +95,8 @@
     "RHC.AX",
     "FPH.AX"
    ],
-   "per_avg": 29.7346,
-   "pbr_avg": 3.5617,
+   "per_avg": 29.369,
+   "pbr_avg": 3.5308,
    "basis": "섹터 구성 종목 시총 가중 조화평균"
   },
   "Industrials": {
@@ -106,8 +106,8 @@
     "TCL.AX",
     "QAN.AX"
    ],
-   "per_avg": 37.2396,
-   "pbr_avg": 6.7001,
+   "per_avg": 36.6684,
+   "pbr_avg": 6.5973,
    "basis": "섹터 구성 종목 시총 가중 조화평균"
   },
   "Real Estate": {
@@ -116,8 +116,8 @@
    "members": [
     "GMG.AX"
    ],
-   "per_avg": 20.2685,
-   "pbr_avg": 2.7858,
+   "per_avg": 20.1235,
+   "pbr_avg": 2.7654,
    "basis": "구성 종목 2개 미만 → 호주 전체 종목 평균으로 대체"
   },
   "Technology": {
@@ -128,8 +128,8 @@
     "XRO.AX",
     "NXT.AX"
    ],
-   "per_avg": 85.5656,
-   "pbr_avg": 3.4294,
+   "per_avg": 85.4979,
+   "pbr_avg": 3.4316,
    "basis": "섹터 구성 종목 시총 가중 조화평균"
   },
   "Utilities": {
@@ -138,8 +138,8 @@
    "members": [
     "ORG.AX"
    ],
-   "per_avg": 20.2685,
-   "pbr_avg": 2.7858,
+   "per_avg": 20.1235,
+   "pbr_avg": 2.7654,
    "basis": "구성 종목 2개 미만 → 호주 전체 종목 평균으로 대체"
   }
  }
