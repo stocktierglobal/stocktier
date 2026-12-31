@@ -623,7 +623,7 @@ html[data-theme="light"] .foot-copy, html[data-theme="light"] .foot-disc { color
   .head-row .brand-mark svg { width: 12px; height: 12px; }
   .head-row .brand .site-url, .head-row .brand .site { display: none; }
   .head-row .wordmark { gap: 2px; }
-  .head-row .wordmark .wm-main { font-size: clamp(13.5px, 3.6vw, 18px); letter-spacing: -.05em; }
+  .head-row .wordmark .wm-main { font-size: clamp(13px, 3.6vw, 18px); letter-spacing: -.05em; }
   .head-row .wordmark .wm-global { font-size: 11px; letter-spacing: .02em; padding: 1px 3px 1px 3px; }
   .head-row .brand-switch { grid-area: pill; order: 2; margin-left: 0; height: 26px; padding: 0 3px 0 3px; font-size: 11px; gap: 1px; letter-spacing: -.03em; }
   .head-row .brand-switch .ar { font-size: 11px; }

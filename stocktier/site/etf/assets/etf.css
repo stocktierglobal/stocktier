@@ -938,7 +938,7 @@ html[data-theme="dark"] .ext-pill:hover,html[data-theme="dark"] .ext-pill:focus-
   .top-row .brand-mark svg{width:12px;height:12px}
   .top-row .brand .site{display:none}
   .top-row .wordmark{gap:2px}
-  .top-row .wordmark .wm-main{font-size:clamp(13.5px,3.6vw,18px);letter-spacing:-.05em}
+  .top-row .wordmark .wm-main{font-size:clamp(13px,3.6vw,18px);letter-spacing:-.05em}
   .top-row .wordmark .wm-global{font-size:11px;letter-spacing:.02em;padding:1px 3px 1px 3px}
   .top-row .brand-switch{margin-left:0;height:26px;padding:0 3px 0 3px;font-size:11px;gap:1px;letter-spacing:-.03em}
   .top-row .brand-switch .ar{font-size:11px}
