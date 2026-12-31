@@ -2290,14 +2290,41 @@ def update_history_archive(board, snaps=None):
     return new_hist
 
 
+ARCHIVE_SUMMARY_MIN = 20      # 이만큼 쌓이기 전에는 적중률 %를 공개하지 않고 수집 상태만 표시
+ARCHIVE_RECENT_VISIBLE = 6    # 20세션 이상일 때 기본으로 보이는 최근 세션 수 (나머지는 접기/펼치기)
+ARCHIVE_OLDER_MAX = 60        # 접힌 이전 세션 최대 보관 수
+
+
+def _archive_stats(sessions):
+    """세션 목록 → 밴드 적중률(hit_count/hit_total) · 방향 일치율(dir_count/dir_total) 통계."""
+    hit_c = sum(int(s.get("hit_count") or 0) for s in sessions)
+    hit_t = sum(int(s.get("hit_total") or 0) for s in sessions)
+    dir_c = sum(int(s.get("dir_count") or 0) for s in sessions)
+    dir_t = sum(int(s.get("dir_total") or 0) for s in sessions)
+    return {
+        "total": len(sessions),
+        "hit_count": hit_c, "hit_total": hit_t,
+        "hit_pct": round(100.0 * hit_c / hit_t, 1) if hit_t else None,
+        "dir_count": dir_c, "dir_total": dir_t,
+        "dir_pct": round(100.0 * dir_c / dir_t, 1) if dir_t else None,
+    }
+
+
 def archive_block(hist):
     ss = sorted(hist.get("sessions") or [],
                 key=lambda s: (s.get("session_date") or "", s.get("recorded_at") or ""), reverse=True)
     n = len(ss)
-    if n == 1:
-        cap = L("1 session recorded · adds automatically after each close", "1회 기록 중 · 매일 마감 후 자동 누적")
-    else:
+    ready = n >= ARCHIVE_SUMMARY_MIN
+    if ready:
         cap = L(f"{n} sessions recorded · adds automatically after each close", f"{n}회 기록 · 매일 마감 후 자동 누적")
+    else:
+        cap = L("Adds automatically after each close", "매일 마감 후 자동 누적")
+    summary = {"threshold": ARCHIVE_SUMMARY_MIN, "ready": ready}
+    summary.update(_archive_stats(ss))
+    summary["by_market"] = {mk: _archive_stats([s for s in ss if str(s.get("market") or "").lower() == mk])
+                            for mk in ("kr", "us")}
+    recent = ss[:ARCHIVE_RECENT_VISIBLE] if ready else ss[:ARCHIVE_SUMMARY_MIN]
+    older = ss[ARCHIVE_RECENT_VISIBLE:ARCHIVE_RECENT_VISIBLE + ARCHIVE_OLDER_MAX] if ready else []
     return {
         "title": L("Recent close review", "최근 마감 복기"),
         "tag": "ARCHIVE",
@@ -2305,7 +2332,11 @@ def archive_block(hist):
         "count": n,
         "note": L("Base = pre-open expected band. HIT if the close change lands inside the band; direction match compares the band direction with the sign of the close change. Past records do not guarantee future results.",
                   "기준 = 장전 예상 밴드. 마감 등락률이 밴드 안에 들면 HIT, 방향 일치는 밴드 방향과 마감 등락 부호를 비교합니다. 과거 기록이 미래 결과를 보장하지 않습니다."),
-        "sessions": ss[:12],
+        "summary": summary,
+        "recent": recent,
+        "older": older,
+        "older_count": len(older),
+        "sessions": recent,
     }
 
 
@@ -2526,43 +2557,89 @@ def static_macro_html(board, lang="en", key="us"):
     return "".join(out)
 
 
-def static_archive_html(board, lang="en"):
-    arc = board.get("archive") or {}
-    sessions = arc.get("sessions") or []
-    if not sessions:
-        return ""
-    head = (f'<div class="card-head"><h2>🗂️ {esc(T(arc.get("title"), lang))}'
-            f'<span class="arc-tag">ARCHIVE</span></h2>'
-            f'<span class="cap">{esc(T(arc.get("cap"), lang))}</span></div>')
-    parts = []
-    for s in sessions:
-        rows = []
-        for r in s.get("indices") or []:
-            hit_cls = "hit" if r.get("hit") else "miss"
-            hit_txt = "HIT" if r.get("hit") else "MISS"
-            dm = r.get("dir_match")
-            if dm is True:
-                dcls, dtxt = "ok", "✓"
-            elif dm is False:
-                dcls, dtxt = "no", "✗"
-            else:
-                dcls, dtxt = "na", "—"
-            rows.append(
-                f'<div class="arc-row"><span class="arc-name">{esc(T(r.get("name"), lang))}</span>'
-                f'<span class="arc-band">{esc(r.get("band_txt") or "—")}</span>'
-                f'<span class="arc-act {cls_sign(r.get("actual_pct"))}">{esc(r.get("actual_txt") or "—")}</span>'
-                f'<span class="arc-badge {hit_cls}">{hit_txt}</span>'
-                f'<span class="arc-dir {dcls}"> {dtxt}</span></div>')
-        dir_txt = f" · Dir {s.get('dir_count')}/{s.get('dir_total')}" if s.get("dir_total") else ""
-        parts.append(
-            f'<div class="arc-sess"><div class="arc-top">'
+def _arc_pct_txt(v):
+    return ("%.1f%%" % float(v)) if v is not None else "—"
+
+
+def _arc_sess_html(s, lang="en"):
+    rows = []
+    for r in s.get("indices") or []:
+        hit_cls = "hit" if r.get("hit") else "miss"
+        hit_txt = "HIT" if r.get("hit") else "MISS"
+        dm = r.get("dir_match")
+        if dm is True:
+            dcls, dtxt = "ok", "✓"
+        elif dm is False:
+            dcls, dtxt = "no", "✗"
+        else:
+            dcls, dtxt = "na", "—"
+        rows.append(
+            f'<div class="arc-row"><span class="arc-name">{esc(T(r.get("name"), lang))}</span>'
+            f'<span class="arc-band">{esc(r.get("band_txt") or "—")}</span>'
+            f'<span class="arc-act {cls_sign(r.get("actual_pct"))}">{esc(r.get("actual_txt") or "—")}</span>'
+            f'<span class="arc-badge {hit_cls}">{hit_txt}</span>'
+            f'<span class="arc-dir {dcls}"> {dtxt}</span></div>')
+    dir_txt = f" · Dir {s.get('dir_count')}/{s.get('dir_total')}" if s.get("dir_total") else ""
+    return (f'<div class="arc-sess"><div class="arc-top">'
             f'<span class="arc-mk">{esc(T(s.get("market_label"), lang))}</span>'
             f'<span class="arc-date">{esc(T(s.get("date_label"), lang))} · Base {esc(s.get("base_time") or "")}</span>'
             f'<span class="arc-sum"><b>HIT {s.get("hit_count", 0)}/{s.get("hit_total", 0)}</b>{esc(dir_txt)}</span>'
             f'</div>{"".join(rows)}</div>')
+
+
+def _static_arc_summary_html(sm):
+    """20세션 이상 — 종합 누적 요약 바(영어 프리렌더). 총 세션 수 · 밴드 적중률 · 방향 일치율(전체 + 한국/미국)."""
+    def cell(st, kp, kc, kt):
+        return (f'<span class="arc-sum-cell"><b>{_arc_pct_txt(st.get(kp))}</b>'
+                f'<i>{int(st.get(kc) or 0)}/{int(st.get(kt) or 0)}</i></span>')
+    rows = ["all"]
+    bm = sm.get("by_market") or {}
+    for mk in ("kr", "us"):
+        if int((bm.get(mk) or {}).get("total") or 0) > 0:
+            rows.append(mk)
+    labels = {"all": "All", "kr": "Korea", "us": "US"}
+    body = ""
+    for k in rows:
+        st = sm if k == "all" else (bm.get(k) or {})
+        body += (f'<div class="arc-sum-row"><span class="arc-sum-rl">{labels[k]}</span>'
+                 + cell(st, "hit_pct", "hit_count", "hit_total") + cell(st, "dir_pct", "dir_count", "dir_total") + '</div>')
+    return ('<div class="arc-summary">'
+            '<div class="arc-sum-top"><span class="arc-sum-title">Cumulative record</span>'
+            f'<span class="arc-sum-total"><b>{int(sm.get("total") or 0)}</b> sessions</span></div>'
+            '<div class="arc-sum-grid">'
+            '<div class="arc-sum-row arc-sum-head"><span class="arc-sum-rl"></span><span>Band hit rate</span><span>Direction match</span></div>'
+            f'{body}</div></div>')
+
+
+def static_archive_html(board, lang="en"):
+    arc = board.get("archive") or {}
+    recent = arc.get("recent") if arc.get("recent") is not None else (arc.get("sessions") or [])
+    if not recent:
+        return ""
+    head = (f'<div class="card-head"><h2>🗂️ {esc(T(arc.get("title"), lang))}'
+            f'<span class="arc-tag">ARCHIVE</span></h2>'
+            f'<span class="cap">{esc(T(arc.get("cap"), lang))}</span></div>')
+    sm = arc.get("summary") or {}
+    ready = bool(sm.get("ready"))
+    total = int(sm.get("total") or arc.get("count") or len(recent))
+    if ready:
+        top_html = _static_arc_summary_html(sm)
+    else:
+        thr = int(sm.get("threshold") or ARCHIVE_SUMMARY_MIN)
+        top_html = (f'<div class="arc-collect" role="status"><span class="arc-collect-ico" aria-hidden="true">⏳</span>'
+                    f'<span>Collecting track record ({total}/{thr} sessions)</span></div>')
+    recent_html = "".join(_arc_sess_html(s, lang) for s in recent)
+    older = arc.get("older") or []
+    older_html = ""
+    if ready and older:
+        older_html = ('<details class="arc-older"><summary class="arc-older-btn">'
+                      f'<span class="ao-open">Show older sessions ({len(older)})</span>'
+                      '<span class="ao-close">Hide older sessions</span>'
+                      '<span class="ao-caret" aria-hidden="true">▾</span></summary>'
+                      f'<div class="arc-list arc-older-list">{"".join(_arc_sess_html(s, lang) for s in older)}</div></details>')
     note = f'<p class="hint arc-note">{esc(T(arc.get("note"), lang))}</p>' if T(arc.get("note"), lang) else ""
     return (f'<section class="card archive-card" id="archiveSection" aria-label="{esc(T(arc.get("title"), lang))}">'
-            f'{head}<div class="arc-list">{"".join(parts)}</div>{note}</section>')
+            f'{head}{top_html}<div class="arc-list">{recent_html}</div>{older_html}{note}</section>')
 
 
 def render_html(board):
@@ -2623,8 +2700,8 @@ def render_html(board):
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=2">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2">
 <link rel="manifest" href="/manifest.webmanifest?v=2">
-<link rel="stylesheet" href="/pulse/pulse.css?v=4">
-<script defer src="/pulse/pulse.js?v=4"></script>
+<link rel="stylesheet" href="/pulse/pulse.css?v=5">
+<script defer src="/pulse/pulse.js?v=5"></script>
 <script type="application/ld+json">{{\"@context\":\"https://schema.org\",\"@type\":\"WebPage\",\"name\":\"StockTier Market Pulse\",\"url\":\"{PULSE_URL}\",\"description\":{json.dumps(desc)},\"isPartOf\":{{\"@type\":\"WebSite\",\"name\":\"StockTier Global\",\"url\":\"https://stocktierglobal.com/\"}}}}</script>
 </head>
 <body>

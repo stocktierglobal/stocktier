@@ -400,10 +400,43 @@ html[lang="en"] .vbadge .vb-l{white-space:normal;letter-spacing:.02em;line-heigh
 .arc-dir.no{color:var(--warn)}
 .arc-dir.na{color:var(--faint)}
 .arc-note{margin:9px 0 0}
+/* 수집 상태 배지 (<20세션 — 큰 적중률 % 미노출) */
+.arc-collect{display:flex;align-items:center;gap:6px;margin:0 0 10px;padding:8px 11px;border:1px dashed var(--line-strong);border-radius:11px;background:var(--panel);color:var(--text-2);font-size:12.5px;font-weight:800;line-height:1.4}
+.arc-collect-ico{flex:0 0 auto;font-size:13px;line-height:1}
+/* 종합 누적 요약 바 (>=20세션 자동 오픈) */
+.arc-summary{margin:0 0 10px;padding:10px 11px 8px;border:1px solid var(--base-line);border-radius:12px;background:linear-gradient(160deg,rgba(250,204,21,.10),var(--panel) 62%)}
+.arc-sum-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:5px}
+.arc-sum-title{font-size:12.5px;font-weight:900;letter-spacing:-.01em;color:var(--text)}
+.arc-sum-total{font-size:12px;font-weight:800;color:var(--quiet);white-space:nowrap}
+.arc-sum-total b{color:var(--text);font-weight:900}
+.arc-sum-grid{display:flex;flex-direction:column}
+.arc-sum-row{display:grid;grid-template-columns:52px minmax(0,1fr) minmax(0,1fr);align-items:center;gap:6px;padding:5px 0;border-top:1px solid var(--line)}
+.arc-sum-row.arc-sum-head{border-top:0;padding:0 0 4px}
+.arc-sum-head span:not(.arc-sum-rl){font-size:11px;font-weight:800;color:var(--quiet);white-space:nowrap}
+.arc-sum-rl{font-size:12px;font-weight:800;color:var(--text-2);white-space:nowrap}
+.arc-sum-cell{display:flex;align-items:baseline;gap:5px;min-width:0;white-space:nowrap}
+.arc-sum-cell b{font-family:var(--mono);font-size:15px;font-weight:900;color:var(--text);line-height:1.15}
+.arc-sum-cell i{font-style:normal;font-family:var(--mono);font-size:11px;font-weight:700;color:var(--quiet)}
+.arc-sum-grid .arc-sum-head + .arc-sum-row .arc-sum-cell b{color:var(--brand-text)}
+/* 이전 기록 접기/펼치기 (20세션 이상 · 최근 6세션 초과분) */
+.arc-older{margin-top:10px}
+.arc-older-btn{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:5px;height:40px;padding:0 12px;border:1px solid var(--line-strong);border-radius:11px;background:var(--panel-2);color:var(--text-2);font-size:12.5px;font-weight:800;white-space:nowrap;user-select:none;transition:background .12s,color .12s}
+.arc-older-btn::-webkit-details-marker{display:none}
+.arc-older-btn:hover,.arc-older[open] .arc-older-btn{background:var(--panel-3);color:var(--text)}
+.arc-older-btn .ao-close{display:none}
+.arc-older[open] .arc-older-btn .ao-open{display:none}
+.arc-older[open] .arc-older-btn .ao-close{display:inline}
+.arc-older-btn .ao-caret{color:var(--brand-text);font-size:11px;line-height:1;transition:transform .15s}
+.arc-older[open] .arc-older-btn .ao-caret{transform:rotate(180deg)}
+.arc-older-list{margin-top:10px}
 @media (max-width:420px){
   .arc-row{grid-template-columns:80px minmax(0,1.25fr) minmax(48px,.8fr) 40px 22px;gap:3px 4px;font-size:12px}
   .arc-band{font-size:11px}
   .arc-sum{font-size:11px}
+  .arc-sum-row{grid-template-columns:46px minmax(0,1fr) minmax(0,1fr);gap:4px}
+  .arc-sum-cell{gap:3px}
+  .arc-sum-cell b{font-size:14px}
+  .arc-collect{font-size:12px}
 }
 
 /* conversion banner under the leaders section */

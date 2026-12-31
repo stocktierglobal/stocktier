@@ -45,6 +45,11 @@
       foot_privacy: 'Privacy', foot_terms: 'Terms', foot_disclaimer: 'Disclaimer', visitors: 'Visitors · Today {t} · Total {n}',
       png_save: 'Save PNG', png_preparing: 'Preparing PNG…', png_saved: 'PNG saved · check your downloads', png_err: 'Could not create the PNG',
       arc_dir_short: 'Dir', card_scenario: 'Scenario', card_updated: 'Updated',
+      arc_collect: 'Collecting track record ({n}/{m} sessions)',
+      arc_sum_title: 'Cumulative record', arc_sum_sessions: '{n} sessions',
+      arc_sum_band: 'Band hit rate', arc_sum_dir: 'Direction match',
+      arc_sum_all: 'All', arc_sum_kr: 'Korea', arc_sum_us: 'US',
+      arc_older_show: 'Show older sessions ({n})', arc_older_hide: 'Hide older sessions',
       card_disc: 'Reference scenario based on public market data — not investment advice. Past results do not guarantee future returns.',
       page_title: 'Market Pulse — Korea · US Pre-Market Scenario Board (Hourly Tracking) | StockTier Global'
     },
@@ -76,6 +81,11 @@
       foot_privacy: '개인정보', foot_terms: '이용약관', foot_disclaimer: '면책', visitors: '방문자 · 오늘 {t} · 누적 {n}',
       png_save: 'PNG 저장', png_preparing: 'PNG 준비 중…', png_saved: 'PNG 저장됨 · 다운로드 폴더를 확인하세요', png_err: 'PNG를 만들지 못했습니다',
       arc_dir_short: '방향', card_scenario: '장전 시나리오', card_updated: '최종 갱신',
+      arc_collect: '누적 기록 수집 중 ({n}/{m}세션)',
+      arc_sum_title: '누적 종합 기록', arc_sum_sessions: '{n}세션',
+      arc_sum_band: '밴드 적중률', arc_sum_dir: '방향 일치율',
+      arc_sum_all: '전체', arc_sum_kr: '한국', arc_sum_us: '미국',
+      arc_older_show: '이전 기록 펼치기 ({n}건)', arc_older_hide: '이전 기록 접기',
       card_disc: '공개 시세 기반 참고 시나리오이며 투자 권유가 아닙니다. 과거 결과가 미래 수익을 보장하지 않습니다.',
       page_title: '마켓 펄스 — 한국·미국 마켓보드 (시간대별 트래킹) | StockTier Global'
     },
@@ -106,6 +116,11 @@
       foot_privacy: 'プライバシー', foot_terms: '利用規約', foot_disclaimer: '免責', visitors: '訪問者 · 今日 {t} · 累計 {n}',
       png_save: 'PNG保存', png_preparing: 'PNG準備中…', png_saved: 'PNGを保存しました', png_err: 'PNGを作成できませんでした',
       arc_dir_short: '方向', card_scenario: 'シナリオ', card_updated: '最終更新',
+      arc_collect: '記録を収集中 ({n}/{m}セッション)',
+      arc_sum_title: '累積記録', arc_sum_sessions: '{n}セッション',
+      arc_sum_band: 'バンド的中率', arc_sum_dir: '方向一致率',
+      arc_sum_all: '全体', arc_sum_kr: '韓国', arc_sum_us: '米国',
+      arc_older_show: '過去の記録を表示 ({n}件)', arc_older_hide: '過去の記録を隠す',
       card_disc: '公開相場に基づく参考シナリオであり、投資助言ではありません。過去の結果は将来の収益を保証しません。',
       page_title: 'マーケットパルス — 米国マーケットボード | StockTier Global'
     },
@@ -136,6 +151,11 @@
       foot_privacy: '隐私', foot_terms: '条款', foot_disclaimer: '免责声明', visitors: '访客 · 今日 {t} · 累计 {n}',
       png_save: '保存PNG', png_preparing: '正在生成 PNG…', png_saved: 'PNG 已保存', png_err: '无法生成 PNG',
       arc_dir_short: '方向', card_scenario: '盘前情景', card_updated: '最后更新',
+      arc_collect: '累计记录收集中 ({n}/{m}个交易日)',
+      arc_sum_title: '累计综合记录', arc_sum_sessions: '{n}个交易日',
+      arc_sum_band: '区间命中率', arc_sum_dir: '方向一致率',
+      arc_sum_all: '整体', arc_sum_kr: '韩国', arc_sum_us: '美国',
+      arc_older_show: '展开以往记录 ({n}条)', arc_older_hide: '收起以往记录',
       card_disc: '基于公开行情的参考情景，并非投资建议。过往结果不保证未来收益。',
       page_title: '市场脉搏 — 美国市场看板 | StockTier Global'
     },
@@ -166,6 +186,11 @@
       foot_privacy: 'Privasi', foot_terms: 'Ketentuan', foot_disclaimer: 'Penafian', visitors: 'Pengunjung · Hari ini {t} · Total {n}',
       png_save: 'Simpan PNG', png_preparing: 'Menyiapkan PNG…', png_saved: 'PNG tersimpan', png_err: 'Tidak dapat membuat PNG',
       arc_dir_short: 'Arah', card_scenario: 'Skenario', card_updated: 'Diperbarui',
+      arc_collect: 'Mengumpulkan rekam jejak ({n}/{m} sesi)',
+      arc_sum_title: 'Rekor kumulatif', arc_sum_sessions: '{n} sesi',
+      arc_sum_band: 'Akurasi band', arc_sum_dir: 'Kesesuaian arah',
+      arc_sum_all: 'Semua', arc_sum_kr: 'Korea', arc_sum_us: 'AS',
+      arc_older_show: 'Tampilkan sesi sebelumnya ({n})', arc_older_hide: 'Sembunyikan sesi sebelumnya',
       card_disc: 'Skenario referensi dari data pasar publik — bukan nasihat investasi. Hasil masa lalu tidak menjamin imbal hasil mendatang.',
       page_title: 'Market Pulse — Papan Skenario Pra-Pembukaan AS | StockTier Global'
     }
@@ -371,11 +396,19 @@
     }).join('');
   }
 
-  /* ---------- Archive — expected vs actual (recent closed sessions) ---------- */
+  /* ---------- Archive — expected vs actual (recent closed sessions) ----------
+     <20세션: 큰 적중률 % 없이 수집 상태 배지만 + 일별 로그 전체.
+     >=20세션: 종합 누적 요약 바(총 세션·밴드 적중률·방향 일치율, 전체+한국/미국) + 최근 6세션 + 이전 기록 접기/펼치기. ---------- */
+  function arcPct(v) { return (v === null || v === undefined || isNaN(v)) ? '—' : Number(v).toFixed(1) + '%'; }
   function archiveHtml(lang) {
     var arc = (board && board.archive) || null;
-    if (!arc || !(arc.sessions || []).length) return '';
-    var parts = (arc.sessions || []).map(function (s) {
+    if (!arc) return '';
+    var sm = arc.summary || null;
+    var recent = arc.recent || arc.sessions || [];
+    if (!recent.length) return '';
+    var ready = !!(sm && sm.ready);
+    var total = Number((sm && sm.total) || arc.count || recent.length) || recent.length;
+    function sessHtml(s) {
       var rows = (s.indices || []).map(function (r) {
         var hit = !!r.hit;
         var dm = r.dir_match;
@@ -393,11 +426,47 @@
         '<span class="arc-date">' + esc(tr(s.date_label, lang)) + ' · Base ' + esc(s.base_time || '') + '</span>' +
         '<span class="arc-sum"><b>HIT ' + (s.hit_count || 0) + '/' + (s.hit_total || 0) + '</b>' + dirTxt + '</span>' +
         '</div>' + rows + '</div>';
-    }).join('');
+    }
+    var topHtml = '';
+    if (ready) {
+      function cell(st, kp, kc, kt) {
+        st = st || {};
+        return '<span class="arc-sum-cell"><b>' + esc(arcPct(st[kp])) + '</b><i>' + (Number(st[kc]) || 0) + '/' + (Number(st[kt]) || 0) + '</i></span>';
+      }
+      var bm = sm.by_market || {};
+      var rows = [['all', t(lang, 'arc_sum_all'), sm]];
+      if (bm.kr && Number(bm.kr.total)) rows.push(['kr', t(lang, 'arc_sum_kr'), bm.kr]);
+      if (bm.us && Number(bm.us.total)) rows.push(['us', t(lang, 'arc_sum_us'), bm.us]);
+      var body = rows.map(function (r) {
+        var st = r[2];
+        return '<div class="arc-sum-row"><span class="arc-sum-rl">' + esc(r[1]) + '</span>' + cell(st, 'hit_pct', 'hit_count', 'hit_total') + cell(st, 'dir_pct', 'dir_count', 'dir_total') + '</div>';
+      }).join('');
+      var sessTxt = esc(t(lang, 'arc_sum_sessions')).replace('{n}', '<b>' + total + '</b>');
+      topHtml = '<div class="arc-summary">' +
+        '<div class="arc-sum-top"><span class="arc-sum-title">' + esc(t(lang, 'arc_sum_title')) + '</span>' +
+        '<span class="arc-sum-total">' + sessTxt + '</span></div>' +
+        '<div class="arc-sum-grid">' +
+        '<div class="arc-sum-row arc-sum-head"><span class="arc-sum-rl"></span><span>' + esc(t(lang, 'arc_sum_band')) + '</span><span>' + esc(t(lang, 'arc_sum_dir')) + '</span></div>' +
+        body + '</div></div>';
+    } else {
+      var thr = Number((sm && sm.threshold) || 20);
+      topHtml = '<div class="arc-collect" role="status"><span class="arc-collect-ico" aria-hidden="true">⏳</span><span>' +
+        esc(t(lang, 'arc_collect').replace('{n}', String(total)).replace('{m}', String(thr))) + '</span></div>';
+    }
+    var recentHtml = recent.map(sessHtml).join('');
+    var older = (ready && arc.older) ? arc.older : [];
+    var olderHtml = '';
+    if (older.length) {
+      olderHtml = '<details class="arc-older"><summary class="arc-older-btn">' +
+        '<span class="ao-open">' + esc(t(lang, 'arc_older_show').replace('{n}', String(older.length))) + '</span>' +
+        '<span class="ao-close">' + esc(t(lang, 'arc_older_hide')) + '</span>' +
+        '<span class="ao-caret" aria-hidden="true">▾</span></summary>' +
+        '<div class="arc-list arc-older-list">' + older.map(sessHtml).join('') + '</div></details>';
+    }
     var note = tr(arc.note, lang);
     return '<div class="card-head"><h2>🗂️ ' + esc(tr(arc.title, lang)) + '<span class="arc-tag">ARCHIVE</span></h2>' +
       '<span class="cap">' + esc(tr(arc.cap, lang)) + '</span></div>' +
-      '<div class="arc-list">' + parts + '</div>' +
+      topHtml + '<div class="arc-list">' + recentHtml + '</div>' + olderHtml +
       (note ? '<p class="hint arc-note">' + esc(note) + '</p>' : '');
   }
 

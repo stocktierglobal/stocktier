@@ -185,18 +185,43 @@
   @media (min-width: 880px) { .brand-switch { height: 32px; padding: 0 12px 0 13px; font-size: 14px; } }
   .top-tools { margin-left: auto; display: flex; align-items: center; gap: 5px; flex: 0 0 auto; flex-wrap: nowrap; }
   .lang-switch { display: inline-flex; align-items: center; gap: 2px; padding: 2px; background: var(--panel); border: 1px solid var(--line); border-radius: 999px; margin-left: auto; flex: 0 0 auto; }
-  /* 국가(시장) 10개 전부 노출: US 먼저 + 나머지 알파벳순. 모바일 5×2, 넓은 화면 10×1 */
-  .country-switch { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 2px; width: 100%; padding: 3px; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; }
-  .country-switch button, .lang-switch button {
-    height: 26px; padding: 0 5px; border-radius: 999px; font-size: 11px; font-weight: 800; letter-spacing: .01em; color: var(--quiet);
-    display: inline-flex; align-items: center; justify-content: center; gap: 2px; white-space: nowrap; min-width: 0; transition: background .12s, color .12s;
+  /* 국가(시장) 선택기 v2 — US · KR 2개만 1줄에 크게 노출, 나머지 8개국은 +8 ▾ 드롭다운으로 접는다 */
+  .country-switch { display: flex; align-items: stretch; gap: 4px; width: 100%; padding: 4px; background: var(--panel); border: 1px solid var(--line); border-radius: 16px; }
+  .country-switch > button, .country-switch .country-more-btn {
+    height: 38px; padding: 0 10px; border-radius: 999px; font-size: 14.5px; font-weight: 900; letter-spacing: .01em; color: var(--quiet);
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px; white-space: nowrap; min-width: 0; background: transparent; transition: background .12s, color .12s;
   }
-  .country-switch button { padding: 0 3px; font-size: 11px; }
-  .lang-switch button { min-width: 30px; padding: 0 5px; font-size: 12px; }
-  .country-switch button[aria-pressed="true"], .lang-switch button[aria-pressed="true"] { background: var(--brand); color: var(--brand-ink); }
+  .country-switch > button { flex: 1 1 0; }
+  .country-switch > button:hover, .country-switch .country-more-btn:hover, .country-switch .country-more[open] .country-more-btn { background: var(--panel-2); color: var(--text); }
+  .country-switch > button[aria-pressed="true"], .country-switch .country-more.active .country-more-btn { background: var(--brand); color: var(--brand-ink); }
+  .lang-switch button {
+    height: 26px; padding: 0 5px; min-width: 30px; border-radius: 999px; font-size: 12px; font-weight: 800; letter-spacing: .01em; color: var(--quiet);
+    display: inline-flex; align-items: center; justify-content: center; gap: 2px; white-space: nowrap; transition: background .12s, color .12s;
+  }
+  .lang-switch button[aria-pressed="true"] { background: var(--brand); color: var(--brand-ink); }
   /* 시장 국기 SVG 아이콘 — Windows PC 는 국기 이모지를 'US' 두 글자로 깨뜨려 표시하므로 인라인 SVG 로 그린다 */
   .flag-ic { display: inline-block; width: 18px; height: 12px; border-radius: 2px; flex-shrink: 0; vertical-align: -1px; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12); overflow: hidden; }
   .country-switch .flag { display: inline-flex; align-items: center; line-height: 1; }
+  .country-switch .flag-ic { width: 22px; height: 15px; border-radius: 3px; }
+  .country-switch .country-more { position: relative; flex: 0 0 auto; display: inline-flex; align-items: stretch; }
+  .country-switch .country-more-btn { list-style: none; cursor: pointer; user-select: none; padding: 0 12px 0 11px; gap: 3px; color: var(--text-2); }
+  .country-switch .country-more-btn::-webkit-details-marker { display: none; }
+  .country-switch .cm-main { display: inline-flex; align-items: baseline; gap: 4px; }
+  .country-switch .cm-plus { font-weight: 900; }
+  .country-switch .cm-word { font-weight: 800; font-size: .9em; }
+  .country-switch .cm-cur { display: none; align-items: center; gap: 5px; }
+  .country-switch .country-more.active .cm-main { display: none; }
+  .country-switch .country-more.active .cm-cur { display: inline-flex; }
+  .country-switch .cm-caret { color: var(--brand); font-size: 13px; line-height: 1; }
+  .country-switch .country-more.active .cm-caret, .country-switch .country-more[open] .cm-caret { color: inherit; }
+  .country-switch .country-more-menu { position: absolute; top: calc(100% + 7px); right: -3px; z-index: 90; display: flex; flex-direction: column; gap: 2px; width: max-content; min-width: 168px; padding: 5px; background: var(--panel); border: 1px solid var(--line-strong); border-radius: 14px; box-shadow: 0 16px 38px -12px rgba(0, 0, 0, .60); }
+  .country-switch .country-more-menu button { display: flex; align-items: center; justify-content: flex-start; gap: 7px; width: 100%; height: 36px; min-width: 0; padding: 0 10px; border-radius: 9px; background: none; color: var(--text); font-size: 13px; font-weight: 800; letter-spacing: 0; text-align: left; white-space: nowrap; }
+  .country-switch .country-more-menu button:hover, .country-switch .country-more-menu button:focus-visible { background: var(--panel-2); }
+  .country-switch .country-more-menu button[aria-pressed="true"] { background: var(--brand); color: var(--brand-ink); }
+  .country-switch .country-more-menu .cm-flag { display: inline-flex; align-items: center; line-height: 1; }
+  .country-switch .country-more-menu .cm-code { font-weight: 900; min-width: 30px; }
+  .country-switch .country-more-menu .cm-name { font-size: 12px; font-weight: 700; opacity: .8; }
+  html[data-theme="light"] .country-switch .country-more-menu { box-shadow: 0 16px 38px -16px rgba(72, 58, 32, .35); }
   @media (max-width: 479px) {
     .top-row2 { gap: 4px; margin-top: 6px; }
     /* 등급 분포 스트립: 1행 라벨+수치 / 2행 전체폭 막대 */
@@ -204,8 +229,9 @@
     .dist-strip .dist-bar { order: 3; flex: 1 0 100%; }
   }
   @media (max-width: 359px) {
-    .country-switch button { font-size: 11px; padding: 0 1px; }
-    .country-switch .flag-ic { width: 16px; height: 10.67px; }
+    .country-switch > button, .country-switch .country-more-btn { font-size: 13px; padding: 0 6px; gap: 4px; }
+    .country-switch .country-more-btn { padding: 0 9px 0 8px; }
+    .country-switch .flag-ic { width: 20px; height: 13.5px; }
     .lang-switch button { min-width: 26px; padding: 0 3px; font-size: 11px; }
   }
 
@@ -849,15 +875,18 @@
     .wordmark .wm-global { font-size: 15px; padding: 5px 7px 4px 8px; border-radius: 6px; }
     .brand .site { font-size: 13px; margin-top: 5px; }
     .lang-switch { padding: 3px; gap: 3px; }
-    .country-switch { gap: 3px; padding: 3px; border-radius: 16px; }
-    .country-switch button, .lang-switch button { height: 32px; padding: 0 8px; font-size: 13.5px; }
-    .country-switch button { padding: 0 6px; }
-    .lang-switch button { min-width: 40px; padding: 0 9px; }
-    .country-switch .flag-ic { width: 18px; height: 12px; }
+    .lang-switch button { height: 32px; min-width: 40px; padding: 0 9px; font-size: 13.5px; }
+    .country-switch { gap: 5px; padding: 5px; border-radius: 18px; max-width: 560px; }
+    .country-switch > button, .country-switch .country-more-btn { height: 46px; padding: 0 16px; font-size: 16.5px; gap: 7px; }
+    .country-switch .country-more-btn { padding: 0 18px 0 16px; gap: 4px; }
+    .country-switch .flag-ic { width: 26px; height: 17px; border-radius: 3px; }
+    .country-switch .cm-caret { font-size: 15px; }
+    .country-switch .country-more-menu { min-width: 190px; }
+    .country-switch .country-more-menu button { height: 40px; font-size: 14px; }
+    .country-switch .country-more-menu .cm-name { font-size: 13px; }
     .top-row2 { margin-top: 10px; gap: 8px; }
     .index-bar.n1 { grid-template-columns: repeat(1, minmax(0, 320px)); }
   }
-  @media (min-width: 980px) { .country-switch { grid-template-columns: repeat(10, minmax(0, 1fr)); } }
   @media (min-width: 1100px) { .tiles { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
   /* ---------- 원형 로고 브랜드 마크 ---------- */
   .brand-mark.has-logo { background: none; box-shadow: none; padding: 0; border-radius: 50%; overflow: hidden; }
@@ -2599,6 +2628,10 @@ html[data-theme="light"] .lang-switch .lang-more-menu { box-shadow: 0 16px 38px 
     ID: '<svg class="flag-ic" viewBox="0 0 24 16" aria-hidden="true" focusable="false"><rect width="24" height="16" fill="#fff"/><rect width="24" height="8" fill="#e70011"/></svg>'
   };
   var COUNTRY_TAG = { US: 'US', KR: 'KR', JP: 'JP', HK: 'CN/HK', TW: 'TW', IN: 'IN', CA: 'CA', AU: 'AU', EU: 'EU', ID: 'ID' };
+  /* 시장 선택기 v2: US · KR 2개만 상단에 크게 직접 노출하고 나머지 8개국은 ▾ 드롭다운(+8)으로 접는다 */
+  var COUNTRY_PINNED = ['US', 'KR'];
+  var COUNTRY_MORE_WORD = { en: '', ko: '더보기', ja: 'その他', zh: '更多', id: 'Lainnya' };
+  var COUNTRY_MORE_ARIA = { en: 'More markets', ko: '시장 더보기', ja: 'その他の市場', zh: '更多市场', id: 'Pasar lainnya' };
   /* 시장 탭을 직접 누른 선택만 저장한다(자동 감지는 저장하지 않음). 기존 키 stg_country 와 새 키 stg_market 을 함께 유지. */
   function saveMarket(k) { store.set('stg_market', k); store.set('stg_country', k); }
   function clearSavedMarket() { try { localStorage.removeItem('stg_market'); localStorage.removeItem('stg_country'); } catch (e) {} }
@@ -2640,7 +2673,9 @@ html[data-theme="light"] .lang-switch .lang-more-menu { box-shadow: 0 16px 38px 
     var order = COUNTRY_ORDER.filter(function (k) { return ORDER.indexOf(k) >= 0; });
     // 정의되지 않은 새 시장이 데이터에 생기면 뒤에 붙여서라도 노출한다
     ORDER.forEach(function (k) { if (order.indexOf(k) < 0) order.push(k); });
-    order.forEach(function (k) {
+    var direct = COUNTRY_PINNED.filter(function (k) { return order.indexOf(k) >= 0; });
+    var rest = order.filter(function (k) { return direct.indexOf(k) < 0; });
+    direct.forEach(function (k) {
       var m = META.markets[k] || {};
       var b = document.createElement('button'); b.type = 'button';
       b.setAttribute('data-market', k);
@@ -2651,6 +2686,34 @@ html[data-theme="light"] .lang-switch .lang-more-menu { box-shadow: 0 16px 38px 
       b.addEventListener('click', function () { selectCountry(k); });
       cs.appendChild(b);
     });
+    if (rest.length) {
+      var curHidden = rest.indexOf(state.country) >= 0;
+      var moreTxt = COUNTRY_MORE_ARIA[state.lang] || COUNTRY_MORE_ARIA.en;
+      var cmore = document.createElement('details'); cmore.className = 'country-more';
+      if (curHidden) cmore.classList.add('active');
+      var csm = document.createElement('summary'); csm.className = 'country-more-btn'; csm.setAttribute('aria-haspopup', 'true');
+      csm.setAttribute('aria-label', moreTxt); csm.title = moreTxt;
+      csm.innerHTML = '<span class="cm-main" aria-hidden="true"><span class="cm-plus">+' + rest.length + '</span>' +
+        (COUNTRY_MORE_WORD[state.lang] ? '<span class="cm-word">' + esc(COUNTRY_MORE_WORD[state.lang]) + '</span>' : '') + '</span>' +
+        '<span class="cm-cur" aria-hidden="true"><span class="flag">' + (FLAG_SVG[state.country] || '') + '</span><span class="cm-code">' + esc(COUNTRY_TAG[state.country] || state.country) + '</span></span>' +
+        '<span class="cm-caret" aria-hidden="true">▾</span>';
+      cmore.appendChild(csm);
+      var cmenu = document.createElement('div'); cmenu.className = 'country-more-menu'; cmenu.setAttribute('role', 'group'); cmenu.setAttribute('aria-label', moreTxt);
+      rest.forEach(function (k) {
+        var m = META.markets[k] || {};
+        var nm = langField(m, 'name') || k;
+        var b = document.createElement('button'); b.type = 'button';
+        b.setAttribute('data-market', k);
+        b.setAttribute('aria-pressed', state.country === k ? 'true' : 'false');
+        b.setAttribute('aria-label', nm);
+        b.title = nm;
+        b.innerHTML = '<span class="cm-flag" aria-hidden="true">' + (FLAG_SVG[k] || '') + '</span><span class="cm-code">' + esc(COUNTRY_TAG[k] || k) + '</span><span class="cm-name">' + esc(nm) + '</span>';
+        b.addEventListener('click', function () { cmore.removeAttribute('open'); selectCountry(k); });
+        cmenu.appendChild(b);
+      });
+      cmore.appendChild(cmenu);
+      cs.appendChild(cmore);
+    }
     var ls = $('langSwitch'); ls.innerHTML = '';
     /* EN · KO 직접 노출 + 나머지 언어(JA · ZH · 繁 · ID)는 ▾ 드롭다운 안으로 접는다 */
     ['en', 'ko'].forEach(function (lg) {
@@ -6353,9 +6416,9 @@ html[data-theme="light"] .lang-switch .lang-more-menu { box-shadow: 0 16px 38px 
       $('basisModal').querySelector('.sheet').scrollTop = 0;
     });
     document.addEventListener('click', function (e) {
-      /* More ▾ · 언어 ▾ 드롭다운 — 바깥 클릭 시 닫기 */
-      var nmOpen = document.querySelectorAll('.nav-more[open], .lang-more[open]');
-      if (nmOpen.length && !(e.target.closest && e.target.closest('.nav-more, .lang-more'))) {
+      /* More ▾ · 언어 ▾ · 시장 ▾ 드롭다운 — 바깥 클릭 시 닫기 */
+      var nmOpen = document.querySelectorAll('.nav-more[open], .lang-more[open], .country-more[open]');
+      if (nmOpen.length && !(e.target.closest && e.target.closest('.nav-more, .lang-more, .country-more'))) {
         for (var nm = 0; nm < nmOpen.length; nm++) nmOpen[nm].removeAttribute('open');
       }
       var btn = e.target.closest ? e.target.closest('[data-close]') : null;
@@ -6419,6 +6482,15 @@ html[data-theme="light"] .lang-switch .lang-more-menu { box-shadow: 0 16px 38px 
         if (card && !(e.target.closest && e.target.closest('.tile-star, .srow-star'))) { e.preventDefault(); openDetail(card.getAttribute('data-mk'), card.getAttribute('data-ticker'), false); return; }
       }
       if (e.key !== 'Escape') return;
+      var cmOpen = document.querySelectorAll('.country-more[open]');
+      if (cmOpen.length) {
+        for (var cmi = 0; cmi < cmOpen.length; cmi++) {
+          cmOpen[cmi].removeAttribute('open');
+          var cms = cmOpen[cmi].querySelector('summary');
+          if (cms) { try { cms.focus(); } catch (eC) {} }
+        }
+        return;
+      }
       var lmOpen = document.querySelectorAll('.lang-more[open]');
       if (lmOpen.length) {
         for (var lmi = 0; lmi < lmOpen.length; lmi++) {

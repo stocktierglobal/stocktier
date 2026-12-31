@@ -79,7 +79,7 @@
       hero_lead: '9개국 535개 ETF(US 120 · KR 60 · AU 50 · CA 50 · HK 30 · EU 60 · IN 45 · JP 60 · TW 60)를 자산군별로 같은 v8 TrendFlow 변형 A(95:5) 기준으로 채점해 매일 S·A·B·C 등급으로 정리합니다. 등급은 절대 수익률이 아니라 같은 자산군 안에서의 상대 위치입니다.',
       asof: '기준일 {d} · 갱신 {t}',
       pill_universe: 'US 120 · KR 60', pill_model: 'v8 TrendFlow 변형 A · 95:5', pill_rel: '자산군 내 상대 등급', pill_horizon: '검증 기록 120일 보유 · 레버리지 60일',
-      tab_soon: '준비 중',
+      tab_soon: '준비 중', more_markets: '시장 더보기', more_word: '더보기',
       idx_title: '시장 지수 추세 등급',
       grp_all: '전체 자산군',
       search_ph: '티커·ETF 이름 검색',
@@ -150,7 +150,7 @@
       hero_lead: '535 ETFs across nine markets (US 120 · KR 60 · AU 50 · CA 50 · HK 30 · EU 60 · IN 45 · JP 60 · TW 60) scored every day with the same v8 TrendFlow variant A (95:5) engine within each asset class. A tier is a relative position inside its own asset class, not an absolute return forecast.',
       asof: 'As of {d} · updated {t}',
       pill_universe: 'US 120 · KR 60', pill_model: 'v8 TrendFlow variant A · 95:5', pill_rel: 'Asset-class relative', pill_horizon: 'Track record: 120-day hold · leverage 60-day',
-      tab_soon: 'soon',
+      tab_soon: 'soon', more_markets: 'More markets', more_word: '',
       idx_title: 'Market index trend tiers',
       grp_all: 'All asset classes',
       search_ph: 'Search ticker or ETF name',
@@ -222,7 +222,7 @@
     hero_lead: '9か国535本のETF（米国120・韓国60・豪州50・カナダ50・香港30・欧州60・インド45・日本60・台湾60）を資産クラスごとに同じ v8 TrendFlow 変形A(95:5) で採点し、毎日 S・A・B・C に整理します。ティアは絶対リターンではなく同じ資産クラス内の相対位置です。',
     asof: '基準日 {d} · 更新 {t}',
     pill_universe: 'US 120 · KR 60', pill_model: 'v8 TrendFlow 変形A · 95:5', pill_rel: '資産クラス内相対評価', pill_horizon: '実績 120日保有 · レバレッジ60日',
-    tab_soon: '準備中',
+    tab_soon: '準備中', more_markets: 'その他の市場', more_word: 'その他',
     idx_title: '市場指数のトレンド評価',
     grp_all: '全資産クラス',
     search_ph: 'ティッカー・ETF名で検索',
@@ -293,7 +293,7 @@
     hero_lead: '对九国535只ETF（美国120、韩国60、澳大利亚50、加拿大50、香港30、欧洲60、印度45、日本60、台湾60），在每个资产类别内用同一套 v8 TrendFlow 变体A(95:5) 每日打分，给出 S·A·B·C 分级。分级是同一资产类别内的相对位置，不是绝对收益预测。',
     asof: '基准日 {d} · 更新 {t}',
     pill_universe: 'US 120 · KR 60', pill_model: 'v8 TrendFlow 变体A · 95:5', pill_rel: '资产类别内相对评级', pill_horizon: '战绩 120日持有 · 杠杆60日',
-    tab_soon: '即将上线',
+    tab_soon: '即将上线', more_markets: '更多市场', more_word: '更多',
     idx_title: '市场指数趋势评级',
     grp_all: '全部资产类别',
     search_ph: '搜索代码或ETF名称',
@@ -364,7 +364,7 @@
     hero_lead: '535 ETF di sembilan pasar (AS 120 · KR 60 · AU 50 · CA 50 · HK 30 · EU 60 · IN 45 · JP 60 · TW 60) dinilai setiap hari dengan mesin v8 TrendFlow varian A (95:5) yang sama di dalam setiap kelas aset. Tier adalah posisi relatif di kelas asetnya, bukan ramalan return absolut.',
     asof: 'Per {d} · diperbarui {t}',
     pill_universe: 'US 120 · KR 60', pill_model: 'v8 TrendFlow varian A · 95:5', pill_rel: 'Relatif kelas aset', pill_horizon: 'Rekam jejak 120 hari · leverage 60 hari',
-    tab_soon: 'segera',
+    tab_soon: 'segera', more_markets: 'Pasar lainnya', more_word: 'Lainnya',
     idx_title: 'Tier tren indeks pasar',
     grp_all: 'Semua kelas aset',
     search_ph: 'Cari ticker atau nama ETF',
@@ -663,8 +663,7 @@
   /* ================= flags ================= */
   var FLAGS = {"US":"<svg class=\"flag-ic\" viewBox=\"0 0 24 16\" aria-hidden=\"true\" focusable=\"false\"><rect width=\"24\" height=\"16\" fill=\"#b31942\"/><rect y=\"1.23\" width=\"24\" height=\"1.23\" fill=\"#fff\"/><rect y=\"3.69\" width=\"24\" height=\"1.23\" fill=\"#fff\"/><rect y=\"6.15\" width=\"24\" height=\"1.23\" fill=\"#fff\"/><rect y=\"8.62\" width=\"24\" height=\"1.23\" fill=\"#fff\"/><rect y=\"11.08\" width=\"24\" height=\"1.23\" fill=\"#fff\"/><rect y=\"13.54\" width=\"24\" height=\"1.23\" fill=\"#fff\"/><rect width=\"9.6\" height=\"8.62\" fill=\"#0a3161\"/><g fill=\"#fff\"><circle cx=\"0.95\" cy=\"1.05\" r=\".42\"/><circle cx=\"2.37\" cy=\"1.05\" r=\".42\"/><circle cx=\"3.79\" cy=\"1.05\" r=\".42\"/><circle cx=\"5.21\" cy=\"1.05\" r=\".42\"/><circle cx=\"6.63\" cy=\"1.05\" r=\".42\"/><circle cx=\"8.05\" cy=\"1.05\" r=\".42\"/><circle cx=\"1.66\" cy=\"2.35\" r=\".42\"/><circle cx=\"3.08\" cy=\"2.35\" r=\".42\"/><circle cx=\"4.50\" cy=\"2.35\" r=\".42\"/><circle cx=\"5.92\" cy=\"2.35\" r=\".42\"/><circle cx=\"7.34\" cy=\"2.35\" r=\".42\"/><circle cx=\"0.95\" cy=\"3.65\" r=\".42\"/><circle cx=\"2.37\" cy=\"3.65\" r=\".42\"/><circle cx=\"3.79\" cy=\"3.65\" r=\".42\"/><circle cx=\"5.21\" cy=\"3.65\" r=\".42\"/><circle cx=\"6.63\" cy=\"3.65\" r=\".42\"/><circle cx=\"8.05\" cy=\"3.65\" r=\".42\"/><circle cx=\"1.66\" cy=\"4.95\" r=\".42\"/><circle cx=\"3.08\" cy=\"4.95\" r=\".42\"/><circle cx=\"4.50\" cy=\"4.95\" r=\".42\"/><circle cx=\"5.92\" cy=\"4.95\" r=\".42\"/><circle cx=\"7.34\" cy=\"4.95\" r=\".42\"/><circle cx=\"0.95\" cy=\"6.25\" r=\".42\"/><circle cx=\"2.37\" cy=\"6.25\" r=\".42\"/><circle cx=\"3.79\" cy=\"6.25\" r=\".42\"/><circle cx=\"5.21\" cy=\"6.25\" r=\".42\"/><circle cx=\"6.63\" cy=\"6.25\" r=\".42\"/><circle cx=\"8.05\" cy=\"6.25\" r=\".42\"/></g></svg>","KR":"<svg class=\"flag-ic\" viewBox=\"0 0 24 16\" aria-hidden=\"true\" focusable=\"false\"><g transform=\"translate(12 8) scale(.16667)\"><path fill=\"#fff\" d=\"M-72-48v96H72v-96z\"/><g stroke=\"#000\" stroke-width=\"4\"><path transform=\"rotate(33.69006752598)\" d=\"M-50-12v24m6 0v-24m6 0v24m76 0V1m0-2v-11m6 0v11m0 2v11m6 0V1m0-2v-11\"/><path transform=\"rotate(-33.69006752598)\" d=\"M-50-12v24m6 0V1m0-2v-11m6 0v24m76 0V1m0-2v-11m6 0v24m6 0V1m0-2v-11\"/></g><g transform=\"rotate(33.69006752598)\"><path fill=\"#cd2e3a\" d=\"M12 0a18 18 0 11-36 0 24 24 0 1148 0\"/><path fill=\"#0047a0\" d=\"M-24 0a24 24 0 1048 0A12 12 0 100 0a12 12 0 11-24 0\"/></g></g></svg>","JP":"<svg class=\"flag-ic\" viewBox=\"0 0 24 16\" aria-hidden=\"true\" focusable=\"false\"><rect width=\"24\" height=\"16\" fill=\"#fff\"/><circle cx=\"12\" cy=\"8\" r=\"4.8\" fill=\"#bc002d\"/></svg>","HK":"<svg class=\"flag-ic\" viewBox=\"0 0 24 16\" aria-hidden=\"true\" focusable=\"false\"><rect width=\"24\" height=\"16\" fill=\"#ee1c25\"/><g transform=\"scale(.026667)\" fill=\"#fff\"><path transform=\"rotate(0 450 300)\" d=\"M493 125a28 28 0 0 0-15 42 45 45 0 0 1-20 66 39 39 0 0 0-11 64 68 68 0 0 1-17-94 16 16 0 0 1-1-1 70 70 0 0 0 17 96 90 90 0 0 1 47-173\"/><path transform=\"rotate(0 450 300)\" d=\"M452 181l-28 12 29 6-20-23 3 30\"/><path transform=\"rotate(72 450 300)\" d=\"M493 125a28 28 0 0 0-15 42 45 45 0 0 1-20 66 39 39 0 0 0-11 64 68 68 0 0 1-17-94 16 16 0 0 1-1-1 70 70 0 0 0 17 96 90 90 0 0 1 47-173\"/><path transform=\"rotate(72 450 300)\" d=\"M452 181l-28 12 29 6-20-23 3 30\"/><path transform=\"rotate(144 450 300)\" d=\"M493 125a28 28 0 0 0-15 42 45 45 0 0 1-20 66 39 39 0 0 0-11 64 68 68 0 0 1-17-94 16 16 0 0 1-1-1 70 70 0 0 0 17 96 90 90 0 0 1 47-173\"/><path transform=\"rotate(144 450 300)\" d=\"M452 181l-28 12 29 6-20-23 3 30\"/><path transform=\"rotate(216 450 300)\" d=\"M493 125a28 28 0 0 0-15 42 45 45 0 0 1-20 66 39 39 0 0 0-11 64 68 68 0 0 1-17-94 16 16 0 0 1-1-1 70 70 0 0 0 17 96 90 90 0 0 1 47-173\"/><path transform=\"rotate(216 450 300)\" d=\"M452 181l-28 12 29 6-20-23 3 30\"/><path transform=\"rotate(288 450 300)\" d=\"M493 125a28 28 0 0 0-15 42 45 45 0 0 1-20 66 39 39 0 0 0-11 64 68 68 0 0 1-17-94 16 16 0 0 1-1-1 70 70 0 0 0 17 96 90 90 0 0 1 47-173\"/><path transform=\"rotate(288 450 300)\" d=\"M452 181l-28 12 29 6-20-23 3 30\"/></g></svg>","TW":"<svg class=\"flag-ic\" viewBox=\"0 0 24 16\" aria-hidden=\"true\" focusable=\"false\"><g transform=\"scale(.2)\"><rect width=\"120\" height=\"80\" fill=\"#fe0000\"/><rect width=\"60\" height=\"40\" fill=\"#000094\"/><g fill=\"#fff\"><path d=\"M30 5l4 15-4 15-4-15zM15 20l15 4 15-4-15-4z\"/><path transform=\"rotate(30 30 20)\" d=\"M30 5l4 15-4 15-4-15zM15 20l15 4 15-4-15-4z\"/><path transform=\"rotate(60 30 20)\" d=\"M30 5l4 15-4 15-4-15zM15 20l15 4 15-4-15-4z\"/></g><circle cx=\"30\" cy=\"20\" r=\"8\" fill=\"#fff\" stroke=\"#000094\"/></g></svg>","IN":"<svg class=\"flag-ic\" viewBox=\"0 0 24 16\" aria-hidden=\"true\" focusable=\"false\"><rect width=\"24\" height=\"16\" fill=\"#fff\"/><rect width=\"24\" height=\"5.33\" fill=\"#ff6820\"/><rect y=\"10.67\" width=\"24\" height=\"5.33\" fill=\"#046a38\"/><circle cx=\"12\" cy=\"8\" r=\"2.45\" fill=\"#07038d\"/><circle cx=\"12\" cy=\"8\" r=\"2.12\" fill=\"#fff\"/><g stroke=\"#07038d\" stroke-width=\".2\"><line x1=\"12.45\" y1=\"8.00\" x2=\"14.05\" y2=\"8.00\"/><line x1=\"12.43\" y1=\"8.12\" x2=\"13.98\" y2=\"8.53\"/><line x1=\"12.39\" y1=\"8.22\" x2=\"13.78\" y2=\"9.03\"/><line x1=\"12.32\" y1=\"8.32\" x2=\"13.45\" y2=\"9.45\"/><line x1=\"12.22\" y1=\"8.39\" x2=\"13.03\" y2=\"9.78\"/><line x1=\"12.12\" y1=\"8.43\" x2=\"12.53\" y2=\"9.98\"/><line x1=\"12.00\" y1=\"8.45\" x2=\"12.00\" y2=\"10.05\"/><line x1=\"11.88\" y1=\"8.43\" x2=\"11.47\" y2=\"9.98\"/><line x1=\"11.78\" y1=\"8.39\" x2=\"10.98\" y2=\"9.78\"/><line x1=\"11.68\" y1=\"8.32\" x2=\"10.55\" y2=\"9.45\"/><line x1=\"11.61\" y1=\"8.22\" x2=\"10.22\" y2=\"9.03\"/><line x1=\"11.57\" y1=\"8.12\" x2=\"10.02\" y2=\"8.53\"/><line x1=\"11.55\" y1=\"8.00\" x2=\"9.95\" y2=\"8.00\"/><line x1=\"11.57\" y1=\"7.88\" x2=\"10.02\" y2=\"7.47\"/><line x1=\"11.61\" y1=\"7.78\" x2=\"10.22\" y2=\"6.97\"/><line x1=\"11.68\" y1=\"7.68\" x2=\"10.55\" y2=\"6.55\"/><line x1=\"11.78\" y1=\"7.61\" x2=\"10.97\" y2=\"6.22\"/><line x1=\"11.88\" y1=\"7.57\" x2=\"11.47\" y2=\"6.02\"/><line x1=\"12.00\" y1=\"7.55\" x2=\"12.00\" y2=\"5.95\"/><line x1=\"12.12\" y1=\"7.57\" x2=\"12.53\" y2=\"6.02\"/><line x1=\"12.22\" y1=\"7.61\" x2=\"13.03\" y2=\"6.22\"/><line x1=\"12.32\" y1=\"7.68\" x2=\"13.45\" y2=\"6.55\"/><line x1=\"12.39\" y1=\"7.77\" x2=\"13.78\" y2=\"6.97\"/><line x1=\"12.43\" y1=\"7.88\" x2=\"13.98\" y2=\"7.47\"/></g><circle cx=\"12\" cy=\"8\" r=\".42\" fill=\"#07038d\"/></svg>","CA":"<svg class=\"flag-ic\" viewBox=\"0 0 24 16\" aria-hidden=\"true\" focusable=\"false\"><rect width=\"24\" height=\"16\" fill=\"#d52b1e\"/><g transform=\"scale(.0025)\"><path fill=\"#fff\" d=\"m2400 0h4800v4800h-4800zm2490 4430-45-863a95 95 0 0 1 111-98l859 151-116-320a65 65 0 0 1 20-73l941-762-212-99a65 65 0 0 1-34-79l186-572-542 115a65 65 0 0 1-73-38l-105-247-423 454a65 65 0 0 1-111-57l204-1052-327 189a65 65 0 0 1-91-27l-332-652-332 652a65 65 0 0 1-91 27l-327-189 204 1052a65 65 0 0 1-111 57l-423-454-105 247a65 65 0 0 1-73 38l-542-115 186 572a65 65 0 0 1-34 79l-212 99 941 762a65 65 0 0 1 20 73l-116 320 859-151a95 95 0 0 1 111 98l-45 863z\"/></g></svg>","AU":"<svg class=\"flag-ic\" viewBox=\"0 0 24 16\" aria-hidden=\"true\" focusable=\"false\"><rect width=\"24\" height=\"16\" fill=\"#00008b\"/><svg x=\"0\" y=\"0\" width=\"12\" height=\"8\" viewBox=\"0 0 12 8\"><rect width=\"12\" height=\"8\" fill=\"#00008b\"/><path d=\"M0 0L12 8M12 0L0 8\" stroke=\"#fff\" stroke-width=\"1.7\"/><path d=\"M0 0L12 8M12 0L0 8\" stroke=\"#cf142b\" stroke-width=\".8\"/><path d=\"M6 0V8M0 4H12\" stroke=\"#fff\" stroke-width=\"2.6\"/><path d=\"M6 0V8M0 4H12\" stroke=\"#cf142b\" stroke-width=\"1.4\"/></svg><g fill=\"#fff\"><path d=\"M6.00 10.25L6.36 11.36L7.45 10.95L6.80 11.92L7.80 12.51L6.64 12.61L6.80 13.77L6.00 12.92L5.20 13.77L5.36 12.61L4.20 12.51L5.20 11.92L4.55 10.95L5.64 11.36Z\"/><path d=\"M18.00 12.34L18.16 12.86L18.67 12.66L18.37 13.12L18.84 13.39L18.30 13.44L18.37 13.97L18.00 13.58L17.63 13.97L17.70 13.44L17.16 13.39L17.63 13.12L17.33 12.66L17.84 12.86Z\"/><path d=\"M15.00 6.14L15.16 6.66L15.67 6.46L15.37 6.92L15.84 7.19L15.30 7.24L15.37 7.77L15.00 7.38L14.63 7.77L14.70 7.24L14.16 7.19L14.63 6.92L14.33 6.46L14.84 6.66Z\"/><path d=\"M18.00 1.84L18.16 2.36L18.67 2.16L18.37 2.62L18.84 2.89L18.30 2.94L18.37 3.47L18.00 3.08L17.63 3.47L17.70 2.94L17.16 2.89L17.63 2.62L17.33 2.16L17.84 2.36Z\"/><path d=\"M20.65 5.04L20.81 5.56L21.32 5.36L21.02 5.82L21.49 6.09L20.95 6.14L21.02 6.67L20.65 6.28L20.28 6.67L20.35 6.14L19.81 6.09L20.28 5.82L19.98 5.36L20.49 5.56Z\"/><path d=\"M19.20 8.13L19.34 8.46L19.69 8.49L19.42 8.72L19.51 9.07L19.20 8.88L18.89 9.07L18.98 8.72L18.71 8.49L19.06 8.46Z\"/></g></svg>","EU":"<svg class=\"flag-ic\" viewBox=\"0 0 24 16\" aria-hidden=\"true\" focusable=\"false\"><rect width=\"24\" height=\"16\" fill=\"#003399\"/><g fill=\"#ffcc00\"><path transform=\"rotate(0 12 8)\" d=\"M12.00 1.50L12.25 2.21L13.00 2.23L12.40 2.68L12.62 3.40L12.00 2.97L11.38 3.40L11.60 2.68L11.00 2.23L11.75 2.21Z\"/><path transform=\"rotate(30 12 8)\" d=\"M12.00 1.50L12.25 2.21L13.00 2.23L12.40 2.68L12.62 3.40L12.00 2.97L11.38 3.40L11.60 2.68L11.00 2.23L11.75 2.21Z\"/><path transform=\"rotate(60 12 8)\" d=\"M12.00 1.50L12.25 2.21L13.00 2.23L12.40 2.68L12.62 3.40L12.00 2.97L11.38 3.40L11.60 2.68L11.00 2.23L11.75 2.21Z\"/><path transform=\"rotate(90 12 8)\" d=\"M12.00 1.50L12.25 2.21L13.00 2.23L12.40 2.68L12.62 3.40L12.00 2.97L11.38 3.40L11.60 2.68L11.00 2.23L11.75 2.21Z\"/><path transform=\"rotate(120 12 8)\" d=\"M12.00 1.50L12.25 2.21L13.00 2.23L12.40 2.68L12.62 3.40L12.00 2.97L11.38 3.40L11.60 2.68L11.00 2.23L11.75 2.21Z\"/><path transform=\"rotate(150 12 8)\" d=\"M12.00 1.50L12.25 2.21L13.00 2.23L12.40 2.68L12.62 3.40L12.00 2.97L11.38 3.40L11.60 2.68L11.00 2.23L11.75 2.21Z\"/><path transform=\"rotate(180 12 8)\" d=\"M12.00 1.50L12.25 2.21L13.00 2.23L12.40 2.68L12.62 3.40L12.00 2.97L11.38 3.40L11.60 2.68L11.00 2.23L11.75 2.21Z\"/><path transform=\"rotate(210 12 8)\" d=\"M12.00 1.50L12.25 2.21L13.00 2.23L12.40 2.68L12.62 3.40L12.00 2.97L11.38 3.40L11.60 2.68L11.00 2.23L11.75 2.21Z\"/><path transform=\"rotate(240 12 8)\" d=\"M12.00 1.50L12.25 2.21L13.00 2.23L12.40 2.68L12.62 3.40L12.00 2.97L11.38 3.40L11.60 2.68L11.00 2.23L11.75 2.21Z\"/><path transform=\"rotate(270 12 8)\" d=\"M12.00 1.50L12.25 2.21L13.00 2.23L12.40 2.68L12.62 3.40L12.00 2.97L11.38 3.40L11.60 2.68L11.00 2.23L11.75 2.21Z\"/><path transform=\"rotate(300 12 8)\" d=\"M12.00 1.50L12.25 2.21L13.00 2.23L12.40 2.68L12.62 3.40L12.00 2.97L11.38 3.40L11.60 2.68L11.00 2.23L11.75 2.21Z\"/><path transform=\"rotate(330 12 8)\" d=\"M12.00 1.50L12.25 2.21L13.00 2.23L12.40 2.68L12.62 3.40L12.00 2.97L11.38 3.40L11.60 2.68L11.00 2.23L11.75 2.21Z\"/></g></svg>","ID":"<svg class=\"flag-ic\" viewBox=\"0 0 24 16\" aria-hidden=\"true\" focusable=\"false\"><rect width=\"24\" height=\"16\" fill=\"#fff\"/><rect width=\"24\" height=\"8\" fill=\"#e70011\"/></svg>"};
   function flagHTML(mk) {
-    var f = FLAGS[mk] || '';
-    return f.replace('class="flag-ic"', 'class="flag-ic" style="width:18px;height:12px;display:inline-block"');
+    return FLAGS[mk] || '';
   }
 
   /* ================= range bar (layout algorithm — same as main site) ================= */
@@ -1582,29 +1581,53 @@
     }
     if ($('searchClear')) $('searchClear').setAttribute('aria-label', t('search_clear'));
     if ($('etfSort')) $('etfSort').setAttribute('aria-label', t('x_sort'));
-    // country switch (main site .country-switch)
+    // country switch v2 (US · KR 직접 노출 + 나머지 ▾ 드롭다운)
     var tabsEl = $('mkTabs');
     if (tabsEl) {
       var boot = cfg();
       var tabs = boot.tabs || ['US', 'AU', 'CA', 'HK', 'EU', 'ID', 'IN', 'JP', 'KR', 'TW'];
       var active = boot.active || ['US', 'KR'];
-      var html = '';
-      for (var i = 0; i < tabs.length; i++) {
-        var mk = tabs[i]; var on = active.indexOf(mk) >= 0;
-        var mn = ((cfg().marketNames || {})[mk] || {}); var mlabel = mn[LANG] || mn.en || (TAB_LABELS[mk] || mk);
-        if (on) html += '<button type="button" data-mk="' + mk + '" aria-pressed="' + (HOME.state.market === mk ? 'true' : 'false') + '" title="' + esc(mlabel) + '" aria-label="' + esc(mlabel) + '"><span class="flag" aria-hidden="true">' + flagHTML(mk) + '</span>' + esc(TAB_LABELS[mk] || mk) + '</button>';
-        else html += '<button type="button" class="off" disabled aria-pressed="false" title="' + esc(t('tab_soon')) + '"><span class="flag" aria-hidden="true">' + flagHTML(mk) + '</span>' + esc(TAB_LABELS[mk] || mk) + '</button>';
-      }
-      tabsEl.innerHTML = html;
-      var btn = tabsEl.querySelectorAll('[data-mk]');
-      for (var j = 0; j < btn.length; j++) btn[j].addEventListener('click', function () {
-        var mk = this.getAttribute('data-mk'); if (mk === HOME.state.market) return;
+      var mnames = boot.marketNames || {};
+      var mlabel = function (mk) { var mn = mnames[mk] || {}; return mn[LANG] || mn.en || (TAB_LABELS[mk] || mk); };
+      var pickMarket = function (mk) {
+        if (mk === HOME.state.market) return;
         HOME.state.market = mk; HOME.state.grade = 'all'; HOME.state.group = 'all'; HOME.state.q = ''; if ($('etfQ')) $('etfQ').value = '';
         if ($('searchClear')) $('searchClear').classList.remove('show');
         try { localStorage.setItem('etf_market', mk); history.replaceState(null, '', location.pathname + '?market=' + mk.toLowerCase()); } catch (e) {}
         gtagEvent('switch_market', { market: mk });
         renderHomeChrome();
         loadMarket(mk, false);
+      };
+      var pinned = ['US', 'KR'].filter(function (k) { return tabs.indexOf(k) >= 0; });
+      var rest = tabs.filter(function (k) { return pinned.indexOf(k) < 0; });
+      var html = '';
+      pinned.forEach(function (mk) {
+        if (active.indexOf(mk) >= 0) html += '<button type="button" data-mk="' + mk + '" aria-pressed="' + (HOME.state.market === mk ? 'true' : 'false') + '" title="' + esc(mlabel(mk)) + '" aria-label="' + esc(mlabel(mk)) + '"><span class="flag" aria-hidden="true">' + flagHTML(mk) + '</span>' + esc(TAB_LABELS[mk] || mk) + '</button>';
+        else html += '<button type="button" class="off" disabled aria-pressed="false" title="' + esc(t('tab_soon')) + '"><span class="flag" aria-hidden="true">' + flagHTML(mk) + '</span>' + esc(TAB_LABELS[mk] || mk) + '</button>';
+      });
+      if (rest.length) {
+        var activeRest = rest.filter(function (k) { return active.indexOf(k) >= 0; });
+        var curHidden = rest.indexOf(HOME.state.market) >= 0;
+        var moreTxt = t('more_markets');
+        var moreWord = t('more_word');
+        html += '<details class="country-more' + (curHidden ? ' active' : '') + '"><summary class="country-more-btn" aria-haspopup="true" aria-label="' + esc(moreTxt) + '" title="' + esc(moreTxt) + '">' +
+          '<span class="cm-main" aria-hidden="true"><span class="cm-plus">+' + activeRest.length + '</span>' + (moreWord ? '<span class="cm-word">' + esc(moreWord) + '</span>' : '') + '</span>' +
+          '<span class="cm-cur" aria-hidden="true"><span class="flag">' + flagHTML(HOME.state.market) + '</span><span class="cm-code">' + esc(TAB_LABELS[HOME.state.market] || HOME.state.market) + '</span></span>' +
+          '<span class="cm-caret" aria-hidden="true">▾</span></summary>' +
+          '<div class="country-more-menu" role="group" aria-label="' + esc(moreTxt) + '">';
+        rest.forEach(function (mk) {
+          if (active.indexOf(mk) >= 0) html += '<button type="button" data-mk="' + mk + '" aria-pressed="' + (HOME.state.market === mk ? 'true' : 'false') + '" title="' + esc(mlabel(mk)) + '" aria-label="' + esc(mlabel(mk)) + '"><span class="cm-flag" aria-hidden="true">' + flagHTML(mk) + '</span><span class="cm-code">' + esc(TAB_LABELS[mk] || mk) + '</span><span class="cm-name">' + esc(mlabel(mk)) + '</span></button>';
+          else html += '<button type="button" class="off" disabled aria-pressed="false" title="' + esc(t('tab_soon')) + '"><span class="cm-flag" aria-hidden="true">' + flagHTML(mk) + '</span><span class="cm-code">' + esc(TAB_LABELS[mk] || mk) + '</span><span class="cm-name">' + esc(t('tab_soon')) + '</span></button>';
+        });
+        html += '</div></details>';
+      }
+      tabsEl.innerHTML = html;
+      var btn = tabsEl.querySelectorAll('[data-mk]');
+      for (var j = 0; j < btn.length; j++) btn[j].addEventListener('click', function () {
+        var mk = this.getAttribute('data-mk');
+        var dd = this.closest ? this.closest('.country-more') : null;
+        if (dd) dd.removeAttribute('open');
+        pickMarket(mk);
       });
     }
     renderSortSwitch();
@@ -2385,17 +2408,17 @@
     else if (document.getElementById('etf-tr')) initTrack();
     else wireLangButtons();
   }
-  /* More ▾ · 언어 ▾ 드롭다운 — 바깥 클릭 시 닫기 (열기/닫기는 <details> 기본 동작) */
+  /* More ▾ · 언어 ▾ · 시장 ▾ 드롭다운 — 바깥 클릭 시 닫기 (열기/닫기는 <details> 기본 동작) */
   document.addEventListener('click', function (e) {
-    var open = document.querySelectorAll('.nav-more[open], .lang-more[open]');
+    var open = document.querySelectorAll('.nav-more[open], .lang-more[open], .country-more[open]');
     if (!open.length) return;
-    if (e.target.closest && e.target.closest('.nav-more, .lang-more')) return;
+    if (e.target.closest && e.target.closest('.nav-more, .lang-more, .country-more')) return;
     for (var i = 0; i < open.length; i++) open[i].removeAttribute('open');
   });
-  /* 언어 ▾ 드롭다운 — ESC 닫기 */
+  /* 언어 ▾ · 시장 ▾ 드롭다운 — ESC 닫기(포커스 복귀) */
   document.addEventListener('keydown', function (e) {
     if (e.key !== 'Escape' && e.key !== 'Esc') return;
-    var open = document.querySelectorAll('.lang-more[open]');
+    var open = document.querySelectorAll('.lang-more[open], .country-more[open]');
     for (var i = 0; i < open.length; i++) {
       open[i].removeAttribute('open');
       var s = open[i].querySelector('summary');
