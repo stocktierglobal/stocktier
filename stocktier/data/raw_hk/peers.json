@@ -1,8 +1,8 @@
 {
  "source": "Yahoo Finance quoteSummary (trailingPE, priceToBook, marketCap)",
  "method": "시총 가중 조화평균 Σcap / Σ(cap/지표), 양수 값만",
- "universe_per_avg": 10.0064,
- "universe_pbr_avg": 1.0975,
+ "universe_per_avg": 10.0113,
+ "universe_pbr_avg": 1.1,
  "sectors": {
   "Basic Materials": {
    "name": "Basic Materials",
@@ -10,8 +10,8 @@
    "members": [
     "2899.HK"
    ],
-   "per_avg": 10.0064,
-   "pbr_avg": 1.0975,
+   "per_avg": 10.0113,
+   "pbr_avg": 1.1,
    "basis": "구성 종목 2개 미만 → 홍콩/중국 전체 종목 평균으로 대체"
   },
   "Communication Services": {
@@ -26,8 +26,8 @@
     "0941.HK",
     "3888.HK"
    ],
-   "per_avg": 12.3734,
-   "pbr_avg": 1.5553,
+   "per_avg": 12.3053,
+   "pbr_avg": 1.5468,
    "basis": "섹터 구성 종목 시총 가중 조화평균"
   },
   "Consumer Cyclical": {
@@ -50,8 +50,8 @@
     "9987.HK",
     "6690.HK"
    ],
-   "per_avg": 13.1254,
-   "pbr_avg": 1.4698,
+   "per_avg": 13.1318,
+   "pbr_avg": 1.4704,
    "basis": "섹터 구성 종목 시총 가중 조화평균"
   },
   "Consumer Defensive": {
@@ -62,8 +62,8 @@
     "2319.HK",
     "0291.HK"
    ],
-   "per_avg": 29.5337,
-   "pbr_avg": 5.3963,
+   "per_avg": 29.6389,
+   "pbr_avg": 5.4083,
    "basis": "섹터 구성 종목 시총 가중 조화평균"
   },
   "Energy": {
@@ -74,8 +74,8 @@
     "0857.HK",
     "1088.HK"
    ],
-   "per_avg": 8.8165,
-   "pbr_avg": 1.1135,
+   "per_avg": 8.7455,
+   "pbr_avg": 1.1136,
    "basis": "섹터 구성 종목 시총 가중 조화평균"
   },
   "Financial Services": {
@@ -93,8 +93,8 @@
     "2628.HK",
     "3968.HK"
    ],
-   "per_avg": 8.0676,
-   "pbr_avg": 0.8041,
+   "per_avg": 8.0738,
+   "pbr_avg": 0.8062,
    "basis": "섹터 구성 종목 시총 가중 조화평균"
   },
   "Healthcare": {
@@ -106,8 +106,8 @@
     "6160.HK",
     "0241.HK"
    ],
-   "per_avg": 51.8387,
-   "pbr_avg": 5.6096,
+   "per_avg": 52.7354,
+   "pbr_avg": 5.7067,
    "basis": "섹터 구성 종목 시총 가중 조화평균"
   },
   "Industrials": {
@@ -117,8 +117,8 @@
     "0001.HK",
     "3750.HK"
    ],
-   "per_avg": 12.1894,
-   "pbr_avg": 1.6333,
+   "per_avg": 12.1825,
+   "pbr_avg": 1.6324,
    "basis": "섹터 구성 종목 시총 가중 조화평균"
   },
   "Real Estate": {
@@ -128,8 +128,8 @@
     "0016.HK",
     "0823.HK"
    ],
-   "per_avg": 14.5467,
-   "pbr_avg": 0.5309,
+   "per_avg": 14.3437,
+   "pbr_avg": 0.5248,
    "basis": "섹터 구성 종목 시총 가중 조화평균"
   },
   "Technology": {
@@ -143,8 +143,8 @@
     "0285.HK",
     "0020.HK"
    ],
-   "per_avg": 20.9898,
-   "pbr_avg": 2.0378,
+   "per_avg": 21.5692,
+   "pbr_avg": 2.0582,
    "basis": "섹터 구성 종목 시총 가중 조화평균"
   }
  }

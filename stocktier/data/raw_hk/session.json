@@ -1,373 +1,373 @@
 {
  "0700.HK": {
-  "date": "20261230",
-  "session_hours": 5.67,
+  "date": "20261231",
+  "session_hours": 2.6,
   "standard_hours": 5.5,
-  "early_close": false,
-  "volume_factor": 1.0
+  "early_close": true,
+  "volume_factor": 2.115
  },
  "9988.HK": {
-  "date": "20261230",
-  "session_hours": 5.67,
+  "date": "20261231",
+  "session_hours": 2.6,
   "standard_hours": 5.5,
-  "early_close": false,
-  "volume_factor": 1.0
+  "early_close": true,
+  "volume_factor": 2.115
  },
  "3690.HK": {
-  "date": "20261230",
-  "session_hours": 5.67,
+  "date": "20261231",
+  "session_hours": 2.6,
   "standard_hours": 5.5,
-  "early_close": false,
-  "volume_factor": 1.0
+  "early_close": true,
+  "volume_factor": 2.115
  },
  "1810.HK": {
-  "date": "20261230",
-  "session_hours": 5.67,
+  "date": "20261231",
+  "session_hours": 2.6,
   "standard_hours": 5.5,
-  "early_close": false,
-  "volume_factor": 1.0
+  "early_close": true,
+  "volume_factor": 2.115
  },
  "9618.HK": {
-  "date": "20261230",
-  "session_hours": 5.67,
+  "date": "20261231",
+  "session_hours": 2.6,
   "standard_hours": 5.5,
-  "early_close": false,
-  "volume_factor": 1.0
+  "early_close": true,
+  "volume_factor": 2.115
  },
  "9888.HK": {
-  "date": "20261230",
-  "session_hours": 5.67,
+  "date": "20261231",
+  "session_hours": 2.6,
   "standard_hours": 5.5,
-  "early_close": false,
-  "volume_factor": 1.0
+  "early_close": true,
+  "volume_factor": 2.115
  },
  "9999.HK": {
-  "date": "20261230",
-  "session_hours": 5.67,
+  "date": "20261231",
+  "session_hours": 2.6,
   "standard_hours": 5.5,
-  "early_close": false,
-  "volume_factor": 1.0
+  "early_close": true,
+  "volume_factor": 2.115
  },
  "1211.HK": {
-  "date": "20261230",
-  "session_hours": 5.67,
+  "date": "20261231",
+  "session_hours": 2.6,
   "standard_hours": 5.5,
-  "early_close": false,
-  "volume_factor": 1.0
+  "early_close": true,
+  "volume_factor": 2.115
  },
  "0175.HK": {
-  "date": "20261230",
-  "session_hours": 5.67,
+  "date": "20261231",
+  "session_hours": 2.6,
   "standard_hours": 5.5,
-  "early_close": false,
-  "volume_factor": 1.0
+  "early_close": true,
+  "volume_factor": 2.115
  },
  "2015.HK": {
-  "date": "20261230",
-  "session_hours": 5.67,
+  "date": "20261231",
+  "session_hours": 2.6,
   "standard_hours": 5.5,
-  "early_close": false,
-  "volume_factor": 1.0
+  "early_close": true,
+  "volume_factor": 2.115
  },
  "9868.HK": {
-  "date": "20261230",
-  "session_hours": 5.67,
+  "date": "20261231",
+  "session_hours": 2.6,
   "standard_hours": 5.5,
-  "early_close": false,
-  "volume_factor": 1.0
+  "early_close": true,
+  "volume_factor": 2.115
  },
  "9866.HK": {
-  "date": "20261230",
-  "session_hours": 5.67,
+  "date": "20261231",
+  "session_hours": 2.6,
   "standard_hours": 5.5,
-  "early_close": false,
-  "volume_factor": 1.0
+  "early_close": true,
+  "volume_factor": 2.115
  },
  "0981.HK": {
-  "date": "20261230",
-  "session_hours": 5.67,
+  "date": "20261231",
+  "session_hours": 2.6,
   "standard_hours": 5.5,
-  "early_close": false,
-  "volume_factor": 1.0
+  "early_close": true,
+  "volume_factor": 2.115
  },
  "0992.HK": {
-  "date": "20261230",
-  "session_hours": 5.67,
+  "date": "20261231",
+  "session_hours": 2.6,
   "standard_hours": 5.5,
-  "early_close": false,
-  "volume_factor": 1.0
+  "early_close": true,
+  "volume_factor": 2.115
  },
  "9961.HK": {
-  "date": "20261230",
-  "session_hours": 5.67,
+  "date": "20261231",
+  "session_hours": 2.6,
   "standard_hours": 5.5,
-  "early_close": false,
-  "volume_factor": 1.0
+  "early_close": true,
+  "volume_factor": 2.115
  },
  "1024.HK": {
-  "date": "20261230",
-  "session_hours": 5.67,
+  "date": "20261231",
+  "session_hours": 2.6,
   "standard_hours": 5.5,
-  "early_close": false,
-  "volume_factor": 1.0
+  "early_close": true,
+  "volume_factor": 2.115
  },
  "9626.HK": {
-  "date": "20261230",
-  "session_hours": 5.67,
+  "date": "20261231",
+  "session_hours": 2.6,
   "standard_hours": 5.5,
-  "early_close": false,
-  "volume_factor": 1.0
+  "early_close": true,
+  "volume_factor": 2.115
  },
  "0941.HK": {
-  "date": "20261230",
-  "session_hours": 5.67,
+  "date": "20261231",
+  "session_hours": 2.6,
   "standard_hours": 5.5,
-  "early_close": false,
-  "volume_factor": 1.0
+  "early_close": true,
+  "volume_factor": 2.115
  },
  "0883.HK": {
-  "date": "20261230",
-  "session_hours": 5.67,
+  "date": "20261231",
+  "session_hours": 2.6,
   "standard_hours": 5.5,
-  "early_close": false,
-  "volume_factor": 1.0
+  "early_close": true,
+  "volume_factor": 2.115
  },
  "0857.HK": {
-  "date": "20261230",
-  "session_hours": 5.67,
+  "date": "20261231",
+  "session_hours": 2.6,
   "standard_hours": 5.5,
-  "early_close": false,
-  "volume_factor": 1.0
+  "early_close": true,
+  "volume_factor": 2.115
  },
  "1398.HK": {
-  "date": "20261230",
-  "session_hours": 5.67,
+  "date": "20261231",
+  "session_hours": 2.6,
   "standard_hours": 5.5,
-  "early_close": false,
-  "volume_factor": 1.0
+  "early_close": true,
+  "volume_factor": 2.115
  },
  "0939.HK": {
-  "date": "20261230",
-  "session_hours": 5.67,
+  "date": "20261231",
+  "session_hours": 2.6,
   "standard_hours": 5.5,
-  "early_close": false,
-  "volume_factor": 1.0
+  "early_close": true,
+  "volume_factor": 2.115
  },
  "3988.HK": {
-  "date": "20261230",
-  "session_hours": 5.67,
+  "date": "20261231",
+  "session_hours": 2.6,
   "standard_hours": 5.5,
-  "early_close": false,
-  "volume_factor": 1.0
+  "early_close": true,
+  "volume_factor": 2.115
  },
  "0005.HK": {
-  "date": "20261230",
-  "session_hours": 5.67,
+  "date": "20261231",
+  "session_hours": 2.6,
   "standard_hours": 5.5,
-  "early_close": false,
-  "volume_factor": 1.0
+  "early_close": true,
+  "volume_factor": 2.115
  },
  "1299.HK": {
-  "date": "20261230",
-  "session_hours": 5.67,
+  "date": "20261231",
+  "session_hours": 2.6,
   "standard_hours": 5.5,
-  "early_close": false,
-  "volume_factor": 1.0
+  "early_close": true,
+  "volume_factor": 2.115
  },
  "2318.HK": {
-  "date": "20261230",
-  "session_hours": 5.67,
+  "date": "20261231",
+  "session_hours": 2.6,
   "standard_hours": 5.5,
-  "early_close": false,
-  "volume_factor": 1.0
+  "early_close": true,
+  "volume_factor": 2.115
  },
  "0388.HK": {
-  "date": "20261230",
-  "session_hours": 5.67,
+  "date": "20261231",
+  "session_hours": 2.6,
   "standard_hours": 5.5,
-  "early_close": false,
-  "volume_factor": 1.0
+  "early_close": true,
+  "volume_factor": 2.115
  },
  "6030.HK": {
-  "date": "20261230",
-  "session_hours": 5.67,
+  "date": "20261231",
+  "session_hours": 2.6,
   "standard_hours": 5.5,
-  "early_close": false,
-  "volume_factor": 1.0
+  "early_close": true,
+  "volume_factor": 2.115
  },
  "2628.HK": {
-  "date": "20261230",
-  "session_hours": 5.67,
+  "date": "20261231",
+  "session_hours": 2.6,
   "standard_hours": 5.5,
-  "early_close": false,
-  "volume_factor": 1.0
+  "early_close": true,
+  "volume_factor": 2.115
  },
  "3968.HK": {
-  "date": "20261230",
-  "session_hours": 5.67,
+  "date": "20261231",
+  "session_hours": 2.6,
   "standard_hours": 5.5,
-  "early_close": false,
-  "volume_factor": 1.0
+  "early_close": true,
+  "volume_factor": 2.115
  },
  "6862.HK": {
-  "date": "20261230",
-  "session_hours": 5.67,
+  "date": "20261231",
+  "session_hours": 2.6,
   "standard_hours": 5.5,
-  "early_close": false,
-  "volume_factor": 1.0
+  "early_close": true,
+  "volume_factor": 2.115
  },
  "2020.HK": {
-  "date": "20261230",
-  "session_hours": 5.67,
+  "date": "20261231",
+  "session_hours": 2.6,
   "standard_hours": 5.5,
-  "early_close": false,
-  "volume_factor": 1.0
+  "early_close": true,
+  "volume_factor": 2.115
  },
  "2331.HK": {
-  "date": "20261230",
-  "session_hours": 5.67,
+  "date": "20261231",
+  "session_hours": 2.6,
   "standard_hours": 5.5,
-  "early_close": false,
-  "volume_factor": 1.0
+  "early_close": true,
+  "volume_factor": 2.115
  },
  "9992.HK": {
-  "date": "20261230",
-  "session_hours": 5.67,
+  "date": "20261231",
+  "session_hours": 2.6,
   "standard_hours": 5.5,
-  "early_close": false,
-  "volume_factor": 1.0
+  "early_close": true,
+  "volume_factor": 2.115
  },
  "9633.HK": {
-  "date": "20261230",
-  "session_hours": 5.67,
+  "date": "20261231",
+  "session_hours": 2.6,
   "standard_hours": 5.5,
-  "early_close": false,
-  "volume_factor": 1.0
+  "early_close": true,
+  "volume_factor": 2.115
  },
  "2319.HK": {
-  "date": "20261230",
-  "session_hours": 5.67,
+  "date": "20261231",
+  "session_hours": 2.6,
   "standard_hours": 5.5,
-  "early_close": false,
-  "volume_factor": 1.0
+  "early_close": true,
+  "volume_factor": 2.115
  },
  "2269.HK": {
-  "date": "20261230",
-  "session_hours": 5.67,
+  "date": "20261231",
+  "session_hours": 2.6,
   "standard_hours": 5.5,
-  "early_close": false,
-  "volume_factor": 1.0
+  "early_close": true,
+  "volume_factor": 2.115
  },
  "1801.HK": {
-  "date": "20261230",
-  "session_hours": 5.67,
+  "date": "20261231",
+  "session_hours": 2.6,
   "standard_hours": 5.5,
-  "early_close": false,
-  "volume_factor": 1.0
+  "early_close": true,
+  "volume_factor": 2.115
  },
  "6160.HK": {
-  "date": "20261230",
-  "session_hours": 5.67,
+  "date": "20261231",
+  "session_hours": 2.6,
   "standard_hours": 5.5,
-  "early_close": false,
-  "volume_factor": 1.0
+  "early_close": true,
+  "volume_factor": 2.115
  },
  "2899.HK": {
-  "date": "20261230",
-  "session_hours": 5.67,
+  "date": "20261231",
+  "session_hours": 2.6,
   "standard_hours": 5.5,
-  "early_close": false,
-  "volume_factor": 1.0
+  "early_close": true,
+  "volume_factor": 2.115
  },
  "1088.HK": {
-  "date": "20261230",
-  "session_hours": 5.67,
+  "date": "20261231",
+  "session_hours": 2.6,
   "standard_hours": 5.5,
-  "early_close": false,
-  "volume_factor": 1.0
+  "early_close": true,
+  "volume_factor": 2.115
  },
  "0291.HK": {
-  "date": "20261230",
-  "session_hours": 5.67,
+  "date": "20261231",
+  "session_hours": 2.6,
   "standard_hours": 5.5,
-  "early_close": false,
-  "volume_factor": 1.0
+  "early_close": true,
+  "volume_factor": 2.115
  },
  "0001.HK": {
-  "date": "20261230",
-  "session_hours": 5.67,
+  "date": "20261231",
+  "session_hours": 2.6,
   "standard_hours": 5.5,
-  "early_close": false,
-  "volume_factor": 1.0
+  "early_close": true,
+  "volume_factor": 2.115
  },
  "0016.HK": {
-  "date": "20261230",
-  "session_hours": 5.67,
+  "date": "20261231",
+  "session_hours": 2.6,
   "standard_hours": 5.5,
-  "early_close": false,
-  "volume_factor": 1.0
+  "early_close": true,
+  "volume_factor": 2.115
  },
  "0823.HK": {
-  "date": "20261230",
-  "session_hours": 5.67,
+  "date": "20261231",
+  "session_hours": 2.6,
   "standard_hours": 5.5,
-  "early_close": false,
-  "volume_factor": 1.0
+  "early_close": true,
+  "volume_factor": 2.115
  },
  "2382.HK": {
-  "date": "20261230",
-  "session_hours": 5.67,
+  "date": "20261231",
+  "session_hours": 2.6,
   "standard_hours": 5.5,
-  "early_close": false,
-  "volume_factor": 1.0
+  "early_close": true,
+  "volume_factor": 2.115
  },
  "0285.HK": {
-  "date": "20261230",
-  "session_hours": 5.67,
+  "date": "20261231",
+  "session_hours": 2.6,
   "standard_hours": 5.5,
-  "early_close": false,
-  "volume_factor": 1.0
+  "early_close": true,
+  "volume_factor": 2.115
  },
  "3888.HK": {
-  "date": "20261230",
-  "session_hours": 5.67,
+  "date": "20261231",
+  "session_hours": 2.6,
   "standard_hours": 5.5,
-  "early_close": false,
-  "volume_factor": 1.0
+  "early_close": true,
+  "volume_factor": 2.115
  },
  "0020.HK": {
-  "date": "20261230",
-  "session_hours": 5.67,
+  "date": "20261231",
+  "session_hours": 2.6,
   "standard_hours": 5.5,
-  "early_close": false,
-  "volume_factor": 1.0
+  "early_close": true,
+  "volume_factor": 2.115
  },
  "3750.HK": {
-  "date": "20261230",
-  "session_hours": 5.67,
+  "date": "20261231",
+  "session_hours": 2.6,
   "standard_hours": 5.5,
-  "early_close": false,
-  "volume_factor": 1.0
+  "early_close": true,
+  "volume_factor": 2.115
  },
  "9987.HK": {
-  "date": "20261230",
-  "session_hours": 5.67,
+  "date": "20261231",
+  "session_hours": 2.6,
   "standard_hours": 5.5,
-  "early_close": false,
-  "volume_factor": 1.0
+  "early_close": true,
+  "volume_factor": 2.115
  },
  "0241.HK": {
-  "date": "20261230",
-  "session_hours": 5.67,
+  "date": "20261231",
+  "session_hours": 2.6,
   "standard_hours": 5.5,
-  "early_close": false,
-  "volume_factor": 1.0
+  "early_close": true,
+  "volume_factor": 2.115
  },
  "6690.HK": {
-  "date": "20261230",
-  "session_hours": 5.67,
+  "date": "20261231",
+  "session_hours": 2.6,
   "standard_hours": 5.5,
-  "early_close": false,
-  "volume_factor": 1.0
+  "early_close": true,
+  "volume_factor": 2.115
  }
 }
