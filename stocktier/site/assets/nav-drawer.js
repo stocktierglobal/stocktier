@@ -30,7 +30,7 @@
     en: {
       menu: 'Menu', close: 'Close menu', home: 'Home', watchlist: 'Watchlist', pulse: 'Market Pulse',
       stocks: 'Stocks', etfs: 'ETFs', etfBoard: 'ETF Board', etfCompare: 'ETF Compare', calc: 'Dividend Calculator',
-      compare: 'Compare', track: 'Track Record', guides: 'Guides', method: 'Methodology',
+      compare: 'Stock Compare', track: 'Track Record', guides: 'Guides', method: 'Methodology',
       glossary: 'Glossary', about: 'About', contact: 'Contact',
       sTier: 'S-Tier', globalMarkets: 'Global Markets',
       searchPh: 'Search ticker or company...', searchLabel: 'Search ticker or company'
@@ -38,7 +38,7 @@
     ko: {
       menu: '메뉴', close: '메뉴 닫기', home: '홈', watchlist: '관심종목', pulse: '시황',
       stocks: '종목', etfs: 'ETF', etfBoard: 'ETF 티어보드', etfCompare: 'ETF 비교', calc: '배당 계산기',
-      compare: '비교', track: '검증 기록', guides: '가이드', method: '산출 방법론',
+      compare: '주식 비교', track: '검증 기록', guides: '가이드', method: '산출 방법론',
       glossary: '지표 용어사전', about: '소개', contact: '문의',
       sTier: 'S등급', globalMarkets: '해외 기타 시장',
       searchPh: '티커·회사명 검색', searchLabel: '티커 또는 회사명 검색'
@@ -46,7 +46,7 @@
     ja: {
       menu: 'メニュー', close: 'メニューを閉じる', home: 'ホーム', watchlist: 'ウォッチリスト', pulse: '市況',
       stocks: '銘柄', etfs: 'ETF', etfBoard: 'ETFボード', etfCompare: 'ETF比較', calc: '配当計算機',
-      compare: '比較', track: '実績', guides: 'ガイド', method: '算出方法',
+      compare: '株式比較', track: '実績', guides: 'ガイド', method: '算出方法',
       glossary: '指標用語集', about: '紹介', contact: 'お問い合わせ',
       sTier: 'S評価', globalMarkets: '海外のその他市場',
       searchPh: 'ティッカー・企業名で検索', searchLabel: 'ティッカーまたは企業名で検索'
@@ -54,7 +54,7 @@
     zh: {
       menu: '菜单', close: '关闭菜单', home: '首页', watchlist: '自选', pulse: '大盘',
       stocks: '股票', etfs: 'ETF', etfBoard: 'ETF看板', etfCompare: 'ETF对比', calc: '股息计算器',
-      compare: '对比', track: '战绩', guides: '指南', method: '计算方法',
+      compare: '股票对比', track: '战绩', guides: '指南', method: '计算方法',
       glossary: '指标词典', about: '关于', contact: '联系我们',
       sTier: 'S级', globalMarkets: '海外其他市场',
       searchPh: '搜索股票代码或公司名称', searchLabel: '搜索股票代码或公司名称'
@@ -62,7 +62,7 @@
     id: {
       menu: 'Menu', close: 'Tutup menu', home: 'Beranda', watchlist: 'Daftar pantau', pulse: 'Pasar',
       stocks: 'Saham', etfs: 'ETF', etfBoard: 'Papan ETF', etfCompare: 'Bandingkan ETF', calc: 'Kalkulator Dividen',
-      compare: 'Bandingkan', track: 'Rekam Jejak', guides: 'Panduan', method: 'Metodologi',
+      compare: 'Bandingkan Saham', track: 'Rekam Jejak', guides: 'Panduan', method: 'Metodologi',
       glossary: 'Glosarium', about: 'Tentang', contact: 'Kontak',
       sTier: 'Tier S', globalMarkets: 'Pasar Global',
       searchPh: 'Cari ticker atau perusahaan...', searchLabel: 'Cari ticker atau perusahaan'
@@ -200,13 +200,12 @@
     var st = activeState();
     var cur = lang();
     renderedLang = cur;
-    var item = function (href, label, icon, active) {
-      return '<a class="nd-item" href="' + esc(href) + '"' + (active ? ' aria-current="page"' : '') + '>' +
-        '<span class="nd-ico" aria-hidden="true">' + icon + '</span>' + esc(label) + '</a>';
+    /* 메뉴는 이모지 없는 텍스트만 — StockAnalysis처럼 단정한 금융 사이트 느낌(드로어 항목·하위 항목 공통) */
+    var item = function (href, label, active) {
+      return '<a class="nd-item" href="' + esc(href) + '"' + (active ? ' aria-current="page"' : '') + '>' + esc(label) + '</a>';
     };
-    var sub = function (href, label, active, flag) {
-      return '<a href="' + esc(withLang(href)) + '"' + (active ? ' aria-current="page"' : '') + '>' +
-        (flag ? '<span class="nd-flag" aria-hidden="true">' + flag + '</span>' : '') + esc(label) + '</a>';
+    var sub = function (href, label, active) {
+      return '<a href="' + esc(withLang(href)) + '"' + (active ? ' aria-current="page"' : '') + '>' + esc(label) + '</a>';
     };
     var stocksOpen = st.market || st.compare || st.grade === 'S';
     var pinned = pinnedFor(cur);
@@ -224,45 +223,44 @@
          (cur !== 'en' ? '<input type="hidden" name="lang" value="' + esc(cur) + '">' : '') +
          '</form>';
     h += '<nav class="nd-nav" aria-label="' + esc(L('menu')) + '">';
-    h += item(homeHref(), L('home'), '\uD83C\uDFE0', st.home);
-    h += '<a class="nd-item" data-nd-watch="1" href="' + esc(withLang(ROOT + 'index.html?watch=1')) + '">' +
-         '<span class="nd-ico" aria-hidden="true">\u2605</span>' + esc(L('watchlist')) + '</a>';
-    h += item(withLang(ROOT + 'pulse/'), L('pulse'), '\uD83D\uDCE1', st.slug === 'pulse');
+    h += item(homeHref(), L('home'), st.home);
+    h += '<a class="nd-item" data-nd-watch="1" href="' + esc(withLang(ROOT + 'index.html?watch=1')) + '">' + esc(L('watchlist')) + '</a>';
+    h += item(withLang(ROOT + 'pulse/'), L('pulse'), st.slug === 'pulse');
     /* Stocks ▾ */
-    h += '<details class="nd-acc"' + (stocksOpen ? ' open' : '') + '><summary><span class="nd-ico" aria-hidden="true">\uD83D\uDCCA</span>' + esc(L('stocks')) +
+    h += '<details class="nd-acc"' + (stocksOpen ? ' open' : '') + '><summary>' + esc(L('stocks')) +
          '<span class="nd-chev" aria-hidden="true">\u25BE</span></summary><div class="nd-sub">';
     for (var i = 0; i < pinned.length; i++) {
       var pmk = pinned[i];
       if (MARKETS.indexOf(pmk) < 0) continue;
-      h += sub(ROOT + 'index.html?market=' + pmk.toLowerCase(), pmk, st.market === pmk, '');
+      h += sub(ROOT + 'index.html?market=' + pmk.toLowerCase(), pmk, st.market === pmk);
     }
     h += sub(ROOT + 'index.html?grade=s', L('sTier'), st.grade === 'S');
-    h += sub(ROOT + 'compare/', L('compare'), st.compare, '\u2694\uFE0F');
-    h += '<details class="nd-subacc"' + (restOpen ? ' open' : '') + '><summary><span class="nd-ico" aria-hidden="true">\uD83C\uDF10</span>' + esc(L('globalMarkets')) +
+    h += sub(ROOT + 'compare/', L('compare'), st.compare);
+    h += '<details class="nd-subacc"' + (restOpen ? ' open' : '') + '><summary>' + esc(L('globalMarkets')) +
          '<span class="nd-chev" aria-hidden="true">\u25BE</span></summary><div class="nd-sub">';
     for (var j = 0; j < restMk.length; j++) {
       var rmk = restMk[j];
-      h += sub(ROOT + 'index.html?market=' + rmk.toLowerCase(), rmk, st.market === rmk, '');
+      h += sub(ROOT + 'index.html?market=' + rmk.toLowerCase(), rmk, st.market === rmk);
     }
     h += '</div></details>';
     h += '</div></details>';
     /* ETFs ▾ */
-    h += '<details class="nd-acc"' + (etfOpen ? ' open' : '') + '><summary><span class="nd-ico" aria-hidden="true">\uD83D\uDD01</span>' + esc(L('etfs')) +
+    h += '<details class="nd-acc"' + (etfOpen ? ' open' : '') + '><summary>' + esc(L('etfs')) +
          '<span class="nd-chev" aria-hidden="true">\u25BE</span></summary><div class="nd-sub nd-sub-list">';
     h += sub(ROOT + 'etf/', L('etfBoard'), st.etf && st.etfSlug === 'board');
     h += sub(ROOT + 'etf/compare/', L('etfCompare'), st.etf && st.etfSlug === 'compare');
     h += sub(ROOT + 'etf/calculator/', L('calc'), st.etf && st.etfSlug === 'calc');
     h += '</div></details>';
-    h += item(withLang(ROOT + 'track-record/'), L('track'), '\uD83C\uDFC6', st.slug === 'track' || st.etfSlug === 'track');
-    h += item(withLang(ROOT + 'guides/'), L('guides'), '\uD83D\uDCDA', st.slug === 'guides' || st.etfSlug === 'guides');
-    h += item(withLang(ROOT + 'methodology/'), L('method'), '\uD83D\uDCD0', st.slug === 'methodology' || st.etfSlug === 'method');
+    h += item(withLang(ROOT + 'track-record/'), L('track'), st.slug === 'track' || st.etfSlug === 'track');
+    h += item(withLang(ROOT + 'guides/'), L('guides'), st.slug === 'guides' || st.etfSlug === 'guides');
+    h += item(withLang(ROOT + 'methodology/'), L('method'), st.slug === 'methodology' || st.etfSlug === 'method');
     h += '</nav>';
     h += '<div class="nd-sep" aria-hidden="true"></div>';
     h += '<div class="nd-more">' +
          '<a href="' + esc(withLang(ROOT + 'glossary/')) + '"' + ((st.slug === 'glossary' || st.etfSlug === 'glossary') ? ' aria-current="page"' : '') + '>' + esc(L('glossary')) + '</a>' +
          '<a href="' + esc(withLang(ROOT + 'about/')) + '"' + ((st.slug === 'about' || st.etfSlug === 'about') ? ' aria-current="page"' : '') + '>' + esc(L('about')) + '</a>' +
          '<a href="' + esc(withLang(ROOT + 'contact/')) + '"' + ((st.slug === 'contact' || st.etfSlug === 'contact') ? ' aria-current="page"' : '') + '>' + esc(L('contact')) + '</a>' +
-         '<a href="' + esc(withLang(ROOT + 'charttier/')) + '">\uD83C\uDFAE ChartTier</a>' +
+         '<a href="' + esc(withLang(ROOT + 'charttier/')) + '">ChartTier</a>' +
          '</div>';
     h += '</div>';
     drawer.innerHTML = h;

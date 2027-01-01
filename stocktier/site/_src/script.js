@@ -301,7 +301,7 @@
       foot_extra: 'Tier Movers compares the latest close (T) with the previous session (T-1) using the same engine.',
       foot_nav_title: 'STOCKTIER GUIDES',
       nav_board: 'Tier Board', nav_etf: 'ETF Tiers', nav_track_record: 'Track Record', nav_guides: 'Guides', nav_methodology: 'Methodology', nav_glossary: 'Glossary', nav_about: 'About', nav_contact: 'Contact', nav_privacy: 'Privacy', nav_terms: 'Terms', nav_disclaimer: 'Disclaimer',
-      nav_more: 'More', nav_charttier: '🎮 ChartTier', nav_compare: 'Compare', nav_vs: 'Stock vs Stock', nav_pulse: '📡 Market', movers_show_all: 'Show all {n} movers ▾', movers_show_less: 'Show fewer ▴', seo_index_title: 'Full stock index',
+      nav_more: 'More', nav_charttier: '🎮 ChartTier', nav_compare: 'Compare', nav_vs: 'Stock vs Stock', nav_pulse: '📡 Market', movers_show_all: 'Show all {n} movers ▾', movers_show_less: 'Show fewer ▴', seo_index_title: 'Browse all stocks (index)',
       info_lead: 'The {name} page is available on the StockTier Global website (stocktierglobal.com). The tier-board app shows only the summary.',
       info_open: 'Open {name} on the website',
       info_note: 'Opens the same page of the website in a new window. Your current app screen stays as it is.',
@@ -1332,6 +1332,9 @@
     });
   }
   function renderLoading() {
+    /* 보드를 로딩 안내로 갈아끼우기 전에 정적 프리렌더(SEO 색인)를 접힘 색인으로 피신 —
+       초기 시장이 US가 아니면 이 경로를 먼저 타는데, 그때 색인이 통째로 사라지지 않도록. */
+    stashPrerender();
     var sec = $('moversSection'); if (sec) sec.innerHTML = '';
     var rl = $('resultLine'); if (rl) rl.textContent = '';
     var b = $('board'); if (b) b.innerHTML = '<div class="no-result ld-box" role="status"><img class="ld-logo" src="/logo.png" alt="" width="60" height="60" decoding="async"><span>' + esc(t('loading_market')) + '</span></div>';
@@ -1864,23 +1867,29 @@
     board.innerHTML = '<div class="stock-list" role="list">' + items.map(rowHTML).join('') + '</div>';
   }
   /* 정적 프리렌더(.prerender)는 JS 하이드레이션 뒤에도 DOM 에 남겨 둔다 —
-     B·C 접힘이 섹션 링크·정적 요약을 지워 SEO 가 빠지지 않도록, 처음 한 번만 <details> 색인으로 옮긴다. */
+     B·C 접힘이 섹션 링크·정적 요약을 지워 SEO 가 빠지지 않도록, 처음 한 번만 <details> 색인으로 옮긴다.
+     색인은 계산식(#rules) 아래·푸터 바로 위의 조용한 텍스트 바로 두고, 요약문은 렌더마다 현재 언어로 다시 쓴다
+     (언어를 바꿔도 이전 언어 문구가 남지 않도록). */
   function stashPrerender() {
-    var pr = document.getElementById('prerender');
-    if (!pr) return;
     var host = document.getElementById('seoIndex');
+    var sum = host ? host.querySelector('summary') : null;
     if (!host) {
       host = document.createElement('details');
       host.id = 'seoIndex';
       host.className = 'seo-index';
-      var sum = document.createElement('summary');
-      sum.textContent = t('seo_index_title');
+      sum = document.createElement('summary');
       host.appendChild(sum);
-      var main = document.querySelector('main');
-      if (!main) return;
-      main.appendChild(host);
+      var rulesEl = document.getElementById('rules');
+      if (rulesEl && rulesEl.parentNode) rulesEl.parentNode.insertBefore(host, rulesEl.nextSibling);
+      else {
+        var main = document.querySelector('main');
+        if (!main) return;
+        main.appendChild(host);
+      }
     }
-    if (pr.parentNode !== host) host.appendChild(pr);
+    if (sum) sum.textContent = t('seo_index_title');
+    var pr = document.getElementById('prerender');
+    if (pr && pr.parentNode !== host) host.appendChild(pr);
   }
   function renderBoard() {
     stashPrerender();
@@ -2037,9 +2046,15 @@
     var m = curMeta();
     var items = rulesList().map(function (r) { return '<li>' + ((state.lang === 'zh' && useHant()) ? toHant(r[0]) : r[0]) + '</li>'; }).join('');
     var extra = m.leverage_warning ? langField(m, 'leverage_warning') : '';
-    $('rules').innerHTML = '<h2>' + esc(t('rules_title')) + '</h2><ul>' + items + '</ul>' +
+    /* 계산식 본문은 SEO·본문 유지 위해 DOM 에 그대로 두되, 홈에서는 <details> 기본 접힘으로 두고
+       요약줄(<summary>)에만 언어별 제목을 보인다. 다시 그릴 때(언어 전환 등) 펼침 상태는 유지. */
+    var prevFold = document.getElementById('rulesFold');
+    var wasOpen = !!(prevFold && prevFold.open);
+    $('rules').innerHTML = '<details class="rules-fold" id="rulesFold"><summary><h2>' + esc(t('rules_title')) + '</h2></summary>' +
+      '<div class="rules-body"><ul>' + items + '</ul>' +
       '<p style="margin:8px 0 0">' + esc(langField(m, 'data_note')) + '</p>' +
-      (extra ? '<p style="margin:6px 0 0">' + esc(extra) + '</p>' : '');
+      (extra ? '<p style="margin:6px 0 0">' + esc(extra) + '</p>' : '') + '</div></details>';
+    if (wasOpen) $('rulesFold').open = true;
     $('footDisclaimer').textContent = langField(META, 'disclaimer') + ' · ' + t('foot_extra') + ' · StockTier Global · stocktierglobal.com';
     renderTopNav();
     renderFootNav();

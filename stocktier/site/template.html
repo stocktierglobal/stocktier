@@ -353,10 +353,15 @@
   .mrow-more { display: contents; }
   .movers-toggle { display: block; margin: -6px 2px 14px; padding: 5px 10px; border-radius: 999px; border: 1px solid var(--line); background: var(--panel); color: var(--quiet); font-size: 12.5px; font-weight: 800; line-height: 1.3; cursor: pointer; transition: color .12s, border-color .12s, background .12s; }
   .movers-toggle:hover, .movers-toggle:focus-visible { color: var(--text); border-color: var(--line-strong); background: var(--panel-2); }
-  /* 정적 프리렌더 색인(SEO 링크 유지용 접힘) */
-  .seo-index { margin: 18px 2px 0; padding: 10px 13px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); color: var(--quiet); font-size: 13.5px; }
-  .seo-index > summary { cursor: pointer; font-weight: 800; color: var(--quiet); }
-  .seo-index .prerender { padding: 8px 0 2px; }
+  /* 정적 프리렌더 색인(SEO 링크 유지용 접힘) — 계산식 아래·푸터 위의 작고 은은한 텍스트 바 */
+  .seo-index { margin: 6px 4px 0; color: var(--quiet); font-size: 12px; }
+  .seo-index > summary { cursor: pointer; display: inline-flex; align-items: center; gap: 5px; padding: 6px 2px; list-style: none; font-weight: 700; font-size: 12px; line-height: 1.3; color: var(--quiet); border-radius: 6px; transition: color .12s; }
+  .seo-index > summary::-webkit-details-marker { display: none; }
+  .seo-index > summary::before { content: "\25B8"; font-size: 9px; line-height: 1; color: var(--faint); }
+  .seo-index[open] > summary::before { content: "\25BE"; }
+  .seo-index > summary:hover, .seo-index > summary:focus-visible { color: var(--text); }
+  .seo-index > summary:focus-visible { outline: 2px solid var(--brand); outline-offset: 1px; }
+  .seo-index .prerender { padding: 6px 2px 2px; font-size: 13px; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
 
   /* ---------- Board ---------- */
   .result-line { font-size: 13.5px; color: var(--quiet); margin: 2px 2px 10px; display: flex; justify-content: space-between; align-items: center; gap: 6px 10px; flex-wrap: wrap; }
@@ -467,10 +472,17 @@
   .no-result { padding: 36px 16px; text-align: center; color: var(--quiet); background: var(--panel); border: 1px dashed var(--line-strong); border-radius: var(--radius); }
 
   /* ---------- Rules / Footer ---------- */
-  .rules { margin-top: 18px; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 16px 14px; color: var(--quiet); font-size: 14px; line-height: 1.65; }
-  .rules h2 { margin: 0 0 8px; font-size: 15px; color: var(--text); }
-  .rules ul { margin: 0; padding-left: 18px; }
-  .rules li { margin-bottom: 4px; }
+  .rules { margin-top: 18px; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 16px 13px; color: var(--quiet); font-size: 14px; line-height: 1.65; }
+  .rules-fold > summary { cursor: pointer; display: flex; align-items: center; gap: 8px; list-style: none; border-radius: 8px; }
+  .rules-fold > summary::-webkit-details-marker { display: none; }
+  .rules-fold > summary h2 { flex: 1 1 auto; margin: 0; font-size: 15px; color: var(--text); }
+  .rules-fold > summary::after { content: "\25BE"; flex: 0 0 auto; font-size: 12px; line-height: 1; color: var(--quiet); transition: transform .15s ease; }
+  .rules-fold[open] > summary::after { transform: rotate(180deg); }
+  .rules-fold > summary:hover h2, .rules-fold > summary:focus-visible h2 { color: var(--brand-text); }
+  .rules-fold > summary:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+  .rules-body { padding-top: 10px; }
+  .rules-body ul { margin: 0; padding-left: 18px; }
+  .rules-body li { margin-bottom: 4px; }
   .rules b { color: var(--text-2); }
   .foot { margin-top: 14px; display: flex; flex-direction: column; gap: 10px; align-items: stretch; }
   .visitors { display: flex; align-items: center; gap: 14px; padding: 11px 14px; border-radius: 13px; background: var(--panel); border: 1px solid var(--line); font-size: 14px; color: var(--quiet); flex-wrap: wrap; }
@@ -1654,7 +1666,7 @@ html[data-theme="light"] .lang-switch .lang-more-menu { box-shadow: 0 16px 38px 
       foot_extra: 'Tier Movers compares the latest close (T) with the previous session (T-1) using the same engine.',
       foot_nav_title: 'STOCKTIER GUIDES',
       nav_board: 'Tier Board', nav_etf: 'ETF Tiers', nav_track_record: 'Track Record', nav_guides: 'Guides', nav_methodology: 'Methodology', nav_glossary: 'Glossary', nav_about: 'About', nav_contact: 'Contact', nav_privacy: 'Privacy', nav_terms: 'Terms', nav_disclaimer: 'Disclaimer',
-      nav_more: 'More', nav_charttier: '🎮 ChartTier', nav_compare: 'Compare', nav_vs: 'Stock vs Stock', nav_pulse: '📡 Market', movers_show_all: 'Show all {n} movers ▾', movers_show_less: 'Show fewer ▴', seo_index_title: 'Full stock index',
+      nav_more: 'More', nav_charttier: '🎮 ChartTier', nav_compare: 'Compare', nav_vs: 'Stock vs Stock', nav_pulse: '📡 Market', movers_show_all: 'Show all {n} movers ▾', movers_show_less: 'Show fewer ▴', seo_index_title: 'Browse all stocks (index)',
       info_lead: 'The {name} page is available on the StockTier Global website (stocktierglobal.com). The tier-board app shows only the summary.',
       info_open: 'Open {name} on the website',
       info_note: 'Opens the same page of the website in a new window. Your current app screen stays as it is.',
@@ -2685,6 +2697,9 @@ html[data-theme="light"] .lang-switch .lang-more-menu { box-shadow: 0 16px 38px 
     });
   }
   function renderLoading() {
+    /* 보드를 로딩 안내로 갈아끼우기 전에 정적 프리렌더(SEO 색인)를 접힘 색인으로 피신 —
+       초기 시장이 US가 아니면 이 경로를 먼저 타는데, 그때 색인이 통째로 사라지지 않도록. */
+    stashPrerender();
     var sec = $('moversSection'); if (sec) sec.innerHTML = '';
     var rl = $('resultLine'); if (rl) rl.textContent = '';
     var b = $('board'); if (b) b.innerHTML = '<div class="no-result ld-box" role="status"><img class="ld-logo" src="/logo.png" alt="" width="60" height="60" decoding="async"><span>' + esc(t('loading_market')) + '</span></div>';
@@ -3217,23 +3232,29 @@ html[data-theme="light"] .lang-switch .lang-more-menu { box-shadow: 0 16px 38px 
     board.innerHTML = '<div class="stock-list" role="list">' + items.map(rowHTML).join('') + '</div>';
   }
   /* 정적 프리렌더(.prerender)는 JS 하이드레이션 뒤에도 DOM 에 남겨 둔다 —
-     B·C 접힘이 섹션 링크·정적 요약을 지워 SEO 가 빠지지 않도록, 처음 한 번만 <details> 색인으로 옮긴다. */
+     B·C 접힘이 섹션 링크·정적 요약을 지워 SEO 가 빠지지 않도록, 처음 한 번만 <details> 색인으로 옮긴다.
+     색인은 계산식(#rules) 아래·푸터 바로 위의 조용한 텍스트 바로 두고, 요약문은 렌더마다 현재 언어로 다시 쓴다
+     (언어를 바꿔도 이전 언어 문구가 남지 않도록). */
   function stashPrerender() {
-    var pr = document.getElementById('prerender');
-    if (!pr) return;
     var host = document.getElementById('seoIndex');
+    var sum = host ? host.querySelector('summary') : null;
     if (!host) {
       host = document.createElement('details');
       host.id = 'seoIndex';
       host.className = 'seo-index';
-      var sum = document.createElement('summary');
-      sum.textContent = t('seo_index_title');
+      sum = document.createElement('summary');
       host.appendChild(sum);
-      var main = document.querySelector('main');
-      if (!main) return;
-      main.appendChild(host);
+      var rulesEl = document.getElementById('rules');
+      if (rulesEl && rulesEl.parentNode) rulesEl.parentNode.insertBefore(host, rulesEl.nextSibling);
+      else {
+        var main = document.querySelector('main');
+        if (!main) return;
+        main.appendChild(host);
+      }
     }
-    if (pr.parentNode !== host) host.appendChild(pr);
+    if (sum) sum.textContent = t('seo_index_title');
+    var pr = document.getElementById('prerender');
+    if (pr && pr.parentNode !== host) host.appendChild(pr);
   }
   function renderBoard() {
     stashPrerender();
@@ -3390,9 +3411,15 @@ html[data-theme="light"] .lang-switch .lang-more-menu { box-shadow: 0 16px 38px 
     var m = curMeta();
     var items = rulesList().map(function (r) { return '<li>' + ((state.lang === 'zh' && useHant()) ? toHant(r[0]) : r[0]) + '</li>'; }).join('');
     var extra = m.leverage_warning ? langField(m, 'leverage_warning') : '';
-    $('rules').innerHTML = '<h2>' + esc(t('rules_title')) + '</h2><ul>' + items + '</ul>' +
+    /* 계산식 본문은 SEO·본문 유지 위해 DOM 에 그대로 두되, 홈에서는 <details> 기본 접힘으로 두고
+       요약줄(<summary>)에만 언어별 제목을 보인다. 다시 그릴 때(언어 전환 등) 펼침 상태는 유지. */
+    var prevFold = document.getElementById('rulesFold');
+    var wasOpen = !!(prevFold && prevFold.open);
+    $('rules').innerHTML = '<details class="rules-fold" id="rulesFold"><summary><h2>' + esc(t('rules_title')) + '</h2></summary>' +
+      '<div class="rules-body"><ul>' + items + '</ul>' +
       '<p style="margin:8px 0 0">' + esc(langField(m, 'data_note')) + '</p>' +
-      (extra ? '<p style="margin:6px 0 0">' + esc(extra) + '</p>' : '');
+      (extra ? '<p style="margin:6px 0 0">' + esc(extra) + '</p>' : '') + '</div></details>';
+    if (wasOpen) $('rulesFold').open = true;
     $('footDisclaimer').textContent = langField(META, 'disclaimer') + ' · ' + t('foot_extra') + ' · StockTier Global · stocktierglobal.com';
     renderTopNav();
     renderFootNav();
