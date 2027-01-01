@@ -385,6 +385,7 @@
       (dline ? '<div class="board-date"><span class="bd-ico" aria-hidden="true">📅</span><span>' + esc(dline) + '</span></div>' : '') +
       '<div class="vtbl">' + slotsHtml(b, lang) + '</div>' +
       '<p class="hint board-foot">' + esc(t(lang, 'track_foot')) + '</p></section>' +
+      '<div class="macro-strip" data-board="' + esc(b.key) + '" aria-label="Macro indicators">' + macroHtml(b, lang) + '</div>' +
       commentHtml(b, lang) +
       '<section class="card leaders-card">' + leadersHtml(b, lang) + '</section>' +
       '<a class="cta-banner" href="/" rel="noopener">' + esc(t(lang, 'cta_board')) + '</a>' +
@@ -398,7 +399,7 @@
     SOX: { en: 'SOX', ko: 'SOX', ja: 'SOX', zh: 'SOX', id: 'SOX' },
     KOSPI: { en: 'KOSPI', ko: '코스피', ja: 'KOSPI', zh: 'KOSPI', id: 'KOSPI' },
     KOSDAQ: { en: 'KOSDAQ', ko: '코스닥', ja: 'KOSDAQ', zh: 'KOSDAQ', id: 'KOSDAQ' },
-    FUT: { en: 'KOSPI 200 futures', ko: '코스피200 선물', ja: 'KOSPI200先物', zh: 'KOSPI200期货', id: 'Futures KOSPI 200' }
+    FUT: { en: 'KOSPI 200 fut.', ko: 'K200 선물', ja: 'K200先物', zh: 'K200期货', id: 'K200 futures' }
   };
   function idxCardRows(b) {
     var out = [];
@@ -437,8 +438,9 @@
     }).join('');
   }
 
-  function macroHtml(lang) {
-    var list = (board.macro && board.macro[activeTab]) || [];
+  function macroHtml(b, lang) {
+    var key = (b && b.key) || activeTab;
+    var list = (board.macro && board.macro[key]) || [];
     return list.map(function (m) {
       var cp = m.chg_pct;
       return '<div class="m-item"><span class="m-k">' + esc(tr(m.label, lang)) + '</span>' +
@@ -637,9 +639,10 @@
     ctx.fillStyle = sc.tone === 'up' ? cols.upFg : (sc.tone === 'down' ? cols.downFg : '#CBD5E1');
     ctx.fillText(stxt, 73, 218);
 
-    /* macro 3-item strip */
+    /* macro strip — 보드별 항목 수에 맞춰 칸을 나눈다 (KR 2칸 · US 3칸) */
     var macros = ((board.macro && board.macro[mk]) || []).slice(0, 3);
-    var mgap = 14, mw = (968 - mgap * 2) / 3;
+    var mn = Math.max(1, macros.length);
+    var mgap = 14, mw = (968 - mgap * (mn - 1)) / mn;
     macros.forEach(function (m, i) {
       var x = 56 + i * (mw + mgap);
       cBox(ctx, x, 250, mw, 96, 16, '#12141A', '#232734', 1.5);
@@ -834,11 +837,24 @@
     if (sm && board && board[activeTab]) sm.textContent = tr(board[activeTab].session_label, lang);
     var ic = $('#idxCards');
     if (ic && board) { ic.setAttribute('data-board', activeTab); ic.innerHTML = idxCardsHtml(lang); }
-    var strip = $('#macroStrip');
-    if (strip) {
-      strip.setAttribute('data-board', activeTab);
-      if (board) strip.innerHTML = macroHtml(lang);
-    }
+    syncIdxHeight();
+  }
+
+  /* 상단 지수 3칸 카드(sticky)의 실제 높이를 --idx-h 로 알려
+     보드의 sticky 열 머리글(.vrow.vhead)이 그 바로 아래에 붙게 한다 */
+  function syncIdxHeight() {
+    var ic = document.getElementById('idxCards');
+    if (!ic) return;
+    var set = function () {
+      var h = Math.round(ic.getBoundingClientRect().height);
+      if (h > 0) document.documentElement.style.setProperty('--idx-h', h + 'px');
+    };
+    set();
+    if (typeof requestAnimationFrame === 'function') requestAnimationFrame(set);
+  }
+  if (typeof window !== 'undefined') {
+    window.addEventListener('resize', function () { try { syncIdxHeight(); } catch (e) {} });
+    window.addEventListener('load', function () { try { syncIdxHeight(); } catch (e) {} });
   }
 
   function ensureKrTabButton(lang) {

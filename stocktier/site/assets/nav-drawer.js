@@ -36,7 +36,7 @@
       searchPh: 'Search ticker or company...', searchLabel: 'Search ticker or company'
     },
     ko: {
-      menu: '메뉴', close: '메뉴 닫기', home: '홈', watchlist: '관심종목', pulse: '시황',
+      menu: '메뉴', close: '메뉴 닫기', home: '홈', watchlist: '관심종목', pulse: '시황 트래커',
       stocks: '종목', etfs: 'ETF', etfBoard: 'ETF 보드', etfCompare: 'ETF 비교', calc: '배당 계산기',
       compare: '주식 비교', track: '검증 기록', guides: '가이드', method: '산출 방법론',
       glossary: '지표 용어사전', about: '소개', contact: '문의',

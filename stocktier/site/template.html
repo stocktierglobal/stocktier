@@ -2717,6 +2717,32 @@ html[data-theme="light"] .lang-switch .lang-more-menu { box-shadow: 0 16px 38px 
     var rl = $('resultLine'); if (rl) rl.textContent = '';
     var b = $('board'); if (b) b.innerHTML = '<div class="no-result ld-box" role="status"><img class="ld-logo" src="/logo.png" alt="" width="60" height="60" decoding="async"><span>' + esc(t('loading_market')) + '</span></div>';
   }
+  /* EN·기타 언어 + US 일 때는 본문 상단 시장 선택 바를 숨기고(모바일), 드로어 Global Markets 로 비-US 시장에 왔을 때만
+     작은 [← Back to US] + 현재 시장 칩을 보여 준다. KO 는 항상 기존 바를 그대로 둔다. */
+  var MKT_BACK_TXT = { en: '← Back to US', ko: '← US로', ja: '← USに戻る', zh: '← 返回US', id: '← Kembali ke US' };
+  function renderMarketBar() {
+    var cs = $('countrySwitch'); if (!cs || !cs.parentNode) return;
+    var row2 = cs.parentNode;
+    var lg = state.lang || 'en', mk = state.country || 'US';
+    var clean = (lg !== 'ko' && mk === 'US');
+    var compact = (lg !== 'ko' && mk !== 'US');
+    row2.classList.toggle('mkt-clean', clean);
+    row2.classList.toggle('mkt-compact', compact);
+    var bar = $('mktCompactBar');
+    if (!bar) {
+      bar = document.createElement('div'); bar.id = 'mktCompactBar'; bar.className = 'mkt-compact-bar';
+      var back = document.createElement('button'); back.type = 'button'; back.id = 'mktBackBtn'; back.className = 'mkt-back-btn';
+      back.addEventListener('click', function () { selectCountry('US'); });
+      var chip = document.createElement('span'); chip.id = 'mktCurChip'; chip.className = 'mkt-cur-chip';
+      bar.appendChild(back); bar.appendChild(chip);
+      row2.insertBefore(bar, cs);
+    }
+    $('mktBackBtn').textContent = MKT_BACK_TXT[lg] || MKT_BACK_TXT.en;
+    var m = (META.markets || {})[mk] || {};
+    var nm = langField(m, 'name') || mk;
+    $('mktCurChip').innerHTML = '<span class="flag" aria-hidden="true">' + (FLAG_SVG[mk] || '') + '</span><span class="mkt-cur-code">' + esc(COUNTRY_TAG[mk] || mk) + '</span><span class="mkt-cur-name">' + esc(nm) + '</span>';
+    bar.hidden = !compact;
+  }
   function renderHeader() {
     document.documentElement.lang = state.lang;
     try { document.documentElement.setAttribute('data-st-market', state.country); } catch (e) {}
@@ -2807,6 +2833,7 @@ html[data-theme="light"] .lang-switch .lang-more-menu { box-shadow: 0 16px 38px 
     }
     more.appendChild(lmenu);
     ls.appendChild(more);
+    renderMarketBar();
     var m = curMeta(); var ix = (MKTS[state.country] || {}).indices || [];
     var sub = $('brandSub');
     if (sub && m.base_date) sub.textContent = 'stocktierglobal.com · ' + (state.lang === 'en' ? (US_MONTHS[Number(String(m.base_date).slice(5, 7)) - 1] + ' ' + Number(String(m.base_date).slice(8, 10))) : String(m.base_date).slice(5)) + ' ' + t('close_word');

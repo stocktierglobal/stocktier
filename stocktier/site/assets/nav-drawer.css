@@ -275,3 +275,74 @@ html.nd-lock, html.nd-lock body { overflow: hidden !important; }
 }
 .nd-more a:hover, .nd-more a:focus-visible { color: var(--text, #F8FAFC); background: var(--panel-2, #1B1E28); text-decoration: none; }
 .nd-more a:focus-visible { outline: 2px solid var(--brand, #FACC15); outline-offset: -2px; }
+
+/* ---------- link colors inside the drawer ----------
+   site.css has `a { color: var(--brand-text) }` and `html[data-theme="light"] a { color: #8A5A06 }`,
+   which outrank the single-class .nd-item / .nd-sub a rules above and painted every drawer link gold
+   (on /track-record/ and any other page in light theme). Pin the drawer link colors here so only the
+   active item (aria-current="page") is gold. */
+html .nd-drawer a,
+html .nd-drawer a.nd-item { color: var(--text-2, #CBD5E1); }
+html .nd-drawer a.nd-item:hover,
+html .nd-drawer a.nd-item:focus-visible { color: var(--text, #F8FAFC); }
+html .nd-drawer a.nd-item[aria-current="page"] { color: var(--brand-text, var(--brand, #FACC15)); }
+html .nd-drawer .nd-sub a { color: var(--text, #F8FAFC); }
+html .nd-drawer .nd-sub a:hover,
+html .nd-drawer .nd-sub a:focus-visible { color: var(--text, #F8FAFC); }
+html .nd-drawer .nd-sub a[aria-current="page"] { color: var(--brand-text, var(--brand, #FACC15)); }
+html .nd-drawer .nd-more a { color: var(--quiet, #94A3B8); }
+html .nd-drawer .nd-more a:hover,
+html .nd-drawer .nd-more a:focus-visible { color: var(--text, #F8FAFC); }
+html .nd-drawer .nd-more a[aria-current="page"] { color: var(--brand-text, var(--brand, #FACC15)); }
+
+/* ---------- mobile clean header (home · ETF) ----------
+   EN·기타 언어 + US 기본 시장: 본문 상단 시장 선택 바(.top-row2)를 숨겨 첫 화면을 비우고,
+   드로어 Global Markets 로 비-US 시장에 왔을 때만 작은 [← Back to US] + 현재 시장 칩을 보여 준다.
+   데스크톱(>=1024px)은 드로어가 없으므로 기존 바를 그대로 둔다. KO 도 항상 기존 바 유지. */
+.mkt-compact-bar { display: none; align-items: center; gap: 6px; min-width: 0; }
+.mkt-back-btn {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 36px;
+  padding: 0 12px;
+  border: 1px solid var(--line-strong, #333949);
+  border-radius: 999px;
+  background: var(--panel, #12141A);
+  color: var(--brand-text, #FACC15);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+  -webkit-tap-highlight-color: transparent;
+}
+.mkt-back-btn:hover, .mkt-back-btn:focus-visible { border-color: var(--brand, #FACC15); }
+.mkt-back-btn:focus-visible { outline: 2px solid var(--brand, #FACC15); outline-offset: 2px; }
+.mkt-cur-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  min-height: 36px;
+  padding: 0 12px;
+  border: 1px solid rgba(250, 204, 21, .5);
+  border-radius: 999px;
+  background: rgba(250, 204, 21, .10);
+  color: var(--text, #F8FAFC);
+  font-size: 13px;
+  font-weight: 800;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.mkt-cur-chip .flag { display: inline-flex; flex: 0 0 auto; }
+.mkt-cur-chip .flag-ic { width: 17px; height: 12px; display: block; border-radius: 2px; }
+.mkt-cur-code { font-weight: 900; flex: 0 0 auto; }
+.mkt-cur-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; color: var(--text-2, #CBD5E1); }
+html[data-theme="light"] .mkt-cur-chip .flag-ic { box-shadow: 0 0 0 1px rgba(15, 23, 42, .10); }
+@media (max-width: 1023px) {
+  .top-row2.mkt-clean { display: none !important; }
+  .top-row2.mkt-compact .country-switch { display: none !important; }
+  .top-row2.mkt-compact .mkt-compact-bar { display: inline-flex; }
+}

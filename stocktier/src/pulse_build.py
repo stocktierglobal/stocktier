@@ -1938,8 +1938,9 @@ def build_evidence(side: str) -> dict:
 # ---------------------------------------------------------------------------
 
 def build_macro(snaps, latest):
-    """상단 매크로 3개 — 보드별로 완전히 분리.
-    US: WTI 유가 · VIX · 미 10년물 국채 / KR: 코스피200 야간선물 · 코스닥 · 원/달러 환율."""
+    """상단 매크로 스트립 — 보드별로 완전히 분리.
+    US: WTI 유가 · VIX · 미 10년물 국채 / KR: 코스피200 야간선물 · 원/달러 환율.
+    (KR은 지수 카드의 코스피·코스닥과 중복되지 않도록 코스닥을 빼고 2칸만 둔다.)"""
     k = latest.get("korea") or {}
     g = latest.get("global") or {}
     gm = {x.get("ticker"): x for x in (g.get("macro") or [])}
@@ -1972,16 +1973,12 @@ def build_macro(snaps, latest):
         kr.append(add("night", L("KOSPI 200 night futures", "코스피200 야간선물"), f"{num(nf.get('close')):,.2f}", num(nf.get("chg_pct"))))
     else:
         kr.append(add("night", L("KOSPI 200 night futures", "코스피200 야간선물"), "—"))
-    kq = (k.get("indices") or {}).get("KOSDAQ") or {}
-    if kq.get("close") is not None:
-        kr.append(add("kosdaq", L("KOSDAQ", "코스닥"), f"{num(kq.get('close')):,.2f}", num(kq.get("chg_pct"))))
-    else:
-        kr.append(add("kosdaq", L("KOSDAQ", "코스닥"), "—"))
+    # 코스닥은 위 지수 카드에 이미 표시되므로 매크로 스트립에서는 제외한다.
     if fx.get("rate") is not None:
         kr.append(add("fx", L("USD/KRW", "원/달러 환율"), f"{num(fx.get('rate')):,.1f}", num(fx.get("chg_pct"))))
     else:
         kr.append(add("fx", L("USD/KRW", "원/달러 환율"), "—"))
-    return {"us": us[:3], "kr": kr[:3]}
+    return {"us": us[:3], "kr": kr[:2]}
 
 
 def build_board():
@@ -2531,7 +2528,7 @@ STATIC_FOOT = ("Base = pre-open scenario band · Confirmed = actual change · Sc
 STATIC_LBL = {"leaders_note_sum": "How to read these numbers"}
 
 
-def static_panel_html(b, lang="en"):
+def static_panel_html(b, lang="en", macro_html=""):
     key = b["key"]
     return (
         f'<section class="tab-panel" id="tab-{key}" data-board="{key}" role="tabpanel"{" hidden" if key != "us" else ""}>'
@@ -2543,7 +2540,8 @@ def static_panel_html(b, lang="en"):
         + f'<div class="vtbl">{static_slots_html(b, lang)}</div>'
         f'<p class="hint board-foot">{esc(STATIC_FOOT)}</p>'
         f'</section>'
-        f'{static_comment_html(b, lang)}'
+        + (f'<div class="macro-strip" data-board="{key}" aria-label="Macro indicators">{macro_html}</div>' if macro_html else "")
+        + f'{static_comment_html(b, lang)}'
         f'<section class="card leaders-card">{static_leaders_html(b, lang)}</section>'
         f'<a class="cta-banner" href="/" rel="noopener">🔍 Curious where your watchlist stocks rank today? → Open StockTier Global Tier Board ↗</a>'
         f'{static_evidence_html(b, lang)}'
@@ -2675,7 +2673,7 @@ IDX_CARD_LABELS = {
     "SOX": {"ko": "SOX", "en": "SOX", "ja": "SOX", "zh": "SOX", "id": "SOX"},
     "KOSPI": {"ko": "코스피", "en": "KOSPI", "ja": "KOSPI", "zh": "KOSPI", "id": "KOSPI"},
     "KOSDAQ": {"ko": "코스닥", "en": "KOSDAQ", "ja": "KOSDAQ", "zh": "KOSDAQ", "id": "KOSDAQ"},
-    "FUT": {"ko": "코스피200 선물", "en": "KOSPI 200 futures", "ja": "KOSPI200先物", "zh": "KOSPI200期货", "id": "Futures KOSPI 200"},
+    "FUT": {"ko": "K200 선물", "en": "KOSPI 200 fut.", "ja": "K200先物", "zh": "K200期货", "id": "K200 futures"},
 }
 IDX_CARD_STATE = {
     "close": {"ko": "마감", "en": "Close", "ja": "大引け", "zh": "收盘", "id": "Tutup"},
@@ -2768,9 +2766,9 @@ def render_html(board):
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=2">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2">
 <link rel="manifest" href="/manifest.webmanifest?v=2">
-<link rel="stylesheet" href="/pulse/pulse.css?v=6">
+<link rel="stylesheet" href="/pulse/pulse.css?v=7">
 <link rel="stylesheet" href="/assets/nav-drawer.css">
-<script defer src="/pulse/pulse.js?v=7"></script>
+<script defer src="/pulse/pulse.js?v=8"></script>
 <script src="/assets/nav-drawer.js" data-root="/" data-surface="pulse" defer></script>
 <script type="application/ld+json">{{\"@context\":\"https://schema.org\",\"@type\":\"WebPage\",\"name\":\"StockTier Market Pulse\",\"url\":\"{PULSE_URL}\",\"description\":{json.dumps(desc)},\"isPartOf\":{{\"@type\":\"WebSite\",\"name\":\"StockTier Global\",\"url\":\"https://stocktierglobal.com/\"}}}}</script>
 </head>
@@ -2815,10 +2813,9 @@ def render_html(board):
 </div>
 
 <div class="idx-cards" id="idxCards" data-board="us" aria-label="Market indices">{static_idx_cards_html(board, "en", "us")}</div>
-<div class="macro-strip" id="macroStrip" data-board="us" aria-label="Macro indicators">{static_macro_html(board, "en", "us")}</div>
 
 <main id="boardRoot">
-{static_panel_html(us, "en")}
+{static_panel_html(us, "en", static_macro_html(board, "en", "us"))}
 </main>
 
 {static_archive_html(board, "en")}

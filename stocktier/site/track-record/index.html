@@ -68,16 +68,15 @@
   .tr-state .tr-more { margin-top: 12px; }
   .tr-error-actions { margin-top: 4px; }
 
-  /* ---------- KPIs ---------- */
-  .tr-kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
-  @media (min-width: 980px) { .tr-kpis { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
-  @media (max-width: 560px) { .tr-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } }
-  .tr-kpi { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 12px 13px 10px; min-width: 0; }
-  .tr-kpi .tk { font-size: 12.5px; font-weight: 800; color: var(--quiet); letter-spacing: .01em; line-height: 1.35; }
-  .tr-kpi .tv { font-size: clamp(21px, 2.4vw, 27px); font-weight: 900; margin-top: 4px; line-height: 1.15; letter-spacing: -0.02em; white-space: nowrap; }
+  /* ---------- KPIs (4 cards · 2×2 compact on mobile) ---------- */
+  .tr-kpis { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  @media (min-width: 720px) { .tr-kpis { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; } }
+  .tr-kpi { background: var(--panel); border: 1px solid var(--line); border-radius: 13px; padding: 10px 12px 9px; min-width: 0; }
+  .tr-kpi .tk { font-size: 12px; font-weight: 800; color: var(--quiet); letter-spacing: .01em; line-height: 1.35; }
+  .tr-kpi .tv { font-size: clamp(19px, 2.4vw, 25px); font-weight: 900; margin-top: 3px; line-height: 1.15; letter-spacing: -0.02em; white-space: nowrap; }
   .tr-kpi .tv .unit { font-size: 56%; font-weight: 800; color: var(--quiet); margin-left: 2px; letter-spacing: 0; }
-  .tr-kpi .tv.accum { font-size: clamp(14px, 1.5vw, 17px); line-height: 1.25; letter-spacing: 0; white-space: normal; color: var(--text-2); }
-  .tr-kpi .ts { font-size: 12px; color: var(--faint); margin-top: 4px; line-height: 1.45; }
+  .tr-kpi .tv.accum { font-size: clamp(13.5px, 1.5vw, 16px); line-height: 1.25; letter-spacing: 0; white-space: normal; color: var(--text-2); }
+  .tr-kpi .ts { font-size: 11.5px; color: var(--faint); margin-top: 3px; line-height: 1.4; }
   .tv.up { color: var(--up); } .tv.down { color: var(--down); } .tv.flat { color: var(--quiet); }
 
   /* ---------- sections ---------- */
@@ -145,6 +144,16 @@
   .tr-tc-ret.up { color: var(--up); } .tr-tc-ret.down { color: var(--down); } .tr-tc-ret.flat { color: var(--quiet); }
   .tr-tc-sub { font-size: 11px; font-weight: 700; color: var(--quiet); white-space: nowrap; line-height: 1.2; font-variant-numeric: tabular-nums; }
 
+  /* by-market breakdown — collapsed <details> panel (national 2×5 grid lives inside) */
+  .tr-panel.tr-by-market { padding: 0; }
+  .tr-by-market > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 8px; min-height: 46px; padding: 0 13px; font-size: 14px; font-weight: 800; letter-spacing: -.01em; color: var(--text-2); -webkit-tap-highlight-color: transparent; }
+  .tr-by-market > summary::-webkit-details-marker { display: none; }
+  .tr-by-market > summary::before { content: "\25B8"; font-size: 12px; line-height: 1; color: var(--quiet); transition: transform .15s ease; }
+  .tr-by-market[open] > summary::before { transform: rotate(90deg); }
+  .tr-by-market[open] > summary { color: var(--text); border-bottom: 1px solid var(--line); }
+  .tr-by-market > summary:focus-visible { outline: 2px solid var(--brand); outline-offset: -2px; border-radius: var(--radius); }
+  .tr-by-market .tr-mgrid { padding: 10px 12px 12px; }
+
   .tr-chart-hint { margin: 10px 2px 0; font-size: 13px; color: var(--faint); line-height: 1.55; }
   @media (min-width: 720px) {
     .tr-mcell { padding: 9px 11px 8px; }
@@ -173,12 +182,72 @@
   .tr-sort select { height: 100%; width: auto; max-width: min(48vw, 190px); border: 0; background: transparent; color: var(--text); font: inherit; font-size: 14px; font-weight: 800; outline: none; cursor: pointer; padding: 0 1px 0 0; text-overflow: ellipsis; }
   .tr-sort select option { background: var(--panel); color: var(--text); }
   .tr-sort:focus-within { border-color: var(--brand); }
+
+  /* market scope selector (top) — KO: KR·US + 해외 기타 시장 ▾ / EN·others: US + Global Markets ▾ */
+  .tr-scope-wrap { margin-top: 14px; }
+  .tr-scope { position: relative; display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+  .tr-scope-btn { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 13px; border: 1px solid var(--line); border-radius: 999px; background: var(--panel); color: var(--text-2); font: inherit; font-size: 14px; font-weight: 800; letter-spacing: -.01em; cursor: pointer; white-space: nowrap; -webkit-tap-highlight-color: transparent; transition: background .12s, border-color .12s, color .12s; }
+  .tr-scope-btn:hover { border-color: var(--line-strong); color: var(--text); }
+  .tr-scope-btn:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+  .tr-scope-btn.on { background: var(--brand); border-color: var(--brand); color: var(--brand-ink); }
+  .tr-scope-btn .flag { display: inline-flex; flex: 0 0 auto; }
+  .tr-scope-btn .flag-ic { width: 17px; height: 12px; display: block; border-radius: 2px; box-shadow: 0 0 0 1px rgba(255,255,255,.14); }
+  .tr-scope-btn.on .flag-ic { box-shadow: 0 0 0 1px rgba(11,12,16,.22); }
+  .tr-scope-sum { list-style: none; }
+  .tr-scope-sum::-webkit-details-marker { display: none; }
+  .tr-scope-more.active > .tr-scope-sum { border-color: rgba(250, 204, 21, .55); color: var(--brand-text); background: rgba(250, 204, 21, .08); }
+  .tr-scope-caret { font-size: 11px; line-height: 1; color: var(--quiet); transition: transform .15s ease; }
+  .tr-scope-more.active > .tr-scope-sum .tr-scope-caret { color: currentColor; }
+  .tr-scope-more[open] > .tr-scope-sum .tr-scope-caret { transform: rotate(180deg); }
+  .tr-scope-menu { position: absolute; left: 0; right: 0; top: calc(100% + 6px); z-index: 60; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; padding: 8px; background: var(--panel); border: 1px solid var(--line-strong); border-radius: 14px; box-shadow: 0 18px 40px -14px rgba(0,0,0,.55); }
+  @media (min-width: 720px) { .tr-scope-menu { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  .tr-scope-item { display: flex; align-items: center; gap: 6px; min-width: 0; min-height: 42px; padding: 0 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel-2); color: var(--text); font: inherit; font-size: 13.5px; font-weight: 800; cursor: pointer; white-space: nowrap; overflow: hidden; text-align: left; -webkit-tap-highlight-color: transparent; }
+  .tr-scope-item .flag { display: inline-flex; flex: 0 0 auto; }
+  .tr-scope-item .flag-ic { width: 17px; height: 12px; display: block; border-radius: 2px; box-shadow: 0 0 0 1px rgba(255,255,255,.14); }
+  .tr-scope-item > span:last-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+  .tr-scope-item:hover { border-color: var(--line-strong); }
+  .tr-scope-item:focus-visible { outline: 2px solid var(--brand); outline-offset: -2px; }
+  .tr-scope-item.on { border-color: var(--brand); color: var(--brand-text); background: rgba(250, 204, 21, .10); }
+  .tr-scope-all { grid-column: 1 / -1; justify-content: center; }
+  /* EN·기타 언어 + US → 시장 선택 바 숨김(모바일) / 비-US → 작은 [← Back to US] + 현재 시장 칩만 노출. KO 는 항상 기존 바. */
+  .tr-compact-bar { display: none; align-items: center; gap: 6px; min-width: 0; }
+  .tr-back-btn { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 4px; min-height: 36px; padding: 0 12px; border: 1px solid var(--line-strong); border-radius: 999px; background: var(--panel); color: var(--brand-text); font: inherit; font-size: 13px; font-weight: 800; cursor: pointer; white-space: nowrap; -webkit-tap-highlight-color: transparent; }
+  .tr-back-btn:hover, .tr-back-btn:focus-visible { border-color: var(--brand); }
+  .tr-back-btn:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+  .tr-cur-chip { display: inline-flex; align-items: center; gap: 6px; min-width: 0; min-height: 36px; padding: 0 12px; border: 1px solid rgba(250, 204, 21, .5); border-radius: 999px; background: rgba(250, 204, 21, .10); color: var(--text); font-size: 13px; font-weight: 800; white-space: nowrap; overflow: hidden; }
+  .tr-cur-chip .flag { display: inline-flex; flex: 0 0 auto; }
+  .tr-cur-chip .flag-ic { width: 17px; height: 12px; display: block; border-radius: 2px; }
+  .tr-cur-code { font-weight: 900; flex: 0 0 auto; }
+  .tr-cur-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; color: var(--text-2); }
+  @media (max-width: 1023px) {
+    .tr-scope-wrap.mkt-clean { display: none !important; }
+    .tr-scope-wrap.mkt-compact .tr-scope { display: none !important; }
+    .tr-scope-wrap.mkt-compact .tr-compact-bar { display: inline-flex; }
+  }
+
+  /* filters: search + [필터 ▾] one row, chips collapsed by default */
+  .tr-filter-btn { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 5px; height: 44px; padding: 0 13px; border: 1px solid var(--line-strong); border-radius: 12px; background: var(--panel); color: var(--text-2); font: inherit; font-size: 14px; font-weight: 800; cursor: pointer; white-space: nowrap; -webkit-tap-highlight-color: transparent; }
+  .tr-filter-btn:hover { color: var(--text); border-color: rgba(250, 204, 21, .5); }
+  .tr-filter-btn:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+  .tr-filter-btn[aria-expanded="true"] { border-color: var(--brand); color: var(--brand-text); background: rgba(250, 204, 21, .08); }
+  .tr-fb-cnt { display: inline-flex; align-items: center; justify-content: center; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 999px; background: var(--brand); color: var(--brand-ink); font-size: 11px; font-weight: 900; line-height: 1; }
+  .tr-fb-caret { font-size: 11px; line-height: 1; color: var(--quiet); transition: transform .15s ease; }
+  .tr-filter-btn[aria-expanded="true"] .tr-fb-caret { transform: rotate(180deg); color: currentColor; }
+  @media (max-width: 560px) { .tr-filter-btn { height: 42px; padding: 0 11px; font-size: 13.5px; } }
+  .tr-filters { margin: 0 0 10px; }
+  .tr-filters .tr-chips { margin: 0; }
+  .tr-listbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 8px; margin: 2px 2px 10px; }
+  .tr-listbar .tr-count { margin: 0; min-width: 0; }
+  .tr-sort-inline { height: 36px; padding: 0 4px 0 9px; border-radius: 10px; font-size: 12px; }
+  .tr-sort-inline select { font-size: 13px; }
   @media (max-width: 560px) {
     .tr-search-ic { left: 10px; width: 16px; height: 16px; }
     .tr-search input { height: 42px; padding: 0 34px 0 33px; font-size: 14.5px; }
     .tr-search-clear { right: 4px; width: 30px; height: 30px; font-size: 16px; }
     .tr-sort { height: 42px; padding: 0 4px 0 9px; }
     .tr-sort select { font-size: 13.5px; max-width: 48vw; }
+    .tr-sort-inline { height: 36px; padding: 0 3px 0 8px; border-radius: 10px; }
+    .tr-sort-inline select { font-size: 12.5px; max-width: 44vw; }
   }
 
   .tr-chips { display: flex; flex-direction: column; gap: 6px; margin-bottom: 10px; }
@@ -246,6 +315,9 @@
   html[data-theme="light"] .tr-mcell .flag-ic,
   html[data-theme="light"] .tr-tcell .flag-ic,
   html[data-theme="light"] .tr-chip .flag-ic { box-shadow: 0 0 0 1px rgba(15,23,42,.10); }
+  html[data-theme="light"] .tr-scope-btn .flag-ic,
+  html[data-theme="light"] .tr-scope-item .flag-ic { box-shadow: 0 0 0 1px rgba(15,23,42,.10); }
+  html[data-theme="light"] .tr-scope-menu { box-shadow: 0 14px 30px -14px rgba(72,58,32,.35); }
   html[data-theme="light"] .tr-card:hover { background: #FFFFFF; border-color: rgba(217,164,0,.55); }
   html[data-theme="light"] .tr-stag.st-EXPIRED { color: #B45309; }
   html[data-theme="light"] .tr-disc-title { color: #92400E; }
@@ -339,6 +411,14 @@
 
   <div class="tr-state" id="loadState" role="status" style="margin-top:14px"></div>
 
+  <div class="tr-scope-wrap" id="scopeWrap">
+    <div class="tr-compact-bar" id="scopeCompact" hidden>
+      <button type="button" class="tr-back-btn" id="scopeBack"></button>
+      <span class="tr-cur-chip" id="scopeChip"></span>
+    </div>
+    <div class="tr-scope" id="scopeBar" role="group"></div>
+  </div>
+
   <section class="tr-sec" aria-labelledby="kpiTitle">
     <h2 id="kpiTitle" class="sr-only">Key figures</h2>
     <div class="tr-kpis" id="kpis" aria-live="polite"></div>
@@ -354,14 +434,14 @@
     </div>
     <div class="callout info tr-mode-note" id="modeNote" hidden></div>
     <div class="tr-charts">
-      <article class="tr-panel">
-        <div class="tr-panel-head"><h3 id="chartByMarket"></h3></div>
-        <div class="tr-mgrid" id="chartMarket"></div>
-      </article>
       <article class="tr-panel tr-tier-panel">
         <div class="tr-panel-head"><h3 id="chartByGrade"></h3></div>
         <div class="tr-tierbar" id="chartGrade"></div>
       </article>
+      <details class="tr-panel tr-by-market" id="byMarketBox">
+        <summary><span id="byMarketSum">Breakdown by market (10 markets)</span></summary>
+        <div class="tr-mgrid" id="chartMarket"></div>
+      </details>
     </div>
     <p class="tr-chart-hint" id="chartHint"></p>
   </section>
@@ -380,7 +460,14 @@
         <input id="searchInput" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
         <button type="button" class="tr-search-clear" id="searchClear" hidden>&times;</button>
       </div>
-      <label class="tr-sort">
+      <button type="button" class="tr-filter-btn" id="filterToggle" aria-expanded="false" aria-controls="filterPanel"><span id="filterLabel">Filters</span><span class="tr-fb-cnt" id="filterCount" hidden></span><span class="tr-fb-caret" aria-hidden="true">▾</span></button>
+    </div>
+    <div class="tr-filters" id="filterPanel" hidden>
+      <div class="tr-chips" id="filterChips" role="group"></div>
+    </div>
+    <div class="tr-listbar">
+      <p class="tr-count" id="listCount" aria-live="polite"></p>
+      <label class="tr-sort tr-sort-inline">
         <span id="sortLabel" class="sr-only"></span>
         <select id="sortSelect">
           <option value="mcap"></option>
@@ -390,8 +477,6 @@
         </select>
       </label>
     </div>
-    <div class="tr-chips" id="filterChips" role="group"></div>
-    <p class="tr-count" id="listCount" aria-live="polite"></p>
     <div class="tr-list" id="list"></div>
     <button type="button" class="tr-more" id="moreBtn" hidden></button>
   </section>
@@ -500,14 +585,18 @@
       kpiClosedExpired: "만료", kpiWinRateSub: "WIN ÷ (WIN + LOSS) · {w}/{wl}", kpiWinRateNone: "WIN ÷ (WIN + LOSS) · 청산 없음",
       kpiAvgClosedSub: "평균 이익 {w} · 평균 손실 {l}", kpiAvgClosedNone: "청산 관찰 없음",
       kpiAvgOpenSub: "OPEN {n}건 평가손익", kpiAvgOpenNone: "진행 중 관찰 없음",
-      chartHeading: "국가별 · 티어별 성과",
-      chartSub: "국가 칸이나 티어 칸을 누르면 아래 종목 목록이 해당 국가·등급으로 바로 필터링됩니다.",
+      chartHeading: "티어별 성과",
+      chartSub: "{scope} 기준 · 티어를 누르면 목록이 필터링됩니다",
+      scopeAria: "국가 선택", scopeMore: "해외 기타 시장", scopeAll: "전체 10개국",
+      byMarketSum: "국가별 성과 보기 (10개국)",
+      kpiScopeTotal: "전체", kpiScopeTotalSub: "진행 {n}건", kpiScopeClosed: "청산", kpiScopeClosedSub: "{w}승 {l}패",
+      filterBtn: "필터",
       modeToggleAria: "그래프 표시 기준",
       modeClosed: "청산 완료 기준", modeOpen: "진행 중(OPEN) 기준",
       closedZeroNote: "아직 청산 완료된 관찰이 0건입니다. 진행 중(OPEN) 기준을 누르면 건수와 평가 수익률을 볼 수 있습니다.",
       openFallbackNote: "아직 청산 완료된 관찰이 없어 청산 완료 기준으로는 상단 도달률·청산 평균 수익률을 표시할 수 없습니다. 청산이 발생하면 청산 완료 기준에서 확인할 수 있습니다.",
       chartByMarket: "국가별 (10개국)", chartByGrade: "티어별 (S · A · B · C)",
-      chartHint: "국가 칸은 상단 도달률(또는 OPEN 건수)과 평균 수익률(또는 평가 수익률), 티어 칸은 건수·수익률·상단 도달률을 숫자로 요약합니다. 칸을 누르면 아래 목록이 해당 국가·등급으로 필터링됩니다. 수익률은 상승 빨강 · 하락 파랑입니다.",
+      chartHint: "칸을 누르면 아래 목록이 해당 국가·등급으로 필터링됩니다 · 상승 빨강 · 하락 파랑",
       barWinRate: "상단 도달률", barAvgClosed: "평균 수익률", barOpenCount: "OPEN 건수", barAvgOpen: "평가 수익률",
       barShortWin: "도달률", barShortOpen: "OPEN", barShortRet: "수익",
       rowCount: "{n}건", rowCountShort: "{n}건",
@@ -519,7 +608,7 @@
       sortLabel: "정렬", sortMcap: "시가총액 큰 순", sortRet: "수익률 높은 순", sortEntry: "최근 관찰 시작순", sortGrade: "등급순 (S→C)",
       gradeN: "{g}등급",
       stNew: "신규", stOpen: "진행 중", stWin: "WIN", stLoss: "LOSS", stExpired: "만료",
-      listCount: "조건에 맞는 {matched}건 중 {shown}건 표시 · 전체 {all}건",
+      listCount: "{shown}/{matched}건 표시 · 전체 {all}건",
       emptyNoMatch: "조건에 맞는 관찰이 없습니다. 검색어나 필터를 바꿔 보세요.",
       moreBtn: "더 보기 ({n}건 남음)",
       cardEntry: "관찰 시작", cardExit: "정산", cardOpenNow: "진행 중", cardHeld: "경과 {d}일",
@@ -557,14 +646,18 @@
       kpiClosedExpired: "Expired", kpiWinRateSub: "WIN ÷ (WIN + LOSS) · {w}/{wl}", kpiWinRateNone: "WIN ÷ (WIN + LOSS) · no closed cases",
       kpiAvgClosedSub: "Avg win {w} · avg loss {l}", kpiAvgClosedNone: "No closed cases yet",
       kpiAvgOpenSub: "OPEN {n} marked", kpiAvgOpenNone: "No open cases",
-      chartHeading: "Performance by country and tier",
-      chartSub: "Tap a country or tier cell to filter the stock list below by that country or tier.",
+      chartHeading: "Performance by tier",
+      chartSub: "{scope} · Tap a tier to filter the list below",
+      scopeAria: "Select market", scopeMore: "Global Markets", scopeAll: "All 10 markets",
+      byMarketSum: "Breakdown by market (10 markets)",
+      kpiScopeTotal: "Total", kpiScopeTotalSub: "{n} open", kpiScopeClosed: "Closed", kpiScopeClosedSub: "{w}W · {l}L",
+      filterBtn: "Filters",
       modeToggleAria: "Chart basis",
       modeClosed: "Closed outcomes", modeOpen: "Open (OPEN) basis",
       closedZeroNote: "No closed cases yet (0). Select the Open (OPEN) basis to see open counts and evaluation returns.",
       openFallbackNote: "No closed cases yet, so reach rate and average return are not available under the closed basis. Once a case closes, select Closed outcomes to see them.",
       chartByMarket: "By country (10 markets)", chartByGrade: "By tier (S · A · B · C)",
-      chartHint: "Country cells show the upper-bound reach rate (or OPEN count) and average (or evaluation) return as compact bars; tier cells summarize count, return and reach rate as numbers. Tap a cell to filter the list below. Returns are green for gains and red for losses.",
+      chartHint: "Tap a cell to filter the list below · gains green · losses red",
       barWinRate: "Reach rate", barAvgClosed: "Avg return", barOpenCount: "OPEN count", barAvgOpen: "Eval return",
       barShortWin: "Reach", barShortOpen: "OPEN", barShortRet: "Return",
       rowCount: "{n} cases", rowCountShort: "{n}",
@@ -576,7 +669,7 @@
       sortLabel: "Sort", sortMcap: "Market cap (high → low)", sortRet: "Return (high → low)", sortEntry: "Newest study start", sortGrade: "Tier (S→C)",
       gradeN: "Tier {g}",
       stNew: "New", stOpen: "Open", stWin: "WIN", stLoss: "LOSS", stExpired: "Expired",
-      listCount: "Showing {shown} of {matched} matching · {all} total",
+      listCount: "{shown}/{matched} shown · {all} total",
       emptyNoMatch: "No cases match these filters. Try another search or filter.",
       moreBtn: "Show more ({n} left)",
       cardEntry: "Recorded close", cardExit: "Settled", cardOpenNow: "Open", cardHeld: "{d}d elapsed",
@@ -614,14 +707,18 @@
       kpiClosedExpired: "満了", kpiWinRateSub: "WIN ÷ (WIN + LOSS) · {w}/{wl}", kpiWinRateNone: "WIN ÷ (WIN + LOSS) · 決済なし",
       kpiAvgClosedSub: "平均利益 {w} · 平均損失 {l}", kpiAvgClosedNone: "決済済みの観察なし",
       kpiAvgOpenSub: "OPEN {n}件の評価損益", kpiAvgOpenNone: "進行中の観察なし",
-      chartHeading: "国別・ティア別パフォーマンス",
-      chartSub: "国・ティアのセルを押すと、下の銘柄リストがその国・ティアで絞り込まれます。",
+      chartHeading: "ティア別パフォーマンス",
+      chartSub: "{scope} 基準 · ティアを押すと下のリストが絞り込まれます",
+      scopeAria: "国を選択", scopeMore: "海外のその他市場", scopeAll: "全10市場",
+      byMarketSum: "国別の成績を見る（10市場）",
+      kpiScopeTotal: "合計", kpiScopeTotalSub: "進行中 {n}件", kpiScopeClosed: "決済", kpiScopeClosedSub: "{w}勝 {l}敗",
+      filterBtn: "フィルター",
       modeToggleAria: "グラフの表示基準",
       modeClosed: "決済完了基準", modeOpen: "進行中（OPEN）基準",
       closedZeroNote: "決済完了した観察はまだ0件です。進行中（OPEN）基準を押すと件数と評価リターンを確認できます。",
       openFallbackNote: "決済完了の観察がまだないため、決済完了基準では上端到達率・決済平均リターンを表示できません。決済が発生すると決済完了基準で確認できます。",
       chartByMarket: "国別（10市場）", chartByGrade: "ティア別（S · A · B · C）",
-      chartHint: "国セルは上端到達率（または OPEN 件数）と平均リターン（または評価リターン）、ティアセルは件数・リターン・上端到達率を数値で要約します。セルを押すと下のリストが絞り込まれます。リターンは上昇が赤・下落が青です。",
+      chartHint: "セルを押すと下のリストが絞り込まれます · 上昇は赤・下落は青",
       barWinRate: "上端到達率", barAvgClosed: "平均リターン", barOpenCount: "OPEN 件数", barAvgOpen: "評価リターン",
       barShortWin: "到達率", barShortOpen: "OPEN", barShortRet: "収益",
       rowCount: "{n}件", rowCountShort: "{n}件",
@@ -633,7 +730,7 @@
       sortLabel: "並び替え", sortMcap: "時価総額の大きい順", sortRet: "リターンの高い順", sortEntry: "観察開始が新しい順", sortGrade: "評価順（S→C）",
       gradeN: "{g}評価",
       stNew: "新規", stOpen: "進行中", stWin: "WIN", stLoss: "LOSS", stExpired: "満了",
-      listCount: "{matched}件中 {shown}件を表示 · 全{all}件",
+      listCount: "{shown}/{matched}件表示 · 全{all}件",
       emptyNoMatch: "条件に合うシグナルがありません。検索語やフィルターを変更してください。",
       moreBtn: "さらに表示（残り {n}件）",
       cardEntry: "観察開始", cardExit: "決済", cardOpenNow: "進行中", cardHeld: "経過 {d}日",
@@ -671,14 +768,18 @@
       kpiClosedExpired: "到期", kpiWinRateSub: "WIN ÷ (WIN + LOSS) · {w}/{wl}", kpiWinRateNone: "WIN ÷ (WIN + LOSS) · 暂无结算",
       kpiAvgClosedSub: "平均盈利 {w} · 平均亏损 {l}", kpiAvgClosedNone: "暂无已结算观察",
       kpiAvgOpenSub: "OPEN {n} 条浮动盈亏", kpiAvgOpenNone: "暂无进行中观察",
-      chartHeading: "按国家 · 等级业绩",
-      chartSub: "点击国家或等级格子，下方个股列表会立即按该国家或等级筛选。",
+      chartHeading: "按等级业绩",
+      chartSub: "以{scope}为准 · 点击等级格子即可筛选下方列表",
+      scopeAria: "选择国家", scopeMore: "海外其他市场", scopeAll: "全部10个市场",
+      byMarketSum: "查看各国表现（10个市场）",
+      kpiScopeTotal: "总计", kpiScopeTotalSub: "进行中 {n}条", kpiScopeClosed: "已结算", kpiScopeClosedSub: "{w}胜 {l}负",
+      filterBtn: "筛选",
       modeToggleAria: "图表显示口径",
       modeClosed: "已结算口径", modeOpen: "进行中 (OPEN) 口径",
       closedZeroNote: "已结算观察仍为 0 条。点击“进行中 (OPEN)”口径即可查看数量与评估收益率。",
       openFallbackNote: "暂无已结算观察，已结算口径下暂无法显示上界达成率与平均收益率。出现结算后可在已结算口径中查看。",
       chartByMarket: "按国家（10个市场）", chartByGrade: "按等级（S · A · B · C）",
-      chartHint: "国家格子以紧凑条形显示上界达成率（或 OPEN 数量）与平均收益率（或评估收益率）；等级格子以数字概括数量、收益率与上界达成率。点击格子即可筛选下方列表。收益率上涨为红色、下跌为蓝色。",
+      chartHint: "点击格子即可筛选下方列表 · 上涨红色 · 下跌蓝色",
       barWinRate: "上界达成率", barAvgClosed: "平均收益率", barOpenCount: "OPEN 数量", barAvgOpen: "评估收益率",
       barShortWin: "达成率", barShortOpen: "OPEN", barShortRet: "收益",
       rowCount: "{n}条", rowCountShort: "{n}条",
@@ -690,7 +791,7 @@
       sortLabel: "排序", sortMcap: "总市值从高到低", sortRet: "收益率从高到低", sortEntry: "最新观察优先", sortGrade: "等级 (S→C)",
       gradeN: "{g}级",
       stNew: "新入", stOpen: "进行中", stWin: "WIN", stLoss: "LOSS", stExpired: "到期",
-      listCount: "显示 {shown}/{matched} 条 · 共 {all} 条",
+      listCount: "{shown}/{matched} 条 · 共 {all} 条",
       emptyNoMatch: "没有符合条件的信号，请调整搜索词或筛选。",
       moreBtn: "显示更多（剩余 {n} 条）",
       cardEntry: "观察起点", cardExit: "结算", cardOpenNow: "进行中", cardHeld: "已经历 {d}天",
@@ -728,14 +829,18 @@
       kpiClosedExpired: "Kedaluwarsa", kpiWinRateSub: "WIN ÷ (WIN + LOSS) · {w}/{wl}", kpiWinRateNone: "WIN ÷ (WIN + LOSS) · belum ada selesai",
       kpiAvgClosedSub: "Rata-rata untung {w} · rata-rata rugi {l}", kpiAvgClosedNone: "Belum ada observasi selesai",
       kpiAvgOpenSub: "OPEN {n} dinilai", kpiAvgOpenNone: "Tidak ada observasi berjalan",
-      chartHeading: "Kinerja per negara & tier",
-      chartSub: "Ketuk sel negara atau tier untuk menyaring daftar saham di bawah berdasarkan negara atau tier tersebut.",
+      chartHeading: "Kinerja per tier",
+      chartSub: "Dasar {scope} · Ketuk tier untuk menyaring daftar",
+      scopeAria: "Pilih pasar", scopeMore: "Pasar Global", scopeAll: "Semua 10 pasar",
+      byMarketSum: "Rincian per pasar (10 pasar)",
+      kpiScopeTotal: "Total", kpiScopeTotalSub: "{n} berjalan", kpiScopeClosed: "Selesai", kpiScopeClosedSub: "{w}M {l}K",
+      filterBtn: "Filter",
       modeToggleAria: "Dasar tampilan grafik",
       modeClosed: "Hasil selesai", modeOpen: "Dasar berjalan (OPEN)",
       closedZeroNote: "Belum ada observasi yang selesai (0). Pilih dasar Berjalan (OPEN) untuk melihat jumlah dan return evaluasi.",
       openFallbackNote: "Belum ada observasi selesai, jadi rasio capai batas atas dan rata-rata return selesai belum tersedia pada dasar Hasil selesai. Setelah ada observasi yang selesai, pilih Hasil selesai untuk melihatnya.",
       chartByMarket: "Per negara (10 pasar)", chartByGrade: "Per tier (S · A · B · C)",
-      chartHint: "Sel negara menampilkan rasio capai batas atas (atau jumlah OPEN) dan rata-rata (atau evaluasi) return dalam batang ringkas; sel tier merangkum jumlah, return, dan rasio capai batas atas dalam angka. Ketuk sel untuk menyaring daftar di bawah. Return naik berwarna merah, turun berwarna biru.",
+      chartHint: "Ketuk sel untuk menyaring daftar · naik merah · turun biru",
       barWinRate: "Rasio capai batas atas", barAvgClosed: "Rata-rata return", barOpenCount: "Jumlah OPEN", barAvgOpen: "Return evaluasi",
       barShortWin: "Capai", barShortOpen: "OPEN", barShortRet: "Return",
       rowCount: "{n} observasi", rowCountShort: "{n}",
@@ -747,7 +852,7 @@
       sortLabel: "Urutkan", sortMcap: "Kap. pasar (besar → kecil)", sortRet: "Return (tinggi → rendah)", sortEntry: "Mulai terbaru", sortGrade: "Tier (S→C)",
       gradeN: "Tier {g}",
       stNew: "Baru", stOpen: "Berjalan", stWin: "WIN", stLoss: "LOSS", stExpired: "Kedaluwarsa",
-      listCount: "Menampilkan {shown} dari {matched} hasil · total {all}",
+      listCount: "{shown}/{matched} tampil · total {all}",
       emptyNoMatch: "Tidak ada observasi yang cocok. Coba ubah kata kunci atau filter.",
       moreBtn: "Tampilkan lebih banyak (sisa {n})",
       cardEntry: "Mulai", cardExit: "Selesai", cardOpenNow: "Berjalan", cardHeld: "Berjalan {d} hari",
@@ -926,6 +1031,8 @@
   var S = { market: "ALL", grade: "ALL", status: "ALL" };
   var Q = "", SORT = "mcap", MODE = "open", LIMIT = 60;
   var searchTimer = null;
+  var scopeTouched = false;                 /* 사용자가 국가를 직접 고르기 전에는 언어 기본 시장(KO: kr · 그 외: us)을 따른다 */
+  function defaultScope() { return LANG === "ko" ? "kr" : "us"; }
 
   function normalize(j) {
     j = j || {};
@@ -936,6 +1043,49 @@
     j.signals = Array.isArray(j.signals) ? j.signals : [];
     j.market_dates = j.market_dates || {};
     return j;
+  }
+
+  /* ---------------- scope statistics (KPI · tier strip follow the selected market) ---------------- */
+  function statsOf(arr) {
+    var st = { total: arr.length, open: 0, win: 0, loss: 0, expired: 0, closed: 0, win_rate: null, avg_return_closed: null, avg_return_open: null, avg_win: null, avg_loss: null };
+    var sOpen = 0, nOpen = 0, sCl = 0, nCl = 0, sWin = 0, nWin = 0, sLoss = 0, nLoss = 0;
+    for (var i = 0; i < arr.length; i++) {
+      var s = arr[i], r = s.return_pct;
+      var has = r !== null && r !== undefined && !isNaN(r);
+      if (s.status === "OPEN") {
+        st.open++;
+        if (has) { sOpen += Number(r); nOpen++; }
+      } else {
+        st.closed++;
+        if (has) { sCl += Number(r); nCl++; }
+        if (s.status === "WIN") { st.win++; if (has) { sWin += Number(r); nWin++; } }
+        else if (s.status === "LOSS") { st.loss++; if (has) { sLoss += Number(r); nLoss++; } }
+        else if (s.status === "EXPIRED") st.expired++;
+      }
+    }
+    var wl = st.win + st.loss;
+    if (wl > 0) st.win_rate = Math.round(st.win / wl * 1000) / 10;
+    if (nCl > 0) st.avg_return_closed = Math.round(sCl / nCl * 100) / 100;
+    if (nOpen > 0) st.avg_return_open = Math.round(sOpen / nOpen * 100) / 100;
+    if (nWin > 0) st.avg_win = Math.round(sWin / nWin * 100) / 100;
+    if (nLoss > 0) st.avg_loss = Math.round(sLoss / nLoss * 100) / 100;
+    return st;
+  }
+  function scopeSignals() {
+    if (S.market === "ALL") return ALL;
+    var out = [];
+    for (var i = 0; i < ALL.length; i++) if (ALL[i].market === S.market) out.push(ALL[i]);
+    return out;
+  }
+  function scopeStats() { return statsOf(scopeSignals()); }
+  function scopeGradeStats(g) {
+    var arr = scopeSignals(), out = [];
+    for (var i = 0; i < arr.length; i++) if (arr[i].grade === g) out.push(arr[i]);
+    return statsOf(out);
+  }
+  function scopeLabel() {
+    if (S.market === "ALL") return t("scopeAll");
+    return (MARKET_LABEL[LANG] || MARKET_LABEL.en)[S.market] || S.market;
   }
 
   /* ---------------- filtering / sorting ---------------- */
@@ -1009,8 +1159,8 @@
     try { cv = document.createElement("canvas").getContext("2d"); } catch (e) {}
     if (!cs || !cv) return;
     cv.font = (cs.fontWeight || "800") + " " + (cs.fontSize || "13px") + " " + (cs.fontFamily || "sans-serif");
-    var w = Math.ceil(cv.measureText(txt).width) + 26;
-    var cap = Math.min(window.innerWidth * 0.56, 240);
+    var w = Math.ceil(cv.measureText(txt).width) + 24;
+    var cap = Math.min(window.innerWidth * 0.44, 210);
     sel.style.width = Math.max(64, Math.min(w, cap)) + "px";
   }
   function renderStatic() {
@@ -1024,9 +1174,10 @@
     document.getElementById("heroMoreSum").textContent = t("heroMore");
     document.getElementById("heroDetail").textContent = t("heroDetail");
     document.getElementById("chartHeading").textContent = t("chartHeading");
-    document.getElementById("chartSub").textContent = t("chartSub");
-    document.getElementById("chartByMarket").textContent = t("chartByMarket");
+    document.getElementById("chartSub").textContent = t("chartSub", { scope: scopeLabel() });
     document.getElementById("chartByGrade").textContent = t("chartByGrade");
+    document.getElementById("byMarketSum").textContent = t("byMarketSum");
+    document.getElementById("filterLabel").textContent = t("filterBtn");
     document.getElementById("chartHint").textContent = t("chartHint");
     document.getElementById("detailsHeading").textContent = t("detailsHeading");
     document.getElementById("rulesTitle").textContent = t("rulesTitle");
@@ -1077,14 +1228,8 @@
     return '<div class="tr-kpi"><div class="tk">' + esc(label) + '</div><div class="tv' + (cls || "") + '">' + valHtml + '</div><div class="ts">' + esc(sub) + '</div></div>';
   }
   function renderKpis() {
-    var o = DATA.summary.overall || {};
-    var bg = DATA.summary.by_grade || {};
-    var gsub = GRADES.map(function (g) { return g + " " + ((bg[g] || {}).total || 0); }).join(" · ");
+    var o = scopeStats();
     var wl = (o.win || 0) + (o.loss || 0);
-    var winRateVal = (o.win_rate === null || o.win_rate === undefined) ? "–" : Number(o.win_rate).toFixed(1) + "%";
-    var winSmall = wl < SMALL_SAMPLE;
-    var winValHtml = winSmall ? esc(t("kpiWinRateAccum")) : esc(winRateVal);
-    var winSub = wl === 0 ? t("kpiWinRateNone") : (winSmall ? t("kpiWinRateAccumSub", { w: o.win || 0, l: o.loss || 0, n: wl }) : t("kpiWinRateSub", { w: o.win || 0, wl: wl }));
     var avgC = o.avg_return_closed;
     var smallC = (avgC !== null && avgC !== undefined) && wl < SMALL_SAMPLE;
     var avgCTxt = (avgC === null || avgC === undefined) ? "–" : (smallC ? t("kpiAvgClosedAccum") : pctStr(avgC));
@@ -1095,12 +1240,66 @@
     var u = t("uSignals");
     var unit = u ? '<span class="unit">' + esc(u) + '</span>' : "";
     document.getElementById("kpis").innerHTML =
-      kpiCard(t("kpiTotal"), String(o.total || 0) + unit, gsub, "") +
-      kpiCard(t("kpiOpen"), String(o.open || 0) + unit, o.open ? t("kpiOpenSub") : t("kpiOpenNone"), "") +
-      kpiCard(t("kpiClosed"), String(o.closed || 0) + unit, "WIN " + (o.win || 0) + " · LOSS " + (o.loss || 0) + " · " + t("kpiClosedExpired") + " " + (o.expired || 0), "") +
-      kpiCard(t("kpiWinRate"), winValHtml, winSub, winSmall ? " accum" : "") +
-      kpiCard(t("kpiAvgClosed"), avgCTxt, avgCSub, avgCCls) +
-      kpiCard(t("kpiAvgOpen"), avgOTxt, o.open ? t("kpiAvgOpenSub", { n: o.open }) : t("kpiAvgOpenNone"), avgOCls);
+      kpiCard(t("kpiScopeTotal"), String(o.total || 0) + unit, t("kpiScopeTotalSub", { n: o.open || 0 }), "") +
+      kpiCard(t("kpiScopeClosed"), String(o.closed || 0) + unit, t("kpiScopeClosedSub", { w: o.win || 0, l: o.loss || 0 }), "") +
+      kpiCard(t("kpiAvgOpen"), avgOTxt, o.open ? t("kpiAvgOpenSub", { n: o.open }) : t("kpiAvgOpenNone"), avgOCls) +
+      kpiCard(t("kpiAvgClosed"), avgCTxt, avgCSub, avgCCls);
+  }
+
+  /* ---------------- rendering: market scope selector ---------------- */
+  function renderScope() {
+    var el = document.getElementById("scopeBar");
+    if (!el) return;
+    var pinned = LANG === "ko" ? ["kr", "us"] : ["us"];
+    var rest = MARKETS.filter(function (m) { return pinned.indexOf(m) < 0; });
+    var lbl = MARKET_LABEL[LANG] || MARKET_LABEL.en;
+    var h = "";
+    pinned.forEach(function (mk) {
+      var on = S.market === mk;
+      h += '<button type="button" class="tr-scope-btn' + (on ? " on" : "") + '" data-scope="' + mk + '" aria-pressed="' + (on ? "true" : "false") + '">' + flagHtml(mk) + '<span>' + esc(lbl[mk] || mk) + '</span></button>';
+    });
+    var restSel = rest.indexOf(S.market) >= 0;
+    var active = restSel || S.market === "ALL";
+    var sumHtml;
+    if (restSel) sumHtml = flagHtml(S.market) + '<span>' + esc(lbl[S.market] || S.market) + '</span>';
+    else if (S.market === "ALL") sumHtml = '<span>' + esc(t("scopeAll")) + '</span>';
+    else sumHtml = '<span>' + esc(t("scopeMore")) + '</span>';
+    h += '<details class="tr-scope-more' + (active ? " active" : "") + '"><summary class="tr-scope-btn tr-scope-sum">' + sumHtml + '<span class="tr-scope-caret" aria-hidden="true">▾</span></summary>' +
+         '<div class="tr-scope-menu" role="group" aria-label="' + esc(t("scopeAria")) + '">';
+    rest.forEach(function (mk) {
+      var on = S.market === mk;
+      h += '<button type="button" class="tr-scope-item' + (on ? " on" : "") + '" data-scope="' + mk + '" aria-pressed="' + (on ? "true" : "false") + '">' + flagHtml(mk) + '<span>' + esc(lbl[mk] || mk) + '</span></button>';
+    });
+    var allOn = S.market === "ALL";
+    h += '<button type="button" class="tr-scope-item tr-scope-all' + (allOn ? " on" : "") + '" data-scope="ALL" aria-pressed="' + (allOn ? "true" : "false") + '"><span>' + esc(t("scopeAll")) + '</span></button>';
+    h += '</div></details>';
+    el.setAttribute("aria-label", t("scopeAria"));
+    el.innerHTML = h;
+    /* EN·기타 언어 + US → 상단 시장 바 숨김(모바일). 비-US 로 넘어가면 작은 [← Back to US] + 현재 시장 칩만 보인다. */
+    var clean = (LANG !== "ko" && S.market === "us");
+    var compact = (LANG !== "ko" && S.market !== "us");
+    var wrap = document.getElementById("scopeWrap");
+    if (wrap) { wrap.classList.toggle("mkt-clean", clean); wrap.classList.toggle("mkt-compact", compact); }
+    var cbar = document.getElementById("scopeCompact");
+    if (cbar) {
+      cbar.hidden = !compact;
+      if (compact) {
+        var backTxt = ({ en: "← Back to US", ja: "← USに戻る", zh: "← 返回US", id: "← Kembali ke US" })[LANG] || "← Back to US";
+        document.getElementById("scopeBack").textContent = backTxt;
+        document.getElementById("scopeChip").innerHTML = flagHtml(S.market) + '<span class="tr-cur-code">' + esc(String(S.market).toUpperCase()) + '</span><span class="tr-cur-name">' + esc(lbl[S.market] || S.market) + '</span>';
+      }
+    }
+  }
+  function setScope(v, touched) {
+    S.market = v;
+    if (touched) scopeTouched = true;
+    LIMIT = 60;
+    renderScope();
+    renderKpis();
+    renderCharts();
+    renderChips();
+    updateDetailsHead();
+    renderList();
   }
 
   /* ---------------- rendering: charts ---------------- */
@@ -1189,9 +1388,10 @@
   }
   function renderCharts() {
     if (!DATA) return;
-    var overall = DATA.summary.overall || {};
+    var overall = scopeStats();
     var closedN = overall.closed || 0;
     var openMode = MODE === "open";
+    document.getElementById("chartSub").textContent = t("chartSub", { scope: scopeLabel() });
     document.getElementById("modeToggle").innerHTML =
       '<button type="button" data-mode="open" aria-pressed="' + (MODE === "open" ? "true" : "false") + '">' + esc(t("modeOpen")) + '</button>' +
       '<button type="button" data-mode="closed" aria-pressed="' + (MODE === "closed" ? "true" : "false") + '">' + esc(t("modeClosed")) + '</button>';
@@ -1209,9 +1409,9 @@
       return marketCellHtml(mk, bm[mk] || {}, mCells[i].a, mCells[i].b, mMaxCount, mMaxAbs, openMode);
     }).join("");
 
-    var bg = DATA.summary.by_grade || {};
+    var bg = null;
     document.getElementById("chartGrade").innerHTML = GRADES.map(function (g) {
-      var st = bg[g] || {};
+      var st = scopeGradeStats(g);
       var c = statCells(st, MODE);
       return tierCellHtml(g, st, c.b, c.a, openMode);
     }).join("");
@@ -1325,7 +1525,11 @@
     var more = document.getElementById("moreBtn");
     if (matched > shown.length) { more.hidden = false; more.textContent = t("moreBtn", { n: matched - shown.length }); }
     else more.hidden = true;
-    document.getElementById("resetBtn").hidden = !(S.market !== "ALL" || S.grade !== "ALL" || S.status !== "ALL" || Q);
+    document.getElementById("resetBtn").hidden = !(S.market !== defaultScope() || S.grade !== "ALL" || S.status !== "ALL" || Q);
+    var fcnt = document.getElementById("filterCount");
+    var fnum = (S.grade !== "ALL" ? 1 : 0) + (S.status !== "ALL" ? 1 : 0);
+    fcnt.hidden = !fnum;
+    fcnt.textContent = fnum ? String(fnum) : "";
   }
 
   function renderAll() {
@@ -1334,6 +1538,7 @@
     if (pr && pr.parentNode) pr.parentNode.removeChild(pr);
     renderStatic();
     renderHero();
+    renderScope();
     renderKpis();
     renderCharts();
     renderChips();
@@ -1376,6 +1581,7 @@
     updateLangButtons();
     loadHfPack();
     if (persist) { try { localStorage.setItem(KEY, l); localStorage.removeItem(LEGACY_KEY); } catch (e) {} }
+    if (!scopeTouched) S.market = defaultScope();
     if (DATA) renderAll(); else renderStatic();
   }
 
@@ -1396,6 +1602,7 @@
         DATA = normalize(j);
         ALL = DATA.signals;
         MODE = "open";
+        if (!scopeTouched) S.market = defaultScope();
         ls.hidden = true;
         renderAll();
       })
@@ -1419,8 +1626,8 @@
 
   /* 언어 ▾ · More ▾ 드롭다운 — 바깥 클릭·ESC 닫기 */
   document.addEventListener("click", function (e) {
-    var open = document.querySelectorAll(".nav-more[open], .lang-more[open]");
-    if (open.length && !(e.target.closest && e.target.closest(".nav-more, .lang-more"))) {
+    var open = document.querySelectorAll(".nav-more[open], .lang-more[open], .tr-scope-more[open]");
+    if (open.length && !(e.target.closest && e.target.closest(".nav-more, .lang-more, .tr-scope-more"))) {
       for (var i = 0; i < open.length; i++) open[i].removeAttribute("open");
     }
   });
@@ -1450,7 +1657,9 @@
     var row = e.target.closest ? e.target.closest("[data-dim][data-v]") : null;
     if (!row) return;
     var dim = row.getAttribute("data-dim"), v = row.getAttribute("data-v");
-    S[dim] = (S[dim] === v) ? "ALL" : v;
+    var nv = (S[dim] === v) ? "ALL" : v;
+    if (dim === "market") { setScope(nv, true); scrollToDetails(); return; }
+    S[dim] = nv;
     LIMIT = 60;
     renderCharts();
     renderChips();
@@ -1461,10 +1670,29 @@
   document.getElementById("chartMarket").addEventListener("click", onChartClick);
   document.getElementById("chartGrade").addEventListener("click", onChartClick);
 
+  document.getElementById("scopeBar").addEventListener("click", function (e) {
+    var b = e.target.closest ? e.target.closest("[data-scope]") : null;
+    if (!b) return;
+    var det = b.closest ? b.closest(".tr-scope-more") : null;
+    if (det) det.removeAttribute("open");
+    setScope(b.getAttribute("data-scope"), true);
+  });
+  var scopeBack = document.getElementById("scopeBack");
+  if (scopeBack) scopeBack.addEventListener("click", function () { setScope("us", true); });
+
+  document.getElementById("filterToggle").addEventListener("click", function () {
+    var panel = document.getElementById("filterPanel");
+    var open = panel.hidden;
+    panel.hidden = !open;
+    this.setAttribute("aria-expanded", open ? "true" : "false");
+  });
+
   document.getElementById("filterChips").addEventListener("click", function (e) {
     var b = e.target.closest ? e.target.closest(".tr-chip") : null;
     if (!b) return;
-    S[b.getAttribute("data-dim")] = b.getAttribute("data-v");
+    var dim = b.getAttribute("data-dim"), v = b.getAttribute("data-v");
+    if (dim === "market") { setScope(v, true); return; }
+    S[dim] = v;
     LIMIT = 60;
     renderCharts();
     renderChips();
@@ -1498,12 +1726,13 @@
     if (DATA) renderList();
   });
   document.getElementById("resetBtn").addEventListener("click", function () {
-    S.market = "ALL"; S.grade = "ALL"; S.status = "ALL";
+    scopeTouched = false;
+    S.market = defaultScope(); S.grade = "ALL"; S.status = "ALL";
     Q = ""; SORT = "mcap"; LIMIT = 60;
     searchInput.value = "";
     searchClear.hidden = true;
     document.getElementById("sortSelect").value = "mcap";
-    if (DATA) { renderCharts(); renderChips(); updateDetailsHead(); renderList(); }
+    if (DATA) { renderScope(); renderKpis(); renderCharts(); renderChips(); updateDetailsHead(); renderList(); }
   });
   document.getElementById("moreBtn").addEventListener("click", function () {
     LIMIT += 60;

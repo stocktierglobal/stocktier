@@ -81,7 +81,7 @@ html[data-theme="light"] .tab-panel[data-board="us"], html[data-theme="light"] .
 
 *{box-sizing:border-box}
 html,body{margin:0;padding:0}
-html{background:var(--ground);scroll-behavior:smooth;scroll-padding-top:56px}
+html{background:var(--ground);scroll-behavior:smooth;scroll-padding-top:calc(var(--idx-h, 84px) + 24px)}
 body{
   background:var(--ground) radial-gradient(900px 420px at 50% -220px, rgba(250,204,21,.055), rgba(0,0,0,0) 70%) no-repeat;
   color:var(--text); font-family:var(--font); font-size:15px; line-height:1.5;
@@ -156,23 +156,23 @@ input{font:inherit;color:inherit}
 .pulse-meta{font-size:13px;color:var(--quiet);display:flex;flex-wrap:wrap;align-items:center;gap:2px 4px;line-height:1.5;min-width:0}
 .pulse-meta strong{color:var(--text);font-weight:800}
 .dot-live{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--brand);box-shadow:0 0 0 2px rgba(250,204,21,.25),0 0 8px rgba(250,204,21,.85);margin-right:4px;vertical-align:1px}
-/* 오늘 세션 현재 지수 3칸 카드 (홈 지수 카드와 동일한 라이트 카드 톤) */
-.idx-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:8px}
-.idx-card{min-width:0;display:flex;flex-direction:column;gap:1px;background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:8px 9px 9px}
+/* 오늘 세션 현재 지수 3칸 카드 — 상단 sticky 고정(시간대 보드를 스크롤해도 위에 남아 행과 바로 비교) */
+.idx-cards{position:sticky;top:0;z-index:40;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:6px -14px 0;padding:5px 14px 6px;background:var(--ground);border-bottom:1px solid var(--line)}
+.idx-card{min-width:0;display:flex;flex-direction:column;gap:1px;background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:6px 9px 6px}
 .idx-top{display:flex;align-items:center;justify-content:space-between;gap:4px;min-width:0}
 .idx-name{min-width:0;font-size:11.5px;font-weight:800;color:var(--text-2);letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .idx-state{flex:0 0 auto;font-size:9.5px;font-weight:900;letter-spacing:.01em;padding:1px 5px;border-radius:999px;border:1px solid var(--line-strong);color:var(--quiet);white-space:nowrap;line-height:1.45}
-.idx-val{font-family:var(--mono);font-size:16.5px;font-weight:900;letter-spacing:-.045em;line-height:1.25;color:var(--text);white-space:nowrap}
-.idx-chg{display:inline-flex;align-items:center;gap:3px;font-family:var(--mono);font-size:12px;font-weight:900;letter-spacing:-.02em;line-height:1.25;white-space:nowrap}
+.idx-val{font-family:var(--mono);font-size:15.5px;font-weight:900;letter-spacing:-.045em;line-height:1.2;color:var(--text);white-space:nowrap}
+.idx-chg{display:inline-flex;align-items:center;gap:3px;font-family:var(--mono);font-size:11.5px;font-weight:900;letter-spacing:-.02em;line-height:1.2;white-space:nowrap}
 .idx-chg.up{color:var(--up)} .idx-chg.down{color:var(--down)} .idx-chg.flat{color:var(--flat)}
 @media (min-width:760px){
-  .idx-cards{gap:10px;margin-top:10px}
-  .idx-card{padding:11px 14px 12px;border-radius:15px}
+  .idx-cards{gap:10px;margin:10px -14px 0;padding:6px 14px 7px}
+  .idx-card{padding:8px 14px 8px;border-radius:15px}
   .idx-name{font-size:13px} .idx-state{font-size:11px;padding:1px 7px}
-  .idx-val{font-size:22px} .idx-chg{font-size:14px}
+  .idx-val{font-size:21px} .idx-chg{font-size:13.5px}
 }
-/* macro strip — exactly 3 items, secondary compact row under the index cards */
-.macro-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:5px}
+/* macro strip — board card 바로 아래 보조 줄 (US 3개 · KR 2개) */
+.macro-strip{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px;margin-top:0}
 .m-item{display:flex;flex-direction:column;gap:0;min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:3px 8px 4px;white-space:nowrap;overflow:hidden}
 .m-k{font-size:10px;color:var(--quiet);font-weight:700;letter-spacing:-.02em;line-height:1.3;overflow:hidden;text-overflow:ellipsis}
 .m-v{display:flex;align-items:baseline;gap:4px;font-size:11.5px;font-weight:900;font-family:var(--mono);letter-spacing:-.03em;line-height:1.3;min-width:0}
@@ -205,7 +205,7 @@ main{display:flex;flex-direction:column;gap:10px;margin-top:8px;min-width:0}
 .vtbl{display:flex;flex-direction:column;min-width:0}
 .vrow{display:grid;grid-template-columns:62px minmax(0,1fr) minmax(0,1.55fr);grid-template-areas:"time cells note";gap:4px 10px;align-items:center;padding:4px 0;border-bottom:1px solid var(--line);min-width:0}
 .vrow:last-child{border-bottom:0}
-.vrow.vhead{position:sticky;top:0;z-index:8;background:var(--card);padding:6px 0 5px;border-bottom:1px solid var(--line-strong);align-items:center}
+.vrow.vhead{position:sticky;top:var(--idx-h,84px);z-index:8;background:var(--card);padding:6px 0 5px;border-bottom:1px solid var(--line-strong);align-items:center}
 .vrow.vhead .vc-time,.vrow.vhead .vc-note{font-size:11px;color:var(--quiet);font-weight:700;letter-spacing:-.01em}
 .vrow.vhead .vc-idx{font-size:12px;color:var(--text-2);font-weight:800;text-align:center;letter-spacing:-.01em}
 .vtime{grid-area:time;display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-width:0}

@@ -1640,6 +1640,29 @@
         if (dd) dd.removeAttribute('open');
         pickMarket(mk);
       });
+      /* EN·기타 언어 + US → 상단 시장 바 숨김(모바일) / 비-US → 작은 [← Back to US] + 현재 시장 칩만 노출. KO 는 기존 바 유지. */
+      var row2 = tabsEl.parentNode;
+      if (row2 && row2.classList) {
+        var mktClean = (LANG !== 'ko' && HOME.state.market === 'US');
+        var mktCompact = (LANG !== 'ko' && HOME.state.market !== 'US');
+        row2.classList.toggle('mkt-clean', mktClean);
+        row2.classList.toggle('mkt-compact', mktCompact);
+        var cbar = document.getElementById('mktCompactBar');
+        if (!cbar) {
+          cbar = document.createElement('div'); cbar.id = 'mktCompactBar'; cbar.className = 'mkt-compact-bar';
+          var back = document.createElement('button'); back.type = 'button'; back.id = 'mktBackBtn'; back.className = 'mkt-back-btn';
+          back.addEventListener('click', function () { pickMarket('US'); });
+          var chip = document.createElement('span'); chip.id = 'mktCurChip'; chip.className = 'mkt-cur-chip';
+          cbar.appendChild(back); cbar.appendChild(chip);
+          row2.insertBefore(cbar, tabsEl);
+        }
+        var BACK_TXT = { en: '← Back to US', ko: '← US로', ja: '← USに戻る', zh: '← 返回US', id: '← Kembali ke US' };
+        document.getElementById('mktBackBtn').textContent = BACK_TXT[LANG] || BACK_TXT.en;
+        var curMk = HOME.state.market;
+        var curNm = (mnames[curMk] || {})[LANG] || (mnames[curMk] || {}).en || mlabel(curMk);
+        document.getElementById('mktCurChip').innerHTML = '<span class="flag" aria-hidden="true">' + flagHTML(curMk) + '</span><span class="mkt-cur-code">' + esc(TAB_LABELS[curMk] || curMk) + '</span><span class="mkt-cur-name">' + esc(curNm) + '</span>';
+        cbar.hidden = !mktCompact;
+      }
     }
     renderSortSwitch();
     renderChips();
