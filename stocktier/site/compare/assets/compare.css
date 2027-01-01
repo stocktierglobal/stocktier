@@ -13,7 +13,7 @@
 .cmp-hero-hub { padding: 10px 0 2px; }
 .cmp-hero h1 { margin-bottom: 6px; }
 .cmp-hero .lead { margin-bottom: 6px; font-size: clamp(14px, 1.9vw, 17px); line-height: 1.6; }
-.cmp-vs-word { color: var(--brand); font-weight: 900; font-size: .62em; vertical-align: middle; padding: 0 4px; letter-spacing: 0; }
+.cmp-vs-word { color: var(--brand-text); font-weight: 900; font-size: .62em; vertical-align: middle; padding: 0 4px; letter-spacing: 0; }
 .cmp-hero .meta-line { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin-top: 8px; font-size: 13.5px; color: var(--faint); }
 .cmp-hero .meta-line b { color: var(--quiet); }
 .cmp-hero .meta-line .dot-live { width: 7px; height: 7px; border-radius: 50%; background: #22C55E; box-shadow: 0 0 8px rgba(34,197,94,.8); display: inline-block; }
@@ -86,7 +86,7 @@
 .cmp-table td.mono { font-variant-numeric: tabular-nums; }
 .cmp-table th[scope="row"] { text-align: left; font-weight: 700; color: var(--quiet); font-size: 13.5px; background: transparent; position: static; white-space: normal; }
 .cmp-table td .grade.sm { width: 28px; height: 28px; font-size: 15px; border-radius: 8px; }
-.cmp-table td.win { color: var(--brand); font-weight: 900; }
+.cmp-table td.win { color: var(--brand-text); font-weight: 900; }
 
 /* ---------- 5대 축 점수 — 컴팩트 그룹 가로 막대 차트 1개 ---------- */
 .cmp-axchart { --s0: #FACC15; --s1: #60A5FA; --s2: #34D399; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 10px 12px 11px; margin: 4px 0 4px; }
@@ -126,7 +126,7 @@ html[data-theme="light"] .cmp-axchart { --s0: #D97706; --s1: #2563EB; --s2: #059
 .cmp-opt { display: flex; align-items: center; gap: 7px; width: 100%; text-align: left; padding: 7px 8px; border-radius: 9px; cursor: pointer; }
 .cmp-opt:hover, .cmp-opt.act { background: var(--panel-2); }
 .cmp-opt-tk { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 13px; font-weight: 800; color: var(--text); flex: 0 0 auto; }
-.cmp-opt-ty { font-size: 11px; font-weight: 900; letter-spacing: .04em; color: var(--brand); border: 1px solid rgba(250,204,21,.4); background: rgba(250,204,21,.08); border-radius: 999px; padding: 1px 5px; flex: 0 0 auto; }
+.cmp-opt-ty { font-size: 11px; font-weight: 900; letter-spacing: .04em; color: var(--brand-text); border: 1px solid rgba(250,204,21,.4); background: rgba(250,204,21,.08); border-radius: 999px; padding: 1px 5px; flex: 0 0 auto; }
 .cmp-opt-nm { flex: 1 1 auto; min-width: 0; font-size: 13px; color: var(--quiet); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .cmp-opt .grade.sm { width: 22px; height: 22px; font-size: 12.5px; border-radius: 7px; flex: 0 0 auto; }
 .cmp-opt-mk { font-size: 11px; color: var(--faint); font-weight: 800; flex: 0 0 auto; }
@@ -138,7 +138,7 @@ html[data-theme="light"] .cmp-axchart { --s0: #D97706; --s1: #2563EB; --s2: #059
 .cmp-chip-in .grade.sm { width: 18px; height: 18px; font-size: 11px; border-radius: 6px; margin-left: auto; flex: 0 0 auto; }
 .cmp-chip-x { border: 0; background: none; color: var(--faint); font-size: 14px; cursor: pointer; padding: 0 2px; line-height: 1; flex: 0 0 auto; }
 .cmp-chip-x:hover { color: var(--text); }
-.cmp-swap { width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--line-strong); background: var(--panel-2); color: var(--brand); font-size: 15px; font-weight: 900; cursor: pointer; margin-top: 16px; flex: 0 0 auto; }
+.cmp-swap { width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--line-strong); background: var(--panel-2); color: var(--brand-text); font-size: 15px; font-weight: 900; cursor: pointer; margin-top: 16px; flex: 0 0 auto; }
 .cmp-swap:hover { border-color: var(--brand); }
 .cmp-actions { display: flex; flex-direction: column; gap: 5px; }
 .cmp-btn { min-height: 34px; padding: 0 11px; font-size: 13.5px; border-radius: 10px; white-space: nowrap; }
@@ -148,9 +148,9 @@ html[data-theme="light"] .cmp-axchart { --s0: #D97706; --s1: #2563EB; --s2: #059
 .cmp-preset { border: 1px solid var(--line-strong); background: var(--panel); color: var(--text-2); border-radius: 999px; padding: 6px 11px; font-size: 13px; font-weight: 800; cursor: pointer; font-family: "JetBrains Mono", ui-monospace, monospace; transition: border-color .12s, color .12s, background .12s; }
 .cmp-preset-kr { font-family: inherit; font-size: 13.5px; letter-spacing: -.01em; color: var(--text); border-color: rgba(250,204,21,.34); }
 html[lang="ko"] .cmp-preset-kr { color: #FDE68A; border-color: rgba(250,204,21,.55); background: rgba(250,204,21,.08); font-size: 14px; }
-.cmp-preset:hover { border-color: var(--brand); color: var(--brand); }
-.cmp-preset.on { background: rgba(250,204,21,.14); border-color: rgba(250,204,21,.6); color: var(--brand); }
-html[lang="ko"] .cmp-preset-kr.on { color: var(--brand); }
+.cmp-preset:hover { border-color: var(--brand); color: var(--brand-text); }
+.cmp-preset.on { background: rgba(250,204,21,.14); border-color: rgba(250,204,21,.6); color: var(--brand-text); }
+html[lang="ko"] .cmp-preset-kr.on { color: var(--brand-text); }
 
 .cmp-result { margin-top: 12px; }
 .cmp-loading { color: var(--faint); font-size: 14px; padding: 12px 0; }

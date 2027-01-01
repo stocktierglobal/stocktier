@@ -2651,13 +2651,13 @@ def render_html(board):
             "StockTier Global tier board covering 643 stocks across 10 markets and 535 ETFs across nine markets. "
             "Reference scenario based on past statistics — not investment advice.")
     html_doc = f"""<!DOCTYPE html>
-<html lang="en" data-lang="en" data-theme="dark" data-theme-default="dark">
+<html lang="en" data-lang="en" data-theme="light" data-theme-default="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="dark light">
-<meta name="theme-color" content="#0B0E14">
-<script>(function(){{try{{var t=localStorage.getItem('stg_theme');var d=document.documentElement.getAttribute('data-theme-default')||'dark';document.documentElement.setAttribute('data-theme',(t==='light'||t==='dark')?t:d);}}catch(e){{}}}})();</script>
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F5F2EB">
+<script>(function(){{try{{var t=localStorage.getItem('stg_theme');var d=document.documentElement.getAttribute('data-theme-default')||'light';document.documentElement.setAttribute('data-theme',(t==='light'||t==='dark')?t:d);}}catch(e){{}}}})();</script>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id={GA4_ID}"></script>
 <script>
@@ -2702,7 +2702,7 @@ def render_html(board):
 <link rel="manifest" href="/manifest.webmanifest?v=2">
 <link rel="stylesheet" href="/pulse/pulse.css?v=5">
 <link rel="stylesheet" href="/assets/nav-drawer.css">
-<script defer src="/pulse/pulse.js?v=5"></script>
+<script defer src="/pulse/pulse.js?v=6"></script>
 <script src="/assets/nav-drawer.js" data-root="/" data-surface="pulse" defer></script>
 <script type="application/ld+json">{{\"@context\":\"https://schema.org\",\"@type\":\"WebPage\",\"name\":\"StockTier Market Pulse\",\"url\":\"{PULSE_URL}\",\"description\":{json.dumps(desc)},\"isPartOf\":{{\"@type\":\"WebSite\",\"name\":\"StockTier Global\",\"url\":\"https://stocktierglobal.com/\"}}}}</script>
 </head>

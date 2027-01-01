@@ -26,7 +26,7 @@ GUIDES = GUIDES_A + GUIDES_B
 LANGS4 = ("ko", "en", "ja", "zh")
 GUIDE_UPDATED = "2026-12-29"
 THEME_EARLY = ("<script>(function(){try{var t=localStorage.getItem('stg_theme');"
-               "var d=document.documentElement.getAttribute('data-theme-default')||'dark';"
+               "var d=document.documentElement.getAttribute('data-theme-default')||'light';"
                "document.documentElement.setAttribute('data-theme',(t==='light'||t==='dark')?t:d);}catch(e){}})();</script>")
 
 FALLBACK_NOTE = {
@@ -82,7 +82,7 @@ html[lang="zh"] .g-note[data-lang="zh"],
 html[lang="id"] .g-note[data-lang="id"] { display: block; }
 .g-note { display: none; margin: 0 0 14px; padding: 9px 12px; border-radius: 11px; border: 1px solid rgba(120,180,255,.28); background: rgba(96,165,250,.09); color: #C7DEFF; font-size: 13.5px; line-height: 1.5; }
 .guide-body h2 { font-size: clamp(19px, 3vw, 24px); }
-.guide-body h3 { color: var(--brand); }
+.guide-body h3 { color: var(--brand-text); }
 .guide-body p, .guide-body li { font-size: 15.5px; line-height: 1.78; }
 .guide-body ul, .guide-body ol { margin-bottom: 14px; }
 .guide-body .callout { font-size: 15px; }
@@ -92,7 +92,7 @@ html[lang="id"] .g-note[data-lang="id"] { display: block; }
 @media (max-width: 640px) { .guide-hub { grid-template-columns: 1fr; } }
 .gcard { display: flex; flex-direction: column; gap: 6px; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 15px 16px 14px; text-decoration: none; color: inherit; transition: border-color .12s, transform .08s; }
 .gcard:hover { border-color: rgba(250, 204, 21, .55); text-decoration: none; transform: translateY(-1px); }
-.gcard .g-eyebrow { font-size: 11px; font-weight: 800; letter-spacing: .12em; color: var(--brand); text-transform: uppercase; }
+.gcard .g-eyebrow { font-size: 11px; font-weight: 800; letter-spacing: .12em; color: var(--brand-text); text-transform: uppercase; }
 .gcard .g-title { font-size: 16.5px; font-weight: 900; line-height: 1.35; color: var(--text); }
 .gcard .g-ex { font-size: 14px; color: var(--quiet); line-height: 1.6; }
 .gcard .g-meta { margin-top: auto; font-size: 12.5px; color: var(--faint); }
@@ -102,7 +102,7 @@ html[lang="id"] .g-note[data-lang="id"] { display: block; }
 .rel-guides a small { display: block; margin-top: 2px; font-size: 12.5px; font-weight: 600; color: var(--faint); }
 .profile-box { display: grid; gap: 8px; margin-top: 4px; }
 .profile-row { background: var(--panel); border: 1px solid var(--line); border-radius: 13px; padding: 12px 14px; }
-.profile-row .pr-k { display: block; font-size: 12px; font-weight: 800; letter-spacing: .08em; color: var(--brand); text-transform: uppercase; margin-bottom: 4px; }
+.profile-row .pr-k { display: block; font-size: 12px; font-weight: 800; letter-spacing: .08em; color: var(--brand-text); text-transform: uppercase; margin-bottom: 4px; }
 .profile-row .pr-t { font-size: 15px; line-height: 1.68; color: var(--text-2); margin: 0; }
 </style>"""
 
@@ -119,8 +119,8 @@ def _head(prefix, title_attrs, desc_attrs, canonical, og_type, og_title, og_desc
     return f'''<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#090A0D">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#F5F2EB">
 {THEME_EARLY}
 {GA4_BLOCK}
 {ADSENSE_BLOCK}
@@ -213,7 +213,7 @@ def article_page(g, index):
     next_g = GUIDES[(index + 1) % len(GUIDES)]
 
     body = f'''<!DOCTYPE html>
-<html lang="en" data-theme="dark" data-theme-default="dark">
+<html lang="en" data-theme="light" data-theme-default="light">
 {head}
 <body>
 {bs.header_html("../../", "guides")}
@@ -328,7 +328,7 @@ def hub_page():
     hub_ko = HUB_KO
 
     body = f'''<!DOCTYPE html>
-<html lang="en" data-theme="dark" data-theme-default="dark">
+<html lang="en" data-theme="light" data-theme-default="light">
 {head}
 <body>
 {bs.header_html("../", "guides")}

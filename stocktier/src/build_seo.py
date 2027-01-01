@@ -126,7 +126,7 @@ FAVICON = ('<link rel="icon" href="/favicon.ico?v=2" sizes="any">\n'
            '<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2">\n'
            '<link rel="manifest" href="/manifest.webmanifest?v=2">')
 THEME_EARLY = ("<script>(function(){try{var t=localStorage.getItem('stg_theme');"
-               "var d=document.documentElement.getAttribute('data-theme-default')||'dark';"
+               "var d=document.documentElement.getAttribute('data-theme-default')||'light';"
                "document.documentElement.setAttribute('data-theme',(t==='light'||t==='dark')?t:d);}catch(e){}})();</script>")
 BRAND_MARK = ('<span class="brand-mark has-logo" aria-hidden="true">'
               '<img src="/logo.png" alt="" width="30" height="30" decoding="async"></span>')
@@ -1652,12 +1652,12 @@ def stock_page(s, mk, meta, stocks):
     ol_body = {lg: (z(ol_txt[lg], mk) if lg == "zh" else ol_txt[lg]) for lg in LANGS4}
 
     html_doc = f'''<!DOCTYPE html>
-<html lang="en" data-theme="dark" data-theme-default="dark">
+<html lang="en" data-theme="light" data-theme-default="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#090A0D">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#F5F2EB">
 {THEME_EARLY}
 {GA4_BLOCK}
 {ADSENSE_BLOCK}
@@ -2157,7 +2157,7 @@ def validate_site(data, pages, sitemap_urls, guide_res=None, etf_urls=None, comp
         if not os.path.exists(p["path"]):
             continue
         tx = open(p["path"], encoding="utf-8").read()
-        if ('<html lang="en" data-theme="dark" data-theme-default="dark">' not in tx
+        if ('<html lang="en" data-theme="light" data-theme-default="light">' not in tx
                 or 'property="og:locale" content="en_US"' not in tx
                 or 'data-theme-toggle' not in tx):
             bad_en_default.append(p["url"])

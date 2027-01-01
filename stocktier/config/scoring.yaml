@@ -217,34 +217,34 @@ grades:                       # 등급 하한 점수 (참고 — v8 은 v8.thres
   C: 0
 
 grade_theme:
-  S: "TrendFlow 최상위 구간"
-  A: "TrendFlow 양호 구간"
-  B: "TrendFlow 중립 구간"
-  C: "TrendFlow 약세 구간"
+  S: "가장 강한 추세"
+  A: "양호한 상승 추세"
+  B: "보통 · 중립 구간"
+  C: "약한 추세 구간"
 
 grade_theme_en:
-  S: "Top-tier TrendFlow setup"
-  A: "Favorable TrendFlow setup"
-  B: "Neutral TrendFlow setup"
-  C: "Weak TrendFlow setup"
+  S: "Strongest trend"
+  A: "Solid uptrend"
+  B: "Neutral / mixed"
+  C: "Weak trend"
 
 grade_theme_ja:
-  S: "TrendFlow 最上位の局面"
-  A: "TrendFlow 良好な局面"
-  B: "TrendFlow 中立の局面"
-  C: "TrendFlow 弱含みの局面"
+  S: "最も強いトレンド"
+  A: "堅調な上昇トレンド"
+  B: "中立・もみ合い"
+  C: "弱いトレンド"
 
 grade_theme_zh:
-  S: "TrendFlow 最强区间"
-  A: "TrendFlow 良好区间"
-  B: "TrendFlow 中性区间"
-  C: "TrendFlow 偏弱区间"
+  S: "最强上升趋势"
+  A: "稳健上升趋势"
+  B: "中性 / 方向未明"
+  C: "弱势趋势"
 
 grade_theme_id:
-  S: "Kondisi TrendFlow kelas tertinggi"
-  A: "Kondisi TrendFlow kuat"
-  B: "Kondisi TrendFlow netral"
-  C: "Kondisi TrendFlow lemah"
+  S: "Tren terkuat"
+  A: "Tren naik solid"
+  B: "Netral / campuran"
+  C: "Tren lemah"
 
 gates:
   s_min_total: 88
