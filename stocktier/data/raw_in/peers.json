@@ -1,8 +1,8 @@
 {
  "source": "Yahoo Finance quoteSummary (trailingPE, priceToBook, marketCap)",
  "method": "시총 가중 조화평균 Σcap / Σ(cap/지표), 양수 값만",
- "universe_per_avg": 20.1235,
- "universe_pbr_avg": 2.9433,
+ "universe_per_avg": 20.0891,
+ "universe_pbr_avg": 2.9407,
  "sectors": {
   "Basic Materials": {
    "name": "Basic Materials",
@@ -14,8 +14,8 @@
     "HINDALCO.NS",
     "ULTRACEMCO.NS"
    ],
-   "per_avg": 14.4573,
-   "pbr_avg": 2.4762,
+   "per_avg": 14.3333,
+   "pbr_avg": 2.4625,
    "basis": "섹터 구성 종목 시총 가중 조화평균"
   },
   "Communication Services": {
@@ -24,8 +24,8 @@
    "members": [
     "BHARTIARTL.NS"
    ],
-   "per_avg": 20.1235,
-   "pbr_avg": 2.9433,
+   "per_avg": 20.0891,
+   "pbr_avg": 2.9407,
    "basis": "구성 종목 2개 미만 → 인도 전체 종목 평균으로 대체"
   },
   "Consumer Cyclical": {
@@ -40,8 +40,8 @@
     "HEROMOTOCO.NS",
     "BAJAJ-AUTO.NS"
    ],
-   "per_avg": 30.303,
-   "pbr_avg": 6.3163,
+   "per_avg": 30.5238,
+   "pbr_avg": 6.3755,
    "basis": "섹터 구성 종목 시총 가중 조화평균"
   },
   "Consumer Defensive": {
@@ -55,8 +55,8 @@
     "TATACONSUM.NS",
     "DMART.NS"
    ],
-   "per_avg": 38.0368,
-   "pbr_avg": 8.7597,
+   "per_avg": 38.3587,
+   "pbr_avg": 8.8338,
    "basis": "섹터 구성 종목 시총 가중 조화평균"
   },
   "Energy": {
@@ -69,8 +69,8 @@
     "IOC.NS",
     "ADANIENT.NS"
    ],
-   "per_avg": 12.2009,
-   "pbr_avg": 1.4869,
+   "per_avg": 12.1464,
+   "pbr_avg": 1.4823,
    "basis": "섹터 구성 종목 시총 가중 조화평균"
   },
   "Financial Services": {
@@ -91,8 +91,8 @@
     "JIOFIN.NS",
     "CHOLAFIN.NS"
    ],
-   "per_avg": 18.4154,
-   "pbr_avg": 2.2617,
+   "per_avg": 18.3726,
+   "pbr_avg": 2.2563,
    "basis": "섹터 구성 종목 시총 가중 조화평균"
   },
   "Healthcare": {
@@ -105,8 +105,8 @@
     "APOLLOHOSP.NS",
     "DIVISLAB.NS"
    ],
-   "per_avg": 54.9919,
-   "pbr_avg": 6.4012,
+   "per_avg": 55.0142,
+   "pbr_avg": 6.4038,
    "basis": "섹터 구성 종목 시총 가중 조화평균"
   },
   "Industrials": {
@@ -117,8 +117,8 @@
     "HAL.NS",
     "ADANIPORTS.NS"
    ],
-   "per_avg": 33.1912,
-   "pbr_avg": 5.2815,
+   "per_avg": 32.9345,
+   "pbr_avg": 5.2406,
    "basis": "섹터 구성 종목 시총 가중 조화평균"
   },
   "Technology": {
@@ -132,8 +132,8 @@
     "TECHM.NS",
     "PERSISTENT.NS"
    ],
-   "per_avg": 18.2096,
-   "pbr_avg": 5.3176,
+   "per_avg": 18.0938,
+   "pbr_avg": 5.288,
    "basis": "섹터 구성 종목 시총 가중 조화평균"
   },
   "Utilities": {
@@ -144,8 +144,8 @@
     "POWERGRID.NS",
     "TATAPOWER.NS"
    ],
-   "per_avg": 13.4218,
-   "pbr_avg": 1.8321,
+   "per_avg": 13.4557,
+   "pbr_avg": 1.8368,
    "basis": "섹터 구성 종목 시총 가중 조화평균"
   }
  }
