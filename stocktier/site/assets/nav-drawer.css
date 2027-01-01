@@ -163,6 +163,23 @@ html.nd-lock, html.nd-lock body { overflow: hidden !important; }
 .nd-item:focus-visible { outline: 2px solid var(--brand, #FACC15); outline-offset: -2px; }
 .nd-item[aria-current="page"] { color: var(--brand-text, var(--brand, #FACC15)); background: rgba(250, 204, 21, .11); }
 .nd-ico { flex: 0 0 auto; width: 20px; text-align: center; font-size: 15px; line-height: 1; }
+/* 16×16 단색 선 아이콘 (currentColor stroke) — 이모지 대신 아이템·아코디언 요약 왼쪽에 정렬 */
+.nd-svg {
+  flex: 0 0 auto;
+  width: 16px;
+  height: 16px;
+  display: block;
+  color: currentColor;
+  opacity: .82;
+  pointer-events: none;
+}
+.nd-item:hover .nd-svg,
+.nd-item:focus-visible .nd-svg,
+.nd-item[aria-current="page"] .nd-svg,
+.nd-acc > summary:hover .nd-svg,
+.nd-acc > summary:focus-visible .nd-svg,
+.nd-acc[open] > summary .nd-svg { opacity: 1; }
+.nd-item .nd-tx, .nd-acc > summary .nd-tx { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 .nd-acc { border-radius: 10px; }
 .nd-acc > summary {
@@ -186,7 +203,7 @@ html.nd-lock, html.nd-lock body { overflow: hidden !important; }
 .nd-acc > summary:focus-visible { outline: 2px solid var(--brand, #FACC15); outline-offset: -2px; }
 .nd-acc[open] > summary { color: var(--text, #F8FAFC); }
 .nd-chev { margin-left: auto; font-size: 12px; line-height: 1; color: var(--quiet, #94A3B8); transition: transform .15s ease; }
-.nd-acc[open] .nd-chev { transform: rotate(180deg); }
+.nd-acc[open] > summary .nd-chev { transform: rotate(180deg); }
 
 .nd-sub { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; padding: 4px 6px 10px 8px; }
 .nd-sub a {
@@ -239,7 +256,7 @@ html.nd-lock, html.nd-lock body { overflow: hidden !important; }
 .nd-sub .nd-subacc[open] > summary { color: var(--text, #F8FAFC); }
 .nd-sub .nd-subacc .nd-ico { width: auto; font-size: 14px; }
 .nd-sub .nd-subacc .nd-chev { margin-left: auto; font-size: 12px; line-height: 1; color: var(--quiet, #94A3B8); transition: transform .15s ease; }
-.nd-sub .nd-subacc[open] .nd-chev { transform: rotate(180deg); }
+.nd-sub .nd-subacc[open] > summary .nd-chev { transform: rotate(180deg); }
 .nd-sub .nd-subacc > .nd-sub { padding: 6px 0 2px; }
 
 .nd-sep { height: 1px; margin: 8px 4px; background: var(--line, #232734); }

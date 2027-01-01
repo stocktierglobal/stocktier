@@ -523,7 +523,7 @@ def indicators_phrase(ind, scored, currency="KRW", model="five", bench=None):
         f"이탈 {sp(lv['exit'])}" + cap_note,
         f"지지평균 대비 저항 {lv['pct_to_resistance_from_support']:+.1f}%·이탈 {lv['pct_to_exit_from_support']:+.1f}%"
         + (f", 현재가 대비 저항 {res_c_t}·이탈 {exit_c_t}" if res_c is not None and exit_c is not None else "")
-        + f"(손익비 {lv['risk_reward']:.2f})",
+        + " (기준가 대비 ±10% 참조 구간)",
     ]
     en = [
         (f"Support {sp_en(lv['support_min'])}" if single else f"Support {sp_en(lv['support_min'])}–{sp_en(lv['support_max'])}"),
@@ -531,7 +531,7 @@ def indicators_phrase(ind, scored, currency="KRW", model="five", bench=None):
         f"Downside ref {sp_en(lv['exit'])}" + cap_note_en,
         f"vs support avg: resistance {lv['pct_to_resistance_from_support']:+.1f}%, downside ref {lv['pct_to_exit_from_support']:+.1f}%"
         + (f"; vs current price: resistance {res_c_t}, downside ref {exit_c_t}" if res_c is not None and exit_c is not None else "")
-        + f" (R/R {lv['risk_reward']:.2f})",
+        + " (±10% reference band from close)",
     ]
     ja = [
         (f"サポート {sp_ja(lv['support_min'])}" if single else f"サポート {sp_ja(lv['support_min'])}〜{sp_ja(lv['support_max'])}"),
@@ -539,7 +539,7 @@ def indicators_phrase(ind, scored, currency="KRW", model="five", bench=None):
         f"下値参考 {sp_ja(lv['exit'])}" + cap_note_ja,
         f"サポート平均比：レジスタンス {lv['pct_to_resistance_from_support']:+.1f}%・下値参考 {lv['pct_to_exit_from_support']:+.1f}%"
         + (f"、現在値比：レジスタンス {res_c_t}・下値参考 {exit_c_t}" if res_c is not None and exit_c is not None else "")
-        + f"（リスクリワード {lv['risk_reward']:.2f}）",
+        + "（終値比 ±10% 参考レンジ）",
     ]
     zh = [
         (f"支撑 {sp_zh(lv['support_min'])}" if single else f"支撑 {sp_zh(lv['support_min'])}~{sp_zh(lv['support_max'])}"),
@@ -547,7 +547,7 @@ def indicators_phrase(ind, scored, currency="KRW", model="five", bench=None):
         f"下行参考 {sp_zh(lv['exit'])}" + cap_note_zh,
         f"较支撑均值：阻力 {lv['pct_to_resistance_from_support']:+.1f}%·下行参考 {lv['pct_to_exit_from_support']:+.1f}%"
         + (f"；较现价：阻力 {res_c_t}·下行参考 {exit_c_t}" if res_c is not None and exit_c is not None else "")
-        + f"（盈亏比 {lv['risk_reward']:.2f}）",
+        + "（较收盘价 ±10% 参考区间）",
     ]
     idt = [
         (f"Support {sp_id(lv['support_min'])}" if single else f"Support {sp_id(lv['support_min'])}–{sp_id(lv['support_max'])}"),
@@ -555,7 +555,7 @@ def indicators_phrase(ind, scored, currency="KRW", model="five", bench=None):
         f"Referensi bawah {sp_id(lv['exit'])}" + cap_note_id,
         f"vs rata-rata support: resistance {lv['pct_to_resistance_from_support']:+.1f}%, referensi bawah {lv['pct_to_exit_from_support']:+.1f}%"
         + (f"; vs harga saat ini: resistance {res_c_t}, referensi bawah {exit_c_t}" if res_c is not None and exit_c is not None else "")
-        + f" (R/R {lv['risk_reward']:.2f})",
+        + " (rentang referensi ±10% dari penutupan)",
     ]
     if ind["atr_pct"] is not None and ind["atr_pct"] >= 3.0:
         ko.append(f"ATR(14) {ind['atr_pct']:.1f}%로 변동성 큼")

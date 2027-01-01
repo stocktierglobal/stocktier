@@ -151,6 +151,8 @@ PY = {
     "u_flow_sub": {"ko": "5/20일 거래량 · 거래대금 추세 · 당일 거래량", "en": "5d/20d volume · turnover trend · today's volume", "ja": "5/20日出来高 · 売買代金トレンド · 当日出来高", "zh": "5/20日成交量 · 成交额趋势 · 当日成交量", "id": "Volume 5/20 hari · tren nilai · volume hari ini"},
     "u_rs": {"ko": "상대강도 (지수 대비)", "en": "Relative strength (vs index)", "ja": "相対強度（指数比）", "zh": "相对强度（对比指数）", "id": "Kekuatan relatif (vs indeks)"},
     "u_rs_sub": {"ko": "지수 대비 10일 {a}%p · 20일 {b}%p", "en": "vs index 10d {a}pp · 20d {b}pp", "ja": "指数比 10日 {a}%p · 20日 {b}%p", "zh": "对比指数 10日 {a}%p · 20日 {b}%p", "id": "vs indeks 10h {a}%p · 20h {b}%p"},
+    "u_rs_self": {"ko": "기준지수 본인 — 자기 비교는 산출하지 않습니다", "en": "Benchmark index itself — self-comparison not scored", "ja": "基準指数そのもの — 自己比較は算出しません", "zh": "基准指数本身 — 不计算自我比较", "id": "Indeks acuan itu sendiri — perbandingan diri tidak dihitung"},
+    "u_rs_self_tag": {"ko": "기준지수", "en": "Benchmark", "ja": "基準指数", "zh": "基准指数", "id": "Benchmark"},
     "u_mom": {"ko": "모멘텀 (RSI·추세)", "en": "Momentum (RSI·trend)", "ja": "モメンタム（RSI・トレンド）", "zh": "动量（RSI·趋势）", "id": "Momentum (RSI·tren)"},
     "u_mom_sub": {"ko": "RSI(14) {rsi}", "en": "RSI(14) {rsi}", "ja": "RSI(14) {rsi}", "zh": "RSI(14) {rsi}", "id": "RSI(14) {rsi}"},
     "u_val": {"ko": "가치 (보수율·배당률)", "en": "Value (fee · dividend)", "ja": "バリュー（信託報酬・配当）", "zh": "估值（费率·股息率）", "id": "Valuasi (rasio biaya·dividen)"},
@@ -205,6 +207,7 @@ PY = {
                 "ja": "下値参考・上値抵抗は終値から ATR(14) の2倍幅（最小2%・最大12%にクリップ）を引く／足して計算します。上限は同じですが、サポート参考帯の下限が下値参考線より下にある場合、下値参考はサポート参考帯の下限 × (1 − 同じ幅) となり、下値と上値の幅が非対称になります · サポート参考帯 = 20日安値〜ボリンジャー下限。レンジバーは表示用の参考線で、実績の精算には使いません。",
                 "zh": "下行参考与上方阻力分别以收盘价减去／加上 2×ATR(14)% 的幅度（限制在 2–12%）计算。上下限相同，但若支撑参考区下沿位于下行参考线下方，下行参考 = 支撑参考区下沿 × (1 − 相同幅度)，因此区间条上显示的下行与上行幅度并不对称 · 支撑参考区 = 20日最低价至布林带下轨。区间条仅为展示参考，不用于战绩结算。",
                 "id": "Referensi bawah dan resistance dihitung dari penutupan dikurangi / ditambah lebar 2×ATR(14)% (dibatasi 2–12%). Batasnya sama di kedua sisi, tetapi jika batas bawah zona support berada di bawah garis referensi bawah, referensi bawah = batas bawah zona support × (1 − lebar yang sama) sehingga lebar bawah dan atas pada bilah tampak tidak simetris · zona support = terendah 20 hari hingga lower Bollinger. Bilah rentang hanya referensi visual dan tidak dipakai untuk penyelesaian rekam jejak."},
+    "rb_info_sum": {"ko": "참고 구간 산식 보기", "en": "How the reference range is calculated", "ja": "参考レンジの算式を見る", "zh": "查看参考区间的计算方式", "id": "Cara menghitung rentang referensi"},
     "ext_tv": {"ko": "TradingView 차트", "en": "TradingView chart", "ja": "TradingView チャート", "zh": "TradingView 图表", "id": "Grafik TradingView"},
     "ext_yh": {"ko": "Yahoo Finance 시세", "en": "Yahoo Finance quote", "ja": "Yahoo Finance 相場", "zh": "Yahoo Finance 行情", "id": "Kutipan Yahoo Finance"},
     "ext_aria": {"ko": "외부 차트·시세 보기", "en": "Open external chart & quote", "ja": "外部チャート・相場を見る", "zh": "查看外部图表与行情", "id": "Buka grafik & kuotasi eksternal"},
@@ -253,6 +256,11 @@ PY = {
              "ja": "指数({bench})比 10日 {ex10}%p・20日 {ex20}%p・RSI(14) {rsi} → 相対強度 {rs}・モメンタム {mom}。",
              "zh": "对比{bench}：10日 {ex10}%p · 20日 {ex20}%p · RSI(14) {rsi} → 相对强度 {rs} · 动量 {mom}。",
              "id": "Vs {bench}: 10 hari {ex10}%p · 20 hari {ex20}%p · RSI(14) {rsi} → kekuatan relatif {rs} · momentum {mom}."},
+    "p_rs_self": {"ko": "기준지수({bench}) 본인 — 자기 자신과의 상대강도는 산출하지 않습니다(— 기준지수) · RSI(14) {rsi} → 모멘텀 {mom}.",
+                  "en": "Benchmark index itself ({bench}) — relative strength vs itself is not scored (— Benchmark) · RSI(14) {rsi} → momentum {mom}.",
+                  "ja": "基準指数（{bench}）そのもの — 自己比の相対強度は算出しません（— 基準指数）・RSI(14) {rsi} → モメンタム {mom}。",
+                  "zh": "基准指数（{bench}）本身 — 不计算与自身的相对强度（— 基准指数）· RSI(14) {rsi} → 动量 {mom}。",
+                  "id": "Indeks acuan itu sendiri ({bench}) — kekuatan relatif terhadap diri sendiri tidak dihitung (— Benchmark) · RSI(14) {rsi} → momentum {mom}."},
     "p_val": {"ko": "보수율 {fee} · 배당률 {dy} → 가치 점수 {val} (같은 자산군 내 보수율·배당률 순위).",
               "en": "Expense ratio {fee} · dividend yield {dy} → value score {val} (fee & yield rank within the asset class).",
               "ja": "信託報酬 {fee}・配当利回り {dy} → バリュースコア {val}（同資産クラス内の報酬・配当順位）。",
@@ -835,6 +843,7 @@ def build_home(boot, counts=None, prerender=None):
   <details class="grade-note" id="gradeNote">
     <summary>{sp('grade_note_sum')}</summary>
     <div class="gn-body">
+      <h1 class="home-title">{sp('home_h1')}</h1>
       <p class="gn-lead">{sp('grade_note_lead')}</p>
       <ul class="gn-list">
         <li><b class="gn-b S" aria-hidden="true">S</b><span>{sp('grade_note_s')}</span></li>
@@ -845,7 +854,6 @@ def build_home(boot, counts=None, prerender=None):
       <p class="gn-more"><a href="/etf/methodology/#grades">{sp('grade_note_more')}</a></p>
     </div>
   </details>
-  <h1 class="home-title">{sp('home_h1')}</h1>
   <div class="grp-chips" id="grpChips" role="group" aria-label="Asset class"></div>
   <div class="toolbar">
     <div class="toolbar-inner">
@@ -902,7 +910,11 @@ def point_texts(item, ctx):
     add("p_trend", {lg: {"abv": PY[abv_key][lg], "pos": pos_s, "a50txt": PY[a50_key][lg], "trend": u.get("trend", "—")} for lg in LANGS})
     add("p_flow", {lg: {"vr5": n2(vr5), "tvt": n2(tvt), "dayvol": n2(dayvol), "flow": u.get("flow", "—")} for lg in LANGS})
     ex10 = aux.get("ex10"); ex20 = aux.get("ex20")
-    add("p_rs", {lg: {"bench": item.get("benchmark", ""), "ex10": "—" if ex10 is None else f"{float(ex10):+.2f}", "ex20": "—" if ex20 is None else f"{float(ex20):+.2f}", "rsi": rsi_s, "rs": u.get("rs", "—"), "mom": u.get("mom", "—")} for lg in LANGS})
+    self_bench = str(item.get("benchmark") or "").strip().upper() == str(item.get("ticker") or "").strip().upper()
+    if self_bench:
+        add("p_rs_self", {lg: {"bench": item.get("benchmark", ""), "rsi": rsi_s, "mom": u.get("mom", "—")} for lg in LANGS})
+    else:
+        add("p_rs", {lg: {"bench": item.get("benchmark", ""), "ex10": "—" if ex10 is None else f"{float(ex10):+.2f}", "ex20": "—" if ex20 is None else f"{float(ex20):+.2f}", "rsi": rsi_s, "rs": u.get("rs", "—"), "mom": u.get("mom", "—")} for lg in LANGS})
     add("p_val", {lg: {"fee": fee, "dy": dy, "val": u.get("val", "—")} for lg in LANGS})
     add("p_range", {lg: {"low": fmt_price(rg["low"], cur, dec), "high": fmt_price(rg["high"], cur, dec), "band": f"{rg['band_pct']:.1f}", "slo": fmt_price(rg["support_low"], cur, dec), "shi": fmt_price(rg["support_high"], cur, dec)} for lg in LANGS})
     if item["group"] in U.BOND_GROUPS:
@@ -1000,10 +1012,20 @@ def detail_page(item, market_data, boot):
         "mom": sp("u_mom_sub", {"rsi": rsi_s}),
         "val": sp("u_val_sub", {"fee": fee_s, "dy": dy_s}),
     }
+    self_bench = str(item.get("benchmark") or "").strip().upper() == str(tk).strip().upper()
+    if self_bench:
+        sub_by_key["rs"] = sp("u_rs_self")
     ubars = []
     for i, (k, lk, sk) in enumerate(AX_DEFS):
         u = next((x for x in item["unified"] if x["key"] == k), None)
         if not u:
+            continue
+        if k == "rs" and self_bench:
+            # 벤치마크 자신(SPY 등) — 자기 비교 RS 50.0 대신 정직하게 — (Benchmark)/(기준지수)로 표시
+            ubars.append(f'<div class="ubar na" data-key="rs">'
+                         f'<div class="ubar-top"><span class="ubar-lab">{sp("u_rs")} <em class="ubar-tag">{sp("u_rs_self_tag")}</em></span><span class="ubar-num">—</span></div>'
+                         f'<div class="ubar-track" role="img" aria-label="{esc(PY["u_rs_self_tag"]["en"])} — N/A"><span class="ubar-fill" style="width:0%"></span></div>'
+                         f'<div class="ubar-sub">{sub_by_key[k]}</div></div>')
             continue
         w = max(3, min(100, round(float(u["score"]))))
         ubars.append(f'<div class="ubar" data-key="{k}">'
@@ -1065,7 +1087,10 @@ def detail_page(item, market_data, boot):
         f'<a class="rel" href="/etf/{mkl}/{s["ticker"]}/">{grade_badge(s["grade"])}<div style="min-width:0"><div class="rt">{esc(s["ticker"])}</div><div class="rn">{nm_span(s)}</div></div><div class="rs">{float(s["score"]):.1f}</div></a>'
         for s in rel)
 
-    item_json = json.dumps(item, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    item_dump = dict(item)
+    if self_bench:
+        item_dump["benchmark_self"] = True
+    item_json = json.dumps(item_dump, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     bullets_json = json.dumps(bullets, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     pc = item.get("change_pct")
     pc_cls = "up" if (pc or 0) > 0 else ("down" if (pc or 0) < 0 else "flat")
@@ -1131,7 +1156,7 @@ def detail_page(item, market_data, boot):
       </div>
     </div>
     {range_bar_html(item)}
-    <div class="lv-note">{sp('rb_info')}</div>
+    <details class="fold-note"><summary>{sp('rb_info_sum')}</summary><div class="lv-note">{sp('rb_info')}</div></details>
     {ext_html}
     <div class="card-sec-title">{sp('sec_unified')}</div>
     <div class="ubars">{''.join(ubars)}</div>
@@ -1142,7 +1167,7 @@ def detail_page(item, market_data, boot):
   </article>
   <section class="panel" aria-label="Key metrics"><h3>{sp('sec_metrics')}</h3><div class="kv">{''.join(cells)}</div></section>
   <section class="panel" aria-label="Related ETFs"><h3>{sp('sec_related')}</h3><div class="related">{rel_html}</div></section>
-  <section class="rules" aria-label="How it is calculated"><b>{sp('sec_basis')}</b><p style="margin-top:6px">{sp('basis_text')}</p></section>
+  <details class="panel fold-note fold-panel"><summary>{sp('sec_basis')}</summary><div class="rules-body"><p>{sp('basis_text')}</p></div></details>
   {newsletter_html()}
   {disclaimer_html()}
   {footer_html()}
@@ -1500,7 +1525,8 @@ def validate(boot, markets, tr, urls):
                     bad_h1.append(tk)
             elif f'<h1 class="card-name">{tk}</h1>' not in txt:
                 bad_h1.append(tk)
-            if txt.count('class="ubar" data-key') != 5 or txt.count('class="ubar-fill"') != 5:
+            # 자기 벤치마크(SPY 등) RS 행은 'ubar na'로 — (Benchmark) 표시(값 0.0 대신) — 5행 구조는 유지
+            if len(re.findall(r'class="ubar(?: na)?" data-key="', txt)) != 5 or txt.count('class="ubar-fill"') != 5:
                 bad_ubar.append(tk)
             if txt.count('class="rb-lab ') != 3 or 'class="rb-nowcap"' not in txt or 'rb-now-badge' in txt:
                 bad_rb.append(tk)

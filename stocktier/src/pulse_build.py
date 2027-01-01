@@ -2456,9 +2456,11 @@ def static_leaders_html(b, lang="en"):
     ld = b.get("leaders") or {}
     if ld.get("kind") == "kr":
         parts = [_static_kr_section(ld.get("flow") or {}, lang), _static_kr_section(ld.get("burst") or {}, lang)]
-        notes = "".join(f'<div class="hint" style="margin-top:6px">{esc(T(sec.get("note"), lang))}</div>'
+        notes = "".join(f'<div class="hint">{esc(T(sec.get("note"), lang))}</div>'
                         for sec in (ld.get("flow") or {}, ld.get("burst") or {}) if T(sec.get("note"), lang))
-        return "".join(parts) + notes
+        detail = (f'<details class="fold-hint"><summary>{esc(STATIC_LBL["leaders_note_sum"])}</summary>'
+                  f'<div class="fold-hint-body">{notes}</div></details>') if notes else ""
+        return "".join(parts) + detail
     rows = []
     for s in ld.get("sectors") or []:
         chips = "".join(f'<span class="chipk k-{esc(c.get("k"))}">{esc(T(c.get("text"), lang))}</span>'
@@ -2482,7 +2484,9 @@ def static_leaders_html(b, lang="en"):
     return (f'<div class="card-head"><h2>📊 {esc(T(ld.get("title"), lang))}</h2>'
             f'<span class="cap">{esc(T(ld.get("cap"), lang))}</span></div>'
             f'<div class="slist">{"".join(rows)}</div>'
-            f'<div class="hint" style="margin-top:8px">{esc(T(ld.get("note"), lang))}</div>')
+            + (f'<details class="fold-hint"><summary>{esc(STATIC_LBL["leaders_note_sum"])}</summary>'
+               f'<div class="fold-hint-body"><div class="hint">{esc(T(ld.get("note"), lang))}</div></div></details>'
+               if T(ld.get("note"), lang) else ""))
 
 
 def static_evidence_html(b, lang="en"):
@@ -2524,6 +2528,9 @@ STATIC_FOOT = ("Base = pre-open scenario band · Confirmed = actual change · Sc
                "Band widths scale with 20-day realized volatility.")
 
 
+STATIC_LBL = {"leaders_note_sum": "How to read these numbers"}
+
+
 def static_panel_html(b, lang="en"):
     key = b["key"]
     return (
@@ -2542,6 +2549,26 @@ def static_panel_html(b, lang="en"):
         f'{static_evidence_html(b, lang)}'
         f'</section>'
     )
+
+
+def static_idx_cards_html(board, lang="en", key="us"):
+    """오늘 세션 현재 지수 3칸 카드 — 최신 확정 슬롯(또는 마감 종가) 기준. 홈 지수 카드와 같은 라이트 카드 톤."""
+    b = board.get(key) or {}
+    out = []
+    for r in index_card_rows(b):
+        lab = (IDX_CARD_LABELS.get(r["key"]) or {}).get(lang) or (IDX_CARD_LABELS.get(r["key"]) or {}).get("en") or r["key"]
+        st = (IDX_CARD_STATE.get(r["kind"]) or {}).get(lang, "")
+        v = "—" if r["val"] is None else f"{float(r['val']):,.2f}"
+        ch = r["chg"]
+        cls = cls_sign(ch)
+        arrow = "▲" if (ch is not None and ch > 0) else ("▼" if (ch is not None and ch < 0) else "")
+        chg_txt = pct_txt(ch)
+        out.append(
+            f'<div class="idx-card">'
+            f'<div class="idx-top"><span class="idx-name">{esc(lab)}</span><span class="idx-state">{esc(st)}</span></div>'
+            f'<div class="idx-val">{esc(v)}</div>'
+            f'<div class="idx-chg {cls}">{arrow} {esc(chg_txt)}</div></div>')
+    return "".join(out)
 
 
 def static_macro_html(board, lang="en", key="us"):
@@ -2642,6 +2669,47 @@ def static_archive_html(board, lang="en"):
             f'{head}{top_html}<div class="arc-list">{recent_html}</div>{older_html}{note}</section>')
 
 
+IDX_CARD_LABELS = {
+    "SPX": {"ko": "S&P 500", "en": "S&P 500", "ja": "S&P 500", "zh": "S&P 500", "id": "S&P 500"},
+    "NDX": {"ko": "나스닥", "en": "Nasdaq", "ja": "ナスダック", "zh": "纳斯达克", "id": "Nasdaq"},
+    "SOX": {"ko": "SOX", "en": "SOX", "ja": "SOX", "zh": "SOX", "id": "SOX"},
+    "KOSPI": {"ko": "코스피", "en": "KOSPI", "ja": "KOSPI", "zh": "KOSPI", "id": "KOSPI"},
+    "KOSDAQ": {"ko": "코스닥", "en": "KOSDAQ", "ja": "KOSDAQ", "zh": "KOSDAQ", "id": "KOSDAQ"},
+    "FUT": {"ko": "코스피200 선물", "en": "KOSPI 200 futures", "ja": "KOSPI200先物", "zh": "KOSPI200期货", "id": "Futures KOSPI 200"},
+}
+IDX_CARD_STATE = {
+    "close": {"ko": "마감", "en": "Close", "ja": "大引け", "zh": "收盘", "id": "Tutup"},
+    "intra": {"ko": "장중", "en": "Intraday", "ja": "取引中", "zh": "盘中", "id": "Intraday"},
+    "prev": {"ko": "전일 종가", "en": "Prev close", "ja": "前日終値", "zh": "前收盘", "id": "Penutupan sblm"},
+}
+
+
+def index_card_rows(b):
+    """보드 지수 3개의 현재값 — 각 지수의 최신 'confirmed' 슬롯 셀(마감 포함)을 먼저 쓰고,
+    없으면 indices[].now, 그것도 없으면 prev_close(전일 종가)로 폴백한다."""
+    rows = []
+    for ix in b.get("indices") or []:
+        key = ix.get("key")
+        val = chg = None
+        kind = ""
+        for sl in reversed(b.get("slots") or []):
+            if sl.get("status") != "confirmed":
+                continue
+            c = next((x for x in (sl.get("cells") or []) if x.get("key") == key), None)
+            if c and c.get("status") == "confirmed" and c.get("value") is not None:
+                val, chg = c.get("value"), c.get("chg_pct")
+                kind = "close" if sl.get("kind") == "close" else "intra"
+                break
+        if val is None:
+            now = ix.get("now") or {}
+            if isinstance(now, dict) and now.get("value") is not None:
+                val, chg, kind = now.get("value"), now.get("chg_pct"), "intra"
+            else:
+                val, chg, kind = ix.get("prev_close"), ix.get("chg_pct"), "prev"
+        rows.append({"key": key, "val": val, "chg": chg, "kind": kind})
+    return rows
+
+
 def render_html(board):
     us = board["us"]
     title = "Market Pulse — Korea · US Pre-Market Scenario Board (Hourly Tracking) | StockTier Global"
@@ -2700,9 +2768,9 @@ def render_html(board):
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=2">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2">
 <link rel="manifest" href="/manifest.webmanifest?v=2">
-<link rel="stylesheet" href="/pulse/pulse.css?v=5">
+<link rel="stylesheet" href="/pulse/pulse.css?v=6">
 <link rel="stylesheet" href="/assets/nav-drawer.css">
-<script defer src="/pulse/pulse.js?v=6"></script>
+<script defer src="/pulse/pulse.js?v=7"></script>
 <script src="/assets/nav-drawer.js" data-root="/" data-surface="pulse" defer></script>
 <script type="application/ld+json">{{\"@context\":\"https://schema.org\",\"@type\":\"WebPage\",\"name\":\"StockTier Market Pulse\",\"url\":\"{PULSE_URL}\",\"description\":{json.dumps(desc)},\"isPartOf\":{{\"@type\":\"WebSite\",\"name\":\"StockTier Global\",\"url\":\"https://stocktierglobal.com/\"}}}}</script>
 </head>
@@ -2737,15 +2805,16 @@ def render_html(board):
 </header>
 
 <div class="pulse-top">
+  <div class="pulse-tabs" role="tablist" aria-label="Market board" hidden>
+    <button class="seg-btn" type="button" role="tab" id="tabbtn-us" data-tab="us" aria-selected="true"><span data-i18n="tab_us">US Market Board</span></button>
+  </div>
   <div class="pulse-top-row">
-    <div class="pulse-tabs" role="tablist" aria-label="Market board" hidden>
-      <button class="seg-btn" type="button" role="tab" id="tabbtn-us" data-tab="us" aria-selected="true"><span data-i18n="tab_us">US Market Board</span></button>
-    </div>
+    <div class="pulse-meta"><span class="dot-live" aria-hidden="true"></span><span data-i18n="updated">Updated</span> <strong id="updAt">{esc(board.get("generated_et"))}</strong> · <strong id="metaSession">{esc(us["session_label"]["en"])}</strong></div>
     <button class="png-save-btn" id="pulsePngBtn" type="button" aria-label="Save PNG"><span class="png-ico" aria-hidden="true">📷</span><span data-i18n="png_save">Save PNG</span></button>
   </div>
-  <div class="pulse-meta"><span class="dot-live" aria-hidden="true"></span><span data-i18n="updated">Updated</span> <strong id="updAt">{esc(board.get("generated_et"))}</strong> · <span data-i18n="asof">Session</span> <strong id="metaSession">{esc(us["session_label"]["en"])}</strong></div>
 </div>
 
+<div class="idx-cards" id="idxCards" data-board="us" aria-label="Market indices">{static_idx_cards_html(board, "en", "us")}</div>
 <div class="macro-strip" id="macroStrip" data-board="us" aria-label="Macro indicators">{static_macro_html(board, "en", "us")}</div>
 
 <main id="boardRoot">

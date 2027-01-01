@@ -1347,7 +1347,6 @@ html[data-theme="light"] .lang-switch .lang-more-menu { box-shadow: 0 16px 38px 
     <a class="motion-file" id="motionFile" download hidden></a>
     <div class="onetake" id="detailOnetake" data-state="" hidden></div>
     <article class="card" id="card" aria-label="Quant scorecard"></article>
-    <section class="panel" id="verdict" aria-label="v8 TrendFlow 95:5 Unified Verdict"></section>
     <button class="basis-btn" id="basisBtn" type="button"><span id="basisBtnLabel"></span><span class="arr" aria-hidden="true">→</span></button>
     <a class="fullpage-link" id="fullPageLink" href="#" target="_blank" rel="noopener"><span id="fullPageLabel">Open full page</span><span class="arr" aria-hidden="true">↗</span></a>
     <section class="panel community" id="community" aria-label="Community"></section>
@@ -1547,7 +1546,7 @@ html[data-theme="light"] .lang-switch .lang-more-menu { box-shadow: 0 16px 38px 
       detail_back: '티어보드', detail_save: '스코어카드 PNG 저장', motion_btn: '모션 카드', loading_market: '시장 데이터를 불러오는 중…', toast_motion_saved: '모션 카드를 저장했어요', motion_unsupported: '이 브라우저는 동영상 저장을 지원하지 않아요', save_hint: '스코어카드 PNG 또는 7초 모션 카드 영상(1080×1350)으로 저장해 공유할 수 있어요',
       detail_share: 'X에 공유', detail_copy: '링크 복사', range_sep: '~', share_text: '{name}({ticker}) {grade}등급 {score}점 · 지지 {sup} · 저항 {res} · 이탈 {exit}', toast_copied: '링크를 복사했어요', x_follow: 'X에서 StockTier Global 팔로우', ext_tv: 'TradingView 차트', ext_yh: 'Yahoo Finance 시세', ext_aria: '외부 차트·시세 보기', detail_compare: '동종 비교 ⇄',
       lv_support: '지지 참고대', lv_resistance: '상단 저항 참고선', lv_exit: '하방 이탈 참고선',
-      lv_avg: '평균 {v}', lv_note: '현재가 대비 거리 · 지지 참고대 평균 {avg} 대비 저항 {res}·이탈 {exit} · 손익비 {rr} ({basis}) · 지지 참고대 하단이 그보다 아래면 하방 이탈은 지지 참고대 하단 기준',
+      lv_avg: '평균 {v}', lv_note: '현재가 대비 거리 · 지지 참고대 평균 {avg} 대비 저항 {res}·이탈 {exit} · 기준가 대비 ±10% 참조 구간 ({basis}) · 지지 참고대 하단이 그보다 아래면 하방 이탈은 지지 참고대 하단 기준',
       rb_title: '참고 구간', rb_kicker: 'REFERENCE RANGE', rb_range: '하방 이탈 — 상단 저항', rb_exit: '하방 이탈', rb_support: '지지 참고대', rb_now: '현재가', rb_resistance: '상단 저항', rb_base: '기준',
       rb_aria: '참고 구간: 하방 이탈 {exit} · 지지 참고대 {sup} 평균 {avg} · 현재가 {now} · 상단 저항 {res}',
       sec_axes5: 'TrendFlow 6대 지표 점수', sec_axes4: 'TrendFlow 6대 지표 점수', sec_points: '핵심 투자 포인트',
@@ -1570,9 +1569,9 @@ html[data-theme="light"] .lang-switch .lang-more-menu { box-shadow: 0 16px 38px 
       m_ma5: '5일선', m_ma20: '20일선', m_ma60: '60일선', m_ma120: '120일선', m_na: '미산출(상장 초기)',
       m_bb: '볼린저(20,2)', m_bb_mid: '중심', m_high60: '60일 고점', m_high60_sub: '고점 대비 {v}', m_low20: '20일 최저', m_high20: '20일 고점',
       m_valuation: 'PER / PBR', m_div: '배당수익률', m_flow: '수급 (5거래일)', m_flow_us: '거래대금 추세', m_flow_vol: '거래대금 비율',
-      m_rs: '지수 대비 수익률', m_rs_20: '{b} 대비 20일', m_rr: '손익비', m_rr_sub: '지지 평균 · 저항 · 이탈 기준',
+      m_rs: '지수 대비 수익률', m_rs_20: '{b} 대비 20일', m_rr: '±10% 참조 구간', m_rr_sub: '기준가(종가) 대비 연구 기준 상단·하단',
       m_res_basis: '저항 기준', m_sup_basis: '지지 기준', m_hist: '상장 이후 거래일', m_prev: '전일(T-1) 점수·등급',
-      m_dist: '현재가 대비 거리', m_dist_sub: '지지평균 대비 · 저항 {res} · 이탈 {exit}', m_rr_close: '현재가 기준 {v}', lv_res_short: '저항', lv_exit_short: '이탈',
+      m_dist: '현재가 대비 거리', m_dist_sub: '지지평균 대비 · 저항 {res} · 이탈 {exit}', m_rr_close: '현재가 기준 저항 {res} · 이탈 {exit}', lv_res_short: '저항', lv_exit_short: '이탈',
       hist_new: '신규 상장 — 60·120일선 등 일부 장기 지표 제한', hist_ok: '정상 산출',
       val_loss: '적자·미산출',
       community_title: '커뮤니티 의견',
@@ -1609,7 +1608,7 @@ html[data-theme="light"] .lang-switch .lang-more-menu { box-shadow: 0 16px 38px 
       toast_login: '{nick}님, 환영합니다',
       prov_label_kakao: '카카오', prov_label_naver: '네이버', prov_label_google: '구글', prov_label_x: 'X (트위터)', prov_label_apple: 'Apple',
       card_disclaimer: '본 카드는 공개 시세 기반 정량 계산 참고치이며 매매 추천·투자 자문이 아닙니다. 최종 판단과 책임은 투자자 본인에게 있습니다.',
-      foot_extra: '등급 변동(Tier Movers)은 최신 종가일(T)과 직전 거래일(T-1)을 같은 엔진으로 계산한 결과입니다.',
+      foot_extra: '등급 변동은 최신 종가일(T)과 직전 거래일(T-1)을 같은 엔진으로 계산한 결과입니다.',
       foot_nav_title: 'STOCKTIER 안내',
       nav_board: '티어보드', nav_etf: 'ETF 티어', nav_track_record: '검증 기록', nav_guides: '가이드', nav_methodology: '산출 방법론', nav_glossary: '지표 용어사전', nav_about: '소개', nav_contact: '문의', nav_privacy: '개인정보처리방침', nav_terms: '이용약관', nav_disclaimer: '투자 유의·면책',
       nav_more: '더보기', nav_charttier: '🎮 ChartTier', nav_compare: '비교', nav_vs: '주식 vs 주식', nav_pulse: '📡 시황', movers_show_all: '전체 {n}개 변동 보기 ▾', movers_show_less: '변동 접기 ▴', seo_index_title: '전체 종목 색인 보기',
@@ -1643,7 +1642,7 @@ html[data-theme="light"] .lang-switch .lang-more-menu { box-shadow: 0 16px 38px 
       detail_back: 'Tier board', detail_save: 'Save scorecard PNG', motion_btn: 'Motion card', loading_market: 'Loading market data…', toast_motion_saved: 'Motion card saved', motion_unsupported: 'This browser cannot record video.', save_hint: 'Download the scorecard PNG or a 7-second motion card video (1080×1350)',
       detail_share: 'Share on X', detail_copy: 'Copy link', range_sep: '–', share_text: '{name} ({ticker}) · {grade} tier, {score} pts · Support {sup} · Resistance {res} · Downside ref {exit}', toast_copied: 'Link copied', x_follow: 'Follow StockTier Global on X', ext_tv: 'TradingView chart', ext_yh: 'Yahoo Finance quote', ext_aria: 'Open external chart & quote', detail_compare: 'Compare with peer ⇄',
       lv_support: 'Support zone', lv_resistance: 'Resistance line', lv_exit: 'Downside reference line',
-      lv_avg: 'Avg {v}', lv_note: 'Distance vs current price · vs support average {avg}: resistance {res}, downside ref {exit} · R/R {rr} ({basis}) · if the support zone sits below the downside reference line, the downside reference is measured from the support-zone low',
+      lv_avg: 'Avg {v}', lv_note: 'Distance vs current price · vs support average {avg}: resistance {res}, downside ref {exit} · ±10% reference band from close ({basis}) · if the support zone sits below the downside reference line, the downside reference is measured from the support-zone low',
       rb_title: 'Reference range', rb_kicker: 'PRICE LEVELS', rb_range: 'Downside ref — Resistance', rb_exit: 'Downside ref', rb_support: 'Support', rb_now: 'Now', rb_resistance: 'Resistance', rb_base: 'Base',
       rb_aria: 'Reference range: downside ref {exit} · support {sup}, avg {avg} · now {now} · resistance {res}',
       sec_axes5: '6 TRENDFLOW FEATURE SCORES', sec_axes4: '6 TRENDFLOW FEATURE SCORES', sec_points: 'KEY POINTS',
@@ -1666,9 +1665,9 @@ html[data-theme="light"] .lang-switch .lang-more-menu { box-shadow: 0 16px 38px 
       m_ma5: '5-day MA', m_ma20: '20-day MA', m_ma60: '60-day MA', m_ma120: '120-day MA', m_na: 'Not available (new listing)',
       m_bb: 'Bollinger (20,2)', m_bb_mid: 'mid', m_high60: '60-day high', m_high60_sub: '{v} vs high', m_low20: '20-day low', m_high20: '20-day high',
       m_valuation: 'P/E / P/B', m_div: 'Dividend yield', m_flow: 'Investor flow (5 sessions)', m_flow_us: 'Turnover trend', m_flow_vol: 'Turnover ratio',
-      m_rs: 'Excess return vs index', m_rs_20: '20-day vs {b}', m_rr: 'Risk / reward', m_rr_sub: 'support avg · resistance · downside ref',
+      m_rs: 'Excess return vs index', m_rs_20: '20-day vs {b}', m_rr: '±10% reference band', m_rr_sub: 'study upper & lower bound vs close',
       m_res_basis: 'Resistance basis', m_sup_basis: 'Support basis', m_hist: 'Trading days since listing', m_prev: 'Previous (T-1) score / tier',
-      m_dist: 'Distance vs current price', m_dist_sub: 'vs support average · resistance {res} · downside ref {exit}', m_rr_close: 'from close {v}', lv_res_short: 'Resistance', lv_exit_short: 'Downside',
+      m_dist: 'Distance vs current price', m_dist_sub: 'vs support average · resistance {res} · downside ref {exit}', m_rr_close: 'from close: resistance {res} · downside ref {exit}', lv_res_short: 'Resistance', lv_exit_short: 'Downside',
       hist_new: 'New listing — some long-term indicators limited', hist_ok: 'Full history',
       val_loss: 'Loss-making / n/a',
       community_title: 'Community',
@@ -1739,7 +1738,7 @@ html[data-theme="light"] .lang-switch .lang-more-menu { box-shadow: 0 16px 38px 
       detail_back: 'ティアボード', detail_save: 'スコアカードPNG保存', motion_btn: 'モーションカード', loading_market: '市場データを読み込み中…', toast_motion_saved: 'モーションカードを保存しました', motion_unsupported: 'このブラウザは動画保存に対応していません。', save_hint: 'スコアカードPNGまたは7秒モーションカード動画（1080×1350）として保存して共有できます',
       detail_share: 'Xでシェア', detail_copy: 'リンクをコピー', range_sep: '〜', share_text: '{name}（{ticker}）{grade}評価 {score}点 · サポート {sup} · レジスタンス {res} · 下値参考 {exit}', toast_copied: 'リンクをコピーしました', x_follow: 'XでStockTier Globalをフォロー', ext_tv: 'TradingView チャート', ext_yh: 'Yahoo Finance 相場', ext_aria: '外部チャート・相場を見る', detail_compare: '同種銘柄と比較 ⇄',
       lv_support: 'サポート参考帯', lv_resistance: '上値抵抗参考線', lv_exit: '下値参考線',
-      lv_avg: '平均 {v}', lv_note: '現在値比の距離 · サポート参考帯平均 {avg} 比：レジスタンス {res}・下値参考 {exit} · リスクリワード {rr}（{basis}） · サポート参考帯が下値参考線より下にある場合、下値参考はサポート参考帯の下限基準',
+      lv_avg: '平均 {v}', lv_note: '現在値比の距離 · サポート参考帯平均 {avg} 比：レジスタンス {res}・下値参考 {exit} · 終値比 ±10% 参考レンジ（{basis}） · サポート参考帯が下値参考線より下にある場合、下値参考はサポート参考帯の下限基準',
       rb_title: '参考レンジ', rb_kicker: 'PRICE LEVELS', rb_range: '下値参考 — 上値抵抗', rb_exit: '下値参考', rb_support: 'サポート参考帯', rb_now: '現在値', rb_resistance: '上値抵抗', rb_base: '基準',
       rb_aria: '参考レンジ：下値参考 {exit}・サポート参考帯 {sup} 平均 {avg}・現在値 {now}・上値抵抗 {res}',
       sec_axes5: 'TrendFlow 6ファクタースコア', sec_axes4: 'TrendFlow 6ファクタースコア', sec_points: '主要ポイント',
@@ -1762,9 +1761,9 @@ html[data-theme="light"] .lang-switch .lang-more-menu { box-shadow: 0 16px 38px 
       m_ma5: '5日線', m_ma20: '20日線', m_ma60: '60日線', m_ma120: '120日線', m_na: '未算出（上場初期）',
       m_bb: 'ボリンジャー(20,2)', m_bb_mid: '中心', m_high60: '60日高値', m_high60_sub: '高値比 {v}', m_low20: '20日最安値', m_high20: '20日高値',
       m_valuation: 'PER / PBR', m_div: '配当利回り', m_flow: '需給（5営業日）', m_flow_us: '売買代金トレンド', m_flow_vol: '売買代金比率',
-      m_rs: '指数比リターン', m_rs_20: '{b} 比 20日', m_rr: 'リスクリワード', m_rr_sub: 'サポート平均・レジスタンス・下値参考基準',
+      m_rs: '指数比リターン', m_rs_20: '{b} 比 20日', m_rr: '±10% 参考レンジ', m_rr_sub: '終値比 研究基準上限・下限',
       m_res_basis: 'レジスタンス基準', m_sup_basis: 'サポート基準', m_hist: '上場後の営業日数', m_prev: '前日(T-1)スコア・評価',
-      m_dist: '現在値比の距離', m_dist_sub: 'サポート平均比 · レジスタンス {res}・下値参考 {exit}', m_rr_close: '現在値基準 {v}', lv_res_short: 'レジスタンス', lv_exit_short: '下値参考',
+      m_dist: '現在値比の距離', m_dist_sub: 'サポート平均比 · レジスタンス {res}・下値参考 {exit}', m_rr_close: '現在値基準 レジスタンス {res}・下値参考 {exit}', lv_res_short: 'レジスタンス', lv_exit_short: '下値参考',
       hist_new: '新規上場 — 60・120日線など一部の長期指標が制限', hist_ok: '正常算出',
       val_loss: '赤字・未算出',
       community_title: 'コミュニティの意見',
@@ -1835,7 +1834,7 @@ html[data-theme="light"] .lang-switch .lang-more-menu { box-shadow: 0 16px 38px 
       detail_back: '分级看板', detail_save: '保存评分卡PNG', motion_btn: '动态卡片', loading_market: '正在加载市场数据…', toast_motion_saved: '已保存动态卡片', motion_unsupported: '此浏览器不支持录制视频。', save_hint: '可将评分卡保存为图片或 7 秒动态卡片视频（1080×1350）并分享',
       detail_share: '分享到 X', detail_copy: '复制链接', range_sep: '~', share_text: '{name}（{ticker}）{grade}级 {score}分 · 支撑 {sup} · 阻力 {res} · 下行参考 {exit}', toast_copied: '已复制链接', x_follow: '在 X 关注 StockTier Global', ext_tv: 'TradingView 图表', ext_yh: 'Yahoo Finance 行情', ext_aria: '查看外部图表与行情', detail_compare: '同行对比 ⇄',
       lv_support: '支撑参考区', lv_resistance: '上方阻力参考线', lv_exit: '下行参考线',
-      lv_avg: '均值 {v}', lv_note: '相对现价的距离 · 较支撑参考区均值 {avg}：阻力 {res}·下行参考 {exit} · 盈亏比 {rr}（{basis}） · 若支撑参考区位于下行参考线下方，下行参考以支撑参考区下沿为基准',
+      lv_avg: '均值 {v}', lv_note: '相对现价的距离 · 较支撑参考区均值 {avg}：阻力 {res}·下行参考 {exit} · 较收盘价 ±10% 参考区间（{basis}） · 若支撑参考区位于下行参考线下方，下行参考以支撑参考区下沿为基准',
       rb_title: '参考区间', rb_kicker: 'PRICE LEVELS', rb_range: '下行参考 — 上方阻力', rb_exit: '下行参考', rb_support: '支撑参考区', rb_now: '现价', rb_resistance: '上方阻力', rb_base: '基准',
       rb_aria: '参考区间：下行参考 {exit} · 支撑参考区 {sup} 均值 {avg} · 现价 {now} · 上方阻力 {res}',
       sec_axes5: 'TrendFlow 6因子评分', sec_axes4: 'TrendFlow 6因子评分', sec_points: '核心看点',
@@ -1858,9 +1857,9 @@ html[data-theme="light"] .lang-switch .lang-more-menu { box-shadow: 0 16px 38px 
       m_ma5: '5日均线', m_ma20: '20日均线', m_ma60: '60日均线', m_ma120: '120日均线', m_na: '未计算（上市初期）',
       m_bb: '布林带(20,2)', m_bb_mid: '中轨', m_high60: '60日高点', m_high60_sub: '较高点 {v}', m_low20: '20日最低', m_high20: '20日最高',
       m_valuation: 'PER / PBR', m_div: '股息率', m_flow: '资金流向（5个交易日）', m_flow_us: '成交额趋势', m_flow_vol: '成交额比率',
-      m_rs: '相对指数超额收益', m_rs_20: '较 {b} 20日', m_rr: '盈亏比', m_rr_sub: '支撑均值 · 阻力 · 下行参考基准',
+      m_rs: '相对指数超额收益', m_rs_20: '较 {b} 20日', m_rr: '±10% 参考区间', m_rr_sub: '较收盘价 研究基准上·下限',
       m_res_basis: '阻力基准', m_sup_basis: '支撑基准', m_hist: '上市以来交易日', m_prev: '昨日(T-1)分数·等级',
-      m_dist: '相对现价的距离', m_dist_sub: '较支撑均值 · 阻力 {res}·下行参考 {exit}', m_rr_close: '按现价 {v}', lv_res_short: '阻力', lv_exit_short: '下行参考',
+      m_dist: '相对现价的距离', m_dist_sub: '较支撑均值 · 阻力 {res}·下行参考 {exit}', m_rr_close: '按现价 阻力 {res}·下行参考 {exit}', lv_res_short: '阻力', lv_exit_short: '下行参考',
       hist_new: '新上市 — 60/120日均线等部分长期指标受限', hist_ok: '正常计算',
       val_loss: '亏损·未计算',
       community_title: '社区观点',
@@ -1931,7 +1930,7 @@ html[data-theme="light"] .lang-switch .lang-more-menu { box-shadow: 0 16px 38px 
       detail_back: 'Papan tier', detail_save: 'Simpan PNG skor', motion_btn: 'Kartu gerak', loading_market: 'Memuat data pasar…', toast_motion_saved: 'Kartu gerak disimpan', motion_unsupported: 'Browser ini tidak dapat merekam video.', save_hint: 'Unduh kartu skor PNG atau video kartu gerak 7 detik (1080×1350)',
       detail_share: 'Bagikan di X', detail_copy: 'Salin tautan', range_sep: '–', share_text: '{name} ({ticker}) · tier {grade}, {score} poin · Support {sup} · Resistance {res} · Referensi bawah {exit}', toast_copied: 'Tautan disalin', x_follow: 'Ikuti StockTier Global di X', ext_tv: 'Grafik TradingView', ext_yh: 'Kutipan Yahoo Finance', ext_aria: 'Buka grafik & kuotasi eksternal', detail_compare: 'Bandingkan dengan peer ⇄',
       lv_support: 'Zona support', lv_resistance: 'Garis resistance', lv_exit: 'Garis referensi bawah',
-      lv_avg: 'Rata-rata {v}', lv_note: 'Jarak vs harga saat ini · vs rata-rata support {avg}: resistance {res}, referensi bawah {exit} · R/R {rr} ({basis}) · jika zona support berada di bawah garis referensi bawah, referensi bawah dihitung dari batas bawah zona support',
+      lv_avg: 'Rata-rata {v}', lv_note: 'Jarak vs harga saat ini · vs rata-rata support {avg}: resistance {res}, referensi bawah {exit} · rentang referensi ±10% dari penutupan ({basis}) · jika zona support berada di bawah garis referensi bawah, referensi bawah dihitung dari batas bawah zona support',
       rb_title: 'Rentang referensi', rb_kicker: 'PRICE LEVELS', rb_range: 'Referensi bawah — Resistance', rb_exit: 'Referensi bawah', rb_support: 'Support', rb_now: 'Harga', rb_resistance: 'Resistance', rb_base: 'Dasar',
       rb_aria: 'Rentang referensi: referensi bawah {exit} · support {sup}, rata-rata {avg} · harga {now} · resistance {res}',
       sec_axes5: 'SKOR 6 FITUR TRENDFLOW', sec_axes4: 'SKOR 6 FITUR TRENDFLOW', sec_points: 'POIN KUNCI',
@@ -1954,9 +1953,9 @@ html[data-theme="light"] .lang-switch .lang-more-menu { box-shadow: 0 16px 38px 
       m_ma5: 'MA 5 hari', m_ma20: 'MA 20 hari', m_ma60: 'MA 60 hari', m_ma120: 'MA 120 hari', m_na: 'Tidak tersedia (IPO baru)',
       m_bb: 'Bollinger (20,2)', m_bb_mid: 'tengah', m_high60: 'Tertinggi 60 hari', m_high60_sub: '{v} vs puncak', m_low20: 'Terendah 20 hari', m_high20: 'Tertinggi 20 hari',
       m_valuation: 'PER / PBR', m_div: 'Imbal hasil dividen', m_flow: 'Arus investor (5 sesi)', m_flow_us: 'Tren nilai transaksi', m_flow_vol: 'Rasio nilai transaksi',
-      m_rs: 'Imbal hasil lebih vs indeks', m_rs_20: '20 hari vs {b}', m_rr: 'Risk / reward', m_rr_sub: 'rata-rata support · resistance · referensi bawah',
+      m_rs: 'Imbal hasil lebih vs indeks', m_rs_20: '20 hari vs {b}', m_rr: 'Rentang referensi ±10%', m_rr_sub: 'batas atas & bawah studi vs penutupan',
       m_res_basis: 'Basis resistance', m_sup_basis: 'Basis support', m_hist: 'Hari perdagangan sejak IPO', m_prev: 'Skor / tier sebelumnya (T-1)',
-      m_dist: 'Jarak vs harga saat ini', m_dist_sub: 'vs rata-rata support · resistance {res} · referensi bawah {exit}', m_rr_close: 'dari penutupan {v}', lv_res_short: 'Resistance', lv_exit_short: 'Bawah',
+      m_dist: 'Jarak vs harga saat ini', m_dist_sub: 'vs rata-rata support · resistance {res} · referensi bawah {exit}', m_rr_close: 'dari penutupan: resistance {res} · referensi bawah {exit}', lv_res_short: 'Resistance', lv_exit_short: 'Bawah',
       hist_new: 'IPO baru — sebagian indikator jangka panjang terbatas', hist_ok: 'Riwayat lengkap',
       val_loss: 'Merugi / n/a',
       community_title: 'Komunitas',
@@ -2159,9 +2158,18 @@ html[data-theme="light"] .lang-switch .lang-more-menu { box-shadow: 0 16px 38px 
   function L() { return state.lang === 'en'; }
   /* EN mode uses the US convention (gain green / loss red); other languages keep gain red / loss blue. */
   function chgColors() { return state.lang === 'en' ? { up: '#22C55E', down: '#EF4444', flat: '#94A3B8' } : { up: '#F6465D', down: '#4DA3FF', flat: '#94A3B8' }; }
+  /* 한국어 페이지 업종·섹터 표기 — 영문 라벨(Technology · Semiconductors 등) 한국어 변환 */
+  var KO_SECTOR = {"Technology":"기술","Communication Services":"커뮤니케이션 서비스","Consumer Cyclical":"경기소비재","Consumer Defensive":"필수소비재","Financial Services":"금융","Healthcare":"헬스케어","Industrials":"산업재","Energy":"에너지","Basic Materials":"소재","Real Estate":"부동산","Utilities":"유틸리티","Leveraged ETF":"레버리지 ETF","Inverse ETF":"인버스 ETF","Index / Dividend / Sector ETF":"지수·배당·섹터 ETF","US Stock":"미국 주식","US equity":"미국 주식"};
+  var KO_INDUSTRY = {"Advertising Agencies":"광고대행","Aerospace & Defense":"항공우주·방산","Agricultural Inputs":"농업 투입재","Air Freight & Logistics":"항공화물·물류","Airlines":"항공사","Airports & Air Services":"공항·항공 서비스","Aluminum":"알루미늄","Apparel Retail":"의류 소매","Asset Management":"자산운용","Auto & Truck Dealerships":"자동차·트럭 딜러","Auto Manufacturers":"자동차 제조","Auto Parts":"자동차 부품","Automobiles":"자동차","Banks":"은행","Banks - Diversified":"종합 은행","Banks - Regional":"지방 은행","Beverages - Brewers":"주류(맥주)","Beverages - Non-Alcoholic":"무알코올 음료","Biotechnology":"바이오테크","Broadcasting":"방송","Building Materials":"건축자재","Building Products & Equipment":"건축 제품·설비","Capital Markets":"자본시장","Chemicals":"화학","Coking Coal":"원료탄","Commercial Services & Supplies":"상업 서비스·소모품","Communication Equipment":"통신 장비","Communications Equipment":"통신 장비","Computer Hardware":"컴퓨터 하드웨어","Conglomerates":"복합기업","Construction & Engineering":"건설·엔지니어링","Consumer Electronics":"소비자 전자제품","Cosmetics":"화장품","Credit Services":"신용 서비스","Department Stores":"백화점","Diagnostics & Research":"진단·연구","Discount Stores":"할인점","Diversified Telecommunication Services":"종합 통신 서비스","Drug Manufacturers - General":"제약 (종합)","Drug Manufacturers - Specialty & Generic":"제약 (전문·제네릭)","Electrical Equipment":"전기 장비","Electrical Equipment & Parts":"전기 장비·부품","Electrical Products":"전기 제품","Electronic Components":"전자 부품","Electronic Equipment & Instruments":"전자 장비·계측기","Electronic Gaming & Multimedia":"전자 게임·멀티미디어","Electronics & Computer Distribution":"전자·컴퓨터 유통","Engineering & Construction":"엔지니어링·건설","Entertainment":"엔터테인먼트","Farm & Heavy Construction Machinery":"농기계·중장비","Farm Products":"농산물","Financial Conglomerates":"금융 복합기업","Financial Data & Stock Exchanges":"금융 데이터·거래소","Food Products":"식품","Footwear & Accessories":"신발·액세서리","Furnishings, Fixtures & Appliances":"가구·비품·가전","Gambling":"카지노·도박","Gold":"금","Grocery Stores":"식료품점","Health Care Technology":"헬스케어 기술","Health Information Services":"의료 정보 서비스","Healthcare Plans":"건강보험","Home Improvement Retail":"홈인테리어 소매","Household & Personal Products":"생활용품·개인용품","IT Services":"IT 서비스","Industrial Distribution":"산업재 유통","Industrials Conglomerates":"산업재 복합기업","Information Technology Services":"정보기술 서비스","Infrastructure Operations":"인프라 운영","Insurance - Diversified":"종합 보험","Insurance - Life":"생명보험","Insurance - Property & Casualty":"손해보험","Insurance - Reinsurance":"재보험","Interactive Media & Services":"인터랙티브 미디어·서비스","Internet Content & Information":"인터넷 콘텐츠·정보","Internet Retail":"인터넷 소매","Leisure":"레저","Life Insurance":"생명보험","Life Sciences Tools & Services":"생명과학 도구·서비스","Luxury Goods":"명품","Machinery":"기계","Marine Shipping":"해운","Medical Care Facilities":"의료기관","Medical Devices":"의료기기","Medical Instruments & Supplies":"의료 기기·용품","Nonferrous Metals":"비철금속","Oil & Gas E&P":"석유·가스 탐사·생산","Oil & Gas Integrated":"석유·가스 통합","Oil & Gas Midstream":"석유·가스 미드스트림","Oil & Gas Refining & Marketing":"석유·가스 정제·판매","Oil, Gas & Consumable Fuels":"석유·가스·연료","Other Industrial Metals & Mining":"기타 산업용 금속·광업","Other Precious Metals & Mining":"기타 귀금속·광업","Packaged Foods":"포장식품","Pharmaceutical Retailers":"제약 소매","Pharmaceuticals":"제약","Property & Casualty Insurance":"손해보험","REIT - Diversified":"REIT (복합)","REIT - Retail":"REIT (리테일)","Railroads":"철도","Real Estate - Development":"부동산 개발","Real Estate - Diversified":"부동산 (복합)","Real Estate Services":"부동산 서비스","Restaurants":"레스토랑","Scientific & Technical Instruments":"과학·기술 계측기","Semiconductor Equipment & Materials":"반도체 장비·소재","Semiconductors":"반도체","Semiconductors & Semiconductor Equipment":"반도체·반도체 장비","Shipbuilding":"조선","Software":"소프트웨어","Software - Application":"소프트웨어 (애플리케이션)","Software - Infrastructure":"소프트웨어 (인프라)","Specialty Business Services":"전문 비즈니스 서비스","Specialty Chemicals":"특수 화학","Specialty Industrial Machinery":"특수 산업기계","Specialty Retail":"전문 소매","Steel":"철강","Telecom Services":"통신 서비스","Thermal Coal":"발전용 유연탄","Tobacco":"담배","Travel Services":"여행 서비스","Uranium":"우라늄","Utilities - Diversified":"종합 유틸리티","Utilities - Independent Power Producers":"민자 발전","Utilities - Regulated Electric":"규제 전력","Utilities - Renewable":"재생에너지","Venture Capital":"벤처캐피털","Waste Management":"폐기물 관리","Wireless Telecommunication Services":"무선 통신 서비스"};
+  function koTrTerm(key, v) {
+    var t = String(v == null ? '' : v); if (!t) return t;
+    if (key.indexOf('sector') === 0) return KO_SECTOR[t] || t;
+    if (key.indexOf('industry') === 0) return KO_INDUSTRY[t] || KO_SECTOR[t] || t;
+    return t;
+  }
   function langField(o, key) {
     if (!o) return '';
-    if (state.lang === 'ko') return hant(o[key]);
+    if (state.lang === 'ko') return hant(koTrTerm(key, o[key]));
     var v = o[key + '_' + state.lang];
     if (v != null && v !== '') return hant(v);
     return hant(o[key + '_en'] || o[key] || '');
@@ -2174,6 +2182,11 @@ html[data-theme="light"] .lang-switch .lang-more-menu { box-shadow: 0 16px 38px 
     v = v.replace('終値比 +10% 目標', '終値比 +10% 上値参考');
     v = v.replace('较收盘价 +10% 目标', '较收盘价 +10% 上方参考');
     v = v.replace('Target +10% dari harga penutupan', 'Batas atas referensi +10% dari penutupan');
+    /* 고정 ±10% 브래킷을 '손익비 1.00'으로 소개하던 옛 문구 → 기준가 대비 ±10% 참조 구간으로 정직 표기 */
+    v = v.replace(/\(손익비 [\d.]+\)/, '(기준가 대비 ±10% 참조 구간)');
+    v = v.replace(/（リスクリワード [\d.]+）/, '（終値比 ±10% 参考レンジ）');
+    v = v.replace(/（盈亏比 [\d.]+）/, '（较收盘价 ±10% 参考区间）');
+    v = v.replace(/ \(R\/R [\d.]+\)/, state.lang === 'id' ? ' (rentang referensi ±10% dari penutupan)' : ' (±10% reference band from close)');
     return v;
   }
   function langList(s, key) {
@@ -2477,7 +2490,7 @@ html[data-theme="light"] .lang-switch .lang-more-menu { box-shadow: 0 16px 38px 
   function gRank(g) { return ({ S: 3, A: 2, B: 1, C: 0 })[g] || 0; }
   function nm(s) { return nmOf(s); }
   function secNm(s) {
-    if (state.lang === 'ko') return s.sector || s.industry || '';
+    if (state.lang === 'ko') return koTrTerm('sector', s.sector || '') || koTrTerm('industry', s.industry || '');
     return langField(s, 'sector') || langField(s, 'industry') || '';
   }
   function th(s) { return langField(s, 'theme') || s.theme || ''; }
@@ -3346,35 +3359,35 @@ html[data-theme="light"] .lang-switch .lang-more-menu { box-shadow: 0 16px 38px 
     ko: [
       ['<b>v8-trendflow-1.2 · v8 TrendFlow 95:5 통합 100점</b> — <b>TrendFlow 95%</b>(거래량 3지표(vr5·tvt·dayvol)는 당일 시장 중앙값으로 나눈 상대값 기준, 6대 핵심 지표: ① 200일선 위 ② 250일 고저 범위 내 위치 ③ 50일선 &gt; 200일선 ④ 5일/20일 거래량 비율 ⑤ 5일/20일 거래대금 추세 ⑥ 당일 거래량 비율의 z-표준화 평균을 100 × sigmoid(2.2 × z_bar)로 변환, 200일선 아래 + 250일 범위 30~60% 구간에 −8점 페널티) + <b>보조 5%</b>(상대강도 RS·모멘텀 RSI·가치 PER/PBR 3축 평균 0~100). 카드의 5대 통합 가로 막대는 장기 추세 위치 47.5% · 거래량·대금 흐름 47.5% · 상대강도 1.67% · 모멘텀 1.67% · 밸류에이션 1.66%입니다.'],
       ['<b>등급</b> — 한국 S ≥ 77.33 / A ≥ 50.57 / B ≥ 31.73, 그 외 9개 시장 S ≥ 72.42 / A ≥ 64.42 / B ≥ 33.87, 그 미만 C. 경계는 학습 구간 분위수 15/35/65%로 고정해 Out-of-Sample 검증(한국 5년 2022~2026 · 미국 10년 2017~2026)했습니다.'],
-      ['<b>연구 기준 상단 · 하단 · 관찰</b> — 연구 기준 상단(Reference Study Range) = 종가 × 1.10 (+10%) · 연구 기준 하단 = 종가 × 0.90 (−10%) · 최대 관찰 60일 · 손익비 1.00. 지지 참고대는 5일·20일선 기반 밴드로 참고 표시하며, 종가가 밴드 안에 들어오면 공개 정량 참고 연구(Support-Zone Study)의 관찰 건으로 기록합니다. 매매 권유나 신호가 아닌 공개 검증용 참고 기록입니다.'],
+      ['<b>연구 기준 상단 · 하단 · 관찰</b> — 연구 기준 상단(Reference Study Range) = 종가 × 1.10 (+10%) · 연구 기준 하한 = 종가 × 0.90 (−10%) · 최대 관찰 60일 — 기준가 대비 ±10% 참조 구간입니다. 지지 참고대는 5일·20일선 기반 밴드로 참고 표시하며, 종가가 밴드 안에 들어오면 공개 정량 참고 연구(Support-Zone Study)의 관찰 건으로 기록합니다. 매매 권유나 신호가 아닌 공개 검증용 참고 기록입니다.'],
       ['<b>ETF · 신규 상장</b> — ETF·레버리지도 같은 6개 지표로 계산하며, 레버리지·인버스 ETF는 최대 B등급·변동성 감쇠 경고를 적용합니다. 상장 120거래일 미만 종목은 결측 지표를 중립(0)으로 처리하고 “상장 초기” 안내를 표시합니다.'],
       ['<b>등급 변동(Tier Movers) · 5대 통합 점수</b> — 최신 종가일(T)과 직전 거래일(T-1)을 같은 v8 95:5 엔진으로 계산해 등급이 바뀐 종목을 기록합니다. 카드의 5대 통합 가로 막대(장기 추세 위치·거래량·대금 흐름·상대강도·모멘텀·밸류에이션)가 모두 100% 총점에 반영되며, 지지 참고대만 점수에 포함되지 않는 참고 정보입니다.']
     ],
     en: [
       ['<b>v8-trendflow-1.2 · v8 TrendFlow 95:5 unified 100 points</b> — <b>TrendFlow 95%</b> (the three volume features vr5·tvt·dayvol are divided by that day\'s market median; six core features: ① above 200-day MA ② position in the 250-day high–low range ③ 50-day MA &gt; 200-day MA ④ 5d/20d volume ratio ⑤ 5d/20d turnover trend ⑥ today\'s volume ratio; z-score mean mapped to 100 × sigmoid(2.2 × z_bar), −8 penalty below the 200-day MA in the 30–60% zone of the 250-day range) + <b>5% auxiliary</b> (average of relative strength RS, momentum RSI and valuation P/E / P/B, 0–100). The five unified bars are Long-term trend position 47.5% · Volume &amp; value flow 47.5% · Relative strength 1.67% · Momentum 1.67% · Valuation 1.66%.'],
       ['<b>Grades</b> — Korea S ≥ 77.33 / A ≥ 50.57 / B ≥ 31.73; other nine markets S ≥ 72.42 / A ≥ 64.42 / B ≥ 33.87; below that C. Cut-offs are the training 15/35/65th percentiles, frozen and verified out-of-sample (Korea 5y 2022–2026, US 10y 2017–2026).'],
-      ['<b>Reference study range · observation</b> — study upper bound = close × 1.10 (+10%) · study lower bound = close × 0.90 (−10%) · max observation 60 days · reward/risk 1.00. The support zone is a 5-day/20-day MA band shown for reference; a close inside the band is recorded as a public Support-Zone Study observation (a quantitative reference record, not a trading signal or recommendation).'],
+      ['<b>Reference study range · observation</b> — study upper bound = close × 1.10 (+10%) · study lower bound = close × 0.90 (−10%) · max observation 60 days — a ±10% reference band from the close. The support zone is a 5-day/20-day MA band shown for reference; a close inside the band is recorded as a public Support-Zone Study observation (a quantitative reference record, not a trading signal or recommendation).'],
       ['<b>ETFs · new listings</b> — ETFs and leveraged products use the same six features; leveraged/inverse ETFs are capped at grade B with a volatility-decay warning. Stocks listed under 120 sessions have missing features treated as neutral (0) and show a “new listing” notice.'],
       ['<b>Tier Movers · 5 unified scores</b> — latest close (T) and prior session (T-1) scored by the same v8 95:5 engine. All five unified bars (long-term trend position, volume &amp; value flow, relative strength, momentum, valuation) enter the 100-point total; only the support zone stays reference information outside the score.']
     ],
     ja: [
       ['<b>v8-trendflow-1.2 · v8 TrendFlow 95:5 統合 100点</b> — <b>TrendFlow 95%</b>（出来高3項目 vr5・tvt・dayvol は当日の市場中央値で割った相対値ベース、6つの主要ファクター：① 200日線の上 ② 250日高安レンジ内の位置 ③ 50日線 &gt; 200日線 ④ 5日/20日出来高比 ⑤ 5日/20日売買代金トレンド ⑥ 当日出来高比。z標準化平均を 100 × sigmoid(2.2 × z_bar) に変換し、200日線の下＋250日レンジ30〜60%の位置に −8点ペナルティ）＋ <b>補助 5%</b>（相対強度 RS・モメンタム RSI・バリュエーション PER/PBR の3軸平均 0〜100）。カードの5大統合バーは長期トレンド位置 47.5%・出来高・売買代金の流れ 47.5%・相対強度 1.67%・モメンタム 1.67%・バリュエーション 1.66% です。'],
       ['<b>評価</b> — 韓国 S ≥ 77.33 / A ≥ 50.57 / B ≥ 31.73、その他9市場 S ≥ 72.42 / A ≥ 64.42 / B ≥ 33.87、それ未満 C。境界は学習区間の分位15/35/65%で固定し、アウト・オブ・サンプルで検証（韓国5年 2022〜2026・米国10年 2017〜2026）。'],
-      ['<b>研究基準上限・下限・観察</b> — 研究基準上限＝終値×1.10（+10%）・研究基準下限＝終値×0.90（−10%）・最大観察60日・リスクリワード1.00。サポート参考帯は5日・20日線ベースの帯として参考表示し、終値が帯内に入ると公開クオンツ研究（Support-Zone Study）の観察記録として残します（売買シグナル・推奨ではありません）。'],
+      ['<b>研究基準上限・下限・観察</b> — 研究基準上限＝終値×1.10（+10%）・研究基準下限＝終値×0.90（−10%）・最大観察60日 — 終値比 ±10% 参考レンジです。サポート参考帯は5日・20日線ベースの帯として参考表示し、終値が帯内に入ると公開クオンツ研究（Support-Zone Study）の観察記録として残します（売買シグナル・推奨ではありません）。'],
       ['<b>ETF・新規上場</b> — ETF・レバレッジも同じ6ファクターで採点し、レバレッジ・インバースETFは最大B評価・ボラティリティ減衰警告を適用。上場120営業日未満は欠損ファクターを中立（0）とし「上場初期」の案内を表示します。'],
       ['<b>格付変動(Tier Movers)・5大統合スコア</b> — 最新終値日(T)と前営業日(T-1)を同じv8 95:5エンジンで計算。カードの5大統合バー（長期トレンド位置・出来高・売買代金の流れ・相対強度・モメンタム・バリュエーション）はすべて100点の総合点に反映され、サポート参考帯のみスコア対象外の参考情報です。']
     ],
     zh: [
       ['<b>v8-trendflow-1.2 · v8 TrendFlow 95:5 综合 100 分</b> — <b>TrendFlow 95%</b>（成交量 3 因子 vr5·tvt·dayvol 以当日市场中枢值归一后的相对值为准；6 大核心因子：① 200 日均线上方 ② 250 日高低区间内位置 ③ 50 日均线 &gt; 200 日均线 ④ 5日/20日成交量比 ⑤ 5日/20日成交额趋势 ⑥ 当日成交量比；z 标准化均值经 100 × sigmoid(2.2 × z_bar) 映射，在“200 日均线下方且 250 日位置 30~60%”时扣 −8 分）＋ <b>辅助 5%</b>（相对强度 RS·动量 RSI·估值 PER/PBR 三轴均值 0~100）。卡片的 5 大统一条形为长期趋势位置 47.5%·成交量·成交额流向 47.5%·相对强度 1.67%·动量 1.67%·估值 1.66%。'],
       ['<b>等级</b> — 韩国 S ≥ 77.33 / A ≥ 50.57 / B ≥ 31.73；其余 9 个市场 S ≥ 72.42 / A ≥ 64.42 / B ≥ 33.87；其下为 C。门槛为训练区间 15/35/65 分位，固定后在样本外验证（韩国 5 年 2022~2026 · 美国 10 年 2017~2026）。'],
-      ['<b>研究基准上限·下限·观察</b> — 研究基准上限 = 收盘 × 1.10（+10%）· 研究基准下限 = 收盘 × 0.90（−10%）· 最长观察 60 天 · 盈亏比 1.00。支撑参考区为 5 日/20 日均线区间供参考，收盘落入区间内即记为公开量化研究（Support-Zone Study）的观察记录，并非交易信号或推荐。'],
+      ['<b>研究基准上限·下限·观察</b> — 研究基准上限 = 收盘 × 1.10（+10%）· 研究基准下限 = 收盘 × 0.90（−10%）· 最长观察 60 天 — 较收盘价 ±10% 参考区间。支撑参考区为 5 日/20 日均线区间供参考，收盘落入区间内即记为公开量化研究（Support-Zone Study）的观察记录，并非交易信号或推荐。'],
       ['<b>ETF·新上市</b> — ETF·杠杆产品同样以 6 个因子评分；杠杆/反向 ETF 最高 B 级并附波动损耗警示。上市不足 120 个交易日时缺失因子按中性（0）处理并显示“上市初期”提示。'],
       ['<b>等级变动(Tier Movers)·5 大综合评分</b> — 最新收盘日(T)与上一交易日(T-1)用同一 v8 95:5 引擎计算。卡片的 5 大统一条形（长期趋势位置·成交量·成交额流向·相对强度·动量·估值）全部计入 100 分总分，仅支撑参考区为不计分的参考信息。']
     ],
     id: [
       ['<b>v8-trendflow-1.2 · v8 TrendFlow 95:5 terpadu 100 poin</b> — <b>TrendFlow 95%</b> (tiga fitur volume vr5·tvt·dayvol dinormalkan dengan median pasar hari itu; 6 fitur inti: ① di atas MA 200 hari ② posisi dalam rentang 250 hari ③ MA 50 &gt; MA 200 ④ rasio volume 5/20 hari ⑤ tren nilai transaksi 5/20 hari ⑥ rasio volume hari ini; rata-rata z dipetakan ke 100 × sigmoid(2.2 × z_bar), penalti −8 saat harga di bawah MA 200 dan di zona 30–60% rentang 250 hari) + <b>5% tambahan</b> (rata-rata kekuatan relatif RS, momentum RSI, valuasi PER/PBR 0–100). Lima batang terpadu: posisi tren jangka panjang 47.5% · volume &amp; arus nilai transaksi 47.5% · kekuatan relatif 1.67% · momentum 1.67% · valuasi 1.66%.'],
       ['<b>Peringkat</b> — Korea S ≥ 77.33 / A ≥ 50.57 / B ≥ 31.73; sembilan pasar lain S ≥ 72.42 / A ≥ 64.42 / B ≥ 33.87; di bawahnya C. Batas adalah persentil 15/35/65 periode latih yang dibekukan lalu diuji out-of-sample (Korea 5 tahun 2022–2026, AS 10 tahun 2017–2026).'],
-      ['<b>Batas atas/bawah studi · observasi</b> — batas atas studi = penutupan × 1.10 (+10%) · batas bawah studi = penutupan × 0.90 (−10%) · observasi maksimal 60 hari · R/R 1.00. Zona support adalah pita MA 5/20 hari untuk referensi; penutupan di dalam pita dicatat sebagai observasi studi kuantitatif publik (Support-Zone Study), bukan sinyal trading atau rekomendasi.'],
+      ['<b>Batas atas/bawah studi · observasi</b> — batas atas studi = penutupan × 1.10 (+10%) · batas bawah studi = penutupan × 0.90 (−10%) · observasi maksimal 60 hari — rentang referensi ±10% dari penutupan. Zona support adalah pita MA 5/20 hari untuk referensi; penutupan di dalam pita dicatat sebagai observasi studi kuantitatif publik (Support-Zone Study), bukan sinyal trading atau rekomendasi.'],
       ['<b>ETF · IPO baru</b> — ETF dan produk leverage memakai 6 fitur yang sama; ETF leverage/inverse dibatasi peringkat B dengan peringatan peluruhan volatilitas. IPO < 120 sesi: fitur hilang dianggap netral (0) dan menampilkan info “IPO baru”.'],
       ['<b>Tier Movers · 5 skor terpadu</b> — penutupan terbaru (T) dan sesi sebelumnya (T-1) dihitung dengan mesin v8 95:5 yang sama. Kelima batang terpadu (posisi tren jangka panjang · volume &amp; arus nilai transaksi · kekuatan relatif · momentum · valuasi) masuk ke total 100 poin; hanya zona support yang tetap referensi di luar skor.']
     ]
@@ -4435,7 +4448,7 @@ html[data-theme="light"] .lang-switch .lang-more-menu { box-shadow: 0 16px 38px 
       (f.model === 'kr_supply' ? '' : cell(t('m_flow_vol'), ind.vol_ratio != null ? Math.round(ind.vol_ratio * 100) + '%' : '-', t('m_vol_sub'))) +
       cell(t('m_rs'), rs.excess20_pp != null ? fmtPp(rs.excess20_pp) : '-', esc(t('m_rs_20', { b: langField(rs, 'benchmark_label') || (en ? 'index' : '지수') })) + ' · ' + (rs.excess10_pp != null ? fmtPp(rs.excess10_pp) : '-')) +
       cell(t('m_dist'), esc(t('lv_res_short')) + ' ' + pctClose(lv.pct_to_resistance_from_close) + ' · ' + esc(t('lv_exit_short')) + ' ' + pctClose(lv.pct_to_exit_from_close), esc(t('m_dist_sub', { res: pct1(lv.pct_to_resistance_from_support), exit: pct1(lv.pct_to_exit_from_support) }))) +
-      cell(t('m_rr'), lv.risk_reward.toFixed(2), esc(t('m_rr_sub')) + ' · ' + esc(t('m_rr_close', { v: lv.risk_reward_from_close != null ? lv.risk_reward_from_close.toFixed(2) : '-' })) ) +
+      cell(t('m_rr'), '+10% / −10%', esc(t('m_rr_sub')) + ' · ' + esc(t('m_rr_close', { res: pctClose(lv.pct_to_resistance_from_close), exit: pctClose(lv.pct_to_exit_from_close) }))) +
       cell(t('m_res_basis'), esc(cleanBasis(langField(lv, 'resistance_basis'))), esc(t('m_sup_basis') + ' ' + langField(lv, 'support_basis'))) +
       cell(t('m_hist'), s.history_days + ' ' + t('sessions_word'), esc(s.flags.new_listing ? t('hist_new') : t('hist_ok'))) +
       cell(t('m_prev'), s.prev ? (s.prev.grade + ' · ' + fmtScore(s.prev.score)) : '-', s.prev ? (esc(s.prev.date) + ' · ' + (s.prev.delta > 0 ? '+' : '') + s.prev.delta + t('score_pts')) : '');
@@ -4506,7 +4519,7 @@ html[data-theme="light"] .lang-switch .lang-more-menu { box-shadow: 0 16px 38px 
       ot.innerHTML = '<span class="ot-lab">' + esc(olLabel()) + '</span><p class="ot-text">' + esc(olText(olk)) + '</p>';
       ot.hidden = false;
     }
-    $('verdict').innerHTML = verdictHTML(s);
+    var vd = $('verdict'); if (vd) { vd.innerHTML = ''; vd.hidden = true; }
     $('basisBtnLabel').textContent = basisBtnText(s);
     $('backLabel').textContent = t('detail_back');
     $('saveLabel').textContent = t('detail_save');

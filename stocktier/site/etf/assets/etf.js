@@ -97,7 +97,7 @@
       sec_unified: '5대 통합 점수', sec_unified_note: 'TrendFlow 95% + 보조 3축 5%',
       u_trend: '장기 추세 위치', u_trend_sub: '200일선 · 250일 위치 · 50>200',
       u_flow: '거래량·대금 흐름', u_flow_sub: '5/20일 거래량 · 거래대금 추세 · 당일 거래량',
-      u_rs: '상대강도 (지수 대비)', u_rs_sub: '지수 대비 10일 {a}%p · 20일 {b}%p',
+      u_rs: '상대강도 (지수 대비)', u_rs_sub: '지수 대비 10일 {a}%p · 20일 {b}%p', u_rs_self_tag: '기준지수',
       u_mom: '모멘텀 (RSI·추세)', u_mom_sub: 'RSI(14) {rsi}',
       u_val: '가치 (보수율·배당률)', u_val_sub: '보수율 {fee} · 배당률 {dy}',
       sec_points: '핵심 포인트', sec_metrics: '주요 지표', sec_related: '같은 자산군 상위 ETF', sec_basis: '산출 근거',
@@ -168,7 +168,7 @@
       sec_unified: 'Five unified scores', sec_unified_note: 'TrendFlow 95% + 3 auxiliary axes 5%',
       u_trend: 'Long-term trend position', u_trend_sub: '200D MA · 250D range · 50>200',
       u_flow: 'Volume & turnover flow', u_flow_sub: '5d/20d volume · turnover trend · today\'s volume',
-      u_rs: 'Relative strength (vs index)', u_rs_sub: 'vs index 10d {a}%p · 20d {b}%p',
+      u_rs: 'Relative strength (vs index)', u_rs_sub: 'vs index 10d {a}%p · 20d {b}%p', u_rs_self_tag: 'Benchmark',
       u_mom: 'Momentum (RSI·trend)', u_mom_sub: 'RSI(14) {rsi}',
       u_val: 'Value (fee · dividend)', u_val_sub: 'Expense ratio {fee} · dividend yield {dy}',
       sec_points: 'Key points', sec_metrics: 'Key metrics', sec_related: 'Top ETFs in the same asset class', sec_basis: 'How it is calculated',
@@ -240,7 +240,7 @@
     sec_unified: '5大統合スコア', sec_unified_note: 'TrendFlow 95% + 補助3軸 5%',
     u_trend: '長期トレンド位置', u_trend_sub: '200日線 · 250日位置 · 50>200',
     u_flow: '出来高・売買代金の流れ', u_flow_sub: '5/20日出来高 · 売買代金トレンド · 当日出来高',
-    u_rs: '相対強度（指数比）', u_rs_sub: '指数比 10日 {a}%p · 20日 {b}%p',
+    u_rs: '相対強度（指数比）', u_rs_sub: '指数比 10日 {a}%p · 20日 {b}%p', u_rs_self_tag: '基準指数',
     u_mom: 'モメンタム（RSI・トレンド）', u_mom_sub: 'RSI(14) {rsi}',
     u_val: 'バリュー（信託報酬・配当）', u_val_sub: '信託報酬 {fee} · 配当利回り {dy}',
     sec_points: '主なポイント', sec_metrics: '主要指標', sec_related: '同じ資産クラスの上位ETF', sec_basis: '算出根拠',
@@ -311,7 +311,7 @@
     sec_unified: '五大综合评分', sec_unified_note: 'TrendFlow 95% + 辅助3轴 5%',
     u_trend: '长期趋势位置', u_trend_sub: '200日线 · 250日区间位置 · 50>200',
     u_flow: '成交量·成交额流向', u_flow_sub: '5/20日成交量 · 成交额趋势 · 当日成交量',
-    u_rs: '相对强度（对比指数）', u_rs_sub: '对比指数 10日 {a}%p · 20日 {b}%p',
+    u_rs: '相对强度（对比指数）', u_rs_sub: '对比指数 10日 {a}%p · 20日 {b}%p', u_rs_self_tag: '基准指数',
     u_mom: '动量（RSI·趋势）', u_mom_sub: 'RSI(14) {rsi}',
     u_val: '估值（费率·股息率）', u_val_sub: '费率 {fee} · 股息率 {dy}',
     sec_points: '核心要点', sec_metrics: '主要指标', sec_related: '同资产类别领先ETF', sec_basis: '计算依据',
@@ -382,7 +382,7 @@
     sec_unified: 'Lima skor terpadu', sec_unified_note: 'TrendFlow 95% + 3 sumbu tambahan 5%',
     u_trend: 'Posisi tren jangka panjang', u_trend_sub: 'MA 200 hari · rentang 250 hari · 50>200',
     u_flow: 'Arus volume & nilai transaksi', u_flow_sub: 'Volume 5/20 hari · tren nilai · volume hari ini',
-    u_rs: 'Kekuatan relatif (vs indeks)', u_rs_sub: 'vs indeks 10h {a}%p · 20h {b}%p',
+    u_rs: 'Kekuatan relatif (vs indeks)', u_rs_sub: 'vs indeks 10h {a}%p · 20h {b}%p', u_rs_self_tag: 'Benchmark',
     u_mom: 'Momentum (RSI·tren)', u_mom_sub: 'RSI(14) {rsi}',
     u_val: 'Valuasi (rasio biaya·dividen)', u_val_sub: 'Rasio biaya {fee} · imbal hasil {dy}',
     sec_points: 'Poin utama', sec_metrics: 'Metrik utama', sec_related: 'ETF teratas di kelas aset sama', sec_basis: 'Dasar perhitungan',
@@ -1126,15 +1126,18 @@
     unis.forEach(function (u, i) {
       var ry = plan.uniTop + i * m.uniRowH;
       var labY = ry + Math.round(m.uniLabelFs * 0.86);
-      var scoreTxt = fmtScoreTxt(u.score);
+      var isSelf = !!u.self;
+      var scoreTxt = isSelf ? '—' : fmtScoreTxt(u.score);
       ctx.font = '800 ' + m.uniScoreFs + 'px ' + MONO;
       var sw = ctx.measureText(scoreTxt).width;
-      ctx.textAlign = 'right'; ctx.fillStyle = '#1E293B'; ctx.font = '800 ' + m.uniScoreFs + 'px ' + MONO;
+      ctx.textAlign = 'right'; ctx.fillStyle = isSelf ? '#6E7A8A' : '#1E293B'; ctx.font = '800 ' + m.uniScoreFs + 'px ' + MONO;
       ctx.fillText(scoreTxt, W - PAD, labY);
-      var labFit = fitEllipsis(ctx, tt(KEY[u.key] || u.key), '800', m.uniLabelFs, FONT, Math.max(120, W - PAD - sw - 20 - PAD));
+      var labTxt = isSelf ? (tt(KEY[u.key] || u.key) + ' (' + tt('u_rs_self_tag') + ')') : tt(KEY[u.key] || u.key);
+      var labFit = fitEllipsis(ctx, labTxt, '800', m.uniLabelFs, FONT, Math.max(120, W - PAD - sw - 20 - PAD));
       ctx.textAlign = 'left'; ctx.fillStyle = '#334155'; ctx.font = '800 ' + labFit.fs + 'px ' + FONT;
       ctx.fillText(labFit.text, PAD, labY);
       var barY = ry + Math.round(m.uniLabelFs * 1.2) + 2, bh = m.uniBarH, tw = innerW;
+      if (isSelf) { rr(ctx, PAD, barY, tw, 1.5, 0); ctx.fillStyle = '#E2DDD2'; ctx.fill(); return; }
       rr(ctx, PAD, barY, tw, bh, bh / 2); ctx.fillStyle = '#E2DDD2'; ctx.fill();
       var frac = Math.max(0, Math.min(1, u.score / 100));
       if (frac > 0.001) {
@@ -1437,7 +1440,8 @@
     (plan.noteLines || [tt('rb_info')]).forEach(function (ln, li) { ctx.fillText(ln, PAD, plan.noteY + li * plan.noteLineH); });
 
     /* ---- 5 unified score bars ---- */
-    drawUnifiedSection(ctx, m, plan, unis, gc, W, PAD, innerW, tt);
+    var unisDraw = (unis || []).map(function (u) { return (item.benchmark_self && u.key === 'rs') ? { key: 'rs', self: true } : u; });
+    drawUnifiedSection(ctx, m, plan, unisDraw, gc, W, PAD, innerW, tt);
 
     /* ---- key points ---- */
     ctx.fillStyle = '#6E7A8A'; ctx.font = '800 ' + m.axisHeadFs + 'px ' + MONO; spaced(ctx, tt('sec_points'), PAD, plan.pointsHeadY, 2);

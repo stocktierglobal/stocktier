@@ -58,6 +58,22 @@ def esc(v):
     return html.escape(str(v if v is not None else ""), quote=True)
 
 
+CATEGORY_KO = {
+    "Evidence": "검증 근거", "Markets": "시장", "Method": "방법론", "Price levels": "가격 레벨",
+    "Score engine": "점수 엔진", "Tier basics": "등급 기초", "Valuation": "밸류에이션",
+}
+
+
+def _cat_span(cat):
+    """가이드 카테고리 라벨 — 한국어 페이지에 영문(TIER BASICS 등)이 남지 않게 4개 언어 스팬."""
+    return "".join(f'<span data-lang="{lg}">{esc(CATEGORY_KO.get(cat, cat) if lg == "ko" else cat)}</span>' for lg in LANGS4)
+
+
+def _min_span(n):
+    """읽는 시간 — ko '8분' / 그 외 '8 min'."""
+    return "".join(f'<span data-lang="{lg}">{esc(str(n) + ("분" if lg == "ko" else " min"))}</span>' for lg in LANGS4)
+
+
 def _title_span(g, field, sep=""):
     """ko/en/ja/zh 스팬 (ja·zh 는 콘텐츠가 없으면 en 값 사용)."""
     out = []
@@ -205,7 +221,7 @@ def article_page(g, index):
         f'<a href="../{esc(x["slug"])}/"><span data-lang="en">{esc(x["title_en"])}</span>'
         f'<span data-lang="ko">{esc(x["title_ko"])}</span><span data-lang="ja">{esc(x["title_en"])}</span>'
         f'<span data-lang="zh">{esc(x["title_en"])}</span>'
-        f'<small>{esc(x["category_en"])} · {x["read_min"]} min</small></a>'
+        f'<small>{_cat_span(x["category_en"])} · {_min_span(x["read_min"])}</small></a>'
         for x in rel
     )
     ui = GUIDE_UI
@@ -225,13 +241,13 @@ def article_page(g, index):
   </nav>
 
   <div class="page-hero">
-    <span class="eyebrow">{esc(g["category_en"])}</span>
+    <span class="eyebrow">{_cat_span(g["category_en"])}</span>
     <h1>{_title_span(g, "title")}</h1>
     <p class="lead">{_title_span(g, "desc")}</p>
     <div class="meta-line">
       <span><b>{"".join(f'<span data-lang="{lg}">{esc(ui[lg]["updated"])}</span>' for lg in LANGS4)}</b> {GUIDE_UPDATED}</span>
       <span><b>{"".join(f'<span data-lang="{lg}">{esc(ui[lg]["read"])}</span>' for lg in LANGS4)}</b> {g["read_min"]} {"".join(f'<span data-lang="{lg}">{esc(ui[lg]["min"])}</span>' for lg in LANGS4)}</span>
-      <span class="mono">{esc(g["category_en"])}</span>
+      <span class="mono">{_cat_span(g["category_en"])}</span>
     </div>
   </div>
 
@@ -313,14 +329,14 @@ def hub_page():
     for i, g in enumerate(GUIDES, 1):
         cards.append(
             f'<a class="gcard" href="./{esc(g["slug"])}/">'
-            f'<span class="g-eyebrow">{i:02d} · {esc(g["category_en"])}</span>'
+            f'<span class="g-eyebrow">{i:02d} · {_cat_span(g["category_en"])}</span>'
             f'<span class="g-title"><span data-lang="en">{esc(g["title_en"])}</span>'
             f'<span data-lang="ko">{esc(g["title_ko"])}</span><span data-lang="ja">{esc(g["title_en"])}</span>'
             f'<span data-lang="zh">{esc(g["title_en"])}</span></span>'
             f'<span class="g-ex"><span data-lang="en">{esc(g["card_en"])}</span>'
             f'<span data-lang="ko">{esc(g["card_ko"])}</span><span data-lang="ja">{esc(g["card_en"])}</span>'
             f'<span data-lang="zh">{esc(g["card_en"])}</span></span>'
-            f'<span class="g-meta">{g["read_min"]} min</span></a>'
+            f'<span class="g-meta">{_min_span(g["read_min"])}</span></a>'
         )
     cards_html = "".join(cards)
 

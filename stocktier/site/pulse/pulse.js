@@ -22,6 +22,7 @@
       nav_tr: 'Track Record', nav_compare: 'Stock vs Stock', nav_more: 'More', nav_method: 'Methodology',
       nav_guides: 'Guides', nav_about: 'About', nav_contact: 'Contact', nav_charttier: '🎮 ChartTier',
       tab_us: 'US Market Board', tab_kr: 'Korea Market Board', updated: 'Updated', asof: 'Session',
+      idx_close: 'Close', idx_intra: 'Intraday', idx_prev: 'Prev close', leaders_note_sum: 'How to read these numbers',
       col_time: 'Time (ET)', col_note: 'Note / result',
       col_kr: ['KOSPI', 'KOSDAQ', 'Futures'], col_us: ['S&P 500', 'Nasdaq', 'SOX'],
       cap_us: '8:30 AM ET pre-open → 9:30 AM open → hourly → 4:00 PM ET close',
@@ -58,6 +59,7 @@
       nav_tr: '성적표', nav_compare: '종목 비교', nav_more: '더보기', nav_method: '방법론',
       nav_guides: '가이드', nav_about: '소개', nav_contact: '문의', nav_charttier: '🎮 ChartTier',
       tab_us: '미국 마켓보드', tab_kr: '한국 마켓보드', updated: '최종 갱신', asof: '세션',
+      idx_close: '마감', idx_intra: '장중', idx_prev: '전일 종가', leaders_note_sum: '지표 읽는 법',
       col_time: '시각 (KST)', col_note: '비고 / 결과',
       col_kr: ['코스피', '코스닥', '선물'], col_us: ['S&P 500', '나스닥', 'SOX'],
       cap_us: '22:30 장전 → 23:30 개장 → 매시 → 06:00 마감 (KST)',
@@ -94,6 +96,7 @@
       nav_tr: '成績表', nav_compare: '銘柄比較', nav_more: 'その他', nav_method: '方法論',
       nav_guides: 'ガイド', nav_about: '紹介', nav_contact: 'お問い合わせ', nav_charttier: '🎮 ChartTier',
       tab_us: '米国マーケットボード', tab_kr: '韓国マーケットボード', updated: '最終更新', asof: 'セッション',
+      idx_close: '大引け', idx_intra: '取引中', idx_prev: '前日終値', leaders_note_sum: '指標の見方',
       col_time: '時刻 (ET)', col_note: '備考 / 結果',
       col_kr: ['KOSPI', 'KOSDAQ', '先物'], col_us: ['S&P 500', 'ナスダック', 'SOX'],
       cap_us: '8:30 AM ET 寄り前 → 9:30 AM 寄り付き → 毎時 → 4:00 PM ET 引け',
@@ -129,6 +132,7 @@
       nav_tr: '成绩单', nav_compare: '个股对比', nav_more: '更多', nav_method: '方法论',
       nav_guides: '指南', nav_about: '关于', nav_contact: '联系', nav_charttier: '🎮 ChartTier',
       tab_us: '美国市场看板', tab_kr: '韩国市场看板', updated: '最后更新', asof: '交易日',
+      idx_close: '收盘', idx_intra: '盘中', idx_prev: '前收盘', leaders_note_sum: '指标说明',
       col_time: '时间 (ET)', col_note: '备注 / 结果',
       col_kr: ['KOSPI', 'KOSDAQ', '期货'], col_us: ['S&P 500', '纳斯达克', 'SOX'],
       cap_us: '8:30 AM ET 盘前 → 9:30 AM 开盘 → 每小时 → 4:00 PM ET 收盘',
@@ -164,6 +168,7 @@
       nav_tr: 'Rekam Jejak', nav_compare: 'Bandingkan Saham', nav_more: 'Lainnya', nav_method: 'Metodologi',
       nav_guides: 'Panduan', nav_about: 'Tentang', nav_contact: 'Kontak', nav_charttier: '🎮 ChartTier',
       tab_us: 'Papan Pasar AS', tab_kr: 'Papan Pasar Korea', updated: 'Diperbarui', asof: 'Sesi',
+      idx_close: 'Tutup', idx_intra: 'Intraday', idx_prev: 'Penutupan sblm', leaders_note_sum: 'Cara membaca angka ini',
       col_time: 'Waktu (ET)', col_note: 'Catatan / hasil',
       col_kr: ['KOSPI', 'KOSDAQ', 'Futures'], col_us: ['S&P 500', 'Nasdaq', 'SOX'],
       cap_us: '8:30 AM ET pra-pembukaan → 9:30 AM pembukaan → tiap jam → 4:00 PM ET penutupan',
@@ -334,9 +339,10 @@
     if (ld.kind === 'kr') {
       var notes = [ld.flow, ld.burst].filter(Boolean).map(function (sec) {
         var n = tr(sec.note, lang);
-        return n ? '<div class="hint" style="margin-top:6px">' + esc(n) + '</div>' : '';
+        return n ? '<div class="hint">' + esc(n) + '</div>' : '';
       }).join('');
-      return krSectionHtml(ld.flow, lang) + krSectionHtml(ld.burst, lang) + notes;
+      return krSectionHtml(ld.flow, lang) + krSectionHtml(ld.burst, lang) +
+        (notes ? '<details class="fold-hint"><summary>' + esc(t(lang, 'leaders_note_sum')) + '</summary><div class="fold-hint-body">' + notes + '</div></details>' : '');
     }
     var srows = (ld.sectors || []).map(function (s) {
       var chips = (s.chips || []).map(function (c) {
@@ -356,7 +362,7 @@
     }).join('');
     return '<div class="card-head"><h2>📊 ' + esc(tr(ld.title, lang)) + '</h2><span class="cap">' + esc(tr(ld.cap, lang)) + '</span></div>' +
       '<div class="slist">' + srows + '</div>' +
-      '<div class="hint" style="margin-top:8px">' + esc(tr(ld.note, lang)) + '</div>';
+      (tr(ld.note, lang) ? '<details class="fold-hint"><summary>' + esc(t(lang, 'leaders_note_sum')) + '</summary><div class="fold-hint-body"><div class="hint">' + esc(tr(ld.note, lang)) + '</div></div></details>' : '');
   }
 
   function evidenceHtml(b, lang) {
@@ -383,6 +389,52 @@
       '<section class="card leaders-card">' + leadersHtml(b, lang) + '</section>' +
       '<a class="cta-banner" href="/" rel="noopener">' + esc(t(lang, 'cta_board')) + '</a>' +
       evidenceHtml(b, lang);
+  }
+
+  /* 현재 지수 3칸 카드 — 보드별 지수 라벨(한국어: 코스피·코스닥·코스피200 선물 / 나스닥·SOX) */
+  var IDX_LABELS = {
+    SPX: { en: 'S&P 500', ko: 'S&P 500', ja: 'S&P 500', zh: 'S&P 500', id: 'S&P 500' },
+    NDX: { en: 'Nasdaq', ko: '나스닥', ja: 'ナスダック', zh: '纳斯达克', id: 'Nasdaq' },
+    SOX: { en: 'SOX', ko: 'SOX', ja: 'SOX', zh: 'SOX', id: 'SOX' },
+    KOSPI: { en: 'KOSPI', ko: '코스피', ja: 'KOSPI', zh: 'KOSPI', id: 'KOSPI' },
+    KOSDAQ: { en: 'KOSDAQ', ko: '코스닥', ja: 'KOSDAQ', zh: 'KOSDAQ', id: 'KOSDAQ' },
+    FUT: { en: 'KOSPI 200 futures', ko: '코스피200 선물', ja: 'KOSPI200先物', zh: 'KOSPI200期货', id: 'Futures KOSPI 200' }
+  };
+  function idxCardRows(b) {
+    var out = [];
+    (b.indices || []).forEach(function (ix) {
+      var val = null, chg = null, kind = '';
+      for (var i = (b.slots || []).length - 1; i >= 0; i--) {
+        var sl = b.slots[i];
+        if (sl.status !== 'confirmed') continue;
+        var c = null;
+        (sl.cells || []).forEach(function (x) { if (x.key === ix.key) c = x; });
+        if (c && c.status === 'confirmed' && c.value !== null && c.value !== undefined) {
+          val = c.value; chg = c.chg_pct; kind = (sl.kind === 'close') ? 'close' : 'intra'; break;
+        }
+      }
+      if (val === null || val === undefined) {
+        if (ix.now && ix.now.value !== null && ix.now.value !== undefined) { val = ix.now.value; chg = ix.now.chg_pct; kind = 'intra'; }
+        else { val = ix.prev_close; chg = ix.chg_pct; kind = 'prev'; }
+      }
+      out.push({ key: ix.key, val: val, chg: chg, kind: kind });
+    });
+    return out;
+  }
+  function idxCardsHtml(lang) {
+    var b = board && board[activeTab];
+    if (!b) return '';
+    return idxCardRows(b).map(function (r) {
+      var lab = (IDX_LABELS[r.key] || {})[lang] || (IDX_LABELS[r.key] || {}).en || r.key;
+      var stK = r.kind === 'close' ? 'idx_close' : (r.kind === 'intra' ? 'idx_intra' : 'idx_prev');
+      var v = (r.val === null || r.val === undefined || isNaN(r.val)) ? '—' : Number(r.val).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      var ch = r.chg;
+      var cls = signCls(ch);
+      var arrow = (ch !== null && ch !== undefined && ch > 0) ? '▲' : ((ch !== null && ch !== undefined && ch < 0) ? '▼' : '');
+      return '<div class="idx-card"><div class="idx-top"><span class="idx-name">' + esc(lab) + '</span><span class="idx-state">' + esc(t(lang, stK)) + '</span></div>' +
+        '<div class="idx-val">' + esc(v) + '</div>' +
+        '<div class="idx-chg ' + cls + '">' + arrow + ' ' + esc(pct(ch)) + '</div></div>';
+    }).join('');
   }
 
   function macroHtml(lang) {
@@ -423,7 +475,7 @@
       var dirTxt = s.dir_total ? (' · ' + esc(t(lang, 'arc_dir_short')) + ' ' + s.dir_count + '/' + s.dir_total) : '';
       return '<div class="arc-sess"><div class="arc-top">' +
         '<span class="arc-mk">' + esc(tr(s.market_label, lang)) + '</span>' +
-        '<span class="arc-date">' + esc(tr(s.date_label, lang)) + ' · Base ' + esc(s.base_time || '') + '</span>' +
+        '<span class="arc-date">' + esc(tr(s.date_label, lang)) + (lang === 'ko' ? ' · 기준 ' : ' · Base ') + esc(s.base_time || '') + '</span>' +
         '<span class="arc-sum"><b>HIT ' + (s.hit_count || 0) + '/' + (s.hit_total || 0) + '</b>' + dirTxt + '</span>' +
         '</div>' + rows + '</div>';
     }
@@ -780,6 +832,8 @@
     });
     var sm = document.getElementById('metaSession');
     if (sm && board && board[activeTab]) sm.textContent = tr(board[activeTab].session_label, lang);
+    var ic = $('#idxCards');
+    if (ic && board) { ic.setAttribute('data-board', activeTab); ic.innerHTML = idxCardsHtml(lang); }
     var strip = $('#macroStrip');
     if (strip) {
       strip.setAttribute('data-board', activeTab);

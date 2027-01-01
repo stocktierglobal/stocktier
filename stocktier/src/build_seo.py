@@ -28,6 +28,7 @@ from ga4 import GA4_BLOCK, has_single_ga4, strip_ga4
 from adsense import ADSENSE_BLOCK, ADSENSE_CLIENT, ADS_TXT_BLOCK, ADS_TXT_LINE, has_single_adsense, strip_adsense
 from zh_hant import to_traditional  # 중국어 간체→번체(繁體) 간이 변환 (홍콩/중국 시장 정적 페이지용)
 import langsplit  # 다국어 data-lang -> EN 기본 HTML + /data/i18n/{key}.json 언어팩
+import ko_terms  # 영문 섹터·업종 → 한국어 표기(한국어 페이지 잔존 영문 정리)
 import oneliner  # 심플 한줄평 — 상태 분류·5개국어 문구 (src/oneliner.py 단일 원천)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -341,8 +342,8 @@ UI = {
         "foot_disc": "본 페이지는 공개 시세 기반 정량 계산 참고치이며 매매 추천·투자 자문이 아닙니다. 최종 판단과 책임은 투자자 본인에게 있습니다.",
         "h_levels": "지지 · 저항 · 이탈 참고선", "lv_support": "지지 참고대", "lv_resistance": "상단 저항 참고선", "lv_exit": "하방 이탈 참고선",
         "lv_avg": "평균 {v}", "sub_res": "{basis} · 현재가 대비 {pct}", "sub_exit": "현재가 대비 {pct}{capped}",
-        "capped": " · 이탈폭 상한 적용", "rr_word": "1차 손익비",
-        "note": "지지 참고대 평균 <b>{avg}</b> 대비: 저항 {res}·이탈 {exit} · 현재가 대비: 저항 {rc}·이탈 {ec} · 1차 손익비 <b>{rr}</b> (지지평균 기준 · 현재가 기준 {rrc}) · 지지 참고대 하단이 하방 이탈선보다 아래면 하방 이탈은 지지 참고대 하단 기준 · <a href=\"../../methodology/#levels\">산식 보기</a>",
+        "capped": " · 이탈폭 상한 적용", "rr_word": "±10% 참조 구간",
+        "note": "지지 참고대 평균 <b>{avg}</b> 대비: 저항 {res}·이탈 {exit} · 현재가 대비: 저항 {rc}·이탈 {ec} · 기준가 대비 ±10% 참조 구간(연구 기준 상단 +10%·하단 −10%, 지지 참고대 하단이 그보다 아래면 하방 이탈은 지지 참고대 하단 기준) · <a href=\"../../methodology/#levels\">산식 보기</a>",
         "h_breakdown": "5대 통합 점수 구성 (95:5 가중)", "th_axis": "통합 지표", "th_score": "점수 / 100 · 가중치", "total": "통합 점수",
         "h_points": "4대 핵심 포인트",
         "cta_open": "티어보드에서 {name} 스코어카드 열기 →", "cta_board": "{market} 전체 티어보드 보기", "cta_method": "산출 방법론 보기",
@@ -364,8 +365,8 @@ UI = {
         "foot_disc": "Reference figures are quantitative calculations from public market data, not investment advice or a recommendation. Final decisions and responsibility rest with the investor.",
         "h_levels": "Support · Resistance · Downside reference", "lv_support": "Support zone", "lv_resistance": "Resistance line", "lv_exit": "Downside reference line",
         "lv_avg": "Avg {v}", "sub_res": "{basis} · vs current price {pct}", "sub_exit": "vs current price {pct}{capped}",
-        "capped": " · downside-reference cap applied", "rr_word": "Initial R/R",
-        "note": "Vs support-zone average <b>{avg}</b>: resistance {res}, downside ref {exit} · vs current price: resistance {rc}, downside ref {ec} · Initial R/R <b>{rr}</b> (from support average · from close {rrc}) · if the support zone's lower bound sits below the downside reference line, the downside reference is measured from the support-zone low · <a href=\"../../methodology/#en-levels\">formula</a>",
+        "capped": " · downside-reference cap applied", "rr_word": "±10% reference band",
+        "note": "Vs support-zone average <b>{avg}</b>: resistance {res}, downside ref {exit} · vs current price: resistance {rc}, downside ref {ec} · ±10% reference band from the close (study upper +10% / lower −10%; if the support zone's lower bound sits below the downside reference line, the downside reference is measured from the support-zone low) · <a href=\"../../methodology/#en-levels\">formula</a>",
         "h_breakdown": "5 unified scores (95:5 weights)", "th_axis": "Unified score", "th_score": "Score / 100 · weight", "total": "Total",
         "h_points": "Four key points",
         "cta_open": "Open the {name} scorecard in the tier board →", "cta_board": "Full {market} tier board", "cta_method": "Scoring methodology",
@@ -388,8 +389,8 @@ UI = {
         "foot_disc": "本ページは公開相場に基づく定量的な計算の参考値であり、売買推奨・投資助言ではありません。最終判断と責任は投資家ご本人にあります。",
         "h_levels": "サポート・レジスタンス・下値参考線", "lv_support": "サポート参考帯", "lv_resistance": "上値抵抗参考線", "lv_exit": "下値参考線",
         "lv_avg": "平均 {v}", "sub_res": "{basis} · 現在値比 {pct}", "sub_exit": "現在値比 {pct}{capped}",
-        "capped": " · 下値参考幅上限適用", "rr_word": "一次リスクリワード",
-        "note": "サポート参考帯平均 <b>{avg}</b> 比：レジスタンス {res}・下値参考 {exit} · 現在値比：レジスタンス {rc}・下値参考 {ec} · 一次リスクリワード <b>{rr}</b>（サポート平均基準 · 現在値基準 {rrc}）· サポート参考帯の下限が下値参考線より下にある場合、下値参考はサポート参考帯の下限基準 · <a href=\"../../methodology/#en-levels\">算式</a>",
+        "capped": " · 下値参考幅上限適用", "rr_word": "±10% 参考レンジ",
+        "note": "サポート参考帯平均 <b>{avg}</b> 比：レジスタンス {res}・下値参考 {exit} · 現在値比：レジスタンス {rc}・下値参考 {ec} · 終値比 ±10% 参考レンジ（研究基準上限 +10%・下限 −10%、サポート参考帯の下限がその下にある場合、下値参考はサポート参考帯の下限基準）· <a href=\"../../methodology/#en-levels\">算式</a>",
         "h_breakdown": "5大統合スコア構成（95:5 加重）", "th_axis": "統合指標", "th_score": "スコア / 100・重み", "total": "統合スコア",
         "h_points": "4つの主要ポイント",
         "cta_open": "ティアボードで {name} のスコアカードを開く →", "cta_board": "{market} 全体ティアボードを見る", "cta_method": "算出方法を見る",
@@ -411,8 +412,8 @@ UI = {
         "foot_disc": "本页面为基于公开行情的量化计算参考值，不构成买卖推荐或投资建议。最终判断与责任由投资者本人承担。",
         "h_levels": "支撑 · 阻力 · 下行参考线", "lv_support": "支撑参考区", "lv_resistance": "上方阻力参考线", "lv_exit": "下行参考线",
         "lv_avg": "均值 {v}", "sub_res": "{basis} · 较现价 {pct}", "sub_exit": "较现价 {pct}{capped}",
-        "capped": " · 已适用下行参考幅度上限", "rr_word": "初级盈亏比",
-        "note": "较支撑参考区均值 <b>{avg}</b>：阻力 {res}·下行参考 {exit} · 较现价：阻力 {rc}·下行参考 {ec} · 初级盈亏比 <b>{rr}</b>（按支撑均值 · 按现价 {rrc}）· 若支撑参考区下沿位于下行参考线下方，下行参考以支撑参考区下沿为基准 · <a href=\"../../methodology/#en-levels\">查看公式</a>",
+        "capped": " · 已适用下行参考幅度上限", "rr_word": "±10% 参考区间",
+        "note": "较支撑参考区均值 <b>{avg}</b>：阻力 {res}·下行参考 {exit} · 较现价：阻力 {rc}·下行参考 {ec} · 较收盘价 ±10% 参考区间（研究基准上限 +10%·下限 −10%；若支撑参考区下沿位于下行参考线下方，下行参考以支撑参考区下沿为基准）· <a href=\"../../methodology/#en-levels\">查看公式</a>",
         "h_breakdown": "5 大综合评分构成（95:5 权重）", "th_axis": "综合指标", "th_score": "得分 / 100 · 权重", "total": "综合评分",
         "h_points": "四大核心看点",
         "cta_open": "在分级看板打开 {name} 评分卡 →", "cta_board": "查看 {market} 全部看板", "cta_method": "查看计算方法",
@@ -481,8 +482,8 @@ def profile_html(s, mk):
     rows = "".join(
         f'<div class="profile-row"><span class="pr-k">{heading(rk)}</span><p class="pr-t">{spans(ck)}</p></div>'
         for rk, ck in (("k1", "biz"), ("k2", "ctx"), ("k3", "watch")))
-    return (f'<h2 id="company-context">{heading("h")}</h2>\n  <div class="profile-box">{rows}</div>\n'
-            f'  <p class="quiet" style="font-size:12px;margin-top:8px">{heading("note")}</p>')
+    return (f'<details class="fold-sec" id="company-context"><summary>{heading("h")}</summary><div class="fold-body">\n  <div class="profile-box">{rows}</div>\n'
+            f'  <p class="quiet" style="font-size:12px;margin-top:8px">{heading("note")}</p></div></details>')
 GUIDE_TITLES_ZH = {"methodology": "计算方法", "glossary": "指标词典", "about": "关于", "contact": "联系我们", "privacy": "隐私政策", "terms": "服务条款", "disclaimer": "投资提示·免责声明"}
 
 
@@ -958,7 +959,12 @@ def _soft_text(txt):
                   .replace("study upper bound +10% from close", "+10% upper reference from close")
                   .replace("終値比 +10% 研究基準上限", "終値比 +10% 上値参考")
                   .replace("较收盘价 +10% 研究基准上限", "较收盘价 +10% 上方参考")
-                  .replace("Batas atas studi +10% dari penutupan", "Batas atas referensi +10% dari penutupan"))
+                  .replace("Batas atas studi +10% dari penutupan", "Batas atas referensi +10% dari penutupan")
+                  # 고정 ±10% 브래킷을 '손익비 1.00'으로 소개하던 옛 문구 → 기준가 대비 ±10% 참조 구간으로 정직 표기
+                  .replace("(손익비 1.00)", "(기준가 대비 ±10% 참조 구간)")
+                  .replace(" (R/R 1.00)", " (±10% reference band from close)")
+                  .replace("（リスクリワード 1.00）", "（終値比 ±10% 参考レンジ）")
+                  .replace("（盈亏比 1.00）", "（较收盘价 ±10% 参考区间）"))
 
 
 def points_html(s, mk):
@@ -1141,6 +1147,8 @@ CLOSE_NOTE = {
     "zh": "收盘价基准 · Updated at market close",
     "id": "Berdasarkan harga penutupan · Updated at market close",
 }
+# 한국어 페이지에 남았던 'Updated at market close' 영문 잔존 제거 (ja/zh/id 는 원문 유지)
+CLOSE_NOTE["ko"] = "장 마감 종가 기준"
 TV_BTN = {"ko": "TradingView 차트", "en": "TradingView chart", "ja": "TradingView チャート",
           "zh": "TradingView 图表", "id": "Grafik TradingView"}
 YH_BTN = {"ko": "Yahoo Finance 시세", "en": "Yahoo Finance quote", "ja": "Yahoo Finance 相場",
@@ -1478,9 +1486,9 @@ def quant_summary_html(s, mk, nm, industry_l, market_l, cur, base_date, count):
     title = "".join(f'<span data-lang="{lg}">{e(z(QUANT_TITLE[lg].format(ticker=q_tk, date=q_dt[lg]), mk) if lg == "zh" else QUANT_TITLE[lg].format(ticker=q_tk, date=q_dt[lg]))}</span>' for lg in LANGS5)
     paras = "".join(f'<p data-lang="{lg}">{e(z(q[lg], mk) if lg == "zh" else q[lg])}</p>' for lg in LANGS5)
     note = "".join(f'<span data-lang="{lg}">{e(z(QUANT_NOTE[lg], mk) if lg == "zh" else QUANT_NOTE[lg])}</span>' for lg in LANGS5)
-    return (f'<h2 id="quant-summary">{title}</h2>\n'
+    return (f'<details class="fold-sec" id="quant-summary"><summary>{title}</summary><div class="fold-body">\n'
             f'  <div class="quant-summary">{paras}</div>\n'
-            f'  <p class="quant-note">{note}</p>\n')
+            f'  <p class="quant-note">{note}</p></div></details>\n')
 
 
 def stock_page(s, mk, meta, stocks):
@@ -1532,7 +1540,7 @@ def stock_page(s, mk, meta, stocks):
         "zh": z(s.get("benchmark_name_zh") or s.get("benchmark_name_en") or "指数", mk),
     }
     industry_l = {
-        "ko": s.get("industry") or s.get("sector") or "",
+        "ko": ko_terms.ko_industry(s.get("industry") or s.get("industry_en") or s.get("sector_ko") or s.get("sector"), ""),
         "en": s.get("industry_en") or s.get("sector_en") or s.get("sector") or "",
         "ja": s.get("industry_ja") or s.get("industry_en") or "",
         "zh": z(s.get("industry_zh") or s.get("industry_en") or "", mk),
@@ -1540,7 +1548,7 @@ def stock_page(s, mk, meta, stocks):
     # 실제 섹터(GICS) 라벨 — US "Big Tech · Platforms · High-Vol Growth"(채점 그룹명)가 AMC(Communication Services)·
     # NIO(Auto Manufacturers) 같은 종목에까지 붙던 오분류를 막는다. 섹터가 없으면 채점 그룹 라벨로 폴백.
     sector_l = {
-        "ko": s.get("sector") or s.get("sector_en") or group_l["ko"],
+        "ko": ko_terms.ko_sector(s.get("sector") or s.get("sector_en") or s.get("industry"), group_l["ko"]),
         "en": s.get("sector_en") or s.get("sector") or group_l["en"],
         "ja": s.get("sector_ja") or s.get("sector_en") or group_l["ja"],
         "zh": z(s.get("sector_zh") or s.get("sector_en") or group_l["zh"], mk),
@@ -1733,9 +1741,10 @@ def stock_page(s, mk, meta, stocks):
   <h2>{h2({"ko": "지지 · 저항 · 이탈 참고선", "en": "Support · Resistance · Downside reference", "ja": "サポート・レジスタンス・下値参考線", "zh": z("支撑 · 阻力 · 下行参考线", mk)})}</h2>
   {levels_html(s, mk)}
 
-  <h2>{h2({lg: hd[lg]["h_breakdown"] for lg in LANGS4})}</h2>
+  <details class="fold-sec" id="score-breakdown"><summary>{h2({lg: hd[lg]["h_breakdown"] for lg in LANGS4})}</summary><div class="fold-body">
   {breakdown_html(s, mk)}
   {notices_html(s, mk)}
+  </div></details>
 
   <h2>{h2({lg: hd[lg]["h_points"] for lg in LANGS4})}</h2>
   {points_html(s, mk)}

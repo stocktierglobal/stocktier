@@ -137,7 +137,7 @@
   <div class="grid g4" style="margin-top:18px">
     <div class="tile"><div class="t-k">Score</div><div class="t-v">100<span style="font-size:13px">pts</span></div><div class="t-s">100 × sigmoid(2.2 × z_bar) − 8-point penalty</div></div>
     <div class="tile"><div class="t-k">Grades</div><div class="t-v">S·A·B·C</div><div class="t-s">KR 77.33 / 50.57 / 31.73 · Other 72.42 / 64.42 / 33.87</div></div>
-    <div class="tile"><div class="t-k">Horizon</div><div class="t-v">+10 / −10</div><div class="t-s">Study upper +10% · lower −10% · max 60 days · R/R 1.00</div></div>
+    <div class="tile"><div class="t-k">Horizon</div><div class="t-v">+10 / −10</div><div class="t-s">Study upper +10% · lower −10% · max 60 days · ±10% reference band from close</div></div>
     <div class="tile"><div class="t-k">Validation</div><div class="t-v">5y · 10y</div><div class="t-s">KR 5y (2022–2026) · US 10y (2017–2026) out-of-sample</div></div>
   </div>
 
@@ -236,7 +236,7 @@ Aux score   = (RS + MOM + VAL) ÷ 3
   <p>The reference study range is mechanical from the close. The study upper and lower bounds are <b>fixed percentages of the close</b> for every instrument.</p>
   <div class="formula">study upper = close × 1.10  (+10.0%)
 study lower = close × 0.90  (−10.0%)   ※ rounded to the tick, kept symmetric
-reward/risk = (study upper − close) ÷ (close − study lower) = 1.00
+study band = ±10% from the close by construction (symmetric ±10% reference band, not a measured price target)
 max observation = 60 days from the study start (settled at the 60th-day close if neither bound is reached)</div>
   <h3>Support zone — study entry condition</h3>
   <p>The support zone shown on the card is a <b>5-day / 20-day moving-average band</b> kept as a reference. When a close lands inside this band, the public <b>Support-Zone Study</b> records an observation — a quantitative reference case for open verification, not a trading signal or recommendation.</p>
