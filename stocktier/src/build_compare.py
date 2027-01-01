@@ -145,12 +145,18 @@ LBL_SCORE = L("종합 점수", "Score", "総合スコア", "综合评分", "Skor
 LBL_PRICE = L("현재가", "Price", "現在値", "现价", "Harga")
 LBL_SUPPORT = L("지지 참고대", "Support zone", "サポート参考帯", "支撑参考区", "Zona support")
 LBL_EXIT = L("하방 이탈", "Downside ref", "下値参考", "下行参考", "Referensi bawah")
-LBL_RES = L("상단 저항", "Resistance", "上値抵抗", "上方阻力", "Resistance")
+# 상단 저항 = 목표가가 아니라 기준가 +10% 고정 참조선(상세 페이지의 '상단 저항 참고선'과 같은 뜻).
+# 모바일 2열 카드(라벨 폭 390px에서 ~104px · 원화 가격이면 ~86px)에 한 줄로 들어가는 길이로 맞춘다.
+LBL_RES = L("저항 +10%", "Resistance +10%", "上値抵抗 +10%", "上方阻力 +10%", "Resistance +10%")
 LBL_ASOF = L("기준일", "As of", "基準日", "基准日", "Per tanggal")
 LBL_FEE = L("운용보수", "Expense ratio", "経費率", "费率", "Beban pengelolaan")
 LBL_DIV = L("배당수익률", "Dividend yield", "配当利回り", "股息率", "Imbal hasil dividen")
 LBL_VIEW_DETAIL = L("상세 페이지 보기 ↗", "View detail page ↗", "詳細ページを見る ↗", "查看详情页 ↗", "Lihat halaman detail ↗")
 LBL_ONE_LINER = L("한 줄평", "One-liner", "ひとこと評価", "一句话点评", "Ringkasan singkat")
+
+# 검색 입력 placeholder — 모바일 2열 입력칸(390px에서 글자 폭 ~116px, 360px에서 ~101px)에 잘리지 않는 길이.
+# (compare.js 의 DICT[...].placeholder 와 같은 값 — 빌드 가드가 둘을 대조한다)
+CMP_PLACEHOLDER = L("종목·티커 검색", "Ticker / name", "ティッカー", "代码·名称", "Ticker / nama")
 
 HUB_TEXTS = {
     "title": L("주식·ETF 비교 — 종목·ETF 나란히 비교 | StockTier Global",
@@ -165,10 +171,10 @@ HUB_TEXTS = {
                "Bandingkan dua atau tiga dari {stocks} saham dan {etfs} ETF di {mkts} pasar: tier (S/A/B/C), skor, ringkasan singkat, lima sumbu TrendFlow, zona support, referensi bawah, resistance, dan kapitalisasi/aset bersih dalam satu layar."),
     "h1": L("주식·ETF 나란히 비교", "Compare stocks & ETFs head-to-head", "株式・ETFを並べて比較", "股票·ETF 并排对比", "Bandingkan saham & ETF berdampingan"),
     "lead": L("티커나 종목명(예: SPY, NVDA, 삼성전자)을 검색해 2종목(최대 3종목)을 고르면 등급·점수·5대 축·참고 가격대·규모를 한 화면에서 비교할 수 있습니다.",
-              "Search by ticker or name (e.g. SPY, NVDA, Samsung Electronics) and pick two instruments — three if you like — to compare tier, score, the five TrendFlow axes, reference price levels and size on one screen.",
-              "ティッカーや銘柄名（例：SPY、NVDA、サムスン電子）で検索し、2銘柄（最大3銘柄）を選ぶと、格付・スコア・5軸・参考価格帯・規模を一画面で比較できます。",
-              "按代码或名称搜索（如 SPY、NVDA、三星电子），选择2只（最多3只）即可在同一屏幕对比等级、评分、五大轴、参考价位和规模。",
-              "Cari dengan ticker atau nama (mis. SPY, NVDA, Samsung Electronics), lalu pilih dua — atau tiga — instrumen untuk membandingkan tier, skor, lima sumbu TrendFlow, level harga referensi, dan ukuran dalam satu layar."),
+              "Search by ticker or name (e.g. SPY, NVDA, AAPL) and pick two instruments — three if you like — to compare tier, score, the five TrendFlow axes, reference price levels and size on one screen.",
+              "ティッカーや銘柄名（例：SPY、NVDA、AAPL）で検索し、2銘柄（最大3銘柄）を選ぶと、格付・スコア・5軸・参考価格帯・規模を一画面で比較できます。",
+              "按代码或名称搜索（如 SPY、NVDA、AAPL），选择2只（最多3只）即可在同一屏幕对比等级、评分、五大轴、参考价位和规模。",
+              "Cari dengan ticker atau nama (mis. SPY, NVDA, AAPL), lalu pilih dua — atau tiga — instrumen untuk membandingkan tier, skor, lima sumbu TrendFlow, level harga referensi, dan ukuran dalam satu layar."),
     "label_a": L("종목 A", "Stock / ETF A", "銘柄 A", "标的 A", "Saham / ETF A"),
     "label_b": L("종목 B", "Stock / ETF B", "銘柄 B", "标的 B", "Saham / ETF B"),
     "label_c": L("종목 C (선택)", "Third (optional)", "銘柄 C（任意）", "标的 C（可选）", "Ketiga (opsional)"),
@@ -982,7 +988,7 @@ def hub_page(data, items, pair_rows):
         if ia["mk"] == "KR" and ib["mk"] == "KR":
             # 한국 종목은 종목코드 대신 종목명(5개국어 스팬 — 한국어 모드에서 한국 종목명으로 표시)
             label = "".join(f'<span data-lang="{lg}">{e(pair_label(ia, ib, lg))}</span>' for lg in LANGS)
-            cls = "cmp-preset cmp-preset-kr"
+            cls = "cmp-preset cmp-preset-kr cmp-kr-only"
         else:
             label = e(f"{ia['tk']} vs {ib['tk']}")
             cls = "cmp-preset"
@@ -991,11 +997,13 @@ def hub_page(data, items, pair_rows):
     pop_links = []
     for r in pair_rows:
         a, b = r["va"], r["vb"]
-        krp = (a["mk"] == "KR" and b["mk"] == "KR")
+        # 한국 비교는 DOM·정적 HTML 에는 그대로 두고(정적 URL·KO 언어팩·SEO 유지) 화면에는 KO 에서만 보인다
+        krp = (a["mk"] == "KR" or b["mk"] == "KR")
         bcls = "" if krp else ' class="mono"'
+        acls = "cmp-pop-item cmp-kr-only" if krp else "cmp-pop-item"
         sub = f'{sp_text(TYPE_NAMES[a["ty"]])} · {sp_text(MARKET_NAMES.get(a["mk"], MARKET_NAMES["US"]))}'
         pop_links.append(
-            f'<a class="cmp-pop-item" href="{e(r["slug"])}/"><b{bcls}>{pair_label_spans(a, b)}</b>'
+            f'<a class="{acls}" href="{e(r["slug"])}/"><b{bcls}>{pair_label_spans(a, b)}</b>'
             f'<span class="cmp-pop-sub">{sub}</span></a>')
 
     boot = {
@@ -1021,12 +1029,14 @@ def hub_page(data, items, pair_rows):
             {"@type": "ListItem", "position": 2, "name": "Compare", "item": canonical},
         ],
     }
+    # 구조화 데이터도 EN 기본 화면에 보이는 목록과 같게 US 쌍만 (한국 비교는 KO 전용 노출)
+    ld_rows = [r for r in pair_rows if r["va"]["mk"] != "KR" and r["vb"]["mk"] != "KR"]
     ld_list = {
         "@context": "https://schema.org", "@type": "ItemList",
         "name": "Popular StockTier comparisons",
         "itemListElement": [
             {"@type": "ListItem", "position": i + 1, "name": pair_label(r["va"], r["vb"], "en"), "url": r["canonical"]}
-            for i, r in enumerate(pair_rows)
+            for i, r in enumerate(ld_rows)
         ],
     }
 
@@ -1089,7 +1099,7 @@ def hub_page(data, items, pair_rows):
       <div class="cmp-slot" data-slot="a">
         <label class="cmp-lab" for="cmpSearchA">{sp_text(HUB_TEXTS["label_a"])}</label>
         <div class="cmp-search">
-          <input id="cmpSearchA" class="cmp-input" type="search" inputmode="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Ticker or name (SPY, NVDA)" aria-label="Stock or ETF A">
+          <input id="cmpSearchA" class="cmp-input" type="search" inputmode="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="{e(CMP_PLACEHOLDER['en'])}" aria-label="Stock or ETF A">
           <div class="cmp-dd" id="cmpDdA" role="listbox" hidden></div>
         </div>
         <div class="cmp-chip" id="cmpChipA"></div>
@@ -1098,7 +1108,7 @@ def hub_page(data, items, pair_rows):
       <div class="cmp-slot" data-slot="b">
         <label class="cmp-lab" for="cmpSearchB">{sp_text(HUB_TEXTS["label_b"])}</label>
         <div class="cmp-search">
-          <input id="cmpSearchB" class="cmp-input" type="search" inputmode="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Ticker or name (SPY, NVDA)" aria-label="Stock or ETF B">
+          <input id="cmpSearchB" class="cmp-input" type="search" inputmode="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="{e(CMP_PLACEHOLDER['en'])}" aria-label="Stock or ETF B">
           <div class="cmp-dd" id="cmpDdB" role="listbox" hidden></div>
         </div>
         <div class="cmp-chip" id="cmpChipB"></div>
@@ -1106,7 +1116,7 @@ def hub_page(data, items, pair_rows):
       <div class="cmp-slot cmp-slot-c" id="cmpSlotC" hidden>
         <label class="cmp-lab" for="cmpSearchC">{sp_text(HUB_TEXTS["label_c"])}</label>
         <div class="cmp-search">
-          <input id="cmpSearchC" class="cmp-input" type="search" inputmode="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Ticker or name (SPY, NVDA)" aria-label="Stock or ETF C">
+          <input id="cmpSearchC" class="cmp-input" type="search" inputmode="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="{e(CMP_PLACEHOLDER['en'])}" aria-label="Stock or ETF C">
           <div class="cmp-dd" id="cmpDdC" role="listbox" hidden></div>
         </div>
         <div class="cmp-chip" id="cmpChipC"></div>
@@ -1180,19 +1190,17 @@ ETF_HUB_TEXTS = {
               "Bandingkan dua atau tiga ETF dari sembilan pasar: tier (S/A/B/C), skor, ringkasan singkat, lima sumbu TrendFlow, zona support, referensi bawah, resistance, dan aset bersih (AUM) dalam satu layar."),
     "h1": L("ETF 나란히 비교", "Compare ETFs head-to-head", "ETFを並べて比較", "ETF 并排对比", "Bandingkan ETF berdampingan"),
     "lead": L("티커나 ETF명(예: SPY, QQQ, KODEX 200)을 검색해 2종목(최대 3종목)을 고르면 등급·점수·5대 축·참고 가격대·순자산을 한 화면에서 비교할 수 있습니다.",
-              "Search by ticker or ETF name (e.g. SPY, QQQ, KODEX 200) and pick two — three if you like — to compare tier, score, the five TrendFlow axes, reference price levels and net assets on one screen.",
-              "ティッカーやETF名（例：SPY、QQQ、KODEX 200）で検索し、2本（最大3本）を選ぶと、格付・スコア・5軸・参考価格帯・純資産を一画面で比較できます。",
-              "按代码或ETF名称搜索（如 SPY、QQQ、KODEX 200），选择2只（最多3只）即可在同一屏幕对比等级、评分、五大轴、参考价位和净资产。",
-              "Cari dengan ticker atau nama ETF (mis. SPY, QQQ, KODEX 200), lalu pilih dua — atau tiga — untuk membandingkan tier, skor, lima sumbu TrendFlow, level harga referensi, dan aset bersih dalam satu layar."),
+              "Search by ticker or ETF name (e.g. SPY, QQQ, SCHD) and pick two — three if you like — to compare tier, score, the five TrendFlow axes, reference price levels and net assets on one screen.",
+              "ティッカーやETF名（例：SPY、QQQ、SCHD）で検索し、2本（最大3本）を選ぶと、格付・スコア・5軸・参考価格帯・純資産を一画面で比較できます。",
+              "按代码或ETF名称搜索（如 SPY、QQQ、SCHD），选择2只（最多3只）即可在同一屏幕对比等级、评分、五大轴、参考价位和净资产。",
+              "Cari dengan ticker atau nama ETF (mis. SPY, QQQ, SCHD), lalu pilih dua — atau tiga — untuk membandingkan tier, skor, lima sumbu TrendFlow, level harga referensi, dan aset bersih dalam satu layar."),
     "label_a": L("ETF A", "ETF A", "ETF A", "ETF A", "ETF A"),
     "label_b": L("ETF B", "ETF B", "ETF B", "ETF B", "ETF B"),
     "label_c": L("ETF C (선택)", "ETF C (optional)", "ETF C（任意）", "ETF C（可选）", "ETF C (opsional)"),
     "presets": L("빠른 프리셋", "Quick presets", "クイックプリセット", "快速预设", "Preset cepat"),
     "popular": L("인기 ETF 비교", "Popular ETF comparisons", "人気のETF比較", "热门ETF对比", "Perbandingan ETF populer"),
     "crumb_cmp": L("ETF 비교", "ETF Compare", "ETF 比較", "ETF 对比", "Bandingkan ETF"),
-    "placeholder": L("티커·ETF명 (SPY, QQQ, KODEX 200)", "Ticker or ETF name (SPY, QQQ, KODEX 200)",
-                     "ティッカー・ETF名（SPY、QQQ、KODEX 200）", "代码·ETF名称（SPY、QQQ、KODEX 200）",
-                     "Ticker atau nama ETF (SPY, QQQ, KODEX 200)"),
+    "placeholder": CMP_PLACEHOLDER,
     "pick_hint": L("위에서 두 ETF를 선택하면 나란히 비교합니다.", "Pick two ETFs above to compare.",
                    "上で2本のETFを選ぶと並べて比較します。", "选择上方两个ETF即可并排对比。",
                    "Pilih dua ETF di atas untuk membandingkan."),
@@ -1237,7 +1245,7 @@ def _etf_hub_parts(items):
             continue
         if ia["mk"] == "KR" and ib["mk"] == "KR":
             label = "".join(f'<span data-lang="{lg}">{e(pair_label(ia, ib, lg))}</span>' for lg in LANGS)
-            cls = "cmp-preset cmp-preset-kr"
+            cls = "cmp-preset cmp-preset-kr cmp-kr-only"
         else:
             label = e(f"{ia['tk']} vs {ib['tk']}")
             cls = "cmp-preset"
@@ -1248,11 +1256,13 @@ def _etf_hub_parts(items):
         if not a or not b or a["ty"] != "etf" or b["ty"] != "etf":
             continue
         valid_pairs.append((a_k, b_k))
-        krp = a["mk"] == "KR" and b["mk"] == "KR"
+        # 한국 ETF 비교는 DOM 에는 두고(KO 언어팩 유지) 화면에는 KO 에서만 보인다
+        krp = a["mk"] == "KR" or b["mk"] == "KR"
         bcls = "" if krp else ' class="mono"'
+        acls = "cmp-pop-item cmp-kr-only" if krp else "cmp-pop-item"
         sub = f'{sp_text(TYPE_NAMES["etf"])} · {sp_text(MARKET_NAMES.get(a["mk"], MARKET_NAMES["US"]))}'
         pop_links.append(
-            f'<a class="cmp-pop-item" href="?a={e(a_k)}&amp;b={e(b_k)}" data-a="{e(a_k)}" data-b="{e(b_k)}">'
+            f'<a class="{acls}" href="?a={e(a_k)}&amp;b={e(b_k)}" data-a="{e(a_k)}" data-b="{e(b_k)}">'
             f'<b{bcls}>{pair_label_spans(a, b)}</b><span class="cmp-pop-sub">{sub}</span></a>')
     texts = {}
     for lg in LANGS:
@@ -1309,13 +1319,16 @@ def build_etf_hub():
         ],
     }
     by = {it["k"]: it for it in items}
+    # 구조화 데이터도 EN 기본 화면에 보이는 목록과 같게 US 쌍만 (한국 ETF 비교는 KO 전용 노출)
+    ld_pairs = [(a_k, b_k) for (a_k, b_k) in valid_pairs
+                if a_k in by and b_k in by and by[a_k]["mk"] != "KR" and by[b_k]["mk"] != "KR"]
     ld_list = {
         "@context": "https://schema.org", "@type": "ItemList",
         "name": "Popular StockTier ETF comparisons",
         "itemListElement": [
             {"@type": "ListItem", "position": i + 1,
              "name": pair_label(by[a_k], by[b_k], "en"), "url": f"{ETF_HUB_CANON}?a={a_k}&b={b_k}"}
-            for i, (a_k, b_k) in enumerate(valid_pairs) if a_k in by and b_k in by
+            for i, (a_k, b_k) in enumerate(ld_pairs)
         ],
     }
     ld_html = "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>\n'
@@ -1448,7 +1461,7 @@ def etf_hub_checks():
             seen_kr = True
         elif seen_kr:
             order_ok = False
-    pop_n = txt.count('class="cmp-pop-item"')
+    pop_n = len(re.findall(r'class="cmp-pop-item\b', txt))
     us_pairs = [p for p in ETF_PAIRS if p[0].startswith("US:")]
     kr_pairs = [p for p in ETF_PAIRS if p[0].startswith("KR:")]
     checks.append(("ETF 인기 비교 100% 실존 ETF 쌍 · 미국 ETF 우선 → 한국 ETF 다음",
@@ -1490,6 +1503,24 @@ def etf_hub_checks():
     checks.append(("ETF 인기 비교 한국 ETF — 코드가 아닌 한글 ETF명(5개국어 언어팩)",
                    kr_ok and all(lg in _pack_langs(pack) for lg in ("ko", "ja", "zh", "id")),
                    f"KR 쌍 {len(kr_pairs)} · 언어팩 {len(pack)}키 · 보이는 코드 {len(code_vis)}"))
+    epop_tags = re.findall(r'<a class="([^"]*\bcmp-pop-item\b[^"]*)"[^>]*>(.*?)</a>', txt, re.S)
+    epre_tags = re.findall(r'<button[^>]*class="([^"]*\bcmp-preset\b[^"]*)"[^>]*>(.*?)</button>', txt, re.S)
+    epop_bad = [t[0] for t in epop_tags if ("Korea" in t[1]) != ("cmp-kr-only" in t[0])]
+    epre_bad = [t[0] for t in epre_tags if ("cmp-preset-kr" in t[0]) != ("cmp-kr-only" in t[0])]
+    ecss = open(os.path.join(CMP_DIR, "assets", "compare.css"), encoding="utf-8").read()
+    ekr_pop = sum(1 for t in epop_tags if "cmp-kr-only" in t[0])
+    ekr_pre = sum(1 for t in epre_tags if "cmp-kr-only" in t[0])
+    add_ok = ('html:not([lang="ko"]) .cmp-kr-only' in ecss and not epop_bad and not epre_bad
+              and len(epop_tags) == len(ETF_PAIRS) and len(epre_tags) == len(ETF_PRESETS)
+              and ekr_pop == len(kr_pairs) and ekr_pre == len([p for p in ETF_PRESETS if p[0].startswith("KR:")]))
+    checks.append(("ETF 언어별 비교 노출 — EN(비-KO)=US 전용: 한국 ETF 인기 비교·프리셋은 cmp-kr-only(KO 에서만 표시)",
+                   add_ok,
+                   f"한국 인기 비교 {ekr_pop}/{len(epop_tags)}(미국 {len(epop_tags) - ekr_pop}) · 한국 프리셋 {ekr_pre}/{len(epre_tags)} · 불일치 {len(epop_bad)}/{len(epre_bad)}"))
+    eph_ok = (f'placeholder="{e(ETF_HUB_TEXTS["placeholder"]["en"])}"' in txt
+              and "Ticker or ETF name (SPY, QQQ, KODEX 200)" not in txt
+              and all(f'"placeholder":"{CMP_PLACEHOLDER[lg]}"' in txt for lg in ("ko", "ja", "zh", "id")))
+    checks.append(("ETF 검색 placeholder — 모바일 2열 폭에 맞는 짧은 문구(5개국어 boot texts)",
+                   eph_ok, f"EN '{CMP_PLACEHOLDER['en']}' · KO '{CMP_PLACEHOLDER['ko']}' · {'OK' if eph_ok else '불일치'}"))
     nav_ok = ('href="/etf/compare/"' in txt and 'ETF vs ETF' in txt
               and 'Stock vs Stock' not in pack_txt and '주식 vs 주식' not in pack_txt)
     checks.append(("ETF 헤더 ⚔️ ETF vs ETF → /etf/compare/ (Stock vs Stock 라벨 제거)",
@@ -1774,7 +1805,7 @@ def validate(pair_rows, items_by_key):
                                           "compare.js", "compare.css", 'id="cmp-boot"', 'data-theme-toggle'))
               and 'data-i18n="' in htxt and all(lg in _pack_langs(hub_pack) for lg in ("ko", "ja", "zh", "id")))
     add("허브 /compare/ (검색 2+1슬롯·프리셋·링크 복사·canonical·GA4·AdSense·5개 언어·테마)", hub_ok,
-        f"{os.path.getsize(hp) / 1024:.1f} KB · pack keys {len(hub_pack)} · presets {htxt.count('cmp-preset')} · popular {htxt.count('class=\"cmp-pop-item\"')}")
+        f"{os.path.getsize(hp) / 1024:.1f} KB · pack keys {len(hub_pack)} · presets {htxt.count('cmp-preset')} · popular {len(re.findall(r'class="cmp-pop-item\b', htxt))}")
     preset_n = len(re.findall(r'<button[^>]*class="cmp-preset', htxt))
     pack_txt = json.dumps(hub_pack, ensure_ascii=False)
     kr_preset_ok = (preset_n == len(PRESETS) and "삼성전자 vs SK하이닉스" in pack_txt and "현대차 vs 기아" in pack_txt
@@ -1808,6 +1839,31 @@ def validate(pair_rows, items_by_key):
     add("허브 인기 비교 순서 — 미국(US) 먼저 → 한국(KR) 다음 · 한국은 종목명(코드 미노출)",
         us_first_ok and "삼성전자 vs SK하이닉스" in pack_txt and not re.search(r"\b005930 vs", htxt) and "cmp-pop-code" not in htxt,
         f"US {first_kr}쌍 → KR {len(pair_rows) - first_kr}쌍 · 첫 쌍 {pair_label(pair_rows[0]['va'], pair_rows[0]['vb'], 'ko') if pair_rows else ''}")
+
+    # 3b-2) 언어별 노출 — EN(비-KO)=US 전용: 한국 비교는 DOM 에 두되 cmp-kr-only 로 KO 에서만 보인다
+    css_cmp = open(os.path.join(CMP_DIR, "assets", "compare.css"), encoding="utf-8").read()
+    js_cmp = open(os.path.join(CMP_DIR, "assets", "compare.js"), encoding="utf-8").read()
+    pop_tags = re.findall(r'<a class="([^"]*\bcmp-pop-item\b[^"]*)"[^>]*>(.*?)</a>', htxt, re.S)
+    pre_tags = re.findall(r'<button[^>]*class="([^"]*\bcmp-preset\b[^"]*)"[^>]*>(.*?)</button>', htxt, re.S)
+    pop_gate_bad = [t[0] for t in pop_tags if ("Korea" in t[1]) != ("cmp-kr-only" in t[0])]
+    pre_gate_bad = [t[0] for t in pre_tags if ("cmp-preset-kr" in t[0]) != ("cmp-kr-only" in t[0])]
+    gate_css = 'html:not([lang="ko"]) .cmp-kr-only' in css_cmp
+    kr_pop_n = sum(1 for t in pop_tags if "cmp-kr-only" in t[0])
+    kr_pre_n = sum(1 for t in pre_tags if "cmp-kr-only" in t[0])
+    add("언어별 비교 노출 — EN(비-KO)=US 전용: 한국 인기 비교·프리셋은 cmp-kr-only(KO 에서만 표시)",
+        gate_css and not pop_gate_bad and not pre_gate_bad and len(pop_tags) == len(pair_rows) and len(pre_tags) == len(PRESETS)
+        and kr_pop_n == n_kr and kr_pre_n == len([p for p in PRESETS if p[0].startswith("KR:")]),
+        f"CSS 게이팅 {'OK' if gate_css else 'FAIL'} · 한국 인기 비교 {kr_pop_n}/{len(pop_tags)}(미국 {len(pop_tags) - kr_pop_n}) · "
+        f"한국 프리셋 {kr_pre_n}/{len(pre_tags)} · 불일치 {len(pop_gate_bad)}/{len(pre_gate_bad)}")
+    # 3b-3) placeholder·저항 라벨 — 정적 HTML(EN) 과 compare.js 5개국어가 같은 문구
+    ph_ok = (f'placeholder="{e(CMP_PLACEHOLDER["en"])}"' in htxt
+             and 'placeholder="Ticker or name (SPY, NVDA)"' not in htxt
+             and all(f"placeholder: '{CMP_PLACEHOLDER[lg]}'" in js_cmp for lg in ("en", "ko", "ja", "zh", "id")))
+    res_ok = all(f"resistance: '{LBL_RES[lg]}'" in js_cmp for lg in ("en", "ko", "ja", "zh", "id"))
+    add("검색 placeholder · 상단 저항 라벨 — 정적 HTML·compare.js 5개국어 동기(모바일 2열 폭 길이)",
+        ph_ok and res_ok,
+        f"placeholder EN '{CMP_PLACEHOLDER['en']}' · KO '{CMP_PLACEHOLDER['ko']}' · 저항 EN '{LBL_RES['en']}' · KO '{LBL_RES['ko']}'"
+        f" · {'OK' if ph_ok and res_ok else '불일치'}")
 
     # 3c) 한국(KR) 쌍 정적 페이지 — 보이는 본문에 종목코드가 남지 않는다 (종목명만)
     def _visible(html_txt):

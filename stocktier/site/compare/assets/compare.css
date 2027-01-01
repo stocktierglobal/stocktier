@@ -101,14 +101,15 @@ html[data-theme="light"] .cmp-axchart { --s0: #D97706; --s1: #2563EB; --s2: #059
 .cmp-axrow + .cmp-axrow { border-top: 1px dashed var(--line); }
 .cmp-axlab { font-size: 12.5px; font-weight: 800; color: var(--quiet); line-height: 1.25; }
 .cmp-axbars { display: grid; gap: 3px; min-width: 0; }
-.cmp-axbar { display: grid; grid-template-columns: minmax(0, 1fr) 30px; align-items: center; gap: 6px; }
+/* 숫자 컬럼은 고정 폭 + 줄바꿈 금지 — 4글자('99.9')가 한 줄에 들어가고, 폭이 같아 축 간 막대 끝이 정렬된다 */
+.cmp-axbar { display: grid; grid-template-columns: minmax(0, 1fr) 34px; align-items: center; gap: 6px; }
 .cmp-axtrack { height: 8px; border-radius: 999px; background: var(--panel-2); overflow: hidden; }
 .cmp-axfill { display: block; height: 100%; border-radius: 999px; opacity: .5; }
 .cmp-axfill.s0 { background: var(--s0); }
 .cmp-axfill.s1 { background: var(--s1); }
 .cmp-axfill.s2 { background: var(--s2); }
 .cmp-axfill.win { opacity: 1; }
-.cmp-axnum { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 12px; font-weight: 800; color: var(--quiet); text-align: right; font-variant-numeric: tabular-nums; }
+.cmp-axnum { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 12px; font-weight: 800; color: var(--quiet); text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; flex-shrink: 0; }
 .cmp-axnum.win { color: var(--text); font-weight: 900; }
 
 /* ---------- 허브 /compare/ — 가로 콤팩트 선택기 ---------- */
@@ -148,6 +149,10 @@ html[data-theme="light"] .cmp-axchart { --s0: #D97706; --s1: #2563EB; --s2: #059
 .cmp-preset { border: 1px solid var(--line-strong); background: var(--panel); color: var(--text-2); border-radius: 999px; padding: 6px 11px; font-size: 13px; font-weight: 800; cursor: pointer; font-family: "JetBrains Mono", ui-monospace, monospace; transition: border-color .12s, color .12s, background .12s; }
 .cmp-preset-kr { font-family: inherit; font-size: 13.5px; letter-spacing: -.01em; color: var(--text); border-color: rgba(250,204,21,.34); }
 html[lang="ko"] .cmp-preset-kr { color: #FDE68A; border-color: rgba(250,204,21,.55); background: rgba(250,204,21,.08); font-size: 14px; }
+/* 언어별 노출 — EN(비-KO) 접속은 US 전용: 한국 종목·ETF 비교 항목은 한국어(KO)에서만 보인다.
+   DOM·정적 HTML 에서는 지우지 않는다(정적 비교 URL·KO 언어팩·색인 유지, 404 없음) — 화면 노출만 가린다. */
+html:not([lang="ko"]) .cmp-kr-only { display: none !important; }
+
 .cmp-preset:hover { border-color: var(--brand); color: var(--brand-text); }
 .cmp-preset.on { background: rgba(250,204,21,.14); border-color: rgba(250,204,21,.6); color: var(--brand-text); }
 html[lang="ko"] .cmp-preset-kr.on { color: var(--brand-text); }
@@ -269,7 +274,7 @@ html[data-theme="light"] .cmp-th-tk { color: #8A6D3B; }
   .cmp-axleg i { width: 7px; height: 7px; border-radius: 2px; }
   .cmp-axrow { grid-template-columns: 1fr; gap: 3px; padding: 5px 0; }
   .cmp-axlab { font-size: 11px; }
-  .cmp-axbar { grid-template-columns: minmax(0, 1fr) 24px; gap: 4px; }
+  .cmp-axbar { grid-template-columns: minmax(0, 1fr) 30px; gap: 4px; }
   .cmp-axtrack { height: 6px; }
   .cmp-axnum { font-size: 11px; }
   .cmp-scroll-hint { font-size: 11px; }

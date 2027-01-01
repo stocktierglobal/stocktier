@@ -9,7 +9,7 @@
     en: {
       tier: 'Tier', score: 'Score', five: 'Five-axis score comparison', levels: 'Reference price levels & key figures', scroll_hint: 'Swipe sideways to see every card →',
       axes: ['Trend', 'RS vs index', 'Volume & flow', 'Momentum', 'Valuation'],
-      price: 'Price', support: 'Support zone', exit: 'Downside ref', resistance: 'Resistance',
+      price: 'Price', support: 'Support zone', exit: 'Downside ref', resistance: 'Resistance +10%',
       size_stock: 'Market cap', size_etf: 'Net assets (AUM)', size_mixed: 'Market cap / AUM',
       fee: 'Expense ratio', div: 'Dividend yield',
       as_of: 'As of', view_detail: 'View detail page ↗', type_stock: 'STOCK', type_etf: 'ETF',
@@ -18,7 +18,7 @@
       sum_axes: '{w} leads {n} of 5 axes',
       copied: 'Compare link copied', copy_fail: 'Copy failed — copy the URL from the address bar',
       not_found: 'No matching ticker or name',
-      placeholder: 'Ticker or name (SPY, NVDA)',
+      placeholder: 'Ticker / name',
       add_c: '+ Add third', remove_c: 'Remove third',
       pick_hint: 'Pick two instruments above to compare.',
       aria_a: 'Search stock or ETF A', aria_b: 'Search stock or ETF B', aria_c: 'Search stock or ETF C',
@@ -27,7 +27,7 @@
     ko: {
       tier: '종합 등급', score: '종합 점수', five: '5대 축 점수 비교', levels: '참고 가격대 · 핵심 지표', scroll_hint: '옆으로 밀어 모든 카드 보기 →',
       axes: ['추세', '상대강도', '수급·거래량', '모멘텀', '가치'],
-      price: '현재가', support: '지지 참고대', exit: '하방 이탈', resistance: '상단 저항',
+      price: '현재가', support: '지지 참고대', exit: '하방 이탈', resistance: '저항 +10%',
       size_stock: '시가총액', size_etf: '순자산 (AUM)', size_mixed: '시가총액 / 순자산',
       fee: '운용보수', div: '배당수익률',
       as_of: '기준일', view_detail: '상세 페이지 보기 ↗', type_stock: '주식', type_etf: 'ETF',
@@ -36,7 +36,7 @@
       sum_axes: '{w}가 5대 축 중 {n}개에서 앞섬',
       copied: '비교 링크를 복사했어요', copy_fail: '복사에 실패했어요 — 주소창 URL을 복사해 주세요',
       not_found: '일치하는 티커·종목명이 없어요',
-      placeholder: '티커·종목명 (SPY, 삼성전자)',
+      placeholder: '종목·티커 검색',
       add_c: '+ 3번째 추가', remove_c: '3번째 빼기',
       pick_hint: '위에서 두 종목을 선택하면 나란히 비교합니다.',
       aria_a: '주식·ETF A 검색', aria_b: '주식·ETF B 검색', aria_c: '주식·ETF C 검색',
@@ -45,7 +45,7 @@
     ja: {
       tier: '総合格付', score: '総合スコア', five: '5軸スコア比較', levels: '参考価格帯・主要指標', scroll_hint: '横にスワイプしてすべてのカードを表示 →',
       axes: ['トレンド', '相対強度', '需給・出来高', 'モメンタム', 'バリュエーション'],
-      price: '現在値', support: 'サポート参考帯', exit: '下値参考', resistance: '上値抵抗',
+      price: '現在値', support: 'サポート参考帯', exit: '下値参考', resistance: '上値抵抗 +10%',
       size_stock: '時価総額', size_etf: '純資産 (AUM)', size_mixed: '時価総額 / 純資産',
       fee: '経費率', div: '配当利回り',
       as_of: '基準日', view_detail: '詳細ページを見る ↗', type_stock: '株式', type_etf: 'ETF',
@@ -54,7 +54,7 @@
       sum_axes: '{w} が5軸のうち {n} 軸で先行',
       copied: '比較リンクをコピーしました', copy_fail: 'コピーに失敗しました — アドレスバーのURLをコピーしてください',
       not_found: '一致するティッカー・銘柄名はありません',
-      placeholder: 'ティッカー・銘柄名（SPY、NVDA）',
+      placeholder: 'ティッカー',
       add_c: '+ 3件目を追加', remove_c: '3件目を外す',
       pick_hint: '上で2銘柄を選ぶと並べて比較します。',
       aria_a: '株式・ETF A を検索', aria_b: '株式・ETF B を検索', aria_c: '株式・ETF C を検索',
@@ -63,7 +63,7 @@
     zh: {
       tier: '综合等级', score: '综合评分', five: '五大轴评分对比', levels: '参考价位 · 关键指标', scroll_hint: '左右滑动查看全部卡片 →',
       axes: ['趋势', '相对强度', '资金·成交量', '动量', '估值'],
-      price: '现价', support: '支撑参考区', exit: '下行参考', resistance: '上方阻力',
+      price: '现价', support: '支撑参考区', exit: '下行参考', resistance: '上方阻力 +10%',
       size_stock: '市值', size_etf: '净资产 (AUM)', size_mixed: '市值 / 净资产',
       fee: '费率', div: '股息率',
       as_of: '基准日', view_detail: '查看详情页 ↗', type_stock: '股票', type_etf: 'ETF',
@@ -72,7 +72,7 @@
       sum_axes: '{w} 在五大轴中领先 {n} 轴',
       copied: '已复制对比链接', copy_fail: '复制失败 — 请复制地址栏中的 URL',
       not_found: '没有匹配的代码或名称',
-      placeholder: '代码·名称（SPY、NVDA）',
+      placeholder: '代码·名称',
       add_c: '+ 添加第三个', remove_c: '移除第三个',
       pick_hint: '选择上方两个标的即可并排对比。',
       aria_a: '搜索股票·ETF A', aria_b: '搜索股票·ETF B', aria_c: '搜索股票·ETF C',
@@ -81,7 +81,7 @@
     id: {
       tier: 'Tier', score: 'Skor', five: 'Perbandingan skor lima sumbu', levels: 'Level harga referensi & metrik utama', scroll_hint: 'Geser ke samping untuk melihat semua kartu →',
       axes: ['Tren', 'Kekuatan relatif', 'Volume & aliran', 'Momentum', 'Valuasi'],
-      price: 'Harga', support: 'Zona support', exit: 'Referensi bawah', resistance: 'Resistance',
+      price: 'Harga', support: 'Zona support', exit: 'Referensi bawah', resistance: 'Resistance +10%',
       size_stock: 'Kapitalisasi pasar', size_etf: 'Aset bersih (AUM)', size_mixed: 'Kapitalisasi / AUM',
       fee: 'Beban pengelolaan', div: 'Imbal hasil dividen',
       as_of: 'Per tanggal', view_detail: 'Lihat halaman detail ↗', type_stock: 'SAHAM', type_etf: 'ETF',
@@ -90,7 +90,7 @@
       sum_axes: '{w} unggul {n} dari 5 sumbu',
       copied: 'Tautan perbandingan disalin', copy_fail: 'Gagal menyalin — salin URL dari bilah alamat',
       not_found: 'Tidak ada ticker atau nama yang cocok',
-      placeholder: 'Ticker atau nama (SPY, NVDA)',
+      placeholder: 'Ticker / nama',
       add_c: '+ Tambah ketiga', remove_c: 'Hapus ketiga',
       pick_hint: 'Pilih dua instrumen di atas untuk membandingkan.',
       aria_a: 'Cari saham atau ETF A', aria_b: 'Cari saham atau ETF B', aria_c: 'Cari saham atau ETF C',
@@ -420,9 +420,22 @@
   }
 
   /* ---------------- search dropdown ---------------- */
+  /* EN(비-KO)=US 전용 — 빈 검색어 기본 제안은 한국 종목을 빼고 미국(US)을 먼저 보여준다.
+     직접 입력한 검색어(한국 티커·종목명 포함)에는 기존처럼 전 시장에서 찾아준다. */
+  function defaultSuggestions(lang) {
+    if (lang === 'ko') return state.items.slice(0, 12);
+    var us = [], other = [], i, it;
+    for (i = 0; i < state.items.length; i++) {
+      it = state.items[i];
+      if (it.mk === 'KR') continue;
+      (it.mk === 'US' ? us : other).push(it);
+    }
+    return us.concat(other).slice(0, 12);
+  }
+
   function searchItems(q) {
     q = String(q || '').trim().toLowerCase();
-    if (!q) return state.items.slice(0, 12);
+    if (!q) return defaultSuggestions(curLang());
     var exact = [], starts = [], contains = [];
     for (var i = 0; i < state.items.length; i++) {
       var it = state.items[i];
