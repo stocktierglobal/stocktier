@@ -34,8 +34,7 @@
   html.nav-js .site-nav,
   html.nav-js .main-nav { display: none !important; }
   html.nav-js .brand-switch { display: none !important; }
-  /* 메인 홈의 국가 칩 줄은 드로어 Stocks ▾ 가 대신한다 (ETF 홈의 자산시장 탭 top-row2 는 유지) */
-  html.nav-js.surface-main .top-row2 { display: none !important; }
+  /* 메인 홈의 시장 선택 줄(.top-row2)은 언어별로 — EN: US + Global Markets ▾ · KO: KR·US + 해외 기타 시장 ▾ — 로 유지한다 */
   /* 브랜드가 남은 폭을 써서 ☰ · StockTier Global · 언어/테마 순으로 한 줄에 정리 */
   html.nav-js .head-row > .brand { margin-right: auto; }
 }
@@ -214,6 +213,34 @@ html.nd-lock, html.nd-lock body { overflow: hidden !important; }
 .nd-sub a[aria-current="page"] { border-color: var(--brand, #FACC15); color: var(--brand-text, var(--brand, #FACC15)); }
 .nd-sub.nd-sub-list { grid-template-columns: 1fr; }
 .nd-sub .nd-flag { font-size: 15px; line-height: 1; }
+/* Stocks ▾ 안의 하위 아코디언 — Global Markets ▾ / 해외 기타 시장 ▾ */
+.nd-sub .nd-subacc { grid-column: 1 / -1; }
+.nd-sub .nd-subacc > summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 10px;
+  border-radius: 10px;
+  border: 1px solid var(--line, #232734);
+  background: var(--panel-2, #1B1E28);
+  color: var(--text-2, #CBD5E1);
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: -.01em;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.nd-sub .nd-subacc > summary::-webkit-details-marker { display: none; }
+.nd-sub .nd-subacc > summary:hover, .nd-sub .nd-subacc > summary:focus-visible { border-color: var(--line-strong, #333949); }
+.nd-sub .nd-subacc > summary:focus-visible { outline: 2px solid var(--brand, #FACC15); outline-offset: -2px; }
+.nd-sub .nd-subacc[open] > summary { color: var(--text, #F8FAFC); }
+.nd-sub .nd-subacc .nd-ico { width: auto; font-size: 14px; }
+.nd-sub .nd-subacc .nd-chev { margin-left: auto; font-size: 12px; line-height: 1; color: var(--quiet, #94A3B8); transition: transform .15s ease; }
+.nd-sub .nd-subacc[open] .nd-chev { transform: rotate(180deg); }
+.nd-sub .nd-subacc > .nd-sub { padding: 6px 0 2px; }
 
 .nd-sep { height: 1px; margin: 8px 4px; background: var(--line, #232734); }
 .nd-more { display: flex; flex-wrap: wrap; align-items: center; gap: 0 4px; padding: 4px 6px 0; }

@@ -79,7 +79,7 @@
       hero_lead: '9개국 535개 ETF(US 120 · KR 60 · AU 50 · CA 50 · HK 30 · EU 60 · IN 45 · JP 60 · TW 60)를 자산군별로 같은 v8 TrendFlow 변형 A(95:5) 기준으로 채점해 매일 S·A·B·C 등급으로 정리합니다. 등급은 절대 수익률이 아니라 같은 자산군 안에서의 상대 위치입니다.',
       asof: '기준일 {d} · 갱신 {t}',
       pill_universe: 'US 120 · KR 60', pill_model: 'v8 TrendFlow 변형 A · 95:5', pill_rel: '자산군 내 상대 등급', pill_horizon: '검증 기록 120일 보유 · 레버리지 60일',
-      tab_soon: '준비 중', more_markets: '시장 더보기', more_word: '더보기',
+      tab_soon: '준비 중', more_markets: '해외 기타 시장', more_word: '해외 기타 시장',
       idx_title: '시장 지수 추세 등급',
       grp_all: '전체 자산군',
       search_ph: '티커·ETF 이름 검색',
@@ -150,7 +150,7 @@
       hero_lead: '535 ETFs across nine markets (US 120 · KR 60 · AU 50 · CA 50 · HK 30 · EU 60 · IN 45 · JP 60 · TW 60) scored every day with the same v8 TrendFlow variant A (95:5) engine within each asset class. A tier is a relative position inside its own asset class, not an absolute return forecast.',
       asof: 'As of {d} · updated {t}',
       pill_universe: 'US 120 · KR 60', pill_model: 'v8 TrendFlow variant A · 95:5', pill_rel: 'Asset-class relative', pill_horizon: 'Track record: 120-day hold · leverage 60-day',
-      tab_soon: 'soon', more_markets: 'More markets', more_word: '',
+      tab_soon: 'soon', more_markets: 'Global markets', more_word: 'Global Markets',
       idx_title: 'Market index trend tiers',
       grp_all: 'All asset classes',
       search_ph: 'Search ticker or ETF name',
@@ -222,7 +222,7 @@
     hero_lead: '9か国535本のETF（米国120・韓国60・豪州50・カナダ50・香港30・欧州60・インド45・日本60・台湾60）を資産クラスごとに同じ v8 TrendFlow 変形A(95:5) で採点し、毎日 S・A・B・C に整理します。ティアは絶対リターンではなく同じ資産クラス内の相対位置です。',
     asof: '基準日 {d} · 更新 {t}',
     pill_universe: 'US 120 · KR 60', pill_model: 'v8 TrendFlow 変形A · 95:5', pill_rel: '資産クラス内相対評価', pill_horizon: '実績 120日保有 · レバレッジ60日',
-    tab_soon: '準備中', more_markets: 'その他の市場', more_word: 'その他',
+    tab_soon: '準備中', more_markets: '海外のその他市場', more_word: '海外のその他市場',
     idx_title: '市場指数のトレンド評価',
     grp_all: '全資産クラス',
     search_ph: 'ティッカー・ETF名で検索',
@@ -293,7 +293,7 @@
     hero_lead: '对九国535只ETF（美国120、韩国60、澳大利亚50、加拿大50、香港30、欧洲60、印度45、日本60、台湾60），在每个资产类别内用同一套 v8 TrendFlow 变体A(95:5) 每日打分，给出 S·A·B·C 分级。分级是同一资产类别内的相对位置，不是绝对收益预测。',
     asof: '基准日 {d} · 更新 {t}',
     pill_universe: 'US 120 · KR 60', pill_model: 'v8 TrendFlow 变体A · 95:5', pill_rel: '资产类别内相对评级', pill_horizon: '战绩 120日持有 · 杠杆60日',
-    tab_soon: '即将上线', more_markets: '更多市场', more_word: '更多',
+    tab_soon: '即将上线', more_markets: '海外其他市场', more_word: '海外其他市场',
     idx_title: '市场指数趋势评级',
     grp_all: '全部资产类别',
     search_ph: '搜索代码或ETF名称',
@@ -364,7 +364,7 @@
     hero_lead: '535 ETF di sembilan pasar (AS 120 · KR 60 · AU 50 · CA 50 · HK 30 · EU 60 · IN 45 · JP 60 · TW 60) dinilai setiap hari dengan mesin v8 TrendFlow varian A (95:5) yang sama di dalam setiap kelas aset. Tier adalah posisi relatif di kelas asetnya, bukan ramalan return absolut.',
     asof: 'Per {d} · diperbarui {t}',
     pill_universe: 'US 120 · KR 60', pill_model: 'v8 TrendFlow varian A · 95:5', pill_rel: 'Relatif kelas aset', pill_horizon: 'Rekam jejak 120 hari · leverage 60 hari',
-    tab_soon: 'segera', more_markets: 'Pasar lainnya', more_word: 'Lainnya',
+    tab_soon: 'segera', more_markets: 'Pasar global', more_word: 'Pasar Global',
     idx_title: 'Tier tren indeks pasar',
     grp_all: 'Semua kelas aset',
     search_ph: 'Cari ticker atau nama ETF',
@@ -1603,7 +1603,9 @@
         renderHomeChrome();
         loadMarket(mk, false);
       };
-      var pinned = ['US', 'KR'].filter(function (k) { return tabs.indexOf(k) >= 0; });
+      /* 언어별 앞줄 시장: EN = US 전용처럼(US만) · KO = KR·US · JA = JP·US · ZH = HK·US · ID = ID·US */
+      var pinMap = { en: ['US'], ko: ['KR', 'US'], ja: ['JP', 'US'], zh: ['HK', 'US'], id: ['ID', 'US'] };
+      var pinned = (pinMap[LANG] || pinMap.en).filter(function (k) { return tabs.indexOf(k) >= 0; });
       var rest = tabs.filter(function (k) { return pinned.indexOf(k) < 0; });
       var html = '';
       pinned.forEach(function (mk) {
@@ -1616,7 +1618,7 @@
         var moreTxt = t('more_markets');
         var moreWord = t('more_word');
         html += '<details class="country-more' + (curHidden ? ' active' : '') + '"><summary class="country-more-btn" aria-haspopup="true" aria-label="' + esc(moreTxt) + '" title="' + esc(moreTxt) + '">' +
-          '<span class="cm-main" aria-hidden="true"><span class="cm-plus">+' + activeRest.length + '</span>' + (moreWord ? '<span class="cm-word">' + esc(moreWord) + '</span>' : '') + '</span>' +
+          '<span class="cm-main" aria-hidden="true">' + (moreWord ? '<span class="cm-word">' + esc(moreWord) + '</span>' : '<span class="cm-plus">+' + activeRest.length + '</span>') + '</span>' +
           '<span class="cm-cur" aria-hidden="true"><span class="flag">' + flagHTML(HOME.state.market) + '</span><span class="cm-code">' + esc(TAB_LABELS[HOME.state.market] || HOME.state.market) + '</span></span>' +
           '<span class="cm-caret" aria-hidden="true">▾</span></summary>' +
           '<div class="country-more-menu" role="group" aria-label="' + esc(moreTxt) + '">';

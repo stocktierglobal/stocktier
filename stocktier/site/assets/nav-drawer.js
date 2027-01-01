@@ -32,6 +32,7 @@
       stocks: 'Stocks', etfs: 'ETFs', etfBoard: 'ETF Board', etfCompare: 'ETF Compare', calc: 'Dividend Calculator',
       compare: 'Compare', track: 'Track Record', guides: 'Guides', method: 'Methodology',
       glossary: 'Glossary', about: 'About', contact: 'Contact',
+      sTier: 'S-Tier', globalMarkets: 'Global Markets',
       searchPh: 'Search ticker or company...', searchLabel: 'Search ticker or company'
     },
     ko: {
@@ -39,6 +40,7 @@
       stocks: '종목', etfs: 'ETF', etfBoard: 'ETF 티어보드', etfCompare: 'ETF 비교', calc: '배당 계산기',
       compare: '비교', track: '검증 기록', guides: '가이드', method: '산출 방법론',
       glossary: '지표 용어사전', about: '소개', contact: '문의',
+      sTier: 'S등급', globalMarkets: '해외 기타 시장',
       searchPh: '티커·회사명 검색', searchLabel: '티커 또는 회사명 검색'
     },
     ja: {
@@ -46,6 +48,7 @@
       stocks: '銘柄', etfs: 'ETF', etfBoard: 'ETFボード', etfCompare: 'ETF比較', calc: '配当計算機',
       compare: '比較', track: '実績', guides: 'ガイド', method: '算出方法',
       glossary: '指標用語集', about: '紹介', contact: 'お問い合わせ',
+      sTier: 'S評価', globalMarkets: '海外のその他市場',
       searchPh: 'ティッカー・企業名で検索', searchLabel: 'ティッカーまたは企業名で検索'
     },
     zh: {
@@ -53,6 +56,7 @@
       stocks: '股票', etfs: 'ETF', etfBoard: 'ETF看板', etfCompare: 'ETF对比', calc: '股息计算器',
       compare: '对比', track: '战绩', guides: '指南', method: '计算方法',
       glossary: '指标词典', about: '关于', contact: '联系我们',
+      sTier: 'S级', globalMarkets: '海外其他市场',
       searchPh: '搜索股票代码或公司名称', searchLabel: '搜索股票代码或公司名称'
     },
     id: {
@@ -60,10 +64,15 @@
       stocks: 'Saham', etfs: 'ETF', etfBoard: 'Papan ETF', etfCompare: 'Bandingkan ETF', calc: 'Kalkulator Dividen',
       compare: 'Bandingkan', track: 'Rekam Jejak', guides: 'Panduan', method: 'Metodologi',
       glossary: 'Glosarium', about: 'Tentang', contact: 'Kontak',
+      sTier: 'Tier S', globalMarkets: 'Pasar Global',
       searchPh: 'Cari ticker atau perusahaan...', searchLabel: 'Cari ticker atau perusahaan'
     }
   };
   var MARKETS = ['US', 'KR', 'JP', 'HK', 'TW', 'IN', 'AU', 'CA', 'EU', 'ID'];
+  /* 앞줄 시장 — EN: US 전용처럼 US만 · KO: KR·US · JA: JP·US · ZH: HK·US · ID: ID·US.
+     나머지 시장은 Stocks ▾ 안의 'Global Markets ▾'(KO: 해외 기타 시장 ▾) 하위 아코디언에 접어 둔다. */
+  var PINNED = { en: ['US'], ko: ['KR', 'US'], ja: ['JP', 'US'], zh: ['HK', 'US'], id: ['ID', 'US'] };
+  function pinnedFor(lg) { return PINNED[lg] || PINNED.en; }
 
   function lang() {
     var l = String(de.getAttribute('lang') || 'en').toLowerCase();
@@ -86,7 +95,8 @@
 
   function activeState() {
     var path = location.pathname || '';
-    var res = { market: '', home: false, compare: false, etf: false, etfSlug: '', slug: '' };
+    var res = { market: '', home: false, compare: false, etf: false, etfSlug: '', slug: '', grade: '' };
+    try { res.grade = String(new URLSearchParams(location.search || '').get('grade') || '').toUpperCase(); } catch (e) {}
     var m = /^\/(us|kr|jp|hk|tw|in|au|ca|eu|id)\/[^\/]+\/?$/i.exec(path);
     if (m) res.market = m[1].toUpperCase();
     if (/^\/compare\//.test(path)) res.compare = true;
@@ -198,7 +208,10 @@
       return '<a href="' + esc(withLang(href)) + '"' + (active ? ' aria-current="page"' : '') + '>' +
         (flag ? '<span class="nd-flag" aria-hidden="true">' + flag + '</span>' : '') + esc(label) + '</a>';
     };
-    var stocksOpen = st.market || st.compare;
+    var stocksOpen = st.market || st.compare || st.grade === 'S';
+    var pinned = pinnedFor(cur);
+    var restMk = MARKETS.filter(function (m) { return pinned.indexOf(m) < 0; });
+    var restOpen = !!st.market && pinned.indexOf(st.market) < 0;
     var etfOpen = st.etf;
     var searchAction = SURFACE === 'etf' ? ROOT + 'etf/' : ROOT + 'index.html';
     var h = '';
@@ -218,11 +231,20 @@
     /* Stocks ▾ */
     h += '<details class="nd-acc"' + (stocksOpen ? ' open' : '') + '><summary><span class="nd-ico" aria-hidden="true">\uD83D\uDCCA</span>' + esc(L('stocks')) +
          '<span class="nd-chev" aria-hidden="true">\u25BE</span></summary><div class="nd-sub">';
-    for (var i = 0; i < MARKETS.length; i++) {
-      var mk = MARKETS[i];
-      h += sub(ROOT + 'index.html?market=' + mk.toLowerCase(), mk, st.market === mk, '');
+    for (var i = 0; i < pinned.length; i++) {
+      var pmk = pinned[i];
+      if (MARKETS.indexOf(pmk) < 0) continue;
+      h += sub(ROOT + 'index.html?market=' + pmk.toLowerCase(), pmk, st.market === pmk, '');
     }
+    h += sub(ROOT + 'index.html?grade=s', L('sTier'), st.grade === 'S');
     h += sub(ROOT + 'compare/', L('compare'), st.compare, '\u2694\uFE0F');
+    h += '<details class="nd-subacc"' + (restOpen ? ' open' : '') + '><summary><span class="nd-ico" aria-hidden="true">\uD83C\uDF10</span>' + esc(L('globalMarkets')) +
+         '<span class="nd-chev" aria-hidden="true">\u25BE</span></summary><div class="nd-sub">';
+    for (var j = 0; j < restMk.length; j++) {
+      var rmk = restMk[j];
+      h += sub(ROOT + 'index.html?market=' + rmk.toLowerCase(), rmk, st.market === rmk, '');
+    }
+    h += '</div></details>';
     h += '</div></details>';
     /* ETFs ▾ */
     h += '<details class="nd-acc"' + (etfOpen ? ' open' : '') + '><summary><span class="nd-ico" aria-hidden="true">\uD83D\uDD01</span>' + esc(L('etfs')) +
