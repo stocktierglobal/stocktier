@@ -126,7 +126,7 @@ FAVICON = ('<link rel="icon" href="/favicon.ico?v=2" sizes="any">\n'
            '<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2">\n'
            '<link rel="manifest" href="/manifest.webmanifest?v=2">')
 THEME_EARLY = ("<script>(function(){try{var t=localStorage.getItem('stg_theme');"
-               "var d=document.documentElement.getAttribute('data-theme-default')||'dark';"
+               "var d=document.documentElement.getAttribute('data-theme-default')||'light';"
                "document.documentElement.setAttribute('data-theme',(t==='light'||t==='dark')?t:d);}catch(e){}})();</script>")
 BRAND_MARK = ('<span class="brand-mark has-logo" aria-hidden="true">'
               '<img src="/logo.png" alt="" width="30" height="30" decoding="async"></span>')
@@ -353,8 +353,8 @@ UI = {
         "notices_b": "투자 유의 안내", "gates_b": "적용된 게이트·보정",
         "lev": "레버리지·인버스 · 최대 B", "new": "신규 상장 결측 보정",
         "move": "{ar} {prev}→{grade} 등급 변동",
-        "title": "{label} {grade}등급 {score}점 · 지지·저항·이탈 참고선 | StockTier Global",
-        "desc": "{base} {label} 정량 스코어 {grade}등급 {score}점. 지지 참고대 {sup}, 상단 저항 {res}, 하방 이탈 {exit}, 1차 손익비 {rr}. {pts}",
+        "title": "{label} 오늘의 종목 등급: {grade}등급 ({score}/100) · 지지·저항 | StockTier Global",
+        "desc": "{date} 종가 {close} 기준 {label} 정량 등급 {grade}등급({score}/100). 지지 {sup}·저항 {res}·하방 참고 {exit}. 정량 신호이며 투자 자문이 아닙니다.",
         "pts_kr": "추세·거래량·가치 핵심 포인트와 v8 TrendFlow 95:5 통합 점수 요약.", "pts_other": "추세·거래량·가치 핵심 포인트와 v8 TrendFlow 95:5 통합 점수 요약.",
         "og_alt": "StockTier Global 스코어카드",
     },
@@ -376,8 +376,9 @@ UI = {
         "notices_b": "Notices", "gates_b": "Gates &amp; adjustments applied",
         "lev": "Leveraged / inverse · cap B", "new": "New listing adjusted",
         "move": "{ar} {prev}→{grade} tier move",
-        "title": "{label} {grade} tier, {score} pts · Support · Resistance · Downside reference | StockTier Global",
-        "desc": "{name} ({ticker}) scored {grade} tier, {score} pts on the {date} close. Support zone {sup}, resistance {res}, downside reference {exit}, risk/reward {rr}. Key trend, volume & flow and valuation points.",
+        "title": "{label} Stock Rating Today: {grade} Tier ({score}/100), Support & Resistance | StockTier Global",
+        "desc": "{name} ({ticker}) closed {close} on {date}: {grade} tier, {score}/100. Support {sup}, resistance {res}, downside ref {exit}. Quantitative signal, not investment advice.",
+        "desc_short": "{name} ({ticker}) closed {close} on {date}: {grade} tier, {score}/100. Support {sup}, resistance {res}. Quantitative signal, not investment advice.",
         "pts_kr": "Key trend, volume & flow and valuation points, with v8 TrendFlow 95:5 unified scores.", "pts_other": "Key trend, volume & flow and valuation points, with v8 TrendFlow 95:5 unified scores.",
         "og_alt": "StockTier Global scorecard",
     },
@@ -399,8 +400,8 @@ UI = {
         "notices_b": "投資上の注意", "gates_b": "適用されたゲート・補正",
         "lev": "レバレッジ・インバース · 最大 B", "new": "新規上場 欠損補正",
         "move": "{ar} {prev}→{grade} 格付変動",
-        "title": "{label} {grade}評価 {score}点 · サポート・レジスタンス・下値参考線 | StockTier Global",
-        "desc": "{base} {label} の定量スコア {grade}評価 {score}点。サポート参考帯 {sup}、上値抵抗 {res}、下値参考 {exit}、一次リスクリワード {rr}。トレンド・需給・バリュエーションの主要ポイントと5軸スコア要約。",
+        "title": "{label} 本日の格付: {grade}評価（{score}/100）· サポート・レジスタンス | StockTier Global",
+        "desc": "{date}終値 {close} 時点の {label} 定量評価は {grade}評価（{score}/100）。サポート {sup}・レジスタンス {res}・下値参考 {exit}。定量シグナルであり投資助言ではありません。",
         "pts_kr": "トレンド・出来高・バリュエーションの主要ポイントと v8 TrendFlow 95:5 統合スコア要約。", "pts_other": "トレンド・出来高・バリュエーションの主要ポイントと v8 TrendFlow 95:5 統合スコア要約。",
         "og_alt": "StockTier Global スコアカード",
     },
@@ -422,8 +423,8 @@ UI = {
         "notices_b": "提示与注意", "gates_b": "已适用的门槛与修正",
         "lev": "杠杆·反向 · 最高 B", "new": "新上市 缺失修正",
         "move": "{ar} {prev}→{grade} 等级变动",
-        "title": "{label} {grade}级 {score}分 · 支撑·阻力·下行参考线 | StockTier Global",
-        "desc": "{base} {label} 量化评分 {grade}级 {score}分。支撑参考区 {sup}，上方阻力 {res}，下行参考 {exit}，初级盈亏比 {rr}。趋势·资金·估值核心看点与五轴评分摘要。",
+        "title": "{label} 今日评级：{grade}级（{score}/100）· 支撑与阻力 | StockTier Global",
+        "desc": "{date}收盘 {close}，{label} 量化评级 {grade}级（{score}/100）。支撑 {sup}·阻力 {res}·下行参考 {exit}。量化信号，并非投资建议。",
         "pts_kr": "趋势·成交量·估值核心看点与 v8 TrendFlow 95:5 综合评分摘要。", "pts_other": "趋势·成交量·估值核心看点与 v8 TrendFlow 95:5 综合评分摘要。",
         "og_alt": "StockTier Global 评分卡",
     },
@@ -1123,8 +1124,9 @@ def yahoo_symbol_url(s, mk):
 # 정량 분석 요약 문단 — company_profiles.json 이 없는 627종목도 실제 데이터를 조합해 종목마다 고유하게 생성
 # ---------------------------------------------------------------------------
 LANGS5 = ("ko", "en", "ja", "zh", "id")
-QUANT_TITLE = {"ko": "정량 분석 요약", "en": "Quantitative analysis summary", "ja": "定量分析サマリー",
-               "zh": "定量分析摘要", "id": "Ringkasan analisis kuantitatif"}
+QUANT_TITLE = {"ko": "{ticker}, 오늘의 정량 등급은? ({date})", "en": "What is {ticker}'s quant rating today ({date})?",
+               "ja": "{ticker} の本日の定量評価は？（{date}）", "zh": "{ticker} 今日量化评级如何？（{date}）",
+               "id": "Bagaimana rating kuantitatif {ticker} hari ini ({date})?"}
 QUANT_NOTE = {
     "ko": "이 요약은 위 기준일 종가와 공개 시세·거래량·밸류에이션 지표를 계산식으로 조합한 정량 분석이며, 투자 자문이 아닙니다.",
     "en": "This summary is a quantitative analysis generated from the close and public market data above; it is not investment advice.",
@@ -1471,7 +1473,9 @@ def quant_summary_html(s, mk, nm, industry_l, market_l, cur, base_date, count):
     mk5 = dict(market_l)
     mk5.setdefault("id", market_l.get("en") or mk)
     q = quant_summary(s, mk, nm5, ind5, mk5, cur, base_date, count)
-    title = "".join(f'<span data-lang="{lg}">{e(z(QUANT_TITLE[lg], mk) if lg == "zh" else QUANT_TITLE[lg])}</span>' for lg in LANGS5)
+    q_tk = s.get("ticker") or ""
+    q_dt = {"en": us_date(base_date), "ko": base_date, "ja": base_date, "zh": base_date, "id": base_date}
+    title = "".join(f'<span data-lang="{lg}">{e(z(QUANT_TITLE[lg].format(ticker=q_tk, date=q_dt[lg]), mk) if lg == "zh" else QUANT_TITLE[lg].format(ticker=q_tk, date=q_dt[lg]))}</span>' for lg in LANGS5)
     paras = "".join(f'<p data-lang="{lg}">{e(z(q[lg], mk) if lg == "zh" else q[lg])}</p>' for lg in LANGS5)
     note = "".join(f'<span data-lang="{lg}">{e(z(QUANT_NOTE[lg], mk) if lg == "zh" else QUANT_NOTE[lg])}</span>' for lg in LANGS5)
     return (f'<h2 id="quant-summary">{title}</h2>\n'
@@ -1573,16 +1577,26 @@ def stock_page(s, mk, meta, stocks):
         return name if ticker in name else f"{name}({ticker})"
 
     label = {lg: title_label_l(nm[lg]) for lg in LANGS4}
-    title = {lg: ui(mk, lg)["title"].format(label=label[lg], grade=grade, score=score) for lg in LANGS4}
+    date_txt = {"ko": base_date, "en": us_date(base_date), "ja": base_date, "zh": base_date}
+    close_txt = {"ko": price_l(s["close"], cur, "ko"), "en": fmt_price_en(s["close"], cur),
+                 "ja": price_l(s["close"], cur, "ja"), "zh": price_l(s["close"], cur, "zh")}
+    title = {lg: ui(mk, lg)["title"].format(label=label[lg], grade=grade, score=score, name=nm["en"], ticker=ticker) for lg in LANGS4}
     sup_txt = {lg: price_l(s["levels"]["support_avg"], cur, lg) for lg in LANGS4}
     res_txt = {lg: price_l(s["levels"]["resistance"], cur, lg) for lg in LANGS4}
     exit_txt = {lg: price_l(s["levels"]["exit"], cur, lg) for lg in LANGS4}
     rr = s["levels"].get("risk_reward")
+    # EN 설명 155~175자 안팎 — 긴 종목명은 하방 참고가를 빼서 길이를 지킨다(기준일·종가·등급·점수·지지·저항·면책은 유지).
+    en_desc_kw = dict(name=nm["en"], ticker=ticker, grade=grade, score=score, date=date_txt["en"], close=close_txt["en"],
+                      sup=fmt_price_en(s["levels"]["support_avg"], cur), res=fmt_price_en(s["levels"]["resistance"], cur),
+                      exit=fmt_price_en(s["levels"]["exit"], cur))
+    en_desc = UI["en"]["desc"].format(**en_desc_kw)
+    if len(en_desc) > 175:
+        en_desc = UI["en"]["desc_short"].format(**en_desc_kw)
     desc = {
-        "ko": UI["ko"]["desc"].format(base=base_label["ko"], label=label["ko"], grade=grade, score=score, sup=sup_txt["ko"], res=res_txt["ko"], exit=exit_txt["ko"], rr=rr, pts=(UI["ko"]["pts_kr"] if mk == "KR" else UI["ko"]["pts_other"])),
-        "en": UI["en"]["desc"].format(name=nm["en"], ticker=ticker, grade=grade, score=score, date=us_date(base_date), sup=fmt_price_en(s["levels"]["support_avg"], cur), res=fmt_price_en(s["levels"]["resistance"], cur), exit=fmt_price_en(s["levels"]["exit"], cur), rr=rr),
-        "ja": UI["ja"]["desc"].format(base=base_label["ja"], label=label["ja"], grade=grade, score=score, sup=sup_txt["ja"], res=res_txt["ja"], exit=exit_txt["ja"], rr=rr),
-        "zh": uz["desc"].format(base=base_label["zh"], label=label["zh"], grade=grade, score=score, sup=sup_txt["zh"], res=res_txt["zh"], exit=exit_txt["zh"], rr=rr),
+        "ko": UI["ko"]["desc"].format(base=base_label["ko"], label=label["ko"], grade=grade, score=score, sup=sup_txt["ko"], res=res_txt["ko"], exit=exit_txt["ko"], rr=rr, pts=(UI["ko"]["pts_kr"] if mk == "KR" else UI["ko"]["pts_other"]), name=nm["en"], ticker=ticker, date=date_txt["ko"], close=close_txt["ko"]),
+        "en": en_desc,
+        "ja": UI["ja"]["desc"].format(base=base_label["ja"], label=label["ja"], grade=grade, score=score, sup=sup_txt["ja"], res=res_txt["ja"], exit=exit_txt["ja"], rr=rr, name=nm["en"], ticker=ticker, date=date_txt["ja"], close=close_txt["ja"]),
+        "zh": uz["desc"].format(base=base_label["zh"], label=label["zh"], grade=grade, score=score, sup=sup_txt["zh"], res=res_txt["zh"], exit=exit_txt["zh"], rr=rr, name=nm["en"], ticker=ticker, date=date_txt["zh"], close=close_txt["zh"]),
     }
     for lg in LANGS4:
         if len(desc[lg]) > 300:
@@ -1638,12 +1652,12 @@ def stock_page(s, mk, meta, stocks):
     ol_body = {lg: (z(ol_txt[lg], mk) if lg == "zh" else ol_txt[lg]) for lg in LANGS4}
 
     html_doc = f'''<!DOCTYPE html>
-<html lang="en" data-theme="dark" data-theme-default="dark">
+<html lang="en" data-theme="light" data-theme-default="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#090A0D">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#F5F2EB">
 {THEME_EARLY}
 {GA4_BLOCK}
 {ADSENSE_BLOCK}
@@ -1672,7 +1686,9 @@ def stock_page(s, mk, meta, stocks):
 <meta name="twitter:image:alt" content="{e(og_image_alt)}">
 {FAVICON}
 <link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/nav-drawer.css">
 <script src="../../assets/site.js" defer></script>
+<script src="../../assets/nav-drawer.js" data-root="../../" data-surface="main" defer></script>
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 <script type="application/ld+json">{json.dumps(bc, ensure_ascii=False)}</script>
 </head>
@@ -2141,7 +2157,7 @@ def validate_site(data, pages, sitemap_urls, guide_res=None, etf_urls=None, comp
         if not os.path.exists(p["path"]):
             continue
         tx = open(p["path"], encoding="utf-8").read()
-        if ('<html lang="en" data-theme="dark" data-theme-default="dark">' not in tx
+        if ('<html lang="en" data-theme="light" data-theme-default="light">' not in tx
                 or 'property="og:locale" content="en_US"' not in tx
                 or 'data-theme-toggle' not in tx):
             bad_en_default.append(p["url"])

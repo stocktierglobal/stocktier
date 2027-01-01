@@ -79,7 +79,7 @@
       hero_lead: '9개국 535개 ETF(US 120 · KR 60 · AU 50 · CA 50 · HK 30 · EU 60 · IN 45 · JP 60 · TW 60)를 자산군별로 같은 v8 TrendFlow 변형 A(95:5) 기준으로 채점해 매일 S·A·B·C 등급으로 정리합니다. 등급은 절대 수익률이 아니라 같은 자산군 안에서의 상대 위치입니다.',
       asof: '기준일 {d} · 갱신 {t}',
       pill_universe: 'US 120 · KR 60', pill_model: 'v8 TrendFlow 변형 A · 95:5', pill_rel: '자산군 내 상대 등급', pill_horizon: '검증 기록 120일 보유 · 레버리지 60일',
-      tab_soon: '준비 중', more_markets: '시장 더보기', more_word: '더보기',
+      tab_soon: '준비 중', more_markets: '해외 기타 시장', more_word: '해외 기타 시장',
       idx_title: '시장 지수 추세 등급',
       grp_all: '전체 자산군',
       search_ph: '티커·ETF 이름 검색',
@@ -137,9 +137,9 @@
       tr_sort_ret_desc: '수익률 높은 순', tr_sort_ret_asc: '수익률 낮은 순', tr_sort_date_desc: '최신순', tr_sort_score_desc: '점수 높은 순', tr_sort_ticker: '티커 알파벳순',
       tr_all: '전체', tr_filter_grade: '등급', tr_filter_market: '시장', tr_reset: '필터 초기화',
       tr_more: '더 보기', tr_count: '{shown} / {total}건 표시', tr_days_left: '{n}일 남음', tr_horizon: '{n}거래일 보유', tr_col_open_avg: '진행 평가', tr_kpi_open_avg: '진행 중 평균 수익률',
-      tier_S_title: 'TrendFlow 최상위 구간', tier_A_title: 'TrendFlow 양호 구간', tier_B_title: 'TrendFlow 중립 구간', tier_C_title: 'TrendFlow 약세 구간',
-      tier_S_desc: '장기 추세 위치와 거래량·거래대금 추세가 모두 최상위인 구간', tier_A_desc: '추세와 거래량 흐름이 양호한 구간',
-      tier_B_desc: '방향 확인이 필요한 중립 구간', tier_C_desc: '추세 약세·거래 관심 감소 구간',
+      tier_S_title: '가장 강한 추세', tier_A_title: '양호한 상승 추세', tier_B_title: '보통 · 중립 구간', tier_C_title: '약한 추세 구간',
+      tier_S_desc: '추세·거래량 상위 · 매수 신호 아님', tier_A_desc: '주요 추세 유지 중',
+      tier_B_desc: '방향 탐색 중', tier_C_desc: '주요 이평선 아래',
       tier_S_empty: '오늘은 S등급 ETF가 없습니다. S등급은 자산군별 고정 경계를 넘어야 합니다. 상위 등급에서 ETF를 확인해 보세요.',
       tier_empty: '조건에 맞는 {g}등급 ETF가 없습니다.', cnt_names: '종목',
     },
@@ -150,7 +150,7 @@
       hero_lead: '535 ETFs across nine markets (US 120 · KR 60 · AU 50 · CA 50 · HK 30 · EU 60 · IN 45 · JP 60 · TW 60) scored every day with the same v8 TrendFlow variant A (95:5) engine within each asset class. A tier is a relative position inside its own asset class, not an absolute return forecast.',
       asof: 'As of {d} · updated {t}',
       pill_universe: 'US 120 · KR 60', pill_model: 'v8 TrendFlow variant A · 95:5', pill_rel: 'Asset-class relative', pill_horizon: 'Track record: 120-day hold · leverage 60-day',
-      tab_soon: 'soon', more_markets: 'More markets', more_word: '',
+      tab_soon: 'soon', more_markets: 'Global markets', more_word: 'Global Markets',
       idx_title: 'Market index trend tiers',
       grp_all: 'All asset classes',
       search_ph: 'Search ticker or ETF name',
@@ -208,9 +208,9 @@
       tr_sort_ret_desc: 'Return: high to low', tr_sort_ret_asc: 'Return: low to high', tr_sort_date_desc: 'Newest first', tr_sort_score_desc: 'Score: high to low', tr_sort_ticker: 'Ticker A–Z',
       tr_all: 'All', tr_filter_grade: 'Tier', tr_filter_market: 'Market', tr_reset: 'Reset filters',
       tr_more: 'Show more', tr_count: '{shown} of {total} shown', tr_days_left: '{n} days left', tr_horizon: '{n}D hold', tr_col_open_avg: 'Open avg', tr_kpi_open_avg: 'Open avg return',
-      tier_S_title: 'Top-tier TrendFlow setup', tier_A_title: 'Favorable TrendFlow setup', tier_B_title: 'Neutral TrendFlow setup', tier_C_title: 'Weak TrendFlow setup',
-      tier_S_desc: 'Top-tier long-term trend position and volume / turnover trend', tier_A_desc: 'Favorable trend and volume flow',
-      tier_B_desc: 'Neutral setup — direction needs confirmation', tier_C_desc: 'Weak trend, fading volume interest',
+      tier_S_title: 'Strongest trend', tier_A_title: 'Solid uptrend', tier_B_title: 'Neutral / mixed', tier_C_title: 'Weak trend',
+      tier_S_desc: 'Trend & volume leaders · not a buy signal', tier_A_desc: 'Holding key trend lines',
+      tier_B_desc: 'Sideways or shifting', tier_C_desc: 'Below key averages',
       tier_S_empty: 'No S-tier ETFs today. S requires crossing this asset class\'s fixed threshold. Check the top tiers below.',
       tier_empty: 'No {g}-tier ETFs match the filter.', cnt_names: 'ETFs',
     }
@@ -222,7 +222,7 @@
     hero_lead: '9か国535本のETF（米国120・韓国60・豪州50・カナダ50・香港30・欧州60・インド45・日本60・台湾60）を資産クラスごとに同じ v8 TrendFlow 変形A(95:5) で採点し、毎日 S・A・B・C に整理します。ティアは絶対リターンではなく同じ資産クラス内の相対位置です。',
     asof: '基準日 {d} · 更新 {t}',
     pill_universe: 'US 120 · KR 60', pill_model: 'v8 TrendFlow 変形A · 95:5', pill_rel: '資産クラス内相対評価', pill_horizon: '実績 120日保有 · レバレッジ60日',
-    tab_soon: '準備中', more_markets: 'その他の市場', more_word: 'その他',
+    tab_soon: '準備中', more_markets: '海外のその他市場', more_word: '海外のその他市場',
     idx_title: '市場指数のトレンド評価',
     grp_all: '全資産クラス',
     search_ph: 'ティッカー・ETF名で検索',
@@ -280,9 +280,9 @@
     tr_sort_ret_desc: 'リターン高い順', tr_sort_ret_asc: 'リターン低い順', tr_sort_date_desc: '新しい順', tr_sort_score_desc: 'スコア高い順', tr_sort_ticker: 'ティッカー順',
     tr_all: 'すべて', tr_filter_grade: 'ティア', tr_filter_market: '市場', tr_reset: 'フィルターをリセット',
     tr_more: 'もっと見る', tr_count: '{shown} / {total}件を表示', tr_days_left: '残り{n}日', tr_horizon: '{n}取引日保有', tr_col_open_avg: '進行評価', tr_kpi_open_avg: '進行中平均リターン',
-    tier_S_title: 'TrendFlow 最上位の局面', tier_A_title: 'TrendFlow 良好な局面', tier_B_title: 'TrendFlow 中立の局面', tier_C_title: 'TrendFlow 弱含みの局面',
-    tier_S_desc: '長期トレンドの位置と出来高・売買代金トレンドがともに最上位の局面', tier_A_desc: 'トレンドと出来高の流れが良好な局面',
-    tier_B_desc: '方向感の確認が必要な中立局面', tier_C_desc: 'トレンドが弱く、出来高の関心も低下した局面',
+    tier_S_title: '最も強いトレンド', tier_A_title: '堅調な上昇トレンド', tier_B_title: '中立・もみ合い', tier_C_title: '弱いトレンド',
+    tier_S_desc: 'トレンド・出来高上位 · 買いサインではない', tier_A_desc: '主要トレンドラインを維持中',
+    tier_B_desc: '横ばい・方向転換中', tier_C_desc: '主要移動平均線の下',
     tier_S_empty: '本日はS評価のETFがありません。S評価は資産クラス別の固定境界以上である必要があります。',
     tier_empty: '条件に合う{g}評価のETFがありません。', cnt_names: '銘柄',
   };
@@ -293,7 +293,7 @@
     hero_lead: '对九国535只ETF（美国120、韩国60、澳大利亚50、加拿大50、香港30、欧洲60、印度45、日本60、台湾60），在每个资产类别内用同一套 v8 TrendFlow 变体A(95:5) 每日打分，给出 S·A·B·C 分级。分级是同一资产类别内的相对位置，不是绝对收益预测。',
     asof: '基准日 {d} · 更新 {t}',
     pill_universe: 'US 120 · KR 60', pill_model: 'v8 TrendFlow 变体A · 95:5', pill_rel: '资产类别内相对评级', pill_horizon: '战绩 120日持有 · 杠杆60日',
-    tab_soon: '即将上线', more_markets: '更多市场', more_word: '更多',
+    tab_soon: '即将上线', more_markets: '海外其他市场', more_word: '海外其他市场',
     idx_title: '市场指数趋势评级',
     grp_all: '全部资产类别',
     search_ph: '搜索代码或ETF名称',
@@ -351,9 +351,9 @@
     tr_sort_ret_desc: '收益高到低', tr_sort_ret_asc: '收益低到高', tr_sort_date_desc: '最新优先', tr_sort_score_desc: '分数高到低', tr_sort_ticker: '代码A–Z',
     tr_all: '全部', tr_filter_grade: '分级', tr_filter_market: '市场', tr_reset: '重置筛选',
     tr_more: '查看更多', tr_count: '显示 {shown} / {total} 条', tr_days_left: '剩余{n}天', tr_horizon: '持有{n}个交易日', tr_col_open_avg: '进行中估值', tr_kpi_open_avg: '进行中平均收益',
-    tier_S_title: 'TrendFlow 最强区间', tier_A_title: 'TrendFlow 良好区间', tier_B_title: 'TrendFlow 中性区间', tier_C_title: 'TrendFlow 偏弱区间',
-    tier_S_desc: '长期趋势位置与成交量·成交额趋势均处于最强区间', tier_A_desc: '趋势与成交量流向良好',
-    tier_B_desc: '方向有待确认的中性区间', tier_C_desc: '趋势偏弱、成交量关注度下降的区间',
+    tier_S_title: '最强上升趋势', tier_A_title: '稳健上升趋势', tier_B_title: '中性 / 方向未明', tier_C_title: '弱势趋势',
+    tier_S_desc: '趋势与成交量领先 · 非买入信号', tier_A_desc: '守住关键趋势线',
+    tier_B_desc: '横盘或转向中', tier_C_desc: '位于主要均线下方',
     tier_S_empty: '今日没有S级ETF。S级需要达到该资产类别的固定门槛。',
     tier_empty: '没有符合筛选条件的{g}级ETF。', cnt_names: '只',
   };
@@ -364,7 +364,7 @@
     hero_lead: '535 ETF di sembilan pasar (AS 120 · KR 60 · AU 50 · CA 50 · HK 30 · EU 60 · IN 45 · JP 60 · TW 60) dinilai setiap hari dengan mesin v8 TrendFlow varian A (95:5) yang sama di dalam setiap kelas aset. Tier adalah posisi relatif di kelas asetnya, bukan ramalan return absolut.',
     asof: 'Per {d} · diperbarui {t}',
     pill_universe: 'US 120 · KR 60', pill_model: 'v8 TrendFlow varian A · 95:5', pill_rel: 'Relatif kelas aset', pill_horizon: 'Rekam jejak 120 hari · leverage 60 hari',
-    tab_soon: 'segera', more_markets: 'Pasar lainnya', more_word: 'Lainnya',
+    tab_soon: 'segera', more_markets: 'Pasar global', more_word: 'Pasar Global',
     idx_title: 'Tier tren indeks pasar',
     grp_all: 'Semua kelas aset',
     search_ph: 'Cari ticker atau nama ETF',
@@ -422,9 +422,9 @@
     tr_sort_ret_desc: 'Return: tertinggi', tr_sort_ret_asc: 'Return: terendah', tr_sort_date_desc: 'Terbaru dulu', tr_sort_score_desc: 'Skor: tertinggi', tr_sort_ticker: 'Ticker A–Z',
     tr_all: 'Semua', tr_filter_grade: 'Tier', tr_filter_market: 'Pasar', tr_reset: 'Atur ulang filter',
     tr_more: 'Tampilkan lebih banyak', tr_count: '{shown} dari {total} ditampilkan', tr_days_left: '{n} hari lagi', tr_horizon: 'Hold {n}H', tr_col_open_avg: 'Rata-rata terbuka', tr_kpi_open_avg: 'Rata-rata return terbuka',
-    tier_S_title: 'Kondisi TrendFlow kelas tertinggi', tier_A_title: 'Kondisi TrendFlow kuat', tier_B_title: 'Kondisi TrendFlow netral', tier_C_title: 'Kondisi TrendFlow lemah',
-    tier_S_desc: 'Posisi tren jangka panjang dan tren volume/nilai transaksi sama-sama tertinggi', tier_A_desc: 'Tren dan arus volume yang baik',
-    tier_B_desc: 'Netral — arah masih perlu konfirmasi', tier_C_desc: 'Tren lemah, minat volume menurun',
+    tier_S_title: 'Tren terkuat', tier_A_title: 'Tren naik solid', tier_B_title: 'Netral / campuran', tier_C_title: 'Tren lemah',
+    tier_S_desc: 'Tren & volume unggul · bukan sinyal beli', tier_A_desc: 'Menjaga garis tren utama',
+    tier_B_desc: 'Menyamping atau bergeser', tier_C_desc: 'Di bawah rata-rata utama',
     tier_S_empty: 'Tidak ada ETF tier S hari ini. Tier S perlu melampaui batas tetap kelas asetnya.',
     tier_empty: 'Tidak ada ETF tier {g} yang cocok dengan filter.', cnt_names: 'ETF',
   };
@@ -1524,6 +1524,11 @@
     } catch (e) {}
     var $ = function (id) { return document.getElementById(id); };
     var qEl = $('etfQ'), sortEl = $('etfSort'), clearBtn = $('searchClear');
+    /* 드로어 검색 → /etf/?q=… 진입 시 검색어를 그대로 받아 목록을 필터한다 */
+    try {
+      var qq = new URLSearchParams(location.search).get('q');
+      if (qq) { HOME.state.q = qq; if (qEl) qEl.value = qq; if (clearBtn) clearBtn.classList.add('show'); }
+    } catch (e) {}
     if (qEl) qEl.addEventListener('input', function () {
       HOME.state.q = this.value || '';
       if (clearBtn) clearBtn.classList.toggle('show', !!HOME.state.q);
@@ -1598,7 +1603,9 @@
         renderHomeChrome();
         loadMarket(mk, false);
       };
-      var pinned = ['US', 'KR'].filter(function (k) { return tabs.indexOf(k) >= 0; });
+      /* 언어별 앞줄 시장: EN = US 전용처럼(US만) · KO = KR·US · JA = JP·US · ZH = HK·US · ID = ID·US */
+      var pinMap = { en: ['US'], ko: ['KR', 'US'], ja: ['JP', 'US'], zh: ['HK', 'US'], id: ['ID', 'US'] };
+      var pinned = (pinMap[LANG] || pinMap.en).filter(function (k) { return tabs.indexOf(k) >= 0; });
       var rest = tabs.filter(function (k) { return pinned.indexOf(k) < 0; });
       var html = '';
       pinned.forEach(function (mk) {
@@ -1611,7 +1618,7 @@
         var moreTxt = t('more_markets');
         var moreWord = t('more_word');
         html += '<details class="country-more' + (curHidden ? ' active' : '') + '"><summary class="country-more-btn" aria-haspopup="true" aria-label="' + esc(moreTxt) + '" title="' + esc(moreTxt) + '">' +
-          '<span class="cm-main" aria-hidden="true"><span class="cm-plus">+' + activeRest.length + '</span>' + (moreWord ? '<span class="cm-word">' + esc(moreWord) + '</span>' : '') + '</span>' +
+          '<span class="cm-main" aria-hidden="true">' + (moreWord ? '<span class="cm-word">' + esc(moreWord) + '</span>' : '<span class="cm-plus">+' + activeRest.length + '</span>') + '</span>' +
           '<span class="cm-cur" aria-hidden="true"><span class="flag">' + flagHTML(HOME.state.market) + '</span><span class="cm-code">' + esc(TAB_LABELS[HOME.state.market] || HOME.state.market) + '</span></span>' +
           '<span class="cm-caret" aria-hidden="true">▾</span></summary>' +
           '<div class="country-more-menu" role="group" aria-label="' + esc(moreTxt) + '">';

@@ -54,7 +54,7 @@ LANGS = ("ko", "en", "ja", "zh", "id")
 AXIS_KEYS = ("trend", "rs", "flow", "mom", "val")
 
 THEME_EARLY = ("<script>(function(){try{var t=localStorage.getItem('stg_theme');"
-               "var d=document.documentElement.getAttribute('data-theme-default')||'dark';"
+               "var d=document.documentElement.getAttribute('data-theme-default')||'light';"
                "document.documentElement.setAttribute('data-theme',(t==='light'||t==='dark')?t:d);}catch(e){}})();</script>")
 
 FAVICON = ('<link rel="icon" href="/favicon.ico?v=2" sizes="any">\n'
@@ -852,12 +852,12 @@ def pair_page(va, vb, slug, related, copy, qa):
     }
 
     doc = f'''<!DOCTYPE html>
-<html lang="en" data-theme="dark" data-theme-default="dark">
+<html lang="en" data-theme="light" data-theme-default="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#090A0D">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#F5F2EB">
 {THEME_EARLY}
 {GA4_BLOCK}
 {ADSENSE_BLOCK}
@@ -885,8 +885,10 @@ def pair_page(va, vb, slug, related, copy, qa):
 <meta name="twitter:image" content="{DOMAIN}/og-cover.png?v=20261230">
 {FAVICON}
 <link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/nav-drawer.css">
 <link rel="stylesheet" href="../../compare/assets/compare.css">
 <script src="../../assets/site.js" defer></script>
+<script src="../../assets/nav-drawer.js" data-root="../../" data-surface="main" defer></script>
 <script type="application/ld+json">{json.dumps(ld_page, ensure_ascii=False)}</script>
 <script type="application/ld+json">{json.dumps(bc, ensure_ascii=False)}</script>
 <script type="application/ld+json">{json.dumps(ld_faq, ensure_ascii=False)}</script>
@@ -1029,12 +1031,12 @@ def hub_page(data, items, pair_rows):
     }
 
     doc = f'''<!DOCTYPE html>
-<html lang="en" data-theme="dark" data-theme-default="dark">
+<html lang="en" data-theme="light" data-theme-default="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#090A0D">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#F5F2EB">
 {THEME_EARLY}
 {GA4_BLOCK}
 {ADSENSE_BLOCK}
@@ -1062,8 +1064,10 @@ def hub_page(data, items, pair_rows):
 <meta name="twitter:image" content="{DOMAIN}/og-cover.png?v=20261230">
 {FAVICON}
 <link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/nav-drawer.css">
 <link rel="stylesheet" href="/compare/assets/compare.css">
 <script src="/assets/site.js" defer></script>
+<script src="/assets/nav-drawer.js" data-root="/" data-surface="main" defer></script>
 <script src="/compare/assets/compare.js" defer></script>
 <script id="cmp-boot" type="application/json">{boot_json}</script>
 <script type="application/ld+json">{json.dumps(ld_page, ensure_ascii=False)}</script>

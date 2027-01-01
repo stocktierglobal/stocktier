@@ -128,10 +128,10 @@
       movers_up: '상향', movers_down: '하향',
       result_all: '전체 {n}종목', result_shown: '{n}종목 표시', sort: '시가총액 높은 순',
       no_result: '검색 결과가 없어요. 종목명이나 티커를 확인해 주세요.',
-      tier_S_desc: '장기 추세 위치와 거래량·거래대금 추세가 모두 최상위인 구간',
-      tier_A_desc: '추세와 거래량 흐름이 양호한 구간',
-      tier_B_desc: '방향 확인이 필요한 중립 구간',
-      tier_C_desc: '추세 약세·거래 관심 감소 구간',
+      tier_S_desc: '추세·거래량 상위 · 매수 신호 아님',
+      tier_A_desc: '주요 추세 유지 중',
+      tier_B_desc: '방향 탐색 중',
+      tier_C_desc: '주요 이평선 아래',
       tier_S_empty: '오늘은 S등급 종목이 없어요. S등급은 v8 95:5 통합 점수가 이 시장의 고정 경계(한국 77.33점 · 그 외 72.42점) 이상이어야 합니다. 상위 등급에서 후보를 확인해 보세요.',
       tier_empty: '조건에 맞는 {g}등급 종목이 없어요.',
       cnt_names: '종목', score_pts: '점', idx_trend_grade: '추세 등급',
@@ -224,10 +224,10 @@
       movers_up: 'Upgrades', movers_down: 'Downgrades',
       result_all: 'All {n} instruments', result_shown: 'Showing {n}', sort: 'Sorted by market cap',
       no_result: 'No matches. Check the name or ticker.',
-      tier_S_desc: 'Top-tier long-term trend position and volume / turnover trend',
-      tier_A_desc: 'Favorable trend and volume flow',
-      tier_B_desc: 'Neutral setup — direction needs confirmation',
-      tier_C_desc: 'Weak trend, fading volume interest',
+      tier_S_desc: 'Trend & volume leaders · not a buy signal',
+      tier_A_desc: 'Holding key trend lines',
+      tier_B_desc: 'Sideways or shifting',
+      tier_C_desc: 'Below key averages',
       tier_S_empty: 'No S-tier names today. S requires a v8 95:5 unified score at or above this market\'s fixed floor (Korea 77.33, other markets 72.42). Check the top tiers below.',
       tier_empty: 'No {g}-tier instruments match the filter.',
       cnt_names: 'names', score_pts: 'pts', idx_trend_grade: 'Trend grade',
@@ -320,10 +320,10 @@
       movers_up: '格上げ', movers_down: '格下げ',
       result_all: '全{n}銘柄', result_shown: '{n}銘柄を表示', sort: '時価総額順',
       no_result: '検索結果がありません。銘柄名またはティッカーを確認してください。',
-      tier_S_desc: '長期トレンドの位置と出来高・売買代金トレンドがともに最上位の局面',
-      tier_A_desc: 'トレンドと出来高の流れが良好な局面',
-      tier_B_desc: '方向感の確認が必要な中立局面',
-      tier_C_desc: 'トレンドが弱く、出来高の関心も低下した局面',
+      tier_S_desc: 'トレンド・出来高上位 · 買いサインではない',
+      tier_A_desc: '主要トレンドラインを維持中',
+      tier_B_desc: '横ばい・方向転換中',
+      tier_C_desc: '主要移動平均線の下',
       tier_S_empty: '本日はS評価の銘柄がありません。S評価は v8 95:5 統合スコアが市場別の固定境界（韓国 77.33・その他 72.42）以上である必要があります。上位の評価から候補を確認してください。',
       tier_empty: '条件に合う{g}評価の銘柄がありません。',
       cnt_names: '銘柄', score_pts: '点', idx_trend_grade: 'トレンド評価',
@@ -416,10 +416,10 @@
       movers_up: '上调', movers_down: '下调',
       result_all: '共{n}只标的', result_shown: '显示 {n} 只', sort: '按总市值排序',
       no_result: '没有搜索结果。请检查名称或代码。',
-      tier_S_desc: '长期趋势位置与成交量·成交额趋势均处于最强区间',
-      tier_A_desc: '趋势与成交量流向良好',
-      tier_B_desc: '方向有待确认的中性区间',
-      tier_C_desc: '趋势偏弱、成交量关注度下降的区间',
+      tier_S_desc: '趋势与成交量领先 · 非买入信号',
+      tier_A_desc: '守住关键趋势线',
+      tier_B_desc: '横盘或转向中',
+      tier_C_desc: '位于主要均线下方',
       tier_S_empty: '今日没有S级标的。S级需要 v8 95:5 综合评分达到该市场的固定门槛（韩国 77.33 · 其他 72.42）以上。请查看上位等级中的候选。',
       tier_empty: '没有符合筛选条件的{g}级标的。',
       cnt_names: '只', score_pts: '分', idx_trend_grade: '趋势等级',
@@ -512,10 +512,10 @@
       movers_up: 'Naik', movers_down: 'Turun',
       result_all: 'Semua {n} instrumen', result_shown: 'Menampilkan {n}', sort: 'Urut kap. pasar tertinggi',
       no_result: 'Tidak ada hasil. Periksa nama atau ticker.',
-      tier_S_desc: 'Posisi tren jangka panjang dan tren volume/nilai transaksi sama-sama tertinggi',
-      tier_A_desc: 'Tren dan arus volume yang baik',
-      tier_B_desc: 'Netral — arah masih perlu konfirmasi',
-      tier_C_desc: 'Tren lemah, minat volume menurun',
+      tier_S_desc: 'Tren & volume unggul · bukan sinyal beli',
+      tier_A_desc: 'Menjaga garis tren utama',
+      tier_B_desc: 'Menyamping atau bergeser',
+      tier_C_desc: 'Di bawah rata-rata utama',
       tier_S_empty: 'Tidak ada saham tier S hari ini. Tier S memerlukan skor terpadu v8 95:5 ≥ batas tetap pasar ini (Korea 77.33, pasar lain 72.42). Lihat tier di bawah.',
       tier_empty: 'Tidak ada instrumen tier {g} yang cocok dengan filter.',
       cnt_names: 'saham', score_pts: 'poin', idx_trend_grade: 'Peringkat tren',
@@ -629,7 +629,7 @@
   /* 가치 제안 · C등급 안내 · 다음 갱신 · 정렬 · 관심종목 · 통합검색 문구 (5개 언어). 기존 키는 덮어쓴다. */
   var I18N_EXT = {
     ko: {
-      vp: '지금 추세·수급 셋업이 강한 종목에 S를 줍니다.',
+      vp: '추세·수급으로 매일 매긴 등급 — S 강함 · A 양호 · B 보통 · C 약함',
       asof_close: '{d} 종가 기준',
       nl_eyebrow: 'StockTier Daily',
       nl_home_title: '매일 등급이 바뀐 종목을 메일로 받아보세요.',
@@ -646,13 +646,13 @@
       watch_added: '관심종목에 추가했어요', watch_removed: '관심종목에서 뺐어요',
       watch_empty: '아직 관심종목이 없어요. 종목 카드의 ☆를 누르면 여기에 모여요 — 이 기기에만 저장되고 가입은 필요 없어요.',
       watch_count: '관심종목 {n}종목',
-      search_ph: '10개 시장 검색: 종목명 또는 티커',
+      search_ph: '내 종목 확인하기 (예: 삼성전자, NVDA)',
       search_result: '{m}개 시장에서 {n}종목',
       search_loading: '10개 시장에서 검색 중…',
       m_hist: '분석에 사용한 거래일'
     },
     en: {
-      vp: 'S goes to stocks with the strongest trend & flow setup right now.',
+      vp: 'Daily trend & flow tier — S Strong · A Solid · B Neutral · C Weak',
       asof_close: '{d} close',
       nl_eyebrow: 'StockTier Daily',
       nl_home_title: 'Daily tier movers, in your inbox.',
@@ -669,13 +669,13 @@
       watch_added: 'Added to watchlist', watch_removed: 'Removed from watchlist',
       watch_empty: 'No stocks in your watchlist yet. Tap ☆ on any stock card to keep it here — saved on this device only, no sign-up.',
       watch_count: 'Watchlist · {n} stocks', watch_count1: 'Watchlist · {n} stock',
-      search_ph: 'Search 10 markets: name or ticker',
+      search_ph: 'Search ticker or company',
       search_result: '{n} matches in {m} markets', search_result1: '{n} match in {m} market',
       search_loading: 'Searching 10 markets…',
       m_hist: 'Trading days analyzed'
     },
     ja: {
-      vp: '今のトレンド・需給セットアップが強い銘柄にSを付けます。',
+      vp: 'トレンド・需給で毎日つける格付 — S 強い · A 良好 · B 普通 · C 弱い',
       asof_close: '{d} 大引け基準',
       nl_eyebrow: 'StockTier Daily',
       nl_home_title: '毎日、ティアが変わった銘柄をメールで。',
@@ -698,7 +698,7 @@
       m_hist: '分析に使用した営業日'
     },
     zh: {
-      vp: '把 S 给当下趋势与量能结构最强的标的。',
+      vp: '按趋势与资金流每天评级 — S 强 · A 良好 · B 中性 · C 弱',
       asof_close: '截至 {d} 收盘',
       nl_eyebrow: 'StockTier Daily',
       nl_home_title: '每天把等级变动的标的发到你的邮箱。',
@@ -721,7 +721,7 @@
       m_hist: '分析所用交易日'
     },
     id: {
-      vp: 'S diberikan kepada saham dengan setup tren & arus terkuat saat ini.',
+      vp: 'Tier tren & arus harian — S Kuat · A Baik · B Netral · C Lemah',
       asof_close: 'Penutupan {d}',
       nl_eyebrow: 'StockTier Daily',
       nl_home_title: 'Penggerak tier harian, di inbox Anda.',
@@ -1296,10 +1296,12 @@
     ID: '<svg class="flag-ic" viewBox="0 0 24 16" aria-hidden="true" focusable="false"><rect width="24" height="16" fill="#fff"/><rect width="24" height="8" fill="#e70011"/></svg>'
   };
   var COUNTRY_TAG = { US: 'US', KR: 'KR', JP: 'JP', HK: 'CN/HK', TW: 'TW', IN: 'IN', CA: 'CA', AU: 'AU', EU: 'EU', ID: 'ID' };
-  /* 시장 선택기 v2: US · KR 2개만 상단에 크게 직접 노출하고 나머지 8개국은 ▾ 드롭다운(+8)으로 접는다 */
-  var COUNTRY_PINNED = ['US', 'KR'];
-  var COUNTRY_MORE_WORD = { en: '', ko: '더보기', ja: 'その他', zh: '更多', id: 'Lainnya' };
-  var COUNTRY_MORE_ARIA = { en: 'More markets', ko: '시장 더보기', ja: 'その他の市場', zh: '更多市场', id: 'Pasar lainnya' };
+  /* 시장 선택기 v3 — 언어별 노출: EN 은 US 전용처럼(앞줄 US만, 나머지 9개국은 Global Markets ▾),
+     KO 는 KR · US 앞줄 + 나머지 8개국은 해외 기타 시장 ▾. JA·ZH·ID 는 해당 언어 시장 + US 를 앞줄에 둔다. */
+  var COUNTRY_PINNED_BY_LANG = { en: ['US'], ko: ['KR', 'US'], ja: ['JP', 'US'], zh: ['HK', 'US'], id: ['ID', 'US'] };
+  function countryPinnedFor(lg) { return COUNTRY_PINNED_BY_LANG[lg] || COUNTRY_PINNED_BY_LANG.en; }
+  var COUNTRY_MORE_WORD = { en: 'Global Markets', ko: '해외 기타 시장', ja: '海外のその他市場', zh: '海外其他市场', id: 'Pasar Global' };
+  var COUNTRY_MORE_ARIA = { en: 'Global markets', ko: '해외 기타 시장', ja: '海外のその他市場', zh: '海外其他市场', id: 'Pasar global' };
   /* 시장 탭을 직접 누른 선택만 저장한다(자동 감지는 저장하지 않음). 기존 키 stg_country 와 새 키 stg_market 을 함께 유지. */
   function saveMarket(k) { store.set('stg_market', k); store.set('stg_country', k); }
   function clearSavedMarket() { try { localStorage.removeItem('stg_market'); localStorage.removeItem('stg_country'); } catch (e) {} }
@@ -1336,12 +1338,13 @@
   }
   function renderHeader() {
     document.documentElement.lang = state.lang;
+    try { document.documentElement.setAttribute('data-st-market', state.country); } catch (e) {}
     try { syncThemeUi(); } catch (e) {}
     var cs = $('countrySwitch'); cs.innerHTML = '';
     var order = COUNTRY_ORDER.filter(function (k) { return ORDER.indexOf(k) >= 0; });
     // 정의되지 않은 새 시장이 데이터에 생기면 뒤에 붙여서라도 노출한다
     ORDER.forEach(function (k) { if (order.indexOf(k) < 0) order.push(k); });
-    var direct = COUNTRY_PINNED.filter(function (k) { return order.indexOf(k) >= 0; });
+    var direct = countryPinnedFor(state.lang).filter(function (k) { return order.indexOf(k) >= 0; });
     var rest = order.filter(function (k) { return direct.indexOf(k) < 0; });
     direct.forEach(function (k) {
       var m = META.markets[k] || {};
@@ -1361,8 +1364,8 @@
       if (curHidden) cmore.classList.add('active');
       var csm = document.createElement('summary'); csm.className = 'country-more-btn'; csm.setAttribute('aria-haspopup', 'true');
       csm.setAttribute('aria-label', moreTxt); csm.title = moreTxt;
-      csm.innerHTML = '<span class="cm-main" aria-hidden="true"><span class="cm-plus">+' + rest.length + '</span>' +
-        (COUNTRY_MORE_WORD[state.lang] ? '<span class="cm-word">' + esc(COUNTRY_MORE_WORD[state.lang]) + '</span>' : '') + '</span>' +
+      csm.innerHTML = '<span class="cm-main" aria-hidden="true">' +
+        (COUNTRY_MORE_WORD[state.lang] ? '<span class="cm-word">' + esc(COUNTRY_MORE_WORD[state.lang]) + '</span>' : '<span class="cm-plus">+' + rest.length + '</span>') + '</span>' +
         '<span class="cm-cur" aria-hidden="true"><span class="flag">' + (FLAG_SVG[state.country] || '') + '</span><span class="cm-code">' + esc(COUNTRY_TAG[state.country] || state.country) + '</span></span>' +
         '<span class="cm-caret" aria-hidden="true">▾</span>';
       cmore.appendChild(csm);
@@ -1437,7 +1440,7 @@
       }
       return '<div class="index-box"><span class="ix-name-row"><span class="ix-name">' + esc(n) + '</span>' + gb + '</span>' +
         '<span class="ix-close mono">' + dec(i.close, 2) + '</span>' +
-        '<span class="ix-chg ' + cls(i.change_pct) + '">' + arrow(i.change_pct) + ' ' + dec(i.change, Math.abs(i.change) >= 100 ? 0 : 2) + ' (' + pct(i.change_pct) + ')</span></div>';
+        '<span class="ix-chg ' + cls(i.change_pct) + '">' + arrow(i.change_pct) + ' <span class="ix-abs">' + dec(i.change, Math.abs(i.change) >= 100 ? 0 : 2) + '</span><span class="ix-pct"><span class="ix-par"> (</span>' + pct(i.change_pct) + '<span class="ix-par">)</span></span></span></div>';
     }).join('');
     $('asOf').textContent = t('asof_close', { d: fmtDate(m.base_date || '') });
     renderDelayBadge(m);
@@ -3128,7 +3131,13 @@
       var ht = sp.get('hant');
       if (ht === '1' || ht === '0') res.hant = ht;
       if (res.mk && tkRaw) { var tk = resolveTicker(res.mk, tkRaw); if (tk) res.ticker = tk; else res.tickerRaw = tkRaw; }
-      if (!res.mk && !res.lang && !res.hant && !res.ticker && !res.tickerRaw) res = null;
+      var qText = String(sp.get('q') || '').trim();
+      if (qText) res.q = qText.slice(0, 60);
+      var gr = String(sp.get('grade') || '').toUpperCase();
+      if (gr === 'S' || gr === 'A' || gr === 'B' || gr === 'C') res.grade = gr;
+      var wt = sp.get('watch');
+      if (wt === '1') res.watch = true;
+      if (!res.mk && !res.lang && !res.hant && !res.ticker && !res.tickerRaw && !res.q && !res.watch && !res.grade) res = null;
     } catch (e) { res = null; }
     return res;
   }
@@ -5194,10 +5203,13 @@
       if (q.hant) store.set('stg_hant', q.hant);
       /* ?market= 는 이 페이지에만 적용하고 저장하지 않는다 — 저장은 시장 탭을 직접 눌렀을 때(selectCountry)만 */
       if (q.mk) { state.country = q.mk; state.q = ''; }
+      if (q.grade) { state.grade = q.grade; state.open[q.grade] = true; }
       ready(function () {
         renderAll();
         initStats();
         if (q.mk && (q.ticker || q.tickerRaw)) openDetail(q.mk, q.ticker || q.tickerRaw, true);
+        else if (q.watch) { if (!state.watchOnly) toggleWatchMode(); }
+        else if (q.q) { state.q = q.q; $('search').value = q.q; $('searchClear').classList.add('show'); enterSearch(); }
       });
       return;
     }

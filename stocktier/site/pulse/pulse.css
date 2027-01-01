@@ -48,33 +48,33 @@ html[data-theme="light"]{
   --ground:#F5F2EB; --ground-2:#EFECE3;
   --panel:#FFFFFF; --panel-2:#EFECE3; --panel-3:#E7E2D6;
   --line:#E2DDD2; --line-strong:#CFC8B6;
-  --text:#1E293B; --text-2:#334155; --quiet:#475569; --faint:#6E7A8A;
+  --text:#1E293B; --text-2:#334155; --quiet:#475569; --faint:#5C6878;
   --brand:#FACC15; --brand-2:#F59E0B; --brand-ink:#1F1600; --brand-text:#8A5A06;
   --card:#FFFFFF; --fill:#EFECE3;
-  --up:#CE4058; --down:#2E7BC9; --flat:#7C8594; --ok:#16A34A; --warn:#B45309;
+  --up:#BE123C; --down:#1D4ED8; --flat:#5C6878; --ok:#166534; --warn:#92400E;
   --up-soft:rgba(206,64,88,.10); --up-soft-line:rgba(206,64,88,.35); --up-soft-fg:#A23A4C;
   --down-soft:rgba(46,123,201,.10); --down-soft-line:rgba(46,123,201,.35); --down-soft-fg:#2A6CB0;
   --shadow:0 1px 2px rgba(72,58,32,.06), 0 16px 36px -20px rgba(72,58,32,.30);
   --cf-flat-bg:#64748B; --cf-fg:#FFFFFF;
-  --soft-bg:rgba(100,116,139,.07); --soft-line:rgba(100,116,139,.34); --soft-fg:#7C8798;
+  --soft-bg:rgba(100,116,139,.07); --soft-line:rgba(100,116,139,.34); --soft-fg:#5C6878;
   --base-bg:rgba(250,204,21,.17); --base-line:rgba(196,148,32,.62); --base-fg:#7A4E00;
   --base-line-strong:rgba(184,134,0,.85);
   --base-row-bg:linear-gradient(90deg,rgba(250,204,21,.26) 0%,rgba(250,204,21,.10) 62%,rgba(250,204,21,.02) 100%);
   --base-badge-bg:linear-gradient(180deg,rgba(250,204,21,.36) 0%,rgba(250,204,21,.17) 100%);
   --chip-bg:rgba(17,18,20,.05);
-  --g-S:#B78400; --g-S-tint:rgba(250,204,21,.16); --g-S-line:rgba(217,164,0,.48);
-  --g-A:#0C8A67; --g-A-tint:rgba(52,211,153,.14); --g-A-line:rgba(16,185,129,.45);
-  --g-B:#2356C9; --g-B-tint:rgba(96,165,250,.14); --g-B-line:rgba(59,130,246,.45);
-  --g-C:#BE3243; --g-C-tint:rgba(251,113,133,.14); --g-C-line:rgba(244,63,94,.45);
-  --hit-bg:rgba(22,163,74,.12); --hit-line:rgba(22,163,74,.42); --hit-fg:#15803D;
+  --g-S:#7D5C00; --g-S-tint:rgba(250,204,21,.16); --g-S-line:rgba(217,164,0,.48);
+  --g-A:#0A6E54; --g-A-tint:rgba(52,211,153,.14); --g-A-line:rgba(16,185,129,.45);
+  --g-B:#1E4FBF; --g-B-tint:rgba(96,165,250,.14); --g-B-line:rgba(59,130,246,.45);
+  --g-C:#A8283A; --g-C-tint:rgba(251,113,133,.14); --g-C-line:rgba(244,63,94,.45);
+  --hit-bg:rgba(22,163,74,.12); --hit-line:rgba(22,163,74,.42); --hit-fg:#166534;
 }
 html[data-theme="light"] .tab-panel[data-board="kr"], html[data-theme="light"] .macro-strip[data-board="kr"]{
-  --up:#CE4058; --down:#2E7BC9;
+  --up:#BE123C; --down:#1D4ED8;
   --up-soft:rgba(206,64,88,.10); --up-soft-line:rgba(206,64,88,.35); --up-soft-fg:#A23A4C;
   --down-soft:rgba(46,123,201,.10); --down-soft-line:rgba(46,123,201,.35); --down-soft-fg:#2A6CB0;
 }
 html[data-theme="light"] .tab-panel[data-board="us"], html[data-theme="light"] .macro-strip[data-board="us"]{
-  --up:#0C8560; --down:#C43B3B;
+  --up:#0A6E54; --down:#B91C1C;
   --up-soft:rgba(12,133,96,.10); --up-soft-line:rgba(12,133,96,.35); --up-soft-fg:#0A6E50;
   --down-soft:rgba(196,59,59,.10); --down-soft-line:rgba(196,59,59,.35); --down-soft-fg:#A83232;
 }
@@ -452,7 +452,7 @@ html[lang="en"] .vbadge .vb-l{white-space:normal;letter-spacing:.02em;line-heigh
 .lang-switch .lang-more.active .lang-more-btn { background: var(--brand); color: var(--brand-ink); }
 .lang-switch .lm-code { display: none; }
 .lang-switch .lang-more.active .lm-code { display: inline; }
-.lang-switch .lm-caret { color: var(--brand); font-size: 12px; line-height: 1; }
+.lang-switch .lm-caret { color: var(--brand-text); font-size: 12px; line-height: 1; }
 .lang-switch .lang-more.active .lm-caret, .lang-switch .lang-more[open] .lm-caret { color: inherit; }
 .lang-switch .lang-more-menu { position: absolute; top: calc(100% + 6px); right: -2px; z-index: 80; display: flex; flex-direction: column; gap: 2px; width: max-content; min-width: 148px; padding: 5px; background: var(--panel); border: 1px solid var(--line-strong); border-radius: 13px; box-shadow: 0 16px 38px -12px rgba(0, 0, 0, .60); }
 .lang-switch .lang-more-menu button { display: flex; align-items: center; justify-content: flex-start; gap: 6px; width: 100%; height: 32px; min-width: 0; padding: 0 9px; border-radius: 8px; background: none; color: var(--text); font-size: 12.5px; font-weight: 800; letter-spacing: 0; text-align: left; white-space: nowrap; }

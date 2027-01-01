@@ -453,11 +453,13 @@ def split_and_write(html_text, key):
     return new_html, stats
 
 
-def head_html(title, desc, canonical, boot, og_title=None, og_desc=None, page_type="website", og_type=None, i18n=None):
+def head_html(title, desc, canonical, boot, og_title=None, og_desc=None, page_type="website", og_type=None, i18n=None, drawer=True):
     boot_json = json.dumps(boot, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     ogt = esc(og_title or title)
     ogd = esc(og_desc or desc)
     i18n_meta = f'\n<meta name="etf-i18n" content="/etf/data/i18n/{esc(i18n)}.json">' if i18n else ""
+    drawer_css = '\n<link rel="stylesheet" href="/assets/nav-drawer.css">' if drawer else ""
+    drawer_js = '\n<script src="/assets/nav-drawer.js" data-root="/" data-surface="etf" defer></script>' if drawer else ""
     return f"""<!DOCTYPE html>
 <html lang="en" data-lang="en" data-theme="light" data-theme-default="light">
 <head>
@@ -491,8 +493,8 @@ def head_html(title, desc, canonical, boot, og_title=None, og_desc=None, page_ty
 <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png?v=2">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=2">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2">
-<link rel="stylesheet" href="/etf/assets/etf.css">
-<script defer src="/etf/assets/etf.js"></script>
+<link rel="stylesheet" href="/etf/assets/etf.css">{drawer_css}
+<script defer src="/etf/assets/etf.js"></script>{drawer_js}
 <script id="etf-boot" type="application/json">{boot_json}</script>{i18n_meta}
 </head>
 <body>"""
@@ -953,10 +955,19 @@ def detail_page(item, market_data, boot):
     name_en = en_name(item)
     grade = item["grade"]
     score_s = fmt_score(item["score"])
-    title = f"{tk} {name_en} — {grade} Tier · {score_s} pts | StockTier ETF"
-    desc = (f"{tk} ({name_en}) — v8 TrendFlow 95:5 score {score_s}, {grade} tier inside {U.GROUP_LABELS[item['group']]['en']}. "
-            f"Expense ratio {fmt_fee(item.get('expense_ratio'))}, dividend yield {0 if item.get('dividend_yield') is None else item.get('dividend_yield')}%. "
-            f"Reference range bar, five unified scores and the 120-day track record.")
+    title = f"{tk} ETF Rating Today: {grade} Tier"
+    if item.get("dividend_yield") is not None:
+        title += f" · Yield {float(item['dividend_yield']):.2f}%"
+    if item.get("expense_ratio") is not None:
+        title += f" · ER {fmt_fee(item.get('expense_ratio'))}"
+    title += " | StockTier"
+    desc_parts = [f"{tk} ({name_en}) — v8 TrendFlow 95:5 score {score_s}, {grade} tier inside {U.GROUP_LABELS[item['group']]['en']}."]
+    if item.get("expense_ratio") is not None:
+        desc_parts.append(f"Expense ratio {fmt_fee(item.get('expense_ratio'))}.")
+    if item.get("dividend_yield") is not None:
+        desc_parts.append(f"Dividend yield {float(item['dividend_yield']):.2f}%.")
+    desc_parts.append("Quantitative reference from public market data, not investment advice.")
+    desc = " ".join(desc_parts)
     stocks = market_data["stocks"]
     group_list = [s for s in stocks if s["group"] == item["group"]]
     group_list.sort(key=lambda s: (-(s["score"] or 0), s["ticker"]))
@@ -1144,7 +1155,7 @@ def detail_page(item, market_data, boot):
     os.makedirs(d, exist_ok=True)
     p = os.path.join(d, "index.html")
     key = i18n_key(mkl, tk)
-    full = head_html(title, desc, url, boot, og_type="article", i18n=key) + body
+    full = head_html(title, desc, url, boot, og_type="article", i18n=key, drawer=False) + body
     full, _st = split_and_write(full, key)
     with open(p, "w", encoding="utf-8") as fh:
         fh.write(full)

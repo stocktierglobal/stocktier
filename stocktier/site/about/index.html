@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark" data-theme-default="dark">
+<html lang="en" data-theme="light" data-theme-default="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#090A0D">
-<script>(function(){try{var t=localStorage.getItem('stg_theme');var d=document.documentElement.getAttribute('data-theme-default')||'dark';document.documentElement.setAttribute('data-theme',(t==='light'||t==='dark')?t:d);}catch(e){}})();</script>
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#F5F2EB">
+<script>(function(){try{var t=localStorage.getItem('stg_theme');var d=document.documentElement.getAttribute('data-theme-default')||'light';document.documentElement.setAttribute('data-theme',(t==='light'||t==='dark')?t:d);}catch(e){}})();</script>
 <!-- GA4:START -->
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-6FMZCMGSNY"></script>
@@ -42,12 +42,14 @@
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2">
 <link rel="manifest" href="/manifest.webmanifest?v=2">
 <link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/nav-drawer.css">
+<script src="../assets/nav-drawer.js" data-root="../" data-surface="main" defer></script>
 <style>
 html[lang="id"] main div[data-lang="en"] { display: none !important; }
 /* /about/ 2-minute intro video card */
 .about-video { width: 100%; max-width: 800px; margin: 14px auto 20px; padding: 12px 12px 9px; background: var(--panel); border: 1px solid var(--line); border-radius: 18px; box-shadow: 0 1px 2px rgba(0, 0, 0, .35), 0 14px 34px rgba(0, 0, 0, .18); }
 .about-video .av-head { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin: 1px 4px 9px; }
-.about-video .av-badge { display: inline-flex; align-items: center; gap: 5px; padding: 2px 9px; border-radius: 999px; border: 1px solid rgba(250, 204, 21, .38); background: rgba(250, 204, 21, .10); color: var(--brand); font-size: 11px; font-weight: 900; letter-spacing: .10em; line-height: 1.6; text-transform: uppercase; white-space: nowrap; }
+.about-video .av-badge { display: inline-flex; align-items: center; gap: 5px; padding: 2px 9px; border-radius: 999px; border: 1px solid rgba(250, 204, 21, .38); background: rgba(250, 204, 21, .10); color: var(--brand-text); font-size: 11px; font-weight: 900; letter-spacing: .10em; line-height: 1.6; text-transform: uppercase; white-space: nowrap; }
 .about-video .av-title { margin: 0; color: var(--text-2); font-size: 14px; font-weight: 700; line-height: 1.5; }
 .about-video .av-frame { position: relative; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 12px; border: 1px solid var(--line); background: #000; }
 .about-video .av-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; }

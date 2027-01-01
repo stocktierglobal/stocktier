@@ -925,8 +925,8 @@
   }
 
   function boot() {
-    var th = 'dark';
-    try { th = localStorage.getItem('stg_theme') || 'dark'; } catch (e) {}
+    var th = 'light';
+    try { th = localStorage.getItem('stg_theme') || 'light'; } catch (e) {}
     applyTheme(th === 'light' ? 'light' : 'dark');
 
     var lang = detectLang();

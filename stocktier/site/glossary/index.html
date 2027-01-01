@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark" data-theme-default="dark">
+<html lang="en" data-theme="light" data-theme-default="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#090A0D">
-<script>(function(){try{var t=localStorage.getItem('stg_theme');var d=document.documentElement.getAttribute('data-theme-default')||'dark';document.documentElement.setAttribute('data-theme',(t==='light'||t==='dark')?t:d);}catch(e){}})();</script>
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#F5F2EB">
+<script>(function(){try{var t=localStorage.getItem('stg_theme');var d=document.documentElement.getAttribute('data-theme-default')||'light';document.documentElement.setAttribute('data-theme',(t==='light'||t==='dark')?t:d);}catch(e){}})();</script>
 <!-- GA4:START -->
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-6FMZCMGSNY"></script>
@@ -42,6 +42,8 @@
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2">
 <link rel="manifest" href="/manifest.webmanifest?v=2">
 <link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/nav-drawer.css">
+<script src="../assets/nav-drawer.js" data-root="../" data-surface="main" defer></script>
 <script src="../assets/site.js" defer></script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"DefinedTermSet","name":"StockTier Global Glossary — Quantitative Stock Indicators","url":"https://stocktierglobal.com/glossary/","inLanguage":"en","publisher":{"@type":"Organization","name":"StockTier Global","url":"https://stocktierglobal.com/"}}
@@ -271,10 +273,10 @@ study upper bound (resistance) = close × 1.10 (+10%) · study lower bound (down
       <table>
         <thead><tr><th>Tier</th><th>Korea (KR)</th><th>Other 9 markets</th><th>Typical meaning</th></tr></thead>
         <tbody>
-          <tr><td><b>S</b></td><td>77.33+</td><td>72.42+</td><td>Top-tier long-term trend position and volume / turnover flow</td></tr>
-          <tr><td><b>A</b></td><td>50.57+</td><td>64.42+</td><td>Favorable trend and volume flow</td></tr>
-          <tr><td><b>B</b></td><td>31.73+</td><td>33.87+</td><td>Neutral — direction needs confirmation</td></tr>
-          <tr><td><b>C</b></td><td>below 31.73</td><td>below 33.87</td><td>Weak trend, fading volume interest</td></tr>
+          <tr><td><b>S</b></td><td>77.33+</td><td>72.42+</td><td>Strongest trend — trend &amp; volume leaders (not a buy signal)</td></tr>
+          <tr><td><b>A</b></td><td>50.57+</td><td>64.42+</td><td>Solid uptrend — holds key trend lines</td></tr>
+          <tr><td><b>B</b></td><td>31.73+</td><td>33.87+</td><td>Neutral / mixed — sideways or shifting</td></tr>
+          <tr><td><b>C</b></td><td>below 31.73</td><td>below 33.87</td><td>Weak trend — below key averages</td></tr>
         </tbody>
       </table>
     </div>
