@@ -1,279 +1,279 @@
 {
  "RY.TO": {
-  "date": "20261230",
+  "date": "20261231",
   "session_hours": 6.5,
   "standard_hours": 6.5,
   "early_close": false,
   "volume_factor": 1.0
  },
  "TD.TO": {
-  "date": "20261230",
+  "date": "20261231",
   "session_hours": 6.5,
   "standard_hours": 6.5,
   "early_close": false,
   "volume_factor": 1.0
  },
  "BNS.TO": {
-  "date": "20261230",
+  "date": "20261231",
   "session_hours": 6.5,
   "standard_hours": 6.5,
   "early_close": false,
   "volume_factor": 1.0
  },
  "BMO.TO": {
-  "date": "20261230",
+  "date": "20261231",
   "session_hours": 6.5,
   "standard_hours": 6.5,
   "early_close": false,
   "volume_factor": 1.0
  },
  "CM.TO": {
-  "date": "20261230",
+  "date": "20261231",
   "session_hours": 6.5,
   "standard_hours": 6.5,
   "early_close": false,
   "volume_factor": 1.0
  },
  "MFC.TO": {
-  "date": "20261230",
+  "date": "20261231",
   "session_hours": 6.5,
   "standard_hours": 6.5,
   "early_close": false,
   "volume_factor": 1.0
  },
  "SLF.TO": {
-  "date": "20261230",
+  "date": "20261231",
   "session_hours": 6.5,
   "standard_hours": 6.5,
   "early_close": false,
   "volume_factor": 1.0
  },
  "IFC.TO": {
-  "date": "20261230",
+  "date": "20261231",
   "session_hours": 6.5,
   "standard_hours": 6.5,
   "early_close": false,
   "volume_factor": 1.0
  },
  "FFH.TO": {
-  "date": "20261230",
+  "date": "20261231",
   "session_hours": 6.5,
   "standard_hours": 6.5,
   "early_close": false,
   "volume_factor": 1.0
  },
  "POW.TO": {
-  "date": "20261230",
+  "date": "20261231",
   "session_hours": 6.5,
   "standard_hours": 6.5,
   "early_close": false,
   "volume_factor": 1.0
  },
  "ENB.TO": {
-  "date": "20261230",
+  "date": "20261231",
   "session_hours": 6.5,
   "standard_hours": 6.5,
   "early_close": false,
   "volume_factor": 1.0
  },
  "SU.TO": {
-  "date": "20261230",
+  "date": "20261231",
   "session_hours": 6.5,
   "standard_hours": 6.5,
   "early_close": false,
   "volume_factor": 1.0
  },
  "CNQ.TO": {
-  "date": "20261230",
+  "date": "20261231",
   "session_hours": 6.5,
   "standard_hours": 6.5,
   "early_close": false,
   "volume_factor": 1.0
  },
  "IMO.TO": {
-  "date": "20261230",
+  "date": "20261231",
   "session_hours": 6.5,
   "standard_hours": 6.5,
   "early_close": false,
   "volume_factor": 1.0
  },
  "CVE.TO": {
-  "date": "20261230",
+  "date": "20261231",
   "session_hours": 6.5,
   "standard_hours": 6.5,
   "early_close": false,
   "volume_factor": 1.0
  },
  "TRP.TO": {
-  "date": "20261230",
+  "date": "20261231",
   "session_hours": 6.5,
   "standard_hours": 6.5,
   "early_close": false,
   "volume_factor": 1.0
  },
  "TOU.TO": {
-  "date": "20261230",
+  "date": "20261231",
   "session_hours": 6.5,
   "standard_hours": 6.5,
   "early_close": false,
   "volume_factor": 1.0
  },
  "SHOP.TO": {
-  "date": "20261230",
+  "date": "20261231",
   "session_hours": 6.5,
   "standard_hours": 6.5,
   "early_close": false,
   "volume_factor": 1.0
  },
  "OTEX.TO": {
-  "date": "20261230",
+  "date": "20261231",
   "session_hours": 6.5,
   "standard_hours": 6.5,
   "early_close": false,
   "volume_factor": 1.0
  },
  "CSU.TO": {
-  "date": "20261230",
+  "date": "20261231",
   "session_hours": 6.5,
   "standard_hours": 6.5,
   "early_close": false,
   "volume_factor": 1.0
  },
  "TRI.TO": {
-  "date": "20261230",
+  "date": "20261231",
   "session_hours": 6.5,
   "standard_hours": 6.5,
   "early_close": false,
   "volume_factor": 1.0
  },
  "CNR.TO": {
-  "date": "20261230",
+  "date": "20261231",
   "session_hours": 6.5,
   "standard_hours": 6.5,
   "early_close": false,
   "volume_factor": 1.0
  },
  "CP.TO": {
-  "date": "20261230",
+  "date": "20261231",
   "session_hours": 6.5,
   "standard_hours": 6.5,
   "early_close": false,
   "volume_factor": 1.0
  },
  "WCN.TO": {
-  "date": "20261230",
+  "date": "20261231",
   "session_hours": 6.5,
   "standard_hours": 6.5,
   "early_close": false,
   "volume_factor": 1.0
  },
  "CCO.TO": {
-  "date": "20261230",
+  "date": "20261231",
   "session_hours": 6.5,
   "standard_hours": 6.5,
   "early_close": false,
   "volume_factor": 1.0
  },
  "NTR.TO": {
-  "date": "20261230",
+  "date": "20261231",
   "session_hours": 6.5,
   "standard_hours": 6.5,
   "early_close": false,
   "volume_factor": 1.0
  },
  "ABX.TO": {
-  "date": "20261230",
+  "date": "20261231",
   "session_hours": 6.5,
   "standard_hours": 6.5,
   "early_close": false,
   "volume_factor": 1.0
  },
  "AEM.TO": {
-  "date": "20261230",
+  "date": "20261231",
   "session_hours": 6.5,
   "standard_hours": 6.5,
   "early_close": false,
   "volume_factor": 1.0
  },
  "MGA.TO": {
-  "date": "20261230",
+  "date": "20261231",
   "session_hours": 6.5,
   "standard_hours": 6.5,
   "early_close": false,
   "volume_factor": 1.0
  },
  "BCE.TO": {
-  "date": "20261230",
+  "date": "20261231",
   "session_hours": 6.5,
   "standard_hours": 6.5,
   "early_close": false,
   "volume_factor": 1.0
  },
  "T.TO": {
-  "date": "20261230",
+  "date": "20261231",
   "session_hours": 6.5,
   "standard_hours": 6.5,
   "early_close": false,
   "volume_factor": 1.0
  },
  "RCI-B.TO": {
-  "date": "20261230",
+  "date": "20261231",
   "session_hours": 6.5,
   "standard_hours": 6.5,
   "early_close": false,
   "volume_factor": 1.0
  },
  "L.TO": {
-  "date": "20261230",
+  "date": "20261231",
   "session_hours": 6.5,
   "standard_hours": 6.5,
   "early_close": false,
   "volume_factor": 1.0
  },
  "DOL.TO": {
-  "date": "20261230",
+  "date": "20261231",
   "session_hours": 6.5,
   "standard_hours": 6.5,
   "early_close": false,
   "volume_factor": 1.0
  },
  "QSR.TO": {
-  "date": "20261230",
+  "date": "20261231",
   "session_hours": 6.5,
   "standard_hours": 6.5,
   "early_close": false,
   "volume_factor": 1.0
  },
  "ATD.TO": {
-  "date": "20261230",
+  "date": "20261231",
   "session_hours": 6.5,
   "standard_hours": 6.5,
   "early_close": false,
   "volume_factor": 1.0
  },
  "FSV.TO": {
-  "date": "20261230",
+  "date": "20261231",
   "session_hours": 6.5,
   "standard_hours": 6.5,
   "early_close": false,
   "volume_factor": 1.0
  },
  "GIB-A.TO": {
-  "date": "20261230",
+  "date": "20261231",
   "session_hours": 6.5,
   "standard_hours": 6.5,
   "early_close": false,
   "volume_factor": 1.0
  },
  "K.TO": {
-  "date": "20261230",
+  "date": "20261231",
   "session_hours": 6.5,
   "standard_hours": 6.5,
   "early_close": false,
   "volume_factor": 1.0
  },
  "H.TO": {
-  "date": "20261230",
+  "date": "20261231",
   "session_hours": 6.5,
   "standard_hours": 6.5,
   "early_close": false,

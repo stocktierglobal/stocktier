@@ -49,9 +49,9 @@
    "instrumentType": "EQUITY",
    "longName": "Royal Bank of Canada",
    "bars": 252,
-   "first": "20251230",
-   "last": "20261230",
-   "price": 262.64
+   "first": "20251231",
+   "last": "20261231",
+   "price": 259.7
   },
   "TD.TO": {
    "exchange": "Toronto",
@@ -59,9 +59,9 @@
    "instrumentType": "EQUITY",
    "longName": "The Toronto-Dominion Bank",
    "bars": 252,
-   "first": "20251230",
-   "last": "20261230",
-   "price": 157.94
+   "first": "20251231",
+   "last": "20261231",
+   "price": 156.79
   },
   "BNS.TO": {
    "exchange": "Toronto",
@@ -69,9 +69,9 @@
    "instrumentType": "EQUITY",
    "longName": "The Bank of Nova Scotia",
    "bars": 252,
-   "first": "20251230",
-   "last": "20261230",
-   "price": 116.23
+   "first": "20251231",
+   "last": "20261231",
+   "price": 115.08
   },
   "BMO.TO": {
    "exchange": "Toronto",
@@ -79,9 +79,9 @@
    "instrumentType": "EQUITY",
    "longName": "Bank of Montreal",
    "bars": 252,
-   "first": "20251230",
-   "last": "20261230",
-   "price": 213.89
+   "first": "20251231",
+   "last": "20261231",
+   "price": 211.54
   },
   "CM.TO": {
    "exchange": "Toronto",
@@ -89,9 +89,9 @@
    "instrumentType": "EQUITY",
    "longName": "Canadian Imperial Bank of Commerce",
    "bars": 252,
-   "first": "20251230",
-   "last": "20261230",
-   "price": 150.15
+   "first": "20251231",
+   "last": "20261231",
+   "price": 148.4
   },
   "MFC.TO": {
    "exchange": "Toronto",
@@ -99,9 +99,9 @@
    "instrumentType": "EQUITY",
    "longName": "Manulife Financial Corporation",
    "bars": 252,
-   "first": "20251230",
-   "last": "20261230",
-   "price": 58.85
+   "first": "20251231",
+   "last": "20261231",
+   "price": 58.24
   },
   "SLF.TO": {
    "exchange": "Toronto",
@@ -109,9 +109,9 @@
    "instrumentType": "EQUITY",
    "longName": "Sun Life Financial Inc.",
    "bars": 252,
-   "first": "20251230",
-   "last": "20261230",
-   "price": 99.39
+   "first": "20251231",
+   "last": "20261231",
+   "price": 98.55
   },
   "IFC.TO": {
    "exchange": "Toronto",
@@ -119,9 +119,9 @@
    "instrumentType": "EQUITY",
    "longName": "Intact Financial Corporation",
    "bars": 252,
-   "first": "20251230",
-   "last": "20261230",
-   "price": 289.85
+   "first": "20251231",
+   "last": "20261231",
+   "price": 286.78
   },
   "FFH.TO": {
    "exchange": "Toronto",
@@ -129,9 +129,9 @@
    "instrumentType": "EQUITY",
    "longName": "Fairfax Financial Holdings Limited",
    "bars": 252,
-   "first": "20251230",
-   "last": "20261230",
-   "price": 3020.36
+   "first": "20251231",
+   "last": "20261231",
+   "price": 2996.39
   },
   "POW.TO": {
    "exchange": "Toronto",
@@ -139,9 +139,9 @@
    "instrumentType": "EQUITY",
    "longName": "Power Corporation of Canada",
    "bars": 252,
-   "first": "20251230",
-   "last": "20261230",
-   "price": 97.17
+   "first": "20251231",
+   "last": "20261231",
+   "price": 94.97
   },
   "ENB.TO": {
    "exchange": "Toronto",
@@ -149,9 +149,9 @@
    "instrumentType": "EQUITY",
    "longName": "Enbridge Inc.",
    "bars": 252,
-   "first": "20251230",
-   "last": "20261230",
-   "price": 71.13
+   "first": "20251231",
+   "last": "20261231",
+   "price": 70.3
   },
   "SU.TO": {
    "exchange": "Toronto",
@@ -159,9 +159,9 @@
    "instrumentType": "EQUITY",
    "longName": "Suncor Energy Inc.",
    "bars": 252,
-   "first": "20251230",
-   "last": "20261230",
-   "price": 98.85
+   "first": "20251231",
+   "last": "20261231",
+   "price": 99.62
   },
   "CNQ.TO": {
    "exchange": "Toronto",
@@ -169,9 +169,9 @@
    "instrumentType": "EQUITY",
    "longName": "Canadian Natural Resources Limited",
    "bars": 252,
-   "first": "20251230",
-   "last": "20261230",
-   "price": 66.81
+   "first": "20251231",
+   "last": "20261231",
+   "price": 67.42
   },
   "IMO.TO": {
    "exchange": "Toronto",
@@ -179,9 +179,9 @@
    "instrumentType": "EQUITY",
    "longName": "Imperial Oil Limited",
    "bars": 252,
-   "first": "20251230",
-   "last": "20261230",
-   "price": 171.9
+   "first": "20251231",
+   "last": "20261231",
+   "price": 173.36
   },
   "CVE.TO": {
    "exchange": "Toronto",
@@ -189,9 +189,9 @@
    "instrumentType": "EQUITY",
    "longName": "Cenovus Energy Inc.",
    "bars": 252,
-   "first": "20251230",
-   "last": "20261230",
-   "price": 38.06
+   "first": "20251231",
+   "last": "20261231",
+   "price": 38.6
   },
   "TRP.TO": {
    "exchange": "Toronto",
@@ -199,9 +199,9 @@
    "instrumentType": "EQUITY",
    "longName": "TC Energy Corporation",
    "bars": 252,
-   "first": "20251230",
-   "last": "20261230",
-   "price": 99.02
+   "first": "20251231",
+   "last": "20261231",
+   "price": 97.48
   },
   "TOU.TO": {
    "exchange": "Toronto",
@@ -209,9 +209,9 @@
    "instrumentType": "EQUITY",
    "longName": "Tourmaline Oil Corp.",
    "bars": 252,
-   "first": "20251230",
-   "last": "20261230",
-   "price": 62.87
+   "first": "20251231",
+   "last": "20261231",
+   "price": 63.25
   },
   "SHOP.TO": {
    "exchange": "Toronto",
@@ -219,9 +219,9 @@
    "instrumentType": "EQUITY",
    "longName": "Shopify Inc.",
    "bars": 252,
-   "first": "20251230",
-   "last": "20261230",
-   "price": 253.96
+   "first": "20251231",
+   "last": "20261231",
+   "price": 249.12
   },
   "OTEX.TO": {
    "exchange": "Toronto",
@@ -229,9 +229,9 @@
    "instrumentType": "EQUITY",
    "longName": "Open Text Corporation",
    "bars": 252,
-   "first": "20251230",
-   "last": "20261230",
-   "price": 31.75
+   "first": "20251231",
+   "last": "20261231",
+   "price": 31.61
   },
   "CSU.TO": {
    "exchange": "Toronto",
@@ -239,9 +239,9 @@
    "instrumentType": "EQUITY",
    "longName": "Constellation Software Inc.",
    "bars": 252,
-   "first": "20251230",
-   "last": "20261230",
-   "price": 2800.0
+   "first": "20251231",
+   "last": "20261231",
+   "price": 2764.28
   },
   "TRI.TO": {
    "exchange": "Toronto",
@@ -249,9 +249,9 @@
    "instrumentType": "EQUITY",
    "longName": "Thomson Reuters Corporation",
    "bars": 252,
-   "first": "20251230",
-   "last": "20261230",
-   "price": 147.59
+   "first": "20251231",
+   "last": "20261231",
+   "price": 146.2
   },
   "CNR.TO": {
    "exchange": "Toronto",
@@ -259,9 +259,9 @@
    "instrumentType": "EQUITY",
    "longName": "Canadian National Railway Company",
    "bars": 252,
-   "first": "20251230",
-   "last": "20261230",
-   "price": 178.59
+   "first": "20251231",
+   "last": "20261231",
+   "price": 176.27
   },
   "CP.TO": {
    "exchange": "Toronto",
@@ -269,9 +269,9 @@
    "instrumentType": "EQUITY",
    "longName": "Canadian Pacific Kansas City Limited",
    "bars": 252,
-   "first": "20251230",
-   "last": "20261230",
-   "price": 133.69
+   "first": "20251231",
+   "last": "20261231",
+   "price": 132.09
   },
   "WCN.TO": {
    "exchange": "Toronto",
@@ -279,9 +279,9 @@
    "instrumentType": "EQUITY",
    "longName": "Waste Connections, Inc.",
    "bars": 252,
-   "first": "20251230",
-   "last": "20261230",
-   "price": 250.95
+   "first": "20251231",
+   "last": "20261231",
+   "price": 250.62
   },
   "CCO.TO": {
    "exchange": "Toronto",
@@ -289,9 +289,9 @@
    "instrumentType": "EQUITY",
    "longName": "Cameco Corporation",
    "bars": 252,
-   "first": "20251230",
-   "last": "20261230",
-   "price": 94.51
+   "first": "20251231",
+   "last": "20261231",
+   "price": 95.35
   },
   "NTR.TO": {
    "exchange": "Toronto",
@@ -299,9 +299,9 @@
    "instrumentType": "EQUITY",
    "longName": "Nutrien Ltd.",
    "bars": 252,
-   "first": "20251230",
-   "last": "20261230",
-   "price": 95.53
+   "first": "20251231",
+   "last": "20261231",
+   "price": 95.26
   },
   "ABX.TO": {
    "exchange": "Toronto",
@@ -309,9 +309,9 @@
    "instrumentType": "EQUITY",
    "longName": "Barrick Mining Corporation",
    "bars": 252,
-   "first": "20251230",
-   "last": "20261230",
-   "price": 49.77
+   "first": "20251231",
+   "last": "20261231",
+   "price": 50.43
   },
   "AEM.TO": {
    "exchange": "Toronto",
@@ -319,9 +319,9 @@
    "instrumentType": "EQUITY",
    "longName": "Agnico Eagle Mines Limited",
    "bars": 252,
-   "first": "20251230",
-   "last": "20261230",
-   "price": 236.38
+   "first": "20251231",
+   "last": "20261231",
+   "price": 239.85
   },
   "MGA.TO": {
    "exchange": "Toronto",
@@ -329,9 +329,9 @@
    "instrumentType": "EQUITY",
    "longName": "Mega Uranium Ltd.",
    "bars": 252,
-   "first": "20251230",
-   "last": "20261230",
-   "price": 0.4
+   "first": "20251231",
+   "last": "20261231",
+   "price": 0.395
   },
   "BCE.TO": {
    "exchange": "Toronto",
@@ -339,9 +339,9 @@
    "instrumentType": "EQUITY",
    "longName": "BCE Inc.",
    "bars": 252,
-   "first": "20251230",
-   "last": "20261230",
-   "price": 29.96
+   "first": "20251231",
+   "last": "20261231",
+   "price": 29.71
   },
   "T.TO": {
    "exchange": "Toronto",
@@ -349,9 +349,9 @@
    "instrumentType": "EQUITY",
    "longName": "TELUS Corporation",
    "bars": 252,
-   "first": "20251230",
-   "last": "20261230",
-   "price": 14.42
+   "first": "20251231",
+   "last": "20261231",
+   "price": 14.52
   },
   "RCI-B.TO": {
    "exchange": "Toronto",
@@ -359,9 +359,9 @@
    "instrumentType": "EQUITY",
    "longName": "Rogers Communications Inc.",
    "bars": 252,
-   "first": "20251230",
-   "last": "20261230",
-   "price": 56.39
+   "first": "20251231",
+   "last": "20261231",
+   "price": 56.04
   },
   "L.TO": {
    "exchange": "Toronto",
@@ -369,9 +369,9 @@
    "instrumentType": "EQUITY",
    "longName": "Loblaw Companies Limited",
    "bars": 252,
-   "first": "20251230",
-   "last": "20261230",
-   "price": 71.23
+   "first": "20251231",
+   "last": "20261231",
+   "price": 70.6
   },
   "DOL.TO": {
    "exchange": "Toronto",
@@ -379,9 +379,9 @@
    "instrumentType": "EQUITY",
    "longName": "Dollarama Inc.",
    "bars": 252,
-   "first": "20251230",
-   "last": "20261230",
-   "price": 222.67
+   "first": "20251231",
+   "last": "20261231",
+   "price": 220.1
   },
   "QSR.TO": {
    "exchange": "Toronto",
@@ -389,9 +389,9 @@
    "instrumentType": "EQUITY",
    "longName": "Restaurant Brands International Inc.",
    "bars": 252,
-   "first": "20251230",
-   "last": "20261230",
-   "price": 115.67
+   "first": "20251231",
+   "last": "20261231",
+   "price": 115.25
   },
   "ATD.TO": {
    "exchange": "Toronto",
@@ -399,9 +399,9 @@
    "instrumentType": "EQUITY",
    "longName": "Alimentation Couche-Tard Inc.",
    "bars": 252,
-   "first": "20251230",
-   "last": "20261230",
-   "price": 89.41
+   "first": "20251231",
+   "last": "20261231",
+   "price": 88.5
   },
   "FSV.TO": {
    "exchange": "Toronto",
@@ -409,9 +409,9 @@
    "instrumentType": "EQUITY",
    "longName": "FirstService Corporation",
    "bars": 252,
-   "first": "20251230",
-   "last": "20261230",
-   "price": 220.63
+   "first": "20251231",
+   "last": "20261231",
+   "price": 220.17
   },
   "GIB-A.TO": {
    "exchange": "Toronto",
@@ -419,9 +419,9 @@
    "instrumentType": "EQUITY",
    "longName": "CGI Inc.",
    "bars": 252,
-   "first": "20251230",
-   "last": "20261230",
-   "price": 124.61
+   "first": "20251231",
+   "last": "20261231",
+   "price": 124.2
   },
   "K.TO": {
    "exchange": "Toronto",
@@ -429,9 +429,9 @@
    "instrumentType": "EQUITY",
    "longName": "Kinross Gold Corporation",
    "bars": 252,
-   "first": "20251230",
-   "last": "20261230",
-   "price": 25.68
+   "first": "20251231",
+   "last": "20261231",
+   "price": 25.94
   },
   "H.TO": {
    "exchange": "Toronto",
@@ -439,19 +439,19 @@
    "instrumentType": "EQUITY",
    "longName": "Hydro One Limited",
    "bars": 252,
-   "first": "20251230",
-   "last": "20261230",
-   "price": 57.97
+   "first": "20251231",
+   "last": "20261231",
+   "price": 57.59
   },
   "^GSPTSE": {
    "exchange": "Toronto",
    "currency": "CAD",
    "instrumentType": "INDEX",
    "longName": "S&P/TSX Composite index",
-   "bars": 314,
+   "bars": 315,
    "first": "20250930",
-   "last": "20261230",
-   "price": 35318.87
+   "last": "20261231",
+   "price": 35173.12
   }
  },
  "tickers": {
@@ -461,8 +461,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 252,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-30",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-31",
    "benchmark": "^GSPTSE",
    "invert": false,
    "fundamentals": true
@@ -473,8 +473,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 252,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-30",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-31",
    "benchmark": "^GSPTSE",
    "invert": false,
    "fundamentals": true
@@ -485,8 +485,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 252,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-30",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-31",
    "benchmark": "^GSPTSE",
    "invert": false,
    "fundamentals": true
@@ -497,8 +497,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 252,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-30",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-31",
    "benchmark": "^GSPTSE",
    "invert": false,
    "fundamentals": true
@@ -509,8 +509,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 252,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-30",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-31",
    "benchmark": "^GSPTSE",
    "invert": false,
    "fundamentals": true
@@ -521,8 +521,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 252,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-30",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-31",
    "benchmark": "^GSPTSE",
    "invert": false,
    "fundamentals": true
@@ -533,8 +533,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 252,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-30",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-31",
    "benchmark": "^GSPTSE",
    "invert": false,
    "fundamentals": true
@@ -545,8 +545,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 252,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-30",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-31",
    "benchmark": "^GSPTSE",
    "invert": false,
    "fundamentals": true
@@ -557,8 +557,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 252,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-30",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-31",
    "benchmark": "^GSPTSE",
    "invert": false,
    "fundamentals": true
@@ -569,8 +569,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 252,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-30",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-31",
    "benchmark": "^GSPTSE",
    "invert": false,
    "fundamentals": true
@@ -581,8 +581,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 252,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-30",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-31",
    "benchmark": "^GSPTSE",
    "invert": false,
    "fundamentals": true
@@ -593,8 +593,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 252,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-30",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-31",
    "benchmark": "^GSPTSE",
    "invert": false,
    "fundamentals": true
@@ -605,8 +605,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 252,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-30",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-31",
    "benchmark": "^GSPTSE",
    "invert": false,
    "fundamentals": true
@@ -617,8 +617,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 252,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-30",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-31",
    "benchmark": "^GSPTSE",
    "invert": false,
    "fundamentals": true
@@ -629,8 +629,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 252,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-30",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-31",
    "benchmark": "^GSPTSE",
    "invert": false,
    "fundamentals": true
@@ -641,8 +641,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 252,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-30",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-31",
    "benchmark": "^GSPTSE",
    "invert": false,
    "fundamentals": true
@@ -653,8 +653,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 252,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-30",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-31",
    "benchmark": "^GSPTSE",
    "invert": false,
    "fundamentals": true
@@ -665,8 +665,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 252,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-30",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-31",
    "benchmark": "^GSPTSE",
    "invert": false,
    "fundamentals": true
@@ -677,8 +677,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 252,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-30",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-31",
    "benchmark": "^GSPTSE",
    "invert": false,
    "fundamentals": true
@@ -689,8 +689,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 252,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-30",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-31",
    "benchmark": "^GSPTSE",
    "invert": false,
    "fundamentals": true
@@ -701,8 +701,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 252,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-30",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-31",
    "benchmark": "^GSPTSE",
    "invert": false,
    "fundamentals": true
@@ -713,8 +713,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 252,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-30",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-31",
    "benchmark": "^GSPTSE",
    "invert": false,
    "fundamentals": true
@@ -725,8 +725,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 252,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-30",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-31",
    "benchmark": "^GSPTSE",
    "invert": false,
    "fundamentals": true
@@ -737,8 +737,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 252,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-30",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-31",
    "benchmark": "^GSPTSE",
    "invert": false,
    "fundamentals": true
@@ -749,8 +749,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 252,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-30",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-31",
    "benchmark": "^GSPTSE",
    "invert": false,
    "fundamentals": true
@@ -761,8 +761,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 252,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-30",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-31",
    "benchmark": "^GSPTSE",
    "invert": false,
    "fundamentals": true
@@ -773,8 +773,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 252,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-30",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-31",
    "benchmark": "^GSPTSE",
    "invert": false,
    "fundamentals": true
@@ -785,8 +785,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 252,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-30",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-31",
    "benchmark": "^GSPTSE",
    "invert": false,
    "fundamentals": true
@@ -797,8 +797,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 252,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-30",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-31",
    "benchmark": "^GSPTSE",
    "invert": false,
    "fundamentals": true
@@ -809,8 +809,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 252,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-30",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-31",
    "benchmark": "^GSPTSE",
    "invert": false,
    "fundamentals": true
@@ -821,8 +821,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 252,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-30",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-31",
    "benchmark": "^GSPTSE",
    "invert": false,
    "fundamentals": true
@@ -833,8 +833,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 252,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-30",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-31",
    "benchmark": "^GSPTSE",
    "invert": false,
    "fundamentals": true
@@ -845,8 +845,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 252,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-30",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-31",
    "benchmark": "^GSPTSE",
    "invert": false,
    "fundamentals": true
@@ -857,8 +857,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 252,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-30",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-31",
    "benchmark": "^GSPTSE",
    "invert": false,
    "fundamentals": true
@@ -869,8 +869,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 252,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-30",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-31",
    "benchmark": "^GSPTSE",
    "invert": false,
    "fundamentals": true
@@ -881,8 +881,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 252,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-30",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-31",
    "benchmark": "^GSPTSE",
    "invert": false,
    "fundamentals": true
@@ -893,8 +893,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 252,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-30",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-31",
    "benchmark": "^GSPTSE",
    "invert": false,
    "fundamentals": true
@@ -905,8 +905,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 252,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-30",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-31",
    "benchmark": "^GSPTSE",
    "invert": false,
    "fundamentals": true
@@ -917,8 +917,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 252,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-30",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-31",
    "benchmark": "^GSPTSE",
    "invert": false,
    "fundamentals": true
@@ -929,8 +929,8 @@
    "kind": "stock",
    "status": "ok",
    "history_days": 252,
-   "first_date": "2025-12-30",
-   "last_date": "2026-12-30",
+   "first_date": "2025-12-31",
+   "last_date": "2026-12-31",
    "benchmark": "^GSPTSE",
    "invert": false,
    "fundamentals": true
