@@ -1,6 +1,6 @@
 {
  "ASML.AS": {
-  "date": "20261230",
+  "date": "20261231",
   "session_hours": 8.5,
   "standard_hours": 8.5,
   "early_close": false,
@@ -21,21 +21,21 @@
   "volume_factor": 1.0
  },
  "SU.PA": {
-  "date": "20261230",
+  "date": "20261231",
   "session_hours": 8.5,
   "standard_hours": 8.5,
   "early_close": false,
   "volume_factor": 1.0
  },
  "AIR.PA": {
-  "date": "20261230",
+  "date": "20261231",
   "session_hours": 8.5,
   "standard_hours": 8.5,
   "early_close": false,
   "volume_factor": 1.0
  },
  "SAF.PA": {
-  "date": "20261230",
+  "date": "20261231",
   "session_hours": 8.5,
   "standard_hours": 8.5,
   "early_close": false,
@@ -77,70 +77,70 @@
   "volume_factor": 1.889
  },
  "MC.PA": {
-  "date": "20261230",
+  "date": "20261231",
   "session_hours": 8.5,
   "standard_hours": 8.5,
   "early_close": false,
   "volume_factor": 1.0
  },
  "OR.PA": {
-  "date": "20261230",
+  "date": "20261231",
   "session_hours": 8.5,
   "standard_hours": 8.5,
   "early_close": false,
   "volume_factor": 1.0
  },
  "RMS.PA": {
-  "date": "20261230",
+  "date": "20261231",
   "session_hours": 8.5,
   "standard_hours": 8.5,
   "early_close": false,
   "volume_factor": 1.0
  },
  "EL.PA": {
-  "date": "20261230",
+  "date": "20261231",
   "session_hours": 8.5,
   "standard_hours": 8.5,
   "early_close": false,
   "volume_factor": 1.0
  },
  "BN.PA": {
-  "date": "20261230",
+  "date": "20261231",
   "session_hours": 8.5,
   "standard_hours": 8.5,
   "early_close": false,
   "volume_factor": 1.0
  },
  "HEIA.AS": {
-  "date": "20261230",
+  "date": "20261231",
   "session_hours": 8.5,
   "standard_hours": 8.5,
   "early_close": false,
   "volume_factor": 1.0
  },
  "AD.AS": {
-  "date": "20261230",
+  "date": "20261231",
   "session_hours": 8.5,
   "standard_hours": 8.5,
   "early_close": false,
   "volume_factor": 1.0
  },
  "DG.PA": {
-  "date": "20261230",
+  "date": "20261231",
   "session_hours": 8.5,
   "standard_hours": 8.5,
   "early_close": false,
   "volume_factor": 1.0
  },
  "RNO.PA": {
-  "date": "20261230",
+  "date": "20261231",
   "session_hours": 8.5,
   "standard_hours": 8.5,
   "early_close": false,
   "volume_factor": 1.0
  },
  "STLAP.PA": {
-  "date": "20261230",
+  "date": "20261231",
   "session_hours": 8.5,
   "standard_hours": 8.5,
   "early_close": false,
@@ -161,14 +161,14 @@
   "volume_factor": 1.0
  },
  "CS.PA": {
-  "date": "20261230",
+  "date": "20261231",
   "session_hours": 8.5,
   "standard_hours": 8.5,
   "early_close": false,
   "volume_factor": 1.0
  },
  "BNP.PA": {
-  "date": "20261230",
+  "date": "20261231",
   "session_hours": 8.5,
   "standard_hours": 8.5,
   "early_close": false,
@@ -189,7 +189,7 @@
   "volume_factor": 1.0
  },
  "INGA.AS": {
-  "date": "20261230",
+  "date": "20261231",
   "session_hours": 8.5,
   "standard_hours": 8.5,
   "early_close": false,
@@ -224,7 +224,7 @@
   "volume_factor": 1.0
  },
  "SAN.PA": {
-  "date": "20261230",
+  "date": "20261231",
   "session_hours": 8.5,
   "standard_hours": 8.5,
   "early_close": false,
@@ -266,14 +266,14 @@
   "volume_factor": 1.889
  },
  "TTE.PA": {
-  "date": "20261230",
+  "date": "20261231",
   "session_hours": 8.5,
   "standard_hours": 8.5,
   "early_close": false,
   "volume_factor": 1.0
  },
  "AI.PA": {
-  "date": "20261230",
+  "date": "20261231",
   "session_hours": 8.5,
   "standard_hours": 8.5,
   "early_close": false,
@@ -287,7 +287,7 @@
   "volume_factor": 1.0
  },
  "SGO.PA": {
-  "date": "20261230",
+  "date": "20261231",
   "session_hours": 8.5,
   "standard_hours": 8.5,
   "early_close": false,
@@ -308,7 +308,7 @@
   "volume_factor": 1.0
  },
  "ENGI.PA": {
-  "date": "20261230",
+  "date": "20261231",
   "session_hours": 8.5,
   "standard_hours": 8.5,
   "early_close": false,
@@ -329,7 +329,7 @@
   "volume_factor": 1.0
  },
  "ORA.PA": {
-  "date": "20261230",
+  "date": "20261231",
   "session_hours": 8.5,
   "standard_hours": 8.5,
   "early_close": false,
@@ -357,7 +357,7 @@
   "volume_factor": 1.0
  },
  "DSY.PA": {
-  "date": "20261230",
+  "date": "20261231",
   "session_hours": 8.5,
   "standard_hours": 8.5,
   "early_close": false,
@@ -378,7 +378,7 @@
   "volume_factor": 1.0
  },
  "IBE.MC": {
-  "date": "20261230",
+  "date": "20261231",
   "session_hours": 8.5,
   "standard_hours": 8.5,
   "early_close": false,
