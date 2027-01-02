@@ -108,7 +108,7 @@
       rb_title: '참고 구간', rb_kick: 'REFERENCE RANGE', rb_note: '±2×ATR(14)% · 표시용', rb_exit: '하방 이탈', rb_sup: '지지 참고대', rb_now: '현재가', rb_res: '상단 저항', rb_base: '기준', rb_avg: '평균 {v}',
       rb_info: '하방 이탈·상단 저항 = 종가 ±clip(2×ATR(14)%, 2%, 12%) · 지지 참고대 하단이 이 기준선보다 아래면 하방 이탈은 지지 참고대 하단 × (1 − 같은 폭) · 지지 참고대 = 20일 최저 ~ 볼린저 하단. 레인지 바는 표시용 참고선이며 검증 기록 정산에는 쓰지 않습니다.',
       save_png: '스코어카드 PNG 저장', share_x: 'X에 공유', copy_link: '링크 복사', copied: '링크를 복사했어요', saved_png: '스코어카드를 저장했어요', save_fail: '저장에 실패했어요', share_text: '{name} ({ticker}) · {grade}티어 {score}점 · 보수율 {fee} · 배당률 {dy}',
-      save_hint: '스코어카드 PNG(1080×1350)로 저장해 공유할 수 있어요', rb_range: '하방 이탈 — 상단 저항', tier_word: 'TIER', as_of: '기준일', prev_close: '전일', card_prev: '전일', watch: '관심종목', watch_on: '관심종목에 추가했어요', watch_off: '관심종목에서 뺐어요',
+      save_hint: '스코어카드 PNG(1080×1350)로 저장해 공유할 수 있어요', rb_range: '하방 이탈 — 상단 저항', tier_word: 'TIER', as_of: '기준일', prev_close: '전일', card_prev: '전일', watch: '관심종목', watch_on: '관심종목에 추가했어요', watch_off: '관심종목에서 뺐어요', watch_empty: '아직 저장한 ETF가 없어요 — ETF 카드의 ☆를 누르면 여기에 저장돼요.', watch_no_result: '현재 필터에 맞는 관심종목 ETF가 없어요.', watch_count: '관심종목 · ETF {n}개',
       vol_high: '고변동성 주의', vol_med: '중변동성', vol_low: '저변동성', card_disc: '모든 점수·등급·참고선은 공개 시세 기반의 정량 참고치이며 매매 추천·투자 자문이 아닙니다.',
       movers_short: 'T-1 대비', movers_up: '상향', movers_down: '하향', idx_grade: '지수 추세 등급', search_clear: '검색어 지우기',
       movers_show_all: '전체 {n}개 변동 보기 ▾', movers_show_less: '변동 접기 ▴', seo_index_title: '전체 ETF 색인 보기',
@@ -180,7 +180,7 @@
       rb_title: 'Reference range', rb_kick: 'REFERENCE RANGE', rb_note: '±2×ATR(14)% · visual only', rb_exit: 'Downside ref', rb_sup: 'Support zone', rb_now: 'Now', rb_res: 'Resistance', rb_base: 'Base', rb_avg: 'Avg {v}',
       rb_info: 'Downside ref / resistance = close ± clip(2×ATR(14)%, 2%, 12%); if the support zone\'s lower bound sits below that line, the downside ref = support-zone low × (1 − same band) · support zone = 20-day low to lower Bollinger band. The range bar is a visual reference only and is not used to settle the track record.',
       save_png: 'Save scorecard PNG', share_x: 'Share on X', copy_link: 'Copy link', copied: 'Link copied', saved_png: 'Scorecard saved', save_fail: 'Could not save', share_text: '{name} ({ticker}) · {grade} tier {score} pts · fee {fee} · yield {dy}',
-      save_hint: 'Save the scorecard as a 1080×1350 PNG to share it', rb_range: 'Downside ref — Resistance', tier_word: 'TIER', as_of: 'As of', prev_close: 'Prev close', card_prev: 'Prev', watch: 'Watchlist', watch_on: 'Added to watchlist', watch_off: 'Removed from watchlist',
+      save_hint: 'Save the scorecard as a 1080×1350 PNG to share it', rb_range: 'Downside ref — Resistance', tier_word: 'TIER', as_of: 'As of', prev_close: 'Prev close', card_prev: 'Prev', watch: 'Watchlist', watch_on: 'Added to watchlist', watch_off: 'Removed from watchlist', watch_empty: 'No saved ETFs yet — tap ☆ on any ETF to save it here.', watch_no_result: 'No saved ETFs match the current filters.', watch_count: 'Watchlist · {n} ETFs', watch_count1: 'Watchlist · {n} ETF',
       vol_high: 'High volatility', vol_med: 'Medium volatility', vol_low: 'Low volatility', card_disc: 'All scores, tiers and reference lines are quantitative references based on public price data, not trading recommendations or investment advice.',
       movers_short: 'vs T-1', movers_up: 'up', movers_down: 'down', idx_grade: 'index trend grade', search_clear: 'Clear search',
       movers_show_all: 'Show all {n} movers ▾', movers_show_less: 'Show fewer ▴', seo_index_title: 'Full ETF index',
@@ -253,7 +253,7 @@
     rb_title: '参考レンジ', rb_kick: 'REFERENCE RANGE', rb_note: '±2×ATR(14)% · 表示用', rb_exit: '下値参考', rb_sup: 'サポート参考帯', rb_now: '現在値', rb_res: '上値抵抗', rb_base: '基準', rb_avg: '平均 {v}',
     rb_info: '下値参考・上値抵抗 = 終値 ±clip(2×ATR(14)%, 2%, 12%) · サポート参考帯の下限がその線より下にある場合、下値参考はサポート参考帯の下限 × (1 − 同じ幅) · サポート参考帯 = 20日安値〜ボリンジャー下限。レンジバーは表示用の参考線で、実績の精算には使いません。',
     save_png: 'スコアカードPNG保存', share_x: 'Xでシェア', copy_link: 'リンクをコピー', copied: 'リンクをコピーしました', saved_png: 'スコアカードを保存しました', save_fail: '保存に失敗しました', share_text: '{name} ({ticker}) · {grade}ティア {score}点 · 信託報酬 {fee} · 配当 {dy}',
-    save_hint: 'スコアカードPNG（1080×1350）で保存して共有できます', rb_range: '下値参考 — 上値抵抗', tier_word: 'TIER', as_of: '基準日', prev_close: '前日終値', card_prev: '前日', watch: 'ウォッチ', watch_on: 'ウォッチリストに追加しました', watch_off: 'ウォッチリストから外しました',
+    save_hint: 'スコアカードPNG（1080×1350）で保存して共有できます', rb_range: '下値参考 — 上値抵抗', tier_word: 'TIER', as_of: '基準日', prev_close: '前日終値', card_prev: '前日', watch: 'ウォッチ', watch_on: 'ウォッチリストに追加しました', watch_off: 'ウォッチリストから外しました', watch_empty: '保存したETFはまだありません — ETFカードの☆を押すとここに保存されます。', watch_no_result: '現在のフィルターに合うウォッチリストのETFはありません。', watch_count: 'ウォッチリスト · {n}本',
     vol_high: '高ボラティリティ注意', vol_med: '中ボラティリティ', vol_low: '低ボラティリティ', card_disc: 'すべてのスコア・ティア・参考線は公開相場に基づく定量参考値であり、売買推奨・投資助言ではありません。',
     movers_short: 'T-1比', movers_up: '上昇', movers_down: '降格', idx_grade: '指数トレンド評価', search_clear: '検索語をクリア',
     movers_show_all: '全{n}件の変動を見る ▾', movers_show_less: '変動を閉じる ▴', seo_index_title: '全ETFインデックスを見る',
@@ -325,7 +325,7 @@
     rb_title: '参考区间', rb_kick: 'REFERENCE RANGE', rb_note: '±2×ATR(14)% · 仅作参考', rb_exit: '下行参考', rb_sup: '支撑参考区', rb_now: '现价', rb_res: '上方阻力', rb_base: '基准', rb_avg: '均值 {v}',
     rb_info: '下行参考·上方阻力 = 收盘价 ±clip(2×ATR(14)%, 2%, 12%) · 若支撑参考区下沿位于该线下方，下行参考 = 支撑参考区下沿 × (1 − 相同幅度) · 支撑参考区 = 20日最低价至布林带下轨。区间条仅为展示参考，不用于战绩结算。',
     save_png: '保存记分卡PNG', share_x: '分享到X', copy_link: '复制链接', copied: '已复制链接', saved_png: '记分卡已保存', save_fail: '保存失败', share_text: '{name} ({ticker}) · {grade}级 {score}分 · 费率 {fee} · 股息 {dy}',
-    save_hint: '可保存为1080×1350记分卡PNG后分享', rb_range: '下行参考 — 上方阻力', tier_word: 'TIER', as_of: '基准日', prev_close: '前收盘', card_prev: '前日', watch: '自选', watch_on: '已加入自选', watch_off: '已移出自选',
+    save_hint: '可保存为1080×1350记分卡PNG后分享', rb_range: '下行参考 — 上方阻力', tier_word: 'TIER', as_of: '基准日', prev_close: '前收盘', card_prev: '前日', watch: '自选', watch_on: '已加入自选', watch_off: '已移出自选', watch_empty: '还没有保存的ETF — 点击任意ETF卡片上的 ☆ 即可保存到这里。', watch_no_result: '当前筛选条件下没有已保存的ETF。', watch_count: '自选 · {n} 只ETF',
     vol_high: '高波动警戒', vol_med: '中等波动', vol_low: '低波动', card_disc: '本页所有分数、分级与参考线均为基于公开行情的量化参考，不构成买卖建议或投资咨询。',
     movers_short: '较T-1', movers_up: '上调', movers_down: '下调', idx_grade: '指数趋势分级', search_clear: '清除搜索',
     movers_show_all: '查看全部 {n} 个变动 ▾', movers_show_less: '收起变动 ▴', seo_index_title: '查看全部 ETF 索引',
@@ -397,7 +397,7 @@
     rb_title: 'Rentang referensi', rb_kick: 'REFERENCE RANGE', rb_note: '±2×ATR(14)% · visual saja', rb_exit: 'Referensi bawah', rb_sup: 'Zona support', rb_now: 'Harga', rb_res: 'Resistance', rb_base: 'Dasar', rb_avg: 'Rata-rata {v}',
     rb_info: 'Referensi bawah / resistance = penutupan ± clip(2×ATR(14)%, 2%, 12%) · jika batas bawah zona support berada di bawah garis tersebut, referensi bawah = batas bawah zona support × (1 − rentang yang sama) · zona support = terendah 20 hari hingga lower Bollinger. Bilah rentang hanya referensi visual dan tidak dipakai untuk penyelesaian rekam jejak.',
     save_png: 'Simpan PNG kartu skor', share_x: 'Bagikan di X', copy_link: 'Salin tautan', copied: 'Tautan disalin', saved_png: 'Kartu skor disimpan', save_fail: 'Gagal menyimpan', share_text: '{name} ({ticker}) · tier {grade} {score} poin · biaya {fee} · dividen {dy}',
-    save_hint: 'Simpan kartu skor PNG (1080×1350) untuk dibagikan', rb_range: 'Referensi bawah — Resistance', tier_word: 'TIER', as_of: 'Per', prev_close: 'Penutupan sblm', card_prev: 'Sblm', watch: 'Daftar pantau', watch_on: 'Ditambahkan ke daftar pantau', watch_off: 'Dihapus dari daftar pantau',
+    save_hint: 'Simpan kartu skor PNG (1080×1350) untuk dibagikan', rb_range: 'Referensi bawah — Resistance', tier_word: 'TIER', as_of: 'Per', prev_close: 'Penutupan sblm', card_prev: 'Sblm', watch: 'Daftar pantau', watch_on: 'Ditambahkan ke daftar pantau', watch_off: 'Dihapus dari daftar pantau', watch_empty: 'Belum ada ETF tersimpan — ketuk ☆ pada kartu ETF untuk menyimpannya di sini.', watch_no_result: 'Tidak ada ETF tersimpan yang cocok dengan filter saat ini.', watch_count: 'Daftar pantau · {n} ETF',
     vol_high: 'Volatilitas tinggi', vol_med: 'Volatilitas sedang', vol_low: 'Volatilitas rendah', card_disc: 'Semua skor, tier, dan garis referensi adalah acuan kuantitatif berbasis data harga publik, bukan rekomendasi jual-beli atau nasihat investasi.',
     movers_short: 'vs T-1', movers_up: 'naik', movers_down: 'turun', idx_grade: 'tier tren indeks', search_clear: 'Hapus pencarian',
     movers_show_all: 'Lihat semua {n} perubahan ▾', movers_show_less: 'Tutup perubahan ▴', seo_index_title: 'Lihat indeks ETF lengkap',
@@ -1499,6 +1499,17 @@
     }
   }
 
+  /* ================= watchlist — localStorage 'etf_watch' ("MARKET:TICKER" list, device only, no sign-up) ================= */
+  var WATCH_KEY = 'etf_watch';
+  function readWatch() {
+    try {
+      var a = JSON.parse(localStorage.getItem(WATCH_KEY) || '[]');
+      return Object.prototype.toString.call(a) === '[object Array]' ? a : [];
+    } catch (e) { return []; }
+  }
+  function saveWatch(a) { try { localStorage.setItem(WATCH_KEY, JSON.stringify(a)); } catch (e) {} }
+  function watchKeyOf(s) { return String(s.market || '').toUpperCase() + ':' + s.ticker; }
+
   /* ================= home app ================= */
   var HOME = null;
   var TAB_LABELS = { US: 'US', KR: 'KR', JP: 'JP', HK: 'HK', TW: 'TW', IN: 'IN', CA: 'CA', AU: 'AU', EU: 'EU', ID: 'ID' };
@@ -1523,7 +1534,8 @@
     el.innerHTML = '<span class="trs-dot" aria-hidden="true"></span><span class="trs-txt">' + esc(t('tr_short', { n: n })) + '</span><span class="trs-go">' + esc(t('tr_short_go')) + ' ›</span>';
   }
   function initHome() {
-    HOME = { data: {}, boot: cfg(), state: { market: 'US', grade: 'all', group: 'all', q: '', sort: 'aum' }, loadToken: 0 };
+    HOME = { data: {}, boot: cfg(), state: { market: 'US', grade: 'all', group: 'all', q: '', sort: 'aum', watchOnly: false, watchLoading: false }, loadToken: 0, watchToken: 0, watch: {} };
+    (function () { var a = readWatch(); for (var i = 0; i < a.length; i++) HOME.watch[a[i]] = 1; })();
     try {
       var act = cfg().active || ['US', 'KR'];
       var qm = new URLSearchParams(location.search).get('market');
@@ -1540,6 +1552,7 @@
     } catch (e) {}
     if (qEl) qEl.addEventListener('input', function () {
       HOME.state.q = this.value || '';
+      if (HOME.state.watchOnly && HOME.state.q.trim()) { HOME.state.watchOnly = false; renderChips(); renderGroupChips(); }
       if (clearBtn) clearBtn.classList.toggle('show', !!HOME.state.q);
       renderList();
     });
@@ -1555,8 +1568,17 @@
     });
     var seg = $('gradeSeg');
     if (seg) seg.addEventListener('click', function (ev) {
+      var wb = ev.target.closest ? ev.target.closest('[data-watch]') : null;
+      if (wb) { toggleWatchMode(); return; }
       var b = ev.target.closest('[data-grade]'); if (!b) return;
       HOME.state.grade = b.getAttribute('data-grade'); renderChips(); renderList();
+    });
+    var gridEl = $('grid');
+    if (gridEl) gridEl.addEventListener('click', function (ev) {
+      var sb = ev.target.closest ? ev.target.closest('.tile-star') : null;
+      if (!sb) return;
+      ev.preventDefault(); ev.stopPropagation();
+      toggleHomeWatch(sb.getAttribute('data-mk'), sb.getAttribute('data-ticker'));
     });
     wireLangButtons();
     document.addEventListener('etf-lang', function () {
@@ -1568,18 +1590,124 @@
     loadMarket(HOME.state.market, true);
     loadTrNew(function () { renderTrShortcut(); if (HOME.data[HOME.state.market]) renderList(); });
   }
+  /* ---------- watchlist helpers (board: one list across markets, same 'etf_watch' list as the detail star) ---------- */
+  function watchCount() { return Object.keys(HOME.watch || {}).length; }
+  function homeWatchStocks() {
+    var out = [], seen = HOME.watch || {}, mks = Object.keys(HOME.data || {});
+    for (var i = 0; i < mks.length; i++) {
+      var ss = (HOME.data[mks[i]] || {}).stocks || [];
+      for (var j = 0; j < ss.length; j++) if (seen[watchKeyOf(ss[j])]) out.push(ss[j]);
+    }
+    return out;
+  }
+  function homeActiveStocks() {
+    if (HOME.state.watchOnly) return homeWatchStocks();
+    var d = HOME.data[HOME.state.market];
+    return (d && d.stocks) || [];
+  }
+  function watchResultText(n) {
+    var k = (n === 1 && (I18N[LANG] || {}).watch_count1) ? 'watch_count1' : 'watch_count';
+    return t(k, { n: n });
+  }
+  function ensureWatchData() {
+    var need = {}, arr = readWatch();
+    for (var i = 0; i < arr.length; i++) {
+      var mk = String(arr[i] || '').split(':')[0];
+      if (/^[A-Z]{2}$/.test(mk) && !HOME.data[mk]) need[mk] = 1;
+    }
+    var mks = Object.keys(need);
+    if (!mks.length) { HOME.state.watchLoading = false; return Promise.resolve(); }
+    var token = ++HOME.watchToken;
+    HOME.state.watchLoading = true;
+    return Promise.all(mks.map(function (mk) {
+      return fetch('data/' + mk.toLowerCase() + '_latest.json', { cache: 'no-cache' })
+        .then(function (r) { if (!r.ok) throw new Error('http ' + r.status); return r.json(); })
+        .then(function (d) { if (token === HOME.watchToken) HOME.data[mk] = d; })
+        .catch(function () {});
+    })).then(function () { if (token === HOME.watchToken) HOME.state.watchLoading = false; });
+  }
+  function refreshStarButtons(mk, tk, on) {
+    var sel = '.tile-star[data-wk="' + String(mk + ':' + tk).replace(/\\/g, '\\\\').replace(/"/g, '\\"') + '"]';
+    var els = document.querySelectorAll(sel);
+    for (var i = 0; i < els.length; i++) {
+      els[i].classList.toggle('on', on);
+      els[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+      els[i].textContent = on ? '★' : '☆';
+    }
+  }
+  function toggleHomeWatch(mk, tk) {
+    if (!mk || !tk) return;
+    var k = mk + ':' + tk, arr = readWatch(), i = arr.indexOf(k), on = i < 0;
+    if (on) arr.push(k); else arr.splice(i, 1);
+    saveWatch(arr);
+    HOME.watch = {};
+    for (var j = 0; j < arr.length; j++) HOME.watch[arr[j]] = 1;
+    refreshStarButtons(mk, tk, on);
+    toast(t(on ? 'watch_on' : 'watch_off'));
+    gtagEvent('watch_toggle', { ticker: tk, market: mk, on: on });
+    if (HOME.state.watchOnly) { renderChips(); renderGroupChips(); renderList(); }
+    else renderChips();
+  }
+  function toggleWatchMode() {
+    var st = HOME.state;
+    if (st.watchOnly) {
+      st.watchOnly = false; st.watchLoading = false;
+      renderChips(); renderGroupChips(); renderList(); return;
+    }
+    st.watchOnly = true;
+    if (st.q) {
+      st.q = '';
+      var qEl = document.getElementById('etfQ'); if (qEl) qEl.value = '';
+      var sc = document.getElementById('searchClear'); if (sc) sc.classList.remove('show');
+    }
+    renderChips(); renderGroupChips(); renderList();
+    gtagEvent('watchlist_open', { n: watchCount() });
+    ensureWatchData().then(function () {
+      if (!HOME.state.watchOnly) return;
+      renderChips(); renderGroupChips(); renderList();
+    });
+  }
   function renderChips() {
     var seg = document.getElementById('gradeSeg'); if (!seg) return;
-    var d = HOME.data[HOME.state.market];
-    var stocks = (d && d.stocks) || [];
+    var stocks = homeActiveStocks();
     var counts = { all: stocks.length, S: 0, A: 0, B: 0, C: 0 };
     stocks.forEach(function (s) { if (counts[s.grade] != null) counts[s.grade]++; });
     var gs = ['all', 'S', 'A', 'B', 'C'];
-    seg.innerHTML = gs.map(function (g) {
+    var wOn = !!HOME.state.watchOnly, wN = watchCount();
+    var watchChip = '<button type="button" class="chip watch" data-watch="1" aria-pressed="' + (wOn ? 'true' : 'false') + '" aria-label="' + esc(t('watch') + ' (' + wN + ')')
+      + '"><span class="star" aria-hidden="true">' + (wOn ? '★' : '☆') + '</span>' + esc(t('watch')) + ' <span class="n">' + wN + '</span></button>';
+    seg.innerHTML = watchChip + gs.map(function (g) {
       var on = HOME.state.grade === g;
       return '<button type="button" class="chip' + (g !== 'all' ? ' g-' + g : '') + '" data-grade="' + g + '" aria-pressed="' + (on ? 'true' : 'false') + '">' +
         (g !== 'all' ? '<span class="dot" aria-hidden="true"></span>' : '') + esc(g === 'all' ? t('grade_all') : g) + ' <span class="n">' + counts[g] + '</span></button>';
     }).join('');
+  }
+  /* asset-class chips — current market counts in board mode; counts of saved ETFs across markets in watchlist mode */
+  function renderGroupChips() {
+    var gcEl = document.getElementById('grpChips'); if (!gcEl) return;
+    var d = HOME.data[HOME.state.market];
+    var meta = (d && d.meta) || {};
+    var counts = meta.group_counts || {};
+    var stocks = homeActiveStocks();
+    var cnt = {};
+    stocks.forEach(function (s) { cnt[s.group] = (cnt[s.group] || 0) + 1; });
+    var groups;
+    if (HOME.state.watchOnly) {
+      var seenG = {}; groups = [];
+      Object.keys(counts).forEach(function (g) { if (cnt[g]) { seenG[g] = 1; groups.push(g); } });
+      Object.keys(cnt).forEach(function (g) { if (!seenG[g]) { seenG[g] = 1; groups.push(g); } });
+    } else {
+      groups = Object.keys(counts);
+    }
+    if (HOME.state.group !== 'all' && groups.indexOf(HOME.state.group) < 0) HOME.state.group = 'all';
+    var html = '<button type="button" class="grp-chip" data-group="all" aria-pressed="' + (HOME.state.group === 'all' ? 'true' : 'false') + '"><span>' + esc(t('grp_all')) + '</span><span class="cnt">' + stocks.length + '</span></button>';
+    groups.forEach(function (g) {
+      var n = HOME.state.watchOnly ? (cnt[g] || 0) : (counts[g] || 0);
+      html += '<button type="button" class="grp-chip" data-group="' + esc(g) + '" aria-pressed="' + (HOME.state.group === g ? 'true' : 'false') + '"><span>' + esc(groupLabel(g)) + '</span><span class="cnt">' + n + '</span></button>';
+    });
+    gcEl.innerHTML = html;
+    var btns = gcEl.querySelectorAll('[data-group]');
+    for (var i = 0; i < btns.length; i++) btns[i].addEventListener('click', function () { HOME.state.group = this.getAttribute('data-group'); renderGroupChips(); renderList(); });
   }
   function renderHomeChrome() {
     var $ = function (id) { return document.getElementById(id); };
@@ -1604,8 +1732,8 @@
       var mnames = boot.marketNames || {};
       var mlabel = function (mk) { var mn = mnames[mk] || {}; return mn[LANG] || mn.en || (TAB_LABELS[mk] || mk); };
       var pickMarket = function (mk) {
-        if (mk === HOME.state.market) return;
-        HOME.state.market = mk; HOME.state.grade = 'all'; HOME.state.group = 'all'; HOME.state.q = ''; if ($('etfQ')) $('etfQ').value = '';
+        if (mk === HOME.state.market && !HOME.state.watchOnly) return;
+        HOME.state.market = mk; HOME.state.grade = 'all'; HOME.state.group = 'all'; HOME.state.q = ''; HOME.state.watchOnly = false; HOME.state.watchLoading = false; if ($('etfQ')) $('etfQ').value = '';
         if ($('searchClear')) $('searchClear').classList.remove('show');
         try { localStorage.setItem('etf_market', mk); history.replaceState(null, '', location.pathname + '?market=' + mk.toLowerCase()); } catch (e) {}
         gtagEvent('switch_market', { market: mk });
@@ -1715,21 +1843,7 @@
       }).join('');
     }
     // group (asset class) chips
-    var gcEl = $('grpChips');
-    if (gcEl) {
-      var counts = meta.group_counts || {};
-      var stocks = d.stocks || [];
-      var gd = {};
-      stocks.forEach(function (s) { (gd[s.group] = gd[s.group] || { S: 0, A: 0, B: 0, C: 0 })[s.grade]++; });
-      var groups = Object.keys(counts);
-      var html = '<button type="button" class="grp-chip" data-group="all" aria-pressed="' + (HOME.state.group === 'all' ? 'true' : 'false') + '"><span>' + esc(t('grp_all')) + '</span><span class="cnt">' + stocks.length + '</span></button>';
-      groups.forEach(function (g) {
-        html += '<button type="button" class="grp-chip" data-group="' + esc(g) + '" aria-pressed="' + (HOME.state.group === g ? 'true' : 'false') + '"><span>' + esc(groupLabel(g)) + '</span><span class="cnt">' + (counts[g] || 0) + '</span></button>';
-      });
-      gcEl.innerHTML = html;
-      var btns = gcEl.querySelectorAll('[data-group]');
-      for (var i = 0; i < btns.length; i++) btns[i].addEventListener('click', function () { HOME.state.group = this.getAttribute('data-group'); renderMarket(); });
-    }
+    renderGroupChips();
     // tier distribution strip (main site markup)
     var db = $('distBox');
     if (db) {
@@ -1860,20 +1974,33 @@
     var d = HOME.data[HOME.state.market]; if (!d) return;
     stashEtfPrerender();
     var st = HOME.state;
+    document.body.classList.toggle('watch-mode', !!st.watchOnly);
     if (!st.open) st.open = { S: true, A: true, B: false, C: false };  /* 첫 화면 다이어트 — B·C 티어 섹션 기본 접힘 (헤더 클릭 시 즉시 펼침) */
     if (!st.emptyOpen) st.emptyOpen = {};
     var q = (st.q || '').trim().toLowerCase();
-    var list = (d.stocks || []).filter(function (s) {
+    var src = st.watchOnly ? homeWatchStocks() : (d.stocks || []);
+    var list = src.filter(function (s) {
       if (st.grade !== 'all' && s.grade !== st.grade) return false;
       if (st.group !== 'all' && s.group !== st.group) return false;
       if (q && (s.ticker.toLowerCase().indexOf(q) < 0 && String(s.name).toLowerCase().indexOf(q) < 0 && String(dispName(s)).toLowerCase().indexOf(q) < 0 && String(catLabel(s.cat)).toLowerCase().indexOf(q) < 0)) return false;
       return true;
     });
     var rl = document.getElementById('resultLine');
-    if (rl) rl.textContent = (list.length === (d.stocks || []).length) ? t('result_all', { n: list.length }) : t('result_shown', { n: list.length });
+    if (rl) {
+      if (st.watchOnly) rl.textContent = watchResultText(list.length);
+      else rl.textContent = (list.length === (d.stocks || []).length) ? t('result_all', { n: list.length }) : t('result_shown', { n: list.length });
+    }
     var grid = document.getElementById('grid');
     if (!grid) return;
-    if (!list.length) { grid.innerHTML = '<div class="empty-note">' + esc(t('no_result')) + '</div>'; return; }
+    if (!list.length) {
+      if (st.watchOnly && st.watchLoading && watchCount() > 0) {
+        grid.innerHTML = '<div class="loading"><img class="ld-logo" src="/logo.png" alt="" width="60" height="60" decoding="async"><span>' + esc(t('loading')) + '</span></div>';
+        return;
+      }
+      var emptyKey = st.watchOnly ? (watchCount() === 0 ? 'watch_empty' : 'watch_no_result') : 'no_result';
+      grid.innerHTML = '<div class="empty-note">' + esc(t(emptyKey)) + '</div>';
+      return;
+    }
     /* 본 사이트와 동일: S · A · B · C 등급 섹션 헤더(설명 1줄 + 종목 수 + 접기/펼치기) + 섹션 내 타일 그리드 */
     var chev = '<span class="chev" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>';
     var html = '';
@@ -1881,6 +2008,7 @@
       if (st.grade !== 'all' && st.grade !== g) return;
       var items = sortItems(list.filter(function (s) { return s.grade === g; }));
       var zero = !items.length;
+      if (st.watchOnly && zero) return;  /* watchlist: omit empty tier sections (main board list-mode pattern) */
       var isOpen = zero ? !!st.emptyOpen[g] : !!st.open[g];
       var body = zero
         ? '<div class="tier-body"' + (isOpen ? '' : ' hidden') + '><div class="tier-empty">' + esc(t(g === 'S' ? 'tier_S_empty' : 'tier_empty', { g: g })) + '</div></div>'
@@ -1922,8 +2050,10 @@
       top = '<div class="card-top">' + gradeBadge(s.grade) + '<span class="tk">' + esc(s.ticker) + '</span><span class="cat">' + esc(catLabel(s.cat)) + '</span>' + fresh + '</div>';
       sub = '<div class="card-name">' + esc(dispName(s)) + '</div>';
     }
+    var wk = watchKeyOf(s), won = !!(HOME.watch && HOME.watch[wk]);
+    var star = '<button class="tile-star' + (won ? ' on' : '') + '" type="button" data-wk="' + esc(wk) + '" data-mk="' + esc(s.market) + '" data-ticker="' + esc(s.ticker) + '" aria-pressed="' + (won ? 'true' : 'false') + '" aria-label="' + esc(t('watch') + ' — ' + dispName(s) + ' (' + s.ticker + ')') + '" title="' + esc(t('watch')) + '">' + (won ? '★' : '☆') + '</button>';
     return '<a class="tile-card' + (s.market === 'KR' ? ' kr' : '') + ' g-' + esc(s.grade) + '" href="' + href + '" data-ticker="' + esc(s.ticker) + '">' +
-      top + sub +
+      star + top + sub +
       '<div class="card-mid"><div class="px"><span class="price">' + fmtPrice(s.close, s.currency, s.decimals) + '</span>' + chg + '</div>' +
       '<div class="score-wrap"><span class="score">' + Number(s.score).toFixed(1) + '<small>' + esc(t('pts')) + '</small></span><span class="tk-go" aria-hidden="true">›</span></div></div>' +
       (bd ? '<div class="badges">' + bd + '</div>' : '') +
@@ -1931,8 +2061,6 @@
   }
 
   /* ================= detail page ================= */
-  function readWatch() { try { return JSON.parse(localStorage.getItem('etf_watch') || '[]'); } catch (e) { return []; } }
-  function saveWatch(a) { try { localStorage.setItem('etf_watch', JSON.stringify(a)); } catch (e) {} }
   function initDetail() {
     var el = document.getElementById('etf-item');
     var item = null;
@@ -1962,7 +2090,7 @@
     if (dlang) dlang.addEventListener('change', function () { applyLang(this.value); });
     // watchlist star
     var star = document.getElementById('detailStar');
-    var wk = item.market + ':' + item.ticker;
+    var wk = watchKeyOf(item);
     function syncStar() {
       if (!star) return;
       var on = readWatch().indexOf(wk) >= 0;
