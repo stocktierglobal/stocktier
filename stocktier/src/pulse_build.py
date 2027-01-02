@@ -2307,6 +2307,24 @@ def _archive_stats(sessions):
     }
 
 
+def _archive_market_pack(ss):
+    """한 시장(market) 세션만으로 누적 통계·최근/이전 기록 묶음을 만든다 — 다른 시장 세션과 섞지 않는다."""
+    n = len(ss)
+    ready = n >= ARCHIVE_SUMMARY_MIN
+    summary = {"threshold": ARCHIVE_SUMMARY_MIN, "ready": ready}
+    summary.update(_archive_stats(ss))
+    recent = ss[:ARCHIVE_RECENT_VISIBLE] if ready else ss[:ARCHIVE_SUMMARY_MIN]
+    older = ss[ARCHIVE_RECENT_VISIBLE:ARCHIVE_RECENT_VISIBLE + ARCHIVE_OLDER_MAX] if ready else []
+    return {
+        "count": n,
+        "summary": summary,
+        "recent": recent,
+        "older": older,
+        "older_count": len(older),
+        "sessions": recent,
+    }
+
+
 def archive_block(hist):
     ss = sorted(hist.get("sessions") or [],
                 key=lambda s: (s.get("session_date") or "", s.get("recorded_at") or ""), reverse=True)
@@ -2320,6 +2338,10 @@ def archive_block(hist):
     summary.update(_archive_stats(ss))
     summary["by_market"] = {mk: _archive_stats([s for s in ss if str(s.get("market") or "").lower() == mk])
                             for mk in ("kr", "us")}
+    # 시장별 묶음(미국·한국 + 혹시 등장하는 다른 시장) — 화면은 선택한 시장 묶음만 그린다.
+    mk_keys = {"kr", "us"} | {str(s.get("market") or "").lower() for s in ss if s.get("market")}
+    markets = {mk: _archive_market_pack([s for s in ss if str(s.get("market") or "").lower() == mk])
+               for mk in sorted(mk_keys)}
     recent = ss[:ARCHIVE_RECENT_VISIBLE] if ready else ss[:ARCHIVE_SUMMARY_MIN]
     older = ss[ARCHIVE_RECENT_VISIBLE:ARCHIVE_RECENT_VISIBLE + ARCHIVE_OLDER_MAX] if ready else []
     return {
@@ -2334,6 +2356,7 @@ def archive_block(hist):
         "older": older,
         "older_count": len(older),
         "sessions": recent,
+        "markets": markets,
     }
 
 
@@ -2612,49 +2635,60 @@ def _arc_sess_html(s, lang="en"):
             f'</div>{"".join(rows)}</div>')
 
 
-def _static_arc_summary_html(sm):
-    """20세션 이상 — 종합 누적 요약 바(영어 프리렌더). 총 세션 수 · 밴드 적중률 · 방향 일치율(전체 + 한국/미국)."""
+ARC_MK_EN = {"us": "US", "kr": "KR"}
+
+
+def _static_arc_summary_html(sm, mk_label="US"):
+    """20세션 이상 — 선택한 시장(미국 또는 한국) 세션만으로 계산한 누적 요약 바(영어 프리렌더)."""
     def cell(st, kp, kc, kt):
         return (f'<span class="arc-sum-cell"><b>{_arc_pct_txt(st.get(kp))}</b>'
                 f'<i>{int(st.get(kc) or 0)}/{int(st.get(kt) or 0)}</i></span>')
-    rows = ["all"]
-    bm = sm.get("by_market") or {}
-    for mk in ("kr", "us"):
-        if int((bm.get(mk) or {}).get("total") or 0) > 0:
-            rows.append(mk)
-    labels = {"all": "All", "kr": "Korea", "us": "US"}
-    body = ""
-    for k in rows:
-        st = sm if k == "all" else (bm.get(k) or {})
-        body += (f'<div class="arc-sum-row"><span class="arc-sum-rl">{labels[k]}</span>'
-                 + cell(st, "hit_pct", "hit_count", "hit_total") + cell(st, "dir_pct", "dir_count", "dir_total") + '</div>')
+    body = (f'<div class="arc-sum-row"><span class="arc-sum-rl">{esc(mk_label)}</span>'
+            + cell(sm, "hit_pct", "hit_count", "hit_total") + cell(sm, "dir_pct", "dir_count", "dir_total") + '</div>')
     return ('<div class="arc-summary">'
-            '<div class="arc-sum-top"><span class="arc-sum-title">Cumulative record</span>'
+            f'<div class="arc-sum-top"><span class="arc-sum-title">{esc(mk_label)} cumulative record</span>'
             f'<span class="arc-sum-total"><b>{int(sm.get("total") or 0)}</b> sessions</span></div>'
             '<div class="arc-sum-grid">'
             '<div class="arc-sum-row arc-sum-head"><span class="arc-sum-rl"></span><span>Band hit rate</span><span>Direction match</span></div>'
             f'{body}</div></div>')
 
 
-def static_archive_html(board, lang="en"):
+def static_archive_html(board, lang="en", market="us"):
+    """영어 정적 프리렌더(EN = 미국 보드) — 선택한 시장(market)의 세션만 표시하고 그 시장만으로 집계한다."""
     arc = board.get("archive") or {}
-    recent = arc.get("recent") if arc.get("recent") is not None else (arc.get("sessions") or [])
-    if not recent:
-        return ""
-    head = (f'<div class="card-head"><h2>🗂️ {esc(T(arc.get("title"), lang))}'
-            f'<span class="arc-tag">ARCHIVE</span></h2>'
-            f'<span class="cap">{esc(T(arc.get("cap"), lang))}</span></div>')
-    sm = arc.get("summary") or {}
+    mk = str(market or "us").lower()
+    pack = (arc.get("markets") or {}).get(mk)
+    if not pack:
+        # 구버전 데이터 호환 — 세션 목록에서 해당 시장만 걸러 만든다
+        allss = list(arc.get("recent") or arc.get("sessions") or []) + list(arc.get("older") or [])
+        mine = [s for s in allss if str(s.get("market") or "").lower() == mk]
+        thr0 = int((arc.get("summary") or {}).get("threshold") or ARCHIVE_SUMMARY_MIN)
+        if mine:
+            pack = _archive_market_pack(mine)
+        else:
+            pack = {"count": 0, "summary": {"threshold": thr0, "ready": False, "total": 0}, "recent": [], "older": []}
+    sm = pack.get("summary") or {}
+    recent = pack.get("recent") or []
+    older = pack.get("older") or []
+    total = int(pack.get("count") or 0)
     ready = bool(sm.get("ready"))
-    total = int(sm.get("total") or arc.get("count") or len(recent))
+    thr = int(sm.get("threshold") or ARCHIVE_SUMMARY_MIN)
+    mk_label = ARC_MK_EN.get(mk) or mk.upper()
+    cap_txt = (f"{total} sessions recorded · adds automatically after each close" if ready
+               else "Adds automatically after each close")
+    head = (f'<div class="card-head"><h2>🗂️ {esc(T(arc.get("title"), lang))}'
+            f'<span class="arc-tag">ARCHIVE</span><span class="arc-mkt">{esc(mk_label)}</span></h2>'
+            f'<span class="cap">{esc(cap_txt)}</span></div>')
     if ready:
-        top_html = _static_arc_summary_html(sm)
+        top_html = _static_arc_summary_html(sm, mk_label)
     else:
-        thr = int(sm.get("threshold") or ARCHIVE_SUMMARY_MIN)
         top_html = (f'<div class="arc-collect" role="status"><span class="arc-collect-ico" aria-hidden="true">⏳</span>'
-                    f'<span>Collecting track record ({total}/{thr} sessions)</span></div>')
-    recent_html = "".join(_arc_sess_html(s, lang) for s in recent)
-    older = arc.get("older") or []
+                    f'<span>Collecting {esc(mk_label)} track record ({total}/{thr} sessions)</span></div>')
+    if recent:
+        recent_html = "".join(_arc_sess_html(s, lang) for s in recent)
+    else:
+        recent_html = (f'<div class="arc-empty">No completed {esc(mk_label)} sessions yet — '
+                       'the first one is added automatically after the close.</div>')
     older_html = ""
     if ready and older:
         older_html = ('<details class="arc-older"><summary class="arc-older-btn">'
@@ -2766,9 +2800,9 @@ def render_html(board):
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=2">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2">
 <link rel="manifest" href="/manifest.webmanifest?v=2">
-<link rel="stylesheet" href="/pulse/pulse.css?v=7">
+<link rel="stylesheet" href="/pulse/pulse.css?v=8">
 <link rel="stylesheet" href="/assets/nav-drawer.css">
-<script defer src="/pulse/pulse.js?v=8"></script>
+<script defer src="/pulse/pulse.js?v=9"></script>
 <script src="/assets/nav-drawer.js" data-root="/" data-surface="pulse" defer></script>
 <script type="application/ld+json">{{\"@context\":\"https://schema.org\",\"@type\":\"WebPage\",\"name\":\"StockTier Market Pulse\",\"url\":\"{PULSE_URL}\",\"description\":{json.dumps(desc)},\"isPartOf\":{{\"@type\":\"WebSite\",\"name\":\"StockTier Global\",\"url\":\"https://stocktierglobal.com/\"}}}}</script>
 </head>

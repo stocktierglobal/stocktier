@@ -46,7 +46,12 @@
       foot_privacy: 'Privacy', foot_terms: 'Terms', foot_disclaimer: 'Disclaimer', visitors: 'Visitors · Today {t} · Total {n}',
       png_save: 'Save PNG', png_preparing: 'Preparing PNG…', png_saved: 'PNG saved · check your downloads', png_err: 'Could not create the PNG',
       arc_dir_short: 'Dir', card_scenario: 'Scenario', card_updated: 'Updated',
-      arc_collect: 'Collecting track record ({n}/{m} sessions)',
+      arc_collect: 'Collecting {mk} track record ({n}/{m} sessions)',
+      arc_mk_us: 'US', arc_mk_kr: 'KR',
+      arc_sum_mkt: '{mk} cumulative record',
+      arc_cap: 'Adds automatically after each close',
+      arc_cap_ready: '{n} sessions recorded · adds automatically after each close',
+      arc_empty: 'No completed {mk} sessions yet — the first one is added automatically after the close.',
       arc_sum_title: 'Cumulative record', arc_sum_sessions: '{n} sessions',
       arc_sum_band: 'Band hit rate', arc_sum_dir: 'Direction match',
       arc_sum_all: 'All', arc_sum_kr: 'Korea', arc_sum_us: 'US',
@@ -83,7 +88,12 @@
       foot_privacy: '개인정보', foot_terms: '이용약관', foot_disclaimer: '면책', visitors: '방문자 · 오늘 {t} · 누적 {n}',
       png_save: 'PNG 저장', png_preparing: 'PNG 준비 중…', png_saved: 'PNG 저장됨 · 다운로드 폴더를 확인하세요', png_err: 'PNG를 만들지 못했습니다',
       arc_dir_short: '방향', card_scenario: '장전 시나리오', card_updated: '최종 갱신',
-      arc_collect: '누적 기록 수집 중 ({n}/{m}세션)',
+      arc_collect: '{mk} 누적 기록 수집 중 ({n}/{m}세션)',
+      arc_mk_us: '미국', arc_mk_kr: '한국',
+      arc_sum_mkt: '{mk} 누적 기록',
+      arc_cap: '매일 마감 후 자동 누적',
+      arc_cap_ready: '{n}세션 기록 · 매일 마감 후 자동 누적',
+      arc_empty: '아직 완료된 {mk} 세션이 없습니다 — 첫 세션은 마감 후 자동으로 기록됩니다.',
       arc_sum_title: '누적 종합 기록', arc_sum_sessions: '{n}세션',
       arc_sum_band: '밴드 적중률', arc_sum_dir: '방향 일치율',
       arc_sum_all: '전체', arc_sum_kr: '한국', arc_sum_us: '미국',
@@ -119,7 +129,12 @@
       foot_privacy: 'プライバシー', foot_terms: '利用規約', foot_disclaimer: '免責', visitors: '訪問者 · 今日 {t} · 累計 {n}',
       png_save: 'PNG保存', png_preparing: 'PNG準備中…', png_saved: 'PNGを保存しました', png_err: 'PNGを作成できませんでした',
       arc_dir_short: '方向', card_scenario: 'シナリオ', card_updated: '最終更新',
-      arc_collect: '記録を収集中 ({n}/{m}セッション)',
+      arc_collect: '{mk}の記録を収集中 ({n}/{m}セッション)',
+      arc_mk_us: '米国', arc_mk_kr: '韓国',
+      arc_sum_mkt: '{mk}の累積記録',
+      arc_cap: '毎日クローズ後に自動追加',
+      arc_cap_ready: '{n}セッション記録 · 毎日クローズ後に自動追加',
+      arc_empty: '完了した{mk}セッションはまだありません — 最初のセッションはクローズ後に自動で追加されます。',
       arc_sum_title: '累積記録', arc_sum_sessions: '{n}セッション',
       arc_sum_band: 'バンド的中率', arc_sum_dir: '方向一致率',
       arc_sum_all: '全体', arc_sum_kr: '韓国', arc_sum_us: '米国',
@@ -155,7 +170,12 @@
       foot_privacy: '隐私', foot_terms: '条款', foot_disclaimer: '免责声明', visitors: '访客 · 今日 {t} · 累计 {n}',
       png_save: '保存PNG', png_preparing: '正在生成 PNG…', png_saved: 'PNG 已保存', png_err: '无法生成 PNG',
       arc_dir_short: '方向', card_scenario: '盘前情景', card_updated: '最后更新',
-      arc_collect: '累计记录收集中 ({n}/{m}个交易日)',
+      arc_collect: '{mk} 累计记录收集中 ({n}/{m}个交易日)',
+      arc_mk_us: '美国', arc_mk_kr: '韩国',
+      arc_sum_mkt: '{mk}累计记录',
+      arc_cap: '每个交易日收盘后自动添加',
+      arc_cap_ready: '已记录 {n} 个交易日 · 每个交易日收盘后自动添加',
+      arc_empty: '还没有已完成的{mk}交易日 — 第一个交易日将在收盘后自动添加。',
       arc_sum_title: '累计综合记录', arc_sum_sessions: '{n}个交易日',
       arc_sum_band: '区间命中率', arc_sum_dir: '方向一致率',
       arc_sum_all: '整体', arc_sum_kr: '韩国', arc_sum_us: '美国',
@@ -191,7 +211,12 @@
       foot_privacy: 'Privasi', foot_terms: 'Ketentuan', foot_disclaimer: 'Penafian', visitors: 'Pengunjung · Hari ini {t} · Total {n}',
       png_save: 'Simpan PNG', png_preparing: 'Menyiapkan PNG…', png_saved: 'PNG tersimpan', png_err: 'Tidak dapat membuat PNG',
       arc_dir_short: 'Arah', card_scenario: 'Skenario', card_updated: 'Diperbarui',
-      arc_collect: 'Mengumpulkan rekam jejak ({n}/{m} sesi)',
+      arc_collect: 'Mengumpulkan rekam jejak {mk} ({n}/{m} sesi)',
+      arc_mk_us: 'AS', arc_mk_kr: 'Korea',
+      arc_sum_mkt: 'Rekor kumulatif {mk}',
+      arc_cap: 'Ditambahkan otomatis setelah setiap penutupan',
+      arc_cap_ready: '{n} sesi tercatat · ditambahkan otomatis setelah setiap penutupan',
+      arc_empty: 'Belum ada sesi {mk} yang selesai — sesi pertama ditambahkan otomatis setelah penutupan.',
       arc_sum_title: 'Rekor kumulatif', arc_sum_sessions: '{n} sesi',
       arc_sum_band: 'Akurasi band', arc_sum_dir: 'Kesesuaian arah',
       arc_sum_all: 'Semua', arc_sum_kr: 'Korea', arc_sum_us: 'AS',
@@ -451,17 +476,47 @@
   }
 
   /* ---------- Archive — expected vs actual (recent closed sessions) ----------
-     <20세션: 큰 적중률 % 없이 수집 상태 배지만 + 일별 로그 전체.
-     >=20세션: 종합 누적 요약 바(총 세션·밴드 적중률·방향 일치율, 전체+한국/미국) + 최근 6세션 + 이전 기록 접기/펼치기. ---------- */
+     선택한 시장(activeTab: us | kr)의 세션만 표시·집계한다 — 다른 시장 세션과 절대 섞지 않는다.
+     <20세션: 큰 적중률 % 없이 수집 상태 배지 + 그 시장의 일별 로그.
+     >=20세션: 그 시장만의 누적 요약 바(세션 수·밴드 적중률·방향 일치율) + 최근 6세션 + 이전 기록 접기/펼치기. ---------- */
   function arcPct(v) { return (v === null || v === undefined || isNaN(v)) ? '—' : Number(v).toFixed(1) + '%'; }
-  function archiveHtml(lang) {
+  function arcMarketLabel(lang, mk) {
+    var k = 'arc_mk_' + mk;
+    return (I18N[lang] && I18N[lang][k]) || I18N.en[k] || String(mk || '').toUpperCase();
+  }
+  function arcMarketPack(arc, mk) {
+    if (!arc) return null;
+    var markets = arc.markets || {};
+    if (markets[mk]) {
+      var mb = markets[mk] || {};
+      var sm0 = mb.summary || null;
+      var cnt = Number((mb.count !== null && mb.count !== undefined) ? mb.count : ((sm0 && sm0.total) || 0)) || 0;
+      return { count: cnt, summary: sm0, recent: mb.recent || [], older: mb.older || [] };
+    }
+    /* 구버전 페이로드 호환 — 세션 목록에서 그 시장만 걸러 집계한다 */
+    var thr0 = Number((arc.summary && arc.summary.threshold) || 20);
+    var all = (arc.recent || arc.sessions || []).concat(arc.older || []);
+    var mine = all.filter(function (s) { return String(s.market || '').toLowerCase() === mk; });
+    var smk = (arc.summary && arc.summary.by_market && arc.summary.by_market[mk]) || null;
+    var n = smk ? Number(smk.total || 0) : mine.length;
+    var summary = { threshold: thr0, ready: n >= thr0 };
+    if (smk) { for (var k in smk) { if (Object.prototype.hasOwnProperty.call(smk, k)) summary[k] = smk[k]; } }
+    return {
+      count: n, summary: summary,
+      recent: (n >= thr0) ? mine.slice(0, 6) : mine,
+      older: (n >= thr0) ? mine.slice(6, 66) : []
+    };
+  }
+  function archiveHtml(lang, mk) {
     var arc = (board && board.archive) || null;
     if (!arc) return '';
-    var sm = arc.summary || null;
-    var recent = arc.recent || arc.sessions || [];
-    if (!recent.length) return '';
-    var ready = !!(sm && sm.ready);
-    var total = Number((sm && sm.total) || arc.count || recent.length) || recent.length;
+    mk = String(mk || activeTab || 'us').toLowerCase();
+    var pack = arcMarketPack(arc, mk) || { count: 0, summary: null, recent: [], older: [] };
+    var sm = pack.summary || {};
+    var mkl = arcMarketLabel(lang, mk);
+    var recent = pack.recent || [];
+    var ready = !!sm.ready;
+    var total = Number(pack.count || 0);
     function sessHtml(s) {
       var rows = (s.indices || []).map(function (r) {
         var hit = !!r.hit;
@@ -487,28 +542,24 @@
         st = st || {};
         return '<span class="arc-sum-cell"><b>' + esc(arcPct(st[kp])) + '</b><i>' + (Number(st[kc]) || 0) + '/' + (Number(st[kt]) || 0) + '</i></span>';
       }
-      var bm = sm.by_market || {};
-      var rows = [['all', t(lang, 'arc_sum_all'), sm]];
-      if (bm.kr && Number(bm.kr.total)) rows.push(['kr', t(lang, 'arc_sum_kr'), bm.kr]);
-      if (bm.us && Number(bm.us.total)) rows.push(['us', t(lang, 'arc_sum_us'), bm.us]);
-      var body = rows.map(function (r) {
-        var st = r[2];
-        return '<div class="arc-sum-row"><span class="arc-sum-rl">' + esc(r[1]) + '</span>' + cell(st, 'hit_pct', 'hit_count', 'hit_total') + cell(st, 'dir_pct', 'dir_count', 'dir_total') + '</div>';
-      }).join('');
+      var body = '<div class="arc-sum-row"><span class="arc-sum-rl">' + esc(mkl) + '</span>' +
+        cell(sm, 'hit_pct', 'hit_count', 'hit_total') + cell(sm, 'dir_pct', 'dir_count', 'dir_total') + '</div>';
       var sessTxt = esc(t(lang, 'arc_sum_sessions')).replace('{n}', '<b>' + total + '</b>');
       topHtml = '<div class="arc-summary">' +
-        '<div class="arc-sum-top"><span class="arc-sum-title">' + esc(t(lang, 'arc_sum_title')) + '</span>' +
+        '<div class="arc-sum-top"><span class="arc-sum-title">' + esc(t(lang, 'arc_sum_mkt').replace('{mk}', mkl)) + '</span>' +
         '<span class="arc-sum-total">' + sessTxt + '</span></div>' +
         '<div class="arc-sum-grid">' +
         '<div class="arc-sum-row arc-sum-head"><span class="arc-sum-rl"></span><span>' + esc(t(lang, 'arc_sum_band')) + '</span><span>' + esc(t(lang, 'arc_sum_dir')) + '</span></div>' +
         body + '</div></div>';
     } else {
-      var thr = Number((sm && sm.threshold) || 20);
+      var thr = Number(sm.threshold || 20);
       topHtml = '<div class="arc-collect" role="status"><span class="arc-collect-ico" aria-hidden="true">⏳</span><span>' +
-        esc(t(lang, 'arc_collect').replace('{n}', String(total)).replace('{m}', String(thr))) + '</span></div>';
+        esc(t(lang, 'arc_collect').replace('{mk}', mkl).replace('{n}', String(total)).replace('{m}', String(thr))) + '</span></div>';
     }
-    var recentHtml = recent.map(sessHtml).join('');
-    var older = (ready && arc.older) ? arc.older : [];
+    var recentHtml = recent.length
+      ? recent.map(sessHtml).join('')
+      : '<div class="arc-empty">' + esc(t(lang, 'arc_empty').replace('{mk}', mkl)) + '</div>';
+    var older = (ready && pack.older) ? pack.older : [];
     var olderHtml = '';
     if (older.length) {
       olderHtml = '<details class="arc-older"><summary class="arc-older-btn">' +
@@ -518,16 +569,17 @@
         '<div class="arc-list arc-older-list">' + older.map(sessHtml).join('') + '</div></details>';
     }
     var note = tr(arc.note, lang);
-    return '<div class="card-head"><h2>🗂️ ' + esc(tr(arc.title, lang)) + '<span class="arc-tag">ARCHIVE</span></h2>' +
-      '<span class="cap">' + esc(tr(arc.cap, lang)) + '</span></div>' +
+    var capTxt = ready ? t(lang, 'arc_cap_ready').replace('{n}', String(total)) : t(lang, 'arc_cap');
+    return '<div class="card-head"><h2>🗂️ ' + esc(tr(arc.title, lang)) + '<span class="arc-tag">ARCHIVE</span><span class="arc-mkt">' + esc(mkl) + '</span></h2>' +
+      '<span class="cap">' + esc(capTxt) + '</span></div>' +
       topHtml + '<div class="arc-list">' + recentHtml + '</div>' + olderHtml +
       (note ? '<p class="hint arc-note">' + esc(note) + '</p>' : '');
   }
 
   function renderArchive(lang) {
     var el = document.getElementById('archiveSection');
-    if (!el) return;
-    var h = archiveHtml(lang);
+    if (!el || !board) return; /* 데이터 로드 전에는 정적 프리렌더(EN·US)를 그대로 둔다 */
+    var h = archiveHtml(lang, activeTab);
     if (!h) { el.hidden = true; el.innerHTML = ''; return; }
     el.hidden = false;
     el.innerHTML = h;
@@ -838,6 +890,7 @@
     var ic = $('#idxCards');
     if (ic && board) { ic.setAttribute('data-board', activeTab); ic.innerHTML = idxCardsHtml(lang); }
     syncIdxHeight();
+    renderArchive(lang);
   }
 
   /* 상단 지수 3칸 카드(sticky)의 실제 높이를 --idx-h 로 알려
@@ -902,7 +955,6 @@
     var upd = $('#updAt');
     if (upd) upd.textContent = (lang === 'ko') ? (board.generated_kst || '') : (board.generated_et || '');
     showTab(activeTab);
-    renderArchive(lang);
     renderVisitors(lang);
   }
 
