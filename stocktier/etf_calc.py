@@ -694,6 +694,83 @@ def _guide_ca():
 # ---------------------------------------------------------------------------
 # 페이지 빌더
 # ---------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
+# 정적 초기 계산 결과 — 기본 입력(US / Roth IRA · $10,000 · $500/월 · 20년 · 7% · 배당 2% · 보수 0.09%)을
+# calculator.js 와 같은 식으로 미리 계산해 HTML 에 심는다(크롤러·JS 실행 전에도 실제 숫자가 보이게).
+# JS 가 로드되면 같은 값으로 다시 그리므로 화면 변화는 없다.
+# ---------------------------------------------------------------------------
+def _sim_us(initial, monthly, years, ret, div, fee, acc):
+    g = (ret - fee) / 100.0
+    if g < -0.99:
+        g = -0.99
+    gm = (1 + g) ** (1.0 / 12.0) - 1.0
+    d = max(0.0, div) / 100.0
+    bal = basis = principal = max(0.0, initial)
+    mon = max(0.0, monthly)
+    def exit_tax(b, ba):
+        if acc == "us_taxable":
+            return 0.15 * max(0.0, b - ba)
+        if acc == "us_trad_ira" or acc == "us_401k":
+            return 0.22 * b
+        return 0.0
+    cum_tax = 0.0
+    last_dist = 0.0
+    for y in range(1, int(years) + 1):
+        for _ in range(12):
+            bal = bal * (1.0 + gm) + mon
+            principal += mon
+            basis += mon
+        dist = bal * d
+        d_tax = dist * (0.15 if acc == "us_taxable" else 0.0)
+        if y == int(years):
+            last_dist = dist
+        bal -= d_tax
+        cum_tax += d_tax
+        basis += (dist - d_tax)
+    exit_tax_v = exit_tax(bal, basis)
+    after = bal - exit_tax_v
+    return {"principal": principal, "after": after, "total_tax": cum_tax + exit_tax_v,
+            "last_dist": last_dist, "gain_after": after - principal}
+
+
+def _fmt_full(v):
+    neg = v < 0
+    return ("-" if neg else "") + "$" + f"{int(round(abs(v))):,}"
+
+
+def _fmt_compact(v):
+    neg = v < 0
+    a = abs(v)
+    sg = "-" if neg else ""
+    if a >= 1e9:
+        return sg + "$" + f"{a / 1e9:.2f}B"
+    if a >= 1e6:
+        return sg + "$" + f"{a / 1e6:.2f}M"
+    if a >= 1e5:
+        return sg + "$" + f"{int(round(a / 1e3))}K"
+    return sg + "$" + f"{int(round(a)):,}"
+
+
+def default_result_values():
+    p = {"initial": 10000.0, "monthly": 500.0, "years": 20, "ret": 7.0, "div": 2.0, "fee": 0.09}
+    sel = _sim_us(acc="us_roth", **p)
+    base = _sim_us(acc="us_taxable", **p)
+    zero = _sim_us(acc="us_roth", **dict(p, fee=0.0))
+    saved = round(sel["after"]) - round(base["after"])
+    return {
+        "resMain": _fmt_full(sel["after"]),
+        "kpiPrincipal": _fmt_compact(sel["principal"]),
+        "kpiGain": _fmt_compact(sel["gain_after"]),
+        "kpiTax": _fmt_compact(sel["total_tax"]),
+        "kpiSaved": _fmt_full(saved),
+        "resDist": _fmt_compact(sel["last_dist"]),
+        "resFeeDrag": _fmt_compact(zero["after"] - sel["after"]),
+        "lgSel": _fmt_full(sel["after"]),
+        "lgBase": _fmt_full(base["after"]),
+        "lgPrinc": _fmt_full(sel["principal"]),
+    }
+
+
 def build_calculator(boot):
     title = "ETF Compound & Tax Calculator — Compounding, Dividend Reinvestment & Tax-Advantaged Accounts | StockTier ETF"
     desc = ("ETF compounding and dividend-reinvestment simulator, plus a guide to tax-advantaged accounts in the US (Roth IRA, Traditional IRA, 401k), "
@@ -818,6 +895,11 @@ def build_calculator(boot):
       <div id="feeRows"></div>
     </div>
   </section>'''
+
+    # 정적 초기 결과 값 (기본 입력 예시 — JS 와 같은 식으로 미리 계산)
+    _d = default_result_values()
+    for _k, _v in _d.items():
+        sim = re.sub(r'(id="' + _k + r'"[^>]*>)—(<)', lambda m: m.group(1) + _v + m.group(2), sim, count=1)
 
     # ② 절세 가이드
     guide = f'''<section class="calc-card" id="guide">

@@ -1038,3 +1038,7 @@ html[data-theme="light"] .lang-switch .lang-more-menu { box-shadow: 0 16px 38px 
   .rb-head { height: auto; min-height: calc(13 * var(--u)); line-height: 1.35; flex-wrap: wrap; white-space: normal; overflow: visible; row-gap: 1px; }
   .rb-title em { display: none; }
 }
+
+/* Market breadth note — 0 S-tier / high C-share explanation under the tier distribution strip */
+.breadth-note { margin: 8px 2px 0; padding: 8px 11px; border: 1px solid var(--line); border-left: 3px solid var(--brand-2); border-radius: 10px; background: var(--panel); color: var(--text-2); font-size: 12.5px; line-height: 1.5; }
+html[data-theme="dark"] .breadth-note { background: var(--panel-2); }

@@ -59,7 +59,7 @@ GUIDES["body"]["ko"] = '<a class="doc-crumb" href="/etf/">‹ ETF 티어보드</
   <h2>S·A·B·C 등급 읽는 법 — C는 기준선이다</h2>
   <p>StockTier ETF의 등급은 “이 ETF가 좋은가 나쁜가”를 절대적으로 말하지 않습니다. <b>같은 자산군 안에서 지금의 추세와 흐름이 어디에 있는가</b>를 S·A·B·C 네 칸으로 나타낸 상대 위치입니다. 그래서 카드 첫 줄에는 항상 “미국주식”, “채권형”, “레버리지·인버스”처럼 어느 자산군 기준인지가 함께 적혀 있습니다.</p>
   <h3>C가 가장 흔한 이유</h3>
-  <p>등급 경계는 학습 기간(2016~2021) 분포의 15·35·65백분위에서 뽑아 한 번 고정한 절대 점수 컷오프이며, 다시 적합하지 않습니다. 오늘의 상위 15%를 다시 뽑는 방식이 아니고, 자산군마다 컷오프가 달라 자산군 간 등급은 직접 비교할 수 없습니다. 다시 말해 <b>과거 평균적인 시장에서 35%는 구조적으로 C</b>가 되도록 설계되어 있습니다. 시장이 약한 날에는 S·A가 줄고 C가 더 많아집니다. 2026-12-28 기준 미국 ETF 120개는 S 8 · A 13 · B 27 · C 72, 한국 60개는 S 0 · A 3 · B 11 · C 46이었습니다. C가 많다는 것은 대부분의 ETF가 자기 자산군의 200일선과 거래량 기준선 아래에 있다는 뜻이고, 그 자체로 시장 전체의 체온을 보여 줍니다.</p>
+  <p>등급 경계는 학습 기간(2016~2021) 분포의 15·35·65백분위에서 뽑아 한 번 고정한 절대 점수 컷오프이며, 다시 적합하지 않습니다. 오늘의 상위 15%를 다시 뽑는 방식이 아니고, 자산군마다 컷오프가 달라 자산군 간 등급은 직접 비교할 수 없습니다. 경계는 할당량이 아닙니다: 학습 구간 분포에서 한 번 고정했을 뿐, 시장이 약한 날에는 S·A 경계를 넘는 ETF가 크게 줄고 C가 가장 큰 등급이 됩니다 — 추세와 거래량이 전반적으로 약하면 시장의 60~80%가 C인 날도 흔합니다. C가 많다는 것은 대부분의 ETF가 자기 자산군의 200일선과 거래량 기준선 아래에 있다는 뜻이고, 그 자체로 시장 전체의 체온을 보여 주는 것이며 데이터 오류가 아닙니다.</p>
   <div class="tbl-wrap"><table>
     <thead><tr><th>등급</th><th>의미</th><th>일반적인 특징</th></tr></thead>
     <tbody>
@@ -296,7 +296,7 @@ GUIDES["body"]["en"] = '<a class="doc-crumb" href="/etf/">‹ ETF tier board</a>
   <h2>How to read S, A, B and C — C is the baseline</h2>
   <p>A StockTier ETF tier does not say “this fund is good or bad” in absolute terms. It says <b>where this fund's trend and flow sit right now inside its own asset class</b>, in four slots: S, A, B, C. That is why the first line of every card always names the asset class — “US Equity”, “Bonds”, “Leveraged · Inverse”.</p>
   <h3>Why C is the most common grade</h3>
-  <p>Thresholds are fixed absolute score cut-offs taken from the 15th / 35th / 65th percentiles of the training distribution (2016–2021) and never re-fitted — not a daily re-ranking of today's top 15%. Because each asset class has its own cut-off, grades are not directly comparable across asset classes. In an average historical market, <b>35% of funds are structurally C</b> by design. On weak days S and A shrink and C grows. As of 2026-12-28 the 120 US ETFs showed S 8 · A 13 · B 27 · C 72, and the 60 Korean ETFs S 0 · A 3 · B 11 · C 46. Many C grades mean most funds sit below their asset class's 200-day and volume baselines — a reading of the market's temperature in itself.</p>
+  <p>Thresholds are fixed absolute score cut-offs taken from the 15th / 35th / 65th percentiles of the training distribution (2016–2021) and never re-fitted — not a daily re-ranking of today's top 15%. Because each asset class has its own cut-off, grades are not directly comparable across asset classes. The floors are not quotas: they were fixed from a training-period distribution, but on a weak day far fewer ETFs clear the S and A floors and C becomes the largest tier — 60–80% of a market in C is normal when trend and volume are broadly weak. Many C grades mean most funds sit below their asset class's 200-day and volume baselines — a reading of the market's temperature in itself, not a missing-data error.</p>
   <div class="tbl-wrap"><table>
     <thead><tr><th>Tier</th><th>Meaning</th><th>Typical profile</th></tr></thead>
     <tbody>
@@ -531,7 +531,7 @@ GUIDES["body"]["ja"] = '<a class="doc-crumb" href="/etf/">‹ ETFティアボー
   <div class="g-kick">01 · TIER BASICS</div>
   <h2>S・A・B・C の読み方 — C は基準線</h2>
   <p>StockTier ETF のティアは「このETFは良い・悪い」を絶対的に言うものではありません。<b>同じ資産クラスの中で、いまのトレンドと流れがどこにあるか</b>を S・A・B・C の4枠で表した相対位置です。だからカードの最初の行には必ず「米国株」「債券」「レバレッジ・インバース」と資産クラスが書かれています。</p>
-  <p>境界は学習期間（2016〜2021）の上位15%・35%・65%の位置で定め、再適合しません。つまり<b>過去の平均的な相場では35%が構造的に C</b> になる設計です。弱い日は S・A が減り C が増えます。2026-12-28 時点で米国120本は S 8・A 13・B 27・C 72、韓国60本は S 0・A 3・B 11・C 46 でした。C が多いのは、多くのETFが自分の資産クラスの200日線・出来高の基準線の下にあるという意味で、それ自体が市場の体温を示します。</p>
+  <p>境界は学習期間（2016〜2021）の上位15%・35%・65%の位置で定め、再適合しません。境界は割り当てではなく、学習期間の分布から一度定めたものですが、相場が弱い日は S・A の下限を超える ETF が大きく減り C が最大の層になります — トレンドと出来高が全体に弱いとき、市場の60〜80%が C になるのは珍しくありません。C が多いのは、多くのETFが自分の資産クラスの200日線・出来高の基準線の下にあるという意味で、それ自体が市場の体温を示すもので、データ異常ではありません。</p>
   <div class="tbl-wrap"><table>
     <thead><tr><th>ティア</th><th>意味</th><th>一般的な特徴</th></tr></thead>
     <tbody>
@@ -717,7 +717,7 @@ GUIDES["body"]["zh"] = '<a class="doc-crumb" href="/etf/">‹ ETF 分级看板</
   <div class="g-kick">01 · TIER BASICS</div>
   <h2>读懂 S·A·B·C —— C 是基准线</h2>
   <p>StockTier ETF 的分级不绝对地说“这只 ETF 好不好”，而是表示<b>在同类资产中，当下的趋势与量能处于什么位置</b>的四个格子。因此卡片第一行总写着“美国股票”“债券”“杠杆·反向”等所属资产类别。</p>
-  <p>门槛设在训练期（2016–2021）分布的前 15%·35%·65% 处，并且不再拟合。也就是说<b>在历史平均市场中约 35% 天然是 C</b>。行情弱的日子 S·A 减少、C 增多：截至 2026-12-28，美国 120 只为 S 8 · A 13 · B 27 · C 72，韩国 60 只为 S 0 · A 3 · B 11 · C 46。C 多意味着多数 ETF 位于其类别的 200 日线与量能基线下方，本身就是市场温度计。</p>
+  <p>门槛设在训练期（2016–2021）分布的前 15%·35%·65% 处，并且不再拟合。门槛不是配额：它只在训练期分布上固定一次，但行情走弱时越过 S·A 门槛的 ETF 大幅减少，C 成为最大的一组——趋势与成交量普遍偏弱时，市场有 60–80% 为 C 并不罕见。C 多意味着多数 ETF 位于其类别的 200 日线与量能基线下方，本身就是市场温度计，而非数据异常。</p>
   <div class="tbl-wrap"><table>
     <thead><tr><th>分级</th><th>含义</th><th>常见特征</th></tr></thead>
     <tbody>
@@ -901,7 +901,7 @@ GUIDES["body"]["id"] = '<a class="doc-crumb" href="/etf/">‹ Papan tier ETF</a>
   <div class="g-kick">01 · TIER BASICS</div>
   <h2>Membaca S, A, B, C — C adalah garis dasar</h2>
   <p>Tier StockTier ETF tidak berkata “dana ini bagus atau buruk” secara absolut. Tier mengatakan <b>di mana tren dan arus dana ini berada sekarang di dalam kelas asetnya sendiri</b> dalam empat kotak S, A, B, C. Karena itu baris pertama setiap kartu selalu menyebut kelas asetnya — “Saham AS”, “Obligasi”, “Leverage · Inverse”.</p>
-  <p>Ambang ditetapkan pada titik 15% / 35% / 65% teratas dari distribusi latih (2016–2021) dan tidak difit ulang. Artinya dalam pasar rata-rata historis, <b>35% dana secara struktural adalah C</b> menurut desain. Pada hari lemah S dan A mengecil dan C bertambah. Per 2026-12-28, 120 ETF AS mencatat S 8 · A 13 · B 27 · C 72 dan 60 ETF Korea S 0 · A 3 · B 11 · C 46. Banyak C berarti sebagian besar dana berada di bawah garis dasar 200 hari dan volume kelasnya — pembacaan suhu pasar itu sendiri.</p>
+  <p>Ambang ditetapkan pada titik 15% / 35% / 65% teratas dari distribusi latih (2016–2021) dan tidak difit ulang. Ambang bukan kuota: ambang ditetapkan sekali dari distribusi periode latih, tetapi pada hari lemah jauh lebih sedikit ETF yang melewati ambang S dan A sehingga C menjadi kelompok terbesar — 60–80% pasar dalam C adalah hal biasa saat tren dan volume lemah secara luas. Banyak C berarti sebagian besar dana berada di bawah garis dasar 200 hari dan volume kelasnya — pembacaan suhu pasar itu sendiri, bukan kesalahan data.</p>
   <div class="tbl-wrap"><table>
     <thead><tr><th>Tier</th><th>Arti</th><th>Ciri umum</th></tr></thead>
     <tbody>

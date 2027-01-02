@@ -557,12 +557,19 @@ def indicators_phrase(ind, scored, currency="KRW", model="five", bench=None):
         + (f"; vs harga saat ini: resistance {res_c_t}, referensi bawah {exit_c_t}" if res_c is not None and exit_c is not None else "")
         + " (rentang referensi ±10% dari penutupan)",
     ]
-    if ind["atr_pct"] is not None and ind["atr_pct"] >= 3.0:
+    # 변동성 라벨 3단계 — vol_badge_html 과 같은 경계(고변동성 ≥ 6% · 중간 변동성 3~6% · 저변동성 < 3%)
+    if ind["atr_pct"] is not None and ind["atr_pct"] >= 6.0:
         ko.append(f"ATR(14) {ind['atr_pct']:.1f}%로 변동성 큼")
         en.append(f"ATR(14) {ind['atr_pct']:.1f}% — high volatility")
         ja.append(f"ATR(14) {ind['atr_pct']:.1f}% でボラティリティが高い")
         zh.append(f"ATR(14) {ind['atr_pct']:.1f}%，波动较大")
         idt.append(f"ATR(14) {ind['atr_pct']:.1f}% — volatilitas tinggi")
+    elif ind["atr_pct"] is not None and ind["atr_pct"] >= 3.0:
+        ko.append(f"ATR(14) {ind['atr_pct']:.1f}%로 중간 변동성")
+        en.append(f"ATR(14) {ind['atr_pct']:.1f}% — medium volatility")
+        ja.append(f"ATR(14) {ind['atr_pct']:.1f}% で中ボラティリティ")
+        zh.append(f"ATR(14) {ind['atr_pct']:.1f}%，波动中等")
+        idt.append(f"ATR(14) {ind['atr_pct']:.1f}% — volatilitas sedang")
     if ind["rsi"] is not None and ind["rsi"] >= 70:
         ko.append(f"RSI(14) {ind['rsi']:.1f} 과열 경계")
         en.append(f"RSI(14) {ind['rsi']:.1f} — overbought watch")

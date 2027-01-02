@@ -87,9 +87,12 @@ def home_prerender(data, initial="US"):
     total = sum(len((markets.get(k) or {}).get("stocks") or []) for k in order if k in markets)
     dates = " · ".join(f"{k} {us_date((mm.get(k) or {}).get('base_date'))}" for k in order if (mm.get(k) or {}).get("base_date"))
     out = ['<section class="prerender" id="prerender" aria-label="StockTier Global daily tier summary">']
-    out.append('<p class="pr-kicker">STOCKTIER GLOBAL · DAILY TIER SUMMARY</p>')
-    out.append(f'<h2>StockTier Global today — {total} stocks across {len([k for k in order if k in markets])} markets</h2>')
-    out.append(f'<p class="pr-asof">Latest regular-session close: {e(dates)}</p>')
+    out.append('<p class="pr-kicker">STOCKTIER GLOBAL · DAILY STOCK TIERS</p>')
+    out.append(f'<h2>Compare {total} stocks across {len([k for k in order if k in markets])} markets — trend strength, support and resistance levels, and risk — in seconds</h2>')
+    out.append('<p class="pr-lede">StockTier Global is a free daily tier board: every trading day each stock is scored 0–100 from its trend and volume record and graded '
+               'S · A · B · C, with the key support zone, resistance line and downside reference shown next to it. Read the tier with those price levels and the momentum checks — '
+               'a top-tier stock can still dip when short-term momentum fades or the price loses its support zone, so the grade is a starting point for study, not a buy signal.</p>')
+    out.append(f'<p class="pr-asof">Latest regular-session close (local exchange date): {e(dates)}</p>')
     out.append('<p>Each stock is scored 0–100 every trading day with the v8 TrendFlow 95:5 engine (six TrendFlow features 95% + relative strength, momentum and valuation 5%) '
                'and graded S · A · B · C. Grades use fixed absolute score cut-offs per market — Korea S ≥ 77.33 / A ≥ 50.57 / B ≥ 31.73, the other nine markets '
                'S ≥ 72.42 / A ≥ 64.42 / B ≥ 33.87 — so a grade is not directly comparable across markets.</p>')
@@ -143,9 +146,17 @@ def home_prerender(data, initial="US"):
             links = " · ".join(f'<a href="/{mk.lower()}/{e(s["ticker"])}/">{e(s["ticker"])}</a>' for s in gs)
             parts.append(f'<span class="pr-g">{g} ({len(gs)}):</span> {links}')
         out.append(f'<p class="pr-ctier"><b>{e(MARKET_EN.get(mk, mk))}</b> — ' + ' | '.join(parts) + '</p>')
+    etf_n = 0
+    for _mk in ("us", "kr", "au", "ca", "hk", "eu", "in", "jp", "tw"):
+        try:
+            with open(os.path.join(SITE, "etf", "data", f"{_mk}_latest.json"), encoding="utf-8") as _f:
+                etf_n += len(json.load(_f).get("stocks") or [])
+        except Exception:  # noqa: BLE001
+            pass
+    etf_link = f"StockTier ETF — {etf_n} ETFs across 9 markets" if etf_n else "StockTier ETF — 9 markets"
     out.append('<p class="pr-more"><a href="/track-record/">Track Record — forward Support-Zone Study</a> · '
                '<a href="/methodology/">Methodology</a> · <a href="/guides/">Guides</a> · '
-               '<a href="/etf/">StockTier ETF — 535 ETFs across 9 markets</a></p>')
+               f'<a href="/etf/">{etf_link}</a></p>')
     out.append('</section>')
     return "\n".join(out)
 

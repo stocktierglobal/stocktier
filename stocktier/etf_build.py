@@ -163,9 +163,9 @@ PY = {
     "m_pos250": {"ko": "250일 범위 위치", "en": "250D range position", "ja": "250日レンジ内位置", "zh": "250日区间位置", "id": "Posisi rentang 250 hari"},
     "m_rsi": {"ko": "RSI(14)", "en": "RSI(14)", "ja": "RSI(14)", "zh": "RSI(14)", "id": "RSI(14)"},
     "m_atr": {"ko": "ATR(14)", "en": "ATR(14)", "ja": "ATR(14)", "zh": "ATR(14)", "id": "ATR(14)"},
-    "m_volratio": {"ko": "당일 거래량 ÷ 20일 평균", "en": "Today's volume ÷ 20D average", "ja": "当日出来高 ÷ 20日平均", "zh": "当日成交量 ÷ 20日均量", "id": "Volume hari ini ÷ rata-rata 20 hari"},
+    "m_volratio": {"ko": "당일 거래량 ÷ 20일 평균 (원값)", "en": "Today's volume ÷ 20D average (raw)", "ja": "当日出来高 ÷ 20日平均（実測）", "zh": "当日成交量 ÷ 20日均量（原始值）", "id": "Volume hari ini ÷ rata-rata 20 hari (mentah)"},
     "m_ma200": {"ko": "200일선", "en": "200D MA", "ja": "200日線", "zh": "200日线", "id": "MA 200 hari"},
-    "m_of20": {"ko": "20일 평균 = 1.00x", "en": "20D average = 1.00x", "ja": "20日平均 = 1.00x", "zh": "20日均量 = 1.00x", "id": "rata-rata 20 hari = 1.00x"},
+    "m_of20": {"ko": "점수 입력은 그룹 중앙값으로 나눈 상대값", "en": "score input = raw ÷ group median", "ja": "スコア入力はグループ中央値で除算", "zh": "评分输入 = 原始值 ÷ 组中位数", "id": "input skor = mentah ÷ median grup"},
     "m_above": {"ko": "200일선 위", "en": "above 200D", "ja": "200日線上", "zh": "200日线上方", "id": "di atas 200 hari"},
     "m_below": {"ko": "200일선 아래", "en": "below 200D", "ja": "200日線下", "zh": "200日线下方", "id": "di bawah 200 hari"},
     "abv_above": {"ko": "위", "en": "above", "ja": "上", "zh": "上方", "id": "di atas"},
@@ -796,25 +796,35 @@ def _us_date(iso):
 def etf_home_prerender(markets):
     order = ["US", "KR", "AU", "CA", "HK", "EU", "IN", "JP", "TW"]
     order = [k for k in order if k in markets]
-    # 기준 수는 유니버스 전체(535) — 당일 일시 누락이 있어도 제목·요약 문구는 기준 수로 고정
-    total = U.total_expected() if hasattr(U, "total_expected") else sum(len(markets[k]["stocks"]) for k in order)
+    # 실제로 오늘 점수가 매겨진 ETF 수 — 유니버스 기준 수와 다를 수 있으므로 문구는 실제 수로 쓰고 차이를 그대로 밝힌다.
+    total = sum(len(markets[k]["stocks"]) for k in order)
+    expected = U.total_expected() if hasattr(U, "total_expected") else total
     dates = " · ".join(f"{k} {_us_date(markets[k]['meta'].get('base_date'))}" for k in order)
     out = ['<section class="prerender" id="etfPrerender" aria-label="StockTier ETF daily tier summary">',
            '<p class="pr-kicker">STOCKTIER ETF · DAILY TIER SUMMARY</p>',
-           f'<h2>StockTier ETF today — {total} ETFs across {len(order)} markets</h2>',
-           f'<p class="pr-asof">Latest regular-session close: {esc(dates)}</p>',
-           '<p>Every ETF is scored 0–100 daily with the same v8 TrendFlow (var. A 95:5) engine inside its own asset class, then graded S · A · B · C by fixed absolute score cut-offs per asset class. '
-           'Leveraged and inverse ETFs are capped at grade B. Reference range lines (downside ref · support zone · resistance) are ATR-based, not symmetric.</p>',
-           '<table class="pr-table"><thead><tr><th>Market</th><th>Close date</th><th>ETFs</th><th>S</th><th>A</th><th>B</th><th>C</th><th>Top S-tier ETFs</th></tr></thead><tbody>']
+           f'<h2>StockTier ETF today — {total} ETFs scored across {len(order)} markets</h2>']
+    if total != expected:
+        out.append(f'<p class="pr-asof">Universe: {expected} ETFs across nine markets · {total} scored in this session ({expected - total} temporarily unavailable).</p>')
+    out.append(f'<p class="pr-asof">Latest regular-session close: {esc(dates)} · Close dates are each market&rsquo;s local exchange date; US update timestamps are shown in ET.</p>')
+    out.append('<p>Every ETF is scored 0–100 daily with the same v8 TrendFlow (var. A 95:5) engine inside its own asset class, then graded S · A · B · C by fixed absolute score cut-offs per asset class. '
+               'Leveraged and inverse ETFs are capped at grade B. Reference range lines (downside ref · support zone · resistance) are ATR-based, not symmetric.</p>')
+    out.append('<table class="pr-table"><thead><tr><th>Market</th><th>Close date</th><th>ETFs</th><th>S</th><th>A</th><th>B</th><th>C</th><th>Top S-tier ETFs</th></tr></thead><tbody>')
+    breadth = []
     for mk in order:
         d = markets[mk]
         ss = d["stocks"]
         cnt = {g: sum(1 for x in ss if x.get("grade") == g) for g in ("S", "A", "B", "C")}
+        n = len(ss) or 1
+        if cnt["S"] == 0 or cnt["C"] / n >= 0.7:
+            breadth.append(f'{ETF_MARKET_EN.get(mk, mk)} ({cnt["S"]} S-tier · {cnt["C"]} of {len(ss)} in C, {cnt["C"] / n * 100:.0f}%)')
         top = sorted([x for x in ss if x.get("grade") == "S"], key=lambda x: -(float(x.get("score") or 0)))[:4]
         links = ", ".join(f'<a href="/etf/{mk.lower()}/{esc(x["ticker"])}/">{esc(x["ticker"])}</a>' for x in top) or "—"
         out.append(f'<tr><td>{esc(ETF_MARKET_EN.get(mk, mk))}</td><td>{esc(_us_date(d["meta"].get("base_date")))}</td><td>{len(ss)}</td>'
                    f'<td>{cnt["S"]}</td><td>{cnt["A"]}</td><td>{cnt["B"]}</td><td>{cnt["C"]}</td><td>{links}</td></tr>')
     out.append('</tbody></table>')
+    if breadth:
+        out.append('<p class="pr-breadth"><b>Market breadth note</b> — ' + "; ".join(breadth) + '. S · A · B · C are fixed absolute score bands per asset class, '
+                   'so when trend and volume are broadly weak across a market, few ETFs clear the S floor and most sit in C. That is the rule working as designed, not a data error.</p>')
     out.append('<p class="pr-more"><a href="/etf/track-record/">ETF Track Record</a> · <a href="/etf/methodology/">Methodology</a> · '
                '<a href="/etf/calculator/">Compound &amp; Tax Calculator</a> · <a href="/">Stock tier board</a></p>')
     out.append('</section>')
@@ -826,9 +836,10 @@ def etf_home_prerender(markets):
 # ---------------------------------------------------------------------------
 def build_home(boot, counts=None, prerender=None):
     counts = counts or {}
-    # 메타·타이틀의 총계는 유니버스 기준 수(535)로 고정 (당일 누락 종목으로 534처럼 흔들리지 않게)
-    total = U.total_expected() if hasattr(U, "total_expected") else (sum(counts.values()) if counts else 535)
-    mk_txt = "US 120 · KR 60 · AU 50 · CA 50 · HK 30 · EU 60 · IN 45 · JP 60 · TW 60"
+    # 타이틀·설명의 수치는 오늘 실제로 점수가 매겨진 ETF 수와 시장별 수에서 바로 만든다(하드코딩 금지).
+    total = sum(counts.values()) if counts else 0
+    order = ["US", "KR", "AU", "CA", "HK", "EU", "IN", "JP", "TW"]
+    mk_txt = " · ".join(f"{mk} {counts.get(mk, 0)}" for mk in order if counts.get(mk))
     title = f"StockTier ETF — Global ETF Quantitative Tier Board (9 markets · {total} ETFs)"
     desc = (f"StockTier ETF — {total} ETFs across nine markets ({mk_txt}) scored every day with the v8 TrendFlow 95:5 engine inside each asset class. "
             "S·A·B·C tiers, light-theme reference range bar, 5 unified scores, 1080×1350 scorecard PNG and a 120-day (leverage 60-day) track record. 5 languages.")
@@ -862,6 +873,7 @@ def build_home(boot, counts=None, prerender=None):
     </div>
   </div>
   <div class="dist dist-strip" id="distBox" aria-label="Tier distribution"></div>
+  <p class="breadth-note" id="breadthNote" hidden></p>
   <a class="tr-shortcut" id="trShortcut" href="track-record/" hidden></a>
   <section id="moversBox" aria-label="Tier movers"></section>
   <div class="result-line"><span id="resultLine"></span><div class="sort-switch" id="etfSort" role="group" aria-label="Sort"></div></div>
@@ -1194,7 +1206,8 @@ def track_page(tr, boot):
     from etf_track_i18n import TR_I18N
     url = DOMAIN + "/etf/track-record/"
     title = "ETF Support-Zone Study — Track Record | StockTier ETF"
-    desc = ("StockTier ETF support-zone study: every trading day the 535 ETFs across nine markets (US, Korea, Australia, Canada, "
+    n_uni = (tr.get("universe") or {}).get("total") or (U.total_expected() if hasattr(U, "total_expected") else 0)
+    desc = (f"StockTier ETF support-zone study: every trading day the {n_uni} ETFs across nine markets (US, Korea, Australia, Canada, "
             "Hong Kong, Europe, India, Japan, Taiwan) whose close falls inside the "
             "support zone are recorded and settled at the close — WIN at +10%, LOSS at −10%, expiry at 120 days "
             "(60 for leveraged/inverse) — with reach rate and average return by market and tier.")

@@ -122,7 +122,7 @@ TrendFlow = clip(base − penalty, 0, 100)</div>
     <tr><td>한국 레버리지·인버스</td><td class="num">77.34</td><td class="num">56.76</td><td class="num">30.18</td><td>KODEX 200</td></tr>
   </tbody>
 </table></div>
-<div class="callout info"><b>고정 경계라서 오늘의 분포는 달라질 수 있습니다.</b> 경계는 학습 기간 분포의 15·35·65백분위에서 뽑아 한 번 고정한 절대 점수 컷오프이며, 오늘의 상위 15%를 다시 뽑는 방식이 아닙니다. 그래서 그날 시장이 약하면 S·A가 줄고 C가 늘어납니다. 또한 자산군마다 컷오프가 달라 자산군 간 등급은 직접 비교할 수 없습니다. 예를 들어 2026-12-28 기준 미국 시장은 S 8 · A 13 · B 27 · C 72, 한국은 S 0 · A 3 · B 11 · C 46으로 C가 평소보다 많습니다. 등급이 "오늘 이 ETF의 추세가 지난 수년의 기준선에 비해 어디에 있는가"를 말해 주는 이유입니다. 오늘의 등급 분포와 전일 대비 변동은 <a href="/etf/">ETF 티어보드</a>에서 확인할 수 있습니다.</div>
+<div class="callout info"><b>고정 경계라서 오늘의 분포는 달라질 수 있습니다.</b> 경계는 학습 기간 분포의 15·35·65백분위에서 뽑아 한 번 고정한 절대 점수 컷오프이며, 오늘의 상위 15%를 다시 뽑는 방식이 아닙니다. 그래서 시장이 약하면 S·A를 받는 ETF가 크게 줄고 C가 가장 큰 등급이 됩니다 — 추세와 거래량이 전반적으로 약한 날에는 한 시장의 60~80%가 C인 경우도 흔합니다. 이는 오류가 아니라 설계대로 동작한 결과이며, 등급이 "오늘 이 ETF의 추세가 지난 수년의 기준선에 비해 어디에 있는가"를 말해 주는 이유입니다. 또한 자산군마다 컷오프가 달라 자산군 간 등급은 직접 비교할 수 없습니다. 오늘의 등급 분포와 전일 대비 변동은 <a href="/etf/">ETF 티어보드</a>에서 확인할 수 있습니다.</div>
 
 <h2 id="leverage">5. 레버리지·인버스 — 변동성 감쇠와 최대 B등급 상한</h2>
 <p>레버리지·인버스 ETF는 지수의 일간 변동을 2~3배로 따라가도록 설계되어 있어, 추세가 강할 때 점수는 높게 나옵니다. 그러나 방향이 한 번 꺾이면 <b>변동성 감쇠(volatility decay)</b>로 원금 손실이 지수 손실보다 훨씬 커집니다. 예를 들어 3배 레버리지 ETF는 지수가 하루 +10% 뒤 −9.09%로 제자리(100)에 돌아와도, (1+0.30)×(1−0.273) = 0.945로 <b>−5.5%</b>가 됩니다. 2배 레버리지도 같은 조건에서 (1+0.2)×(1−0.1818)=0.9818로 <b>−1.8%</b>입니다. 횡보장이 길어질수록 이런 손실이 누적됩니다.</p>
@@ -311,7 +311,7 @@ final score = clip(0.95 × TrendFlow + 0.05 × aux, 0, 100)     → rounded to o
     <tr><td>Korea Leveraged · Inverse</td><td class="num">77.34</td><td class="num">56.76</td><td class="num">30.18</td><td>KODEX 200</td></tr>
   </tbody>
 </table></div>
-<div class="callout info"><b>Fixed thresholds mean today's distribution can shift.</b> The cut-offs are fixed absolute score thresholds taken from the training distribution (15th / 35th / 65th percentile percentiles), but when the market is weak, fewer ETFs reach S and A and more fall to C. As of 2026-12-28 the US market showed S 8 · A 13 · B 27 · C 72 and Korea S 0 · A 3 · B 11 · C 46 — more C grades than usual. That is the tier saying where an ETF's trend sits today relative to a multi-year baseline. Today's distribution and tier movers are on the <a href="/etf/">ETF tier board</a>.</div>
+<div class="callout info"><b>Fixed thresholds mean today's distribution can shift.</b> The cut-offs are fixed absolute score thresholds taken from the training distribution (15th / 35th / 65th percentile), but when the market is weak, far fewer ETFs reach S and A and C becomes the largest tier — 60–80% of a market in C is normal when trend and volume are broadly weak. That is the rule working as designed, not a data error, and it is why the tier says where an ETF's trend sits today relative to a multi-year baseline. Because each asset class has its own cut-off, grades are not directly comparable across asset classes. Today's distribution and tier movers are on the <a href="/etf/">ETF tier board</a>.</div>
 
 <h2 id="leverage">5. Leveraged and inverse ETFs — volatility decay and the tier-B cap</h2>
 <p>Leveraged and inverse ETFs are built to follow 2–3 times the index's daily move, so their scores can look high while a trend runs. But once direction turns, <b>volatility decay</b> makes the loss far larger than the index's. A 3x fund whose index gains 10% one day and loses 9.09% the next ends flat (100), while the fund goes (1+0.30)×(1−0.273) = 0.945, a <b>−5.5%</b> loss. A 2x fund under the same path is (1+0.2)×(1−0.1818) = 0.9818, <b>−1.8%</b>. The longer the sideways market, the more this compounds.</p>
@@ -499,7 +499,7 @@ TrendFlow = clip(base − penalty, 0, 100)</div>
     <tr><td>韓国レバレッジ・インバース</td><td class="num">77.34</td><td class="num">56.76</td><td class="num">30.18</td><td>KODEX 200</td></tr>
   </tbody>
 </table></div>
-<div class="callout info"><b>固定境界のため本日の分布は変わります。</b>2026-12-28 時点では米国が S 8・A 13・B 27・C 72、韓国が S 0・A 3・B 11・C 46 と、C が普段より多くなっています。ティアは「今日のトレンドが数年基準のどこにあるか」を示しています。本日の分布と前日比の変動は<a href="/etf/">ETFティアボード</a>で確認できます。</div>
+<div class="callout info"><b>固定境界のため本日の分布は変わります。</b>境界は学習期間分布の15・35・65パーセンタイルから一度だけ定めた絶対スコアのカットオフで、本日の上位15%を選び直す方式ではありません。相場が弱い日は S・A に届く ETF が大きく減り C が最大の層になります — トレンドと出来高が全体に弱いとき、市場の60〜80%が C になるのは珍しくなく、不具合ではなく設計どおりの動作です。本日の分布と前日比の変動は<a href="/etf/">ETFティアボード</a>で確認できます。</div>
 
 <h2 id="leverage">5. レバレッジ・インバース — 変動性減価と上限B</h2>
 <p>レバレッジ・インバースETFは指数の日次変動を2〜3倍で追う設計のため、強いトレンドではスコアが高く出ます。しかし方向が転じると<b>変動性減価</b>で損失が指数を大きく上回ります。3倍ETFは指数が +10% の後 −9.09% で元(100)に戻っても、(1+0.30)×(1−0.273)=0.945 で <b>−5.5%</b>。2倍も (1+0.2)×(1−0.1818)=0.9818 で <b>−1.8%</b>です。レンジ相場が長引くほど累積します。</p>
@@ -685,7 +685,7 @@ TrendFlow = clip(base − penalty, 0, 100)</div>
     <tr><td>韩国杠杆·反向</td><td class="num">77.34</td><td class="num">56.76</td><td class="num">30.18</td><td>KODEX 200</td></tr>
   </tbody>
 </table></div>
-<div class="callout info"><b>门槛固定，因此当日分布会变化。</b>截至 2026-12-28，美国为 S 8 · A 13 · B 27 · C 72，韩国为 S 0 · A 3 · B 11 · C 46，C 比平时更多。分级表达的是“今日趋势相对多年基准所处的位置”。今日分布与前日变动见<a href="/etf/">ETF 分级看板</a>。</div>
+<div class="callout info"><b>门槛固定，因此当日分布会变化。</b>门槛取自训练期分布的 15·35·65 百分位并一次固定，并非每天重选当日前 15%。行情走弱时达到 S·A 门槛的 ETF 大幅减少，C 成为最大的一组——趋势与成交量普遍偏弱时，市场有 60–80% 为 C 并不罕见，这是规则按设计运行，而非数据错误。各级门槛按资产类别分别设定，跨资产类别不可直接比较。今日分布与前日变动见<a href="/etf/">ETF 分级看板</a>。</div>
 
 <h2 id="leverage">5. 杠杆·反向 ETF — 波动损耗与 B 级上限</h2>
 <p>杠杆·反向 ETF 旨在追踪指数日涨跌的 2~3 倍，趋势强时分数会很高。但方向一旦转向，<b>波动损耗</b>会让亏损远大于指数。3 倍 ETF 在指数先 +10% 再 −9.09% 回到原点（100）时，净值为 (1+0.30)×(1−0.273)=0.945，即 <b>−5.5%</b>；2 倍为 (1+0.2)×(1−0.1818)=0.9818，即 <b>−1.8%</b>。横盘越久，损耗累积越多。</p>
@@ -871,7 +871,7 @@ skor akhir = clip(0.95 × TrendFlow + 0.05 × aux, 0, 100)     → dibulatkan sa
     <tr><td>Leverage · inverse Korea</td><td class="num">77.34</td><td class="num">56.76</td><td class="num">30.18</td><td>KODEX 200</td></tr>
   </tbody>
 </table></div>
-<div class="callout info"><b>Karena ambang tetap, distribusi hari ini bisa bergeser.</b>Per 2026-12-28 pasar AS mencatat S 8 · A 13 · B 27 · C 72 dan Korea S 0 · A 3 · B 11 · C 46 — lebih banyak C dari biasanya. Tier menunjukkan di mana tren ETF hari ini dibanding garis dasar bertahun-tahun. Distribusi dan pergerakan tier ada di <a href="/etf/">papan tier ETF</a>.</div>
+<div class="callout info"><b>Karena ambang tetap, distribusi hari ini bisa bergeser.</b>Ambang adalah batas skor absolut dari persentil 15·35·65 distribusi latih yang ditetapkan sekali dan tidak dihitung ulang tiap hari. Saat pasar lemah, jauh lebih sedikit ETF yang mencapai S dan A sehingga C menjadi kelompok terbesar — 60–80% pasar dalam C adalah hal biasa ketika tren dan volume lemah secara luas. Itu aturan yang bekerja sesuai rancangan, bukan kesalahan data. Ambang tiap kelas aset berbeda, jadi tier antar kelas aset tidak bisa dibandingkan langsung. Distribusi dan pergerakan tier ada di <a href="/etf/">papan tier ETF</a>.</div>
 
 <h2 id="leverage">5. ETF leverage &amp; inverse — peluruhan volatilitas dan batas B</h2>
 <p>ETF leverage dan inverse dirancang mengikuti 2–3 kali gerak harian indeks, sehingga skornya bisa tinggi saat tren kuat. Namun begitu arah berbalik, <b>peluruhan volatilitas</b> membuat kerugian jauh lebih besar dari indeks. ETF 3x yang indeksnya naik +10% lalu turun −9,09% kembali ke 100 menjadi (1+0,30)×(1−0,273) = 0,945, yaitu <b>−5,5%</b>. ETF 2x pada jalur sama menjadi 0,9818, <b>−1,8%</b>. Semakin lama pasar sideways, semakin menumpuk.</p>

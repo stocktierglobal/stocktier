@@ -79,7 +79,7 @@ def us_date(iso):
         return str(iso or "")
 
 
-TZ_TEXT = {"US": ("(ET)", "ET", "米国東部時間", "美东时间"), "JP": ("(JST)", "JST", "日本時間", "日本时间"), "HK": ("(HKT)", "HKT", "香港時間", "香港时间"),
+TZ_TEXT = {"KR": ("(KST)", "KST", "韓国時間", "韩国时间"), "US": ("(ET)", "ET", "米国東部時間", "美东时间"), "JP": ("(JST)", "JST", "日本時間", "日本时间"), "HK": ("(HKT)", "HKT", "香港時間", "香港时间"),
            "TW": ("(TST)", "TST", "台湾時間", "台湾时间"), "IN": ("(IST)", "IST", "インド時間", "印度时间"), "CA": ("(ET)", "ET", "加東時間", "加东时间"),
            "AU": ("(AEST)", "AEST", "豪州東部時間", "澳东时间"), "EU": ("(CET)", "CET", "欧州中央時間", "欧洲中部时间"),
            "ID": ("(WIB)", "WIB", "西インドネシア時間", "印尼西部时间")}
@@ -528,7 +528,7 @@ def build_kr(cfg, market_cfg):
         "market_name_ja": "韓国株", "market_name_zh": "韩国股票",
         "currency": market_cfg.get("currency", "KRW"), "currency_symbol": "₩", "decimals": 0,
         "base_date": base_date, "base_label": f"{base_date} 정규장 종가 기준",
-        "base_label_en": f"As of {us_date(base_date)} regular session close (ET)",
+        "base_label_en": f"As of {us_date(base_date)} regular session close (KST)",
         "base_label_ja": f"{base_date} 大引け（KST）基準",
         "base_label_zh": f"截至 {base_date} 收盘（韩国时间）",
         "base_label_id": f"Per {base_date} penutupan sesi reguler (KST)",
@@ -712,7 +712,7 @@ def build_overseas(cfg, market_cfg, key):
         "currency": currency, "currency_symbol": symbol, "decimals": decimals,
         "base_date": base_date,
         "base_label": f"{base_date} 정규장 종가 기준 {tz_lab}",
-        "base_label_en": f"As of {us_date(base_date)} regular session close (ET)",
+        "base_label_en": f"As of {us_date(base_date)} regular session close {tz_lab}",
         "base_label_ja": f"{base_date} 大引け（{tz_code}）基準",
         "base_label_zh": f"截至 {base_date} 收盘（{tz_zh}）",
         "base_label_id": f"Per {base_date} penutupan sesi reguler ({tz_code})",

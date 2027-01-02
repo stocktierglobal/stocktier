@@ -1879,12 +1879,6 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://stocktierglobal.com/etf/eu/IBTA.L/</loc>
-    <lastmod>2027-01-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
     <loc>https://stocktierglobal.com/etf/eu/ISPY.L/</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
@@ -1897,6 +1891,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://stocktierglobal.com/etf/eu/IBTA.L/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://stocktierglobal.com/etf/eu/IB01.L/</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
@@ -1904,12 +1904,6 @@
   </url>
   <url>
     <loc>https://stocktierglobal.com/etf/eu/XDWD.DE/</loc>
-    <lastmod>2027-01-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://stocktierglobal.com/etf/eu/IWFQ.L/</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
@@ -2023,19 +2017,7 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://stocktierglobal.com/etf/eu/MVUS.L/</loc>
-    <lastmod>2027-01-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
     <loc>https://stocktierglobal.com/etf/eu/VUAA.L/</loc>
-    <lastmod>2027-01-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://stocktierglobal.com/etf/eu/SGLN.L/</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
@@ -2047,7 +2029,13 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://stocktierglobal.com/etf/eu/IHYG.L/</loc>
+    <loc>https://stocktierglobal.com/etf/eu/SGLN.L/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://stocktierglobal.com/etf/eu/MVUS.L/</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
@@ -2059,19 +2047,25 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://stocktierglobal.com/etf/eu/IHYG.L/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://stocktierglobal.com/etf/eu/IGLT.L/</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://stocktierglobal.com/etf/eu/IGLN.L/</loc>
+    <loc>https://stocktierglobal.com/etf/eu/WQDS.L/</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://stocktierglobal.com/etf/eu/WQDS.L/</loc>
+    <loc>https://stocktierglobal.com/etf/eu/IGLN.L/</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
@@ -2119,7 +2113,19 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://stocktierglobal.com/etf/eu/RBTX.L/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://stocktierglobal.com/etf/eu/SSLN.L/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://stocktierglobal.com/etf/eu/IWDA.L/</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
@@ -2150,12 +2156,6 @@
   </url>
   <url>
     <loc>https://stocktierglobal.com/etf/eu/CNDX.L/</loc>
-    <lastmod>2027-01-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://stocktierglobal.com/etf/eu/IWDA.L/</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>

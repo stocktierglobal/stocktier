@@ -17,12 +17,12 @@ GUIDES_A = [
         "title_zh": "如何解读 S、A、B、C 量化分级（为何 C 级是基准线）",
         "short_en": "How to Read S, A, B, and C Quant Tiers",
         "short_ko": "S·A·B·C 정량 등급 읽는 법",
-        "desc_en": "What an S, A, B or C tier really means: fixed percentile floors, why 35% of every market is C by construction, which six features move a stock between tiers, and the caps that override them.",
-        "desc_ko": "S·A·B·C 등급의 실제 의미 — 고정 백분위 하한, 시장의 35%가 구조적으로 C인 이유, 등급을 움직이는 6개 피처와 이를 덮어쓰는 상한 규칙.",
-        "desc_ja": "S・A・B・C ティアの実際の意味：固定パーセンタイル下限、市場の35%が構造的に C である理由、6つのファクターと上限ルール。",
-        "desc_zh": "S、A、B、C 分级的真实含义：固定百分位下限、为何每个市场 35% 天然为 C 级、左右分级的六大因子与上限规则。",
-        "card_en": "Fixed percentile floors, why a third of every market is C, and the six features that actually move a stock between tiers.",
-        "card_ko": "고정 백분위 하한, 시장의 3분의 1이 C인 이유, 등급을 실제로 움직이는 6개 피처.",
+        "desc_en": "What an S, A, B or C tier really means: fixed percentile floors, why C is usually the largest tier when trend is weak, which six features move a stock between tiers, and the caps that override them.",
+        "desc_ko": "S·A·B·C 등급의 실제 의미 — 고정 백분위 하한, 추세가 약할 때 C가 가장 큰 등급이 되는 이유, 등급을 움직이는 6개 피처와 이를 덮어쓰는 상한 규칙.",
+        "desc_ja": "S・A・B・C ティアの実際の意味：固定パーセンタイル下限、トレンドが弱いときに C が最大の層になる理由、6つのファクターと上限ルール。",
+        "desc_zh": "S、A、B、C 分级的真实含义：固定百分位下限、为何趋势走弱时 C 级通常占比最大、左右分级的六大因子与上限规则。",
+        "card_en": "Fixed percentile floors, why C is usually the biggest tier when trend is weak, and the six features that actually move a stock between tiers.",
+        "card_ko": "고정 백분위 하한, 추세가 약할 때 C가 가장 큰 등급이 되는 이유, 등급을 실제로 움직이는 6개 피처.",
         "read_min": 8,
         "date": "2026-12-28",
         "related": ["200-day-moving-average-and-volume", "atr-support-band-explained", "relative-strength-momentum-valuation"],
@@ -44,7 +44,7 @@ GUIDES_A = [
 <p>Two details matter more than they look. First, Korea has its own cut-offs because its feature distributions differ: Korean stocks spend less time above their 200-day average (training mean 0.354 versus 0.569 elsewhere) and sit lower in their 250-day range (mean 35.3 versus 55.1). A score of 60 in Korea and a score of 60 in the US therefore do not represent the same percentile, and ranking raw scores across markets is a category error. Second, the bands are not quotas. They are absolute score floors derived from percentiles; in a weak market a day may pass with no S-tier names at all, and that is the correct output rather than a bug.</p>
 
 <h2>Why C is the baseline, not an insult</h2>
-<p>Roughly 35% of a market's names are C on a typical day by construction. In practice a C means one or more of the following: the close is below the 200-day moving average, the 50-day MA is below the 200-day MA, the 250-day range position is low, or volume and turnover are contracting. Many excellent companies spend months in C while they base or correct. That is information about trend and participation — timing information — not about quality.</p>
+<p>The floors are absolute score cut-offs, not quotas. They were fixed from a training-period distribution, but today's share is not fixed: when trend and turnover weaken across a market, fewer stocks clear the S and A floors and C becomes the largest tier — 60% or more of a market is common on a weak day — while in a strong market S and A expand. (On the 2026-12-31 close, 60% of the US board and 71% of the Indonesia board were C.) In practice a C means one or more of the following: the close is below the 200-day moving average, the 50-day MA is below the 200-day MA, the 250-day range position is low, or volume and turnover are contracting. Many excellent companies spend months in C while they base or correct. That is information about trend and participation — timing information — not about quality.</p>
 <p>Equally, an S does not mean cheap, safe or about to rise. It means its score sits above its market's fixed S cut-off — set once from the training-period 15th percentile — on the same six measures, not that it ranks in today's top 15%. At a December 2026 snapshot close, NVIDIA printed <b>C 20.2</b> and Microsoft printed <b>B 62.2</b>; Eli Lilly printed <b>A 67.4</b>. NVIDIA's trend bar was 6.6 — price below its 200-day average, 50-day below 200-day, and only 19% of the 250-day range below the close. Microsoft's trend bar was 74.4 on the same day. The gap between the two scores is almost entirely one question: where price sits relative to its long-term trend.</p>
 
 <h2>What actually moves a stock between tiers</h2>
@@ -62,7 +62,7 @@ GUIDES_A = [
 <h2>Five ways people misread tiers</h2>
 <ol>
 <li><b>"S means buy."</b> No. The tier is one input; the study entry condition is a close inside the support zone, and even that is a reference observation, not a trading signal.</li>
-<li><b>"C means a bad company."</b> C is the bottom third of trend and flow today. Great franchises live there during consolidations.</li>
+<li><b>"C means a bad company."</b> C is the weakest trend-and-flow tier today, not a verdict on the business. Great franchises live there during consolidations.</li>
 <li><b>Comparing raw scores across markets.</b> Korea and the other nine markets use different floors and different z-statistics. Compare within a market, or compare the tier letter against that market's floor.</li>
 <li><b>Ignoring the caps.</b> A 70-point stock with a bearish alignment cap is not the same as a 70-point stock without one.</li>
 <li><b>Reading one day in isolation.</b> The tier is a snapshot of six moving averages and volume ratios. Track it across days through Tier Movers; a grade that flips from C to B on a single high-volume day is a different event from a steady climb.</li>
@@ -93,7 +93,7 @@ GUIDES_A = [
 <p>두 가지가 생각보다 중요합니다. 첫째, 한국은 컷오프가 따로 있습니다. 피처 분포가 다르기 때문입니다. 한국 주식은 200일선 위에 있는 기간이 더 짧고(학습 평균 0.354 대 0.569), 250일 범위 내 위치도 더 낮습니다(평균 35.3 대 55.1). 그래서 한국의 60점과 미국의 60점은 같은 백분위가 아니며, 시장을 넘나들며 원점수를 비교하는 것은 범주 오류입니다. 둘째, 등급은 할당량이 아닙니다. 백분위에서 나온 절대 점수 하한이므로, 시장이 약한 날은 S등급이 하나도 없는 날이 있을 수 있고, 그것이 정상 출력입니다.</p>
 
 <h2>C는 모욕이 아니라 기준선</h2>
-<p>보통 날 시장 종목의 약 35%는 구조적으로 C입니다. 실제로 C는 다음 중 하나 이상을 뜻합니다: 종가가 200일선 아래, 50일선이 200일선 아래, 250일 범위 내 위치가 낮음, 거래량·거래대금 위축. 우량 기업도 횡보·조정 기간에 몇 달씩 C에 머뭅니다. 이는 기업의 질이 아니라 추세와 참여도, 즉 타이밍에 관한 정보입니다.</p>
+<p>컷오프는 할당량이 아니라 절대 점수 하한입니다. 학습 구간 분포에서 한 번 고정했을 뿐, 오늘의 비중은 고정되어 있지 않습니다. 시장 전체의 추세와 거래대금이 약해지면 S·A 하한을 넘는 종목이 줄고 C가 가장 큰 등급이 됩니다 — 약세장에서는 한 시장의 60% 이상이 C인 날도 흔합니다 — 반대로 강한 시장에서는 S·A가 늘어납니다. (2026-12-31 종가 기준 미국 보드의 60%, 인도네시아 보드의 71%가 C였습니다.) 실제로 C는 다음 중 하나 이상을 뜻합니다: 종가가 200일선 아래, 50일선이 200일선 아래, 250일 범위 내 위치가 낮음, 거래량·거래대금 위축. 우량 기업도 횡보·조정 기간에 몇 달씩 C에 머뭅니다. 이는 기업의 질이 아니라 추세와 참여도, 즉 타이밍에 관한 정보입니다.</p>
 <p>반대로 S가 싸다거나 안전하다거나 곧 오른다는 뜻도 아닙니다. 같은 여섯 지표에서 점수가 시장의 고정 S 컷오프(학습 구간 15백분위로 한 번 고정) 이상이라는 뜻일 뿐, 오늘의 상위 15%라는 뜻은 아닙니다. 2026년 12월 말 스냅샷 종가 기준으로 엔비디아는 <b>C 20.2점</b>, 마이크로소프트는 <b>B 62.2점</b>, 일라이 릴리는 <b>A 67.4점</b>이었습니다. 엔비디아의 추세 바는 6.6이었습니다. 가격이 200일선 아래, 50일선이 200일선 아래, 250일 범위 내 위치가 19%에 그쳤기 때문입니다. 같은 날 마이크로소프트의 추세 바는 74.4였습니다. 두 점수의 차이는 거의 전부 "가격이 장기 추세 대비 어디에 있나"라는 한 가지 질문입니다.</p>
 
 <h2>등급을 움직이는 것</h2>
@@ -111,7 +111,7 @@ GUIDES_A = [
 <h2>흔한 오해 다섯 가지</h2>
 <ol>
 <li><b>"S는 매수 신호"</b> — 아닙니다. 등급은 입력값 하나이고, 연구 관찰 조건은 지지 참고대 안에 종가가 들어오는 것이며, 그것조차 매매 신호가 아닌 공개 검증용 참고 기록입니다.</li>
-<li><b>"C는 나쁜 기업"</b> — C는 오늘의 추세·수급 하위 3분의 1입니다. 훌륭한 기업도 조정기에 오래 머뭅니다.</li>
+<li><b>"C는 나쁜 기업"</b> — C는 오늘의 추세·수급이 가장 약한 등급일 뿐, 기업의 평가가 아닙니다. 훌륭한 기업도 조정기에 오래 머뭅니다.</li>
 <li><b>시장 간 원점수 비교</b> — 한국과 나머지 9개 시장은 하한과 z통계량이 다릅니다. 시장 안에서 비교하거나, 해당 시장 하한 대비 등급 문자로 비교하세요.</li>
 <li><b>상한 무시</b> — 역배열 상한이 걸린 70점 종목과 그렇지 않은 70점 종목은 다릅니다.</li>
 <li><b>하루치만 보기</b> — 등급은 이동평균과 거래량 비율의 스냅샷입니다. Tier Movers로 며칠 흐름을 보세요. 하루 거래량 급증으로 C→B가 된 것과 꾸준히 올라온 것은 다른 사건입니다.</li>

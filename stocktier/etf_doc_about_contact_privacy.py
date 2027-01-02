@@ -167,7 +167,7 @@ ABOUT["body"]["en"] = '<a class="doc-crumb" href="/etf/">‹ ETF tier board</a>'
 <div class="doc-hero">
   <div class="doc-eyebrow">ABOUT</div>
   <h1>About StockTier ETF</h1>
-  <p class="doc-lead">StockTier Global is an Independent Quantitative Market Research publication. stocktierglobal.com/etf/ is a free daily ETF tier board that scores 535 exchange-traded funds — 535 ETFs across nine markets (120 US, 60 Korean, 50 Australian, 50 Canadian, 30 Hong Kong, 60 European, 45 Indian, 60 Japanese, 60 Taiwanese) — each trading day with one quantitative rule set <b>inside each asset class</b>, and lays them out as S·A·B·C tiers with supporting indicators. The goal is simple: let anyone see public price, volume, cost and distribution data by the same standard rather than by tips or gut feel.</p>
+  <p class="doc-lead">StockTier Global is an independent personal market-research project based in South Korea. stocktierglobal.com/etf/ is a free daily ETF tier board that scores 535 exchange-traded funds — 535 ETFs across nine markets (120 US, 60 Korean, 50 Australian, 50 Canadian, 30 Hong Kong, 60 European, 45 Indian, 60 Japanese, 60 Taiwanese) — each trading day with one quantitative rule set <b>inside each asset class</b>, and lays them out as S·A·B·C tiers with supporting indicators. The goal is simple: let anyone see public price, volume, cost and distribution data by the same standard rather than by tips or gut feel.</p>
   <div class="doc-meta">
     <span class="pill gold"><b>535 ETFs · 9 markets</b></span>
     <span class="pill">v8 TrendFlow variant A · 95:5</span>
@@ -584,7 +584,7 @@ CONTACT["body"]["ko"] = '<a class="doc-crumb" href="/etf/">‹ ETF 티어보드<
 
 <h2>운영 주체 · 데이터 출처</h2>
 <ul>
-  <li><b>운영 주체</b> — StockTier Global 운영팀(독립 정량 연구 프로젝트). 공식 이메일 stocktierglobal@gmail.com · 공식 채널 X·Threads·Instagram @stocktierglobal.</li>
+  <li><b>운영 주체</b> — StockTier Global — 대한민국에서 한 명의 운영자가 운영하는 독립 개인 정량 리서치 프로젝트. 공식 이메일 stocktierglobal@gmail.com · 공식 채널 X·Threads·Instagram @stocktierglobal.</li>
   <li><b>데이터 출처</b> — 각국 거래소 정규장 종가와 Yahoo Finance(미국 ETF)·NAVER 증권(한국 ETF) 공개 데이터를 기반으로 산출하며, 장 마감 후 배치(batch)로 갱신합니다.</li>
   <li><b>이용 목적</b> — 비자문(non-advisory) 연구 목적의 공개 자료입니다. 점수·등급·참고선은 매매 추천이나 투자 자문이 아닙니다.</li>
   <li><b>산출 기준</b> — 9개 자산군 내 상대 평가, v8 TrendFlow 변형 A(95:5), 일반 ETF 120거래일·레버리지 60거래일 단순 보유 정산. <a href="/etf/methodology/">산출 방법론</a> · <a href="/etf/about/">소개</a> 참고.</li>
@@ -620,7 +620,7 @@ CONTACT["body"]["ko"] = '<a class="doc-crumb" href="/etf/">‹ ETF 티어보드<
   <thead><tr><th>항목</th><th>내용</th></tr></thead>
   <tbody>
     <tr><td>서비스명</td><td>StockTier ETF — 글로벌 ETF 정량 티어보드 (stocktierglobal.com/etf/)</td></tr>
-    <tr><td>운영 주체</td><td>StockTier Global 운영팀 — 독립 정량 연구 프로젝트</td></tr>
+    <tr><td>운영 주체</td><td>StockTier Global — 독립 개인 정량 리서치 프로젝트(대한민국)</td></tr>
     <tr><td>공개일</td><td>2026-12-29 (v8 TrendFlow 변형 A · 미국 120 · 한국 60 · 5개국어)</td></tr>
     <tr><td>운영 언어</td><td>한국어 · 영어 (답변 기준) / 페이지 제공 언어: 한국어·영어·일본어·중국어·인도네시아어</td></tr>
     <tr><td>공식 이메일</td><td><a href="mailto:stocktierglobal@gmail.com">stocktierglobal@gmail.com</a></td></tr>
@@ -713,7 +713,7 @@ CONTACT["body"]["en"] = '<a class="doc-crumb" href="/etf/">‹ ETF tier board</a
 </ul>
 <h2>Operator · data sources</h2>
 <ul>
-  <li><b>Operator</b> — <b>StockTier Global</b>, Independent Quantitative Market Research (an independent research publisher based in the Republic of Korea; all correspondence by email). Official email stocktierglobal@gmail.com · official channels X, Threads and Instagram @stocktierglobal.</li>
+  <li><b>Operator</b> — <b>StockTier Global</b>, an independent personal market-research project based in South Korea (all correspondence by email). Official email stocktierglobal@gmail.com · official channels X, Threads and Instagram @stocktierglobal.</li>
   <li><b>Data sources</b> — Regular-session exchange closes and public data from Yahoo Finance (US ETFs) and NAVER Finance (Korean ETFs), refreshed by a post-close batch.</li>
   <li><b>Purpose</b> — Public material for non-advisory research. Scores, tiers and reference lines are not trading recommendations or investment advice.</li>
   <li><b>Method</b> — Asset-class relative grading across 9 classes, v8 TrendFlow variant A (95:5), simple-hold settlement over 120 trading days (leverage 60). See the <a href="/etf/methodology/">methodology</a> and <a href="/etf/about/">about</a>.</li>
@@ -730,7 +730,7 @@ CONTACT["body"]["en"] = '<a class="doc-crumb" href="/etf/">‹ ETF tier board</a
   <thead><tr><th>Item</th><th>Detail</th></tr></thead>
   <tbody>
     <tr><td>Service</td><td>StockTier ETF — global quantitative ETF tier board (stocktierglobal.com/etf/)</td></tr>
-    <tr><td>Operator</td><td>StockTier Global — Independent Quantitative Market Research (based in the Republic of Korea)</td></tr>
+    <tr><td>Operator</td><td>StockTier Global — independent personal market-research project (based in South Korea)</td></tr>
     <tr><td>Launched</td><td>2026-12-29 (v8 TrendFlow variant A · 120 US · 60 Korean · five languages)</td></tr>
     <tr><td>Working languages</td><td>Korean and English for replies; pages in Korean, English, Japanese, Chinese and Indonesian</td></tr>
     <tr><td>Official email</td><td><a href="mailto:stocktierglobal@gmail.com">stocktierglobal@gmail.com</a></td></tr>
@@ -802,7 +802,7 @@ CONTACT["body"]["ja"] = '<a class="doc-crumb" href="/etf/">‹ ETFティアボ�
 </ul>
 <h2>運営主体・データ出典</h2>
 <ul>
-  <li><b>運営主体</b> — StockTier Global 運営チーム（独立した定量研究プロジェクト）。公式メール stocktierglobal@gmail.com・公式チャネル X・Threads・Instagram @stocktierglobal。</li>
+  <li><b>運営主体</b> — StockTier Global（韓国で一人の運営者が運営する独立した個人の定量リサーチプロジェクト）。公式メール stocktierglobal@gmail.com・公式チャネル X・Threads・Instagram @stocktierglobal。</li>
   <li><b>データ出典</b> — 各取引所の通常取引終値と Yahoo Finance（米国ETF）・NAVER 証券（韓国ETF）の公開データ、取引終了後のバッチで更新。</li>
   <li><b>利用目的</b> — 非助言の研究目的の公開資料。スコア・ティア・参考線は売買推奨・投資助言ではありません。</li>
   <li><b>算出基準</b> — 9資産クラス内相対評価、v8 TrendFlow 変形A（95:5）、一般ETF120取引日・レバレッジ60取引日の単純保有精算。<a href="/etf/methodology/">算出方法論</a>・<a href="/etf/about/">紹介</a>参照。</li>
@@ -819,7 +819,7 @@ CONTACT["body"]["ja"] = '<a class="doc-crumb" href="/etf/">‹ ETFティアボ�
   <thead><tr><th>項目</th><th>内容</th></tr></thead>
   <tbody>
     <tr><td>サービス</td><td>StockTier ETF — グローバル ETF 定量ティアボード（stocktierglobal.com/etf/）</td></tr>
-    <tr><td>運営主体</td><td>StockTier Global 運営チーム（独立した定量研究プロジェクト）</td></tr>
+    <tr><td>運営主体</td><td>StockTier Global — 独立した個人の定量リサーチプロジェクト（韓国）</td></tr>
     <tr><td>公開日</td><td>2026-12-29（v8 TrendFlow 変形A・9か国535本（米国120・韓国60・豪州50・カナダ50・香港30・欧州60・インド45・日本60・台湾60）・5言語）</td></tr>
     <tr><td>対応言語</td><td>回答は韓国語・英語／ページは韓国語・英語・日本語・中国語・インドネシア語</td></tr>
     <tr><td>公式メール</td><td><a href="mailto:stocktierglobal@gmail.com">stocktierglobal@gmail.com</a></td></tr>
@@ -886,7 +886,7 @@ CONTACT["body"]["zh"] = '<a class="doc-crumb" href="/etf/">‹ ETF 分级看板<
 </ul>
 <h2>运营主体 · 数据来源</h2>
 <ul>
-  <li><b>运营主体</b> — StockTier Global 运营团队（独立量化研究项目）。官方邮箱 stocktierglobal@gmail.com · 官方渠道 X·Threads·Instagram @stocktierglobal。</li>
+  <li><b>运营主体</b> — StockTier Global（韩国一位运营者维护的个人量化研究项目）。官方邮箱 stocktierglobal@gmail.com · 官方渠道 X·Threads·Instagram @stocktierglobal。</li>
   <li><b>数据来源</b> — 各交易所常规收盘价及 Yahoo Finance（美国 ETF）、NAVER 证券（韩国 ETF）公开数据，收盘后批处理更新。</li>
   <li><b>使用目的</b> — 非顾问型研究用途的公开资料。评分、分级与参考线不构成买卖建议或投资咨询。</li>
   <li><b>计算标准</b> — 9 个资产类别内相对评价、v8 TrendFlow 变体A（95:5）、普通 ETF 120 个交易日·杠杆 60 个交易日简单持有结算。见<a href="/etf/methodology/">计算方法论</a>与<a href="/etf/about/">关于</a>。</li>
@@ -903,7 +903,7 @@ CONTACT["body"]["zh"] = '<a class="doc-crumb" href="/etf/">‹ ETF 分级看板<
   <thead><tr><th>项目</th><th>内容</th></tr></thead>
   <tbody>
     <tr><td>服务名称</td><td>StockTier ETF — 全球 ETF 量化分级看板（stocktierglobal.com/etf/）</td></tr>
-    <tr><td>运营主体</td><td>StockTier Global 运营团队 — 独立量化研究项目</td></tr>
+    <tr><td>运营主体</td><td>StockTier Global — 独立个人量化研究项目（韩国）</td></tr>
     <tr><td>上线日期</td><td>2026-12-29（v8 TrendFlow 变体A · 美国 120 · 韩国 60 · 五种语言）</td></tr>
     <tr><td>语言</td><td>回复：韩语·英语／页面：韩语·英语·日语·中文·印尼语</td></tr>
     <tr><td>官方邮箱</td><td><a href="mailto:stocktierglobal@gmail.com">stocktierglobal@gmail.com</a></td></tr>
@@ -970,7 +970,7 @@ CONTACT["body"]["id"] = '<a class="doc-crumb" href="/etf/">‹ Papan tier ETF</a
 </ul>
 <h2>Operator · sumber data</h2>
 <ul>
-  <li><b>Operator</b> — Tim StockTier Global (proyek riset kuantitatif independen). Email resmi stocktierglobal@gmail.com · kanal resmi X, Threads, Instagram @stocktierglobal.</li>
+  <li><b>Operator</b> — StockTier Global (proyek riset pasar pribadi yang independen di Korea Selatan, dikelola satu operator). Email resmi stocktierglobal@gmail.com · kanal resmi X, Threads, Instagram @stocktierglobal.</li>
   <li><b>Sumber data</b> — Penutupan sesi reguler bursa dan data publik Yahoo Finance (ETF AS) serta NAVER Finance (ETF Korea), diperbarui lewat batch setelah penutupan.</li>
   <li><b>Tujuan</b> — Materi publik untuk riset non-advisory. Skor, tier, dan garis referensi bukan rekomendasi jual-beli atau nasihat investasi.</li>
   <li><b>Dasar perhitungan</b> — Penilaian relatif 9 kelas aset, v8 TrendFlow varian A (95:5), penyelesaian hold sederhana 120 hari bursa (leverage 60). Lihat <a href="/etf/methodology/">metodologi</a> dan <a href="/etf/about/">tentang</a>.</li>
@@ -1170,7 +1170,7 @@ PRIVACY["body"]["en"] = '<a class="doc-crumb" href="/etf/">‹ ETF tier board</a
   <div class="doc-eyebrow">PRIVACY</div>
   <h1>Privacy Policy</h1>
   <p class="doc-lead">StockTier Global ("the service", stocktierglobal.com — including the ETF section /etf/) is an independent quantitative market research publication. We take your privacy seriously and process personal information in line with applicable privacy law — including the Personal Information Protection Act of the Republic of Korea (PIPA) — and this policy. This page explains what the ETF tier board collects and how that information is used, stored and deleted.</p>
-  <div class="doc-meta"><span class="pill gold"><b>Effective 2026-12-29</b></span><span class="pill">Operator: StockTier Global — Independent Quantitative Market Research</span></div>
+  <div class="doc-meta"><span class="pill gold"><b>Effective 2026-12-29</b></span><span class="pill">Operator: StockTier Global — independent personal market-research project</span></div>
 </div>
 
 <h2>1. Information we collect</h2>

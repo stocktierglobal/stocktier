@@ -88,6 +88,7 @@
       sp_aum: '순자산', sp_score: '점수', sp_change: '등락률', x_sort: '정렬',
       bs_bond_relative: '채권형 상대', bs_commodity_risk: '원자재 주의', bs_leverage_risk: '레버리지 주의', bs_leverage_cap: '레버리지 · 최대 B', bs_captured: 'B상한',
       dist_title: '오늘의 등급 분포', dist_note: '자산군 내 상대 등급',
+      breadth_note: '시장 폭 메모 — S티어 {s}개 · {n}개 중 {c}개({pct}%)가 C티어입니다. 등급 경계는 자산군별로 고정한 절대 점수 컷오프라, 추세와 거래량이 전반적으로 약한 시장에서는 S 기준을 넘는 ETF가 거의 없고 대부분이 C에 머뭅니다. 규칙대로 계산된 결과이며 데이터 오류가 아닙니다.',
       movers_title: '등급 변동', movers_sub: '전일(T-1) 대비 등급이 바뀐 ETF', movers_empty: '전일 대비 등급이 바뀐 ETF가 없습니다.',
       result_all: '전체 {n}종목', result_shown: '{n}종목 표시', no_result: '검색 결과가 없어요. 티커나 ETF 이름을 확인해 주세요.',
       loading: 'ETF 데이터를 불러오는 중…', load_err: '데이터를 불러오지 못했어요. 새로고침해 주세요.',
@@ -159,6 +160,7 @@
       sp_aum: 'AUM', sp_score: 'Score', sp_change: 'Change', x_sort: 'Sort',
       bs_bond_relative: 'Bond-relative', bs_commodity_risk: 'Commodity risk', bs_leverage_risk: 'Leverage risk', bs_leverage_cap: 'Leveraged · B cap', bs_captured: 'B cap',
       dist_title: 'Today\'s tier distribution', dist_note: 'asset-class relative',
+      breadth_note: 'Market breadth note — {s} S-tier · {c} of {n} ETFs in C ({pct}%). Tier cut-offs are fixed absolute score bands per asset class, so when trend and volume are broadly weak across a market, few ETFs clear the S floor and most sit in C. That is the rule working as designed, not a data error.',
       movers_title: 'Tier movers', movers_sub: 'ETFs whose tier changed vs the previous close (T-1)', movers_empty: 'No tier changes versus the previous close.',
       result_all: 'All {n} ETFs', result_shown: '{n} shown', no_result: 'No results. Check the ticker or ETF name.',
       loading: 'Loading ETF data…', load_err: 'Could not load the data. Please refresh.',
@@ -231,6 +233,7 @@
     sp_aum: '純資産', sp_score: 'スコア', sp_change: '騰落率', x_sort: '並び替え',
     bs_bond_relative: '債券内相対', bs_commodity_risk: 'コモディティ注意', bs_leverage_risk: 'レバレッジ注意', bs_leverage_cap: 'レバレッジ · 上限B', bs_captured: 'B上限',
     dist_title: '本日のティア分布', dist_note: '資産クラス内相対評価',
+    breadth_note: '市場の広がりメモ — S ティア {s} 本 · {n} 本中 {c} 本（{pct}%）が C ティアです。境界は資産クラスごとの固定スコア基準のため、トレンドと出来高が全体に弱い市場では S の基準を超える ETF が少なく、多くが C に留まります。ルール通りの結果で、データ異常ではありません。',
     movers_title: 'ティア変動', movers_sub: '前日(T-1)終値からティアが変わったETF', movers_empty: '前日比でティアが変わったETFはありません。',
     result_all: '全{n}銘柄', result_shown: '{n}銘柄表示', no_result: '検索結果がありません。ティッカーやETF名を確認してください。',
     loading: 'ETFデータを読み込み中…', load_err: 'データを読み込めませんでした。再読み込みしてください。',
@@ -302,6 +305,7 @@
     sp_aum: '净资产', sp_score: '分数', sp_change: '涨跌幅', x_sort: '排序',
     bs_bond_relative: '债券内相对', bs_commodity_risk: '商品注意', bs_leverage_risk: '杠杆注意', bs_leverage_cap: '杠杆 · 最高B', bs_captured: 'B上限',
     dist_title: '今日分级分布', dist_note: '资产类别内相对评级',
+    breadth_note: '市场广度提示 — S 级 {s} 只 · {n} 只中有 {c} 只（{pct}%）为 C 级。分级门槛是按资产类别固定的绝对分数，因此当某市场趋势与成交量普遍偏弱时，很少有 ETF 达到 S 门槛，多数落在 C 级。这是规则正常计算的结果，并非数据错误。',
     movers_title: '分级变动', movers_sub: '较前一交易日(T-1)分级发生变化的ETF', movers_empty: '前一日没有分级变化的ETF。',
     result_all: '全部 {n}只', result_shown: '显示 {n}只', no_result: '没有搜索结果，请检查代码或ETF名称。',
     loading: '正在加载ETF数据…', load_err: '数据加载失败，请刷新重试。',
@@ -373,6 +377,7 @@
     sp_aum: 'AUM', sp_score: 'Skor', sp_change: 'Ubah %', x_sort: 'Urutkan',
     bs_bond_relative: 'Relatif obligasi', bs_commodity_risk: 'Risiko komoditas', bs_leverage_risk: 'Risiko leverage', bs_leverage_cap: 'Leverage · maks B', bs_captured: 'Batas B',
     dist_title: 'Distribusi tier hari ini', dist_note: 'relatif kelas aset',
+    breadth_note: 'Catatan keluasan pasar — {s} tier S · {c} dari {n} ETF berada di C ({pct}%). Ambang tier adalah batas skor absolut tetap per kelas aset, sehingga saat tren dan volume lemah secara luas di suatu pasar, sedikit ETF yang melewati batas S dan sebagian besar berada di C. Ini aturan yang bekerja sesuai rancangan, bukan kesalahan data.',
     movers_title: 'Perubahan tier', movers_sub: 'ETF yang tiernya berubah dari penutupan sebelumnya (T-1)', movers_empty: 'Tidak ada perubahan tier dibanding penutupan sebelumnya.',
     result_all: 'Semua {n} ETF', result_shown: '{n} ditampilkan', no_result: 'Tidak ada hasil. Periksa ticker atau nama ETF.',
     loading: 'Memuat data ETF…', load_err: 'Gagal memuat data. Muat ulang halaman.',
@@ -1733,6 +1738,17 @@
       var bar = ['S', 'A', 'B', 'C'].map(function (g) { var n = Number(dd2[g] || 0); return (tot && n) ? '<i class="dg-' + g + '" style="width:' + (n / tot * 100).toFixed(2) + '%"></i>' : ''; }).join('');
       var leg = ['S', 'A', 'B', 'C'].map(function (g) { var n = Number(dd2[g] || 0); return '<span class="dg-' + g + '"><b>' + g + '</b> ' + n + (tot ? ' <em>' + Math.round(n / tot * 100) + '%</em>' : '') + '</span>'; }).join('');
       db.innerHTML = '<span class="dist-lab">' + esc(t('dist_title')) + '</span><span class="dist-bar" aria-hidden="true">' + bar + '</span><span class="dist-cnts">' + leg + '</span>';
+    }
+    // market breadth note — 0 S-tier or C share >= 70% (explains fixed cut-offs, not a data error)
+    var nb = $('breadthNote');
+    if (nb) {
+      var ddn = meta.distribution || {};
+      var nS = Number(ddn.S || 0), nC = Number(ddn.C || 0);
+      var totN = nS + Number(ddn.A || 0) + Number(ddn.B || 0) + nC;
+      if (totN && (nS === 0 || nC / totN >= 0.7)) {
+        nb.textContent = t('breadth_note', { s: nS, c: nC, n: totN, pct: Math.round(nC / totN * 100) });
+        nb.hidden = false;
+      } else { nb.hidden = true; nb.textContent = ''; }
     }
     // tier movers (main site .movers / .mrow / .mchip)
     var mb = $('moversBox');

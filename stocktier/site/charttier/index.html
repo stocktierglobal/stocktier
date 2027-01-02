@@ -400,6 +400,13 @@
   @media (min-width: 720px){
     .app{ max-width:700px; padding-top:16px; }
   }
+
+  /* ---------- educational about section (static HTML, below the game / above the footer) ---------- */
+  .ct-about{ margin:12px 0 0; padding:12px 14px; background:var(--panel); border:1px solid var(--line); border-radius:14px; text-align:left; }
+  .ct-about h2{ margin:0 0 6px; font-size:13.5px; font-weight:800; color:var(--text); letter-spacing:-.01em; }
+  .ct-about p{ margin:0 0 6px; font-size:12.5px; line-height:1.55; color:var(--text-2); }
+  .ct-about p:last-child{ margin-bottom:0; }
+  .ct-about .ct-about-note{ font-size:11.5px; color:var(--quiet); }
 </style>
 </head>
 <body>
@@ -664,6 +671,13 @@
     </section>
   </main>
 
+  <section class="ct-about" aria-labelledby="ctAboutT">
+    <h2 id="ctAboutT" data-i18n="ctAboutT">What is ChartTier?</h2>
+    <p data-i18n="ctAboutP1">ChartTier is a free educational replay tool built on real historical price charts from US, Korean, Japanese and Chinese stocks, crypto and index futures. Each round hides the ticker and shows 60 past bars; you trade the next 10 bars, one bar at a time.</p>
+    <p data-i18n="ctAboutP2">Pick an asset group and timeframe, or start the daily 10-round challenge. Choose Buy or Hold while flat and Keep or Sell while holding, then compare your return with simple buy-and-hold and read the study points.</p>
+    <p class="ct-about-note" data-i18n="ctAboutP3">Historical Yahoo Finance prices, embedded for study only — not financial advice or live trading signals. Daily Challenge dates follow the US market calendar (ET).</p>
+  </section>
+
   <footer class="foot">
     <p id="footNote" data-i18n="helpData">ChartTier · StockTier Global world — StockTier ranks stocks, ChartTier ranks your trading. Data: real historical prices from Yahoo Finance (embedded, offline) · for study and practice only — not investment advice.</p>
     <a class="stlink" id="footStLink" href="https://stocktierglobal.com/" target="_blank" rel="noopener noreferrer" data-i18n="stLink" data-i18n-aria="stLinkAria" aria-label="See today’s stock tiers on StockTier Global (new tab)">📊 Daily Quant Stock Tiers → stocktierglobal.com</a>
@@ -781,6 +795,8 @@ ko: {
   helpTierT:'ChartTier 티어 기준 (오늘의 도전 10판)',
   tierCondS:'8승 이상 + 누적 +5.0% 이상', tierCondA:'6승 이상 + 누적 +2.0% 이상', tierCondB:'4승 이상 또는 누적 0.0% 이상', tierCondC:'그 외',
   helpTierB:'10판을 모두 마치면 승수와 누적 수익률(복리)을 함께 따져 티어를 정합니다. 승리가 많아도 수익률이 기준에 못 미치면 한 단계 내려갑니다 — 8승이라도 누적 +3%면 A TIER, 8승 +5.0% 이상이면 S TIER. 카드의 계좌 수익 곡선은 1판부터 10판까지 10봉씩, 총 100봉의 매 봉 평가손익을 이어 계좌가 어떻게 변했는지 보여 줍니다. ChartTier는 종목을 S~C 티어로 평가하는 StockTier Global과 이어지는 세계관입니다.'
+  ,
+  ctAboutT:'ChartTier란?', ctAboutP1:'ChartTier는 미국·한국·일본·중국 주식, 코인, 지수선물의 실제 과거 차트를 되감아 보며 연습하는 무료 학습 도구입니다. 라운드마다 종목과 날짜를 가린 채 과거 60봉을 보여 주고, 다음 10봉을 한 봉씩 매매하며 차트 읽기를 연습합니다.', ctAboutP2:'자산군과 타임프레임을 고르거나 매일 새로워지는 10라운드 도전을 시작하세요. 미보유일 때는 매수·관망, 보유 중에는 홀딩·청산을 고른 뒤 단순 홀딩 수익률과 비교하고 공부 포인트를 확인합니다.', ctAboutP3:'Yahoo Finance 실제 과거 시세를 내장한 학습 전용 도구이며 투자 조언·실시간 매매 신호가 아닙니다. 오늘의 도전 날짜는 미국 장 기준(ET)입니다.'
 },
 en: {
   appTitle:'ChartTier', tagline:'ChartTier · 10-bar trading replay', backSt:'← StockTier Global', backStAria:'Back to StockTier Global home', trackRecord:'Track Record →', trackRecordAria:'View the support-zone study forward-test track record', trackRecordFoot:'📈 Support-zone study forward test — Track Record → stocktierglobal.com/track-record',
@@ -834,6 +850,8 @@ en: {
   helpTierT:'ChartTier tiers (Daily Challenge · 10 rounds)',
   tierCondS:'8+ wins AND cumulative +5.0% or more', tierCondA:'6+ wins AND cumulative +2.0% or more', tierCondB:'4+ wins OR cumulative 0.0% or more', tierCondC:'Everything else',
   helpTierB:'Finish all 10 rounds and your tier is decided by both win count and compounded cumulative return. Many wins with a low return drop you one tier — e.g. 8 wins with +3% cumulative still lands in A TIER, while 8 wins with +5.0% or more is S TIER. The account equity curve on the card tracks the mark-to-market account value across up to 100 bars (10 rounds × 10 bars). ChartTier shares its world with StockTier Global, which ranks stocks from S to C.'
+  ,
+  ctAboutT:'What is ChartTier?', ctAboutP1:'ChartTier is a free educational replay tool built on real historical price charts from US, Korean, Japanese and Chinese stocks, crypto and index futures. Each round hides the ticker and shows 60 past bars; you trade the next 10 bars, one bar at a time.', ctAboutP2:'Pick an asset group and timeframe, or start the daily 10-round challenge. Choose Buy or Hold while flat and Keep or Sell while holding, then compare your return with simple buy-and-hold and read the study points.', ctAboutP3:'Historical Yahoo Finance prices, embedded for study only — not financial advice or live trading signals. Daily Challenge dates follow the US market calendar (ET).'
 },
 ja: {
   appTitle:'ChartTier', tagline:'チャートティアー · 10本トレーディング・リプレイ', backSt:'← StockTier Global', backStAria:'StockTier Global のホームへ戻る', trackRecord:'実績 →', trackRecordAria:'サポート帯エントリー・シグナル フォワードテスト実績を見る', trackRecordFoot:'📈 サポート帯エントリー・シグナル フォワードテスト実績 → stocktierglobal.com/track-record',
@@ -887,6 +905,8 @@ ja: {
   helpTierT:'ChartTier ティア基準（今日のチャレンジ10回）',
   tierCondS:'8勝以上 かつ 累計 +5.0%以上', tierCondA:'6勝以上 かつ 累計 +2.0%以上', tierCondB:'4勝以上 または 累計 0.0%以上', tierCondC:'それ以外',
   helpTierB:'10回をすべて終えると、勝数と累計リターン（複利）の両方でティアが決まります。勝数が多くてもリターンが基準に届かなければ1段下がります — 8勝でも累計+3%ならA TIER、8勝+5.0%以上でS TIER。カードの資産曲線は1回目から10回目まで10本ずつ、計100本の各足の評価損益をつないだ口座の推移を示します。ChartTierは銘柄をS〜Cティアで評価するStockTier Globalとつながる世界観です。'
+  ,
+  ctAboutT:'ChartTierとは？', ctAboutP1:'ChartTier は米国・韓国・日本・中国の株式、暗号資産、指数先物の実際の過去チャートを再生して練習する無料の学習ツールです。各ラウンドでは銘柄と日付を伏せて過去60本を示し、次の10本を1本ずつ売買してチャートの読み方を練習します。', ctAboutP2:'資産クラスと時間足を選ぶか、毎日更新される10ラウンドのチャレンジを始めます。未保有なら買い・様子見、保有中なら保有・決済を選び、単純保有のリターンと比べて学習ポイントを確認します。', ctAboutP3:'Yahoo Finance の実際の過去データを内蔵した学習専用ツールで、投資助言やリアルタイムの売買シグナルではありません。デイリーチャレンジの日付は米国市場基準（ET）です。'
 },
 zh: {
   appTitle:'ChartTier', tagline:'图表段位 · 10根交易回放', backSt:'← StockTier Global', backStAria:'返回 StockTier Global 首页', trackRecord:'战绩 →', trackRecordAria:'查看支撑区入场信号前瞻测试成绩单', trackRecordFoot:'📈 支撑区入场信号前瞻测试成绩单 → stocktierglobal.com/track-record',
@@ -940,6 +960,8 @@ zh: {
   helpTierT:'ChartTier 段位标准（今日挑战10轮）',
   tierCondS:'8胜以上 且 累计 +5.0%以上', tierCondA:'6胜以上 且 累计 +2.0%以上', tierCondB:'4胜以上 或 累计 0.0%以上', tierCondC:'其他',
   helpTierB:'完成全部10轮后，根据胜场数与复利累计收益率共同判定段位。胜场多但收益不足会降一级 — 8胜但累计+3%仍为A TIER，8胜且累计+5.0%以上才是S TIER。卡片上的账户收益曲线连接了第1轮到第10轮、每轮10根共100根K线中每根的浮动盈亏。ChartTier与给股票评级的StockTier Global属于同一世界观。'
+  ,
+  ctAboutT:'ChartTier 是什么？', ctAboutP1:'ChartTier 是一款免费学习工具，用美国、韩国、日本、中国股票、加密货币和指数期货的真实历史行情做回放练习。每轮隐藏标的和日期，展示过去 60 根 K 线，你逐根交易接下来的 10 根，练习读盘。', ctAboutP2:'选择资产类别和时间周期，或开始每日 10 轮挑战。空仓时选择买入或观望，持仓时选择持有或平仓，然后与简单持有的收益对比，查看学习要点。', ctAboutP3:'内嵌 Yahoo Finance 真实历史数据，仅供学习，不构成投资建议或实时交易信号。每日挑战日期按美国市场（ET）计算。'
 }
 };
 
